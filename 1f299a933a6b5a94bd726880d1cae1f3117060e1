@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f060bc6_7e820fee",
+        "filename": "interface/include/psa_manifest/sid.h.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T07:56:06Z",
+      "side": 1,
+      "message": "Reasonable. Jinja2 template itself has very limited support for raising error information. The check is added in the python script.\n\nif \u0027connection_based\u0027 not in service:\n    raise Exception(\"\u0027connection_based\u0027 is mandatory in FF-M 1.1 service!\")",
+      "parentUuid": "0b14e029_948d5bb2",
+      "range": {
+        "startLine": 30,
+        "startChar": 81,
+        "endLine": 30,
+        "endChar": 97
+      },
+      "revId": "1f299a933a6b5a94bd726880d1cae1f3117060e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b0b7e71_2ae84607",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8eecab1_93aaa4b3",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T07:56:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b0b7e71_2ae84607",
+      "revId": "1f299a933a6b5a94bd726880d1cae1f3117060e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bfa9b62_c5e57c33",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-03-18T03:20:30Z",
       "side": 1,
       "message": "Suggest to \"continue\" !\u0027tfm_partition_ipc\u0027, to align with the above check, and save indents for the codes below.",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 50
+      },
+      "revId": "1f299a933a6b5a94bd726880d1cae1f3117060e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4847a5_a0855e5f",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T07:56:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0bfa9b62_c5e57c33",
       "range": {
         "startLine": 186,
         "startChar": 8,
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b73749_d955a49e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T07:56:06Z",
+      "side": 1,
+      "message": "Moved to below section.",
+      "parentUuid": "b1d1f199_764e7ca2",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 77
+      },
+      "revId": "1f299a933a6b5a94bd726880d1cae1f3117060e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b6946dc_2d251bbc",
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d791571_914f2647",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T07:56:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b6946dc_2d251bbc",
+      "range": {
+        "startLine": 200,
+        "startChar": 57,
+        "endLine": 200,
+        "endChar": 58
+      },
+      "revId": "1f299a933a6b5a94bd726880d1cae1f3117060e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3da2cb0_ed936bf7",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-03-18T03:20:30Z",
       "side": 1,
       "message": "First time see this, any documents on the usage that I can reference?",
+      "range": {
+        "startLine": 201,
+        "startChar": 31,
+        "endLine": 201,
+        "endChar": 61
+      },
+      "revId": "1f299a933a6b5a94bd726880d1cae1f3117060e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7592e1_ca693f3e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T07:56:06Z",
+      "side": 1,
+      "message": "can take a look at:\nhttps://stackoverflow.com/questions/3459098/create-list-of-single-item-repeated-n-times.",
+      "parentUuid": "e3da2cb0_ed936bf7",
       "range": {
         "startLine": 201,
         "startChar": 31,
@@ -170,6 +308,30 @@
       "side": 1,
       "message": "OK, I see. The code is a little confusing.\nSuggest to add a variable \"service\".",
       "parentUuid": "6ef3977f_b37ffaff",
+      "range": {
+        "startLine": 219,
+        "startChar": 41,
+        "endLine": 219,
+        "endChar": 57
+      },
+      "revId": "1f299a933a6b5a94bd726880d1cae1f3117060e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ec8716_13e1ae42",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T07:56:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04f5be6a_ca6c0cc5",
       "range": {
         "startLine": 219,
         "startChar": 41,
