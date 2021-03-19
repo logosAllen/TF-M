@@ -33,6 +33,24 @@
       "message": "There are some messages about Musca_a in the file of tfm_user_guide.rst and tfm_secure_boot.rst, do you mind delete those musca_a messages together?",
       "revId": "10dfc5274c738e9317de93c7c8351afd79d5c49f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5398fcf8_0a116a90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2021-03-19T12:49:42Z",
+      "side": 1,
+      "message": "That is a very good catch. I have updated the sections with references to MUSCA_S but do not have a board to test the offset\u0027s. They are calculated by hand using the flash_layout.h",
+      "parentUuid": "0b780908_d079d8ee",
+      "revId": "10dfc5274c738e9317de93c7c8351afd79d5c49f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
