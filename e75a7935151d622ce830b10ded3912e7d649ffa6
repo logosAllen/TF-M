@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3681bee3_09e1f2f0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-19T08:09:33Z",
+      "side": 1,
+      "message": "Please do not use it as it only does things in debug mode.\nUse if () tfm_core_panic instead.",
+      "range": {
+        "startLine": 751,
+        "startChar": 12,
+        "endLine": 751,
+        "endChar": 27
+      },
+      "revId": "e75a7935151d622ce830b10ded3912e7d649ffa6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
