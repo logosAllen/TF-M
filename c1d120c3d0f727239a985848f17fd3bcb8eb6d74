@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b14f32_e3accb19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-19T02:29:42Z",
+      "side": 1,
+      "message": "I need more time to look at this patch.\nAlso, as VTOR is a nGnRnE address which may affect the performance, suggest to use a global variable, or reference the MSP value directly:\n\nldr r0, \u003dImage$$,ARM_LIB_STACK_MSP,$$ZI$$Base - 8\n\nBut referencing this in a embedded asm code snippet may be challenable.",
+      "revId": "c1d120c3d0f727239a985848f17fd3bcb8eb6d74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
