@@ -16,6 +16,24 @@
       "message": "Add some comments to say that the other two services are only for manifest test on \"statless_handle\" attribute.",
       "revId": "81e0caea75506bc81d3dc64227d05463cc6e13ca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67ea9d2_626f0ed5",
+        "filename": "secure_fw/partitions/tfm_ffm11_partition/tfm_ffm11_partition.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-19T07:44:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dbacd7d_1423b9cc",
+      "revId": "81e0caea75506bc81d3dc64227d05463cc6e13ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
