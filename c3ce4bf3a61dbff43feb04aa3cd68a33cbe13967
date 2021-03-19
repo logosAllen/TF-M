@@ -22,6 +22,30 @@
       },
       "revId": "c3ce4bf3a61dbff43feb04aa3cd68a33cbe13967",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2bfcd0_4d06316e",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-19T05:17:09Z",
+      "side": 1,
+      "message": "I think it depends on the compiler.",
+      "parentUuid": "60f457bd_8437de60",
+      "range": {
+        "startLine": 293,
+        "startChar": 4,
+        "endLine": 293,
+        "endChar": 50
+      },
+      "revId": "c3ce4bf3a61dbff43feb04aa3cd68a33cbe13967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
