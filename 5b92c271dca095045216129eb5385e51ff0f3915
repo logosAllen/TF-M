@@ -16,6 +16,29 @@
       "message": "I\u0027m reviewing, hold on please.",
       "revId": "5b92c271dca095045216129eb5385e51ff0f3915",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6766e5_01e9bec1",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 20
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-19T03:50:44Z",
+      "side": 1,
+      "message": "This should be tfm_*partition_fwu because the library name is tfm_app_rot_partition_fwu.",
+      "range": {
+        "startLine": 259,
+        "startChar": 13,
+        "endLine": 259,
+        "endChar": 20
+      },
+      "revId": "5b92c271dca095045216129eb5385e51ff0f3915",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
