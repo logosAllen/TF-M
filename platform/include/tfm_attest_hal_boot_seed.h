@@ -1,12 +1,13 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
-#ifndef __TFM_PLAT_BOOT_SEED_H__
-#define __TFM_PLAT_BOOT_SEED_H__
+#ifndef __TFM_ATTEST_HAL_BOOT_SEED_H__
+#define __TFM_ATTEST_HAL_BOOT_SEED_H__
+
 /**
  * \file tfm_plat_boot_seed.h
  *
@@ -44,8 +45,8 @@ extern "C" {
  * \param[in]  size The required size of boot seed in bytes
  * \param[out] buf  Pointer to the buffer to store boot seed
  *
- * \return  TFM_PLAT_ERR_SUCCESS if the value is generated correctly. Otherwise,
- *          it returns TFM_PLAT_ERR_SYSTEM_ERR.
+ * \return  TFM_ATTEST_HAL_ERR_SUCCESS if the value is generated correctly. Otherwise,
+ *          it returns TFM_ATTEST_HAL_ERR_SYSTEM_ERR.
  */
 enum tfm_plat_err_t tfm_plat_get_boot_seed(uint32_t size, uint8_t *buf);
 
@@ -53,4 +54,4 @@ enum tfm_plat_err_t tfm_plat_get_boot_seed(uint32_t size, uint8_t *buf);
 }
 #endif
 
-#endif /* __TFM_PLAT_BOOT_SEED_H__ */
+#endif /* __TFM_ATTEST_HAL_BOOT_SEED_H__ */
