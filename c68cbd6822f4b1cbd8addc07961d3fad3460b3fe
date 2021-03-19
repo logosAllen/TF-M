@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773cb1ea_d22c25f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2021-03-19T08:58:52Z",
+      "side": 1,
+      "message": "This is a fix for CI nightly job fail:\nhttp://ci.trustedfirmware.org/job/tf-m-nightly/459/ \n\nFailed Jobs:\nMUSCA_B1_ARMCLANG_PSA_3_FF_Debug_BL2_NS  http://ci.trustedfirmware.org/job/tf-m-build-config/205716/\nMUSCA_B1_ARMCLANG_PSA_2_FF_Debug_BL2_NS  http://ci.trustedfirmware.org/job/tf-m-build-config/205496/\n",
+      "revId": "c68cbd6822f4b1cbd8addc07961d3fad3460b3fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
