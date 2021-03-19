@@ -82,6 +82,8 @@ set(CRYPTO_HW_ACCELERATOR               OFF         CACHE BOOL      "Whether to 
 set(CRYPTO_HW_ACCELERATOR_OTP_STATE     OFF         CACHE STRING    "Whether to enable the crypto hardware accelerator OTP memory on supported platforms (Set to PROVISIONING to enable OTP provisioning)")
 
 set(PLATFORM_DUMMY_ATTEST_HAL           TRUE        CACHE BOOL      "Use dummy attest hal implementation. Should not be used in production.")
+set(PLATFORM_DUMMY_BOOT_SEED            TRUE        CACHE BOOL      "Use dummy boot seed implementation. Should not be used in production.")
+set(PLATFORM_DUMMY_DEVICE_ID            TRUE        CACHE BOOL      "Use dummy device id implementation. Should not be used in production.")
 set(PLATFORM_DUMMY_NV_COUNTERS          TRUE        CACHE BOOL      "Use dummy nv counter implementation. Should not be used in production.")
 set(PLATFORM_DUMMY_CRYPTO_KEYS          TRUE        CACHE BOOL      "Use dummy crypto keys. Should not be used in production.")
 set(PLATFORM_DUMMY_ROTPK                TRUE        CACHE BOOL      "Use dummy root of trust public key. Dummy key is the public key for the default keys in bl2. Should not be used in production.")
