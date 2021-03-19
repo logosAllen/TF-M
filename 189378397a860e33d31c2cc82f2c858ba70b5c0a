@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db13be6e_d9eb3315",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-19T08:01:32Z",
+      "side": 1,
+      "message": "Missing tfm_spm_check_authorization here.",
+      "revId": "189378397a860e33d31c2cc82f2c858ba70b5c0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
