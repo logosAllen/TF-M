@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f457bd_8437de60",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-19T04:00:01Z",
+      "side": 1,
+      "message": "Can this be achieved by declaration?\nuint8_t data_block[PSA_FWU_MAX_BLOCK_SIZE] \u003d {0};",
+      "range": {
+        "startLine": 293,
+        "startChar": 4,
+        "endLine": 293,
+        "endChar": 50
+      },
+      "revId": "c3ce4bf3a61dbff43feb04aa3cd68a33cbe13967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
