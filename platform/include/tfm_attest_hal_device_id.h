@@ -1,12 +1,13 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
-#ifndef __TFM_PLAT_DEVICE_ID_H__
-#define __TFM_PLAT_DEVICE_ID_H__
+#ifndef __TFM_ATTEST_HAL_DEVICE_ID_H__
+#define __TFM_ATTEST_HAL_DEVICE_ID_H__
+
 /**
  * \file tfm_plat_device_id.h
  *
@@ -95,4 +96,4 @@ enum tfm_plat_err_t tfm_plat_get_hw_version(uint32_t *size, uint8_t *buf);
 }
 #endif
 
-#endif /* __TFM_PLAT_DEVICE_ID_H__ */
+#endif /* __TFM_ATTEST_HAL_DEVICE_ID_H__ */

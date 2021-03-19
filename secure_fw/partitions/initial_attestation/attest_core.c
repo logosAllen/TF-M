@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -13,9 +13,9 @@
 #include "attest_key.h"
 #include "tfm_boot_status.h"
 #include "tfm_plat_defs.h"
-#include "tfm_plat_device_id.h"
-#include "tfm_plat_boot_seed.h"
 #include "tfm_attest_hal.h"
+#include "tfm_attest_hal_boot_seed.h"
+#include "tfm_attest_hal_device_id.h"
 #include "attest_token.h"
 #include "attest_eat_defines.h"
 #include "t_cose_common.h"

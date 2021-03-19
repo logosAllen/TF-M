@@ -204,8 +204,8 @@ Service interface definitions
     - Headers are located in ``platform/include`` folder.
     - ``tfm_attest_hal.h``: Expose an API to get the following claims:
       security lifecycle, verification service indicator, profile definition.
-    - ``tfm_plat_boot_seed.h``: Expose an API to get the boot seed claim.
-    - ``tfm_plat_device_id.h``: Expose an API to get the following claims:
+    - ``tfm_attest_hal_boot_seed.h``: Expose an API to get the boot seed claim.
+    - ``tfm_attest_hal_device_id.h``: Expose an API to get the following claims:
       implementation ID, hardware version.
 - **SPM interface**:
     - ``attestation.h``: Expose an API to bind attestation service to an SPM
@@ -668,4 +668,4 @@ that user has license for DS-5 and FVP models:
 
 --------------
 
-*Copyright (c) 2018-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2018-2021, Arm Limited. All rights reserved.*
