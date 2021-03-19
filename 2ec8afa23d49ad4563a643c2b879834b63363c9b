@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cbb6a91_83469dc5",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 21
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-19T03:56:46Z",
+      "side": 1,
+      "message": "Is it necessary to add this entry if this config is OFF by default?\nProbably we can let platform to decide.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "2ec8afa23d49ad4563a643c2b879834b63363c9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6089dde8_098c5570",
         "filename": "secure_fw/partitions/firmware_update/tfm_firmware_update.yaml",
         "patchSetId": 21
