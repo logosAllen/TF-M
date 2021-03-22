@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81c9621e_35bb751c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-22T06:12:44Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 10,
+        "startChar": 45,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e797ca_d4f0ce5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-22T06:12:44Z",
+      "side": 1,
+      "message": "Validate",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1a3c31_5de2d459",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-22T06:12:44Z",
+      "side": 1,
+      "message": "If it is fixed as 0, I\u0027d suggest to skip add this additional shift.\nThe current macros look a bit complex.\n\nUsually we won\u0027t specially define a 0 offset.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4495c2d3_7ba5184b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-22T06:12:44Z",
+      "side": 1,
+      "message": "Alternatively, the version can got by\n- right shift at first\n- then masked with the mask.\n\nTherefore, the mask can be defined as ((1UL \u003c\u003c STAIC_HANDLE_VER_BIT_WIDTH) - 1), without additional left shift step.\nIt may be easier and cause fewer issues.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ceac8b7_5f4f8b57",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 5
@@ -14,6 +106,52 @@
       "writtenOn": "2021-03-22T06:09:19Z",
       "side": 1,
       "message": "Why not \"\u003e0\"?\nOops, GET_INDEX_FROM_STATIC_HANDLE already \"-1\", so the valid index should be 0-31.\nSo GET_INDEX_FROM_STATIC_HANDLE(handle) \u003c STATIC_HANDLE_NUM_LIMIT should be enough.",
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955e0315_d882e4c7",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-22T06:12:44Z",
+      "side": 1,
+      "message": "It only means this index value is not 0 but the requirement is \u003e 0.\nActually, it is difficult to check \u003e 0 since the whole macro set above doesn\u0027t define any type for this index field.",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 41
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ab69b6_7079c01f",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-22T06:12:44Z",
+      "side": 1,
+      "message": "Suggest to also wrap this condition check with ()",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 68
+      },
       "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
