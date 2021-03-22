@@ -88,6 +88,24 @@
       "parentUuid": "afe3c29c_0ec0ee80",
       "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462939e2_c2774b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-22T09:36:39Z",
+      "side": 1,
+      "message": "Maybe the best option would be to rename the headers to be tfm_attest_hal_device_id.h, but keep the split headers?",
+      "parentUuid": "f3344942_817826c5",
+      "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
