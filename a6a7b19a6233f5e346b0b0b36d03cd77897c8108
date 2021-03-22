@@ -70,6 +70,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3bee093_f1decf90",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-22T06:43:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf1a3c31_5de2d459",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4495c2d3_7ba5184b",
@@ -83,6 +107,30 @@
       "writtenOn": "2021-03-22T06:12:44Z",
       "side": 1,
       "message": "Alternatively, the version can got by\n- right shift at first\n- then masked with the mask.\n\nTherefore, the mask can be defined as ((1UL \u003c\u003c STAIC_HANDLE_VER_BIT_WIDTH) - 1), without additional left shift step.\nIt may be easier and cause fewer issues.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa2c552_4473d476",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-22T06:43:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4495c2d3_7ba5184b",
       "range": {
         "startLine": 50,
         "startChar": 8,
@@ -133,6 +181,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72828f3_a4d36250",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-22T06:43:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ceac8b7_5f4f8b57",
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025a8321_c9f6f9c2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-22T06:43:24Z",
+      "side": 1,
+      "message": "GET_INDEX_FROM_STATIC_HANDLE() macro has a \"uint32_t\" type.",
+      "parentUuid": "955e0315_d882e4c7",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 41
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1ab69b6_7079c01f",
@@ -156,6 +246,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762b8d34_56b9c49b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-22T06:43:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1ab69b6_7079c01f",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 68
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10527168_21c10cfe",
@@ -169,6 +283,30 @@
       "writtenOn": "2021-03-22T06:09:19Z",
       "side": 1,
       "message": "Indent alignment",
+      "range": {
+        "startLine": 19,
+        "startChar": 36,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "a6a7b19a6233f5e346b0b0b36d03cd77897c8108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72d3c89_8dcdb82b",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-22T06:43:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10527168_21c10cfe",
       "range": {
         "startLine": 19,
         "startChar": 36,
