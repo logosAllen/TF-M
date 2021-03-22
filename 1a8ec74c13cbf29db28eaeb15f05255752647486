@@ -34,6 +34,24 @@
       "parentUuid": "9168d203_d81e56bf",
       "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892cd03d_5d8f0c1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-22T06:19:32Z",
+      "side": 1,
+      "message": "Probably it would be better to rename them either, such as putting those definitions together into tfm_hal_attest.h.\nImplement them in tfm_hal_boot_seed.c or tfm_hal_attest_id.c.\nDoes it make sense to you? The file names are just a rough idea.",
+      "parentUuid": "574970fa_576b0414",
+      "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
