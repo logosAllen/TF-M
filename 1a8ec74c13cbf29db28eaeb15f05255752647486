@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9168d203_d81e56bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-22T05:58:17Z",
+      "side": 1,
+      "message": "Please note that the boot seed and other variables are PSA Attestation specific terms/definitions. It may confuse developers if they are defined out of PSA Attestation scope.\nFor example, implementation ID and hardware version will be put into device_id.c in this patch. However, there is no term called device_id in PSA Attestation. Implementation ID or hardware version is not either related to device ID.\n\nI\u0027m fine if those are split form attest_hal to fit CMSIS-Packs. Could you please refine the file names and comments to highlight that they still belong to attestation hal for PSA Attestation.",
+      "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
