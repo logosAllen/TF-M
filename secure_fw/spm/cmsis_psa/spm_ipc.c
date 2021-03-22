@@ -784,6 +784,36 @@ uint32_t tfm_spm_init(void)
     return ((struct tfm_arch_ctx_t *)p_ns_entry_thread->ctx_ptr)->lr;
 }
 
+REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP, $$ZI$$Limit);
+
+int32_t tfm_is_schedulable(uint32_t msp, uint32_t lr) {
+    uint32_t psp = __get_PSP();
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    struct partition_t *partition = tfm_spm_get_running_partition();
+    uint32_t psplim = partition->memory_data->stack_top;
+#else /* TFM_MULTI_CORE_TOPOLOGY */
+    uint32_t psplim = __get_PSPLIM();
+
+    if (!(lr & EXC_RETURN_SECURE_STACK)) {
+        /* NSPE was preempted, do NOT schedule */
+        return -1;
+    }
+#endif /* TFM_MULTI_CORE_TOPOLOGY */
+
+    /* Check if the PSP has enough room for callee context. */
+    if ((psplim - psp) < sizeof(struct tfm_arch_ctx_t)) {
+        tfm_core_panic();
+    }
+
+    if (msp !=
+        ((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_MSP, $$ZI$$Limit) - 8)) {
+        /* MSP is used, do NOT schedule. minus 8 is for the stack seal. */
+        return -1;
+    }
+
+    return 0;
+}
+
 uintptr_t tfm_pendsv_do_schedule(uintptr_t curr_ctx)
 {
 #if TFM_LVL != 1

@@ -56,6 +56,14 @@
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
+        "mrs     r0, msp                    \n"
+        "mov     r1, lr                     \n"
+        "push    {lr}                       \n"
+        "bl      tfm_is_schedulable         \n"
+        "pop     {lr}                       \n"
+        "cmp     r0, #0                     \n"
+        "it      ne                         \n"
+        "bxne    lr                         \n"
         "mrs     r1, psp                    \n"
         "mrs     r2, psplim                 \n"
         "mov     r0, r1                     \n"

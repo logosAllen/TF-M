@@ -53,8 +53,17 @@ extern void tfm_pendsv_do_schedule(void);
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
+#ifndef __ICCARM__
+        ".syntax unified                    \n"
+#endif
+        "mrs     r0, msp                    \n"
+        "mov     r1, lr                     \n"
+        "push    {lr}                       \n"
+        "bl      tfm_is_schedulable         \n"
+        "pop     {r2}                       \n"
+        "cmp     r0, #0                     \n"
+        "bne     exc_return                 \n"
         "MRS     r1, psp                    \n"
-        "MOV     r2, lr                     \n"
         "MOV     r0, r1                     \n"
         "SUBS    r0, #8                     \n" /* Make room on the stack */
         "STM     r0!, {r1, r2}              \n" /* r0 is added by 12 bytes */
@@ -77,6 +86,7 @@ __attribute__((naked)) void PendSV_Handler(void)
         "LDM     r0!, {r4-r7}               \n"
         "LDM     r0!, {r1, r2}               \n"
         "MSR     psp, r1                    \n"
+        "exc_return:                        \n"
         "BX      r2                         \n"
     );
 }

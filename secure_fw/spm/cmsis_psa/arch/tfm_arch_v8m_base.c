@@ -53,10 +53,20 @@
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
+#ifndef __ICCARM__
+        ".syntax unified                    \n"
+#endif
+        "mrs     r0, msp                    \n"
+        "mov     r1, lr                     \n"
+        "push    {lr}                       \n"
+        "bl      tfm_is_schedulable         \n"
+        "pop     {r1}                       \n"
+        "cmp     r0, #0                     \n"
+        "bne     exc_return                 \n"
+        "mov     r3, r1                     \n" /* r3 = EXC_RETURN */
         "mrs     r1, psp                    \n"
         "mrs     r2, psplim                 \n"
         "subs    r0, r1, #4                 \n"
-        "mov     r3, lr                     \n"
         "str     r3, [r0]                   \n"
         "subs    r0, #12                    \n" /* Make room for the next stm */
         "stm     r0!, {r1-r3}               \n" /* r0 is added by 12 bytes */
@@ -81,6 +91,7 @@ __attribute__((naked)) void PendSV_Handler(void)
         "msr     psp, r1                    \n"
         "msr     psplim, r2                 \n"
         "ldr     r1, [r0]                   \n"
+        "exc_return:                        \n"
         "bx      r1                         \n"
     );
 }

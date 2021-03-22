@@ -409,6 +409,8 @@ int32_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
                          enum tfm_memory_access_e access,
                          uint32_t privileged);
 
+int32_t tfm_is_schedulable(uint32_t msp, uint32_t lr);
+
 /*
  * PendSV specified function.
  *
