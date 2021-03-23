@@ -27,6 +27,10 @@ Anton Komlev
     :email: `Anton.Komlev@arm.com <Anton.Komlev@arm.com>`__
     :github: `Anton-TF <https://github.com/Anton-TF>`__
 
+Chris Brand
+    :email: `Chris Brand@cypress.com <chris.brand@cypress.com>`__
+    :github: `UEWBot <https://github.com/UEWBot>`__
+
 
 Code owners
 ===========
@@ -111,7 +115,7 @@ Michel JAOUEN
     :github: `jamike <https://github.com/jamike>`__
 
 
-Cypress Platform:
+Infineon/Cypress Platform:
 ~~~~~~~~~~~~~~~~~
 
 Chris Brand
