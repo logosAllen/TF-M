@@ -78,7 +78,7 @@
 
 #define S_DATA_START            (SRAM_BASE)
 #define S_DATA_SIZE             (SRAM_SIZE)
-#define S_UNPRIV_DATA_SIZE      (0x3000)
+#define S_UNPRIV_DATA_SIZE      (0x2800)
 #define S_DATA_LIMIT            (S_DATA_START + S_DATA_SIZE - 1)
 #define S_DATA_PRIV_START       (S_DATA_START + S_UNPRIV_DATA_SIZE)
 
