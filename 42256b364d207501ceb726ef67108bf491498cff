@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96824673_f6808d7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-24T02:26:29Z",
+      "side": 1,
+      "message": "Suggest you can just did one thing in this patch, that is checking if NS preempting is happening.\nOr you may need more time to think about the way for doing this.\nWe using assember because:\n- We have to, as we need to mainpulate general purpose registers manually in some cases.",
+      "revId": "42256b364d207501ceb726ef67108bf491498cff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64be471_3bc7f6b0",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-24T02:26:29Z",
+      "side": 1,
+      "message": "in general we push/pop two register to ensure 8 bytes stack memory accessing.",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "42256b364d207501ceb726ef67108bf491498cff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0c56ae_a0baf55b",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-24T02:26:29Z",
+      "side": 1,
+      "message": "The instructuions increased much compare to VTOR implementation.",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 44
+      },
+      "revId": "42256b364d207501ceb726ef67108bf491498cff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
