@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e87a735_64609eb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-03-26T17:01:12Z",
+      "side": 1,
+      "message": "Musca-B1 Secure Enclave configuration is not covered by CI, tested locally with Armclang:\nFailure of TFM_ITS_TEST_2023, TFM_CRYPTO_TEST_5035 and TFM_ATTEST_TEST_1004 is a known limitation.\n(Log truncated due to maximum gerrit message size.)\n\nMusca B eflash Firmware Version 3.4\n[Sec Thread] Secure image initializing!\nBooting TFM v1.2.0\nNon-Secure system starting...\n\n#### Execute test suites for the Secure area ####\nRunning Test Suite PSA protected storage S interface tests (TFM_PS_TEST_2XXX)...\n...\n\n*** Secure test suites summary ***\nTest suite \u0027PSA protected storage S interface tests (TFM_PS_TEST_2XXX)\u0027 has  PASSED\nTest suite \u0027PS reliability tests (TFM_PS_TEST_3XXX)\u0027 has  PASSED\nTest suite \u0027PSA internal trusted storage S interface tests (TFM_ITS_TEST_2XXX)\u0027 has  FAILED\nTest suite \u0027ITS reliability tests (TFM_ITS_TEST_3XXX)\u0027 has  PASSED\nTest suite \u0027Crypto secure interface tests (TFM_CRYPTO_TEST_5XXX)\u0027 has  FAILED\nTest suite \u0027Initial Attestation Service secure interface tests(TFM_ATTEST_TEST_1XXX)\u0027 has  FAILED\nTest suite \u0027Platform Service Secure interface tests(TFM_PLATFORM_TEST_1XXX)\u0027 has  PASSED\nTest suite \u0027IPC secure interface test (TFM_IPC_TEST_1XXX)\u0027 has  PASSED\n\n*** End of Secure test suites ***\n\n#### Execute test suites for the Non-secure area ####\nRunning Test Suite PSA protected storage NS interface tests (TFM_PS_TEST_1XXX)...\n...\n\n*** Non-secure test suites summary ***\nTest suite \u0027PSA protected storage NS interface tests (TFM_PS_TEST_1XXX)\u0027 has  PASSED\nTest suite \u0027PSA internal trusted storage NS interface tests (TFM_ITS_TEST_1XXX)\u0027 has  PASSED\nTest suite \u0027Crypto non-secure interface test (TFM_CRYPTO_TEST_6XXX)\u0027 has  PASSED\nTest suite \u0027Platform Service Non-Secure interface tests(TFM_PLATFORM_TEST_2XXX)\u0027 has  PASSED\nTest suite \u0027Initial Attestation Service non-secure interface tests(TFM_ATTEST_TEST_2XXX)\u0027 has  PASSED\nTest suite \u0027QCBOR regression test(TFM_QCBOR_TEST_7XXX)\u0027 has  PASSED\nTest suite \u0027T_COSE regression test(TFM_T_COSE_TEST_8XXX)\u0027 has  PASSED\nTest suite \u0027Core non-secure positive tests (TFM_CORE_TEST_1XXX)\u0027 has  PASSED\nTest suite \u0027IPC non-secure interface test (TFM_IPC_TEST_1XXX)\u0027 has  PASSED\n\n*** End of Non-secure test suites ***",
+      "revId": "18904c8b5f9469cdc48a22190dc29c7d11007b12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
