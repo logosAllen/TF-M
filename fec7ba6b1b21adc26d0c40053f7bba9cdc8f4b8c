@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d4cc69_6bb3f2d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-29T03:30:51Z",
+      "side": 1,
+      "message": "verified：\nbuild command:\ncmake -G\"Unix Makefiles\" -S . -B cmake_build -DTFM_PLATFORM\u003dmps2/an521 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_GNUARM.cmake -DCMAKE_BUILD_TYPE\u003dRelease -DTFM_PSA_API\u003dON -DTEST_PSA_API\u003dCRYPTO ../\n\ntest log:\n************ Crypto Suite Report **********\nTOTAL TESTS     : 61\nTOTAL PASSED    : 44\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 16\nTOTAL SKIPPED   : 1\n******************************************\n",
+      "revId": "fec7ba6b1b21adc26d0c40053f7bba9cdc8f4b8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
