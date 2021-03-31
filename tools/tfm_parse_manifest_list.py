@@ -25,6 +25,8 @@ donotedit_warning = \
 
 OUT_DIR = None # The root directory that files are generated to
 
+existing_pid = set()
+
 class TemplateLoader(BaseLoader):
     """
     Template loader class.
@@ -78,6 +80,11 @@ def process_manifest(manifest_list_files):
 
     print("Start to generate PSA manifests:")
     for manifest_item in manifest_list:
+        # Check if partition ID is duplicated
+        if manifest_item['pid'] in existing_pid:
+            raise Exception("PID No. {pid} has already been used!".format(pid=manifest_item['pid']))
+        existing_pid.add(manifest_item['pid'])
+
         # Replace environment variables in the manifest path
         manifest_path = os.path.expandvars(manifest_item['manifest'])
         file = open(manifest_path)
