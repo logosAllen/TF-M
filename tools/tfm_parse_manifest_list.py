@@ -25,7 +25,7 @@ donotedit_warning = \
 
 OUT_DIR = None # The root directory that files are generated to
 
-existing_pid = set()
+preserved_pid_num = 256
 
 class TemplateLoader(BaseLoader):
     """
@@ -79,7 +79,13 @@ def process_manifest(manifest_list_files):
     memorytemplate = ENV.get_template('secure_fw/partitions/partition_intermedia.template')
 
     print("Start to generate PSA manifests:")
+    existing_pid = set()
+    no_pid_partition = 0
     for manifest_item in manifest_list:
+        # Automatically generate Partition ID if not existing
+        if 'pid' not in manifest_item.keys():
+            manifest_item['pid'] = 256 + preserved_pid_num + no_pid_partition
+            no_pid_partition += 1
         # Check if partition ID is duplicated
         if manifest_item['pid'] in existing_pid:
             raise Exception("PID No. {pid} has already been used!".format(pid=manifest_item['pid']))
