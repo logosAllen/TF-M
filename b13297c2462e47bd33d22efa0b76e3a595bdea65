@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ca6e959_35eab612",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-01T06:19:04Z",
+      "side": 1,
+      "message": "PSA-FF-TEST partitions PID are set to 512~514 manually. Reconsider the range, you can change the PID range according to your implementation..",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "b13297c2462e47bd33d22efa0b76e3a595bdea65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "369e4466_0f3b8982",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 1
