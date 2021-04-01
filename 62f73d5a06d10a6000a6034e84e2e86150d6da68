@@ -16,6 +16,24 @@
       "message": "Is there a definition of \"TF-M base folder\" anywhere? The advantage of the way things are currently is that the name of the directory is spelled-out, so it\u0027s easy to find it.",
       "revId": "62f73d5a06d10a6000a6034e84e2e86150d6da68",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a279e62d_fe785477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000396
+      },
+      "writtenOn": "2021-04-01T01:34:57Z",
+      "side": 1,
+      "message": "I am not sure if there is a definition, but as the name implies, is the folder where the TF-M code resides. Perhaps this is too subjective but I find it better this way.",
+      "parentUuid": "2841ebd5_9436a0a8",
+      "revId": "62f73d5a06d10a6000a6034e84e2e86150d6da68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
