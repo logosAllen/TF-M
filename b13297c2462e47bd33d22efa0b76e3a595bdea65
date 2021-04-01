@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cce7801_85d356b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-01T06:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0872fe0_906f44f9",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "b13297c2462e47bd33d22efa0b76e3a595bdea65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ca6e959_35eab612",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-01T06:19:04Z",
       "side": 1,
       "message": "PSA-FF-TEST partitions PID are set to 512~514 manually. Reconsider the range, you can change the PID range according to your implementation..",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "b13297c2462e47bd33d22efa0b76e3a595bdea65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3c1184_44257e92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-01T06:31:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ca6e959_35eab612",
       "range": {
         "startLine": 13,
         "startChar": 32,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0291530a_b1278964",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-01T06:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "369e4466_0f3b8982",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "b13297c2462e47bd33d22efa0b76e3a595bdea65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51ed58a4_6c3d8590",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-04-01T03:41:50Z",
       "side": 1,
       "message": "If the pid is generated automatically, will duplicated pid still occur?",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "b13297c2462e47bd33d22efa0b76e3a595bdea65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598f09ba_4b683a00",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-01T06:31:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51ed58a4_6c3d8590",
       "range": {
         "startLine": 82,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f6910b_9ffb3e84",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-01T06:31:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6b3fa93_ae13adf8",
+      "range": {
+        "startLine": 87,
+        "startChar": 35,
+        "endLine": 87,
+        "endChar": 58
+      },
+      "revId": "b13297c2462e47bd33d22efa0b76e3a595bdea65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31bdb27b_377ccae5",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-04-01T05:26:26Z",
       "side": 1,
       "message": "The logic is not perfect here. In general we should fill all the assigned pid into the list and then loop again to find unassigned pid. Any way, let\u0027s skip this function this time.\n\nThere are another incoming request soon.",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "b13297c2462e47bd33d22efa0b76e3a595bdea65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02bbc6a4_ecb29fb6",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-01T06:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31bdb27b_377ccae5",
       "range": {
         "startLine": 89,
         "startChar": 10,
