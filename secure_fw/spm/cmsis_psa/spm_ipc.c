@@ -853,57 +853,62 @@ uint32_t tfm_spm_init(void)
     return p_ns_entry_thread->arch_ctx.lr;
 }
 
-void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
+void tfm_update_isolation_boundary(struct partition_t *partition)
 {
 #if TFM_LVL != 1
-    struct partition_t *p_next_partition;
     uint32_t is_privileged;
 #endif
-    struct tfm_core_thread_t *pth_next = tfm_core_thrd_get_next();
-    struct tfm_core_thread_t *pth_curr = tfm_core_thrd_get_curr();
 #if defined(TFM_FIH_PROFILE_ON) && (TFM_LVL == 3)
     fih_int fih_rc = FIH_FAILURE;
 #endif
 
-    if (pth_next != NULL && pth_curr != pth_next) {
 #if TFM_LVL != 1
+    if (partition->p_static->flags & SPM_PART_FLAG_PSA_ROT) {
+        is_privileged = TFM_PARTITION_PRIVILEGED_MODE;
+    } else {
+        is_privileged = TFM_PARTITION_UNPRIVILEGED_MODE;
+    }
+
+    tfm_spm_partition_change_privilege(is_privileged);
+#if TFM_LVL == 3
+    /*
+        * FIXME: To implement isolations among partitions in isolation level 3,
+        * each partition needs to run in unprivileged mode. Currently some
+        * PRoTs cannot work in unprivileged mode, make them privileged now.
+        */
+    if (is_privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
+        /* FIXME: only MPU-based implementations are supported currently */
+#ifdef TFM_FIH_PROFILE_ON
+        FIH_CALL(tfm_hal_mpu_update_partition_boundary, fih_rc,
+                    partition->p_static->mems.start,
+                    partition->p_static->mems.limit);
+        if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
+            tfm_core_panic();
+        }
+#else /* TFM_FIH_PROFILE_ON */
+        if (tfm_hal_mpu_update_partition_boundary(
+                                    partition->p_static->mems.start,
+                                    partition->p_static->mems.limit)
+                                                        != TFM_HAL_SUCCESS) {
+            tfm_core_panic();
+        }
+#endif /* TFM_FIH_PROFILE_ON */
+    }
+#endif /* TFM_LVL == 3 */
+#endif /* TFM_LVL != 1 */
+}
+
+void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
+{
+    struct partition_t *p_next_partition;
+    struct tfm_core_thread_t *pth_next = tfm_core_thrd_get_next();
+    struct tfm_core_thread_t *pth_curr = tfm_core_thrd_get_curr();
+
+    if (pth_next != NULL && pth_curr != pth_next) {
         p_next_partition = TFM_GET_CONTAINER_PTR(pth_next,
                                                  struct partition_t,
                                                  sp_thread);
-
-        if (p_next_partition->p_static->flags & SPM_PART_FLAG_PSA_ROT) {
-            is_privileged = TFM_PARTITION_PRIVILEGED_MODE;
-        } else {
-            is_privileged = TFM_PARTITION_UNPRIVILEGED_MODE;
-        }
-
-        tfm_spm_partition_change_privilege(is_privileged);
-#if TFM_LVL == 3
-        /*
-         * FIXME: To implement isolations among partitions in isolation level 3,
-         * each partition needs to run in unprivileged mode. Currently some
-         * PRoTs cannot work in unprivileged mode, make them privileged now.
-         */
-        if (is_privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
-            /* FIXME: only MPU-based implementations are supported currently */
-#ifdef TFM_FIH_PROFILE_ON
-            FIH_CALL(tfm_hal_mpu_update_partition_boundary, fih_rc,
-                     p_next_partition->p_static->mems.start,
-                     p_next_partition->p_static->mems.limit);
-            if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
-                tfm_core_panic();
-            }
-#else /* TFM_FIH_PROFILE_ON */
-            if (tfm_hal_mpu_update_partition_boundary(
-                                      p_next_partition->p_static->mems.start,
-                                      p_next_partition->p_static->mems.limit)
-                                                           != TFM_HAL_SUCCESS) {
-                tfm_core_panic();
-            }
-#endif /* TFM_FIH_PROFILE_ON */
-        }
-#endif /* TFM_LVL == 3 */
-#endif /* TFM_LVL != 1 */
+        tfm_update_isolation_boundary(p_next_partition);
 
         tfm_core_thrd_switch_context(p_actx, pth_curr, pth_next);
     }
