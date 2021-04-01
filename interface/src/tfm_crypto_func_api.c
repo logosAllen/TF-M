@@ -13,12 +13,12 @@
 #define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
 
 #define API_DISPATCH(sfn_name, sfn_id)                               \
-        tfm_ns_interface_dispatch((veneer_fn)tfm_##sfn_name##_veneer,\
+        tfm_ns_interface_dispatch((veneer_fn)sfn_name##_veneer,      \
         (uint32_t)in_vec, ARRAY_SIZE(in_vec),                        \
         (uint32_t)out_vec, ARRAY_SIZE(out_vec))
 
 #define API_DISPATCH_NO_OUTVEC(sfn_name, sfn_id)                     \
-        tfm_ns_interface_dispatch((veneer_fn)tfm_##sfn_name##_veneer,\
+        tfm_ns_interface_dispatch((veneer_fn)sfn_name##_veneer,      \
         (uint32_t)in_vec, ARRAY_SIZE(in_vec),                        \
         (uint32_t)NULL, 0)
 
