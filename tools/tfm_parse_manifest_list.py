@@ -76,14 +76,27 @@ def process_manifest(manifest_list_files):
     manifesttemplate = ENV.get_template('secure_fw/partitions/manifestfilename.template')
     memorytemplate = ENV.get_template('secure_fw/partitions/partition_intermedia.template')
 
-    print("Start to generate PSA manifests:")
     existing_pid = set()
-    for manifest_item in manifest_list:
+    no_pid_manifest_idx = []
+    for i, manifest_item in enumerate(manifest_list):
+        # Check if partition ID is manually set
+        if 'pid' not in manifest_item.keys():
+            no_pid_manifest_idx.append(i)
+            continue
         # Check if partition ID is duplicated
         if manifest_item['pid'] in existing_pid:
             raise Exception("PID No. {pid} has already been used!".format(pid=manifest_item['pid']))
         existing_pid.add(manifest_item['pid'])
+    # Automatically generate PID for partitions without PID
+    start_pid = 256
+    for idx in no_pid_manifest_idx:
+        while start_pid in existing_pid:
+            start_pid += 1
+        manifest_list[idx]['pid'] = start_pid
+        existing_pid.add(start_pid)
 
+    print("Start to generate PSA manifests:")
+    for manifest_item in manifest_list:
         # Replace environment variables in the manifest path
         manifest_path = os.path.expandvars(manifest_item['manifest'])
         file = open(manifest_path)
