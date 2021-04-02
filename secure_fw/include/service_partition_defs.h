@@ -67,7 +67,7 @@
     (((flag) >> SERVICE_VERSION_POLICY_OFF) & SERVICE_VERSION_POLICY_MASK)
 
 /* Length of extendable variables in partition static type */
-#define STATIC_INFO_EXT_LENGTH                  0
+#define STATIC_INFO_EXT_LENGTH                  2
 #define STATIC_INFSZ_BYTES(ps)                                      \
     (sizeof(*(ps)) + STATIC_INFO_EXT_LENGTH * sizeof(uintptr_t) +   \
      (ps->ndeps) * sizeof(uint32_t) +                               \
