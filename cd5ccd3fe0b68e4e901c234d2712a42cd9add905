@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2c543d_8d4fd887",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-04-06T09:14:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c83ce6f_44f2fde3",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf77a28a_47d142a9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-06T06:21:45Z",
       "side": 1,
       "message": "This should be defined in partition manifest.\nPlease remove it.",
+      "range": {
+        "startLine": 927,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 1
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73d18d8_92db6373",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-04-06T09:14:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf77a28a_47d142a9",
       "range": {
         "startLine": 927,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc4cfe7_dce566de",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-04-06T09:14:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "465ca5b6_d63b8eb3",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "493d7e02_59e55afb",
@@ -83,6 +155,24 @@
       "writtenOn": "2021-04-06T06:21:45Z",
       "side": 1,
       "message": "The whole logic in this block can be refined as:\nif (ff_version is 1.1 and handling is FLIH)\n    xxx_flih();\nelse\n    tfm_set_irq_signal",
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c62216e_303f2ea0",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-04-06T09:14:11Z",
+      "side": 1,
+      "message": "Nice.",
+      "parentUuid": "493d7e02_59e55afb",
       "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -133,6 +223,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0a56b4_cd9d966d",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-04-06T09:14:11Z",
+      "side": 1,
+      "message": "\"signal\" attribute is replaced by \"name\", not \"source\".",
+      "parentUuid": "0be7258c_77c3e7f1",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 72
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d504011_c66fd709",
@@ -146,6 +260,30 @@
       "writtenOn": "2021-04-06T06:37:26Z",
       "side": 1,
       "message": "Let\u0027s use \"tfm_flih_entry({{partition.manifest.name}}, {{handler.signal}}, {{handler.source}}, {{handler.name|lower}}_flih);\" for the time being.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8c2c5a_471f43e8",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-04-06T09:14:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7d504011_c66fd709",
       "range": {
         "startLine": 87,
         "startChar": 4,
