@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3a99b2_5b29fa82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-04-06T09:54:01Z",
+      "side": 1,
+      "message": "Built tests with:\n\n```\ncmake -DTFM_PLATFORM\u003dlairdconnectivity/bl5340_dvk_cpuapp -GNinja -DTFM_TOOLCHAIN_FILE\u003d../toolchain_GNUARM.cmake -DTEST_S\u003don -DTEST_NS\u003don -DCMAKE_BUILD_TYPE\u003ddebug -DPS_TEST_NV_COUNTERS\u003don ..\n```",
+      "revId": "9fefd906a687d1f3a8981feeef1719a92299eb0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
