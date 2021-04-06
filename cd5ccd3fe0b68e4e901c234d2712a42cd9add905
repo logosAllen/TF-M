@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c83ce6f_44f2fde3",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-06T06:21:45Z",
+      "side": 1,
+      "message": "This should be defined in service.h",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf77a28a_47d142a9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-06T06:21:45Z",
+      "side": 1,
+      "message": "This should be defined in partition manifest.\nPlease remove it.",
+      "range": {
+        "startLine": 927,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 1
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465ca5b6_d63b8eb3",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-06T06:21:45Z",
+      "side": 1,
+      "message": "Please rename this to \"irq\" in this patch as well.\nThe word \"handler\" in this context is really confusing.",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493d7e02_59e55afb",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-06T06:21:45Z",
+      "side": 1,
+      "message": "The whole logic in this block can be refined as:\nif (ff_version is 1.1 and handling is FLIH)\n    xxx_flih();\nelse\n    tfm_set_irq_signal",
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7689bd_29286b73",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-06T06:21:45Z",
+      "side": 1,
+      "message": "This check is duplicated with line 77",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be7258c_77c3e7f1",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-06T06:21:45Z",
+      "side": 1,
+      "message": "This should be moved above.\nBecause in 1.1, the \"source\" attribute is replaced by \"name\".\nSo for 1.1 partitions, there is no \"handler.source\" and the script goes to line 90 directly.",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 72
+      },
+      "revId": "cd5ccd3fe0b68e4e901c234d2712a42cd9add905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
