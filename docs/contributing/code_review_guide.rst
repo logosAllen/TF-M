@@ -13,7 +13,7 @@ List of the guidelines
 **********************
 The prerequisites before going to the review stage:
 
-- Read the :doc:`Contributing Guidelines </docs/contributing/contributing>`
+- Read the :doc:`Contributing Process </docs/contributing/contributing_process>`
   to know basic concepts.
 - Read the :doc:`Source Structure </docs/design_documents/source_structure>`
   for structure related reference.
