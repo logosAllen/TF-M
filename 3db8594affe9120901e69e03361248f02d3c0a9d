@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655ec3ee_728f71b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-07T03:50:52Z",
+      "side": 1,
+      "message": "Is there any reference for this limitation? Can it be added as a comment in the code?",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "3db8594affe9120901e69e03361248f02d3c0a9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d7c0a8_5d9dc38b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/mbedtls_api/mbedtls_hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-07T03:50:52Z",
+      "side": 1,
+      "message": "The coding style doesn\u0027t align with the existing ones.\nThere are multiple styles in this file. Please just pick one and at least keep the same style for \"(\" and \")\" :)",
+      "range": {
+        "startLine": 209,
+        "startChar": 10,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "3db8594affe9120901e69e03361248f02d3c0a9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
