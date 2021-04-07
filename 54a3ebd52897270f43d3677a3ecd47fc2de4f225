@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07454b85_a9f07388",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "diphda?",
+      "range": {
+        "startLine": 13,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab25fae9_b08fbf8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "Hi Mark,\n\nI think we need to think over about the folder name. mps2 and mps3 are both arm platforms, so maybe it is not probably suitable to give the arm folder to diphda?",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37aba643_e3a96eb9",
+        "filename": "lib/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "it is a private repository. when your mcuboot patch is merged, do we still need to get code from this private repository?",
+      "range": {
+        "startLine": 24,
+        "startChar": 23,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "965403b9_56cbb91e",
+        "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "http://www.apache.org/licenses/LICENSE-2.0",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2492b9_59833694",
+        "filename": "platform/ext/target/arm/diphda/Device/Source/gcc/startup_diphda_s.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "http://www.apache.org/licenses/LICENSE-2.0",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818202f9_60af9173",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/firewall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "remove extra line",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd8a94f_8c4692a1",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/firewall.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "remove extra line",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb9ea1c_b612fe18",
+        "filename": "platform/ext/target/arm/diphda/bl1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "remove the extra space",
+      "range": {
+        "startLine": 45,
+        "startChar": 94,
+        "endLine": 45,
+        "endChar": 95
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f56b043_049a2fbe",
+        "filename": "platform/ext/target/arm/diphda/bl2_flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 67,
+        "startChar": 33,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86767ed5_37fdc266",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-07T02:54:52Z",
+      "side": 1,
+      "message": "this description is not suitable for your situation.",
+      "range": {
+        "startLine": 13,
+        "startChar": 67,
+        "endLine": 13,
+        "endChar": 139
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
