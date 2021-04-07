@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6df079d_10777ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-07T11:08:56Z",
+      "side": 1,
+      "message": "I think the plan is at some point to move the other arm platforms into the arm/ directory. Not sure when we\u0027re going to do that though.",
+      "parentUuid": "ab25fae9_b08fbf8a",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37aba643_e3a96eb9",
         "filename": "lib/ext/mcuboot/CMakeLists.txt",
         "patchSetId": 1
@@ -54,6 +72,30 @@
       "writtenOn": "2021-04-07T02:54:52Z",
       "side": 1,
       "message": "it is a private repository. when your mcuboot patch is merged, do we still need to get code from this private repository?",
+      "range": {
+        "startLine": 24,
+        "startChar": 23,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8284380_c2a501d3",
+        "filename": "lib/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-07T11:08:56Z",
+      "side": 1,
+      "message": "Yeah, this shouldn\u0027t be changed, and we should instead merge the PR into the main mcuboot repo, and then update the mcuboot version in cmake to point to a version where the PR has been merged",
+      "parentUuid": "37aba643_e3a96eb9",
       "range": {
         "startLine": 24,
         "startChar": 23,
@@ -203,6 +245,30 @@
       "writtenOn": "2021-04-07T02:54:52Z",
       "side": 1,
       "message": "this description is not suitable for your situation.",
+      "range": {
+        "startLine": 13,
+        "startChar": 67,
+        "endLine": 13,
+        "endChar": 139
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c507220_5b6c2f3f",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-07T11:08:56Z",
+      "side": 1,
+      "message": "Hmm, yes this might need updating globally now. Something like\n\n\"Number of images used in mcuboot. Generally either 1 for combined S/NS image, or 2 for separate images. Can be higher if other images must be loaded by mcuboot (e.g. for other system processors)\"",
+      "parentUuid": "86767ed5_37fdc266",
       "range": {
         "startLine": 13,
         "startChar": 67,
