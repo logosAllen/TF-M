@@ -7,10 +7,11 @@ Supported Platforms
 
     /platform/readme
     readme
+    /platform/ext/platform_supported.rst
     /platform/ext/platform_deprecation.rst
 
 .. toctree::
-    :maxdepth: 4
+    :maxdepth: 1
     :caption: arm
     :glob:
 
@@ -19,35 +20,35 @@ Supported Platforms
     otp_provisioning.rst
 
 .. toctree::
-    :maxdepth: 4
+    :maxdepth: 1
     :caption: NXP
     :glob:
 
     target/nxp/**
 
 .. toctree::
-    :maxdepth: 4
+    :maxdepth: 1
     :caption: Cypress
     :glob:
 
     target/cypress/**
 
 .. toctree::
-    :maxdepth: 4
+    :maxdepth: 1
     :caption: STM
     :glob:
 
     target/stm/**
 
 .. toctree::
-    :maxdepth: 4
+    :maxdepth: 1
     :caption: Nordic
     :glob:
 
     target/nordic_nrf/**
 
 .. toctree::
-    :maxdepth: 4
+    :maxdepth: 1
     :caption: Nuvoton
     :glob:
 
