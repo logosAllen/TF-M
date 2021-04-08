@@ -72,6 +72,10 @@ void tfm_plat_test_secure_timer_stop(void)
     cmsdk_timer_clear_interrupt(&CMSDK_TIMER0_DEV_S);
 }
 
+void tfm_plat_test_secure_timer_clear_intr(void) {
+    cmsdk_timer_clear_interrupt(&CMSDK_TIMER0_DEV_S);
+}
+
 void tfm_plat_test_non_secure_timer_start(void)
 {
     if (!cmsdk_timer_is_initialized(&CMSDK_TIMER1_DEV_NS)) {
