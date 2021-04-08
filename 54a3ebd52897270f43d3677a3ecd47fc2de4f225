@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cc1608e_745b94cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T02:24:39Z",
+      "side": 1,
+      "message": "Will this note be removed when this patch is merged?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07454b85_a9f07388",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -55,6 +78,46 @@
       "side": 1,
       "message": "I think the plan is at some point to move the other arm platforms into the arm/ directory. Not sure when we\u0027re going to do that though.",
       "parentUuid": "ab25fae9_b08fbf8a",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf82897_befcae5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T02:24:39Z",
+      "side": 1,
+      "message": "Put CR-1 to hold merge for a while as this patch depends on an external repo update.\n\nSome generic comments:\n- Do you mind adding a note at the commit message title to indicate that this patch cannot be merge now?\n- Probably all arm platforms will be collected under a specific folder later, as other partners do. It is not fully decided yet. So please sill put diphda under platform.\n- Is there a better place to hold BL1 code? It is fine to me to place anything related to platform under the platform folder. I\u0027m just wondering if it is better to hold TF-M related only code in TF-M platform folder. Is it possible to move BL1 code to MCUBoot as diphda specific implementation?",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6852f10_4ad2e30c",
+        "filename": "lib/ext/cryptocell-312-runtime/shared/hw/include/arm/diphda/dx_reg_base_host.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T02:24:39Z",
+      "side": 1,
+      "message": "nit: can we align those values?",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 30
+      },
       "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -274,6 +337,87 @@
         "startChar": 67,
         "endLine": 13,
         "endChar": 139
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b750b62d_a2f58f06",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T02:24:39Z",
+      "side": 1,
+      "message": "Does TF-M support MCUBOOT_IMAGE_NUMBER \u003e 3? Will any corner case occur?",
+      "parentUuid": "6c507220_5b6c2f3f",
+      "range": {
+        "startLine": 13,
+        "startChar": 67,
+        "endLine": 13,
+        "endChar": 139
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176c0586_0a72ffcf",
+        "filename": "platform/ext/target/arm/diphda/services/src/tfm_platform_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T02:24:39Z",
+      "side": 1,
+      "message": "Additional blank line",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65296739_7221bcdf",
+        "filename": "platform/ext/target/arm/diphda/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T02:24:39Z",
+      "side": 1,
+      "message": "Extra blank line",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4acca7ab_2251d045",
+        "filename": "platform/ext/target/arm/diphda/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T02:24:39Z",
+      "side": 1,
+      "message": "How to guarantee the physical isolation between NS and S?\nIf NS and S are physically isolated without any configuration required, does it mean that diphda only support isolation level 1 so far? If so, I\u0027m wondering if a configuration check of isolation level is required during build.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
       },
       "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
