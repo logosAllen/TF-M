@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e0d1bc1_12774459",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/mbedtls_api/mbedtls_hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-08T08:05:27Z",
+      "side": 1,
+      "message": "For software crypto, you\u0027d need somewhere to have a buffer capable of holding all the data, so it might make sense to have a smaller chunk size to limit the size of the buffer\n\nThere are two possibilities in the hardware - one is that there is some internal hardware memory that limits it. The other is that there is there is some limit on the DMA transaction that is used to feed the data into the cc312",
+      "parentUuid": "7c4ffa68_aa77d7b7",
+      "range": {
+        "startLine": 204,
+        "startChar": 56,
+        "endLine": 204,
+        "endChar": 75
+      },
+      "revId": "3db8594affe9120901e69e03361248f02d3c0a9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6d7c0a8_5d9dc38b",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/mbedtls_api/mbedtls_hash_common.c",
         "patchSetId": 1
