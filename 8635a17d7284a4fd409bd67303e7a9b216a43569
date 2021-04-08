@@ -16,6 +16,442 @@
       "message": "It\u0027s difficult to see which code added here is being copied in from openamp and which is new code, which in turn makes this difficult to review. For long-term maintenance, it\u0027s important to know the relationship to the other project so that we can ensure that we apply any fixes that are needed. Ideally, we\u0027d pull openamp from github as part of the build and apply any patches needed...",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b460280_d40c7289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "Does SE openAMP part need to export any header file to NS side, such as the message structure?\nThose shall be installed in diphda CMakeLists.txt.\n\nI barely know nothing about openAMP so I didn\u0027t check the implementation details carefully. Do you think it can help developer understand the diphda port better if some block diagram can be added to describe the stack of the inter-core communication?",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8365b67_9b256e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "I guess it\u0027s OK here.\nPlease correct me if I miss anything. I think this patch doesn\u0027t copy or change any opneAMP code. It just call the standard APIs exported by openAMP. During building, it \"clones\" openAMP repo (and another one?) and build openAMP and TF-M together. It looks the same as TF-M co-build with tf-m-tests or mcuboot.",
+      "parentUuid": "84f831be_52351881",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96979aa7_6f2a41bd",
+        "filename": "platform/ext/target/arm/diphda/Device/Config/device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "nit: Can I suggest to extend the macro name a bit?\nMHU1_SEH and MHU1_HSE looks very similar and may confuse reader/developers sometimes. What about MHU1_SE_TO_HOST and MHU1_HOST_TO_SE?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cdd3332_5c2cc6d2",
+        "filename": "platform/ext/target/arm/diphda/openamp/BuildLibmetal.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "Can this copyright be added under the Linaro one and skip the duplicated license line below?",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 6,
+        "endChar": 55
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8434557a_309dd690",
+        "filename": "platform/ext/target/arm/diphda/openamp/BuildLibmetal.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "tab",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce5eb69_f58d29f3",
+        "filename": "platform/ext/target/arm/diphda/openamp/BuildOpenAMP.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 60
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc7459d1_d1d2b642",
+        "filename": "platform/ext/target/arm/diphda/openamp/BuildOpenAMP.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "tab",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd11d40_aaf4fd1d",
+        "filename": "platform/ext/target/arm/diphda/openamp/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "trailing",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c576ddc_b38f395b",
+        "filename": "platform/ext/target/arm/diphda/openamp/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "Are those two lines necessary if line 21 and line 24 specify the dependency?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbdaa61c_5c7dcd55",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "(void)",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96f239d_62b0c3c1",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "(void)",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f0cfd3_1ea9fe8e",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d5e872_99dd0097",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "Is \"\u0026\u003d\" better here?\nSorry I don\u0027t know anything about the details in SCB. Just think \"AND\" a mask can be more generic. Please ignore me if \"\u003d\" does be required.",
+      "range": {
+        "startLine": 50,
+        "startChar": 18,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6080fe_5b7e1349",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_openamp_lib.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "over 80 chars.",
+      "range": {
+        "startLine": 86,
+        "startChar": 80,
+        "endLine": 86,
+        "endChar": 83
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4b7ae1_5ebcf2e6",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "extra blank line",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f32868_61feee8d",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "Can we adjust those lines to remove this duplicated license line?",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b482b0_eae20fa9",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a298528c_32a5bb05",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "Can be removed?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10511a0a_435bf9c1",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "Remove the space",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060bca12_47ee47e3",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "Please add a blank line.",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56777ba1_41bb6fbc",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-08T03:22:36Z",
+      "side": 1,
+      "message": "Remove the space",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
