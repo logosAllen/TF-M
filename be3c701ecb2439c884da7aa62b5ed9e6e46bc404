@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38db93e_ccfc8e4a",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-04-08T09:56:40Z",
+      "side": 1,
+      "message": "If the irq number \u003e 1, the irq macro definition and the function declaration will be mixed.",
+      "parentUuid": "294f2d4d_aff81de7",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "be3c701ecb2439c884da7aa62b5ed9e6e46bc404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ca8674d_9e8f5e8f",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73e3ac4_99b22268",
+        "filename": "secure_fw/spm/cmsis_func/tfm_secure_irq_handlers.inc.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-04-08T09:56:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ca8674d_9e8f5e8f",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "be3c701ecb2439c884da7aa62b5ed9e6e46bc404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e54aecf_7211ba69",
@@ -60,6 +108,24 @@
       "writtenOn": "2021-04-08T09:24:57Z",
       "side": 1,
       "message": "Missing the {{irq_data.signal}}",
+      "revId": "be3c701ecb2439c884da7aa62b5ed9e6e46bc404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83617646_b0733f27",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-04-08T09:56:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e54aecf_7211ba69",
       "revId": "be3c701ecb2439c884da7aa62b5ed9e6e46bc404",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
