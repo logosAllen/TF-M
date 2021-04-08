@@ -53,6 +53,59 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acc993c_46104379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-08T08:52:24Z",
+      "side": 1,
+      "message": "I have addressed two comments which asked for clarification. Remaining comments I will address soon. \n\nIn short time, I will also provide block diagram to better understand the implementation.",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4609e0e1_4a6e28a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-08T08:52:24Z",
+      "side": 1,
+      "message": "What David mentioned above is correct. This patch is about how Diphda/TF-M establishes communication with the non-secure side using OpenAMP. Patch only uses APIs exposed by the OpenAMP and Libmetal. Both, i.e. OpenAMP and Libmetal are added as cmake external project during build.",
+      "parentUuid": "e8365b67_9b256e0b",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188c99b1_d8ed9dfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-08T08:52:24Z",
+      "side": 1,
+      "message": "The header file shared with the non-secure side is the following:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/9515/1/platform/ext/target/arm/diphda/openamp/tfm_openamp_lib.h\n\nIt defines message structure for communication between non-secure and TF-M and vice versa.\n\n\nI will soon provide block diagram for the implementation.",
+      "parentUuid": "6b460280_d40c7289",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96979aa7_6f2a41bd",
