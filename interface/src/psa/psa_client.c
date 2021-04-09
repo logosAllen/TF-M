@@ -35,8 +35,7 @@ psa_handle_t psa_connect(uint32_t sid, uint32_t version)
 }
 
 __attribute__((naked))
-static psa_status_t psa_call_param_pack(psa_handle_t handle,
-                                   struct tfm_control_parameter_t *ctrl_param,
+static psa_status_t psa_call_param_pack(psa_handle_t handle, uint32_t ctrl_param,
                                    const psa_invec *in_vec, psa_outvec *out_vec)
 {
     __ASM volatile("SVC %0           \n"
@@ -51,12 +50,9 @@ psa_status_t psa_call(psa_handle_t handle,
                       psa_outvec *out_vec,
                       size_t out_len)
 {
-    struct tfm_control_parameter_t ctrl_param;
-    ctrl_param.type = type;
-    ctrl_param.in_len = in_len;
-    ctrl_param.out_len = out_len;
+    uint32_t ctrl_param = CTRL_PARAM(type, in_len, out_len);
 
-    return psa_call_param_pack(handle, &ctrl_param, in_vec, out_vec);
+    return psa_call_param_pack(handle, ctrl_param, in_vec, out_vec);
 }
 
 __attribute__((naked))
