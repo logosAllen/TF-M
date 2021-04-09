@@ -20,6 +20,7 @@
 #include "ffm/spm_error_base.h"
 #include "tfm_rpc.h"
 #include "tfm_spm_hal.h"
+#include "tfm_psa_call_param.h"
 
 /*********************** SPM functions for PSA Client APIs *******************/
 
@@ -68,7 +69,7 @@ psa_status_t tfm_spm_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
     struct partition_t *partition = NULL;
     uint32_t privileged;
     int32_t type;
-    struct tfm_control_parameter_t ctrl_param;
+    union control_param_t ctrl_param;
 
     TFM_CORE_ASSERT(args != NULL);
     handle = (psa_handle_t)args[0];
@@ -80,21 +81,10 @@ psa_status_t tfm_spm_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
     privileged = tfm_spm_partition_get_privileged_mode(
         partition->p_static->flags);
 
-    /*
-     * Read parameters from the arguments. It is a PROGRAMMER ERROR if the
-     * memory reference for buffer is invalid or not readable.
-     */
-    if (tfm_memory_check((const void *)args[1],
-        sizeof(struct tfm_control_parameter_t), ns_caller,
-        TFM_MEMORY_ACCESS_RW, privileged) != SPM_SUCCESS) {
-        TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
-    }
-
-    spm_memcpy(&ctrl_param, (const void *)args[1], sizeof(ctrl_param));
-
-    type = ctrl_param.type;
-    in_num = ctrl_param.in_len;
-    out_num = ctrl_param.out_len;
+    ctrl_param.param_u32 = args[1];
+    type = (int32_t)ctrl_param.param_composited.type;
+    in_num = (size_t)ctrl_param.param_composited.in_len;
+    out_num = (size_t)ctrl_param.param_composited.out_len;
     inptr = (psa_invec *)args[2];
     outptr = (psa_outvec *)args[3];
 
