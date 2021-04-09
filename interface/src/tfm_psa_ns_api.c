@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,6 +8,7 @@
 #include "psa/client.h"
 #include "tfm_ns_interface.h"
 #include "tfm_api.h"
+#include "tfm_psa_call_param.h"
 
 /**** API functions ****/
 
@@ -51,19 +52,26 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type,
      * TFM secure API
      */
 
-    /* Due to v8M restrictions, TF-M NS API needs to add another layer of
-     * serialization in order for NS to pass arguments to S
+    union control_param_t ctrl_param;
+
+    /*
+     * Leave the total vectors number checking to SPM
+     * as there is no default preprocessors for this in client headers.
      */
-    const struct tfm_control_parameter_t ctrl_param = {
-        .type = type,
-        .in_len = in_len,
-        .out_len = out_len,
-    };
+    if (type > INT16_MAX ||
+        in_len > PSA_MAX_IOVEC ||
+        out_len > PSA_MAX_IOVEC) {
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+
+    ctrl_param.param_composited.type = (int16_t)type;
+    ctrl_param.param_composited.in_len = (uint8_t)in_len;
+    ctrl_param.param_composited.out_len = (uint8_t)out_len;
 
     return tfm_ns_interface_dispatch(
                                 (veneer_fn)tfm_psa_call_veneer,
                                 (uint32_t)handle,
-                                (uint32_t)&ctrl_param,
+                                ctrl_param.param_u32,
                                 (uint32_t)in_vec,
                                 (uint32_t)out_vec);
 }
