@@ -1,7 +1,7 @@
 #! /usr/bin/env python3
 #
 # -----------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -11,18 +11,34 @@ import re
 import os
 import sys
 import click
-
-# Add the cwd to the path so that if there is a version of imgtool in there then
-# it gets used over the system imgtool. Used so that imgtool from upstream
-# mcuboot is preferred over system imgtool
-cwd = os.getcwd()
-sys.path = [cwd] + sys.path
-import imgtool
-import imgtool.main
+import getopt
 
 parser_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../'))
 sys.path.append(parser_path)
 import macro_parser
+
+try:
+    opts, args = getopt.getopt(sys.argv[1:],
+                               'i:-R:x:E:e:M:l:H:d:s:v:k:',
+                               ['imgtool-path=', 'erased-val=',
+                                'hex-addr=', 'save-enctlv', 'encrypt=',
+                                'endian==', 'overwrite-only', 'max-sectors=',
+                                'confirm', 'pad', 'layout=',
+                                'pad-header', 'header-size=',
+                                'dependencies=', 'security-counter',
+                                'version=','align=', 'public-key-format=',
+                                'key='])
+except getopt.GetoptError as err:
+    print(err)
+
+for name, value in opts:
+    if name in ['-i', '--imgtool-path']:
+        # Add the imgtool package path to the sys.path so that imgtool from local
+        # mcuboot is preferred over system imgtool.
+        sys.path = [value] + sys.path
+
+import imgtool
+import imgtool.main
 
 sign_bin_size_re = re.compile(r"^\s*RE_SIGN_BIN_SIZE\s*=\s*(.*)")
 load_addr_re = re.compile(r"^\s*RE_IMAGE_LOAD_ADDRESS\s*=\s*(.*)")
@@ -35,6 +51,7 @@ os.environ['LANG'] = 'C.UTF-8'
 
 @click.argument('outfile')
 @click.argument('infile')
+@click.option('-i', '--imgtool-path', help='The path of imgtool package.')
 @click.option('-R', '--erased-val', type=click.Choice(['0', '0xff']),
               required=False, help='The value that is read back from erased '
                                    'flash.')
@@ -87,7 +104,7 @@ os.environ['LANG'] = 'C.UTF-8'
 def wrap(key, align, version, header_size, pad_header, layout, pad, confirm,
          max_sectors, overwrite_only, endian, encrypt, infile, outfile,
          dependencies, hex_addr, erased_val, save_enctlv, public_key_format,
-         security_counter):
+         security_counter, imgtool_path):
 
     slot_size = macro_parser.evaluate_macro(layout, sign_bin_size_re, 0, 1)
     load_addr = macro_parser.evaluate_macro(layout, load_addr_re, 0, 1)

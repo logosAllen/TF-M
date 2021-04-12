@@ -116,6 +116,7 @@ add_custom_command(OUTPUT tfm_s_signed.bin
 
     #Sign secure binary image with provided secret key
     COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/wrapper/wrapper.py
+        --imgtool-path ${MCUBOOT_PATH}/scripts
         -v ${MCUBOOT_IMAGE_VERSION_S}
         --layout $<TARGET_OBJECTS:signing_layout_s>
         -k ${MCUBOOT_KEY_S}
@@ -164,6 +165,7 @@ if(NS)
 
         #Sign non-secure binary image with provided secret key
         COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/wrapper/wrapper.py
+            --imgtool-path ${MCUBOOT_PATH}/scripts
             -v ${MCUBOOT_IMAGE_VERSION_NS}
             --layout $<TARGET_OBJECTS:signing_layout_ns>
             -k ${MCUBOOT_KEY_NS}
@@ -212,6 +214,7 @@ if(NS)
         # In such a configuration there is a subsystem with higher privileges controlling the
         # the boot process and current implementation requires to use the non-secure key here.
         COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/wrapper/wrapper.py
+            --imgtool-path ${MCUBOOT_PATH}/scripts
             -v ${MCUBOOT_IMAGE_VERSION_S}
             --layout $<TARGET_OBJECTS:signing_layout_s>
             -k $<IF:$<BOOL:${FORWARD_PROT_MSG}>,${MCUBOOT_KEY_NS},${MCUBOOT_KEY_S}>
