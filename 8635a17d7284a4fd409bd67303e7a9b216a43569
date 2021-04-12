@@ -144,6 +144,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39a12738_0c177a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "I have the block diagram and SQL diagram ready but not sure how to share. Any idea? Shall I mail them directly?",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96979aa7_6f2a41bd",
         "filename": "platform/ext/target/arm/diphda/Device/Config/device_cfg.h",
         "patchSetId": 1
@@ -155,6 +172,30 @@
       "writtenOn": "2021-04-08T03:22:36Z",
       "side": 1,
       "message": "nit: Can I suggest to extend the macro name a bit?\nMHU1_SEH and MHU1_HSE looks very similar and may confuse reader/developers sometimes. What about MHU1_SE_TO_HOST and MHU1_HOST_TO_SE?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855a4e42_f82ba05c",
+        "filename": "platform/ext/target/arm/diphda/Device/Config/device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96979aa7_6f2a41bd",
       "range": {
         "startLine": 27,
         "startChar": 8,
@@ -184,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2da879b_620dfbe7",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/mhu_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "The file is copied and not modified by this patch.",
+      "parentUuid": "2e4b1872_2700a737",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92b571f1_16004b41",
         "filename": "platform/ext/target/arm/diphda/Native_Driver/mhu_v2_x.h",
         "patchSetId": 1
@@ -201,6 +260,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bf48759_cba88045",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/mhu_v2_x.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "The driver here is copied. The patch does not modify the content of the file, that is why the Copyright year was not modified.",
+      "parentUuid": "92b571f1_16004b41",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d76c5ad8_2d927452",
         "filename": "platform/ext/target/arm/diphda/Native_Driver/mhu_v2_x.h",
         "patchSetId": 1
@@ -212,6 +289,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "Typo \"Cleares\" -\u003e \"Clears\" (also at line 221)",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dcb46ab_dd037312",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/mhu_v2_x.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack\n\nSince now I have to modify the file, I will update the Copyright year on the top.",
+      "parentUuid": "d76c5ad8_2d927452",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -241,6 +336,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffedeecf_4c8763f4",
+        "filename": "platform/ext/target/arm/diphda/openamp/BuildLibmetal.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8cdd3332_5c2cc6d2",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 6,
+        "endChar": 55
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8434557a_309dd690",
         "filename": "platform/ext/target/arm/diphda/openamp/BuildLibmetal.cmake",
         "patchSetId": 1
@@ -252,6 +371,24 @@
       "writtenOn": "2021-04-08T03:22:36Z",
       "side": 1,
       "message": "tab",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d77578_f1a86089",
+        "filename": "platform/ext/target/arm/diphda/openamp/BuildLibmetal.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8434557a_309dd690",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -281,6 +418,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a76ba537_c7554613",
+        "filename": "platform/ext/target/arm/diphda/openamp/BuildOpenAMP.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ce5eb69_f58d29f3",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 60
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc7459d1_d1d2b642",
         "filename": "platform/ext/target/arm/diphda/openamp/BuildOpenAMP.cmake",
         "patchSetId": 1
@@ -298,6 +459,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bc92ef2_d37e13b6",
+        "filename": "platform/ext/target/arm/diphda/openamp/BuildOpenAMP.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc7459d1_d1d2b642",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd11d40_aaf4fd1d",
         "filename": "platform/ext/target/arm/diphda/openamp/CMakeLists.txt",
         "patchSetId": 1
@@ -309,6 +488,30 @@
       "writtenOn": "2021-04-08T03:22:36Z",
       "side": 1,
       "message": "trailing",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "805ee5a7_fb78cd09",
+        "filename": "platform/ext/target/arm/diphda/openamp/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2cd11d40_aaf4fd1d",
       "range": {
         "startLine": 14,
         "startChar": 24,
@@ -344,6 +547,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac1198e5_18c5bf9e",
+        "filename": "platform/ext/target/arm/diphda/openamp/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "There is a build dependency. Libmetal and opeanmp install API header files as part of the build which platform_s refers. If I remove above lines, platform_s build before libmetal and openamp and complains about header files not present. I think if it is not the case with header file installation, the target_link_libraries would have been enough.",
+      "parentUuid": "4c576ddc_b38f395b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fec1e416_7af45386",
         "filename": "platform/ext/target/arm/diphda/openamp/CMakeLists.txt",
         "patchSetId": 1
@@ -355,6 +582,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "I wonder if this should be PRIVATE",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1fd916_1cd46e45",
+        "filename": "platform/ext/target/arm/diphda/openamp/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fec1e416_7af45386",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -378,6 +623,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17a223d3_6bbffe4b",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cbdaa61c_5c7dcd55",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d96f239d_62b0c3c1",
         "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
         "patchSetId": 1
@@ -389,6 +652,24 @@
       "writtenOn": "2021-04-08T03:22:36Z",
       "side": 1,
       "message": "(void)",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4ebae2_a5f12cac",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d96f239d_62b0c3c1",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -441,6 +722,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d785612_24aa19fe",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "54d5e872_99dd0097",
+      "range": {
+        "startLine": 50,
+        "startChar": 18,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53fd8d2_49347fe7",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "35f0cfd3_1ea9fe8e",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3db88f41_2784f716",
         "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
         "patchSetId": 1
@@ -452,6 +781,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "Typo \"cotext\"",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4816aafd_287959fd",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3db88f41_2784f716",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -475,6 +822,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8067be7f_36a59c85",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2819715d_c35b27a5",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b1c4ff2_90507484",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_openamp_lib.h",
         "patchSetId": 1
@@ -492,6 +857,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbf9e30b_5f00204f",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_openamp_lib.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b1c4ff2_90507484",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abf1a523_65ab753b",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_openamp_lib.h",
         "patchSetId": 1
@@ -503,6 +886,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "\"free\" -\u003e \"freed\"",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659dd749_812e7526",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_openamp_lib.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "abf1a523_65ab753b",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -532,6 +933,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "577f3bba_82b20d16",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_openamp_lib.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef6080fe_5b7e1349",
+      "range": {
+        "startLine": 86,
+        "startChar": 80,
+        "endLine": 86,
+        "endChar": 83
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7e79f11_bc3f8180",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
         "patchSetId": 1
@@ -543,6 +968,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "Maybe sizeof(msg) rather than sizeof(s_openamp_msg_t) just because then I don\u0027t have to check the type of msg.",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8e2c06_b87774a2",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7e79f11_bc3f8180",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -566,6 +1009,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80af4c9f_4d6dd7fd",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b181fb7b_8791fd4a",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f416ade8_6cd9f6c3",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
         "patchSetId": 1
@@ -577,6 +1038,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "sizeof(*output_buffer)?",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334f593e_ad60d807",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f416ade8_6cd9f6c3",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -600,6 +1079,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03e9e9df_8c36092b",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2219cccd_63e4f9d3",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "357c84cc_314b7415",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
         "patchSetId": 1
@@ -611,6 +1108,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "(void)",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf4c685_efd1cf51",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "357c84cc_314b7415",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -634,6 +1149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9362f6c_d6e6fdd0",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e4b7ae1_5ebcf2e6",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4873e5d5_24b2b92c",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.h",
         "patchSetId": 1
@@ -645,6 +1178,30 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "(void)",
+      "range": {
+        "startLine": 13,
+        "startChar": 41,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4974d371_b970924f",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4873e5d5_24b2b92c",
       "range": {
         "startLine": 13,
         "startChar": 41,
@@ -680,6 +1237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ad38a6a_d085b052",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06f32868_61feee8d",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6b482b0_eae20fa9",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
         "patchSetId": 1
@@ -691,6 +1272,30 @@
       "writtenOn": "2021-04-08T03:22:36Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cc501a_b3aa115a",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6b482b0_eae20fa9",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -720,6 +1325,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2160056e_67b7b42f",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack\n\nI will convert them to static.",
+      "parentUuid": "6c16d9d4_cd1ecf13",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37d70dbe_d50f7bc3",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
         "patchSetId": 1
@@ -731,6 +1354,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "Add \"(void)vdev;\"? (also in the two functions below)",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bf790a_710009fe",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37d70dbe_d50f7bc3",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -754,6 +1395,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "805d2325_b2ee5307",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65ba7162_c2717bc7",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8acdce3_6f4ce579",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
         "patchSetId": 1
@@ -765,6 +1424,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "static?",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc80642_8ca82499",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8acdce3_6f4ce579",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -788,6 +1465,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "005fe8ad_f215248d",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9da5316b_4ee3f787",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e546b90c_17a5aa9b",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
         "patchSetId": 1
@@ -799,6 +1494,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "Seems weird that we ignore the parameter and instead use the global...",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e181af_d1056484",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Here we can use the \u0027ept\u0027 provided by function argument but in some other places we would need to refer to global variable. To be consistent, I used the same global variable every where.",
+      "parentUuid": "e546b90c_17a5aa9b",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -822,6 +1535,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20e63f21_64d3dea3",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface_impl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f646e06f_9e3b1d47",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "641ca6a5_e5af91d0",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
         "patchSetId": 1
@@ -833,6 +1564,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "static?",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b056ea_fd058af6",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "641ca6a5_e5af91d0",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -862,6 +1611,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22194f82_fdbe8104",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a298528c_32a5bb05",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63275fdf_842398d4",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
         "patchSetId": 1
@@ -873,6 +1646,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "Again, I don\u0027t like casting away const...",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02212e70_eb8fef54",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63275fdf_842398d4",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -896,6 +1687,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bd364df_36dc70e4",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a55ce37_23f73696",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3467ee6_7dc6595d",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
         "patchSetId": 1
@@ -907,6 +1716,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "The function name here is wrong",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f041e09c_4bc7748c",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f3467ee6_7dc6595d",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -930,6 +1757,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9846fdec_72bc071f",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "baa15941_7906dc76",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93f4f6df_ff46866b",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
         "patchSetId": 1
@@ -947,6 +1792,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47971f9b_5249ab5c",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93f4f6df_ff46866b",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10511a0a_435bf9c1",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
         "patchSetId": 1
@@ -958,6 +1821,30 @@
       "writtenOn": "2021-04-08T03:22:36Z",
       "side": 1,
       "message": "Remove the space",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726370b6_09abe48a",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10511a0a_435bf9c1",
       "range": {
         "startLine": 110,
         "startChar": 20,
@@ -1010,6 +1897,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3c81fc2_a8f2235b",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "060bca12_47ee47e3",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9a6f95_a899701b",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56777ba1_41bb6fbc",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44b6fab4_454c3d18",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.h",
         "patchSetId": 1
@@ -1021,6 +1950,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "Not sure about the naming here - it doesn\u0027t feel right to have \"TFM HAL\" definitions that are platform-specific...",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffb124a_5e128ffc",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "TFM HAL naming is used to abstract platform specific calls. At least that is what I am aware of when I went through TF-M\u0027s Mailbox implementation. I will double check this and modify the names if this convention is no longer used.",
+      "parentUuid": "44b6fab4_454c3d18",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -1061,6 +2008,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "938843b0_519f9e71",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9f5b7b2_35ed650f",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2368dabe_2710da1a",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.c",
         "patchSetId": 1
@@ -1072,6 +2037,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "Maybe just \"return OPENAMP_SUCCESS;\"?",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5e10b2_35d046d9",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2368dabe_2710da1a",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -1112,6 +2095,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5488c834_4a4c6e1a",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "I understand the problem, will correct it. Thanks.",
+      "parentUuid": "ce0adc6f_8ab38513",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "755b9c57_91dc1767",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.h",
         "patchSetId": 1
@@ -1123,6 +2124,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "\"holded\" -\u003e \"held\"?",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f040df_73435edd",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "755b9c57_91dc1767",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -1146,6 +2165,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0b35350_2fc1d2af",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_shm_openamp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "237b9409_c44fec1d",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dfa4914_836e4538",
         "filename": "platform/ext/target/arm/diphda/partition/region_defs.h",
         "patchSetId": 1
@@ -1157,6 +2194,24 @@
       "writtenOn": "2021-04-08T18:20:55Z",
       "side": 1,
       "message": "Maybe use \"(32 * 1024)\" rather than 0x8000 and a comment?",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd8812f_ac4784d5",
+        "filename": "platform/ext/target/arm/diphda/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-12T14:20:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3dfa4914_836e4538",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
