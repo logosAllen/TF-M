@@ -20,7 +20,7 @@ target_include_directories(tfm_psa_rot_partition_psa_proxy
         ${CMAKE_BINARY_DIR}/generated/secure_fw/partitions/psa_proxy
     PUBLIC
         # Required for spm_ipc.h
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>/../../spm/cmsis_psa
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>/../../spm/system/cmsis_psa
 )
 
 target_sources(tfm_psa_rot_partition_psa_proxy

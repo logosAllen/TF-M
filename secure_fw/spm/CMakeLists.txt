@@ -18,15 +18,15 @@ target_include_directories(tfm_spm
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_CURRENT_SOURCE_DIR}/include
-        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_psa>
-        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_psa/include>
-        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_func>
-        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_func/include>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/system/cmsis_psa>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/system/cmsis_psa/include>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/system/cmsis_func>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/system/cmsis_func/include>
     PRIVATE
         ${CMAKE_SOURCE_DIR}
         ${CMAKE_BINARY_DIR}/generated
-        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_BINARY_DIR}/generated/secure_fw/spm/cmsis_psa>
-        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:${CMAKE_BINARY_DIR}/generated/secure_fw/spm/cmsis_func>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_BINARY_DIR}/generated/secure_fw/spm/system/cmsis_psa>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:${CMAKE_BINARY_DIR}/generated/secure_fw/spm/system/cmsis_func>
 )
 
 target_sources(tfm_spm
@@ -34,35 +34,35 @@ target_sources(tfm_spm
         ffm/tfm_boot_data.c
         ffm/tfm_core_utils.c
         ffm/utilities.c
-        $<$<BOOL:${TFM_EXCEPTION_INFO_DUMP}>:cmsis_psa/exception_info.c>
+        $<$<BOOL:${TFM_EXCEPTION_INFO_DUMP}>:system/cmsis_psa/exception_info.c>
         $<$<NOT:$<STREQUAL:${TFM_SPM_LOG_LEVEL},TFM_SPM_LOG_LEVEL_SILENCE>>:ffm/spm_log.c>
-        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:cmsis_psa/tfm_multi_core.c>
-        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:cmsis_psa/tfm_multi_core_mem_check.c>
-        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:cmsis_psa/tfm_rpc.c>
-        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:cmsis_psa/tfm_spe_mailbox.c>
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:system/cmsis_psa/tfm_multi_core.c>
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:system/cmsis_psa/tfm_multi_core_mem_check.c>
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:system/cmsis_psa/tfm_rpc.c>
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:system/cmsis_psa/tfm_spe_mailbox.c>
         $<$<NOT:$<BOOL:${TFM_PSA_API}>>:ffm/tfm_core_mem_check.c>
-        $<$<BOOL:${TFM_PSA_API}>:cmsis_psa/arch/tfm_arch.c>
-        $<$<BOOL:${TFM_PSA_API}>:cmsis_psa/main.c>
-        $<$<BOOL:${TFM_PSA_API}>:cmsis_psa/spm_ipc.c>
+        $<$<BOOL:${TFM_PSA_API}>:system/cmsis_psa/arch/tfm_arch.c>
+        $<$<BOOL:${TFM_PSA_API}>:system/cmsis_psa/main.c>
+        $<$<BOOL:${TFM_PSA_API}>:system/cmsis_psa/spm_ipc.c>
         $<$<BOOL:${TFM_PSA_API}>:ffm/spm_psa_client_call.c>
         $<$<BOOL:${TFM_PSA_API}>:ffm/psa_client_service_apis.c>
-        $<$<BOOL:${TFM_PSA_API}>:cmsis_psa/tfm_core_svcalls_ipc.c>
-        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<NOT:$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>>>:cmsis_psa/tfm_nspm_ipc.c>
-        $<$<BOOL:${TFM_PSA_API}>:cmsis_psa/tfm_pools.c>
-        $<$<BOOL:${TFM_PSA_API}>:cmsis_psa/tfm_thread.c>
-        $<$<BOOL:${TFM_PSA_API}>:cmsis_psa/tfm_wait.c>
-        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:cmsis_func/main.c>
-        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:cmsis_func/arch.c>
-        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:cmsis_func/spm_func.c>
-        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:cmsis_func/tfm_core_svcalls_func.c>
-        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:cmsis_func/tfm_nspm_func.c>
-        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:cmsis_func/tfm_secure_api.c>
+        $<$<BOOL:${TFM_PSA_API}>:system/cmsis_psa/tfm_core_svcalls_ipc.c>
+        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<NOT:$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>>>:system/cmsis_psa/tfm_nspm_ipc.c>
+        $<$<BOOL:${TFM_PSA_API}>:system/cmsis_psa/tfm_pools.c>
+        $<$<BOOL:${TFM_PSA_API}>:system/cmsis_psa/tfm_thread.c>
+        $<$<BOOL:${TFM_PSA_API}>:system/cmsis_psa/tfm_wait.c>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:system/cmsis_func/main.c>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:system/cmsis_func/arch.c>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:system/cmsis_func/spm_func.c>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:system/cmsis_func/tfm_core_svcalls_func.c>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:system/cmsis_func/tfm_nspm_func.c>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:system/cmsis_func/tfm_secure_api.c>
         #TODO add other arches
-        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv8.1-m.main>>:cmsis_psa/arch/tfm_arch_v8m_main.c>
-        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv8-m.base>>:cmsis_psa/arch/tfm_arch_v8m_base.c>
-        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv8-m.main>>:cmsis_psa/arch/tfm_arch_v8m_main.c>
-        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv6-m>>:cmsis_psa/arch/tfm_arch_v6m_v7m.c>
-        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv7-m>>:cmsis_psa/arch/tfm_arch_v6m_v7m.c>
+        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv8.1-m.main>>:system/cmsis_psa/arch/tfm_arch_v8m_main.c>
+        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv8-m.base>>:system/cmsis_psa/arch/tfm_arch_v8m_base.c>
+        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv8-m.main>>:system/cmsis_psa/arch/tfm_arch_v8m_main.c>
+        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv6-m>>:system/cmsis_psa/arch/tfm_arch_v6m_v7m.c>
+        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv7-m>>:system/cmsis_psa/arch/tfm_arch_v6m_v7m.c>
 )
 
 #workaround for arch-test
@@ -123,7 +123,7 @@ target_compile_definitions(tfm_partition_defs
 
 target_include_directories(tfm_arch
     INTERFACE
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_psa/arch>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/system/cmsis_psa/arch>
 )
 
 ############################ Boot Status #######################################
@@ -162,7 +162,7 @@ if(NOT TFM_MULTI_CORE_TOPOLOGY)
     # instead this single file is added to the tfm_s target.
     target_sources(tfm_s
         PRIVATE
-            $<$<NOT:$<BOOL:${TFM_PSA_API}>>:${CMAKE_BINARY_DIR}/generated/secure_fw/spm/cmsis_func/tfm_veneers.c>
-            $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_psa/tfm_psa_api_veneers.c>
+            $<$<NOT:$<BOOL:${TFM_PSA_API}>>:${CMAKE_BINARY_DIR}/generated/secure_fw/spm/system/cmsis_func/tfm_veneers.c>
+            $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/system/cmsis_psa/tfm_psa_api_veneers.c>
     )
 endif()

@@ -80,11 +80,11 @@ Examples:
 
   /* R3.1 FILE: s/spm/ffm/psa_client.c */
 
-  /* R3.2 FILE: s/spm/cmsis_psa/tfm_secure_context.c */
+  /* R3.2 FILE: s/spm/system/cmsis_psa/tfm_secure_context.c */
 
-  /* R3.3 FILE: s/spm/cmsis_psa/main.c */
+  /* R3.3 FILE: s/spm/system/cmsis_psa/main.c */
 
-  /* R3.4 FILE: s/spm/cmsis_psa/main.c, 'main' is a good entry name. */
+  /* R3.4 FILE: s/spm/system/cmsis_psa/main.c, 'main' is a good entry name. */
   void main(void);
   /* R3.4 FILE: s/spm/ffm/spm.c, 'spm\_' as the namespace */
   void spm_init(void);

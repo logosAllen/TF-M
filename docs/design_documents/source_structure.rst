@@ -149,8 +149,8 @@ ffm/\*                              SPM logic complies with PSA-FF-M and
                                     its necessary supporting functionalities,
                                     such as the runtime API and the thread
                                     operation, etc.
-cmsis_psa/\*                        CMSIS implementation for PSA-FF-M SPM. [1]
-cmsis_func/\*                       The library model implementation. [2]
+system/cmsis_psa/\*                 CMSIS implementation for PSA-FF-M SPM. [1]
+system/cmsis_func/\*                The library model implementation. [2]
 \*                                  Implementation sources.
 =================================== ===========================================
 
