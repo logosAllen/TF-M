@@ -51,6 +51,29 @@
       "parentUuid": "0ff22780_d5ff34f3",
       "revId": "cbea8041324e602ace03904cb96fa1ddc8d0548c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa487675_e04a1713",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-13T06:13:54Z",
+      "side": 1,
+      "message": "Just \"pid\" could be better.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 14
+      },
+      "revId": "cbea8041324e602ace03904cb96fa1ddc8d0548c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
