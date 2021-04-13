@@ -33,6 +33,24 @@
       "message": "I have a suggestion.\nCan we have the manifests in the tfm_manifest_list.yaml ordered\n - list manifests with fixed PID first\n - And then those want to be auto-allocated\n - If fixed PID and auto-allocated-PID are mixed in order, that\u0027s an error\nThis have two benefits:\n - Easy to find an available PID for fixed-PID partitions\n - The code of the manifest tool could be easier\nThe only question is: do we have documentation about the PID allocation?",
       "revId": "cbea8041324e602ace03904cb96fa1ddc8d0548c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc53634_6ec72880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-13T06:00:13Z",
+      "side": 1,
+      "message": "Actually I dont care about the performance of tooling scripts, so if it could work then it would be okay.",
+      "parentUuid": "0ff22780_d5ff34f3",
+      "revId": "cbea8041324e602ace03904cb96fa1ddc8d0548c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
