@@ -241,6 +241,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77171570_a6390046",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/mhu_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-04-13T17:38:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2da879b_620dfbe7",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92b571f1_16004b41",
@@ -272,6 +290,24 @@
       "side": 1,
       "message": "The driver here is copied. The patch does not modify the content of the file, that is why the Copyright year was not modified.",
       "parentUuid": "92b571f1_16004b41",
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea809aaf_36d31be5",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/mhu_v2_x.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-04-13T17:38:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bf48759_cba88045",
       "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
