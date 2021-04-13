@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37b45d6_3a78244b",
+        "filename": "interface/include/psa_ctrl_param.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-04-13T17:32:28Z",
+      "side": 1,
+      "message": "I think you need to mask in_len to ensure that it fits. Actually, we may want to fail if in_len or out_len use too many bits. I\u0027d also prefer to see a mask rather than the double typecast of \"type\", personally.\n\nThis might be better as an inline function rather than a macro?",
+      "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626f66cd_ebef7f35",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-04-13T17:32:28Z",
+      "side": 1,
+      "message": "These should be macros in the new header file, so that file contains all the definitions for conversion in both directions.",
+      "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
