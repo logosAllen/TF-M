@@ -122,9 +122,9 @@ static int32_t SVC_Handler_IPC(uint8_t svc_num, uint32_t *ctx,
     return PSA_SUCCESS;
 }
 
-uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t *psp, uint32_t exc_return)
+uint32_t *tfm_core_get_svc_args(uint32_t *msp, uint32_t *psp,
+                                uint32_t exc_return)
 {
-    uint8_t svc_number = TFM_SVC_PSA_FRAMEWORK_VERSION;
     uint32_t *svc_args = msp;
 
     if ((exc_return & EXC_RETURN_MODE) && (exc_return & EXC_RETURN_SPSEL)) {
@@ -134,17 +134,7 @@ uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t *psp, uint32_t exc_return)
         svc_args = msp;
     }
 
-    /*
-     * Stack contains:
-     * r0, r1, r2, r3, r12, r14 (lr), the return address and xPSR
-     * First argument (r0) is svc_args[0]
-     */
-    if (is_return_secure_stack(exc_return)) {
-        /* SV called directly from secure context. Check instruction for
-         * svc_number
-         */
-        svc_number = ((uint8_t *)svc_args[6])[-2];
-    } else {
+    if (!is_return_secure_stack(exc_return)) {
         /* Secure SV executing with NS return.
          * NS cannot directly trigger S SVC so this should not happen. This is
          * an unrecoverable error.
@@ -152,6 +142,12 @@ uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t *psp, uint32_t exc_return)
         tfm_core_panic();
     }
 
+    return svc_args;
+}
+
+uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint8_t svc_number,
+                              uint32_t exc_return)
+{
     if (((!(exc_return & EXC_RETURN_MODE)) /* Handler Mode (ISR) */
                                       && (svc_number <= TFM_SVC_NUMBER_DIVIDER))
         || ((exc_return & EXC_RETURN_MODE) /* Thread Mode */

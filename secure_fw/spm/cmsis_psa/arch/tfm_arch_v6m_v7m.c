@@ -88,6 +88,7 @@ void tfm_arch_init_actx(struct tfm_arch_ctx_t *p_actx,
 #if defined(__ICCARM__)
 uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t *psp, uint32_t exc_return);
 #pragma required = tfm_core_svc_handler
+#pragma required = tfm_core_get_svc_args
 #endif
 
 __attribute__((naked)) void SVC_Handler(void)
@@ -96,6 +97,12 @@ __attribute__((naked)) void SVC_Handler(void)
     "MRS     r0, MSP                        \n"
     "MRS     r1, PSP                        \n"
     "MOV     r2, lr                         \n"
+    "PUSH    {r2, r3}                       \n"
+    "BL      tfm_core_get_svc_args          \n"
+    "LDR     r1, [r0, #24]                  \n" /* ReturnAddress */
+    "SUBS    r1, #2                         \n" /* SVC instruction address */
+    "LDRB    r1, [r1]                       \n" /* SVC number */
+    "POP     {r2, r3}                       \n"
     "BL      tfm_core_svc_handler           \n"
     "BX      r0                             \n"
     );
