@@ -149,6 +149,7 @@ files and then flash the secure and non-secure images:
 
     $ arm-none-eabi-objcopy -S -O ihex bin/tfm_s.axf tfm_s.hex
     $ arm-none-eabi-objcopy -S -O ihex bin/tfm_ns.axf tfm_ns.hex
+
 ::
 
 	J-Link> loadfile tfm_s.hex
