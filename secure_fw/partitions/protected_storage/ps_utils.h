@@ -62,6 +62,19 @@ psa_status_t ps_utils_check_contained_in(uint32_t superset_size,
                                          uint32_t subset_offset,
                                          uint32_t subset_size);
 
+
+/**
+ * \brief Fills the uint8_t buffer with the client_id
+ *
+ * \param[in]  client_id      Client id of the partition
+ * \param[out] buff           The output buffer
+ * \param[out] buff_len       Lenght of the ouput buffer
+ *
+ */
+void ps_utils_fill_buffer_with_client_id(int32_t client_id,
+                                         uint8_t * buff,
+                                         size_t buff_len);
+
 #ifdef __cplusplus
 }
 #endif
