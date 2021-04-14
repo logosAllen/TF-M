@@ -16,6 +16,24 @@
       "message": "Not a Jinja expert, but can we use the startswith() method here rather than \"in\"?",
       "revId": "d38f190dc1948e580f4f92c1690f5a8e75addc81",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ffd1c0_d4b192b3",
+        "filename": "interface/include/tfm_veneers.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-14T02:02:54Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. Can you point me to the manual of startswith()? I cannot find any reference in Jinja2.",
+      "parentUuid": "3d279dc4_3c59d406",
+      "revId": "d38f190dc1948e580f4f92c1690f5a8e75addc81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
