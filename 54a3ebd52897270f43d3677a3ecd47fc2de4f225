@@ -211,6 +211,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "103c8b2f_7bb45fce",
+        "filename": "platform/ext/target/arm/diphda/Device/Source/device_definition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000311
+      },
+      "writtenOn": "2021-04-14T20:12:09Z",
+      "side": 1,
+      "message": "Please delete this #endif",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f2492b9_59833694",
         "filename": "platform/ext/target/arm/diphda/Device/Source/gcc/startup_diphda_s.S",
         "patchSetId": 1
