@@ -52,6 +52,24 @@
       "parentUuid": "df21f475_cb89bf61",
       "revId": "4315bcf74100479c1d719052c89f2cd019da57eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0fd499e_fe5a6ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-04-14T11:07:16Z",
+      "side": 1,
+      "message": "Had a quick diff against the nrfx hal module in zephyr and looks to be cleanly copied. Have removed common .c files and referenced those in the nordic directory and moved native_drivers and nrfx over to the nordic folder",
+      "parentUuid": "9ed83a59_e397090a",
+      "revId": "4315bcf74100479c1d719052c89f2cd019da57eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
