@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd093637_ffdc8025",
+        "filename": "interface/include/psa_ctrl_param.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-14T02:58:16Z",
+      "side": 1,
+      "message": "The intention was to avoid invovling extra symbols for error so there is no runtime checking here. We can add runtime check by define a plain \u0027while(1)\u0027 to do that.\n\nA untion still work here, the prototype:\n\npsa_call(handle, uint32_t paramctrl, ....)\n{\n    union control_param_t {\n        struct {\n            uint16_t type;\n            uint8_t  inlen; /* use int8 instead of bitfields, as bitfields causes trouble */\n            uint8_t  outlen;\n        } composite;\n        uint32_t  paramctrl_u32;\n    } paramctrl;\n\n    if (inlen \u003e xxxx || outlen \u003e xxxx || type \u003e xxxx)\n        CLIENT_PANIC(); /* a self defined panic function, basically while1 */\n    paramctrl.composite.inlen \u003d inlen;\n    paramctrl.composite.outlen \u003d outlen;\n    paramctrl.composite.type \u003d type;\n\n    psa_call_abi(handle, paramctrl.paramctrl_u32, invecs, outvecs);\n}",
+      "parentUuid": "f37b45d6_3a78244b",
+      "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "626f66cd_ebef7f35",
         "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
         "patchSetId": 1
