@@ -71,6 +71,16 @@ struct ps_obj_table_t {
                                                              */
 };
 
+
+/* The key label for the table consists of the an empty client_id and
+ * a random value for the UID. These values are only used for the
+ * key derivation process.
+ */
+const struct ps_key_label table_key_label = {
+    0x0,                    /*!< We leave the client id empty */
+    0x39CAE58F              /*!< Random value   */
+};
+
 /* Object table indexes */
 #define PS_OBJ_TABLE_IDX_0 0
 #define PS_OBJ_TABLE_IDX_1 1
@@ -546,7 +556,7 @@ static psa_status_t ps_object_table_save_table(
 
 #ifdef PS_ENCRYPTION
     /* Set object table key */
-    err = ps_crypto_setkey();
+    err = ps_crypto_setkey(&table_key_label);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -844,7 +854,7 @@ psa_status_t ps_object_table_init(uint8_t *obj_data)
 
 #ifdef PS_ENCRYPTION
     /* Set object table key */
-    err = ps_crypto_setkey();
+    err = ps_crypto_setkey(&table_key_label);
     if (err != PSA_SUCCESS) {
         return err;
     }

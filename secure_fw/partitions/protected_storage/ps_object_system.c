@@ -57,6 +57,22 @@ __STATIC_INLINE void ps_init_empty_object(
     obj->header.info.create_flags = create_flags;
 }
 
+#ifdef PS_ENCRYPTION
+static psa_status_t ps_set_key_label(psa_storage_uid_t uid,
+                                     int32_t client_id,
+                                     struct ps_key_label *key_label)
+{
+    if (key_label == NULL) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    key_label->client_id = client_id;
+    key_label->uid = uid;
+
+    return PSA_SUCCESS;
+}
+#endif
+
 /**
  * \brief Removes the old object table and object from the file system.
  *
@@ -188,6 +204,12 @@ psa_status_t ps_object_read(psa_storage_uid_t uid, int32_t client_id,
 
     /* Read object */
 #ifdef PS_ENCRYPTION
+    err = ps_set_key_label(uid,
+                           client_id,
+                           &g_ps_object.header.crypto.ref.key_label);
+    if (err != PSA_SUCCESS) {
+        goto clear_data_and_return;
+    }
     err = ps_encrypted_object_read(g_obj_tbl_info.fid, &g_ps_object);
 #else
     /* Read object header */
@@ -243,6 +265,13 @@ psa_status_t ps_object_create(psa_storage_uid_t uid, int32_t client_id,
     if (err == PSA_SUCCESS) {
 #ifdef PS_ENCRYPTION
         /* Read the object */
+        err = ps_set_key_label(uid,
+                               client_id,
+                               &g_ps_object.header.crypto.ref.key_label);
+        if (err != PSA_SUCCESS) {
+            goto clear_data_and_return;
+        }
+
         err = ps_encrypted_object_read(g_obj_tbl_info.fid, &g_ps_object);
 #else
         /* Read the object header */
@@ -294,6 +323,13 @@ psa_status_t ps_object_create(psa_storage_uid_t uid, int32_t client_id,
     }
 
 #ifdef PS_ENCRYPTION
+    err = ps_set_key_label(uid,
+                           client_id,
+                           &g_ps_object.header.crypto.ref.key_label);
+    if (err != PSA_SUCCESS) {
+        goto clear_data_and_return;
+    }
+
     err = ps_encrypted_object_write(g_obj_tbl_info.fid, &g_ps_object);
 #else
     wrt_size = PS_OBJECT_SIZE(g_ps_object.header.info.current_size);
@@ -354,6 +390,13 @@ psa_status_t ps_object_write(psa_storage_uid_t uid, int32_t client_id,
 
     /* Read the object */
 #ifdef PS_ENCRYPTION
+    err = ps_set_key_label(uid,
+                           client_id,
+                           &g_ps_object.header.crypto.ref.key_label);
+    if (err != PSA_SUCCESS) {
+        goto clear_data_and_return;
+    }
+
     err = ps_encrypted_object_read(g_obj_tbl_info.fid, &g_ps_object);
 #else
     err = ps_read_object(READ_ALL_OBJECT);
@@ -404,6 +447,13 @@ psa_status_t ps_object_write(psa_storage_uid_t uid, int32_t client_id,
     }
 
 #ifdef PS_ENCRYPTION
+    err = ps_set_key_label(uid,
+                           client_id,
+                           &g_ps_object.header.crypto.ref.key_label);
+    if (err != PSA_SUCCESS) {
+        goto clear_data_and_return;
+    }
+
     err = ps_encrypted_object_write(g_obj_tbl_info.fid, &g_ps_object);
 #else
     wrt_size = PS_OBJECT_SIZE(g_ps_object.header.info.current_size);
@@ -453,6 +503,13 @@ psa_status_t ps_object_get_info(psa_storage_uid_t uid, int32_t client_id,
     }
 
 #ifdef PS_ENCRYPTION
+    err = ps_set_key_label(uid,
+                           client_id,
+                           &g_ps_object.header.crypto.ref.key_label);
+    if (err != PSA_SUCCESS) {
+        goto clear_data_and_return;
+    }
+
     err = ps_encrypted_object_read(g_obj_tbl_info.fid, &g_ps_object);
 #else
     err = ps_read_object(READ_HEADER_ONLY);
@@ -486,6 +543,13 @@ psa_status_t ps_object_delete(psa_storage_uid_t uid, int32_t client_id)
     }
 
 #ifdef PS_ENCRYPTION
+    err = ps_set_key_label(uid,
+                           client_id,
+                           &g_ps_object.header.crypto.ref.key_label);
+    if (err != PSA_SUCCESS) {
+        goto clear_data_and_return;
+    }
+
     err = ps_encrypted_object_read(g_obj_tbl_info.fid, &g_ps_object);
 #else
     err = ps_read_object(READ_HEADER_ONLY);

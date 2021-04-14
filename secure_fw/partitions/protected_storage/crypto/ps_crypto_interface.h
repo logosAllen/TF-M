@@ -21,12 +21,19 @@ extern "C" {
 #define PS_TAG_LEN_BYTES  16
 #define PS_IV_LEN_BYTES   12
 
+/* The ps_key_label is used as input of the key derivation process */
+struct  __attribute__ ((__packed__)) ps_key_label {
+    int32_t client_id;
+    psa_storage_uid_t uid;
+};
+
 /* Union containing crypto policy implementations. The ref member provides the
  * reference implementation. Further members can be added to the union to
  * provide alternative implementations.
  */
 union ps_crypto_t {
     struct {
+        struct ps_key_label key_label; /*!< The key label used for the key derivation */
         uint8_t tag[PS_TAG_LEN_BYTES]; /*!< MAC value of AEAD object */
         uint8_t iv[PS_IV_LEN_BYTES];   /*!< IV value of AEAD object */
     } ref;
@@ -42,9 +49,11 @@ psa_status_t ps_crypto_init(void);
 /**
  * \brief Sets the key to use for crypto operations for the current client.
  *
+ * \param[in]     key_label       Pointer to the key label
+ *
  * \return Returns values as described in \ref psa_status_t
  */
-psa_status_t ps_crypto_setkey(void);
+psa_status_t ps_crypto_setkey(const struct ps_key_label *key_label);
 
 /**
  * \brief Destroys the transient key used for crypto operations.
