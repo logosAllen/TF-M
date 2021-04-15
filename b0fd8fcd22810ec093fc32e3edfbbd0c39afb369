@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d54dfcf2_2fee4a16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T03:42:51Z",
+      "side": 1,
+      "message": "I can add a link in the page comment of tf-m-test repo.",
+      "parentUuid": "71cd5e4f_5b644ef2",
+      "revId": "b0fd8fcd22810ec093fc32e3edfbbd0c39afb369",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66193a1e_c43a7a2b",
         "filename": "interface/src/tfm_ns_interface.c.example",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea2c4c72_ac884217",
+        "filename": "interface/src/tfm_ns_interface.c.example",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T03:42:51Z",
+      "side": 1,
+      "message": "Nice",
+      "parentUuid": "66193a1e_c43a7a2b",
+      "revId": "b0fd8fcd22810ec093fc32e3edfbbd0c39afb369",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ffab963_4748c53b",
         "filename": "interface/src/tfm_ns_interface.c.example",
         "patchSetId": 2
@@ -48,6 +84,30 @@
       "writtenOn": "2021-04-15T03:07:31Z",
       "side": 1,
       "message": "This function is still necessary.",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "b0fd8fcd22810ec093fc32e3edfbbd0c39afb369",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ee36a7_31869273",
+        "filename": "interface/src/tfm_ns_interface.c.example",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T03:42:51Z",
+      "side": 1,
+      "message": "But it is defined and implemented in NS side. Unnecessary to define (limit) its implementation by TF-M secure firmware",
+      "parentUuid": "1ffab963_4748c53b",
       "range": {
         "startLine": 26,
         "startChar": 8,

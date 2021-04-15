@@ -16,6 +16,24 @@
       "message": "Why this function is removed?",
       "revId": "1d0c9d76241cf2d247ae2987817e85d30a8927c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32253569_f5bfd3d1",
+        "filename": "interface/include/tfm_ns_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T03:42:51Z",
+      "side": 0,
+      "message": "It is implemented by RTOS to initialize NS interface lock. Since tfm_ns_interface_dispatch() will be defined by RTOS, it depends on RTOS to declare and implement the corresponding init",
+      "parentUuid": "47c27f5e_f2bee35e",
+      "revId": "1d0c9d76241cf2d247ae2987817e85d30a8927c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
