@@ -16,6 +16,52 @@
       "message": "Looks good and the right move.",
       "revId": "c2c02944205b6ac59881e01f4c45167796163978",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93ec82c_13d5119a",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-15T08:31:00Z",
+      "side": 1,
+      "message": "We have other arguments in the script already, is it required to add another argument parsing mechanism just for this one option? Is it different in some way?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ce18d1_78b8e178",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-15T08:31:00Z",
+      "side": 1,
+      "message": "The effect of this appears to be the same as the previous version (Provided that the argument has the same value as `os.cwd()`.) What was the requirement for this change?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
