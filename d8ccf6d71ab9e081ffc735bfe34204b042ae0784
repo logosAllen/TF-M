@@ -75,6 +75,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "076f8f90_dd2d6444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-04-15T14:34:02Z",
+      "side": 1,
+      "message": "Thanks Håkon.\n\nFor me it is not only the fact that we can support out-of-tree nRF-based platforms; it is also the fact that tfm_platform_system.c might, in some cases differ among the boards (it is not the case now in TFM but there might be), so placing it in boards level is a safe choice, as we might in the future have a board variant that needs its own platform_system.c file.\n\nPlease, address David\u0027s comment, though.",
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc8c7929_785b6274",
