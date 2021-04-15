@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "tfm_arch.h"
+#include "service_partition_defs.h"
 #include "cmsis_compiler.h"
 
 /* State code */
@@ -23,12 +24,6 @@
 #define THRD_ATTR_SECURE_OFFSET   16
 #define THRD_ATTR_SECURE          (0)
 #define THRD_ATTR_NON_SECURE      (1 << THRD_ATTR_SECURE_OFFSET)
-
-/* Lower value has higher priority */
-#define THRD_PRIOR_MASK           0xFF
-#define THRD_PRIOR_HIGHEST        0x0
-#define THRD_PRIOR_MEDIUM         0x7F
-#define THRD_PRIOR_LOWEST         0xFF
 
 /* Error code */
 #define THRD_SUCCESS              0
