@@ -33,6 +33,24 @@
       "message": "Please highlight that the seed value below is only an example and don\u0027t use it in production. Please also highlight that system integrators should implement their own seed value.",
       "revId": "3705a76debd4eb0c70d9016066859a389d7f6994",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d89de0_4efe4f87",
+        "filename": "platform/ext/common/template/crypto_nv_seed_material.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-15T08:52:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42e430e2_6fb696a8",
+      "revId": "3705a76debd4eb0c70d9016066859a389d7f6994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
