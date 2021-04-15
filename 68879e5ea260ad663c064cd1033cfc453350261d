@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3979b612_68c4c47e",
+        "filename": "platform/ext/target/lairdconnectivity/bl5340_dvk_cpuapp/README.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-04-15T07:31:54Z",
+      "side": 1,
+      "message": "Is there any working instructions for building the documentation? Tried following the instructions in tfm_build_instruction.rst and when doing the cmake method I get \"error: unknown target \u0027tfm_docs_refman_html\u0027\" and when doing the manual method I get \"Running Sphinx v3.3.1\nERROR: Configuration Exception: No module named \u0027tfm_env\u0027\nINFO: Could not find files for the given pattern(s).\nINFO: Could not find files for the given pattern(s).\nINFO: Could not find files for the given pattern(s).\nINFO: Could not find files for the given pattern(s).\n\nConfiguration error:\nThere is a programmable error in your configuration file:\"",
+      "parentUuid": "1b6b157f_d3cc061e",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 7
+      },
+      "revId": "68879e5ea260ad663c064cd1033cfc453350261d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e5d50d3_2aab96f8",
         "filename": "platform/ext/target/lairdconnectivity/common/bl5340/CMakeLists.txt",
         "patchSetId": 4
