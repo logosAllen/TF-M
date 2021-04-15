@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -34,5 +34,8 @@
 #define _STACK$$ZI$$Limit _STACK$$Limit
 
 #endif  /* __ICCARM__ */
+
+#define PART_REGION_ADDR(partition, region) \
+    (uint32_t)&REGION_NAME(Image$$, partition, region)
 
 #endif  /* __REGION_H__ */
