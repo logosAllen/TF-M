@@ -14,6 +14,18 @@
 extern "C" {
 #endif
 
+{% if manifest.psa_framework_version == 1.1 %}
+    {% if manifest.model == "IPC" %}
+#define {{"%-55s"|format(manifest.name + "_MODEL_IPC")}} 1
+#define {{"%-55s"|format(manifest.name + "_MODEL_SFN")}} 0
+    {% elif manifest.model == "SFN" %}
+#define {{"%-55s"|format(manifest.name + "_MODEL_IPC")}} 0
+#define {{"%-55s"|format(manifest.name + "_MODEL_SFN")}} 1
+    {% else %}
+#error "Not supported manifest model!"
+    {% endif %}
+{% endif %}
+
 {% if attr.tfm_partition_ipc %}
     {% set ns = namespace(iterator_counter=0) %}
     {% if manifest.services %}
@@ -65,6 +77,16 @@ psa_flih_result_t {{irq.name|lower}}_flih(void);
 #error "At least one IRQ must be declared!"
         {% endif %}
     {% endif %}
+{% endif %}
+
+{% if manifest.psa_framework_version == 1.1 %}
+    {% for service in manifest.services %}
+        {% if service.name %}
+psa_status_t {{service.name|lower}}_sfn(void);
+        {% else %}
+#error "'name' attribute is required in 'service' object!"
+        {% endif %}
+    {% endfor %}
 {% endif %}
 
 #ifdef __cplusplus
