@@ -16,6 +16,24 @@
       "message": "Can we place the ARRAY_SIZE(arr) into a singl header and then reuse it from there. The utilities.h is a good candidate assuming it\u0027s visible from all the places.",
       "revId": "25f92cc284ac29451df2de7f6c25507c510cdf51",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53f220c_95c1cb2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-15T07:26:08Z",
+      "side": 1,
+      "message": "We definitely should (put these definitions into a single header).\nBut ./secure_fw/spm/include/utilities.h is not the right one.\nIt is used to hold spm ONLY utilities.\nLet\u0027s find another place. Believe Xinyu is working on that.",
+      "parentUuid": "cf05ac14_cebedb8e",
+      "revId": "25f92cc284ac29451df2de7f6c25507c510cdf51",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
