@@ -5,7 +5,6 @@ Physical attack mitigation in Trusted Firmware-M
 :Authors: Tamas Ban; David Hu
 :Organization: Arm Limited
 :Contact: tamas.ban@arm.com; david.hu@arm.com
-:Status: Draft
 
 ************
 Requirements
