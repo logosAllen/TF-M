@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd66bb35_7997d0b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-15T14:44:47Z",
+      "side": 1,
+      "message": "utility.h is for spm; while array_size is now used by partitions.\n\narray_size used in sp_db.template is a temp solution, while using tooling we can just use sizeof(a)/sizeof(a[0]).\n\nIt can be put inisde a specific partition runtime here but currently we dont have such files except those psa apis.\n\nSo from my side it can be a temp solution as:\n- sp_db is under changing which would be changed a lot.\n- SPM is not allowed to use this - there would be few chances to use this marco in spm.\n\n",
+      "revId": "8f635b0bd3bc7e6a998b419f6e0d58cffcd53c71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
