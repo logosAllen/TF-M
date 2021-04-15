@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68584c38_a0504ac8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T06:40:35Z",
+      "side": 1,
+      "message": "Please specify this is Nordic platform specific change.",
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b4f120_f4f1c15b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T06:40:35Z",
+      "side": 1,
+      "message": "Could you please repeat the title here? Not an export in git commit message art. But \"...\" is not a common conversion yet in TF-M.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e8f0ca_fd56b649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T06:40:35Z",
+      "side": 1,
+      "message": "Can you please share a brief result of build and test log?",
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8c7929_785b6274",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340dk_nrf5340_cpuapp/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T06:40:35Z",
+      "side": 1,
+      "message": "Please ignore me if I misunderstand anything here.\nThis line looks to include service/src/tfm_platform_system.c under current directory (nrf5340dk_nrf5340_cpuapp). But there is no such folder or file in this folder. Can you please double check?",
+      "range": {
+        "startLine": 21,
+        "startChar": 46,
+        "endLine": 21,
+        "endChar": 70
+      },
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0a8efc_1a870e3f",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160dk_nrf9160/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T06:40:35Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 21,
+        "startChar": 46,
+        "endLine": 21,
+        "endChar": 70
+      },
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
