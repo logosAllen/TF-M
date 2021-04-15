@@ -35,6 +35,7 @@
 
 #define SPM_PART_FLAG_PSA_ROT                   (1U << 8)
 #define SPM_PART_FLAG_IPC                       (1U << 9)
+#define SPM_PART_FLAG_SFN                       (1U << 10)
 
 /*
  * Common partition structure type, the extendable data is right after it.
