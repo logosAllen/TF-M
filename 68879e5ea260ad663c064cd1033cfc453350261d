@@ -250,6 +250,24 @@
       "message": "remove the extra space",
       "revId": "68879e5ea260ad663c064cd1033cfc453350261d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294e0691_7e8580dc",
+        "filename": "platform/ext/target/nordic_nrf/common/core/nrfx/drivers/src/nrfx_twim.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-04-15T07:32:17Z",
+      "side": 1,
+      "message": "@Ioannis this space is present in the nrfx code that the file was copied from, can you remove it from that so the files will match if checking with a diff in future?",
+      "parentUuid": "ee1d5ba1_b1634c66",
+      "revId": "68879e5ea260ad663c064cd1033cfc453350261d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
