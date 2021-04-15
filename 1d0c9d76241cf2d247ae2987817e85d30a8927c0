@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "276c61c5_0497026d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-15T02:56:51Z",
+      "side": 1,
+      "message": "Looks good to me except some minor coding style issue.",
+      "revId": "1d0c9d76241cf2d247ae2987817e85d30a8927c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f30c0a1_fc7d0539",
@@ -49,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18dd9227_6c6ce2b8",
+        "filename": "interface/src/tfm_firmware_update_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-15T02:56:51Z",
+      "side": 1,
+      "message": "My fault :-)",
+      "parentUuid": "e8d9e74b_4e34c487",
+      "range": {
+        "startLine": 115,
+        "startChar": 80,
+        "endLine": 115,
+        "endChar": 84
+      },
+      "revId": "1d0c9d76241cf2d247ae2987817e85d30a8927c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82cb5788_935b6a1e",
         "filename": "interface/src/tfm_its_func_api.c",
         "patchSetId": 2
@@ -66,6 +107,23 @@
         "endLine": 2,
         "endChar": 21
       },
+      "revId": "1d0c9d76241cf2d247ae2987817e85d30a8927c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7900d481_74eb505d",
+        "filename": "interface/src/tfm_its_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-15T02:56:51Z",
+      "side": 1,
+      "message": "This line can be merged into the former line after \"_tfm_\" is removed.",
       "revId": "1d0c9d76241cf2d247ae2987817e85d30a8927c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
