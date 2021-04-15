@@ -18,10 +18,12 @@ enum tfm_platform_err_t tfm_platform_hal_ioctl(tfm_platform_ioctl_req_t request,
                                                psa_invec  *in_vec,
                                                psa_outvec *out_vec)
 {
-    (void)request;
-    (void)in_vec;
-    (void)out_vec;
-
-    /* Not needed for this platform */
-    return TFM_PLATFORM_ERR_NOT_SUPPORTED;
+    switch (request) {
+    case TFM_PLATFORM_IOCTL_PIN_SERVICE:
+        return musca_b1_pin_service(in_vec, out_vec);
+    case TFM_PLATFORM_IOCTL_GPIO_SERVICE:
+        return tfm_platform_hal_gpio_service(in_vec, out_vec);
+    default:
+        return TFM_PLATFORM_ERR_NOT_SUPPORTED;
+    }
 }
