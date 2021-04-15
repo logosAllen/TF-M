@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f30a9a9_9e49fad4",
+        "filename": "platform/ext/target/lairdconnectivity/bl5340_dvk_cpuapp/README.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-15T06:21:05Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "68879e5ea260ad663c064cd1033cfc453350261d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d08dd00_c51178c7",
         "filename": "platform/ext/target/lairdconnectivity/bl5340_dvk_cpuapp/README.rst",
         "patchSetId": 4
@@ -19,6 +42,29 @@
         "startChar": 4,
         "endLine": 35,
         "endChar": 12
+      },
+      "revId": "68879e5ea260ad663c064cd1033cfc453350261d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6b157f_d3cc061e",
+        "filename": "platform/ext/target/lairdconnectivity/bl5340_dvk_cpuapp/README.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-15T06:21:05Z",
+      "side": 1,
+      "message": "code-block\nhttps://sublime-and-sphinx-guide.readthedocs.io/en/latest/code_blocks.html",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 7
       },
       "revId": "68879e5ea260ad663c064cd1033cfc453350261d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -89,6 +135,23 @@
         "endLine": 12,
         "endChar": 99
       },
+      "revId": "68879e5ea260ad663c064cd1033cfc453350261d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1d5ba1_b1634c66",
+        "filename": "platform/ext/target/nordic_nrf/common/core/nrfx/drivers/src/nrfx_twim.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-15T06:21:05Z",
+      "side": 1,
+      "message": "remove the extra space",
       "revId": "68879e5ea260ad663c064cd1033cfc453350261d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
