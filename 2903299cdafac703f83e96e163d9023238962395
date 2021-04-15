@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aeb5aa6e_fad6d549",
+        "filename": "docs/getting_started/tfm_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T05:47:04Z",
+      "side": 1,
+      "message": "Because the migration is Armv8-M specific and the migration document is also Armv8-M specific.\nIt is more about porting an existing OS on Armv8-M platforms, rather than integration with TF-M.",
+      "parentUuid": "56476c2f_4fdc04a8",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "2903299cdafac703f83e96e163d9023238962395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfb74228_07e85758",
         "filename": "docs/getting_started/tfm_integration_guide.rst",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2021-04-15T03:15:08Z",
       "side": 1,
       "message": "The `tfm_ns_interface_init` is also required.",
+      "revId": "2903299cdafac703f83e96e163d9023238962395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d583ad_72168094",
+        "filename": "docs/getting_started/tfm_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-15T05:47:04Z",
+      "side": 1,
+      "message": "Imo it is not. It is actually only a NS lock init. As the entire tfm_ns_interface_disptach() is NSPE specific implementation, it is more flexible to let NS decide the NS lock init step.",
+      "parentUuid": "cfb74228_07e85758",
       "revId": "2903299cdafac703f83e96e163d9023238962395",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
