@@ -16,6 +16,24 @@
       "message": "I think it would be useful to platform integrators to provide a little more information here. Will \"create_seed\" always be called before the first call to \"seed_read\"? Presumably \"seed_read\" should return an error if can\u0027t provide the requested number of bits of entropy? Are successive calls to \"seed_read\" expected to return the same value? Should a read after a write always return the value read (and what if the lengths are different)? Is every implementation of \"create_seed\" expected to call \"write_seed\"? That sort of thing. The example implementation is helpful, but this is the file that *defines* the API. Maybe some of that should be a reference to something in mbedcrypto...\n\nMight want to order \"create seed\" first, too.",
       "revId": "40e9201f31fdbdd2d9f423c8a5e55dcc85f32ac4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51524204_d0bd1f86",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-16T05:52:16Z",
+      "side": 1,
+      "message": "It is actually decided by mbedTLS behavior. More descriptions about mbedTLS NV seed routine can be added here. But it may not always be true if mbedTLS changes.",
+      "parentUuid": "8d7888e0_79a0aa17",
+      "revId": "40e9201f31fdbdd2d9f423c8a5e55dcc85f32ac4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
