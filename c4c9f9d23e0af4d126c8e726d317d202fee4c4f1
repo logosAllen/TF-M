@@ -1,0 +1,278 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04905084_e1582384",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "I don\u0027t think this section is necessary here because the rational is already explained in the FF-M",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce8a620_c6a2b86a",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da982bf1_876f89a9",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "always 1.",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9bd84e7_5b0b0229",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "max 32",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5189dc93_1928964a",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "Missing how the \"auto\" index is processed",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02a9b8a_9289f722",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "Implementation changes.\n\"Changes in PSA API\" sounds like the definition change of the APIs",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ca0173_b836cdf7",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "Addcording to FF-M v1.1,",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f63426b_0027e13a",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "either a stateless handle or a handle returned by psa_connect.",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5b1d79_b04d1d35",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "This is not changed, don\u0027t need to mention here.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27357fed_1123547c",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "Missing the main changes here.\nThe psa_call does what the psa_connect does for stateless services:\ncheck_authorization - a little details rather than put the function here\nversion check\netc...",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcdd53e1_15c1ddbb",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "Missing when the service is closed for stateless services.",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24df9735_b3e258e0",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 106,
+        "startChar": 68,
+        "endLine": 106,
+        "endChar": 75
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8ae858_e25d27d9",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "is a",
+      "range": {
+        "startLine": 106,
+        "startChar": 63,
+        "endLine": 106,
+        "endChar": 78
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032f3b42_fc1cd0a2",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T08:47:27Z",
+      "side": 1,
+      "message": "I just found that the FF-M v1.1 spec has the B.3.2 Using a stateless RoT Service section which covers the similiar contents here.\nPlease check if this secsion is necessary or we can just reference the section in FF-M v1.1.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 28
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
