@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150823ca_d79eba3b",
+        "filename": "interface/include/tfm_ns_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T06:15:17Z",
+      "side": 0,
+      "message": "The reason for removing this?\nIs that because TF-M does not really call this API?",
+      "range": {
+        "startLine": 53,
+        "startChar": 18,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "53dbdfc55986f524aa3627fffe535f0c78da8fa6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
