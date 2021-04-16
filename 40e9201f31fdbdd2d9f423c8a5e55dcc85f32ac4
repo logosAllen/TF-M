@@ -34,6 +34,24 @@
       "parentUuid": "8d7888e0_79a0aa17",
       "revId": "40e9201f31fdbdd2d9f423c8a5e55dcc85f32ac4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71d4776_26d10aa3",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-04-16T16:47:15Z",
+      "side": 1,
+      "message": "That\u0027s true for two of the three functions, right? The \"create entropy\" one looks to me unrelated to mbedtls. And yes, that\u0027s why I was wondering if we can reference something in mbedcrypto for expectations of the other two.",
+      "parentUuid": "51524204_d0bd1f86",
+      "revId": "40e9201f31fdbdd2d9f423c8a5e55dcc85f32ac4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
