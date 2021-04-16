@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20378df1_eecfec66",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-16T09:36:05Z",
+      "side": 1,
+      "message": "Let me explain the details:\nIf just add the @click.option(\u0027-i\u0027, \u0027--imgtool-path\u0027, help\u003d\u0027The path of imgtool package.\u0027), and then decide the sys.path and then import the imgtool, it will fail when running the script as the imgtool package is used in some of the @click.options such as @click.option(\u0027-x\u0027, \u0027--hex-addr\u0027, type\u003dimgtool.main.BasedIntParamType().",
+      "parentUuid": "91239d09_4bc1eafa",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48ce18d1_78b8e178",
         "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
         "patchSetId": 1
@@ -77,6 +101,30 @@
       "writtenOn": "2021-04-15T08:31:00Z",
       "side": 1,
       "message": "The effect of this appears to be the same as the previous version (Provided that the argument has the same value as `os.cwd()`.) What was the requirement for this change?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21903dc_53b05e85",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-16T09:36:05Z",
+      "side": 1,
+      "message": "The os.cwd() is the current working path, it is build_dir/bl2/ext/mcuboot.\nThe path of imgtool from upstream mcuboot is build_dir/lib/ext/mcuboot-src/\n# scripts/imgtool/.\nIf the user set the mcuboot path manually by -DMCUBOOT_PATH, then the imgtool is in that repo path.",
+      "parentUuid": "48ce18d1_78b8e178",
       "range": {
         "startLine": 38,
         "startChar": 0,
