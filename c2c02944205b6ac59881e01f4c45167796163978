@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1517f61a_d2d9dd71",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-16T09:37:34Z",
+      "side": 1,
+      "message": "So we need to import the right imgtool package before the @click.option.",
+      "parentUuid": "20378df1_eecfec66",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48ce18d1_78b8e178",
         "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
         "patchSetId": 1
