@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e46a26f0_d6198f41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T05:49:55Z",
+      "side": 1,
+      "message": "IOVEC_LEN should be share as well IMO.\nIOVEC_LEN is used by SP developers to write dev_apis and they actually need to write only one version which can be used by S and NS.\nWe are having two \"copies\" because of the library model.\nThe ideal solution should be that library model has its own interfaces and IPC model has only one copy of the dev_apis.",
+      "parentUuid": "162566ba_e6d57e93",
+      "revId": "8f635b0bd3bc7e6a998b419f6e0d58cffcd53c71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21371e34_66120399",
         "filename": "interface/include/common_utils.h",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "writtenOn": "2021-04-16T02:04:51Z",
       "side": 1,
       "message": "Not sure if common_utils.h is a good name. It sounds too general and sounds like to contain all the (common?) utilities.\narray.h is very enough.",
+      "revId": "8f635b0bd3bc7e6a998b419f6e0d58cffcd53c71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119e1a0c_c056957d",
+        "filename": "interface/include/common_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T05:49:55Z",
+      "side": 1,
+      "message": "array.h can hold the array_size, what about IOVEC_LEN, where to put it?",
+      "parentUuid": "21371e34_66120399",
       "revId": "8f635b0bd3bc7e6a998b419f6e0d58cffcd53c71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -89,6 +125,23 @@
         "endLine": 16,
         "endChar": 25
       },
+      "revId": "8f635b0bd3bc7e6a998b419f6e0d58cffcd53c71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f52c1af_b839db75",
+        "filename": "interface/src/tfm_audit_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T05:49:55Z",
+      "side": 1,
+      "message": "Doesn\u0027t this file need to include the common_utils.h?\nBecause the ARRARY_SIZE is moved to that file/\nSimilar comments everywhere else.",
       "revId": "8f635b0bd3bc7e6a998b419f6e0d58cffcd53c71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -153,6 +206,30 @@
       "writtenOn": "2021-04-16T02:04:51Z",
       "side": 1,
       "message": "Why does this secure partition need to include tfm_api.h which service NS interface?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "8f635b0bd3bc7e6a998b419f6e0d58cffcd53c71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce21718_bc94a94b",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T05:49:55Z",
+      "side": 1,
+      "message": "I guess it\u0027s to include IOVEC_LEN.\nPlease include the common_utils.h directly",
+      "parentUuid": "9526df2f_ea460e68",
       "range": {
         "startLine": 14,
         "startChar": 0,
