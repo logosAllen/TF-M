@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afca426_47513df0",
+        "filename": "secure_fw/spm/cmsis_func/tfm_veneers.c.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-16T06:06:22Z",
+      "side": 1,
+      "message": "Can this check be put around line #29 so that there is no need to add a parammeter in the Macro:\nif sfn_name.startswith(tfm_)\n    psa_status_t sfn_name##_veneer(psa_invec *in_vec, \\\nelse\n    psa_status_t tfm_##sfn_name##_veneer(psa_invec *in_vec, \\\n\nThe logic could be much easier to understand.\nThe code would be similiar to tfm_veneer.h.template.",
+      "range": {
+        "startLine": 48,
+        "startChar": 38,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "53dbdfc55986f524aa3627fffe535f0c78da8fa6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
