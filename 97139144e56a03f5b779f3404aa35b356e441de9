@@ -46,6 +46,30 @@
       },
       "revId": "97139144e56a03f5b779f3404aa35b356e441de9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb37a8a2_7f465454",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-19T08:43:58Z",
+      "side": 1,
+      "message": "Hmmm, but this check can become an overhead then when more and more platforms support this feature.\nSince it is OFF by default, it will be enabled only when platform developers are sure about the functionalities. It can be specified in the description string of this config in default_config.cmake.",
+      "parentUuid": "cfcf359a_219e86f9",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 77
+      },
+      "revId": "97139144e56a03f5b779f3404aa35b356e441de9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
