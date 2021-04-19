@@ -33,6 +33,23 @@
       "message": "Is this patch still applicable? If so lets do a quick merge.",
       "revId": "78b3cb4e6b606e225644e21347f14d3deb08dd16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af07c600_067b5e28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-04-19T20:54:36Z",
+      "side": 1,
+      "message": "Looks good to me. Shall we announce it publicly to down-stream projects because of integration method change?",
+      "revId": "78b3cb4e6b606e225644e21347f14d3deb08dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
