@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "032b1de3_40d36b31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-19T08:47:38Z",
+      "side": 1,
+      "message": "Actually, I\u0027m not sure if a BL2 testsuite should be added in TF-M. It shall be tested in the scope of BL2 in BL2 environment.\nIt couples TF-M with some BL2 specific features.",
+      "revId": "97139144e56a03f5b779f3404aa35b356e441de9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc599ca4_2425be0f",
