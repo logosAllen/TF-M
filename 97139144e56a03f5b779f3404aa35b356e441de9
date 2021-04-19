@@ -22,6 +22,30 @@
       },
       "revId": "97139144e56a03f5b779f3404aa35b356e441de9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcf359a_219e86f9",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-19T08:30:07Z",
+      "side": 1,
+      "message": "We\u0027ve currently go no mechanism for only allowing a config option to be enabled in platform cmake - you can always do `-DTFM_BL2_TESTS\u003dON`. Since most of the platforms are missing the required definitions, this\u0027d be a compile error.\n\nAt some point I\u0027d like to add a check_config.cmake to the individual platform directories so that platforms can specify options that are incompatible, but that hasn\u0027t been done yet.",
+      "parentUuid": "dc599ca4_2425be0f",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 77
+      },
+      "revId": "97139144e56a03f5b779f3404aa35b356e441de9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
