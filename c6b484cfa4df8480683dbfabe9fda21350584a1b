@@ -51,6 +51,42 @@
       "parentUuid": "538ff492_e66e5d85",
       "revId": "c6b484cfa4df8480683dbfabe9fda21350584a1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd76c77b_7bd5602f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-04-19T09:59:37Z",
+      "side": 1,
+      "message": "They are redundant. The reason I remove them here, is, basically, uniformity in platform porting: no other platform initialization touches the NSACR in SystemInit (for the FP co-processor); instead this is done as part of tfm_core init. It is a bit confusing, why Nordic SystemInit would need to do it differently... I understand the issue with nrfx future updates, though. SystemInit is not so big, so i guess we could take the risk of maintaining the TF-M\u0027s version of SystemInit, here.\n\n[Future work: we could have some flag in nRFx i.e. CONFIG_NRFX_PLATFORM_HAS_OWN_SECURE_INIT, and #ifdef this initialization in the nrfx SystemIniti]",
+      "parentUuid": "097df0ac_c862e6a1",
+      "revId": "c6b484cfa4df8480683dbfabe9fda21350584a1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f63402_60060ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-04-19T09:59:37Z",
+      "side": 1,
+      "message": "Thanks, but let\u0027s wait until we reach an agreement with Andrzej as well. The patch is not critical - it is, mostly a cleanup :)",
+      "parentUuid": "0531cdd7_d3bcffd8",
+      "revId": "c6b484cfa4df8480683dbfabe9fda21350584a1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
