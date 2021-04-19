@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "411146d2_10a598b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-19T09:33:10Z",
+      "side": 1,
+      "message": "Is it possible to update the BL2 code to run this testsuite, instead of controling an irrelevant test in TF-M?\n\nActually, hose are good examples to decouple TF-M from BL2 in attestation and FWU service. The boot data structure is defined for attestation token data from BL2. A shim layer is added for TF-M to call BL2 specific image operation. Both prevents directly adding BL2 specific stuff in TF-M common code.\n\nThe boot data structure and FWU shim layer are essential to TF-M features. But imoo, this patch looks like a different story. I cannot find why this BL2 test must be supported from TF-M.",
+      "parentUuid": "d8833869_e87d1f8c",
+      "revId": "97139144e56a03f5b779f3404aa35b356e441de9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc599ca4_2425be0f",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
