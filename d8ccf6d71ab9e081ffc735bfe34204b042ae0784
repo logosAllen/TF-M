@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c24cb06_53f625ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-04-19T06:14:10Z",
+      "side": 1,
+      "message": "Updated title to \"nordic_nrf: ...\" I see that this is done for other files in this folder.",
+      "parentUuid": "68584c38_a0504ac8",
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41b4f120_f4f1c15b",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-04-15T06:40:35Z",
       "side": 1,
       "message": "Could you please repeat the title here? Not an export in git commit message art. But \"...\" is not a common conversion yet in TF-M.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4678d2_d78e7456",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-04-19T06:14:10Z",
+      "side": 1,
+      "message": "Removed use of \"...\"",
+      "parentUuid": "41b4f120_f4f1c15b",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -92,6 +134,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b84380_cd7a2d08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-04-19T06:14:10Z",
+      "side": 1,
+      "message": "https://asciinema.org/a/uCNb8JmfJNasfEIjrJxLEAA7m \n\nNot sure what format you want this in, I feel that uploading the entire build log here is a bit bloated 😊",
+      "parentUuid": "64e8f0ca_fd56b649",
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "735b8caa_9a83f832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-04-19T06:14:10Z",
+      "side": 1,
+      "message": "I agree, I moved the files now.",
+      "parentUuid": "076f8f90_dd2d6444",
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc8c7929_785b6274",
@@ -115,6 +193,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8baa312_ddec6321",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340dk_nrf5340_cpuapp/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-04-19T06:14:10Z",
+      "side": 1,
+      "message": "You are correct, I moved the files now.",
+      "parentUuid": "bc8c7929_785b6274",
+      "range": {
+        "startLine": 21,
+        "startChar": 46,
+        "endLine": 21,
+        "endChar": 70
+      },
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0a8efc_1a870e3f",
@@ -128,6 +230,30 @@
       "writtenOn": "2021-04-15T06:40:35Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 21,
+        "startChar": 46,
+        "endLine": 21,
+        "endChar": 70
+      },
+      "revId": "d8ccf6d71ab9e081ffc735bfe34204b042ae0784",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3b4f14_b27180c2",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160dk_nrf9160/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-04-19T06:14:10Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ef0a8efc_1a870e3f",
       "range": {
         "startLine": 21,
         "startChar": 46,
