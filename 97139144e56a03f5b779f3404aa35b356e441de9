@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8833869_e87d1f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-19T09:24:13Z",
+      "side": 1,
+      "message": "Adding an entirely separate testsuite for BL2 would be a lot of overhead - We\u0027d need to create an entirely separate image so we\u0027d need another set of scatter files / platform code, we could probably reuse the TF-M test handling code, but it might not work for BL2 testing. \n\nI\u0027m not sure about the concern for coupling TF-M with BL2 - we already have coupling with BL2 in the form of the attestation boot data and the firmware update partition, both of which are more tightly coupled that these tests.",
+      "parentUuid": "032b1de3_40d36b31",
+      "revId": "97139144e56a03f5b779f3404aa35b356e441de9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc599ca4_2425be0f",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "Hmmm, but this check can become an overhead then when more and more platforms support this feature.\nSince it is OFF by default, it will be enabled only when platform developers are sure about the functionalities. It can be specified in the description string of this config in default_config.cmake.",
       "parentUuid": "cfcf359a_219e86f9",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 77
+      },
+      "revId": "97139144e56a03f5b779f3404aa35b356e441de9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d667f8b3_004dc4c0",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-19T09:24:13Z",
+      "side": 1,
+      "message": "It\u0027s not much of an overhead, we just add the supported platforms to the list. We already do this for level 3 isolation, and I believe code-sharing. \n\nMaybe we should look at it in the future for a better solution, since IIRC the error message given isn\u0027t that informative, but I think that should be in another patch.",
+      "parentUuid": "bb37a8a2_7f465454",
       "range": {
         "startLine": 81,
         "startChar": 0,
