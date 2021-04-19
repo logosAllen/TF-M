@@ -16,6 +16,23 @@
       "message": "I am not sure if this was overlooked during the initial porting, or became redundant later due to some arch code changes. But it looks to me that the Nordic platforms do not need to do anything special with respect to NSACR.",
       "revId": "c6b484cfa4df8480683dbfabe9fda21350584a1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0531cdd7_d3bcffd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-19T09:41:51Z",
+      "side": 1,
+      "message": "If you don\u0027t mind, I can quickly merge this patch since it is already CR+1 by another Nordic maintainer.",
+      "revId": "c6b484cfa4df8480683dbfabe9fda21350584a1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
