@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43e6cff9_55caa04f",
+        "filename": "interface/include/psa_ctrl_param.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-19T13:33:05Z",
+      "side": 1,
+      "message": "Please rename the file, as this is not part of formal psa now.\nLet\u0027s name it as:\n\ntfm_psa_call_params.h",
+      "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1f86bd_cee630eb",
+        "filename": "interface/include/psa_ctrl_param.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-19T13:33:05Z",
+      "side": 1,
+      "message": "I believe we dont need to add this for SPM code as we requires compile sources with C settings.",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f37b45d6_3a78244b",
         "filename": "interface/include/psa_ctrl_param.h",
         "patchSetId": 1
@@ -68,6 +108,24 @@
       "side": 1,
       "message": "Agree. It is also my concern.\nBesides, the in_len/out_len limit becomes very vague now. According to PSA FF-M, in_len + out_len \u003c\u003d 4. But the TF-M SPM backend uses 0xFF to mask them.\nAnd it is not safe to add any check prior to bit field construction in NS side.",
       "parentUuid": "5dd574a2_ab0feea5",
+      "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c75787_8942fb05",
+        "filename": "interface/include/psa_ctrl_param.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-19T13:33:05Z",
+      "side": 1,
+      "message": "Oops, one mistake in my sample code: the type is a signed value instead of unsigned.\n\nSummerize several points:\n- The original expression is not strong enough, we need to add mask to avoid bits overlap as you pointed out, it is agreed.\n- The value larger than 4 - as we could add simple runtime checking here, such as while loops to avoid introducing dependencies. As SPM would check the in/out length, we could leave it to SPM to validate as well.\n\nThe reason I am using a 8,8,16 arrangment is to:\n\n- Avoid bit field usage.\n- Apply compile warnings when assign size mismatch types as possible as we can, for exapmle, some simple service with static param defination. This would leave the responsibility to developer to check if he needs to apply a type conversion.\n\nCorrect the union (renamed a bit to make more sense):\n\n  union call_param_t {\n      struct {\n          int16_t  type;\n          uint8_t  inlen;\n          uint8_t  outlen;\n      } composite;\n      uint32_t  param_u32;\n  };\n\nIn most of the cases, just a static defination should work:\n\n  union call_param_t param \u003d {{PSA_CALL_TYPE, 1, 0}}; /* Rely on compiler warning, if develper write a huge value here */\n\n  psa_call(h, param.param_u32, invecs, outvecs);\n\nFor runtime developer API, it can be:\n\n  param.composite.type \u003d type; /* Rely on compiler warning to find problems */\n\nFor FF-M 1.x psa_call, the type is int32_t, the perfect way is to add a runtime checking here:\n\n  do {\n      param.composite.type \u003d (int16_t)type;\n      param.composite.inlen \u003d (uint8_t)inlen;\n      param.composite.outlen \u003d (uint8_t)outlen;\n  } while(((int32_t)(int16_t)type) !\u003d type); /* If value out of range, loop here - we can also add inlen checking here. */\n\n  psa_call(h, param.param_u32, invecs, outvecs);",
+      "parentUuid": "5adb96ed_7fc033d3",
       "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
