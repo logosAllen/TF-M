@@ -966,6 +966,11 @@ void notify_with_signal(int32_t partition_id, psa_signal_t signal)
         tfm_core_panic();
     }
 
+    __disable_irq();
+    if (!(partition->signals_allowed & signal)) {
+        tfm_core_panic();
+    }
+
     partition->signals_asserted |= signal;
 
     if (partition->signals_waiting & signal) {
@@ -974,6 +979,7 @@ void notify_with_signal(int32_t partition_id, psa_signal_t signal)
                       partition->signals_asserted & partition->signals_waiting);
         partition->signals_waiting &= ~signal;
     }
+    __enable_irq();
 }
 
 /**
@@ -989,12 +995,8 @@ void notify_with_signal(int32_t partition_id, psa_signal_t signal)
 void tfm_set_irq_signal(uint32_t partition_id, psa_signal_t signal,
                         uint32_t irq_line)
 {
-    __disable_irq();
-
     tfm_spm_hal_disable_irq(irq_line);
     notify_with_signal(partition_id, signal);
-
-    __enable_irq();
 }
 
 int32_t get_irq_line_for_signal(int32_t partition_id, psa_signal_t signal)
