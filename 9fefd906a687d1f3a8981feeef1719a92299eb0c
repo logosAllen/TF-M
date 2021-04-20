@@ -157,6 +157,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3b03fb_7e796a23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-04-20T11:33:53Z",
+      "side": 1,
+      "message": "Yes you\u0027re welcome to point to the files in nordic_nrf/common instead of duplicating them. If so we would add you as a reviewer of any patch changing them, so you can test on the DVK.",
+      "parentUuid": "2c0f986c_f6cc47c7",
+      "revId": "9fefd906a687d1f3a8981feeef1719a92299eb0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1599e47_3a86e0e1",
