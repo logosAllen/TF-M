@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c19bd7_103ea239",
+        "filename": "interface/include/psa_ctrl_param.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-20T02:49:10Z",
+      "side": 1,
+      "message": "I totally agree that using a bit-field uint32_t can save both space and time.\n\nMy point is: it is confusing to developers.\n\nI cannot find any comment which tells the valid value of in_len/out_len.\nFollowing PSA specs, the in_len/out_len cannot be larger than 4. So why is the mask of in_len/out_len defined as 0xFF? It will imply to developers that the in_len/out_len range is 0x0~0xFF?\n\nPlease also note that in_len/out_len in psa_call() is defined as size_t type. Therefore it can be possible that a client set in_len/out_len to 0xFFFF04. NS interface and TF-M will successfully complete the request after in_len/out_len is masked with 0xFF. However, this request shall be rejected and returned as an error.\nIt is not a good programming practice.\nIt may also mislead NS client to access the invalid address which TF-M previously returned success. It may even also cause some other incidents.",
+      "parentUuid": "98c75787_8942fb05",
+      "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "626f66cd_ebef7f35",
         "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
         "patchSetId": 1
