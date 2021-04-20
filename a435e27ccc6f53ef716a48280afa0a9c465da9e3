@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8229a8_27a80c58",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-20T02:18:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0dab91f_516b3370",
+      "range": {
+        "startLine": 257,
+        "startChar": 33,
+        "endLine": 257,
+        "endChar": 64
+      },
+      "revId": "a435e27ccc6f53ef716a48280afa0a9c465da9e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e1f6db_2f2b1db4",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "\u0027stateless_handle\u0027 is the original attribute in manifest and used as \"index\"\nWhile here, it\u0027s the stateless_handle value.\nI\u0027m trying to distingush them and keep the original value as well in case it might be needed in the future.\nBut the main point is to make to relationships between index and value clear.",
       "parentUuid": "994e282d_35f417be",
+      "range": {
+        "startLine": 259,
+        "startChar": 45,
+        "endLine": 259,
+        "endChar": 61
+      },
+      "revId": "a435e27ccc6f53ef716a48280afa0a9c465da9e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40228a2a_532f39e6",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-20T02:18:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f1d2c47_0015e1e4",
       "range": {
         "startLine": 259,
         "startChar": 45,
