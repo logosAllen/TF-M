@@ -301,6 +301,30 @@
       },
       "revId": "c2c02944205b6ac59881e01f4c45167796163978",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e774c01_aeb32e32",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-20T10:39:19Z",
+      "side": 1,
+      "message": "Make sense. The working directory setting is missed when signing a combined image. Fixing that is more reasonable. I will update it.",
+      "parentUuid": "211abf03_714a4625",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
