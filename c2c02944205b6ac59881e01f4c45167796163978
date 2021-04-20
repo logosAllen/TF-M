@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f16fb823_78534190",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-20T09:18:28Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right the version ones are more tricky.",
+      "parentUuid": "678d7400_34f46040",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48ce18d1_78b8e178",
         "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
         "patchSetId": 1
@@ -245,6 +269,30 @@
       "side": 1,
       "message": "line 115 of which file?",
       "parentUuid": "4c857c01_bcbbc269",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211abf03_714a4625",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-20T09:18:28Z",
+      "side": 1,
+      "message": "bl2/ext/mcuboot/CMakeLists.txt",
+      "parentUuid": "e7799016_f2fbee85",
       "range": {
         "startLine": 38,
         "startChar": 0,
