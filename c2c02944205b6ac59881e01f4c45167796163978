@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9252b9e5_6e5dcce9",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-20T08:22:40Z",
+      "side": 1,
+      "message": "Ah, that makes sense. You can do an import inside the main function I think (Though it\u0027s not common), so we could do that. Then the only issue would be the types used in the @click options - I think we might be able to use an equivalent standard types, since it\u0027s really just a representation of a hex integer.",
+      "parentUuid": "1517f61a_d2d9dd71",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48ce18d1_78b8e178",
         "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
         "patchSetId": 1
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "The os.cwd() is the current working path, it is build_dir/bl2/ext/mcuboot.\nThe path of imgtool from upstream mcuboot is build_dir/lib/ext/mcuboot-src/\n# scripts/imgtool/.\nIf the user set the mcuboot path manually by -DMCUBOOT_PATH, then the imgtool is in that repo path.",
       "parentUuid": "48ce18d1_78b8e178",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "c2c02944205b6ac59881e01f4c45167796163978",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c857c01_bcbbc269",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-20T08:22:40Z",
+      "side": 1,
+      "message": "Ah, so it\u0027s easy to miss but the `ADD_CUSTOM_COMMAND`s allow you to set the working directory that they are running in - see line 115:\n\n`WORKING_DIRECTORY ${MCUBOOT_PATH}/scripts`\n\nSo it should be the case already that os.cwd() is being inserted into the start of the path, so should already prefer mcuboot imgtool. This might not actually be working, but I think it\u0027s easier to fix a bug with the current one than change it completely.",
+      "parentUuid": "c21903dc_53b05e85",
       "range": {
         "startLine": 38,
         "startChar": 0,
