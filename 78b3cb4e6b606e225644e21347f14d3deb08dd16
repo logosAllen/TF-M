@@ -68,6 +68,23 @@
       "parentUuid": "af07c600_067b5e28",
       "revId": "78b3cb4e6b606e225644e21347f14d3deb08dd16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14de8084_b976369f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-20T02:28:15Z",
+      "side": 1,
+      "message": "CI failed since this patch has to co-work with tf-m-tests changes: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/9601",
+      "revId": "78b3cb4e6b606e225644e21347f14d3deb08dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
