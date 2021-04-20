@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7513bf_f3b2f339",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-20T03:23:52Z",
+      "side": 1,
+      "message": "Why not to use PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Limit) to keep align with .limit below?\n\nS_PSP_STACK_SIZE is not a standard definition and probably will be changed later.",
+      "range": {
+        "startLine": 144,
+        "startChar": 32,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "8808234a119adf601b6b02170a25b19fcec1e465",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
