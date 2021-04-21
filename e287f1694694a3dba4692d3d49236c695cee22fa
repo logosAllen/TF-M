@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b129b778_26e18151",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-21T06:10:40Z",
+      "side": 1,
+      "message": "Thanks for the link.\n\nBut the link doesn\u0027t convince me :). As the compiler_ext_defs.h shows by itself, all the compilers available in TF-M support the same attribute keywords. So it is unnecessary to define another set of keywords just for compiler compatibilities.\n\nIt can be a bit necessary to decrease the attribute length. But my concern is, will it bring more complexity? If some developers still use __attribute__, especially in platform specific files, both implementations will exist and the code actually become more messy.",
+      "parentUuid": "3e99a1e9_c5846783",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 76
+      },
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22bd7377_1678b565",
         "filename": "secure_fw/spm/cmsis_func/spm_func.c",
         "patchSetId": 1
