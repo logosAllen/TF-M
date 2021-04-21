@@ -16,6 +16,23 @@
       "message": "Looks good, but fixes part of the warnings.\n\nWhat about these:\n\ntrusted-firmware-m/secure_fw/spm/cmsis_func/spm_func.c: In function \u0027tfm_spm_sfn_request_handler\u0027:\ntrusted-firmware-m/secure_fw/spm/cmsis_func/spm_func.c:452:31: warning: \u0027iovecs.orig_outvec\u0027 may be used uninitialized in this function [-Wmaybe-uninitialized]\n  452 |     runtime_data-\u003eorig_outvec \u003d iovec_ptr-\u003eorig_outvec;\n      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~\ntrusted-firmware-m/secure_fw/spm/cmsis_func/spm_func.c:805:27: note: \u0027iovecs.orig_outvec\u0027 was declared here\n  805 |     struct iovec_params_t iovecs;\n      |                           ^~~~~~\ntrusted-firmware-m/secure_fw/spm/cmsis_func/spm_func.c:448:5: warning: \u0027iovecs.out_len\u0027 may be used uninitialized in this function [-Wmaybe-uninitialize]\n  448 |     for (i \u003d 0U; i \u003c runtime_data-\u003eiovec_args.out_len; ++i) {\n      |     ^~~\ntrusted-firmware-m/secure_fw/spm/cmsis_func/spm_func.c:805:27: note: \u0027iovecs.out_len\u0027 was declared here\n  805 |     struct iovec_params_t iovecs;\n      |                           ^~~~~~\ntrusted-firmware-m/secure_fw/spm/cmsis_func/spm_func.c:443:5: warning: \u0027iovecs.in_len\u0027 may be used uninitialized in this function [-Wmaybe-uninitialized]\n  443 |     for (i \u003d 0U; i \u003c runtime_data-\u003eiovec_args.in_len; ++i) {\n      |     ^~~\ntrusted-firmware-m/secure_fw/spm/cmsis_func/spm_func.c:805:27: note: \u0027iovecs.in_len\u0027 was declared here\n  805 |     struct iovec_params_t iovecs;",
       "revId": "a05d55949ad71d5cfb9c5547dc840a666a52ecf7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4621c87_77ddf138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-21T09:24:11Z",
+      "side": 1,
+      "message": "Oops, saw the fix for them. Please ignore my last comment.",
+      "revId": "a05d55949ad71d5cfb9c5547dc840a666a52ecf7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
