@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef71a64c_cdeee2e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-21T01:41:17Z",
+      "side": 1,
+      "message": "May I know why? It looks like __aligned()/__section() is not native compiler keyword. Will it bring conflict iwhile integrating other projects which also contain __aligned() but have different definition?",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 76
+      },
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22bd7377_1678b565",
         "filename": "secure_fw/spm/cmsis_func/spm_func.c",
         "patchSetId": 1
@@ -14,6 +37,92 @@
       "writtenOn": "2021-04-20T17:25:46Z",
       "side": 1,
       "message": "I\u0027m curious what error this change addresses.",
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58470af4_432dd6e4",
+        "filename": "secure_fw/spm/cmsis_func/tfm_nspm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-21T01:41:17Z",
+      "side": 1,
+      "message": "Can we still keep the doxygen format? Since these are veneer functions, it is still necessary to provide a doxgen API description.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2989e140_91ee202e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-21T01:41:17Z",
+      "side": 1,
+      "message": "This j has been defined as uint32_t at the beginning of this function.\nThen it is re-defined to int32_t here. It can trigger another warning/error in more strict check rule.\n\nPlease turn this line into a simple variable set, without type definition.",
+      "range": {
+        "startLine": 744,
+        "startChar": 8,
+        "endLine": 744,
+        "endChar": 22
+      },
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54686e63_195dfd3f",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_nspm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-21T01:41:17Z",
+      "side": 1,
+      "message": "Perhaps the doxgen format can be kept.",
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ba21b0_bfc70e6e",
+        "filename": "secure_fw/spm/include/compiler_ext_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-21T01:41:17Z",
+      "side": 1,
+      "message": "So does any compiler not need the following definitions? Some versions of Armclang?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 72
+      },
       "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
