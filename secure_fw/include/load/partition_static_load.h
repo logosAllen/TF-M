@@ -33,4 +33,9 @@
      (ps->ndeps) * sizeof(uint32_t) +                               \
      (ps->nservices) * sizeof(struct service_static_info_t))
 
+#define STATIC_INF_DEPS(ps)                                         \
+    ((uintptr_t)ps->vars + STATIC_INFO_EXT_LENGTH * sizeof(uintptr_t))
+#define STATIC_INF_SERVICE(ps)                                      \
+    ((uintptr_t)STATIC_INF_DEPS(ps) + ps->ndeps * sizeof(uint32_t))
+
 #endif /* __PARTITION_STATIC_LOAD_H__ */
