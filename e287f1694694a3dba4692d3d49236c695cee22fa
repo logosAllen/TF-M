@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18409d4a_367e4e1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-21T06:50:00Z",
+      "side": 1,
+      "message": "The reason is the static checking tool treats sources as linux sources, so it needs linux style customized attribute, such as __section and __algined.\n\nWe can do two things:\n\n- Define those prepocessors not included in CMSIS headers here as extended.\n- Or disable checking on these checks.",
+      "parentUuid": "b129b778_26e18151",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 76
+      },
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22bd7377_1678b565",
         "filename": "secure_fw/spm/cmsis_func/spm_func.c",
         "patchSetId": 1
