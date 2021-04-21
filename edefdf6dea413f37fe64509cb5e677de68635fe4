@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f88a9397_8fdd8cfb",
+        "filename": "interface/include/array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-21T03:29:33Z",
+      "side": 1,
+      "message": "That was my point.\nArrary.h should contain arary codes, putting IOVEC_LEN here is not good.\nUnless we create another utils.h to include arrary.h and define IOVEC_LEN.......",
+      "parentUuid": "7199a6fa_8f12bf2d",
+      "revId": "edefdf6dea413f37fe64509cb5e677de68635fe4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "571b5f96_13f292d4",
         "filename": "interface/src/tfm_audit_func_api.c",
         "patchSetId": 3
