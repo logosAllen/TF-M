@@ -106,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59969da2_5ad4440c",
+        "filename": "secure_fw/spm/cmsis_func/tfm_nspm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-21T05:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58470af4_432dd6e4",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2989e140_91ee202e",
@@ -129,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6460231_76056c58",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-21T05:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2989e140_91ee202e",
+      "range": {
+        "startLine": 744,
+        "startChar": 8,
+        "endLine": 744,
+        "endChar": 22
+      },
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54686e63_195dfd3f",
@@ -142,6 +190,24 @@
       "writtenOn": "2021-04-21T01:41:17Z",
       "side": 1,
       "message": "Perhaps the doxgen format can be kept.",
+      "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43cad5e2_5382ac9f",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_nspm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-21T05:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54686e63_195dfd3f",
       "revId": "e287f1694694a3dba4692d3d49236c695cee22fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
