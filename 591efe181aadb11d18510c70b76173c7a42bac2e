@@ -70,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44dca41e_c8813515",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-04-21T08:07:41Z",
+      "side": 1,
+      "message": "There are many differences, the code is split in internal flash on the nRF5340 but for the BL5340 it has the primary slot in internal flash and the secondary slot on QSPI so this requires different drivers and interfacing. The NV counter for the nRF5340 suffers from only having a single sector for it, during a write if the power is lost then the contents is lost whereas on the BL5340 there is a main and backup sector, if power is lost after an erase but before a write then the backup will be used instead and no data will be lost. The platform test differs because the BL5340 uses a GPIO port expander and nRF5340 does not. There are some misc. files that are the same in both e.g. nrfx_log.h but I do not see that these files are ever likely to be updated and do not want to use an include path to the main nrf5340 directory in case it uses files there over files in the BL5340 directory - assuming that in the future cryptocell support is added for the nrf5340 and new files are added to that folder then it might be that these files need adapting to our module, so we would need to make those changes separately. I would personally prefer not to have a specific commit where the files used are not valid for our module.\n\nThe linker .ld files and startup .S files are the same across both and could possibly be referenced, what is Nordic\u0027s plan with these files, will they be receiving updates in the future that changes the overall current setup they perform or would it be maintenance/bug fix only changes?",
+      "parentUuid": "4fb0739a_f9b8cab0",
+      "revId": "591efe181aadb11d18510c70b76173c7a42bac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e689fc2_988056ee",
