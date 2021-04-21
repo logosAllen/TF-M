@@ -84,7 +84,7 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
     }
 
     /* It is a PROGRAMMER ERROR if connecting to a stateless service. */
-    if (!service->service_db->connection_based) {
+    if (SERVICE_GET_STATELESS_INDICATOR(service->service_db->flags)) {
         TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
