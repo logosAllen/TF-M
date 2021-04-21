@@ -251,7 +251,7 @@ void tfm_spm_psa_set_rhandle(uint32_t *args)
     }
 
     /* It is a PROGRAMMER ERROR if a stateless service sets rhandle. */
-    if (!msg->service->service_db->connection_based) {
+    if (SERVICE_GET_STATELESS_INDICATOR(msg->service->service_db->flags)) {
         tfm_core_panic();
     }
 
@@ -527,7 +527,7 @@ void tfm_spm_psa_reply(uint32_t *args)
              * psa_call().
              */
             update_caller_outvec_len(msg);
-            if (!service->service_db->connection_based) {
+            if (SERVICE_GET_STATELESS_INDICATOR(service->service_db->flags)) {
                 tfm_spm_free_conn_handle(service, conn_handle);
             }
         } else {
