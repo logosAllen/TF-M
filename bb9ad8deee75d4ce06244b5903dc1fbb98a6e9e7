@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09cbcaee_02d69768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000532
+      },
+      "writtenOn": "2021-04-22T14:26:40Z",
+      "side": 1,
+      "message": "Hi Summer, I noticed that you have recently pushed a patch: \"Docs: Restructure the documents\". Should I resubmit this patch on top of it.",
+      "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4be59bf_f128deb8",
         "filename": "docs/getting_started/tfm_sw_requirement.rst",
         "patchSetId": 1
@@ -14,6 +31,30 @@
       "writtenOn": "2021-04-21T22:07:33Z",
       "side": 1,
       "message": "Appeared the GNU make for Windows is one of the troublemakers being not easy to find in the internet. Worth to put here at least one URL to download.",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 14
+      },
+      "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3062fefe_40225efd",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000532
+      },
+      "writtenOn": "2021-04-22T14:26:40Z",
+      "side": 1,
+      "message": "There is also a make.exe (version 4.2) available within Windows ARM DS. Probably we can use that as well. I do not have a proper Windows sandbox setup where I can test out the various configurations, hence did not change the windows instructions.",
+      "parentUuid": "a4be59bf_f128deb8",
       "range": {
         "startLine": 214,
         "startChar": 6,
