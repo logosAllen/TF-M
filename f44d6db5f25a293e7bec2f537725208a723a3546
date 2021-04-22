@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9b0521_508dbaf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-22T02:15:47Z",
+      "side": 1,
+      "message": "Mannual test:\nI tested with the local mcuboot repo as well as the upstream mcuboot repo.\nLocal mcuboot repo: \ncmake -S ./ -B cmake_build -DTFM_PLATFORM\u003dmusca_b1/sse_200 -DMCUBOOT_HW_KEY\u003dOFF -D CMAKE_BUILD_TYPE\u003dDebug -D TFM_NS_CLIENT_IDENTIFICATION\u003dOFF -DMCUBOOT_SIGNATURE_TYPE\u003dRSA -DITS_MAX_ASSET_SIZE\u003d1300 -DPS_RAM_FS\u003dON -DMCUBOOT_SIGNATURE_KEY_LEN\u003d2048 -DCRYPTO_HW_ACCELERATOR\u003dOFF  -DCRYPTO_ENGINE_BUF_SIZE\u003d0x8000 -DTFM_PARTITION_FIRMWARE_UPDATE\u003don -DMCUBOOT_DATA_SHARING\u003dON -DMCUBOOT_PATH\u003d../mcuboot -DMCUBOOT_IMAGE_NUMBER\u003d1 -DTEST_S\u003don -DTEST_NS\u003don\nThe imgtool package path is:\n/mnt/c/code/arm-code/mcuboot/scripts/imgtool/__init__.py\n\nUpstream mcuboot repo:\ncmake -S ./ -B cmake_build -DTFM_PLATFORM\u003dmusca_b1/sse_200 -DMCUBOOT_HW_KEY\u003dOFF -D CMAKE_BUILD_TYPE\u003dDebug -D TFM_NS_CLIENT_IDENTIFICATION\u003dOFF -DMCUBOOT_SIGNATURE_TYPE\u003dRSA -DITS_MAX_ASSET_SIZE\u003d1300 -DPS_RAM_FS\u003dON -DMCUBOOT_SIGNATURE_KEY_LEN\u003d2048 -DCRYPTO_HW_ACCELERATOR\u003dOFF  -DCRYPTO_ENGINE_BUF_SIZE\u003d0x8000 -DTFM_PARTITION_FIRMWARE_UPDATE\u003don -DMCUBOOT_DATA_SHARING\u003dON -DMCUBOOT_IMAGE_NUMBER\u003d1 -DTEST_S\u003don -DTEST_NS\u003don\nThe imgtool package path is:\n/mnt/c/code/arm-code/trusted-firmware-m/cmake_build/lib/ext/mcuboot-src/scripts/imgtool/__init__.py\n",
+      "revId": "f44d6db5f25a293e7bec2f537725208a723a3546",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
