@@ -34,9 +34,7 @@ macro(tfm_toolchain_reset_compiler_flags)
     set_property(DIRECTORY PROPERTY COMPILE_OPTIONS "")
 
     add_compile_options(
-        --specs=nano.specs
         -Wall
-        -Wno-format
         -Wno-return-type
         -Wno-unused-but-set-variable
         -c
@@ -58,7 +56,6 @@ macro(tfm_toolchain_reset_linker_flags)
 
     add_link_options(
         --entry=Reset_Handler
-        --specs=nano.specs
         LINKER:-check-sections
         LINKER:-fatal-warnings
         LINKER:--gc-sections
