@@ -16,6 +16,23 @@
       "message": "Thanks for proposing a fix for this, Dev. (The fix was needed to enable CSR generation with the PSA Crypto API as a backend.)",
       "revId": "4e43be2ce582533add626ea47d574a5f8fac6d10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2b8b94_f21bb79c",
+        "filename": "interface/include/psa/crypto_client_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-22T08:44:18Z",
+      "side": 1,
+      "message": "It is very nice to workaround this issue.\n\nBut I\u0027m wondering how \"temporary\" this workaround is ? :) Is there any plan to entirely fix this issue?\n\nCompared to the psa_key_attributes_s defined in Mbed TLS, it looks like only bits and type match each other.\nSo what about the remaining fields?\nWill any issue occur when both Mbed TSL and TF-M touch the non-compliant fields?\nBesides, if Mbed TLS enables and uses a filed, which is unavailable in TF-M, can TF-M operation behavior be different from Mbed TLS expect?",
+      "revId": "4e43be2ce582533add626ea47d574a5f8fac6d10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
