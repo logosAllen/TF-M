@@ -16,6 +16,23 @@
       "message": "Staging CI test with tf-m-tests patches: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/50/",
       "revId": "7b39e548e1405f37c672686421c1288dd6849d34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730a12c4_ef478907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-24T13:04:36Z",
+      "side": 1,
+      "message": "Manual tests succeed with tf-m-tests patches on AN521 FVP\n- GNUARM 8.3.1/Armclang 6.10\n- Release\n- Level 1/2/3\n- IPC/Library model\n- S + NS tests\n\nManual build succeed with tf-m-tests patches on PSoC 64\n- GNUARM 8.3.1/Armclang 6.10\n- Release\n- Level 1/2/3\n- NS mailbox no thread/thread\n- S + NS tests",
+      "revId": "7b39e548e1405f37c672686421c1288dd6849d34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
