@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29ffc67e_ae4c9aac",
+        "filename": "interface/include/array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-25T05:43:25Z",
+      "side": 1,
+      "message": "Could it be named as utils.h?",
+      "parentUuid": "f88a9397_8fdd8cfb",
+      "revId": "edefdf6dea413f37fe64509cb5e677de68635fe4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "571b5f96_13f292d4",
         "filename": "interface/src/tfm_audit_func_api.c",
         "patchSetId": 3
@@ -67,6 +85,30 @@
       "writtenOn": "2021-04-19T08:38:28Z",
       "side": 1,
       "message": "Actually all these can be replaced with IOVEC_lEN",
+      "range": {
+        "startLine": 15,
+        "startChar": 26,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "edefdf6dea413f37fe64509cb5e677de68635fe4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca16a5d_ec1a651e",
+        "filename": "interface/src/tfm_audit_func_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-25T05:43:25Z",
+      "side": 1,
+      "message": "Is it necessary to replace all ARRAY_SIZE with IOVEC_IEN? Or could we just leave as it is in this patch?",
+      "parentUuid": "571b5f96_13f292d4",
       "range": {
         "startLine": 15,
         "startChar": 26,
