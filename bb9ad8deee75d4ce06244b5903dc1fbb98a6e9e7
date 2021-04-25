@@ -80,6 +80,76 @@
       },
       "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7daef91a_7fe0bad7",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-04-25T08:24:08Z",
+      "side": 1,
+      "message": "I downloaded GUNU make from: http://gnuwin32.sourceforge.net/packages/make.htm",
+      "parentUuid": "3062fefe_40225efd",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 14
+      },
+      "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75bc3992_1d59d316",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-04-25T08:24:08Z",
+      "side": 1,
+      "message": "In which terminal are these commands run? I think it\u0027s necessary to remind document readers to use git bash, not windows command prompt.",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 25
+      },
+      "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203d9cc9_a9b33a7a",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-04-25T08:24:08Z",
+      "side": 1,
+      "message": "Here I cannot recurrent with DS5 2021.1 to set armclang in Ubuntu 18.04 or Windows 10. But ARM Compiler Toolchain works. Can you recurrent it by DS5 with high version?",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 47
+      },
+      "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
