@@ -1,6 +1,201 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4adc8f6d_2c7411e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-25T13:31:09Z",
+      "side": 1,
+      "message": "Thanks. for me it is good enough as initial patches, plese fix those you can fix in this patch.",
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5b79a4_9c2940e6",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-25T13:31:09Z",
+      "side": 1,
+      "message": "This file is accessed by spm only, so it can be moved into:\n\n\"secure_fw/include/load\"\n\nAlso this file contains the \u0027static\u0027 related information.",
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70dc919d_732c2856",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-25T13:31:09Z",
+      "side": 1,
+      "message": "Why it is still here? Who is using this?\n\nThis is a linker specific define, should be defined in the scope of platform or architecture related sources.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b82def56_0d9dc851",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-25T13:31:09Z",
+      "side": 1,
+      "message": "Thread is part of runtime, not load, so here you just need to define the partition priority, and define thread info in other place, when loading you can convert the partition priority into runtime priority by preprocessors/functions:\n\nIn our static load case:\n\nthread.h:\n#define THRD_PRI_HIGH   3\n\nload_static.h:\n#define PTXN_PRI_HIGH   3\n\n#define TO_THREAD_PRIORITY(x) x\n\ncompile_defs_check.h: /* once time including is good enough, propose in main.c */\n\n#if TO_THREAD_PRIORITY(PTXN_PRI_HIGH) !\u003d THRD_PRI_HIGH\n#error ...\n#endif\n\nruntime.c\nthread-\u003epriority \u003d TO_THREAD_PRIORITY(p-\u003epriority);\n\nIn other load case:\nthread.h:\n#define THRD_PRIOR_HIGH   8\n\nload_other.h:\n#define TO_THREAD_PRIORITY(x) (x + 5)",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8311594f_67664be6",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-25T13:31:09Z",
+      "side": 1,
+      "message": "An ideal way here is to put priority in lower bits, so a masking here would simplify the shifting operation.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f750509_0d9beb19",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-25T13:31:09Z",
+      "side": 1,
+      "message": "The name is confusing, what is service ns clients?\nAre you mentioning the NS partition?",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c6f913_740092ba",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-25T13:31:09Z",
+      "side": 1,
+      "message": "These can be moved into partition_load_static.h. The function has different definations under different load.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad2222c_05e89b79",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-25T13:31:09Z",
+      "side": 1,
+      "message": "do not name it as iso, which looks simliar to the \"ISO\".\n\nJust say \u0027memory_region_t\u0027 is good enough.",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b318642_584fdab1",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-25T13:31:09Z",
+      "side": 1,
+      "message": "load/service_partition_defs.h",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d62a53ea_e1c3a01d",
