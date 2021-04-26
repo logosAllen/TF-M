@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6acf5e0_03f1a3a1",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-26T03:30:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dd5b79a4_9c2940e6",
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70dc919d_732c2856",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-25T13:31:09Z",
       "side": 1,
       "message": "Why it is still here? Who is using this?\n\nThis is a linker specific define, should be defined in the scope of platform or architecture related sources.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2686d19c_0b1fcecf",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-26T03:30:11Z",
+      "side": 1,
+      "message": "Used by those generated storage c source files: the isolation memory variables.\nAlso used by partition loader: get the start and end of partition static data section.\n\nI believe \"region.h\" is a proper place for it?",
+      "parentUuid": "70dc919d_732c2856",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bcd887_c1d03e5d",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-26T03:30:11Z",
+      "side": 1,
+      "message": "Will put thread definitions back to \"tfm_thread.h\" and define partition priority separately.",
+      "parentUuid": "b82def56_0d9dc851",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8311594f_67664be6",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-04-25T13:31:09Z",
       "side": 1,
       "message": "An ideal way here is to put priority in lower bits, so a masking here would simplify the shifting operation.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a45d86_3d5957dd",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-26T03:30:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8311594f_67664be6",
       "range": {
         "startLine": 47,
         "startChar": 8,
@@ -127,6 +217,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "814454f6_74924ff8",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-26T03:30:11Z",
+      "side": 1,
+      "message": "It is the \"ns_clients\" member in the service static.\nSERVICE_NS_CLIENTS_ALLOWED ?",
+      "parentUuid": "5f750509_0d9beb19",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65c6f913_740092ba",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-04-25T13:31:09Z",
       "side": 1,
       "message": "These can be moved into partition_load_static.h. The function has different definations under different load.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7b8032_a6f112f9",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-26T03:30:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65c6f913_740092ba",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -173,6 +311,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6af0f7_f1ddcbc4",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-26T03:30:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cad2222c_05e89b79",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b318642_584fdab1",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-04-25T13:31:09Z",
       "side": 1,
       "message": "load/service_partition_defs.h",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d63b15c_65895799",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-26T03:30:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b318642_584fdab1",
       "range": {
         "startLine": 19,
         "startChar": 10,
@@ -233,6 +419,30 @@
       "side": 1,
       "message": "It means how the partition is stored in the system.",
       "parentUuid": "d62a53ea_e1c3a01d",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543848a5_8c5bf64f",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-04-26T03:30:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d312692_33f761f8",
       "range": {
         "startLine": 88,
         "startChar": 13,
