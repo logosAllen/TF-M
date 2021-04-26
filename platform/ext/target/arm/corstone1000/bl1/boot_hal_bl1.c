@@ -1,29 +1,29 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
-#include <stdio.h>
+#include "uart_stdout.h"
 #include "cmsis.h"
-#include "region.h"
 #include "boot_hal.h"
 #include "Driver_Flash.h"
+#include "region_defs.h"
 #include "flash_layout.h"
-#include "bootutil/fault_injection_hardening.h"
-#include "bootutil/bootutil_log.h"
+#include "fih.h"
 #include "firewall.h"
-#include "watchdog.h"
+#include "region.h"
 #include "mpu_config.h"
-#include "tfm_plat_otp.h"
-#include "tfm_plat_provisioning.h"
+#include <stdbool.h>
+#include "watchdog.h"
 #include "fwu_agent.h"
 
-#if defined(CRYPTO_HW_ACCELERATOR) || \
-    defined(CRYPTO_HW_ACCELERATOR_OTP_PROVISIONING)
+#ifdef CRYPTO_HW_ACCELERATOR
 #include "crypto_hw.h"
-#endif
+#endif /* CRYPTO_HW_ACCELERATOR */
+
+bool firewall_is_configured = false;
 
 /* Flash device name must be specified by target */
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
@@ -581,24 +581,20 @@ static void setup_host_firewall(void)
        fw_lockdown(FW_FULL_LOCKDOWN);
 }
 
-
-__attribute__((naked)) void boot_clear_bl2_ram_area(void)
+int32_t bl1_image_get_flash_offset(uint32_t image_id)
 {
-    __ASM volatile(
-        ".syntax unified                             \n"
-        "movs    r0, #0                              \n"
-        "ldr     r1, =Image$$ER_DATA$$Base           \n"
-        "ldr     r2, =Image$$ARM_LIB_HEAP$$ZI$$Limit \n"
-        "subs    r2, r2, r1                          \n"
-        "Loop:                                       \n"
-        "subs    r2, #4                              \n"
-        "blt     Clear_done                          \n"
-        "str     r0, [r1, r2]                        \n"
-        "b       Loop                                \n"
-        "Clear_done:                                 \n"
-        "bx      lr                                  \n"
-         : : : "r0" , "r1" , "r2" , "memory"
-    );
+    uint32_t bank_offset;
+
+    bl1_get_boot_bank(&bank_offset);
+
+    switch(image_id) {
+        case 0:
+            return bank_offset + FLASH_AREA_0_OFFSET;
+        case 1:
+            return bank_offset + FLASH_AREA_1_OFFSET;
+        default:
+            FIH_PANIC;
+    }
 }
 
 extern void add_bank_offset_to_image_offset(uint32_t bank_offset);
@@ -606,55 +602,65 @@ extern void add_bank_offset_to_image_offset(uint32_t bank_offset);
 int32_t boot_platform_init(void)
 {
     int32_t result;
-    uint32_t bank_offset;
 
     result = corstone1000_watchdog_init();
     if (result != ARM_DRIVER_OK) {
         return 1;
     }
 
-#if !(PLATFORM_IS_FVP)
-    setup_mpu();
-#endif
-    setup_se_firewall();
-#if !(PLATFORM_IS_FVP)
-    setup_host_firewall();
+    if (!firewall_is_configured) {
+#ifndef PLATFORM_IS_FVP
+        setup_mpu();
+#endif /* !PLATFORM_IS_FVP */
+
+        setup_se_firewall();
+
+#ifndef PLATFORM_IS_FVP
+        setup_host_firewall();
+#endif /* !PLATFORM_IS_FVP */
+        firewall_is_configured = true;
+    }
+
+#if defined(TFM_BL1_LOGGING) || defined(TEST_BL1_1) || defined(TEST_BL1_2)
+    stdio_init();
+#endif /* defined(TFM_BL1_LOGGING) || defined(TEST_BL1_1) || defined(TEST_BL1_2) */
+
+#ifdef PLATFORM_IS_FVP
+    result = FLASH_DEV_NAME_SE_SECURE_FLASH.Initialize(NULL);
+    if (result != ARM_DRIVER_OK) {
+        return 1;
+    }
 #endif
 
     result = FLASH_DEV_NAME.Initialize(NULL);
     if (result != ARM_DRIVER_OK) {
         return 1;
     }
-#if PLATFORM_DEFAULT_OTP
-   result = FLASH_DEV_NAME_SE_SECURE_FLASH.Initialize(NULL);
-   if (result != ARM_DRIVER_OK) {
-       return 1;
-   }
-#endif
+
+    return 0;
+}
+
+int32_t boot_platform_post_init(void)
+{
+    int32_t result;
+
+#ifndef PLATFORM_DEFAULT_BL1
+    uint32_t bank_offset = BANK_0_PARTITION_OFFSET;
+#endif /* !PLATFORM_DEFAULT_BL1 */
 
 #ifdef CRYPTO_HW_ACCELERATOR
     result = crypto_hw_accelerator_init();
     if (result) {
         return 1;
     }
+
+    (void)fih_delay_init();
 #endif /* CRYPTO_HW_ACCELERATOR */
 
-    result = tfm_plat_otp_init();
-    if (result != TFM_PLAT_ERR_SUCCESS) {
-        BOOT_LOG_ERR("OTP system initialization failed");
-        FIH_PANIC;
-    }
-
-    if (tfm_plat_provisioning_is_required()) {
-        result = fwu_metadata_provision();
-        if (result != FWU_AGENT_SUCCESS) {
-            BOOT_LOG_ERR("Provisioning FWU Metadata failed");
-            FIH_PANIC;
-        }
-    }
-
+#ifndef PLATFORM_DEFAULT_BL1
     bl1_get_boot_bank(&bank_offset);
     add_bank_offset_to_image_offset(bank_offset);
+#endif /* !PLATFORM_DEFAULT_BL1 */
 
     return 0;
 }
@@ -674,8 +680,6 @@ void boot_platform_quit(struct boot_arm_vector_table *vt)
     if (result) {
         while (1);
     }
-
-    (void)fih_delay_init();
 #endif /* CRYPTO_HW_ACCELERATOR */
 
     result = FLASH_DEV_NAME.Uninitialize();
@@ -683,12 +687,21 @@ void boot_platform_quit(struct boot_arm_vector_table *vt)
         while (1);
     }
 
-#if PLATFORM_DEFAULT_OTP
+#ifdef PLATFORM_IS_FVP
     result = FLASH_DEV_NAME_SE_SECURE_FLASH.Uninitialize();
     if (result != ARM_DRIVER_OK) {
         while (1);
     }
 #endif
+
+#if defined(TFM_BL1_LOGGING) || defined(TEST_BL1_1) || defined(TEST_BL1_2)
+    stdio_uninit();
+#endif /* defined(TFM_BL1_LOGGING) || defined(TEST_BL1_1) || defined(TEST_BL1_2) */
+
+    result = corstone1000_watchdog_finish();
+    if (result != ARM_DRIVER_OK) {
+        while (1);
+    }
 
     vt_cpy = vt;
 
