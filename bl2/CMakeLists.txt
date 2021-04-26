@@ -136,7 +136,31 @@ target_compile_options(bl2_mbedx509
 ############################### CODE SHARING ###################################
 
 if (TFM_CODE_SHARING)
-    compiler_create_shared_code(bl2 ${CMAKE_CURRENT_SOURCE_DIR}/src/shared_symbol_template.txt)
+    target_share_symbols(bl2
+        mbedtls_asn1
+        mbedtls_mpi
+        mbedtls_platform
+        mbedtls_rsa
+
+        #This group is only relevant if BL2 image encryption is on
+        mbedtls_md
+
+        #This group has two functions that cause runtime errors when shared, so the
+        #error-free ones are listed piece by piece
+        mbedtls_internal_sha256
+        mbedtls_sha256_free
+        mbedtls_sha256_init
+        mbedtls_sha256_ret
+        mbedtls_sha256_starts_ret
+
+        #Symbols necessary to make sharing additional functions possible
+        mbedtls_calloc
+        mbedtls_free
+
+        #Miscellaneous functions
+        mbedtls_exit
+        memset_func
+    )
 
     if (NOT EXISTS ${MBEDCRYPTO_PATH}/library/code_share.c)
         message(FATAL_ERROR "File ${MBEDCRYPTO_PATH}/library/code_share.c does not exist.
