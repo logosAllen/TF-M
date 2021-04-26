@@ -32,18 +32,8 @@
 #define SRAM_BASE                       (0x30000000)
 #define SRAM_SIZE                       (0x80000)     /* 512 KB */
 
-#define BL2_DATA_GAP_SIZE               (0x09000)     /* 36 KB */
-
-#define BL1_DATA_START                  (SRAM_BASE)
-#define BL1_DATA_SIZE                   (0x10000)     /* 64 KiB*/
-#define BL1_DATA_LIMIT                  (BL1_DATA_START + BL1_DATA_SIZE - 1)
-
-#ifdef BL1
-
-#define IMAGE_EXECUTABLE_RAM_START      (SRAM_BASE + BL1_DATA_SIZE)
-#define IMAGE_EXECUTABLE_RAM_SIZE       (SRAM_SIZE - BL1_DATA_SIZE)
-
-#endif /* BL1 */
+#define BL2_DATA_GAP_SIZE               (0x08800)     /* S_UNPRIV_DATA_SIZE
+                                                         + BOOT_TFM_SHARED_DATA_SIZE */
 
 /*****************/
 /***** Flash *****/
@@ -123,9 +113,6 @@
 #define FIP_PARTITION_SIZE              (0x200000)   /* 2 MB */
 #define KERNEL_PARTITION_SIZE           (0xC00000)   /* 12 MB */
 
-
-
-
 /* 1MB: space in flash to store metadata and uefi variables */
 #define FWU_METADATA_FLASH_DEV          (FLASH_DEV_NAME)
 #define FWU_METADATA_FLASH_SECTOR_SIZE  (FLASH_SECTOR_SIZE)
@@ -154,53 +141,53 @@
 /************************************************************/
 
 /* Image 0: BL2 primary and secondary images */
-#define FLASH_AREA_8_ID                 (1)
-#define FLASH_AREA_8_OFFSET             (0) /* starting from 0th offset of the bank */
-#define FLASH_AREA_8_SIZE               (SE_BL2_PARTITION_SIZE)
+#define FLASH_AREA_0_ID                 (1)
+#define FLASH_AREA_0_OFFSET             (0) /* starting from 0th offset of the bank */
+#define FLASH_AREA_0_SIZE               (SE_BL2_PARTITION_SIZE)
 
-#define FLASH_AREA_9_ID                 (FLASH_AREA_8_ID + 1)
-#define FLASH_AREA_9_OFFSET             (FLASH_AREA_8_OFFSET + FLASH_AREA_8_SIZE)
-#define FLASH_AREA_9_SIZE               (SE_BL2_PARTITION_SIZE)
+#define FLASH_AREA_1_ID                 (FLASH_AREA_0_ID + 1)
+#define FLASH_AREA_1_OFFSET             (FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE)
+#define FLASH_AREA_1_SIZE               (SE_BL2_PARTITION_SIZE)
 
-#define FWU_METADATA_IMAGE_0_OFFSET     (FLASH_AREA_8_OFFSET)
-#define FWU_METADATA_IMAGE_0_SIZE_LIMIT (FLASH_AREA_8_SIZE + FLASH_AREA_9_SIZE)
+#define FWU_METADATA_IMAGE_0_OFFSET     (FLASH_AREA_0_OFFSET)
+#define FWU_METADATA_IMAGE_0_SIZE_LIMIT (FLASH_AREA_0_SIZE + FLASH_AREA_1_SIZE)
 
 /* Macros needed to imgtool.py, used when creating BL2 signed image */
 #define BL2_IMAGE_LOAD_ADDRESS          (SRAM_BASE + TFM_PARTITION_SIZE + BL2_DATA_GAP_SIZE)
 #define BL2_IMAGE_OFFSET                (0x0)
 #define BL2_IMAGE_MAX_SIZE              (SE_BL2_PARTITION_SIZE)
 
-#define BL1_FLASH_AREA_IMAGE_PRIMARY(x)     (((x) == 0) ? FLASH_AREA_8_ID : \
+#define BL1_FLASH_AREA_IMAGE_PRIMARY(x)     (((x) == 0) ? FLASH_AREA_0_ID : \
                                                           255 )
-#define BL1_FLASH_AREA_IMAGE_SECONDARY(x)   (((x) == 0) ? FLASH_AREA_9_ID : \
+#define BL1_FLASH_AREA_IMAGE_SECONDARY(x)   (((x) == 0) ? FLASH_AREA_1_ID : \
                                                           255 )
 
 #define BL1_FLASH_AREA_IMAGE_SCRATCH        255
 
 /* Image 1: TF-M primary and secondary images */
-#define FLASH_AREA_0_ID                 (1)
-#define FLASH_AREA_0_OFFSET             (FLASH_AREA_9_OFFSET + \
-                                         FLASH_AREA_9_SIZE)
-#define FLASH_AREA_0_SIZE               (TFM_PARTITION_SIZE)
+#define FLASH_AREA_2_ID                 (1)
+#define FLASH_AREA_2_OFFSET             (FLASH_AREA_1_OFFSET + \
+                                         FLASH_AREA_1_SIZE)
+#define FLASH_AREA_2_SIZE               (TFM_PARTITION_SIZE)
 
-#define FLASH_AREA_1_ID                 (FLASH_AREA_0_ID + 1)
-#define FLASH_AREA_1_OFFSET             (FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE)
-#define FLASH_AREA_1_SIZE               (TFM_PARTITION_SIZE)
+#define FLASH_AREA_3_ID                 (FLASH_AREA_2_ID + 1)
+#define FLASH_AREA_3_OFFSET             (FLASH_AREA_2_OFFSET + FLASH_AREA_2_SIZE)
+#define FLASH_AREA_3_SIZE               (TFM_PARTITION_SIZE)
 
-#define FWU_METADATA_IMAGE_1_OFFSET     (FLASH_AREA_0_OFFSET)
-#define FWU_METADATA_IMAGE_1_SIZE_LIMIT (FLASH_AREA_0_SIZE + FLASH_AREA_1_SIZE)
+#define FWU_METADATA_IMAGE_1_OFFSET     (FLASH_AREA_2_OFFSET)
+#define FWU_METADATA_IMAGE_1_SIZE_LIMIT (FLASH_AREA_2_SIZE + FLASH_AREA_3_SIZE)
 
 /* Image 2: Host FIP */
 #define FIP_SIGNATURE_AREA_SIZE         (0x1000)      /* 4 KB */
 
-#define FLASH_FIP_OFFSET                (FLASH_AREA_1_OFFSET + \
-                                         FLASH_AREA_1_SIZE + FIP_SIGNATURE_AREA_SIZE)
+#define FLASH_FIP_OFFSET                (FLASH_AREA_3_OFFSET + \
+                                         FLASH_AREA_3_SIZE + FIP_SIGNATURE_AREA_SIZE)
 #define FLASH_FIP_ADDRESS               (FLASH_BASE_ADDRESS + FLASH_FIP_OFFSET)
 #define FLASH_FIP_SIZE                  (FIP_PARTITION_SIZE)
 
 /* Host BL2 (TF-A) primary and secondary image. */
-#define FLASH_AREA_2_ID                 (FLASH_AREA_1_ID + 1)
-#define FLASH_AREA_3_ID                 (FLASH_AREA_2_ID + 1)
+#define FLASH_AREA_4_ID                 (FLASH_AREA_3_ID + 1)
+#define FLASH_AREA_5_ID                 (FLASH_AREA_4_ID + 1)
 #define FLASH_INVALID_OFFSET            (0xFFFFFFFF)
 #define FLASH_INVALID_SIZE              (0xFFFFFFFF)
 
@@ -214,11 +201,11 @@
 #define NON_SECURE_IMAGE_OFFSET         (TFM_PARTITION_SIZE)
 #define NON_SECURE_IMAGE_MAX_SIZE       (0x0)
 
-#define FLASH_AREA_IMAGE_PRIMARY(x)     (((x) == 0) ? FLASH_AREA_0_ID : \
-                                         ((x) == 1) ? FLASH_AREA_2_ID : \
+#define FLASH_AREA_IMAGE_PRIMARY(x)     (((x) == 0) ? FLASH_AREA_2_ID : \
+                                         ((x) == 1) ? FLASH_AREA_4_ID : \
                                                       255 )
-#define FLASH_AREA_IMAGE_SECONDARY(x)   (((x) == 0) ? FLASH_AREA_1_ID : \
-                                         ((x) == 1) ? FLASH_AREA_3_ID : \
+#define FLASH_AREA_IMAGE_SECONDARY(x)   (((x) == 0) ? FLASH_AREA_3_ID : \
+                                         ((x) == 1) ? FLASH_AREA_5_ID : \
                                                       255 )
 
 #define FLASH_AREA_IMAGE_SCRATCH        255
