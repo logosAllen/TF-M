@@ -24,12 +24,12 @@
 
 MEMORY
 {
-    FLASH (rx)  : ORIGIN = BL1_CODE_START, LENGTH = BL1_CODE_SIZE
-    RAM   (rwx) : ORIGIN = BL1_DATA_START, LENGTH = BL1_DATA_SIZE
+    FLASH (rx)  : ORIGIN = BL1_1_CODE_START, LENGTH = BL1_1_CODE_SIZE
+    RAM   (rwx) : ORIGIN = BL1_1_DATA_START, LENGTH = BL1_1_DATA_SIZE
 }
 
-__heap_size__  = BL1_HEAP_SIZE;
-__msp_stack_size__ = BL1_MSP_STACK_SIZE;
+__heap_size__  = BL1_1_HEAP_SIZE;
+__msp_stack_size__ = BL1_1_MSP_STACK_SIZE;
 
 /* Library configurations */
 GROUP(libgcc.a libc.a libm.a libnosys.a)
@@ -46,6 +46,10 @@ SECTIONS
         __end__ = .;
 
         *(.text*)
+        KEEP(*shared_lib*:*(.text*))
+        KEEP(*bl1_tests_shared*:*(.text*))
+        KEEP(*bl1_crypto_hw*:*(.text*))
+        KEEP(*boot_hal_bl1*(.text*))
 
         KEEP(*(.init))
         KEEP(*(.fini))
