@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -21,6 +21,13 @@
  *  \returns ARM Driver return code.
  */
 int corstone1000_watchdog_init();
+
+/**
+ *  \brief Disables Secure Enclave & SoC Watchdog.
+ *
+ *  \returns ARM Driver return code.
+ */
+int corstone1000_watchdog_finish();
 
 /**
  *  \brief Reset the Secure Enclave & SoC Watchdog's.
