@@ -100,6 +100,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "042d22fc_1021cada",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-26T04:16:58Z",
+      "side": 1,
+      "message": "region.h  sounds more proper",
+      "parentUuid": "2686d19c_0b1fcecf",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b82def56_0d9dc851",
@@ -231,6 +255,30 @@
       "side": 1,
       "message": "It is the \"ns_clients\" member in the service static.\nSERVICE_NS_CLIENTS_ALLOWED ?",
       "parentUuid": "5f750509_0d9beb19",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "8c755712903649a791b65e9421cc2c02f1dfb2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc93339_2bdc1dae",
+        "filename": "secure_fw/include/service_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-26T04:16:58Z",
+      "side": 1,
+      "message": "Well, lets name it as this:\nSERVICE_FLAG_NS_ACCESSIBLE\nSERVICE_FLAG_STATELESS\n\nYou can use SERV to represent service but let\u0027s see if SERVICE length is acceptable.",
+      "parentUuid": "814454f6_74924ff8",
       "range": {
         "startLine": 56,
         "startChar": 8,
