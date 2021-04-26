@@ -134,7 +134,7 @@ target_sources(platform_ns
 
 target_link_libraries(platform_ns
     PRIVATE
-        tfm_fih # To expand include path
+        tfm_fih_headers # To expand include path
 )
 
 target_include_directories(platform_ns
@@ -163,7 +163,7 @@ if(BL2)
 
     target_link_libraries(platform_bl2
         PRIVATE
-            tfm_fih # To expand include path
+            tfm_fih_headers # To expand include path
     )
 
     target_include_directories(platform_bl2
