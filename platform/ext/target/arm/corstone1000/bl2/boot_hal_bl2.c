@@ -1,6 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
- *
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
@@ -25,16 +24,34 @@
 #include "psa_adac_platform.h"
 #endif
 
-#if defined(CRYPTO_HW_ACCELERATOR) || \
-    defined(CRYPTO_HW_ACCELERATOR_OTP_PROVISIONING)
+#ifdef CRYPTO_HW_ACCELERATOR
 #include "crypto_hw.h"
-#endif
+#endif /* CRYPTO_HW_ACCELERATOR */
 
 /* Flash device name must be specified by target */
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
 
 REGION_DECLARE(Image$$, ER_DATA, $$Base)[];
 REGION_DECLARE(Image$$, ARM_LIB_HEAP, $$ZI$$Limit)[];
+
+__attribute__((naked)) void boot_clear_bl2_ram_area(void)
+{
+    __ASM volatile(
+        ".syntax unified                             \n"
+        "movs    r0, #0                              \n"
+        "ldr     r1, =Image$$ER_DATA$$Base           \n"
+        "ldr     r2, =Image$$ARM_LIB_HEAP$$ZI$$Limit \n"
+        "subs    r2, r2, r1                          \n"
+        "Loop:                                       \n"
+        "subs    r2, #4                              \n"
+        "blt     Clear_done                          \n"
+        "str     r0, [r1, r2]                        \n"
+        "b       Loop                                \n"
+        "Clear_done:                                 \n"
+        "bx      lr                                  \n"
+         : : : "r0" , "r1" , "r2" , "memory"
+    );
+}
 
 #define ARRAY_SIZE(arr) (sizeof(arr)/sizeof((arr)[0]))
 extern struct flash_area flash_map[];
@@ -91,17 +108,16 @@ uint8_t secure_debug_rotpk[32];
 
 extern void add_bank_offset_to_image_offset(uint32_t bank_offset);
 
-int32_t boot_platform_init(void)
+int32_t boot_platform_early_init(void)
 {
     int32_t result;
-    enum tfm_plat_err_t plat_err;
-    uint32_t bank_offset;
 
     result = corstone1000_watchdog_init();
     if (result != ARM_DRIVER_OK) {
         return 1;
     }
 
+    /* This needs to be done before the flash init */
     result = fill_bl2_flash_map_by_parsing_fips(BANK_0_PARTITION_OFFSET);
     if (result) {
         return 1;
@@ -112,6 +128,17 @@ int32_t boot_platform_init(void)
         return 1;
     }
 
+    return 0;
+}
+
+int32_t boot_platform_init(void)
+{
+    int32_t result;
+    uint32_t bank_offset;
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+    enum tfm_plat_err_t plat_err;
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
+
 #ifdef CRYPTO_HW_ACCELERATOR
     result = crypto_hw_accelerator_init();
     if (result) {
@@ -119,26 +146,16 @@ int32_t boot_platform_init(void)
     }
 #endif /* CRYPTO_HW_ACCELERATOR */
 
-    plat_err = tfm_plat_otp_init();
-    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-            BOOT_LOG_ERR("OTP system initialization failed");
-            FIH_PANIC;
-    }
-
 #ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
-    if (!tfm_plat_provisioning_is_required()) {
-
-        plat_err = tfm_plat_otp_read(PLAT_OTP_ID_SECURE_DEBUG_PK, 32, secure_debug_rotpk);
-        if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-            return plat_err;
-        }
-
-        result = tfm_to_psa_adac_corstone1000_secure_debug(secure_debug_rotpk, 32);
-        BOOT_LOG_INF("%s: dipda_secure_debug is a %s.\r\n", __func__,
-                (result == 0) ? "success" : "failure");
-
+    plat_err = tfm_plat_otp_read(PLAT_OTP_ID_SECURE_DEBUG_PK, 32, secure_debug_rotpk);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return plat_err;
     }
-#endif
+
+    result = tfm_to_psa_adac_corstone1000_secure_debug(secure_debug_rotpk, 32);
+    BOOT_LOG_INF("%s: dipda_secure_debug is a %s.\r\n", __func__,
+            (result == 0) ? "success" : "failure");
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
     bl2_get_boot_bank(&bank_offset);
     add_bank_offset_to_image_offset(bank_offset);
@@ -161,8 +178,6 @@ void boot_platform_quit(struct boot_arm_vector_table *vt)
     if (result) {
         while (1);
     }
-
-    (void)fih_delay_init();
 #endif /* CRYPTO_HW_ACCELERATOR */
 
     result = FLASH_DEV_NAME.Uninitialize();

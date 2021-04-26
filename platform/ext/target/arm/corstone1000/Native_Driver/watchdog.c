@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -77,6 +77,35 @@ int corstone1000_watchdog_init()
 
     __enable_irq();
     
+    return ARM_DRIVER_OK;
+}
+
+int corstone1000_watchdog_finish()
+{
+    __disable_irq();
+
+    /* SoC Watchdog finish */
+    arm_watchdog_unlock(&SOC_WD_DEV);
+    arm_watchdog_disable(&SOC_WD_DEV);
+
+    if (arm_watchdog_is_enabled(&SOC_WD_DEV)) {
+        printf("Returning error at %s:%d\r\n", __FILE__, __LINE__);
+        return ARM_DRIVER_ERROR_UNSUPPORTED;
+    }
+
+    /* SE Watchdog finish */
+    arm_watchdog_unlock(&SE_WD_DEV);
+    arm_watchdog_disable(&SE_WD_DEV);
+
+    NVIC_DisableIRQ(SE_WD_IRQn);
+
+    if (arm_watchdog_is_enabled(&SE_WD_DEV)) {
+        printf("Returning error at %s:%d\r\n", __FILE__, __LINE__);
+        return ARM_DRIVER_ERROR_UNSUPPORTED;
+    }
+
+    __enable_irq();
+
     return ARM_DRIVER_OK;
 }
 
