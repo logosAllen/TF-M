@@ -8,6 +8,9 @@
 add_subdirectory(ext/libmetal)
 add_subdirectory(ext/libopenamp)
 
+set(LIBMETAL_BIN_PATH ${CMAKE_CURRENT_BINARY_DIR}/libmetal)
+set(LIBOPENAMP_BIN_PATH ${CMAKE_CURRENT_BINARY_DIR}/libopenamp)
+
 set(CMAKE_SYSTEM_PROCESSOR  "arm")
 set(MACHINE  "template")
 set(LIBMETAL_INCLUDE_DIR "${LIBMETAL_BIN_PATH}/lib/include")
