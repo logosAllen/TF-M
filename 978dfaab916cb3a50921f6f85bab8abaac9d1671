@@ -34,6 +34,24 @@
       "parentUuid": "523e4ef9_8d2bc8e9",
       "revId": "978dfaab916cb3a50921f6f85bab8abaac9d1671",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88253c8e_ea048264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-04-26T15:20:34Z",
+      "side": 1,
+      "message": "We want to make sure that fixes do get done to the other repos, since carrying patches in the TF-M repo should ideally only be a temporary thing. Please at least raise issues in the other repos to make sure they are aware, and we should consider contributing the fixes too.",
+      "parentUuid": "4a68ae5c_9a2c0c88",
+      "revId": "978dfaab916cb3a50921f6f85bab8abaac9d1671",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
