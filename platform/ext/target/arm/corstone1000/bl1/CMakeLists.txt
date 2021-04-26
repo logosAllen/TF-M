@@ -71,10 +71,10 @@ add_dependencies(bl1
 
 target_sources(bl1_scatter
     PRIVATE
-        ../Device/Source/gcc/corstone1000_bl1.ld
+        ../Device/Source/gcc/corstone1000_bl1_1.ld
 )
 
-set_source_files_properties(../Device/Source/gcc/corstone1000_bl1.ld
+set_source_files_properties(../Device/Source/gcc/corstone1000_bl1_1.ld
     PROPERTIES
     LANGUAGE C
 )
@@ -116,7 +116,7 @@ set(BL2_SOURCE ${CMAKE_SOURCE_DIR}/bl2)
 target_sources(bl1_main
     PRIVATE
         ${BL2_SOURCE}/src/flash_map.c
-        ${BL2_SOURCE}/src/provisioning.c
+        ./mcuboot_bl1_provisioning.c
 )
 
 target_include_directories(bl1_main
@@ -199,6 +199,7 @@ target_link_libraries(bl1_main
     PRIVATE
         bl2_hal
         tfm_arch
+        tfm_fih_implementation
 )
 
 target_compile_definitions(bl1_main
@@ -213,6 +214,10 @@ target_compile_definitions(bl1_main
         $<$<BOOL:${OTP_NV_COUNTERS_RAM_EMULATION}>:OTP_NV_COUNTERS_RAM_EMULATION>
         $<$<BOOL:${TFM_DUMMY_PROVISIONING}>:TFM_DUMMY_PROVISIONING>
         $<$<BOOL:${PLATFORM_DEFAULT_OTP_WRITEABLE}>:OTP_WRITEABLE>
+        BL2_HEADER_SIZE=${BL2_HEADER_SIZE}
+        BL2_TRAILER_SIZE=${BL2_TRAILER_SIZE}
+        BL1_HEADER_SIZE=${BL1_HEADER_SIZE}
+        BL1_TRAILER_SIZE=${BL1_TRAILER_SIZE} $<$<BOOL:${PLATFORM_DEFAULT_BL1}>:PLATFORM_DEFAULT_BL1>
 )
 
 # Configurations based on cc312 cmake files
@@ -241,7 +246,7 @@ target_sources(bl1_main
         ../fw_update_agent/fwu_agent.c
         ../Native_Driver/arm_watchdog_drv.c
         ../Native_Driver/watchdog.c
-        bl1_boot_hal.c
+        boot_hal_bl1.c
         bl1_flash_map.c
         bl1_security_cnt.c
         flash_map_extended.c
@@ -278,7 +283,7 @@ target_include_directories(bl1_main
 
 find_package(Python3)
 
-set(FLASH_AREA_NUM 8)
+set(FLASH_AREA_NUM 0)
 configure_file(signing_layout.c.in ${CMAKE_CURRENT_BINARY_DIR}/signing_layout.c @ONLY)
 add_library(signing_layout_for_bl2 OBJECT ${CMAKE_CURRENT_BINARY_DIR}/signing_layout.c)
 
@@ -317,7 +322,7 @@ add_custom_command(OUTPUT bl2_signed.bin
         --align 1
         --pad
         --pad-header
-        -H 0x400
+        -H ${BL1_HEADER_SIZE}
         -s ${MCUBOOT_SECURITY_COUNTER_S}
         -d \"\(0,${MCUBOOT_S_IMAGE_MIN_VER}\)\"
         $<$<STREQUAL:${MCUBOOT_UPGRADE_STRATEGY},OVERWRITE_ONLY>:--overwrite-only>
