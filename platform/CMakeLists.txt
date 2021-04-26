@@ -146,6 +146,7 @@ if(BL2)
             psa_interface
             bl2_hal
             tfm_arch
+            tfm_fih_headers
     )
 
     target_compile_definitions(platform_bl2
