@@ -552,7 +552,7 @@ void icache_init(void)
   * @param  None
   * @retval status
   */
-int32_t boot_platform_init(void)
+int32_t boot_platform_early_init(void)
 {
 #ifdef MCUBOOT_EXT_LOADER
     GPIO_InitTypeDef GPIO_Init;
