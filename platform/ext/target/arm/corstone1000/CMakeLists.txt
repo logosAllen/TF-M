@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -39,6 +39,24 @@ target_add_scatter_file(bl2
         $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/gcc/corstone1000_bl2.ld>
 )
 
+if (PLATFORM_DEFAULT_BL1)
+    target_sources(bl1_1
+        PRIVATE
+            $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/gcc/startup_corstone1000_bl.S>
+    )
+    target_add_scatter_file(bl1_1
+            $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/gcc/corstone1000_bl1_1.ld>
+    )
+
+    target_sources(bl1_2
+        PRIVATE
+            $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/gcc/startup_corstone1000_bl.S>
+    )
+    target_add_scatter_file(bl1_2
+            $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/gcc/corstone1000_bl1_2.ld>
+    )
+endif()
+
 #========================= Platform Secure ====================================#
 
 add_subdirectory(openamp)
@@ -54,7 +72,6 @@ target_include_directories(platform_s
         partition
         services/include
     INTERFACE
-        cc312
         fw_update_agent
 )
 
@@ -76,22 +93,17 @@ target_sources(platform_s
         fw_update_agent/uefi_capsule_parser.c
         fw_update_agent/fwu_agent.c
         $<$<BOOL:${TEST_S}>:${CMAKE_CURRENT_SOURCE_DIR}/target_cfg.c>
+        $<$<BOOL:${PLATFORM_IS_FVP}>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/spi_strataflashj3_flash_lib.c>
+        $<$<BOOL:${PLATFORM_IS_FVP}>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/cfi_drv.c>
+        $<$<NOT:$<BOOL:${PLATFORM_IS_FVP}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c>
+        $<$<NOT:$<BOOL:${PLATFORM_IS_FVP}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/spi_n25q256a_flash_lib.c>
+        $<$<NOT:$<BOOL:${PLATFORM_IS_FVP}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/spi_sst26vf064b_flash_lib.c>
 )
 
-if (PLATFORM_IS_FVP)
-target_sources(platform_s
-    PRIVATE
-        Native_Driver/spi_strataflashj3_flash_lib.c
-        Native_Driver/cfi_drv.c
+target_link_libraries(platform_s
+    PUBLIC
+        tfm_spm
 )
-else()
-target_sources(platform_s
-    PRIVATE
-        Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c
-        Native_Driver/spi_n25q256a_flash_lib.c
-        Native_Driver/spi_sst26vf064b_flash_lib.c
-)
-endif()
 
 target_compile_definitions(platform_s
     PRIVATE
@@ -113,25 +125,15 @@ target_sources(platform_bl2
         Native_Driver/watchdog.c
         Native_Driver/arm_watchdog_drv.c
         fip_parser/fip_parser.c
-        boot_hal_bl2.c
+        bl2/boot_hal_bl2.c
+        bl2/security_cnt_bl2.c
         fw_update_agent/fwu_agent.c
-        bl2_security_cnt.c
+        $<$<BOOL:${PLATFORM_IS_FVP}>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/spi_strataflashj3_flash_lib.c>
+        $<$<BOOL:${PLATFORM_IS_FVP}>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/cfi_drv.c>
+        $<$<NOT:$<BOOL:${PLATFORM_IS_FVP}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c>
+        $<$<NOT:$<BOOL:${PLATFORM_IS_FVP}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/spi_n25q256a_flash_lib.c>
+        $<$<NOT:$<BOOL:${PLATFORM_IS_FVP}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/spi_sst26vf064b_flash_lib.c>
 )
-
-if (PLATFORM_IS_FVP)
-target_sources(platform_bl2
-    PRIVATE
-        Native_Driver/spi_strataflashj3_flash_lib.c
-        Native_Driver/cfi_drv.c
-)
-else()
-target_sources(platform_bl2
-    PRIVATE
-        Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c
-        Native_Driver/spi_n25q256a_flash_lib.c
-        Native_Driver/spi_sst26vf064b_flash_lib.c
-)
-endif()
 
 target_compile_definitions(platform_bl2
     PRIVATE
@@ -141,7 +143,7 @@ target_compile_definitions(platform_bl2
 
 target_sources(bl2
     PRIVATE
-        bl2_flash_map.c
+        bl2/flash_map_bl2.c
 )
 
 target_compile_definitions(bootutil
@@ -153,8 +155,6 @@ target_include_directories(platform_bl2
     PUBLIC
         partition
         Device/Include
-    INTERFACE
-        cc312
     PRIVATE
         .
         CMSIS_Driver/Config
@@ -167,6 +167,46 @@ target_include_directories(platform_bl2
         fw_update_agent
 )
 
-#========================= BL1 component =======================================#
+
+#========================= Platform BL1 =======================================#
+
+if (PLATFORM_DEFAULT_BL1)
+    target_sources(platform_bl1
+        PRIVATE
+            ./Device/Source/system_core_init.c
+            ./Device/Source/device_definition.c
+            ./bl1/boot_hal_bl1.c
+            ./Native_Driver/firewall.c
+            ./CMSIS_Driver/Driver_Flash.c
+            ./CMSIS_Driver/Driver_USART.c
+            ./Native_Driver/uart_pl011_drv.c
+            $<$<BOOL:${PLATFORM_IS_FVP}>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/spi_strataflashj3_flash_lib.c>
+            $<$<BOOL:${PLATFORM_IS_FVP}>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/cfi_drv.c>
+            $<$<NOT:$<BOOL:${PLATFORM_IS_FVP}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c>
+            $<$<NOT:$<BOOL:${PLATFORM_IS_FVP}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/spi_n25q256a_flash_lib.c>
+            $<$<NOT:$<BOOL:${PLATFORM_IS_FVP}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/spi_sst26vf064b_flash_lib.c>
+            ./fw_update_agent/fwu_agent.c
+            ./Native_Driver/arm_watchdog_drv.c
+            ./Native_Driver/watchdog.c
+            ./bl1/default_bl1_provisioning.c
+    )
+
+    target_compile_definitions(platform_bl1
+        PUBLIC
+            $<$<BOOL:${PLATFORM_IS_FVP}>:PLATFORM_IS_FVP>
+    )
+
+    target_include_directories(platform_bl1_interface
+        INTERFACE
+            .
+            ./Device/Include
+            ./Device/Config
+            ./Native_Driver
+            ./CMSIS_Driver/Config
+            ./fw_update_agent
+    )
+else()
 
 add_subdirectory(bl1)
+
+endif()
