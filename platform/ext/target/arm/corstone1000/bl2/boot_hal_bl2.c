@@ -25,10 +25,9 @@
 #include "psa_adac_platform.h"
 #endif
 
-#if defined(CRYPTO_HW_ACCELERATOR) || \
-    defined(CRYPTO_HW_ACCELERATOR_OTP_PROVISIONING)
+#ifdef CRYPTO_HW_ACCELERATOR
 #include "crypto_hw.h"
-#endif
+#endif /* CRYPTO_HW_ACCELERATOR */
 
 /* Flash device name must be specified by target */
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
@@ -100,6 +99,7 @@ int32_t boot_platform_init(void)
         return 1;
     }
 
+    /* This needs to be done before the flash init */
     result = fill_bl2_flash_map_by_parsing_fips(BANK_0_PARTITION_OFFSET);
     if (result) {
         return 1;
@@ -126,26 +126,16 @@ int32_t boot_platform_post_init(void)
     }
 #endif /* CRYPTO_HW_ACCELERATOR */
 
-    plat_err = tfm_plat_otp_init();
-    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-            BOOT_LOG_ERR("OTP system initialization failed");
-            FIH_PANIC;
-    }
-
 #ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
-    if (!tfm_plat_provisioning_is_required()) {
-
-        plat_err = tfm_plat_otp_read(PLAT_OTP_ID_SECURE_DEBUG_PK, 32, secure_debug_rotpk);
-        if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-            return plat_err;
-        }
-
-        result = tfm_to_psa_adac_corstone1000_secure_debug(secure_debug_rotpk, 32);
-        BOOT_LOG_INF("%s: dipda_secure_debug is a %s.\r\n", __func__,
-                (result == 0) ? "success" : "failure");
-
+    plat_err = tfm_plat_otp_read(PLAT_OTP_ID_SECURE_DEBUG_PK, 32, secure_debug_rotpk);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return plat_err;
     }
-#endif
+
+    result = tfm_to_psa_adac_corstone1000_secure_debug(secure_debug_rotpk, 32);
+    BOOT_LOG_INF("%s: dipda_secure_debug is a %s.\r\n", __func__,
+            (result == 0) ? "success" : "failure");
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
     bl2_get_boot_bank(&bank_offset);
     add_bank_offset_to_image_offset(bank_offset);
@@ -168,8 +158,6 @@ void boot_platform_quit(struct boot_arm_vector_table *vt)
     if (result) {
         while (1);
     }
-
-    (void)fih_delay_init();
 #endif /* CRYPTO_HW_ACCELERATOR */
 
     result = FLASH_DEV_NAME.Uninitialize();
