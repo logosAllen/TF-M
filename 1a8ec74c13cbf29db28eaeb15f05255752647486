@@ -46,6 +46,30 @@
       },
       "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d318bda6_146bd0f8",
+        "filename": "platform/ext/target/musca_b1/sse_200/attest_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-27T09:10:00Z",
+      "side": 0,
+      "message": "If you want to use the common one, I think it need to set \u0027PLATFORM_DUMMY_ATTEST_HAL\u0027 to TRUE in sse_200 config.cmake",
+      "parentUuid": "8ea79438_4ba51af1",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
