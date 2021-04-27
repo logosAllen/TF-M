@@ -70,6 +70,30 @@
       },
       "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486e7b94_3f8f4f0e",
+        "filename": "platform/ext/target/musca_b1/sse_200/attest_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-27T10:05:55Z",
+      "side": 0,
+      "message": "If you check the other patch in this chain, it introduces the PLATFORM_DUMMY_BOOT_SEED variable to control the boot seed implementation (same for device ID). All of the dummy variables are default TRUE, so it\u0027ll pick up the default boot_seed implementation.",
+      "parentUuid": "d318bda6_146bd0f8",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
