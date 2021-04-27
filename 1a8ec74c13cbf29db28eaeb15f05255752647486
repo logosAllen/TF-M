@@ -22,6 +22,30 @@
       },
       "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea79438_4ba51af1",
+        "filename": "platform/ext/target/musca_b1/sse_200/attest_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-04-27T07:48:14Z",
+      "side": 0,
+      "message": "Yep, I was doing some cleaning up since it was exactly the same as the one in common, and it\u0027s much easier to maintain one implementation.",
+      "parentUuid": "d3006911_689f83e9",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
