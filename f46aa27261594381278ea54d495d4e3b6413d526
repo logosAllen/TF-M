@@ -59,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4987ed77_1a235075",
+        "filename": "interface/include/psa_ctrl_param.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-27T07:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec1f86bd_cee630eb",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f37b45d6_3a78244b",
@@ -216,6 +240,24 @@
       "side": 1,
       "message": "Why the length check was not performed in the client side (tfm_psa_ns_api.c) directly.\nIt it much quicker to detect the programmer error there.",
       "parentUuid": "56837a33_65ee3d0e",
+      "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ab0426_accb180c",
+        "filename": "interface/include/psa_ctrl_param.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-27T07:26:21Z",
+      "side": 1,
+      "message": "Logic has been updated in the latest version.",
+      "parentUuid": "29ab0c2f_94fbf291",
       "revId": "f46aa27261594381278ea54d495d4e3b6413d526",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
