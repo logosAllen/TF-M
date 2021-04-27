@@ -12,12 +12,13 @@
 #include "load/partition_static_load.h"
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
+#include "load/asset_defs.h"
 #include "tfm_peripherals_def.h"
 #include "psa_manifest/pid.h"
 #include "psa_manifest/sid.h"
 #include "psa_manifest/{{file_name}}.h"
 
-{% set counter = namespace(dep_counter=0, service_counter=0) %}
+{% set counter = namespace(dep_counter=0, service_counter=0, asset_counter=0) %}
 {% if manifest.dependencies %}
     {% for dep in manifest.dependencies %}
         {% set counter.dep_counter = counter.dep_counter + 1 %}
@@ -28,8 +29,18 @@
         {% set counter.service_counter = counter.service_counter + 1 %}
     {% endfor %}
 {% endif %}
+{% if manifest.mmio_regions %}
+    {% for asset in manifest.mmio_regions %}
+        {% set counter.asset_counter = counter.asset_counter + 1 %}
+    {% endfor %}
+{% endif %}
 #define {{"%-55s"|format(manifest.name|upper + "_NDEPS")}} ({{"%d"|format(counter.dep_counter)}})
 #define {{"%-55s"|format(manifest.name|upper + "_NSERVS")}} ({{"%d"|format(counter.service_counter)}})
+#if TFM_LVL == 3
+#define {{"%-55s"|format(manifest.name|upper + "_NASSETS")}} ({{"%d"|format(counter.asset_counter)}} + 1)
+#else
+#define {{"%-55s"|format(manifest.name|upper + "_NASSETS")}} ({{"%d"|format(counter.asset_counter)}})
+#endif
 
 /* Memory region declaration */
 #if TFM_LVL == 3
@@ -71,6 +82,13 @@ struct partition_{{manifest.name|lower}}_static_info_t {
 {% if manifest.services %}
     struct service_static_info_t    services[{{(manifest.name|upper + "_NSERVS")}}];
 {% endif %}
+#if TFM_LVL == 3
+    struct asset_desc_t             assets[{{(manifest.name|upper + "_NASSETS")}}];
+#else
+{% if manifest.mmio_regions %}
+    struct asset_desc_t             assets[{{(manifest.name|upper + "_NASSETS")}}];
+{% endif %}
+#endif
 } __attribute__((aligned(4)));
 
 /* Partition static, deps, service static data. Put to a dedicated section. */
@@ -102,17 +120,7 @@ const struct partition_{{manifest.name|lower}}_static_info_t {{manifest.name|low
         .heap_size                  = 0,
         .ndeps                      = {{(manifest.name|upper + "_NDEPS")}},
         .nservices                  = {{(manifest.name|upper + "_NSERVS")}},
-{% if manifest.mmio_regions %}
-        .plat_cookie                = (uintptr_t)platform_data_list_{{manifest.name|lower}},
-{% else %}
-        .plat_cookie                = 0,
-{% endif %}
-#if TFM_LVL == 3
-        .mems                       = {
-            .start                    = PTR_TO_POSITION(PART_REGION_ADDR(PT_{{manifest.name}}_PRIVATE, _DATA_START$$Base)),
-            .limit                    = PTR_TO_POSITION(PART_REGION_ADDR(PT_{{manifest.name}}_PRIVATE, _DATA_END$$Base)),
-        },
-#endif
+        .nassets                    = {{(manifest.name|upper + "_NASSETS")}},
     },
     .stack_pos                      = PTR_TO_POSITION((uint32_t){{manifest.name|lower}}_stack),
     .heap_pos                       = PTR_TO_POSITION(0),
@@ -151,4 +159,41 @@ const struct partition_{{manifest.name|lower}}_static_info_t {{manifest.name|low
     {% endfor %}
     },
 {% endif %}
+#if TFM_LVL == 3
+    .assets                         = {
+        {
+            .attr_start             = PTR_TO_POSITION(PART_REGION_ADDR(PT_{{manifest.name}}_PRIVATE, _DATA_START$$Base)),
+            .attr_limit             = PTR_TO_POSITION(PART_REGION_ADDR(PT_{{manifest.name}}_PRIVATE, _DATA_END$$Base)),
+        },
+{% for region in manifest.mmio_regions %}
+    {% if region.conditional %}
+#ifdef {{region.conditional}}
+    {% endif %}
+        {
+            .attr_start             = (uintptr_t)PTR_TO_POSITION({{region.name}}),
+            .attr_limit             = ASSET_ATTR_LIMIT_SYMBOL,
+        },
+    {% if region.conditional %}
+#endif
+    {% endif %}
+{% endfor %}
+    }
+#else
+{% if manifest.mmio_regions %}
+    .assets                         = {
+    {% for region in manifest.mmio_regions %}
+        {% if region.conditional %}
+#ifdef {{region.conditional}}
+        {% endif %}
+        {
+            .attr_start             = (uintptr_t)PTR_TO_POSITION({{region.name}}),
+            .attr_limit             = ASSET_ATTR_LIMIT_SYMBOL,
+        },
+        {% if region.conditional %}
+#endif
+        {% endif %}
+    {% endfor %}
+    }
+{% endif %}
+#endif
 };

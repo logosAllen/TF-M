@@ -20,6 +20,9 @@
 
 #define TFM_SP_NS_PROXY_NDEPS                                   (0)
 #define TFM_SP_NS_PROXY_NSERVS                                  (0)
+#if TFM_LVL == 3
+#define TFM_SP_NS_PROXY_NASSETS                                 (1)
+#endif
 
 /* Memory region declaration */
 REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base);
@@ -34,6 +37,9 @@ struct partition_tfm_sp_ns_proxy_static_info_t {
     /* per-partition variable length data */
     uintptr_t                       stack_pos;
     uintptr_t                       heap_pos;
+#if TFM_LVL == 3
+    struct asset_desc_t             assets[TFM_SP_NS_INTERNAL_NASSETS];
+#endif
 } __attribute__((aligned(4)));
 
 /* Partition static, deps, service static data. Put to a dedicated section. */
@@ -52,14 +58,18 @@ const struct partition_tfm_sp_ns_proxy_static_info_t
         .heap_size                  = 0,
         .ndeps                      = TFM_SP_NS_PROXY_NDEPS,
         .nservices                  = TFM_SP_NS_PROXY_NSERVS,
-        .plat_cookie                = 0,
 #if TFM_LVL == 3
-        .mems                       = {
-            .start                    = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Base),
-            .limit                    = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Limit),
-        },
+        .nassets                    = TFM_SP_NS_PROXY_NASSETS,
 #endif
     },
     .stack_pos                      = PTR_TO_POSITION(PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Base)),
     .heap_pos                       = PTR_TO_POSITION(0),
+#if TFM_LVL == 3
+    .assets                         = {
+        {
+            .attr_start             = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Base),
+            .attr_limit             = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Limit),
+        },
+    },
+#endif
 };
