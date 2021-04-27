@@ -31,11 +31,15 @@
 #define STATIC_INFSZ_BYTES(ps)                                      \
     (sizeof(*(ps)) + STATIC_INFO_EXT_LENGTH * sizeof(uintptr_t) +   \
      (ps->ndeps) * sizeof(uint32_t) +                               \
-     (ps->nservices) * sizeof(struct service_static_info_t))
+     (ps->nservices) * sizeof(struct service_static_info_t) +       \
+     (ps->nassets) * sizeof(struct asset_desc_t))
 
 #define STATIC_INF_DEPS(ps)                                         \
     ((uintptr_t)ps->vars + STATIC_INFO_EXT_LENGTH * sizeof(uintptr_t))
 #define STATIC_INF_SERVICE(ps)                                      \
     ((uintptr_t)STATIC_INF_DEPS(ps) + ps->ndeps * sizeof(uint32_t))
+#define STATIC_INF_ASSET(ps)                                        \
+    ((uintptr_t)STATIC_INF_SERVICE(ps) +                            \
+     ps->nservices * sizeof(struct service_static_info_t))
 
 #endif /* __PARTITION_STATIC_LOAD_H__ */

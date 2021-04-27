@@ -59,16 +59,17 @@
 #define SERVICE_GET_VERSION_POLICY(flag)        \
     ((flag) & SERVICE_VERSION_POLICY_MASK)
 
-#if TFM_LVL == 3
-/**
- * Holds isolation memory regions used by a partition. Could be extended if
- * more isolation regions are required.
- */
-struct memory_region_t {
-    uintptr_t start;
-    uintptr_t limit;
+/* Asset description type. */
+#define ASSET_ATTR_ADDR_ALIGNMENT               (~0x7UL)
+#define ASSET_ATTR_START_READ_BIT               (0x1)
+#define ASSET_ATTR_START_WRITE_BIT              (0x2)
+#define ASSET_ATTR_LIMIT_SYMBOL                 ((uintptr_t)-1)
+#define ASSET_ATTR_START_ALIGNED_ADDR(x)    ((x) & ASSET_ATTR_ADDR_ALIGNMENT)
+
+struct asset_desc_t {
+    uintptr_t attr_start;                /* Attributed asset start          */
+    uintptr_t attr_limit;                /* Attributed asset limit          */
 };
-#endif
 
 /* Common service and partition structure type */
 struct service_static_info_t {
@@ -88,10 +89,7 @@ struct partition_static_info_t {
     size_t          heap_size;          /* Heap size                        */
     uint32_t        ndeps;              /* Dependency number                */
     uint32_t        nservices;          /* Service number                   */
-    uintptr_t       plat_cookie;        /* A cookie for platform binding    */
-#if TFM_LVL == 3
-    struct memory_region_t mems;        /* Partition isolation memories     */
-#endif
+    uint32_t        nassets;            /* Asset numbers                    */
     uintptr_t       vars[];             /* Struct extendable indicator      */
 } __attribute__((aligned(4)));
 
