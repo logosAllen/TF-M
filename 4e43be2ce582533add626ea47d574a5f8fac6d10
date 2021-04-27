@@ -33,6 +33,24 @@
       "message": "It is very nice to workaround this issue.\n\nBut I\u0027m wondering how \"temporary\" this workaround is ? :) Is there any plan to entirely fix this issue?\n\nCompared to the psa_key_attributes_s defined in Mbed TLS, it looks like only bits and type match each other.\nSo what about the remaining fields?\nWill any issue occur when both Mbed TSL and TF-M touch the non-compliant fields?\nBesides, if Mbed TLS enables and uses a filed, which is unavailable in TF-M, can TF-M operation behavior be different from Mbed TLS expect?",
       "revId": "4e43be2ce582533add626ea47d574a5f8fac6d10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac94ef3_df38a8ef",
+        "filename": "interface/include/psa/crypto_client_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000600
+      },
+      "writtenOn": "2021-04-27T10:31:19Z",
+      "side": 1,
+      "message": "Hi David,\n\nThanks for your input.\n\nAs per PSA crypto spec, `psa_key_attributes_s` is opaque and non-secure side (Mbed TLS X.509 in this instance) should not make any assumptions on the contents of the struct. Therefore, I called this a temporary workaround. A permanent solution will be to update Mbed TLS to treat `psa_key_attributes_s` as opaque.\n\nHaving said that, this temporary workaround unblocks us and does not affect the functionality of crypto service. But it doesn\u0027t solve the other issues you highlighted. Permanent solution described above should resolve those.\n\nGood catch on the other fields of `psa_key_attributes_s` struct. I\u0027ll update the patchset to match the order same as that of order in mbed-crypto.\n\nThe definition of `psa_key_attributes_s` in mbed-crypto:\n```\nstruct psa_key_attributes_s\n{\n    psa_core_key_attributes_t core;\n#if defined(MBEDTLS_PSA_CRYPTO_SE_C)\n    psa_key_slot_number_t slot_number;\n#endif /* MBEDTLS_PSA_CRYPTO_SE_C */\n    void *domain_parameters;\n    size_t domain_parameters_size;\n};\n\ntypedef struct\n{\n    psa_key_type_t type;\n    psa_key_bits_t bits;\n    psa_key_lifetime_t lifetime;\n    mbedtls_svc_key_id_t id;\n    psa_key_policy_t policy;\n    psa_key_attributes_flag_t flags;\n} psa_core_key_attributes_t;\n\nstruct psa_key_policy_s\n{\n    psa_key_usage_t usage;\n    psa_algorithm_t alg;\n    psa_algorithm_t alg2;\n};\ntypedef struct psa_key_policy_s psa_key_policy_t;\n```\n\nOnly these fields are exposed to clients, so it\u0027ll look like:\n```\nstruct psa_client_key_attributes_s\n{\n    uint16_t type;\n    uint16_t bits;\n    uint32_t lifetime;\n    psa_key_id_t id;\n    uint32_t usage;\n    uint32_t alg;\n};\n```\n\nThanks,\nDev",
+      "parentUuid": "3a2b8b94_f21bb79c",
+      "revId": "4e43be2ce582533add626ea47d574a5f8fac6d10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
