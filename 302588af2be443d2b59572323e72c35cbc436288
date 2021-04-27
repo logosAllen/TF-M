@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cadea6f_ba9d1a3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-27T06:13:35Z",
+      "side": 1,
+      "message": "Good point, will combine them in platform document refinement.",
+      "parentUuid": "340e8c21_5a59c89f",
+      "revId": "302588af2be443d2b59572323e72c35cbc436288",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd308b30_80a9bb36",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9598836_0d40dd8e",
+        "filename": "docs/releases/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-27T06:13:35Z",
+      "side": 1,
+      "message": "I copied from the original page, I think they want to say there is no psa-arch info for it. will remove it.",
+      "parentUuid": "dd308b30_80a9bb36",
+      "range": {
+        "startLine": 16,
+        "startChar": 82,
+        "endLine": 16,
+        "endChar": 86
+      },
+      "revId": "302588af2be443d2b59572323e72c35cbc436288",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8d7581b_564231ef",
         "filename": "platform/ext/platform_supported.rst",
         "patchSetId": 1
@@ -54,6 +96,24 @@
       "writtenOn": "2021-04-27T02:48:45Z",
       "side": 1,
       "message": "Compare to the original content in introduction page, seems you added Musca A and M2354?",
+      "revId": "302588af2be443d2b59572323e72c35cbc436288",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e1bc97_f0a0c3ca",
+        "filename": "platform/ext/platform_supported.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-27T06:13:35Z",
+      "side": 1,
+      "message": "musca a is added by mistake when rebasing. M2354 is added by myself.\nWill take your advice the new added content will be put in a new patch.",
+      "parentUuid": "e8d7581b_564231ef",
       "revId": "302588af2be443d2b59572323e72c35cbc436288",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
