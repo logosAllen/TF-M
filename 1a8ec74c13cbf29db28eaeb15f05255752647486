@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3006911_689f83e9",
+        "filename": "platform/ext/target/musca_b1/sse_200/attest_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-27T02:42:42Z",
+      "side": 0,
+      "message": "after remove \u0027tfm_plat_get_boot_seed\u0027 implementation here, do you mean will use its implementation from platform/ext/common/template/attest_hal.c, right?",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "1a8ec74c13cbf29db28eaeb15f05255752647486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
