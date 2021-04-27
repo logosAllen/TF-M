@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645ab9ff_59d633f5",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-27T05:55:01Z",
+      "side": 1,
+      "message": "I saw here all functions has the same parameter \u0027irq_num\u0027 with the same return status, in this case the HAL can be shorted into ONE function:\n\ntfm_hal_interrupt_control\n\nThe parameter can be an void * or uintptr_t things - Even though we are using NVIC and use the numbered index for interrupts, number is no the only possibility for platform to lookup the interrupts. So an runtime handle/token would be more useful. Also the operations can be passed in as one of the parameters:\n\ntfm_hal_interrupt_control(uintptr_t irq_handle, uint32_t op_code);\n\nThe \u0027handle\u0027 here can be generated during booting by another specific function.",
+      "range": {
+        "startLine": 499,
+        "startChar": 50,
+        "endLine": 499,
+        "endChar": 66
+      },
+      "revId": "44ad12e39d1d99461fcaffb10ab3fa78896850ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
