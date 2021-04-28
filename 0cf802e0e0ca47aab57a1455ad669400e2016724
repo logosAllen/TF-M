@@ -20,6 +20,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f4e9761_e6e1acbd",
+        "filename": "platform/ext/target/arm/diphda/Device/Source/device_definition.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-28T06:42:19Z",
+      "side": 1,
+      "message": "add one space before it to align the structure.",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c762af0_71f2770a",
+        "filename": "platform/ext/target/arm/diphda/Device/Source/device_definition.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-28T06:42:19Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 42,
+        "startChar": 44,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b54301_74a8a134",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/mhu_v2_x.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-28T06:42:19Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 24
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6968c54_b9ac3c82",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-28T06:42:19Z",
+      "side": 1,
+      "message": "remove the space",
+      "range": {
+        "startLine": 118,
+        "startChar": 33,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d02038e_58ad4f2b",
         "filename": "platform/ext/target/arm/diphda/openamp/readme.rst",
         "patchSetId": 2
@@ -54,6 +146,46 @@
       "writtenOn": "2021-04-28T02:23:03Z",
       "side": 1,
       "message": "Perhaps a copyright is required here.",
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458f984f_9bd940e2",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-28T06:42:19Z",
+      "side": 1,
+      "message": "seems the functions declaration here is not implemented in tfm_spe_openamp_platform_interconnect.c file?",
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7431b79_8882ae20",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-28T06:42:19Z",
+      "side": 1,
+      "message": "From your implementation, it should be TFM_PLAT_ERR_SUCCESS",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 35
+      },
       "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
