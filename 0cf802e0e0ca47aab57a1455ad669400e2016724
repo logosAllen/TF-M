@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80df22f_01f9cefa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "I am looking into it. For US the non-secure side is Linux and build separately from the TF-M. So just wanted to make sure whether would it make sense to export headers in this scenario.",
+      "parentUuid": "eaca9316_62f5c7d4",
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f4e9761_e6e1acbd",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbdfe528_9a64d771",
+        "filename": "platform/ext/target/arm/diphda/Device/Source/device_definition.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1f4e9761_e6e1acbd",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c762af0_71f2770a",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-04-28T06:42:19Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 42,
+        "startChar": 44,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b48b559_96e9dd97",
+        "filename": "platform/ext/target/arm/diphda/Device/Source/device_definition.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c762af0_71f2770a",
       "range": {
         "startLine": 42,
         "startChar": 44,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dff52f3_d08c78e2",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/mhu_v2_x.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "I think it should be 20-21 since this driver is not newly developed by this patch.",
+      "parentUuid": "f7b54301_74a8a134",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 24
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6968c54_b9ac3c82",
         "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
         "patchSetId": 2
@@ -100,6 +190,30 @@
       "writtenOn": "2021-04-28T06:42:19Z",
       "side": 1,
       "message": "remove the space",
+      "range": {
+        "startLine": 118,
+        "startChar": 33,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8328619_a534c89f",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6968c54_b9ac3c82",
       "range": {
         "startLine": 118,
         "startChar": 33,
@@ -133,6 +247,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a6d846_d85f88b6",
+        "filename": "platform/ext/target/arm/diphda/openamp/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d02038e_58ad4f2b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f11c3f9_94b787c8",
@@ -146,6 +284,24 @@
       "writtenOn": "2021-04-28T02:23:03Z",
       "side": 1,
       "message": "Perhaps a copyright is required here.",
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570f2840_37ac2c54",
+        "filename": "platform/ext/target/arm/diphda/openamp/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f11c3f9_94b787c8",
       "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -169,6 +325,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e48f2d1b_220aa8b7",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "It follows the same approach as TF-M\u0027s Mailbox (tfm_spe_mailbox.h). These functions are implemented inside platform but the HAL to platform is defined in this header.",
+      "parentUuid": "458f984f_9bd940e2",
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7431b79_8882ae20",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.h",
         "patchSetId": 2
@@ -180,6 +354,30 @@
       "writtenOn": "2021-04-28T06:42:19Z",
       "side": 1,
       "message": "From your implementation, it should be TFM_PLAT_ERR_SUCCESS",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a06551_2514a55e",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7431b79_8882ae20",
       "range": {
         "startLine": 26,
         "startChar": 11,

@@ -862,6 +862,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f801c6f8_32e61561",
+        "filename": "platform/ext/target/arm/diphda/openamp/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-28T09:26:16Z",
+      "side": 1,
+      "message": "I think you are right, there will not be many frequent version updates. So its better to not break any other CI because of this change. I will try to include directories from source in the next patch.",
+      "parentUuid": "31376acb_482c8218",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "8635a17d7284a4fd409bd67303e7a9b216a43569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68bb6d3c_2f2b1d93",
