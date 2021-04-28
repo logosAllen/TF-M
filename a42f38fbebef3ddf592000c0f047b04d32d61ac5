@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a9adab0_8b533df3",
+        "filename": "interface/include/tfm_psa_call_param.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-28T09:50:04Z",
+      "side": 1,
+      "message": "It is not a good practice. It brings the dependency on the compiler behavior.\nThe position and length of each field are critical.\nCurrent implementation is relying on the compiler to strictly place the fields in a 32-bit long area.\nBut it may not always be the case. For example, the compiler may put each fields into a 32-bit long area.",
+      "parentUuid": "33bbfb0a_c6aa9563",
+      "revId": "a42f38fbebef3ddf592000c0f047b04d32d61ac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0564ec27_db0bfa2a",
         "filename": "interface/src/psa/psa_client.c",
         "patchSetId": 5
