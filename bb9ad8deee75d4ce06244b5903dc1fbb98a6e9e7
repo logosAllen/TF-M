@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bef59325_85d14d54",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-04-28T06:42:19Z",
+      "side": 1,
+      "message": "My configuration in Ubuntu is:\n\nexport PATH\u003d\u003cARMCompiler6.16_PATH\u003e/bin:$PATH\nexport ARM_TOOL_VARIANT\u003dult\nexport ARM_PRODUCT_PATH\u003d\u003cARMCompiler6.16_PATH\u003e/sw/mappings\nexport ARMLMD_LICENSE_FILE\u003d\u003cLICENSE_FILE_PATH\u003e\n\nBecause the armclang cannot work with DS5 2021 in my system.",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 50
+      },
+      "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4be59bf_f128deb8",
         "filename": "docs/getting_started/tfm_sw_requirement.rst",
         "patchSetId": 1
@@ -238,6 +261,30 @@
       "side": 1,
       "message": "Did you mean, upgrade the compiler instructions to DS5 2021.1. I could not understand your comment clearly.",
       "parentUuid": "203d9cc9_a9b33a7a",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 47
+      },
+      "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7dfda1_997eae5e",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-04-28T06:42:19Z",
+      "side": 1,
+      "message": "I mean the DS5 2021.1 IDE\u0027s armclang compiler toolchain cannot be set in terminal successfully in my computer, neither in windows 10 nor Ubuntu 18.04 OS. Maybe the older version works normally, because Summer Qin once used armclang with DS5 2019. \n\nHowever the ARM Compiler Toolchain WITHOUT DS5 IDE can be configured. It can be downloaded here: https://developer.arm.com/tools-and-software/embedded/arm-compiler/downloads/version-6  .So I think if we just use armclang in terminal, the configuration should not be linked to \u003cARM_DS_PATH\u003e.",
+      "parentUuid": "af5da341_38d89fe7",
       "range": {
         "startLine": 288,
         "startChar": 4,
