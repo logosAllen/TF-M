@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f124667_cbb0294f",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000532
+      },
+      "writtenOn": "2021-04-28T08:45:24Z",
+      "side": 1,
+      "message": "@David Hu, the instructions that are added to this patch set is the same as currently present in the user guides. Only merged together in one place under the \u0027Windows\u0027 header. If we add a git-bash comment, then that is a significant change and needs some verification. I do not have the infrastructure to test these. This was explained previously during the internal review process.",
+      "parentUuid": "7f1c8ae5_496bac97",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 25
+      },
+      "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "203d9cc9_a9b33a7a",
         "filename": "docs/getting_started/tfm_sw_requirement.rst",
         "patchSetId": 1
@@ -285,6 +309,30 @@
       "side": 1,
       "message": "I mean the DS5 2021.1 IDE\u0027s armclang compiler toolchain cannot be set in terminal successfully in my computer, neither in windows 10 nor Ubuntu 18.04 OS. Maybe the older version works normally, because Summer Qin once used armclang with DS5 2019. \n\nHowever the ARM Compiler Toolchain WITHOUT DS5 IDE can be configured. It can be downloaded here: https://developer.arm.com/tools-and-software/embedded/arm-compiler/downloads/version-6  .So I think if we just use armclang in terminal, the configuration should not be linked to \u003cARM_DS_PATH\u003e.",
       "parentUuid": "af5da341_38d89fe7",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 47
+      },
+      "revId": "bb9ad8deee75d4ce06244b5903dc1fbb98a6e9e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14070cca_f3f9ef21",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000532
+      },
+      "writtenOn": "2021-04-28T08:45:24Z",
+      "side": 1,
+      "message": "Yes, a similar issue was discussed during the internal review and we decided to keep the instructions as is for now.",
+      "parentUuid": "8d7dfda1_997eae5e",
       "range": {
         "startLine": 288,
         "startChar": 4,
