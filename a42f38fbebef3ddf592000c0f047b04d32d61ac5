@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33bbfb0a_c6aa9563",
+        "filename": "interface/include/tfm_psa_call_param.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-28T05:41:23Z",
+      "side": 1,
+      "message": "Using union could simplify the codes. There is no need to deal with the possible complexity of mask and shift.",
+      "parentUuid": "829f4460_dca9b02f",
+      "revId": "a42f38fbebef3ddf592000c0f047b04d32d61ac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0564ec27_db0bfa2a",
         "filename": "interface/src/psa/psa_client.c",
         "patchSetId": 5
@@ -65,6 +83,30 @@
       "writtenOn": "2021-04-28T03:22:32Z",
       "side": 1,
       "message": "What about a signed int \u003c INT16_MIN?",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "a42f38fbebef3ddf592000c0f047b04d32d61ac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b09fe5_9a5583b3",
+        "filename": "interface/src/psa/psa_client.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-28T05:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0564ec27_db0bfa2a",
       "range": {
         "startLine": 62,
         "startChar": 8,
@@ -98,6 +140,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17ca67f_b113bfde",
+        "filename": "interface/src/psa/psa_client.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-28T05:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f39430b1_adc954c1",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "a42f38fbebef3ddf592000c0f047b04d32d61ac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0761c2e_24a0f3a2",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-04-28T03:22:32Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "a42f38fbebef3ddf592000c0f047b04d32d61ac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e224633f_2b4fc6e6",
+        "filename": "interface/src/tfm_psa_ns_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-28T05:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0761c2e_24a0f3a2",
       "range": {
         "startLine": 62,
         "startChar": 0,
