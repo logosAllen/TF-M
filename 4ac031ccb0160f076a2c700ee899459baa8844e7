@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1099184_d5116f8e",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-28T03:00:15Z",
+      "side": 1,
+      "message": "What\u0027s the \"new created repo\"? If git clone under ``trusted-firmware-m``, it will be another folder.\nCan it be simplified as \"The ``trusted-firmware-m`` repository path would be referenced as ...\"?",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "4ac031ccb0160f076a2c700ee899459baa8844e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef851ac4_c463d1fe",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-28T03:00:15Z",
+      "side": 1,
+      "message": "Sorry it is a irrelevant issue. \"mkdir cmake_build\" seems to be lost in the original doc.\nDo you mind fixing it if you update a new version?\n\nIf you think it should be a separate patch, I can do it :). Feel free to reject :p",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 25
+      },
+      "revId": "4ac031ccb0160f076a2c700ee899459baa8844e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
