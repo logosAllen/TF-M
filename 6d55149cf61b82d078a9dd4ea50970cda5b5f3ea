@@ -20,6 +20,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77ba6f47_7d20e7d7",
+        "filename": "interface/include/tfm_psa_call_param.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-29T08:21:55Z",
+      "side": 1,
+      "message": "extern C can be necessary here as it is used in NS side.",
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad6a875_54dd36a9",
+        "filename": "interface/include/tfm_psa_call_param.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-29T08:21:55Z",
+      "side": 1,
+      "message": "It can be simplified as (uint32_t)type.\nThe same as in_len and out_len",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f29bb18_832d24e3",
+        "filename": "interface/src/psa/psa_client.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-29T08:21:55Z",
+      "side": 1,
+      "message": "Please wrap the \u003e operation with ()\n\n(type \u003e INT16_MAX) || ...",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f614f3da_1996f299",
+        "filename": "interface/src/psa/psa_client.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-29T08:21:55Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39456a34_60d6faf5",
         "filename": "interface/src/tfm_psa_ns_api.c",
         "patchSetId": 7
