@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ff061e_cba93eb2",
+        "filename": "interface/include/tfm_psa_call_param.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-29T08:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ba6f47_7d20e7d7",
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aad6a875_54dd36a9",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-29T08:21:55Z",
       "side": 1,
       "message": "It can be simplified as (uint32_t)type.\nThe same as in_len and out_len",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29ebb9c_ee6d5f76",
+        "filename": "interface/include/tfm_psa_call_param.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-29T08:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad6a875_54dd36a9",
       "range": {
         "startLine": 19,
         "startChar": 11,
@@ -81,6 +123,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6d2c1e_b889bc86",
+        "filename": "interface/src/psa/psa_client.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-29T08:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f29bb18_832d24e3",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f614f3da_1996f299",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-04-29T08:21:55Z",
       "side": 1,
       "message": "indentation",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bccdd04d_dd410f2b",
+        "filename": "interface/src/psa/psa_client.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-04-29T08:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f614f3da_1996f299",
       "range": {
         "startLine": 62,
         "startChar": 0,
