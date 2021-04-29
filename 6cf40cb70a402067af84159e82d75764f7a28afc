@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe45bf8_05ddf9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-04-29T16:57:30Z",
+      "side": 1,
+      "message": "I ll update soon,with comment taken into account and fixes",
+      "revId": "6cf40cb70a402067af84159e82d75764f7a28afc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c33eb65e_70db2bf7",
@@ -18,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9365754b_5585fe3b",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/boards/scripts/TFM_BIN2HEX.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-04-29T16:57:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c33eb65e_70db2bf7",
+      "revId": "6cf40cb70a402067af84159e82d75764f7a28afc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd999634_76076ba5",
@@ -31,6 +66,24 @@
       "writtenOn": "2021-04-26T15:03:04Z",
       "side": 1,
       "message": "comment and no blocker at all: to avoid all this complexity of command line parameter extraction, you can use in the future the arparse python library.",
+      "revId": "6cf40cb70a402067af84159e82d75764f7a28afc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245083aa_0ff213fc",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/boards/scripts/bin2hex.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-04-29T16:57:30Z",
+      "side": 1,
+      "message": "I ll fix that later.",
+      "parentUuid": "dd999634_76076ba5",
       "revId": "6cf40cb70a402067af84159e82d75764f7a28afc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
