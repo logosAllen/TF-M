@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "687ff40c_71167f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-04-29T09:02:51Z",
+      "side": 1,
+      "message": "It cares about the message structure and header is also shared. But our Linux sources does not yet refer to directories exported by TF-M. We have duplication of the shared header in each sources (non-secure and secure/TF-M). I hope this make sense. If that is the case, would you still ask me to export the headers?",
+      "parentUuid": "a8f91352_9047d3a0",
+      "revId": "0cf802e0e0ca47aab57a1455ad669400e2016724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f4e9761_e6e1acbd",
         "filename": "platform/ext/target/arm/diphda/Device/Source/device_definition.c",
         "patchSetId": 2
