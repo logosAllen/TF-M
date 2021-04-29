@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7daec9_6b64126a",
+        "filename": "secure_fw/include/load/partition_static_load.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-29T09:29:50Z",
+      "side": 1,
+      "message": "What does PTXN stands for?",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4318de_3ed970bd",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-29T09:29:50Z",
+      "side": 1,
+      "message": "Cycle include?",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfb6a17_3ad8b383",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-29T09:29:50Z",
+      "side": 1,
+      "message": "Why two bits are needed? A partition is either ARoT or PRoT.\nIf two bits are used, a validation on if both two bits are set is needed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce75a0b_4e2d016a",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-29T09:29:50Z",
+      "side": 1,
+      "message": "What does this mean?\nOne partition can have multiple memory regions or the struct fields can be extended?",
+      "range": {
+        "startLine": 64,
+        "startChar": 55,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af305df_36b29382",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-29T09:29:50Z",
+      "side": 1,
+      "message": "Since this is used to setup isolation boundary and to align with FF-M for better understanding, how about naming it private_data_t?",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fed9fce_3c2ce304",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-29T09:29:50Z",
+      "side": 1,
+      "message": "What\u0027s this about? Neither the name and comment is clear",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 78
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
