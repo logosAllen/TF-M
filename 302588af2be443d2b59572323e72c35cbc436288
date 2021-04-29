@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cbab23f_cdec949b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-04-29T01:32:23Z",
+      "side": 1,
+      "message": "What I understand is that you plan to move everything in platform/ext/platform_supported.rst to platform/ext/index.rst, right?\nIf so, then it\u0027s weird to add the \"platform/ext/platform_supported.rst\" in the patch then remove it in the next one. (I mean the point is the redundant file if a new one)",
+      "parentUuid": "1e29e4b8_895edec7",
+      "revId": "302588af2be443d2b59572323e72c35cbc436288",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd308b30_80a9bb36",
         "filename": "docs/releases/index.rst",
         "patchSetId": 1
