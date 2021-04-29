@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39456a34_60d6faf5",
+        "filename": "interface/src/tfm_psa_ns_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-29T07:45:24Z",
+      "side": 1,
+      "message": "I guess the below check is what this FIXME about?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 7
+      },
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57387c7_47ffd9ba",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_psa_api_veneers.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-29T07:45:24Z",
+      "side": 1,
+      "message": "Not sure if this const is necessary?",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "6d55149cf61b82d078a9dd4ea50970cda5b5f3ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
