@@ -36,6 +36,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e725a992_4735a1a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T05:46:40Z",
+      "side": 1,
+      "message": "Can I suggest to call \"load a partition\" to \"initialize a Partition\" which is more easy to understand and aligns with FF-M as well.",
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a99d619b_ebd644f6",
@@ -102,6 +119,23 @@
         "endLine": 24,
         "endChar": 6
       },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e73df42_1e40e8c0",
+        "filename": "secure_fw/include/load/partition_static_load.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T05:46:40Z",
+      "side": 1,
+      "message": "Does it have to called as \"load\".\nI don\u0027t see anything to do with \"load\".",
       "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -179,6 +213,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7db253b4_01a8b516",
+        "filename": "secure_fw/include/load/partition_static_load.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T05:46:40Z",
+      "side": 1,
+      "message": "Oh, these are the partition priorities defined in manifest.\nThe naming is confusing.\nWhy not naming something like PARTITION_PRI_XXXX?\nThose would be much clearer.",
+      "parentUuid": "3b11e7ed_fce2cc64",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e39fe24b_84a7101c",
         "filename": "secure_fw/include/load/partition_static_load.h",
         "patchSetId": 4
@@ -207,6 +265,23 @@
       "writtenOn": "2021-04-30T03:34:28Z",
       "side": 1,
       "message": "Can you add a note here that ps shall be validated before calling this macro?",
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5b0aaf_79806404",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T05:46:40Z",
+      "side": 1,
+      "message": "Can we split this file to two parts?\nservice_defs.h and partition_defs.h\nAnd can the partition part be merged to partition_static_load.h?",
       "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -295,6 +370,30 @@
       "side": 1,
       "message": "Legacy definitions, moved here from \"spm_ipc.h\".\nIn IPC model, SPM_PART_FLAG_APP_ROT is not used actually.",
       "parentUuid": "fbfb6a17_3ad8b383",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ff6b33_fd8a520c",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T05:46:40Z",
+      "side": 1,
+      "message": "Any plan to refine this part.",
+      "parentUuid": "20c1f61d_ce4ec662",
       "range": {
         "startLine": 30,
         "startChar": 0,
