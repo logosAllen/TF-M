@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bdc2f9c_35f5d89d",
+        "filename": "secure_fw/include/compile_check_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-30T02:20:33Z",
+      "side": 1,
+      "message": "could you combine them together, since your error message are the same?\n\n#if a || b || c\n#error \"xxx\"\n#endif",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b7daec9_6b64126a",
         "filename": "secure_fw/include/load/partition_static_load.h",
         "patchSetId": 4
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "partition static load data, execution never.",
       "parentUuid": "2b7daec9_6b64126a",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df977f46_824c4db8",
+        "filename": "secure_fw/include/load/partition_static_load.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-30T02:20:33Z",
+      "side": 1,
+      "message": "suggest you give the comment here for these short macro, actually we can not get the meaning by the first glance:-）",
+      "parentUuid": "3b11e7ed_fce2cc64",
       "range": {
         "startLine": 13,
         "startChar": 8,
@@ -278,6 +325,29 @@
         "startChar": 4,
         "endLine": 75,
         "endChar": 78
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771ceb7e_abe6738a",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-04-30T02:20:33Z",
+      "side": 1,
+      "message": "may I know why add the header file here, seems you didn\u0027t change the code implementation part in this file?",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 31
       },
       "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
