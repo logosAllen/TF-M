@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fad1c25_3fa28789",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "This macro is dedicatedly fro calcualting the size of boot_img_magic. If the name of this variable is changed, there is no need to change all the code where BOOT_MAGIC_ARR_SZ is called. Just need to change the code here. And it is unlikely the variable name will be changed.",
+      "parentUuid": "b4f7ccc2_cf5da8a3",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f05d2664_c1fc4fbb",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-30T07:30:51Z",
       "side": 1,
       "message": "This block can be simplified as:\n\n    if (image_ver_1-\u003eiv_revision \u003e\u003d image_ver_2-\u003eiv_revision) {\n        return true;\n    }\n\n    return false;",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 16
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cb64a7_06f14738",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f05d2664_c1fc4fbb",
       "range": {
         "startLine": 280,
         "startChar": 0,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd752929_1bc7f854",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "Make sense. Will remove this function.",
+      "parentUuid": "9a167ced_68f92eb5",
+      "range": {
+        "startLine": 290,
+        "startChar": 23,
+        "endLine": 290,
+        "endChar": 37
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbff6523_322be4dc",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 2
@@ -117,6 +189,30 @@
       "writtenOn": "2021-04-30T07:30:51Z",
       "side": 1,
       "message": "It shall be initialized as false as the following code block only sets this value when succeed.",
+      "range": {
+        "startLine": 315,
+        "startChar": 9,
+        "endLine": 315,
+        "endChar": 19
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db736aec_4ebbd33c",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bbff6523_322be4dc",
       "range": {
         "startLine": 315,
         "startChar": 9,
@@ -140,6 +236,30 @@
       "writtenOn": "2021-04-30T07:30:51Z",
       "side": 1,
       "message": "But line 342 returns GENERIC_ERROR?",
+      "range": {
+        "startLine": 340,
+        "startChar": 14,
+        "endLine": 340,
+        "endChar": 41
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57df87d_79d40122",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d9b4e8af_8ac65201",
       "range": {
         "startLine": 340,
         "startChar": 14,
@@ -175,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef20caaa_b143d939",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "This is not a input parameter. dep is read from flash. So I perfer PSA_ERROR_GENERIC_ERROR than INVALID_PARAMETER.",
+      "parentUuid": "73fc139f_4c6700a9",
+      "range": {
+        "startLine": 369,
+        "startChar": 19,
+        "endLine": 369,
+        "endChar": 42
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c32b294_32260e0e",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 2
@@ -186,6 +330,30 @@
       "writtenOn": "2021-04-30T07:30:51Z",
       "side": 1,
       "message": "If dependency check fails, is it still necessary to call boot_write_magic()?",
+      "range": {
+        "startLine": 441,
+        "startChar": 12,
+        "endLine": 441,
+        "endChar": 17
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0607f776_aee1e645",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "Good point!\nSee line 450.",
+      "parentUuid": "7c32b294_32260e0e",
       "range": {
         "startLine": 441,
         "startChar": 12,
@@ -213,6 +381,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9278ca_c6689eca",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac5c7cc4_d96da7d4",
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2c6cd82_7746b139",
@@ -236,6 +422,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd11220_15cce295",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2c6cd82_7746b139",
+      "range": {
+        "startLine": 449,
+        "startChar": 76,
+        "endLine": 450,
+        "endChar": 12
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d4749b4_3fd88625",
@@ -249,6 +459,30 @@
       "writtenOn": "2021-04-30T07:30:51Z",
       "side": 1,
       "message": "Therefore",
+      "range": {
+        "startLine": 451,
+        "startChar": 39,
+        "endLine": 451,
+        "endChar": 46
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4421a2_54b4d405",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T08:19:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d4749b4_3fd88625",
       "range": {
         "startLine": 451,
         "startChar": 39,
