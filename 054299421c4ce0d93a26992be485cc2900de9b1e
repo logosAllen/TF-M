@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86393397_9bfcefe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-04-30T07:32:03Z",
+      "side": 1,
+      "message": "There is a compilation error. But it is not caused by this patch (no any source code change).\nThe error:\n/home/buildslave/workspace/tf-m-build-config/tf-m-tests/app/tfm_ns_interface.c:35:10: error: conflicting types for \u0027tfm_ns_interface_init\u0027\nuint32_t tfm_ns_interface_init(void)\n         ^\n",
+      "revId": "054299421c4ce0d93a26992be485cc2900de9b1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
