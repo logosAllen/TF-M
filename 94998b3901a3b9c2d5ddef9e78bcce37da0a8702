@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e0038b_51782709",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "partition_info?",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5beca860_aaedef04",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "What\u0027s intention of adding XN?",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716d47ab_84e73d2e",
+        "filename": "secure_fw/include/load/partition_static_load.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "What\u0027s extended?",
+      "range": {
+        "startLine": 30,
+        "startChar": 44,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e79ff8a_4b959529",
+        "filename": "secure_fw/partitions/initial_attestation/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "Why is tfm_partitions here, not tfm_spm?",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc4cb45_d087cf45",
+        "filename": "secure_fw/partitions/initial_attestation/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "tfm_spm?\nAnd for which header file?",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9541c1e8_b522a7d0",
+        "filename": "secure_fw/partitions/ns_internal_partition/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "File name -\u003e ns_proxy_partition?",
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c94f2f_d2a88b40",
+        "filename": "secure_fw/partitions/partition_static_storage.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "File name -\u003e partition_static_info?",
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35d7d6ef_3e4b2212",
+        "filename": "secure_fw/partitions/partition_static_storage.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "Suggestion: common_",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 39
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f242d2e_8b831bd7",
+        "filename": "secure_fw/partitions/partition_static_storage.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "What\u0027s description of this attribute?",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135daa0a_9cca754a",
+        "filename": "secure_fw/partitions/partition_static_storage.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "Should this be en error branch?",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 8
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e6fe7c_8d55a01d",
+        "filename": "secure_fw/partitions/partition_static_storage.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "For 1.0, should check \"tfm_partition_ipc\" in manifest list - Is this template able to get that attribute?\nFor 1.1 should check \"model\" attribute.",
+      "range": {
+        "startLine": 87,
+        "startChar": 38,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8299c29_d08453dd",
+        "filename": "secure_fw/partitions/partition_static_storage.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "Why is this bit set for PRoT Partitions?",
+      "range": {
+        "startLine": 91,
+        "startChar": 64,
+        "endLine": 91,
+        "endChar": 85
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09347b3f_7c794629",
+        "filename": "secure_fw/partitions/partition_static_storage.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T08:33:50Z",
+      "side": 1,
+      "message": "This can be PSXN_PRI_{{}} directly",
+      "range": {
+        "startLine": 95,
+        "startChar": 40,
+        "endLine": 95,
+        "endChar": 52
+      },
+      "revId": "94998b3901a3b9c2d5ddef9e78bcce37da0a8702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
