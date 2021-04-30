@@ -33,6 +33,230 @@
       "message": "Test repo patch: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/9860",
       "revId": "af0390dda25a9b629725aabd373860c3217372f9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f7ccc2_cf5da8a3",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "Suggest to define it as BOOT_MAGIC_ARR_SZ(x)\n\nThe benefit is even if boot_image_magic name changes, this macro is not affected.",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05d2664_c1fc4fbb",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "This block can be simplified as:\n\n    if (image_ver_1-\u003eiv_revision \u003e\u003d image_ver_2-\u003eiv_revision) {\n        return true;\n    }\n\n    return false;",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 16
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a167ced_68f92eb5",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "It is only called once in this file and the calculation is so easy.\nIs it so necessary to define a dedicated function?",
+      "range": {
+        "startLine": 290,
+        "startChar": 23,
+        "endLine": 290,
+        "endChar": 37
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbff6523_322be4dc",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "It shall be initialized as false as the following code block only sets this value when succeed.",
+      "range": {
+        "startLine": 315,
+        "startChar": 9,
+        "endLine": 315,
+        "endChar": 19
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b4e8af_8ac65201",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "But line 342 returns GENERIC_ERROR?",
+      "range": {
+        "startLine": 340,
+        "startChar": 14,
+        "endLine": 340,
+        "endChar": 41
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73fc139f_4c6700a9",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "INVALID_PARAMETER maybe?",
+      "range": {
+        "startLine": 369,
+        "startChar": 19,
+        "endLine": 369,
+        "endChar": 42
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c32b294_32260e0e",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "If dependency check fails, is it still necessary to call boot_write_magic()?",
+      "range": {
+        "startLine": 441,
+        "startChar": 12,
+        "endLine": 441,
+        "endChar": 17
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5c7cc4_d96da7d4",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "The block is bit long.\nCan you add /* MCUBOOT_IMAGE_NUMBER \u003e 1 */ after #else and #end. It can be more clear.",
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c6cd82_7746b139",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "redundant verb?",
+      "range": {
+        "startLine": 449,
+        "startChar": 76,
+        "endLine": 450,
+        "endChar": 12
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4749b4_3fd88625",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T07:30:51Z",
+      "side": 1,
+      "message": "Therefore",
+      "range": {
+        "startLine": 451,
+        "startChar": 39,
+        "endLine": 451,
+        "endChar": 46
+      },
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
