@@ -425,6 +425,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d01826a1_bb9379d3",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T07:40:35Z",
+      "side": 1,
+      "message": "If no objections, I\u0027d suggest to make it happen in this patch.",
+      "parentUuid": "d06a585f_a9bf7e9c",
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be4318de_3ed970bd",
         "filename": "secure_fw/include/load/service_partition_defs.h",
         "patchSetId": 4
@@ -560,6 +578,53 @@
         "startChar": 0,
         "endLine": 31,
         "endChar": 17
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1e8401_48efe41f",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T07:40:35Z",
+      "side": 1,
+      "message": "1 - ARoT 0 - PRoT\n1 - PRoT 0 - PRoT\n\nbit 10: 1 - IPC model 0 -  SFN Model",
+      "parentUuid": "2c7e2a6d_82d2f99b",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec4d55e_d12d4870",
+        "filename": "secure_fw/include/load/service_partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T07:40:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this Macro is necessary.\nThe only usage is in template.\nThose can be relpaced by PTXN_PRI__{{manifest.priority}}.\nCould you have a try?",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 20
       },
       "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -743,6 +808,30 @@
       "side": 1,
       "message": "To execute some macro checks in \"compile_check_defs.h\".\nIt is checked at compile time. Once is enough.",
       "parentUuid": "771ceb7e_abe6738a",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "105a70df080e6a76a2198f5ae2fa7e30892e581d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77e5e70_436f3ed3",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T07:40:35Z",
+      "side": 1,
+      "message": "Which files need this check?",
+      "parentUuid": "6e7a5058_25acb19c",
       "range": {
         "startLine": 10,
         "startChar": 9,
