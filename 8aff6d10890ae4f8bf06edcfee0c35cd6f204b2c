@@ -49,6 +49,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e6f0234_5790659d",
+        "filename": "secure_fw/include/load/partition_static_load.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T09:08:13Z",
+      "side": 1,
+      "message": "Where is this defined?",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a50f427_fdc519d2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T09:08:13Z",
+      "side": 1,
+      "message": "part_static_start?",
+      "range": {
+        "startLine": 700,
+        "startChar": 14,
+        "endLine": 700,
+        "endChar": 26
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836f5804_9c39af43",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T09:08:13Z",
+      "side": 1,
+      "message": "Suggest to add \"common\" or equivalence to the structure name.",
+      "range": {
+        "startLine": 702,
+        "startChar": 11,
+        "endLine": 702,
+        "endChar": 35
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe3416f_cf6847d5",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T09:08:13Z",
+      "side": 1,
+      "message": "Suppose later SFN is supported too, right?",
+      "range": {
+        "startLine": 736,
+        "startChar": 32,
+        "endLine": 736,
+        "endChar": 49
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2796597a_3359828f",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T09:08:13Z",
+      "side": 1,
+      "message": "is this valid in this patch?\nI know the next patch will replace it with asset",
+      "range": {
+        "startLine": 747,
+        "startChar": 55,
+        "endLine": 747,
+        "endChar": 66
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d662f12_60723052",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T09:08:13Z",
+      "side": 1,
+      "message": "static_info?",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 50
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22f7aaf5_32ad795e",
         "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
         "patchSetId": 4
@@ -60,6 +198,30 @@
       "writtenOn": "2021-04-30T06:54:12Z",
       "side": 1,
       "message": "Imo, IS_STATELESS_SERVICE(x) sounds more reasonable here.\nIt just checks whether it is a stateless service.",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 254,
+        "endChar": 39
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4e4827_58b1f27b",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-04-30T09:08:13Z",
+      "side": 1,
+      "message": "Or SERVICE_GET_STATELESS_INDICATOR \u003d\u003d TRUE/{STATELSS_SERVCIE}",
+      "parentUuid": "22f7aaf5_32ad795e",
       "range": {
         "startLine": 254,
         "startChar": 8,
