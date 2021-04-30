@@ -16,6 +16,23 @@
       "message": "Mannual Test with AWS OTA cloud summary:\n\n1. Nonsecure image update depending on secure image with min version less than running secure image version. The image update succeeded as expected.\n2. Nonsecure image update depending on secure image with min version greater than running secure image version. The image update failed as expected.",
       "revId": "af0390dda25a9b629725aabd373860c3217372f9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd05b247_0279c467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-30T05:50:42Z",
+      "side": 1,
+      "message": "Test repo patch: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/9860",
+      "revId": "af0390dda25a9b629725aabd373860c3217372f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
