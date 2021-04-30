@@ -1,6 +1,63 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3931d334_60592043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T03:16:18Z",
+      "side": 1,
+      "message": "Overall it looks good to me.\nJust some feedback from me as a reviewer knowing little about stateless RoT service\n- Can we add more details in API implementation changes? Those sections look like API descriptions which are already covered in PSA FF-M spec.\n- Can you add some examples of the changes to the manifest field?",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67b06fe_f9ef5f16",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T03:16:18Z",
+      "side": 1,
+      "message": "v1.1 also deserve a link here :)",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12459ce0_0996debb",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T03:16:18Z",
+      "side": 1,
+      "message": "original FF-M 1.1?\n\nDo you mean FF-M v1.0?",
+      "range": {
+        "startLine": 15,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 74
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04905084_e1582384",
@@ -19,6 +76,29 @@
         "startChar": 0,
         "endLine": 19,
         "endChar": 10
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c200391c_4a97254d",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T03:16:18Z",
+      "side": 1,
+      "message": "\"-\" instead of \"_\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 61,
+        "endLine": 21,
+        "endChar": 62
       },
       "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -49,6 +129,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39964845_19afdb63",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T03:16:18Z",
+      "side": 1,
+      "message": "Sounds like Ken\u0027s style :p",
+      "parentUuid": "7ce8a620_c6a2b86a",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ee20b3_cd5ee251",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T03:16:18Z",
+      "side": 1,
+      "message": "variable",
+      "range": {
+        "startLine": 39,
+        "startChar": 42,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "accaef52_5a78b5bc",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T03:16:18Z",
+      "side": 1,
+      "message": "by framework? or by TF-M tool?",
+      "range": {
+        "startLine": 39,
+        "startChar": 48,
+        "endLine": 39,
+        "endChar": 60
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da982bf1_876f89a9",
         "filename": "docs/design_documents/stateless_RoT_service.rst",
         "patchSetId": 2
@@ -60,6 +210,23 @@
       "writtenOn": "2021-04-16T08:47:27Z",
       "side": 1,
       "message": "always 1.",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ff058c_912f82e9",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T03:16:18Z",
+      "side": 1,
+      "message": "Please explicitly specify that bit29 - bit16 are reserved.",
       "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -202,6 +369,29 @@
       "writtenOn": "2021-04-16T08:47:27Z",
       "side": 1,
       "message": "Missing when the service is closed for stateless services.",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9f942c_ef11bc7b",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-04-30T03:16:18Z",
+      "side": 1,
+      "message": "nit: It is a structure rather than a API. Can it be moved under a API change description?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 9
+      },
       "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
