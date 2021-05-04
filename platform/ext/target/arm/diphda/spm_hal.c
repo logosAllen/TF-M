@@ -20,9 +20,17 @@
 
 #include "platform_base_address.h"
 
+#include "xilinx_pg153_axi_qspi_controller_drv.h"
+
 enum tfm_plat_err_t tfm_spm_hal_init_isolation_hw(void)
 {
-    /* Setup of isolation HW not implemented yet. */
+    /* Switch the flash controller to XiP mode for the host */
+    enum axi_qspi_error_t qspi_ret;
+    qspi_ret = select_xip_mode(&AXI_QSPI_DEV_S);
+    if (qspi_ret != AXI_QSPI_ERR_NONE) {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
     return TFM_PLAT_ERR_SUCCESS;
 }
 
@@ -61,6 +69,8 @@ void tfm_spm_hal_boot_ns_cpu(uintptr_t start_addr)
 
     /* wakeup CORE0 before bringing it out of reset */
     *reset_ctl_wakeup_reg = 0x1;
+
+    tfm_spm_hal_init_isolation_hw();
 
     /* Clear HOST_SYS_RST_CTRL register to bring host out of RESET */
     *reset_ctl_reg = 0;
