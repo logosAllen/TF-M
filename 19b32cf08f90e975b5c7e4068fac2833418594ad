@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "099a92b8_9674f5d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-05-06T01:43:51Z",
+      "side": 1,
+      "message": "@David Hu. As you have implemented the S/NS decoupling, so shall we abandon (or re-implement) this patch?",
+      "revId": "19b32cf08f90e975b5c7e4068fac2833418594ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "3dfd394d_99c514d7",
         "filename": "interface/src/tfm_ns_interface.c",
@@ -14,10 +32,10 @@
       "side": 1,
       "message": "I agree in principal with getting rid of the os_wrapper layer, and moving the APIs that must be implemented by the OS integrator one level higher. e.g. the OS integrator implements tfm_ns_interface_dispatch() instead of os_wrapper_mutex_acquire().\n\nWe will never create one OS wrapper that satisfies every OS, so going this way could save us a lot of pain by giving more responsibility to the OS integrator.\n\nBut the TF-M NS interface would need to be reorganised a bit so that there is still a clear set of APIs for the OS integrator to implement, rather than having CMSIS-RTOS2 dependencies present in some generic-looking files. Then our implementations of these APIs should clearly be marked as examples for CMSIS-RTOS2. So for example we could move this file to something like app/cmsis/tfm_ns_interface.c and the header to interface/os/tfm_ns_interface.h",
       "revId": "19b32cf08f90e975b5c7e4068fac2833418594ad",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "37bf7ffa_cee26c4d",
         "filename": "interface/src/tfm_ns_interface.c",
@@ -32,10 +50,10 @@
       "message": "\u003e I agree in principal with getting rid of the os_wrapper layer, and moving the APIs that must be implemented by the OS integrator one level higher. e.g. the OS integrator implements tfm_ns_interface_dispatch() instead of os_wrapper_mutex_acquire().\n\u003e \n\u003e We will never create one OS wrapper that satisfies every OS, so going this way could save us a lot of pain by giving more responsibility to the OS integrator.\n\u003e \n\u003e But the TF-M NS interface would need to be reorganised a bit so that there is still a clear set of APIs for the OS integrator to implement, rather than having CMSIS-RTOS2 dependencies present in some generic-looking files. Then our implementations of these APIs should clearly be marked as examples for CMSIS-RTOS2. So for example we could move this file to something like app/cmsis/tfm_ns_interface.c and the header to interface/os/tfm_ns_interface.h\n\nThanks for the comment, please could you clarify why the CMSIS-RTOS API can\u0027t be the clear set of APIs for the OS integrator to implement here?",
       "parentUuid": "3dfd394d_99c514d7",
       "revId": "19b32cf08f90e975b5c7e4068fac2833418594ad",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "20e894ac_92d280ec",
         "filename": "interface/src/tfm_ns_interface.c",
@@ -50,10 +68,10 @@
       "message": "The CMSIS-RTOS APIs are fairly large set, so it\u0027s probably not a realistic expectation for every RTOS to implement them just to integrate TF-M. And we might unnecessarily constrain some RTOSes if the CMSIS-RTOS APIs are not a good fit for their operating model.",
       "parentUuid": "37bf7ffa_cee26c4d",
       "revId": "19b32cf08f90e975b5c7e4068fac2833418594ad",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c3df998d_fa283625",
         "filename": "interface/src/tfm_ns_interface.c",
@@ -68,8 +86,7 @@
       "message": "We (as TF-M) could require integrators to implement a well-documented and specific subset of the CMSIS-RTOSv2 API rather than the whole thing. This is reasonable because TF-M only uses a subset of the API: mutex, semaphore, thread, maybe one or two other things. We could introduce tests to ensure only this subset was used (and that the subset didn\u0027t grow over time). With this approach, we are likely to end up with a better designed RTOS abstraction in TF-M than if we came up with some new and untested RTOS abstraction.\n\n\u003e We might unnecessarily constrain some RTOSes if the CMSIS-RTOS APIs are not a good fit for their operating model.\n\nThis is the reason for our push on the Mbed side (aside from not wanting to wrap a wrapper) to replace os_wrapper with CMSIS-RTOS. os_wrapper was a bad fit for the Mbed RTOS operating model, specifically in regards to memory allocation. CMSIS-RTOS has proven itself over the years as capable of abstracting a handful of RTOS. os_wrapper is as yet unproven.",
       "parentUuid": "20e894ac_92d280ec",
       "revId": "19b32cf08f90e975b5c7e4068fac2833418594ad",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
