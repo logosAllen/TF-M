@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f376d20a_6697ff0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-05-06T07:20:42Z",
+      "side": 1,
+      "message": "Guess \"minior\" in the commit message should be \"minor\"?\nOther than that, I guess this is probably OK to merge. Adding the missing tfm_platform_system.c is OK. I did not check the changes in region_defs.h, but I suppose there are reflecting the intended flash layout and region definitions in this board.\n\nAnton, David, if this gets merged today, we might have a chance to get the BL5340 DK TF-M support in Zephyr 2.6.0",
+      "revId": "f0ccf2ec483bdcc61053248247378519e3a3e343",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
