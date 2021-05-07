@@ -145,11 +145,7 @@ uint32_t __STATIC_INLINE tfm_core_thrd_get_state(struct tfm_core_thread_t *pth)
  *  This API is useful for blocked syscall blocking thread. Syscall
  *  could set its return value to the caller before caller goes.
  */
-void __STATIC_INLINE tfm_core_thrd_set_retval(struct tfm_core_thread_t *pth,
-                                              uint32_t retval)
-{
-    TFM_STATE_RET_VAL(&pth->arch_ctx) = retval;
-}
+void tfm_core_thrd_set_retval(struct tfm_core_thread_t *pth, uint32_t retval);
 
 /*
  * Validate thread context and insert it into schedulable list.

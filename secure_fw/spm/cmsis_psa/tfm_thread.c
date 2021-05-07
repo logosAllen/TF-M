@@ -75,6 +75,19 @@ void tfm_core_thrd_init(struct tfm_core_thread_t *pth,
     pth->stk_top = stk_top;
 }
 
+void tfm_core_thrd_set_retval(struct tfm_core_thread_t *pth, uint32_t retval)
+{
+    uint32_t p_state_ctx;
+
+    if (pth == CURR_THRD) {
+        p_state_ctx = __get_PSP();
+    } else {
+        p_state_ctx = pth->arch_ctx.sp;
+    }
+
+    TFM_STATE_RET_VAL(p_state_ctx) = retval;
+}
+
 uint32_t tfm_core_thrd_start(struct tfm_core_thread_t *pth)
 {
     /* Validate parameters before really start */

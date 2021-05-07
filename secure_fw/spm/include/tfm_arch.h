@@ -38,7 +38,8 @@ struct tfm_state_context_t {
     uint32_t    xpsr;
 };
 
-#define TFM_STATE_RET_VAL(ctx) (((struct tfm_state_context_t *)((ctx)->sp))->r0)
+#define TFM_STATE_RET_VAL(p_state_ctx)      \
+                             (((struct tfm_state_context_t *)(p_state_ctx))->r0)
 
 __attribute__ ((always_inline))
 __STATIC_INLINE void tfm_arch_trigger_pendsv(void)
