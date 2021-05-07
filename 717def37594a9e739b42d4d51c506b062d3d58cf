@@ -16,6 +16,24 @@
       "message": "Hello Jamie,\n\nI have uploaded Patchset2. \nRegarding my subpatches (compared to Patchset1):\n1. I have dropped the subpatch for mbedTls as discussed with team as it was decided to update the spec instead for clarity. Please see https://github.com/ARMmbed/mbedtls/issues/4431\n2. I have updated the psa arch test sub patch  to reflect the changes in 1 above.\n\nThank you for reviewing.\nMaulik",
       "revId": "717def37594a9e739b42d4d51c506b062d3d58cf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70205b9c_f1c98f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-05-07T14:19:14Z",
+      "side": 1,
+      "message": "Forgot to mention, Also raised pull request for ACK test patch. \nhttps://github.com/ARM-software/psa-arch-tests/pull/264\n\nDiscussed with ack tesm, that the changes will be merged in subsequent releases for crypto 1.0 api.",
+      "parentUuid": "2d443838_e5adbb4b",
+      "revId": "717def37594a9e739b42d4d51c506b062d3d58cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
