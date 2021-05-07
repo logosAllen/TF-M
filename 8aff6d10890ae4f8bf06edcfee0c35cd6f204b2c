@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06014afa_5433b983",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-07T06:06:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "775b5772_355e8ae1",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f57578_4864db3a",
@@ -93,6 +117,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "419429d6_3c2b7515",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-07T06:06:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a50f427_fdc519d2",
+      "range": {
+        "startLine": 700,
+        "startChar": 14,
+        "endLine": 700,
+        "endChar": 26
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "836f5804_9c39af43",
@@ -106,6 +154,30 @@
       "writtenOn": "2021-04-30T09:08:13Z",
       "side": 1,
       "message": "Suggest to add \"common\" or equivalence to the structure name.",
+      "range": {
+        "startLine": 702,
+        "startChar": 11,
+        "endLine": 702,
+        "endChar": 35
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f7bc28_87ed7498",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-07T06:06:34Z",
+      "side": 1,
+      "message": "This type is a SPM-view structure type. In SPM, it contains the partition\u0027s whole static data. Relatively, SPM does not have a \"variable length data\" structure type.\nNot necessary to name it with \"common\".",
+      "parentUuid": "836f5804_9c39af43",
       "range": {
         "startLine": 702,
         "startChar": 11,
@@ -139,6 +211,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4700430f_9b0c6a2e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-07T06:06:34Z",
+      "side": 1,
+      "message": "Believe so.",
+      "parentUuid": "6fe3416f_cf6847d5",
+      "range": {
+        "startLine": 736,
+        "startChar": 32,
+        "endLine": 736,
+        "endChar": 49
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2796597a_3359828f",
@@ -152,6 +248,30 @@
       "writtenOn": "2021-04-30T09:08:13Z",
       "side": 1,
       "message": "is this valid in this patch?\nI know the next patch will replace it with asset",
+      "range": {
+        "startLine": 747,
+        "startChar": 55,
+        "endLine": 747,
+        "endChar": 66
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b65b69a_213233d9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-07T06:06:34Z",
+      "side": 1,
+      "message": "Yes, it is the platform data (MMIO).",
+      "parentUuid": "2796597a_3359828f",
       "range": {
         "startLine": 747,
         "startChar": 55,
@@ -222,6 +342,30 @@
       "side": 1,
       "message": "Or SERVICE_GET_STATELESS_INDICATOR \u003d\u003d TRUE/{STATELSS_SERVCIE}",
       "parentUuid": "22f7aaf5_32ad795e",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 254,
+        "endChar": 39
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0846cfc9_d913af06",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-07T06:06:34Z",
+      "side": 1,
+      "message": "IS_STATELESS_SERVICE(x) sounds simpler.",
+      "parentUuid": "be4e4827_58b1f27b",
       "range": {
         "startLine": 254,
         "startChar": 8,
