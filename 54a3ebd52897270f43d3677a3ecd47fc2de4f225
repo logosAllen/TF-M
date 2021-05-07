@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27eeb0c0_ca8d9751",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "0cc1608e_745b94cc",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07454b85_a9f07388",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-07T02:54:52Z",
       "side": 1,
       "message": "diphda?",
+      "range": {
+        "startLine": 13,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ea67a6_4f2dafda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Codename for a future platform.",
+      "parentUuid": "07454b85_a9f07388",
       "range": {
         "startLine": 13,
         "startChar": 48,
@@ -116,6 +164,60 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb05ad8_259c9cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Readme will be added soon.",
+      "parentUuid": "1335f5da_982f6b04",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71041dac_8a292063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "It was an ask from Anton to put the platform under arm.",
+      "parentUuid": "d6df079d_10777ad5",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ae9755_6a2c07d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "I added Do not merge to commit msg.\nLet me ask Anton again about platform directory.\nFirst I would keep the BL1 sources similarly for the BL2 ones under platform dir.",
+      "parentUuid": "3cf82897_befcae5d",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6852f10_4ad2e30c",
@@ -129,6 +231,30 @@
       "writtenOn": "2021-04-08T02:24:39Z",
       "side": 1,
       "message": "nit: can we align those values?",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a7c450b_3dd065cd",
+        "filename": "lib/ext/cryptocell-312-runtime/shared/hw/include/arm/diphda/dx_reg_base_host.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6852f10_4ad2e30c",
       "range": {
         "startLine": 12,
         "startChar": 25,
@@ -188,6 +314,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b0205ae_d56f648d",
+        "filename": "lib/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Absolutely agree, the only reason I changed the reference to make easier the build of the whole solution. PR opened on mcuboot repository to merge the mcuboot related changes:\nhttps://github.com/mcu-tools/mcuboot/pull/974",
+      "parentUuid": "e8284380_c2a501d3",
+      "range": {
+        "startLine": 24,
+        "startChar": 23,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "965403b9_56cbb91e",
         "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Driver_Flash.c",
         "patchSetId": 1
@@ -199,6 +349,30 @@
       "writtenOn": "2021-04-07T02:54:52Z",
       "side": 1,
       "message": "http://www.apache.org/licenses/LICENSE-2.0",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fdb7356_fbdf23cd",
+        "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "965403b9_56cbb91e",
       "range": {
         "startLine": 10,
         "startChar": 3,
@@ -226,6 +400,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4b308b_fc6b6ab0",
+        "filename": "platform/ext/target/arm/diphda/Device/Source/device_definition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "103c8b2f_7bb45fce",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f2492b9_59833694",
@@ -239,6 +431,30 @@
       "writtenOn": "2021-04-07T02:54:52Z",
       "side": 1,
       "message": "http://www.apache.org/licenses/LICENSE-2.0",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894c6e79_613dd206",
+        "filename": "platform/ext/target/arm/diphda/Device/Source/gcc/startup_diphda_s.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2492b9_59833694",
       "range": {
         "startLine": 10,
         "startChar": 3,
@@ -266,6 +482,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6292210a_017e3751",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/firewall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "818202f9_60af9173",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dd8a94f_8c4692a1",
@@ -279,6 +513,24 @@
       "writtenOn": "2021-04-07T02:54:52Z",
       "side": 1,
       "message": "remove extra line",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e17ca20_475311d1",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/firewall.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dd8a94f_8c4692a1",
       "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -306,6 +558,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80962100_28b64d49",
+        "filename": "platform/ext/target/arm/diphda/bl1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb9ea1c_b612fe18",
+      "range": {
+        "startLine": 45,
+        "startChar": 94,
+        "endLine": 45,
+        "endChar": 95
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f56b043_049a2fbe",
@@ -319,6 +595,30 @@
       "writtenOn": "2021-04-07T02:54:52Z",
       "side": 1,
       "message": "align",
+      "range": {
+        "startLine": 67,
+        "startChar": 33,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786a92a4_2f6b9562",
+        "filename": "platform/ext/target/arm/diphda/bl2_flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f56b043_049a2fbe",
       "range": {
         "startLine": 67,
         "startChar": 33,
@@ -402,6 +702,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "113e3b25_a2a6942e",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "I updated to description here.\nAs I checked the image number is an input for image singing and mcuboot. Only S image signed, as only S image is built, and mcuboot options/files are provided by the platform.",
+      "parentUuid": "b750b62d_a2f58f06",
+      "range": {
+        "startLine": 13,
+        "startChar": 67,
+        "endLine": 13,
+        "endChar": 139
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "176c0586_0a72ffcf",
         "filename": "platform/ext/target/arm/diphda/services/src/tfm_platform_system.c",
         "patchSetId": 1
@@ -413,6 +737,24 @@
       "writtenOn": "2021-04-08T02:24:39Z",
       "side": 1,
       "message": "Additional blank line",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a7e09c_01772be8",
+        "filename": "platform/ext/target/arm/diphda/services/src/tfm_platform_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "176c0586_0a72ffcf",
       "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -434,6 +776,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92a8819_3a4bd4f4",
+        "filename": "platform/ext/target/arm/diphda/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65296739_7221bcdf",
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4acca7ab_2251d045",
@@ -447,6 +807,30 @@
       "writtenOn": "2021-04-08T02:24:39Z",
       "side": 1,
       "message": "How to guarantee the physical isolation between NS and S?\nIf NS and S are physically isolated without any configuration required, does it mean that diphda only support isolation level 1 so far? If so, I\u0027m wondering if a configuration check of isolation level is required during build.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "54a3ebd52897270f43d3677a3ecd47fc2de4f225",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4de5b71_f4abbc8d",
+        "filename": "platform/ext/target/arm/diphda/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-05-07T17:13:21Z",
+      "side": 1,
+      "message": "You are right, I added a check for the platform\u0027s config.cmake",
+      "parentUuid": "4acca7ab_2251d045",
       "range": {
         "startLine": 14,
         "startChar": 0,
