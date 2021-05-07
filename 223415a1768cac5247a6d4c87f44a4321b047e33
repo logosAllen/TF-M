@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bafe18f4_b5c15ad1",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-07T09:41:36Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "223415a1768cac5247a6d4c87f44a4321b047e33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b7565b_cc00e429",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-07T09:41:36Z",
+      "side": 1,
+      "message": "What\u0027s HIGHEST and LOWEST for?",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "223415a1768cac5247a6d4c87f44a4321b047e33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12174cfc_f843e049",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-07T09:41:36Z",
+      "side": 1,
+      "message": "I think this one can be replaced by uint32_t/uinptr_t.\nAnd then #include \"spm_partition_defs.h\" can be removed as well.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "223415a1768cac5247a6d4c87f44a4321b047e33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
