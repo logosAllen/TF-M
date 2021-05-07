@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b281b87_2451879d",
+        "filename": "secure_fw/include/load/asset_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-07T07:26:37Z",
+      "side": 1,
+      "message": "Are these two items hard to be understood?\n\nshall we rename them as:\n\nuintptr_t addr;\nuintptr_t attr;\n\nASSET_ADDR_ALIGNED_RDBIT  0x1\nASSET_ADDR_ALIGNED_WRBIT  0x2\nASSET_ADDR_ALIGNED_MASK   (~0x3UL)\nASSET_ADDR_GET_ADDR(x)    ((x) \u0026 ASSET_ADDR_ALIGNED_MASK)\n\nASSET_ATTR_ADDR_IS_SYMBOL ((uintptr_t)-1)\n\nASSET_ATTR_ALIGNED_PPBBIT 0x1   /* Indicate if asset is peripheral */\nASSET_ATTR_ALIGNED_EXEBIT 0x2   /* Code or data                    */\nASSET_ATTR_ALIGNED_MASK   (~0x3UL)\nASSET_ATTR_GET_ADDR(x)    ((x) \u0026 ASSET_ATTR_ALIGNED_MASK)",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "24f6ad1e398224f6306c4bbe23861929364f5428",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
