@@ -379,6 +379,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "204e2adf_09ab0fbb",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-07T10:02:33Z",
+      "side": 1,
+      "message": "I meant to rename it to something like \"static_info\".",
+      "parentUuid": "9d768f17_f31f3e02",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 50
+      },
+      "revId": "8aff6d10890ae4f8bf06edcfee0c35cd6f204b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22f7aaf5_32ad795e",
         "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
         "patchSetId": 4
