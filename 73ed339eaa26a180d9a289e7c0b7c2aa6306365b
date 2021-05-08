@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515c3afa_29e0d11f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/mbedtls_api/mbedtls_hash_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-08T01:39:12Z",
+      "side": 1,
+      "message": "nit: please take care of the space before/after \u0027(\u0027\nBesides, the place of \u0027{\u0027 is not the same as others, at least in this function.",
+      "range": {
+        "startLine": 210,
+        "startChar": 10,
+        "endLine": 210,
+        "endChar": 12
+      },
+      "revId": "73ed339eaa26a180d9a289e7c0b7c2aa6306365b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
