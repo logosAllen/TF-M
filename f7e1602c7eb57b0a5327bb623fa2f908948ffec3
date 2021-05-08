@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7edd10a2_3f1ac015",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-08T02:15:32Z",
+      "side": 1,
+      "message": "I checked this flag in CMake doc. Sorry it is a bit confusing to me.\n\nThe doc says this flag is set to TRUE when CMAKE_INSTALL_PREFIX is initialized to the default value.\nIt means that the user may expect the CMAKE_INSTALL_PREFIX is the default value.\nIf CMAKE_INSTALL_PREFIX is set to TFM_INSTALL_PATH here, will it be opposite to the expected behavior?",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 46
+      },
+      "revId": "f7e1602c7eb57b0a5327bb623fa2f908948ffec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
