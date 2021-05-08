@@ -34,6 +34,24 @@
       "parentUuid": "726aea36_c6abba49",
       "revId": "3809f674e3139afeb4d5bbf746023adbc481d821",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa6940a_32ab95e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-08T08:23:26Z",
+      "side": 1,
+      "message": "Will it cause trouble if calling SVC from a SVC handler, for example, in Armv6-M/Armv7-M?",
+      "parentUuid": "8d11ed3c_d2d2ee5a",
+      "revId": "3809f674e3139afeb4d5bbf746023adbc481d821",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
