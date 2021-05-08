@@ -16,6 +16,24 @@
       "message": "Suggest to add /* TFM_PSA_API */ here.",
       "revId": "3042e4e237a3956b04b6402028c2490220cd76de",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2c54cc_cc449486",
+        "filename": "secure_fw/include/tfm/tfm_core_svc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-08T08:19:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "550d1f67_39cabd34",
+      "revId": "3042e4e237a3956b04b6402028c2490220cd76de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
