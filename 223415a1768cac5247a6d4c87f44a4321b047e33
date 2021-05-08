@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "061440ea_a4ede8dc",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-08T03:16:20Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "bafe18f4_b5c15ad1",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "223415a1768cac5247a6d4c87f44a4321b047e33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2b7565b_cc00e429",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-07T09:41:36Z",
       "side": 1,
       "message": "What\u0027s HIGHEST and LOWEST for?",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "223415a1768cac5247a6d4c87f44a4321b047e33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf9b2ef_e431ccd9",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-08T03:16:20Z",
+      "side": 1,
+      "message": "LOWEST is for the \"ns proxy\" partition, HIGHEST is not used now, reserved",
+      "parentUuid": "f2b7565b_cc00e429",
       "range": {
         "startLine": 31,
         "startChar": 22,
@@ -136,6 +184,78 @@
         "startChar": 4,
         "endLine": 57,
         "endChar": 20
+      },
+      "revId": "223415a1768cac5247a6d4c87f44a4321b047e33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d569ea_277d4ddd",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-08T03:16:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14b84bcb_cc984595",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "223415a1768cac5247a6d4c87f44a4321b047e33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "104981e8_d8ee8a8c",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-08T03:16:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30a731fc_67092ec2",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "223415a1768cac5247a6d4c87f44a4321b047e33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42610c45_fc1c2bb2",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-08T03:16:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14b84bcb_cc984595",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 30
       },
       "revId": "223415a1768cac5247a6d4c87f44a4321b047e33",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
