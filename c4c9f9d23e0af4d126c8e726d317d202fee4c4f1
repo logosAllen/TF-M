@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcdc0c2b_b3648979",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-10T05:29:17Z",
+      "side": 1,
+      "message": "Let\u0027s cover this in the doc refine patches.\n\nThe ideal way is put these abbreviation into the refined \u0027glossary` chapter, the abbreviation, the weblinek are all there then others docs just need a cross document reference.",
+      "parentUuid": "b67b06fe_f9ef5f16",
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12459ce0_0996debb",
         "filename": "docs/design_documents/stateless_RoT_service.rst",
         "patchSetId": 2
@@ -93,6 +111,29 @@
         "startChar": 0,
         "endLine": 19,
         "endChar": 10
+      },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67517dfc_ca4e3fad",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-10T05:29:17Z",
+      "side": 1,
+      "message": "I think this chapter needs to be removed, as it is repeating the FFM description. Change it into:\n\n\"Implementation Rational\", and describes the implementation descrition, such as:\n\nThsi chapters describe the implementaion-defined items in TFM, sucha handle value definaiton, tooling and the interactive mechanism update compre to legacy connection-based servcies.\n\nhandle value defination\n------------------------\nthe bit field allocation.\n\n\ntooling update\n--------------\nWhat tool has done to support a stateliess handle.\n\ninteractive mechansim update\n----------------------------\nHow SPM dispatches the statless handles.",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 34
       },
       "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -478,6 +519,23 @@
         "endLine": 111,
         "endChar": 28
       },
+      "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed5feea_ea34f97d",
+        "filename": "docs/design_documents/stateless_RoT_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-10T05:29:17Z",
+      "side": 1,
+      "message": "Add more chapters here to describe the application scenario, say:\n\n\"Application recommendation\"\n\nto tell:\n- Introduce what kinds of services can be implemented as stateless.\n- Recommendations for the existing services.\n- Recommendations for \u0027handle\u0027 vs \u0027type\u0027.",
       "revId": "c4c9f9d23e0af4d126c8e726d317d202fee4c4f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
