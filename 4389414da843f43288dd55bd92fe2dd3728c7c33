@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b26dbe8_5613db64",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-05-10T08:56:42Z",
+      "side": 1,
+      "message": "As below",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "4389414da843f43288dd55bd92fe2dd3728c7c33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5546cb8d_d91963f0",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-05-10T08:56:42Z",
+      "side": 1,
+      "message": "Having this set in here doesn\u0027t make much sense - the DOWNLOAD is completely ignored, for example. I think it\u0027s better to just let this be set by the download cmake and remove the reference in this file.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "4389414da843f43288dd55bd92fe2dd3728c7c33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
