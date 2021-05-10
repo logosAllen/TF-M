@@ -52,8 +52,6 @@ typedef struct tfm_fwu_mcuboot_ctx_s {
 static tfm_fwu_mcuboot_ctx_t mcuboot_ctx[TFM_FWU_MAX_IMAGES];
 static fwu_image_info_data_t boot_shared_data;
 extern const uint32_t boot_img_magic[];
-#define BOOT_MAGIC_ARR_SZ \
-    (sizeof(boot_img_magic) / sizeof(boot_img_magic[0]))
 
 static int convert_id_from_bl_to_mcuboot(bl_image_id_t bl_image_id,
                                          uint8_t *mcuboot_image_id)
@@ -446,14 +444,15 @@ psa_status_t fwu_bootloader_install_image(bl_image_id_t bootloader_image_id,
      * are installed, the user should call the psa_fwu_install API to install
      * this image again.
      */
-    if (boot_write_magic(fap) != 0) {
+    if (boot_set_pending(mcuboot_image_id, false) != 0) {
         return PSA_ERROR_GENERIC_ERROR;
     } else {
         return ret;
     }
 }
 
-psa_status_t fwu_bootloader_mark_image_accepted(void)
+psa_status_t fwu_bootloader_mark_image_accepted(
+                                              bl_image_id_t bootloader_image_id)
 {
     /* As DIRECT_XIP, RAM_LOAD and OVERWRITE_ONLY do not support image revert.
      * So there is nothing to do in these three upgrade strategies. Image
@@ -464,11 +463,20 @@ psa_status_t fwu_bootloader_mark_image_accepted(void)
      */
 #if !defined(MCUBOOT_DIRECT_XIP) && !defined(MCUBOOT_RAM_LOAD) && \
     !defined(MCUBOOT_OVERWRITE_ONLY)
-    if (boot_set_confirmed() != 0) {
+    uint8_t mcuboot_image_id = 0;
+
+    if (convert_id_from_bl_to_mcuboot(bootloader_image_id,
+                                    &mcuboot_image_id) != 0) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    if (boot_set_confirmed(mcuboot_image_id) != 0) {
         return PSA_ERROR_GENERIC_ERROR;
     }
-#endif
+#else
+    (void)bootloader_image_id;
     return PSA_SUCCESS;
+#endif
 }
 
 psa_status_t fwu_bootloader_abort(bl_image_id_t bootloader_image_id)
@@ -619,6 +627,8 @@ psa_status_t fwu_bootloader_get_image_info(bl_image_id_t bootloader_image_id,
 {
     struct image_version image_ver = { 0 };
     uint8_t mcuboot_image_id = 0;
+    const struct flash_area *fap = NULL;
+    uint8_t image_ok;
 
     if (info == NULL) {
         return PSA_ERROR_INVALID_ARGUMENT;
@@ -633,11 +643,23 @@ psa_status_t fwu_bootloader_get_image_info(bl_image_id_t bootloader_image_id,
     memset(info->digest, TFM_IMAGE_INFO_INVALID_DIGEST, sizeof(info->digest));
 
     if (active_image) {
-        /* Set the image state as accepted. */
-        /* TODO: check the image state by reading the image_ok flag in SWAP
-         * case.
+        if ((flash_area_open(FLASH_AREA_IMAGE_PRIMARY(mcuboot_image_id),
+                            &fap)) != 0) {
+            LOG_MSG("TFM FWU: opening flash failed.\r\n");
+            return PSA_ERROR_GENERIC_ERROR;
+        }
+
+        /* Get value of image-ok flag of the image to check whether application
+         * itself is already confirmed.
          */
-        info->state = PSA_IMAGE_INSTALLED;
+        if (boot_read_image_ok(fap, &image_ok) != 0) {
+            return PSA_ERROR_GENERIC_ERROR;
+        }
+        if (image_ok == BOOT_FLAG_SET) {
+            info->state = PSA_IMAGE_INSTALLED;
+        } else {
+            info->state = PSA_IMAGE_PENDING_INSTALL;
+        }
 
         if (get_running_image_version(mcuboot_image_id,
                                       &image_ver) == PSA_SUCCESS) {
