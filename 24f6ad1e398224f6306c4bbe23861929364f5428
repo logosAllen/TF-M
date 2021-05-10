@@ -46,6 +46,30 @@
       },
       "revId": "24f6ad1e398224f6306c4bbe23861929364f5428",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9213bf16_fc40ab2a",
+        "filename": "secure_fw/include/load/asset_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-10T03:34:28Z",
+      "side": 1,
+      "message": "Memory region address referenced from linker script is not calculatable at compile time. Can not combine attribute bit into the address.",
+      "parentUuid": "69e9a146_7f43150e",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "24f6ad1e398224f6306c4bbe23861929364f5428",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
