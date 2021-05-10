@@ -22,6 +22,30 @@
       },
       "revId": "f7e1602c7eb57b0a5327bb623fa2f908948ffec3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6c77c2_887e715d",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-05-10T07:53:30Z",
+      "side": 1,
+      "message": "* If CMAKE_INSTALL_PREFIX is unchanged and has the default value, it will be set to the value of TFM_INSTALL_PATH which will install files that have had a relative install path specified into the TF-M install dir.\n*If CMAKE_INSTALL_PREFIX has been manually set by the user, it will install TF-M into there by setting TFM_INSTALL_PATH to the same value.\n* If both are set then CMAKE_INSTALL_PREFIX will be used because CMAKE_INSTALL_PREFIX is the standard way of setting the install path.\n\nThe default value of CMAKE_INSTALL_PREFIX is /usr/lib, and I can\u0027t see any scenario where someone would want TF-M builds installed into there.",
+      "parentUuid": "7edd10a2_3f1ac015",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 46
+      },
+      "revId": "f7e1602c7eb57b0a5327bb623fa2f908948ffec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
