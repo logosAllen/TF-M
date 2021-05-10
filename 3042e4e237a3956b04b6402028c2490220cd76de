@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb723064_c237ad91",
+        "filename": "secure_fw/include/tfm/tfm_core_svc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-10T09:53:48Z",
+      "side": 1,
+      "message": "secure_fw/spm/include/interface/svcnum.h is not only for partitions.\nBut I guess secure_fw/spm/include/interface is \"interface\", so anyone needs this header, they can include it.\nLet me try again if I could split this header.",
+      "parentUuid": "6ad8710a_e694ce01",
+      "revId": "3042e4e237a3956b04b6402028c2490220cd76de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "550d1f67_39cabd34",
         "filename": "secure_fw/include/tfm/tfm_core_svc.h",
         "patchSetId": 1
