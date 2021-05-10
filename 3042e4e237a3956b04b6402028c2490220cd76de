@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ad8710a_e694ce01",
+        "filename": "secure_fw/include/tfm/tfm_core_svc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-10T08:17:23Z",
+      "side": 1,
+      "message": "Separate this header for two models if you can, for easier future update.\n\nIf you decided to separate them, put this header for library model, create another file under:\n\nsecure_fw/spm/include/interface/svcnum.h\n\nfor FF-M svcalls.\n\nReason:\n\nThere are acutally 3 typical components, SPM, partitions, NSPE.\n\nNSPE access partitions provided interfaces or NS Agent interfaces, ns agent can put the ap inside secure_fw/include, here is the interface for TFM SPM actually, which contains the client API.\n\nwhile svcnum.h is called by SPE interface components. The spm/include is designed for generic headers, for special components there are specified subfolder such as hal and load. For this, it is acutally interface for partitions, so create a subfolder interface for it.",
+      "revId": "3042e4e237a3956b04b6402028c2490220cd76de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "550d1f67_39cabd34",
         "filename": "secure_fw/include/tfm/tfm_core_svc.h",
         "patchSetId": 1
