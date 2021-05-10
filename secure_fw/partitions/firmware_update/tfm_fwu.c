@@ -112,7 +112,9 @@ void tfm_internal_fwu_request_reboot(void)
     tfm_platform_system_reset();
 }
 
-psa_status_t tfm_internal_fwu_accept(void)
+psa_status_t tfm_internal_fwu_accept(psa_image_id_t image_id)
 {
-    return fwu_bootloader_mark_image_accepted();
+    uint8_t image_type = (uint8_t)FWU_IMAGE_ID_GET_TYPE(image_id);
+
+    return fwu_bootloader_mark_image_accepted(image_type);
 }
