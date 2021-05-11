@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda05c49_bb12c4bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-11T06:21:15Z",
+      "side": 1,
+      "message": "Current that is for IRQ handler mode specific.\n\nWhen EXC_RETURN the returning execption would be cleared.\n\nSo if IRQ calls EXC_RETURN, the IRQ activate status is cleared.\nTo keep the IRQ from clearing, we jump to SVC and EXC_RETURN from there.",
+      "revId": "01b0240cce7cb777eca981af28946a726485bd65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
