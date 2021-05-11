@@ -182,9 +182,42 @@ psa_status_t psa_fwu_set_manifest(psa_image_id_t image_id,
                                   size_t manifest_size,
                                   psa_hash_t *manifest_dependency)
 {
+#ifndef TFM_FWU_SET_MANIFEST_SID
+
     psa_status_t status;
 
     status = PSA_ERROR_NOT_SUPPORTED;
 
     return status;
+
+#else
+    psa_handle_t handle;
+    psa_status_t status;
+
+    handle = psa_connect(TFM_FWU_SET_MANIFEST_SID,
+                         TFM_FWU_SET_MANIFEST_VERSION);
+    if (!PSA_HANDLE_IS_VALID(handle)) {
+        return PSA_ERROR_GENERIC_ERROR;
+    }
+
+    psa_invec in_vec[] = {
+        {.base = &image_id, .len = sizeof(psa_image_id_t)},
+        {.base = manifest, .len = manifest_size},
+    };
+
+    psa_outvec out_vec[] = {
+        {.base = manifest_dependency, .len = sizeof(psa_hash_t)},
+    };
+
+    status = psa_call(handle, PSA_IPC_CALL, in_vec, IOVEC_LEN(in_vec),
+                      out_vec, IOVEC_LEN(out_vec));
+
+    psa_close(handle);
+
+    if (status == (psa_status_t)TFM_ERROR_INVALID_PARAMETER) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    return status;
+#endif
 }
