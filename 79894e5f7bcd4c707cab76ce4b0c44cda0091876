@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8cb283_9c0f97bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-05-11T09:04:26Z",
+      "side": 1,
+      "message": "Hi All,\n\nCI check patch failures are because of non-adherence to coding style conventions (mainly spaces before and after brackets and line length exceeding 100 chars) for psa crypto related header files in interface/include folder. The changes to header files in this folder are direct copy from the MbedTLS,(which follow different style than TF-M). So in order to facilitate easy crosschecking and reviewing against MbedTLS, I propose to ignore these failures.\n\nThank you for reviewing.\nMaulik ",
+      "revId": "79894e5f7bcd4c707cab76ce4b0c44cda0091876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
