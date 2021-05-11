@@ -13,6 +13,16 @@
 #include "array.h"
 #include "psa_manifest/sid.h"
 
+{% for partition in partitions %}
+    {% if partition.manifest.psa_framework_version != 1.0 %}
+        {% if partition.attr.conditional %}
+#ifdef {{partition.attr.conditional}}
+#error "Framework version higher than 1.0 is not supported"
+#endif /* {{partition.attr.conditional}} */
+        {% endif %}
+    {% endif %}
+{% endfor %}
+
 {# Produce a build error if heap_size is presented in the manifest, because of the dynamic memory allocation is not supported now. #}
 {% for partition in partitions %}
     {% if partition.manifest.heap_size %}

@@ -11,6 +11,16 @@
 #include "spm_partition_defs.h"
 
 {% for partition in partitions %}
+    {% if partition.manifest.psa_framework_version != 1.0 %}
+        {% if partition.attr.conditional %}
+#ifdef {{partition.attr.conditional}}
+#error "Framework version higher than 1.0 is not supported"
+#endif /* {{partition.attr.conditional}} */
+        {% endif %}
+    {% endif %}
+{% endfor %}
+
+{% for partition in partitions %}
     {% if partition.attr.conditional %}
 #ifdef {{partition.attr.conditional}}
     {% endif %}

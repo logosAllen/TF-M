@@ -8,6 +8,16 @@
 {{utilities.donotedit_warning}}
 
 {% for partition in partitions %}
+    {% if partition.manifest.psa_framework_version != 1.0 %}
+        {% if partition.attr.conditional %}
+#ifdef {{partition.attr.conditional}}
+#error "Framework version higher than 1.0 is not supported"
+#endif /* {{partition.attr.conditional}} */
+        {% endif %}
+    {% endif %}
+{% endfor %}
+
+{% for partition in partitions %}
 #ifdef {{partition.attr.conditional}}
 #include "{{partition.header_file}}"
 #endif /* {{partition.attr.conditional}} */
