@@ -34,6 +34,29 @@
       "parentUuid": "fda05c49_bb12c4bc",
       "revId": "01b0240cce7cb777eca981af28946a726485bd65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b4f0ac_71c8c31e",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-11T07:56:36Z",
+      "side": 1,
+      "message": "What is the purpose of this?\n\nif (handler_mode \u0026\u0026 handler_mode_svc) then panic?\n\nWhat about if (thread_mode \u0026\u0026 handler_mode_svc)?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "01b0240cce7cb777eca981af28946a726485bd65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
