@@ -94,6 +94,30 @@
       },
       "revId": "f7e1602c7eb57b0a5327bb623fa2f908948ffec3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36bfb211_9d7b0427",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-05-11T08:18:32Z",
+      "side": 1,
+      "message": "Whoops, it\u0027s not /usr/lib as default, it\u0027s /usr/local. It\u0027s still a permissions error though. On windows it\u0027s even worse, since it\u0027ll try to install to C:/Program\\ Files/Trusted\\ Firmware\\ M.",
+      "parentUuid": "a7951541_12b429b1",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 46
+      },
+      "revId": "f7e1602c7eb57b0a5327bb623fa2f908948ffec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
