@@ -70,6 +70,30 @@
       },
       "revId": "f7e1602c7eb57b0a5327bb623fa2f908948ffec3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7951541_12b429b1",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-05-11T08:06:10Z",
+      "side": 1,
+      "message": "\u003e So why not add another TF-M specific install prefix?\n\nI\u0027m not clear on what the benefit of this is - The issue we face is that any dependency that tries to install a file using a relative destination path will be installed in the default install destination /usr/lib, which is a permissions error without root permissions.\n\nThe only way to change the install location of relative-path installs is to change the builtin variable CMAKE_INSTALL_PREFIX. We want all the installed files to go in the same place, and also want to comply with the cmake standard so CMAKE_INSTALL_PREFIX should be able to set where things are installed (in hindsight we should maybe not have implemented TFM_INSTALL_PATH, but not doing that would cause other issues). We also don\u0027t want to break the current TFM_INSTALL_PATH method for changing where TF-M is installed, hence the current pattern.\n\nYes, CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT is automatically set to false when the user sets -DCMAKE_INSTALL_PREFIX",
+      "parentUuid": "8d5923bd_f85f5b21",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 46
+      },
+      "revId": "f7e1602c7eb57b0a5327bb623fa2f908948ffec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
