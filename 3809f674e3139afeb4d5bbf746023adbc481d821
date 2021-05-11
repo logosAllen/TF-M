@@ -88,6 +88,24 @@
       "parentUuid": "5f236db9_07ce4d4d",
       "revId": "3809f674e3139afeb4d5bbf746023adbc481d821",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de65b6ec_2ea833d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-11T07:48:15Z",
+      "side": 1,
+      "message": "That\u0027s my point. Is it guaranteed that nested SVC won\u0027t occur in current implementation?\nThe patch emphasizes calling SVC from handler mode, instead of from a specific exception type. If this routine is enabled just for FLIH, why not directly rephrase the SVC is enabled in FLIH handler?",
+      "parentUuid": "3627cbc0_94f810d6",
+      "revId": "3809f674e3139afeb4d5bbf746023adbc481d821",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
