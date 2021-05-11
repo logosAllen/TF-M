@@ -37,7 +37,7 @@
 #define SPM_PART_FLAG_IPC                       (1U << 9)
 
 /* Common partition structure type, put extendable part just beyond it. */
-struct partition_static_info_t {
+struct partition_load_info_t {
     uint32_t        psa_ff_ver;         /* Encode the version with magic    */
     uint32_t        pid;                /* Partition ID                     */
     uint32_t        flags;              /* ARoT/PRoT, SFN/IPC, priority     */
