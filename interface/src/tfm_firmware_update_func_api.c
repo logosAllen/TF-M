@@ -144,7 +144,22 @@ psa_status_t psa_fwu_set_manifest(psa_image_id_t image_id,
 {
     psa_status_t status;
 
-    status = PSA_ERROR_NOT_SUPPORTED;
+    psa_invec in_vec[] = {
+        {.base = &image_id, .len = sizeof(psa_image_id_t)},
+        {.base = manifest, .len = manifest_size},
+    };
+
+    psa_outvec out_vec[] = {
+        {.base = manifest_dependency, .len = sizeof(psa_hash_t)},
+    };
+
+    status = tfm_ns_interface_dispatch((veneer_fn)tfm_fwu_set_manifest_veneer,
+                                       (uint32_t)in_vec, IOVEC_LEN(in_vec),
+                                       (uint32_t)out_vec, IOVEC_LEN(out_vec));
+
+    if (status == (psa_status_t)TFM_ERROR_INVALID_PARAMETER) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
 
     return status;
 }
