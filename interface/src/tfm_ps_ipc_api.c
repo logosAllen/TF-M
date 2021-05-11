@@ -127,22 +127,68 @@ psa_status_t psa_ps_remove(psa_storage_uid_t uid)
 psa_status_t psa_ps_create(psa_storage_uid_t uid, size_t size,
                            psa_storage_create_flags_t create_flags)
 {
+#ifndef TFM_PS_CREATE_SID
     (void)uid;
     (void)size;
     (void)create_flags;
 
     return PSA_ERROR_NOT_SUPPORTED;
+#else
+    psa_status_t status;
+    psa_handle_t handle;
+
+    handle = psa_connect(TFM_PS_CREATE_SID, TFM_PS_CREATE_VERSION);
+    if (!PSA_HANDLE_IS_VALID(handle)) {
+        return PSA_ERROR_GENERIC_ERROR;
+    }
+
+    psa_invec in_vec[] = {
+        { .base = &uid, .len = sizeof(uid) },
+        { .base = &size, .len = sizeof(size)},
+        { .base = &create_flags, .len = sizeof(create_flags)},
+    };
+
+    status = psa_call(handle, PSA_IPC_CALL, in_vec, IOVEC_LEN(in_vec),
+                      NULL, 0);
+
+    psa_close(handle);
+
+    return status;
+#endif
 }
 
 psa_status_t psa_ps_set_extended(psa_storage_uid_t uid, size_t data_offset,
                                  size_t data_length, const void *p_data)
 {
+#ifndef TFM_PS_SET_EXTENDED_SID
     (void)uid;
     (void)data_offset;
     (void)data_length;
     (void)p_data;
 
     return PSA_ERROR_NOT_SUPPORTED;
+#else
+    psa_status_t status;
+    psa_handle_t handle;
+
+    handle = psa_connect(TFM_PS_SET_EXTENDED_SID, TFM_PS_SET_EXTENDED_VERSION);
+    if (!PSA_HANDLE_IS_VALID(handle)) {
+        return PSA_ERROR_GENERIC_ERROR;
+    }
+
+    psa_invec in_vec[] = {
+        { .base = &uid, .len = sizeof(uid) },
+        { .base = &data_offset, .len = sizeof(data_offset)},
+        { .base = p_data, .len = data_length},
+    };
+
+    status = psa_call(handle, PSA_IPC_CALL, in_vec, IOVEC_LEN(in_vec),
+                      NULL, 0);
+
+    psa_close(handle);
+
+    return status;
+#endif
 }
 
 uint32_t psa_ps_get_support(void)
