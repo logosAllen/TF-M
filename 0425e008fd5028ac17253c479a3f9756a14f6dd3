@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2940b038_7c7c6f4b",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-11T05:26:39Z",
+      "side": 1,
+      "message": "I believe this is only needed for IPC model.\nSo please install it only in IPC model.",
+      "range": {
+        "startLine": 42,
+        "startChar": 41,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "0425e008fd5028ac17253c479a3f9756a14f6dd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
