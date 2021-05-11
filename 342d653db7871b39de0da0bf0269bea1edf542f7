@@ -16,6 +16,23 @@
       "message": "What\u0027s the purpose of adding sphinx-tabs?",
       "revId": "342d653db7871b39de0da0bf0269bea1edf542f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5b6a89_0d3f5112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-05-11T21:42:00Z",
+      "side": 1,
+      "message": "Looks good.\nPut CR-1 to block the merge because this should be merged together with the patch which really uses the tag feature",
+      "revId": "342d653db7871b39de0da0bf0269bea1edf542f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
