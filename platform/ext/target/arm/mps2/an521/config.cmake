@@ -13,3 +13,7 @@ if(TFM_PSA_API)
         set(TEST_NS_FLIH_IRQ      ON           CACHE BOOL      "Enable FLIH testing")
     endif()
 endif()
+
+if(TFM_FIH_PROFILE)
+    message(FATAL_ERROR "FIH support on AN521 is under updating.")
+endif()
