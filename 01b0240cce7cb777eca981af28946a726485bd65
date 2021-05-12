@@ -57,6 +57,30 @@
       },
       "revId": "01b0240cce7cb777eca981af28946a726485bd65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c116ebc5_6c150697",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-12T02:22:41Z",
+      "side": 1,
+      "message": "Oops, should be \"svc_number \u003c\u003d TFM_SVC_NUMBER_DIVIDER\" - handler_mode \u0026\u0026 thread_svc panic.\nThere is no handler mode only svc currently - the ones greater than 0x7F can be called from both mode.\nBut the FLIH handling SVC should be.\nSo there should be three types:\n1. thread only\n2. handler only\n3. For both",
+      "parentUuid": "c8b4f0ac_71c8c31e",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "01b0240cce7cb777eca981af28946a726485bd65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
