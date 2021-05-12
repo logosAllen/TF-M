@@ -34,6 +34,24 @@
       "parentUuid": "e2581693_7a8ce91d",
       "revId": "faad47a6ee2d4a43bbe8d02af06234e15422dee5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9458bf_2cb9c5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-12T01:32:48Z",
+      "side": 1,
+      "message": "If the status field is there, the update is necessary. This is one requirement of the design proposal process.\n\n\"‘Status’ is OPTIONAL if the design document is managed under a version control tool. In this ‘Status’ field not available case, a guideline can be:\n\nNo review comments given design is a Draft design.\n\nPositive review comments given design is a Detailed design.\n\nMerged design is an Accepted design.\"\n\nWhich means these document should not be merged as \u0027Draft\u0027 if \u0027status\u0027 is provided. Remove the status would be an efficient way.",
+      "parentUuid": "3e179b38_99e14804",
+      "revId": "faad47a6ee2d4a43bbe8d02af06234e15422dee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
