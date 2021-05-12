@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048d418d_48c81e2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-12T13:55:12Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 13,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "dcd9f8c169ca04155888d27466673cb8c1f37334",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc26fb8_61b6df21",
+        "filename": "platform/ext/target/arm/diphda/bl1/bl1_security_cnt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-12T13:55:12Z",
+      "side": 1,
+      "message": "This path is not correct relative to this file\u0027s location. Should probably just be #include tfm_plat_nv_counters.h with the platform/include directory on the include path in cmake",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "dcd9f8c169ca04155888d27466673cb8c1f37334",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba4d8c6_8364f988",
+        "filename": "platform/ext/target/arm/diphda/bl2_security_cnt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-12T13:55:12Z",
+      "side": 1,
+      "message": "same as bl1",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "dcd9f8c169ca04155888d27466673cb8c1f37334",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cdf816_8d830976",
+        "filename": "platform/ext/target/arm/diphda/mailbox/platform_multicore.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-12T13:55:12Z",
+      "side": 1,
+      "message": "In TF-M repo we normally put only \"Arm Limited\", with contributors adding their own copyrights on separate lines where necessary, please check. For other files in this patch as well.",
+      "range": {
+        "startLine": 2,
+        "startChar": 28,
+        "endLine": 2,
+        "endChar": 56
+      },
+      "revId": "dcd9f8c169ca04155888d27466673cb8c1f37334",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb8c876_9b3ab799",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-12T13:55:12Z",
+      "side": 1,
+      "message": "Does this belong in flash_layout.h? Seems like it would fit better in region_defs.h",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 76
+      },
+      "revId": "dcd9f8c169ca04155888d27466673cb8c1f37334",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba11a0f_0db713d1",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-12T13:55:12Z",
+      "side": 1,
+      "message": "unnecessary space",
+      "range": {
+        "startLine": 103,
+        "startChar": 41,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "dcd9f8c169ca04155888d27466673cb8c1f37334",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de59aad_b850f335",
+        "filename": "platform/ext/target/arm/diphda/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-12T13:55:12Z",
+      "side": 1,
+      "message": "would be easier to follow if this was combined with line 99 into an #ifdef BL1 #else",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "dcd9f8c169ca04155888d27466673cb8c1f37334",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
