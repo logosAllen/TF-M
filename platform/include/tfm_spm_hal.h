@@ -45,33 +45,6 @@ enum irq_target_state_t {
 };
 
 #ifdef TFM_FIH_PROFILE_ON
-#ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
-/**
- * \brief This function initialises the HW used for isolation, and sets the
- *        default configuration for them.
- * This function is called during TF-M core early startup, after DB init
- *
- * \return Returns values as specified by FIH specific platform error code.
- */
-fih_int tfm_spm_hal_setup_isolation_hw(void);
-#endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
-
-/**
- * \brief Configure peripherals for a partition based on the platform data and
- *        partition privilege
- *
- * This function is called during partition initialisation (before calling the
- * init function for the partition)
- *
- * \param[in] privileged       Whether the partition is privileged.
- * \param[in] platform_data    The platform fields of the partition DB record to
- *                             be used for configuration.
- *
- * \return Returns values as specified by FIH specific platform error code
- */
-fih_int tfm_spm_hal_configure_default_isolation(
-                 bool privileged,
-                 const struct platform_data_t *platform_data);
 /**
  * \brief Configures the system debug properties.
  *        The default configuration of this function should disable secure debug
@@ -99,33 +72,6 @@ fih_int tfm_spm_hal_init_debug(void);
  */
 fih_int tfm_spm_hal_verify_isolation_hw(void);
 #else /* TFM_FIH_PROFILE_ON */
-#ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
-/**
- * \brief This function initialises the HW used for isolation, and sets the
- *        default configuration for them.
- * This function is called during TF-M core early startup, after DB init
- *
- * \return Returns values as specified by the \ref tfm_plat_err_t
- */
-enum tfm_plat_err_t tfm_spm_hal_setup_isolation_hw(void);
-#endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
-
-/**
- * \brief Configure peripherals for a partition based on the platform data and
- *        partition privilege
- *
- * This function is called during partition initialisation (before calling the
- * init function for the partition)
- *
- * \param[in] privileged       Whether the partition is privileged.
- * \param[in] platform_data    The platform fields of the partition DB record to
- *                             be used for configuration.
- *
- * \return Returns values as specified by the \ref tfm_plat_err_t
- */
-enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
-                 bool priviledged,
-                 const struct platform_data_t *platform_data);
 /**
  * \brief Configures the system debug properties.
  *        The default configuration of this function should disable secure debug
@@ -322,8 +268,7 @@ void tfm_spm_hal_get_ns_access_attr(const void *p, size_t s,
  *
  * \return True if the access is granted, false otherwise.
  */
-bool tfm_spm_hal_has_access_to_region(const void *p, size_t s,
-                                              int flags);
+bool tfm_spm_hal_has_access_to_region(const void *p, size_t s, int flags);
 #endif /* !defined(__SAUREGION_PRESENT) || (__SAUREGION_PRESENT == 0) */
 
 #endif /* __TFM_SPM_HAL_H__ */
