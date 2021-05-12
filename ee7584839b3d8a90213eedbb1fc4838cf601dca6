@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ceae853_d4454a71",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-12T02:57:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bfbfe5d8_2d98c19b",
+      "range": {
+        "startLine": 342,
+        "startChar": 7,
+        "endLine": 342,
+        "endChar": 16
+      },
+      "revId": "ee7584839b3d8a90213eedbb1fc4838cf601dca6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152b81d0_61e36878",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a7891db_56030fc3",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-12T02:57:12Z",
+      "side": 1,
+      "message": "There can be multiple dependencies in the image. When the first dependency check pass, the `check_pass` is set as \u0027true\u0027. Then in the while loop, it starts to check the second dependency image, if `check_pass` is not cleared to be `false`, then the secondary image dependency will always be `pass`. So I think this line is needed.",
+      "parentUuid": "152b81d0_61e36878",
+      "range": {
+        "startLine": 353,
+        "startChar": 8,
+        "endLine": 353,
+        "endChar": 27
+      },
+      "revId": "ee7584839b3d8a90213eedbb1fc4838cf601dca6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8aea494d_e6c5fedc",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2021-05-11T08:50:05Z",
       "side": 1,
       "message": "might use directly: \u0026dependency",
+      "range": {
+        "startLine": 423,
+        "startChar": 47,
+        "endLine": 423,
+        "endChar": 60
+      },
+      "revId": "ee7584839b3d8a90213eedbb1fc4838cf601dca6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b182b0a_9cda3d25",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-12T02:57:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8aea494d_e6c5fedc",
       "range": {
         "startLine": 423,
         "startChar": 47,
