@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ee33e7_0fbe51ff",
+        "filename": "secure_fw/include/load/asset_defs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-12T07:00:42Z",
+      "side": 1,
+      "message": "How about union?\nunion {\n    struct private_data_t {\n        uintptr_t start;\n        uintptr_t limit;\n    } private_data ,\n    void *platform_data\n} asset",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "307cf25806395b4f06a005586e9222729f7cab77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
