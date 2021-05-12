@@ -28,18 +28,16 @@
 #include "tfm_core_trustzone.h"
 #include "lists.h"
 #include "tfm_pools.h"
-#include "region.h"
-#include "region_defs.h"
 #include "spm_partition_defs.h"
 #include "psa_manifest/pid.h"
 #include "tfm/tfm_spm_services.h"
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
 #include "load/asset_defs.h"
-#include "load/partition_static_load.h"
+#include "load/spm_load_api.h"
 
-#include "secure_fw/partitions/tfm_service_list.inc"
-#include "tfm_spm_db_ipc.inc"
+extern struct spm_partition_db_t g_spm_partition_db;
+static struct service_t *all_services;
 
 /* Pools */
 TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
@@ -49,10 +47,6 @@ void tfm_set_irq_signal(uint32_t partition_id, psa_signal_t signal,
                         uint32_t irq_line);
 
 #include "tfm_secure_irq_handlers_ipc.inc"
-
-/* Partition static data region */
-REGION_DECLARE(Image$$, TFM_SP_STATIC_LIST, $$RO$$Base);
-REGION_DECLARE(Image$$, TFM_SP_STATIC_LIST, $$RO$$Limit);
 
 /*********************** Connection handle conversion APIs *******************/
 
@@ -349,16 +343,16 @@ bool tfm_is_partition_privileged(uint32_t partition_idx)
 
 struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
 {
-    uint32_t i, num;
+    struct service_t *p_serv = all_services;
 
-    num = sizeof(g_services) / sizeof(struct service_t);
-    for (i = 0; i < num; i++) {
-        if (g_services[i].service_db->sid == sid) {
-            return &g_services[i];
-        }
+    while (p_serv && p_serv->service_db->sid != sid) {
+        p_serv = TFM_GET_CONTAINER_PTR(BI_LIST_NEXT_NODE(&p_serv->list),
+                                       struct service_t, list);
+        if (p_serv == all_services)
+            return NULL;
     }
 
-    return NULL;
+    return p_serv;
 }
 
 /**
@@ -646,59 +640,13 @@ int32_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
     return SPM_ERROR_MEMORY_CHECK;
 }
 
-/* Allocate runtime space for partition from the pool. Static allocation. */
-static struct partition_t *tfm_allocate_partition(void)
-{
-    static uint32_t partition_pool_pos = 0;
-    struct partition_t *p_partition_allocated = NULL;
-
-    if (partition_pool_pos >= g_spm_partition_db.partition_count) {
-        return NULL;
-    }
-
-    p_partition_allocated = &g_spm_partition_db.partitions[partition_pool_pos];
-    partition_pool_pos++;
-
-    return p_partition_allocated;
-}
-
-/* Allocate runtime space for service from the pool. Static allocation. */
-static struct service_t *tfm_allocate_service(uint32_t service_count)
-{
-    static uint32_t service_pool_pos = 0;
-    struct service_t *p_service_allocated = NULL;
-    uint32_t num_of_services = sizeof(g_services) / sizeof(struct service_t);
-
-    if ((service_count == 0) ||
-        (service_count > num_of_services) ||
-        (service_pool_pos >= num_of_services) ||
-        (service_pool_pos + service_count > num_of_services)) {
-            return NULL;
-    }
-
-    p_service_allocated = &g_services[service_pool_pos];
-    service_pool_pos += service_count;
-
-    return p_service_allocated;
-}
-
-/* Check partition static data validation */
-bool tfm_validate_partition_static(struct partition_load_info_t *p_cmninf)
-{
-    return ((p_cmninf->psa_ff_ver & PARTITION_INFO_MAGIC_MASK)
-            == PARTITION_INFO_MAGIC);
-}
-
 uint32_t tfm_spm_init(void)
 {
-    uint32_t i, j, part_idx;
+    uint32_t i, j, part_idx = 0;
     struct partition_t *partition;
-    struct service_t *service;
     struct tfm_core_thread_t *pth, *p_ns_entry_thread = NULL;
     const struct platform_data_t *platform_data_p;
-    uintptr_t part_load_start, part_load_end;
-    struct partition_load_info_t *p_cmninf;
-    struct service_load_info_t *p_service_static;
+    const struct partition_load_info_t *p_cmninf;
     struct asset_desc_t *p_asset_load;
 #ifdef TFM_FIH_PROFILE_ON
     fih_int fih_rc = FIH_FAILURE;
@@ -709,49 +657,17 @@ uint32_t tfm_spm_init(void)
                   sizeof(struct tfm_conn_handle_t),
                   TFM_CONN_HANDLE_MAX_NUM);
 
-    /* Load partition and service data */
-    part_idx = 0;
-    part_load_start = PART_REGION_ADDR(TFM_SP_STATIC_LIST, $$RO$$Base);
-    part_load_end = PART_REGION_ADDR(TFM_SP_STATIC_LIST, $$RO$$Limit);
-    while (part_load_start < part_load_end) {
-        p_cmninf = (struct partition_load_info_t *)part_load_start;
-
-        /* Validate static info section range */
-        part_load_start += LOAD_INFSZ_BYTES(p_cmninf);
-        if (part_load_start > part_load_end) {
-            tfm_core_panic();
+    while (1) {
+        partition = load_a_partition_assuredly();
+        if (partition == NULL) {
+            break;
         }
 
-        /* Validate partition static info */
-        if (!tfm_validate_partition_static(p_cmninf)) {
-            tfm_core_panic();
-        }
-        if (!(p_cmninf->flags & SPM_PART_FLAG_IPC)) {
-            tfm_core_panic();
-        }
-        if ((p_cmninf->psa_ff_ver & PARTITION_INFO_VERSION_MASK)
-            > PSA_FRAMEWORK_VERSION) {
-            ERROR_MSG("Warning: Partition requires higher framework version!");
-            tfm_core_panic();
-        }
+        load_services_assuredly(partition, &all_services);
 
-        /* Allocate runtime space */
-        partition = tfm_allocate_partition();
-        if (!partition) {
-            tfm_core_panic();
-        }
-        if (p_cmninf->nservices) {
-            service = tfm_allocate_service(p_cmninf->nservices);
-            if (!service) {
-                tfm_core_panic();
-            }
-        } else {
-            service = NULL;
-        }
+        p_cmninf = partition->p_static;
 
-        partition->p_static = p_cmninf;
-
-        /* Init partition device object assets */
+        /* Init mmio assets */
         p_asset_load = (struct asset_desc_t *)LOAD_INFO_ASSET(p_cmninf);
         for (i = 0; i < p_cmninf->nassets; i++) {
             /* Skip the memory-based asset */
@@ -759,8 +675,20 @@ uint32_t tfm_spm_init(void)
                 continue;
             }
 
-            platform_data_p = POSITION_TO_PTR(p_asset_load[i].dev.addr_ref,
+            platform_data_p = REFERENCE_TO_PTR(p_asset_load[i].dev.addr_ref,
                                               struct platform_data_t *);
+            /* 
+             * Fixme: some partition declared MMIO does not exist on specific
+             * platforms. The platform defines a dummy NULL reference for
+             * these MMIO items, which cause 'nassets' to contain several
+             * NULL items. Skip these NULL items temporary to avoid HAL
+             * API panic. Remove this logic after these platform coupled
+             * partitions are moved into platform-specific domain.
+             */
+            if (!platform_data_p) {
+                continue;
+            }
+
 #ifdef TFM_FIH_PROFILE_ON
             FIH_CALL(tfm_spm_hal_configure_default_isolation, fih_rc, part_idx,
                      platform_data_p);
@@ -810,7 +738,7 @@ uint32_t tfm_spm_init(void)
                     LOAD_ALLOCED_STACK_ADDR(p_cmninf) + p_cmninf->stack_size,
                     LOAD_ALLOCED_STACK_ADDR(p_cmninf));
 
-        pth->prior = TO_THREAD_PRIORITY(PARTITION_GET_PRIOR(p_cmninf->flags));
+        pth->prior = TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_cmninf->flags));
 
         if (p_cmninf->pid == TFM_SP_NON_SECURE_ID) {
             p_ns_entry_thread = pth;
@@ -822,32 +750,6 @@ uint32_t tfm_spm_init(void)
             tfm_core_panic();
         }
 
-        /* Init Services in the partition */
-        p_service_static =
-            (struct service_load_info_t *)LOAD_INFO_SERVICE(p_cmninf);
-        for (i = 0; i < p_cmninf->nservices; i++) {
-            /* Fill service runtime data */
-            partition->signals_allowed |= p_service_static[i].signal;
-            service[i].service_db = &p_service_static[i];
-            service[i].partition = partition;
-
-            /* Populate the p_service of stateless_service_ref[] */
-            if (SERVICE_IS_STATELESS(p_service_static[i].flags)) {
-                for (j = 0; j < STATIC_HANDLE_NUM_LIMIT; j++) {
-                    if (stateless_service_ref[j].sid ==
-                        p_service_static[i].sid) {
-                        stateless_service_ref[j].p_service = &service[i];
-                        break;
-                    }
-                }
-                /* Stateless service not found in tracking table */
-                if (j >= STATIC_HANDLE_NUM_LIMIT) {
-                    tfm_core_panic();
-                }
-            }
-
-            BI_LIST_INIT_NODE(&service[i].handle_list);
-        }
         part_idx++;
     }
 
@@ -901,7 +803,7 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
          */
         if (is_privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
             struct asset_desc_t *p_asset =
-                (struct asset_desc_t *)LOAD_INFO_ASSET(p_part_static);
+                (struct asset_desc_t *)LOAD_GET_ASSETS(p_part_static);
             /* Partition must have private data as the first asset in LVL3 */
             if (p_part_static->nassets == 0) {
                 tfm_core_panic();
