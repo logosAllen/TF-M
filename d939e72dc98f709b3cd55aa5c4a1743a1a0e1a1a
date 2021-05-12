@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5ba755_4e31e76d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-12T08:55:26Z",
+      "side": 1,
+      "message": "Involved function with \u0027_assured\" suffix, which means \u0027return if no errors, or panic if there are errors\u0027. This would save some rendunant checking in the code, some of them are quite repeating.\n\nThis \u0027assured\u0027 API need to be reviewed carefully, if they get updated in patches. (In future review).",
+      "revId": "d939e72dc98f709b3cd55aa5c4a1743a1a0e1a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc33ecf4_f399d735",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-12T08:55:26Z",
+      "side": 1,
+      "message": "This preprocess is not perfect here - as platform binding would be changed in the next patchset, please skip commenting here for platform binding.",
+      "range": {
+        "startLine": 678,
+        "startChar": 30,
+        "endLine": 678,
+        "endChar": 46
+      },
+      "revId": "d939e72dc98f709b3cd55aa5c4a1743a1a0e1a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da75b0c6_7c2f7f96",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-12T08:55:26Z",
+      "side": 1,
+      "message": "This preprocessor actually needs to be put inside \u0027thread.h\u0027, would do in the next patchset.",
+      "range": {
+        "startLine": 729,
+        "startChar": 21,
+        "endLine": 729,
+        "endChar": 39
+      },
+      "revId": "d939e72dc98f709b3cd55aa5c4a1743a1a0e1a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12752fab_b7f93b5f",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-12T08:55:26Z",
+      "side": 1,
+      "message": "This needs to be changed after templating removed.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "d939e72dc98f709b3cd55aa5c4a1743a1a0e1a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
