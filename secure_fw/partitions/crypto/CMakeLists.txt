@@ -171,6 +171,7 @@ endif()
 target_include_directories(crypto_service_mbedcrypto
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}
+        $<$<BOOL:${PLATFORM_DUMMY_NV_SEED}>:${CMAKE_CURRENT_SOURCE_DIR}/../../../platform/include>
 )
 
 target_sources(crypto_service_mbedcrypto
