@@ -11,7 +11,10 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "fih.h"
+#include "spm_ipc.h"
 #include "tfm_hal_defs.h"
+#include "load/partition_defs.h"
+#include "load/asset_defs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -68,25 +71,19 @@ fih_int tfm_hal_mpu_update_partition_boundary(uintptr_t start,
  */
 enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void);
 
-#if TFM_LVL == 3
 /**
- * \brief  Updates the partition isolation boundary for isolation level 3.
- *         The boundary protects the private data of the running partition.
- *         The boundary is updated with SPM switching partition in level 3.
+ * \brief  Update the isolation boundary.
  *
- * \param[in] start     start address of the partition boundary.
- * \param[in] end       end address of the partition boundary.
+ * \param[in]   p_ldinf         Partition load information.
+ * \param[in]   p_boundaries    Platform bound handle for partition.
  *
- * \return TFM_HAL_SUCCESS - the isolation boundary has been set up.
- *         TFM_HAL_ERROR_GENERIC - failed to set up the isolation boundary.
- *
- * \note   When FIH_ENABLE_DOUBLE_VARS is enabled, the return code will be
- *         wrapped and protected in \ref fih_int structure.
+ * \return TFM_HAL_SUCCESS          The isolation boundaries switch succeeded.
+ *         TFM_HAL_ERROR_GENERIC    Failed to switch the isolation boundaries.
  */
-enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(uintptr_t start,
-                                                            uintptr_t end);
+enum tfm_hal_status_t tfm_hal_update_boundaries(
+                            const struct partition_load_info_t *p_ldinf,
+                            void *p_boundaries);
 #endif
-#endif /* TFM_FIH_PROFILE_ON */
 
 /**
  * \brief  This API checks if the memory region defined by base and size
@@ -107,6 +104,28 @@ enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(uintptr_t start,
 enum tfm_hal_status_t tfm_hal_memory_has_access(uintptr_t base,
                                                 size_t size,
                                                 uint32_t attr);
+
+/**
+ * \brief  This API binds partition with the platform. The platform
+ *         maintains the platform-specific settings for SPM further
+ *         usage, such as update partition hardware boundaries or
+ *         check resource accessibility. The platform needs to manage
+ *         the settings with internal mechanism, and return a handle
+ *         to SPM. SPM delivers this handle back to platform when
+ *         necessary. And SPM checks this handle to decide if the
+ *         platform-specific settings need to be updated. Hence
+ *         multiple partitions can have the same handle if they have
+ *         the same platform-specific settings.
+ *
+ * \param[in]   p_ldinf           Partition load information.
+ * \param[in]   pp_boundaries     Pointer of the bound handle
+ *
+ * \return TFM_HAL_SUCCESS          - A platform handle binding success.
+ *         TFM_HAL_ERROR_GENERIC    - Partition claimed unsupported assets.
+ */
+enum tfm_hal_status_t tfm_hal_bind_partition(
+                                    const struct partition_load_info_t *p_ldinf,
+                                    void **pp_boundaries);
 
 #ifdef __cplusplus
 }

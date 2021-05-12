@@ -12,7 +12,6 @@
 #include "spm_func.h"
 #include "tfm_hal_defs.h"
 #include "tfm_hal_platform.h"
-#include "tfm_hal_isolation.h"
 #include "tfm_irq_list.h"
 #include "tfm_nspm.h"
 #include "tfm_spm_hal.h"
@@ -34,6 +33,12 @@ __asm("  .global __ARM_use_no_argv\n");
 #endif
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
+
+#ifdef TFM_FIH_PROFILE_ON
+fih_int tfm_hal_set_up_static_boundaries(void);
+#else
+enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void);
+#endif
 
 static fih_int tfm_core_init(void)
 {
