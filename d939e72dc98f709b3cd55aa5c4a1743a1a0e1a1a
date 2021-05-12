@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d348d5ee_e0bd11ba",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-12T14:13:27Z",
+      "side": 1,
+      "message": "Not yet without referencing cache mechanism.\n\nThe side effect is, using a for loop here needs to declare a \u0027extern services[]\u0027 here, which looks quite relax.",
+      "parentUuid": "2a11e8df_623863f5",
+      "revId": "d939e72dc98f709b3cd55aa5c4a1743a1a0e1a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc33ecf4_f399d735",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
