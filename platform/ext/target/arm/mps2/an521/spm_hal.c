@@ -42,7 +42,7 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
 #endif /* TFM_FIH_PROFILE_ON */
 {
     fih_int fih_rc = FIH_FAILURE;
-#if defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL != 1)
+#if defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL == 2)
     struct mpu_armv8m_region_cfg_t region_cfg;
 #endif
 
@@ -50,7 +50,7 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
         FIH_RET(fih_int_encode(TFM_PLAT_ERR_INVALID_INPUT));
     }
 
-#if defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL != 1)
+#if defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL == 2)
     if (!privileged) {
         region_cfg.region_nr = PARTITION_REGION_PERIPH_START + periph_num_count;
         periph_num_count++;
@@ -88,7 +88,7 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
                           HARDFAULT_NMI_ENABLE);
 #endif /* TFM_FIH_PROFILE_ON */
     }
-#endif /* defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL != 1) */
+#endif /* defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL == 2) */
 
     if (platform_data->periph_ppc_bank != PPC_SP_DO_NOT_CONFIGURE) {
 #ifdef TFM_FIH_PROFILE_ON

@@ -15,8 +15,11 @@
 #include "service_defs.h"
 #include "spm_ipc.h"
 
+/* No more objects to be loaded */
+#define LOAD_NO_MORE      (NULL)
+
 /* Length of extendable variables in partition load type */
-#define LOAD_INFO_EXT_LENGTH                2
+#define LOAD_INFO_EXT_LENGTH                        (2)
 /* Argument "pldinf" must be a "struct partition_load_info_t *". */
 #define LOAD_INFSZ_BYTES(pldinf)                                       \
     (sizeof(*(pldinf)) + LOAD_INFO_EXT_LENGTH * sizeof(uintptr_t) +    \
@@ -39,7 +42,6 @@
     ((uintptr_t)LOAD_INFO_ASSET(pldinf) +                              \
      (pldinf)->nassets * sizeof(struct asset_desc_t))
 
-
 /* Runtime partition struct list head node type */
 struct partition_head_t {
     uint32_t reserved;                  /* Reserved             */
@@ -54,7 +56,7 @@ struct service_head_t {
 
 /*
  * Load a partition object to linked list and return if a load is successful.
- * An 'assuredly' function, return NULL for no more partitions and
+ * An 'assuredly' function, return LOAD_NO_MORE for no more partitions and
  * return a valid pointer if succeed. Other errors simply panic
  * the system and never return.
  */
