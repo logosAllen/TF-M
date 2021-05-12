@@ -16,6 +16,29 @@
       "message": "Looks good.",
       "revId": "0a999b15acfcadfa63cb017337e5eb99807da963",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1ebb6f_ad8a5e34",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-12T03:40:10Z",
+      "side": 1,
+      "message": "Is this required here?\nIf platform provisions the seed but requires to use TF-M read/write ops?",
+      "range": {
+        "startLine": 174,
+        "startChar": 19,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "0a999b15acfcadfa63cb017337e5eb99807da963",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
