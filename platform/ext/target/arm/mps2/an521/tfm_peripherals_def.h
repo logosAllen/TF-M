@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -9,6 +9,7 @@
 #ifndef __TFM_PERIPHERALS_DEF_H__
 #define __TFM_PERIPHERALS_DEF_H__
 
+#include <stddef.h>
 #include "platform_irq.h"
 
 #ifdef __cplusplus
@@ -21,6 +22,12 @@ extern "C" {
 #define FF_TEST_UART_IRQ_Handler UARTTX2_Handler
 
 struct platform_data_t;
+
+struct plat_numbered_mmio_t {
+    uintptr_t   base;
+    size_t      size;
+    uint32_t    attr;
+};
 
 extern struct platform_data_t tfm_peripheral_std_uart;
 extern struct platform_data_t tfm_peripheral_uart1;
