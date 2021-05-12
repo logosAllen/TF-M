@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f61494_7186d0e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-12T06:58:04Z",
+      "side": 1,
+      "message": "key module looks like the key management module, which may be irrelevant to derivation.\nCan you please double check?",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "8804049f87e2d60fc354e481171d01a612b74b63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "293ab734_302aad57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-12T06:58:04Z",
+      "side": 1,
+      "message": "TFM_CRYPTO_KEY_MODULE_DISABLE controls the key management API and seems to be a different feature. Can you please check if it should be replaced?",
+      "revId": "8804049f87e2d60fc354e481171d01a612b74b63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
