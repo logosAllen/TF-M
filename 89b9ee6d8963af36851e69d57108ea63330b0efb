@@ -39,6 +39,30 @@
       },
       "revId": "89b9ee6d8963af36851e69d57108ea63330b0efb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eafc69b8_38d97d8d",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-12T02:25:26Z",
+      "side": 1,
+      "message": "These are Macros, how could they conflict?\nIt could be only the programmer\u0027s mistake.\nThat\u0027s why I put the optional SVC to the end.",
+      "parentUuid": "d74f8b17_5b9029a9",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "89b9ee6d8963af36851e69d57108ea63330b0efb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
