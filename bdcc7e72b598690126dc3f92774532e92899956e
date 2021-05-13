@@ -43,6 +43,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d78dc219_37745289",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-13T03:15:02Z",
+      "side": 1,
+      "message": "The description is quite unclear.\nAt least the type of the extendable part shall be described.\n\"Just beyond\" is very vague as well.",
+      "range": {
+        "startLine": 39,
+        "startChar": 36,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "bdcc7e72b598690126dc3f92774532e92899956e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7919dd_db07eb36",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-13T03:15:02Z",
+      "side": 1,
+      "message": "Why not just put that extendable part into this structure?",
+      "revId": "bdcc7e72b598690126dc3f92774532e92899956e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30dd1eb4_c8aaf33d",
         "filename": "secure_fw/include/load/partition_defs.h",
         "patchSetId": 4
