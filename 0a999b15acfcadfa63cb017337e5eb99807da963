@@ -110,6 +110,54 @@
       },
       "revId": "0a999b15acfcadfa63cb017337e5eb99807da963",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1bd4fc_aca84f39",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-05-13T02:48:34Z",
+      "side": 1,
+      "message": "Yes, whether to use nv seed is decided by platform itself. It should be included in platform cmakelists.txt.",
+      "parentUuid": "f9afdca6_5ff3d86a",
+      "range": {
+        "startLine": 174,
+        "startChar": 19,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "0a999b15acfcadfa63cb017337e5eb99807da963",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a46b31_b8bce428",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-05-13T02:48:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3be057e_d2ed6172",
+      "range": {
+        "startLine": 174,
+        "startChar": 46,
+        "endLine": 174,
+        "endChar": 70
+      },
+      "revId": "0a999b15acfcadfa63cb017337e5eb99807da963",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
