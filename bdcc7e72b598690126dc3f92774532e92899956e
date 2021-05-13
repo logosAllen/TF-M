@@ -64,6 +64,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfaf98ff_68a4aae1",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-13T03:25:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a31101ff_6ad4a0f9",
+      "range": {
+        "startLine": 39,
+        "startChar": 56,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "bdcc7e72b598690126dc3f92774532e92899956e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae163f2_f0422405",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-13T03:25:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d78dc219_37745289",
+      "range": {
+        "startLine": 39,
+        "startChar": 36,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "bdcc7e72b598690126dc3f92774532e92899956e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df7919dd_db07eb36",
@@ -81,6 +129,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1345db_141c5223",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-13T03:25:27Z",
+      "side": 1,
+      "message": "Extendable part size of each partition is different.",
+      "parentUuid": "df7919dd_db07eb36",
+      "revId": "bdcc7e72b598690126dc3f92774532e92899956e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30dd1eb4_c8aaf33d",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-05-12T14:11:26Z",
       "side": 1,
       "message": "Alignment does not work when declaring types, remove it. And check other type def, too.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "bdcc7e72b598690126dc3f92774532e92899956e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3322d6bd_e25cdbae",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-13T03:25:27Z",
+      "side": 1,
+      "message": "But I found alignment can work for declaring struct types, too?\nhttps://gcc.gnu.org/onlinedocs/gcc/Common-Type-Attributes.html#Common-Type-Attributes",
+      "parentUuid": "30dd1eb4_c8aaf33d",
       "range": {
         "startLine": 50,
         "startChar": 2,
