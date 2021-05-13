@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "365e30eb_f9d379e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-05-13T08:10:59Z",
+      "side": 1,
+      "message": "the patch is good for me, just some nitpicking",
+      "revId": "c52495dc7178e57f00a8a04a1de5a9ad03cf222b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9188d793_aec7e289",
+        "filename": "docs/technical_references/tfm_code_generation_with_jinja2.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-05-13T08:10:59Z",
+      "side": 1,
+      "message": "same",
+      "revId": "c52495dc7178e57f00a8a04a1de5a9ad03cf222b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9e24a9_0c8218c4",
+        "filename": "docs/technical_references/tfm_non_secure_client_management.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-05-13T08:10:59Z",
+      "side": 1,
+      "message": "usually, we will have \n--------------\nin rst files to separate the contents and the copyright.",
+      "revId": "c52495dc7178e57f00a8a04a1de5a9ad03cf222b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33a6912_65c59f1f",
+        "filename": "docs/technical_references/tfm_secure_partition_interrupt_handling.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-05-13T08:10:59Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 60
+      },
+      "revId": "c52495dc7178e57f00a8a04a1de5a9ad03cf222b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
