@@ -94,6 +94,30 @@
       },
       "revId": "307cf25806395b4f06a005586e9222729f7cab77",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7892b1ea_fae1c2c4",
+        "filename": "secure_fw/include/load/asset_defs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-13T05:55:42Z",
+      "side": 1,
+      "message": "Well, we tried to use 2 words to represent everything, and try to make the address encoding close to MPU -- but looks a bit twisted, so eventually 3 words are introduced.\n\nUsing a union sounds better. I got a follow up patch renamed the address into references, so if we use union, it would become:\n\nstruct asset_desc_t {\n    union asset_data_t {\n        struct mem_region_t {\n            uintptr_t    addrx;\n            uintptr_t    addry;\n        } mem;\n        struct specific_ref_t {\n            uintptr_t    value;\n            uintptr_t    reserved;\n        } ref;\n    uint32_t             attr;\n};",
+      "parentUuid": "fc0a43fd_7761376b",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "307cf25806395b4f06a005586e9222729f7cab77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
