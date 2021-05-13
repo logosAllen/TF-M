@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4be9b581_76845cb9",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-13T06:40:40Z",
+      "side": 1,
+      "message": "It is a good idea.\nBut I\u0027d suggest to modify it in another patch. The current change is fine as it is aligned with API implementation in crypto_key_derivation.c",
+      "parentUuid": "9a19799b_d9b1504a",
+      "range": {
+        "startLine": 1661,
+        "startChar": 13,
+        "endLine": 1661,
+        "endChar": 45
+      },
+      "revId": "8804049f87e2d60fc354e481171d01a612b74b63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f2b715b_8228b5e7",
         "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
         "patchSetId": 1
