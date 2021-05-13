@@ -16,6 +16,24 @@
       "message": "nit: it is a bit unclear which image version is expected to newer.\nWould it be more clear if naming the image_ver_1 as dep_ver and naming the image_ver_2 as running_ver?",
       "revId": "2a9b433eabaa8e96d10e49099588f71883fbe0a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50880603_afed9433",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-13T07:43:50Z",
+      "side": 1,
+      "message": "It not only compares the required version with the running_ver but also with that in the secondary slot which has been installed. So I think running_ver is not clear.",
+      "parentUuid": "cab32103_dcad91b3",
+      "revId": "2a9b433eabaa8e96d10e49099588f71883fbe0a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
