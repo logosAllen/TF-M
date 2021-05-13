@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a19799b_d9b1504a",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-05-13T06:25:54Z",
+      "side": 1,
+      "message": "Yes, I check the spec.\n\"This specification defines functions for asymmetric cryptography, including asymmetric encryption, asymmetric signature, and two-way key agreement.\"\n\nBut currently, in tfm crypto partition, we implement psa_key_derivation_key_agreement() and psa_raw_key_agreement() in crypto_key_derivation.c\n\nIf we want to refine these two functions\u0027s flag, maybe we need to consider whether need to change the file to store these two functions.\n\nMy proposal is:\nadd the flag as TFM_CRYPTO_ASYM_KEY_MODULE_DISABLED, and move these two functions into crypto_asymmetric.c file.\n\nWhat\u0027s your idea?",
+      "parentUuid": "473f5d49_7e5e12b4",
+      "range": {
+        "startLine": 1661,
+        "startChar": 13,
+        "endLine": 1661,
+        "endChar": 45
+      },
+      "revId": "8804049f87e2d60fc354e481171d01a612b74b63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f2b715b_8228b5e7",
         "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
         "patchSetId": 1
