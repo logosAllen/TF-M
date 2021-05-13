@@ -16,6 +16,23 @@
       "message": "This is an enhancemnent, allowing to set a different configuration file for mbedtls for mcuboot. The original behavior is unaffected. ",
       "revId": "8872e36fa0436aab765c89ec19770410215f5d9e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9007eb_597d1c63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-13T03:20:02Z",
+      "side": 1,
+      "message": "Off this topic: there more and more MCUBoot specific configuration. I\u0027m wondering if it would be better to sperate those MCUboot configuration into a dedicated file.",
+      "revId": "8872e36fa0436aab765c89ec19770410215f5d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
