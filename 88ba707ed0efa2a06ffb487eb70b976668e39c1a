@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b1010d_49009aa7",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-14T01:40:02Z",
+      "side": 1,
+      "message": "How about moving this link out from () and highlighting it more?\nThis link is actually the key point of this document.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "88ba707ed0efa2a06ffb487eb70b976668e39c1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ba56e6_c87934ff",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-14T01:40:02Z",
+      "side": 1,
+      "message": "Missing a \u0027.\u0027 here :)",
+      "revId": "88ba707ed0efa2a06ffb487eb70b976668e39c1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d0c875_1fd732c9",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-14T01:40:02Z",
+      "side": 1,
+      "message": "Can you please put full names here: Profile Small, Medium and Large?\nThe abbrevs can be put in the following sections.",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 27,
+        "endChar": 71
+      },
+      "revId": "88ba707ed0efa2a06ffb487eb70b976668e39c1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b27589a_d9b0e020",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-14T01:40:02Z",
+      "side": 1,
+      "message": "The configuration names have been deprecated since the build system was restructured. It can be surprising for developers who don\u0027t have experience with the deprecated configurations.\nCan I suggest either specify the document link and section link of mapping the deprecated configuration names to specific configurations (like line 49), or create a dedicated section here to describe the configurations?",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "88ba707ed0efa2a06ffb487eb70b976668e39c1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c37334_3379fdbd",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-14T01:40:02Z",
+      "side": 1,
+      "message": "Would it be more clear to split those into multiple bullets?",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 73
+      },
+      "revId": "88ba707ed0efa2a06ffb487eb70b976668e39c1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777c8659_4ac06630",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-14T01:40:02Z",
+      "side": 1,
+      "message": "There is a string of number behind each config label in SQUAD figure. What does that number mean?",
+      "revId": "88ba707ed0efa2a06ffb487eb70b976668e39c1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e15155_2725b684",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-14T01:40:02Z",
+      "side": 1,
+      "message": "It can be better to provide more details of those Profiles configurations.\nFor example,\n- Default means release build?\n- Is test included?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "88ba707ed0efa2a06ffb487eb70b976668e39c1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
