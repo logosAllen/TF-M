@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2259b4a3_d328c974",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-14T01:49:57Z",
+      "side": 1,
+      "message": "A light one:\n\n\nif (!(exc_return \u0026 EXC_RETURN_MODE) !\u003d !!(svc_number \u0026 0x80000000))\n    .....\n\nOR:\n\nif (!(exc_return \u0026 EXC_RETURN_MODE) !\u003d !!(svc_number \u003e TFM_SVC_NUMBER_DIVIDER)))\n    ...",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "4b121cf67dfb942c1c7645cc5a77378d29e1fded",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
