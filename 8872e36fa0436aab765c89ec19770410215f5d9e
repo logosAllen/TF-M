@@ -33,6 +33,29 @@
       "message": "Off this topic: there more and more MCUBoot specific configuration. I\u0027m wondering if it would be better to sperate those MCUboot configuration into a dedicated file.",
       "revId": "8872e36fa0436aab765c89ec19770410215f5d9e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6dfd01d_c4b07bb0",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-05-14T10:04:31Z",
+      "side": 1,
+      "message": "Nit: This should be FILEPATH, since selecting a directory isn\u0027t valid",
+      "range": {
+        "startLine": 75,
+        "startChar": 113,
+        "endLine": 75,
+        "endChar": 117
+      },
+      "revId": "8872e36fa0436aab765c89ec19770410215f5d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
