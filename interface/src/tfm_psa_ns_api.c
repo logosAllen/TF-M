@@ -49,10 +49,7 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type,
                       size_t out_len)
 {
     if ((type > INT16_MAX) ||
-        (type < INT16_MIN) ||
-        (in_len > PSA_MAX_IOVEC) ||
-        (out_len > PSA_MAX_IOVEC) ||
-        ((in_len + out_len) > PSA_MAX_IOVEC)) {
+        (type < INT16_MIN)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
