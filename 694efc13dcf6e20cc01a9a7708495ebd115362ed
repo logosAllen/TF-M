@@ -262,6 +262,24 @@
       "parentUuid": "b02b6b12_42387827",
       "revId": "694efc13dcf6e20cc01a9a7708495ebd115362ed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150991a4_261589b6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T08:11:54Z",
+      "side": 1,
+      "message": "Reply to comment #5:\nAgree - context(PSP, PSPLIM) should be updated to current_sp and switch boundary only when the two sp are different.\nAdd stack seal is required.",
+      "parentUuid": "26336048_54f000d9",
+      "revId": "694efc13dcf6e20cc01a9a7708495ebd115362ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
