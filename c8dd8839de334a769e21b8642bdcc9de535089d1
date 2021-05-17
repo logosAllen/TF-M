@@ -16,6 +16,230 @@
       "message": "Cmake looks good",
       "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc4fdec_2922f917",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "Normally we only put \"Arm Limited\" in TF-M repo, please check",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 51
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a0a2ba_1ef19316",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "This is a gcc extension, preference would be to use the c99 standard flexible array with empty brackets []",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e315dd29_db311cb2",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "If using PSA return types, then it would be better to make the return type of these functions psa_status_t rather than int32_t",
+      "range": {
+        "startLine": 129,
+        "startChar": 15,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9d5be6_84327a2e",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "Could probably do with at least some basic documentation for these",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e9eae2_1b85cdf7",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "why define new error codes? can we not use some existing ones?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89411802_d3489fd6",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "please call it priv or similar to avoid breaking compatibility with c++ compilers",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4ecd51_7c48442d",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4d0f72_a522ffd3",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "Feels like this header has the wrong name, as neither of the functions are implemented by tfm_spe_openamp_platform_interconnect.c",
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbdab72_0882744c",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "would be clearer with this bracketed",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f66c55_2ad5c4c8",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-17T08:26:38Z",
+      "side": 1,
+      "message": "needs some documentation",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
