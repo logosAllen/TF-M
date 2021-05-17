@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a10030f3_25252ea0",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T03:02:15Z",
+      "side": 1,
+      "message": "stack seal is necessary. Will add.\nBut still the registers need to be cleaned before returning to Thread Mode.",
+      "parentUuid": "98154682_9e8d82dc",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 47
+      },
+      "revId": "694efc13dcf6e20cc01a9a7708495ebd115362ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae13ca52_cc4eaf67",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-14T04:08:06Z",
       "side": 1,
       "message": "rename this function more generic, such as: spm_handle_interrupt()",
+      "range": {
+        "startLine": 1017,
+        "startChar": 5,
+        "endLine": 1017,
+        "endChar": 21
+      },
+      "revId": "694efc13dcf6e20cc01a9a7708495ebd115362ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ba5385_ad3e7dd5",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T03:02:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ae13ca52_cc4eaf67",
       "range": {
         "startLine": 1017,
         "startChar": 5,
@@ -194,6 +242,24 @@
       "writtenOn": "2021-05-14T04:08:06Z",
       "side": 1,
       "message": "I have gone through this function. The logic comes from the previous implementation which was not 100% propoer:\n\n- Many updates in the assembler code.\n- Complicates the logic here.\n\nOne ideal implementation sequence can be:\n\n1. IRQ_Handler (IRQ)\n2. spm_handle_interrupt(IRQ)\n3. SVC to SPM\n4. In SVC handler, reserve 8 bytes on top of MSP for potential stack sealing -- check the comments in armv8m.main\n5. in SVC implementation part of spm_handle_interrupt:\n    if (current_sp \u003d\u003d owner_sp) {\n        update_context(); /* The SP value has not been updated into context structure */\n    else if (current_sp.boundary !\u003d owner_sp.boundary)\n        switch_boundaries(current_sp.boundary, owner_sp.boundary);\n\n    stack_base \u003d owner_sp-\u003econtext.sp;\n\n    prepare_context(stack_base);\n    __set_psp(stack_base);\n    __push_seal(p_msp);\n\n    return FFFFFFFD;\n\nWhen returning:\n1. Partition SVC\n2. spm_interrupt_return (SVC)\n3. SVC Hanlder:\n   partition \u003d get_owner_partition(); /* This is most complex part, several ways can do this: a, stack the owner partition in the MSP, the context in MSP top must be the interrupt who is returning b, involve a global list for this, a long buffer. */\n   set_partition_signal(partition, SIGNAL);\n   context.psp +\u003d sizeof(state_context); /* Assume no FP usage in FLIH, if FP then panic */   \n   update_context(partition, psp); /* Scheduler can work now, you dont need to set PSP here, scheduler would do setting based on the value in context data structure */\n  return FFFFFFFE? /* No worry about the two stack seal, assembling code would pop them out */",
+      "revId": "694efc13dcf6e20cc01a9a7708495ebd115362ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26336048_54f000d9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T03:02:15Z",
+      "side": 1,
+      "message": "Well, I\u0027m trying to simply the SVC Handler as it\u0027s non-preemptable.\nIf we put most of the codes in SVC handler, life would be much easier.\nBut would the latency become something?",
+      "parentUuid": "b02b6b12_42387827",
       "revId": "694efc13dcf6e20cc01a9a7708495ebd115362ed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
