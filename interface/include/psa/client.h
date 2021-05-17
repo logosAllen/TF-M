@@ -130,6 +130,11 @@ psa_handle_t psa_connect(uint32_t sid, uint32_t version);
 /**
  * \brief Call an RoT Service on an established connection.
  *
+ * \note  FF-M 1.0 proposes 6 parameters for psa_call and the secure API support
+ *        at most 4 parameters. One feasible way is to packing 6 parameters to 4
+ *        parameters. It required to encodes the type as an int16, and combine
+ *        this type with inlen and outlen makes a 32bit composite value.
+ *
  * \param[in] handle            A handle to an established connection.
  * \param[in] type              The request type.
  *                              Must be zero( \ref PSA_IPC_CALL) or positive.
