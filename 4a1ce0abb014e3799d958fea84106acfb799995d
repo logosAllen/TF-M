@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcc3391_7b05cf10",
+        "filename": "secure_fw/include/load/asset_defs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T06:21:03Z",
+      "side": 1,
+      "message": "What is PPB?",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "4a1ce0abb014e3799d958fea84106acfb799995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8e5db5_8bd377bf",
+        "filename": "secure_fw/include/load/asset_defs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T06:21:03Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of putting this here?",
+      "range": {
+        "startLine": 15,
+        "startChar": 68,
+        "endLine": 15,
+        "endChar": 76
+      },
+      "revId": "4a1ce0abb014e3799d958fea84106acfb799995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9ce5ba_ab8bf1f1",
+        "filename": "secure_fw/partitions/partition_static_info.template",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T06:21:03Z",
+      "side": 1,
+      "message": "Is it possible to check NASSETS to decide?\nIf possbile, please update for NDEPS and NSERVS as well.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "4a1ce0abb014e3799d958fea84106acfb799995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f642ca7_b931b1d9",
+        "filename": "secure_fw/partitions/partition_static_info.template",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T06:21:03Z",
+      "side": 1,
+      "message": "Possbile to use counter.xxx?",
+      "range": {
+        "startLine": 107,
+        "startChar": 38,
+        "endLine": 107,
+        "endChar": 76
+      },
+      "revId": "4a1ce0abb014e3799d958fea84106acfb799995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189d57e5_e46e0703",
+        "filename": "secure_fw/partitions/partition_static_info.template",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T06:21:03Z",
+      "side": 1,
+      "message": "Can this be saved? Otherwise it\u0027s needed as well in above codes.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 30
+      },
+      "revId": "4a1ce0abb014e3799d958fea84106acfb799995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
