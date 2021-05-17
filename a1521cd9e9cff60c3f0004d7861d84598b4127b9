@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8588bdf5_5e364eb1",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-05-17T17:20:12Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "a1521cd9e9cff60c3f0004d7861d84598b4127b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3070097_3a63c7ed",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-05-17T17:20:12Z",
+      "side": 1,
+      "message": "The block from line 44-58 seems to essentially re-state what was said in lines 30-34. I\u0027d suggest removing the part about configurations from lines 30-34, moving line 29 down to line 44, and moving line 44 down below line 58.\n\nSo we end up with:\nThe metrics sent to the dashboard...\n\nEach metric sent to the dashboard can be ...\nThe configurations available currently are...\n\nMore configurations and metrics could be added...",
+      "revId": "a1521cd9e9cff60c3f0004d7861d84598b4127b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
