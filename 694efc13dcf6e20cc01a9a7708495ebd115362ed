@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a079b86e_dc3cd19b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T02:25:17Z",
+      "side": 1,
+      "message": "That\u0027s a good idea.\nWith some tweaks, the tfm_flih_wrapper can be removed as well.",
+      "parentUuid": "61eccf94_a59c8ef2",
+      "range": {
+        "startLine": 1074,
+        "startChar": 32,
+        "endLine": 1074,
+        "endChar": 48
+      },
+      "revId": "694efc13dcf6e20cc01a9a7708495ebd115362ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "900d1fec_1a39325f",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
@@ -100,6 +124,30 @@
       "writtenOn": "2021-05-14T04:08:06Z",
       "side": 1,
       "message": "Here is your dilemma to collect the return values. The intermedia function here is not proposed.",
+      "range": {
+        "startLine": 1083,
+        "startChar": 4,
+        "endLine": 1083,
+        "endChar": 18
+      },
+      "revId": "694efc13dcf6e20cc01a9a7708495ebd115362ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294736ed_7babab7e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-17T02:25:17Z",
+      "side": 1,
+      "message": "?",
+      "parentUuid": "900d1fec_1a39325f",
       "range": {
         "startLine": 1083,
         "startChar": 4,
