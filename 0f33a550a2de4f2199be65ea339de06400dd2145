@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8a9063_225af525",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-17T06:59:18Z",
+      "side": 1,
+      "message": "You can just say: \n\nFF-M compliance model only.\n\nReason:\nAfter library is removed, you need another patch to refine this comment but with FF-M complicane model you dont need to.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "0f33a550a2de4f2199be65ea339de06400dd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
