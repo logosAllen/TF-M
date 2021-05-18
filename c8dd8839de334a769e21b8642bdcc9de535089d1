@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07d0df7e_bd3fe944",
+        "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "acc4fdec_2922f917",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 51
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14a0a2ba_1ef19316",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
         "patchSetId": 6
@@ -90,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2a26076_474edcf8",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "Not sure, but I think I will remove the [0] because as of now we are only focusing on GCC compilation. The OpenAMP I think does not support armclang compilation.",
+      "parentUuid": "10d7879d_322cf775",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e315dd29_db311cb2",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
         "patchSetId": 6
@@ -101,6 +149,30 @@
       "writtenOn": "2021-05-17T08:26:38Z",
       "side": 1,
       "message": "If using PSA return types, then it would be better to make the return type of these functions psa_status_t rather than int32_t",
+      "range": {
+        "startLine": 129,
+        "startChar": 15,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1995ccbc_128b9fe6",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e315dd29_db311cb2",
       "range": {
         "startLine": 129,
         "startChar": 15,
@@ -136,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faad4cc4_dfe3dab2",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "With documentation, do you mean comments or add information part of readme file?",
+      "parentUuid": "ca9d5be6_84327a2e",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6e9eae2_1b85cdf7",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface.h",
         "patchSetId": 6
@@ -147,6 +243,30 @@
       "writtenOn": "2021-05-17T08:26:38Z",
       "side": 1,
       "message": "why define new error codes? can we not use some existing ones?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859f66f1_584ee9e9",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "This file creates the interaction boundary between OpenAMP and TF-M, so I thought not to use any TF-M specific macros.",
+      "parentUuid": "d6e9eae2_1b85cdf7",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -180,6 +300,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3efaeea1_4cbff0c1",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89411802_d3489fd6",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e4ecd51_7c48442d",
@@ -193,6 +337,30 @@
       "writtenOn": "2021-05-17T08:26:38Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a089f1fc_a6a2319f",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e4ecd51_7c48442d",
       "range": {
         "startLine": 41,
         "startChar": 38,
@@ -220,6 +388,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c868c0da_03b59bfe",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_platform_interconnect.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db4d0f72_a522ffd3",
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fbdab72_0882744c",
@@ -243,6 +429,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef1b045_12ded120",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6fbdab72_0882744c",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67f66c55_2ad5c4c8",
@@ -256,6 +466,30 @@
       "writtenOn": "2021-05-17T08:26:38Z",
       "side": 1,
       "message": "needs some documentation",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4789125_4e76107d",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-05-18T10:43:33Z",
+      "side": 1,
+      "message": "With documentation, do you mean comments?",
+      "parentUuid": "67f66c55_2ad5c4c8",
       "range": {
         "startLine": 31,
         "startChar": 0,
