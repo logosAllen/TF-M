@@ -16,6 +16,23 @@
       "message": "Brings in https://github.com/ARM-software/psa-arch-tests/pull/267",
       "revId": "fdbcd82e18b983e8461f599115c8fdeb3c927d02",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1630a700_451d4450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-05-18T03:41:13Z",
+      "side": 1,
+      "message": "Verified with an521\n************ IPC Suite Report **********\nTOTAL TESTS     : 9\nTOTAL PASSED    : 8\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 0\nTOTAL SKIPPED   : 1\n******************************************\nThe related internal defect https://jira.arm.com/browse/IOTPSW-4055",
+      "revId": "fdbcd82e18b983e8461f599115c8fdeb3c927d02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
