@@ -22,6 +22,30 @@
       },
       "revId": "8668628107450de1a87686ca35077e30c3c1c006",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d17275_db3c4af6",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-18T06:25:17Z",
+      "side": 0,
+      "message": "vars[0] is not a C99 compliance style which leads to warnings.",
+      "parentUuid": "85b9427b_eb197e32",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "8668628107450de1a87686ca35077e30c3c1c006",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
