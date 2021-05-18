@@ -232,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4158cf81_85988e08",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_dual_core_psa_client_secure_lib.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-18T13:03:45Z",
+      "side": 1,
+      "message": "Just comments in the file. Normally we use doxygen comments to document functions in TF-M.",
+      "parentUuid": "faad4cc4_dfe3dab2",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6e9eae2_1b85cdf7",
         "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface.h",
         "patchSetId": 6
@@ -267,6 +291,30 @@
       "side": 1,
       "message": "This file creates the interaction boundary between OpenAMP and TF-M, so I thought not to use any TF-M specific macros.",
       "parentUuid": "d6e9eae2_1b85cdf7",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616b830c_2ce21794",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_openamp_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-18T13:03:45Z",
+      "side": 1,
+      "message": "Fair enough",
+      "parentUuid": "859f66f1_584ee9e9",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -490,6 +538,30 @@
       "side": 1,
       "message": "With documentation, do you mean comments?",
       "parentUuid": "67f66c55_2ad5c4c8",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "c8dd8839de334a769e21b8642bdcc9de535089d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03ed6df_97593248",
+        "filename": "platform/ext/target/arm/diphda/openamp/tfm_spe_psa_client_lib_unordered_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-05-18T13:03:45Z",
+      "side": 1,
+      "message": "Yep, as above",
+      "parentUuid": "a4789125_4e76107d",
       "range": {
         "startLine": 31,
         "startChar": 0,
