@@ -46,6 +46,30 @@
       },
       "revId": "8668628107450de1a87686ca35077e30c3c1c006",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5386a367_1dd0ba82",
+        "filename": "secure_fw/include/load/partition_defs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-18T06:31:13Z",
+      "side": 0,
+      "message": "vars[0] works.\nHere \u0027struct partition_static_info_t\u0027 need to be placed in another struct.\nGCC standards said:\n\u003e A structure containing a flexible array member, or a union containing such a structure (possibly recursively), may not \u003e be a member of a structure or an element of an array. (However, these uses are permitted by GCC as extensions.)\n\nSo prefer using a pointer rather than \u0027vars[]\u0027 or \u0027vars[0]\u0027.",
+      "parentUuid": "85b9427b_eb197e32",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "8668628107450de1a87686ca35077e30c3c1c006",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
