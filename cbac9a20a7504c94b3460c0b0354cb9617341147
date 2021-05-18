@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c01b7c_79c29209",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-05-18T06:00:37Z",
+      "side": 1,
+      "message": "As the FF document described: \nA PROGRAMMER ERROR will result in one of the following behaviors:\n• Panic the caller.\n• Fail the call with error code PSA_ERROR_PROGRAMMER_ERROR\nIf the caller is a Secure Partition, a PROGRAMMER ERROR must result in a panic.\nLet the SPM to decide the error handling based on the caller attribute.",
+      "parentUuid": "f64d8581_eec9c555",
+      "revId": "cbac9a20a7504c94b3460c0b0354cb9617341147",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24af19d5_4b2b1927",
