@@ -141,6 +141,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dad02c_24693394",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-18T07:16:14Z",
+      "side": 1,
+      "message": "I think FF-M spec only defines it is IMPLEMENTATION DEFINED, rather than requiring SPM to eventually decide it.\n\nIt is very straightforward to keep this iovec length check. I don\u0027t see any huge benefit by removing the check here.\nAs we previously discussed, such a shift and mask will hide incorrect iovec length cases, which may potentially cause security issue.\nCompared to sticking to various interpretation of pieces of FF-M spec, it is more reasonable to me to keep a more comprehensive check.",
+      "parentUuid": "1e1adead_2dce3f16",
+      "revId": "cbac9a20a7504c94b3460c0b0354cb9617341147",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24af19d5_4b2b1927",
@@ -226,6 +244,30 @@
       "side": 1,
       "message": "The int16_t silence change is intentional. The purpose is to collect if users would report a shortage of \u0027type\u0027, and the report would feedback to one of the proposal in the future FFM update to decide which way is proper for packing 6 parameters to 4.\n\nMore backgrounds are described here:\nhttps://github.com/ARM-software/psa-arch-tests/issues/266\n\nI intentially make this one experiemental and did not broadcast in the mailing list.",
       "parentUuid": "37812a0e_62439582",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "cbac9a20a7504c94b3460c0b0354cb9617341147",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0378d0f_6d09cb09",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-18T07:16:14Z",
+      "side": 1,
+      "message": "The background link just shows a sync-up between TF-M and PSA arch test.\n\nMy concern is, FF-M spec defines this type as int32_t. But the implementation truncates it as int16_t without any clear information.\nPlease add more details in the API declaration to highlight the difference between PSA FF-M spec and the TF-M implementation.",
+      "parentUuid": "f4f1e339_1691edaf",
       "range": {
         "startLine": 81,
         "startChar": 11,
