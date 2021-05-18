@@ -16,6 +16,23 @@
       "message": "DO NOT TRIGGER CI.\n\nThis patch needs cooperation from:\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/9981\n\n",
       "revId": "d008941c84049e0652f519bb2b3515aa4b685cbf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3146b08_b1c0fec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-05-18T11:12:28Z",
+      "side": 1,
+      "message": "Verified with related test patch on Staging CI. Per-Patch jobs could pass. \nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/73/",
+      "revId": "d008941c84049e0652f519bb2b3515aa4b685cbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
