@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6587b25c_739a55d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-05-19T09:12:18Z",
+      "side": 1,
+      "message": "Hi David,\n\nI am trying to understand the reason/use-case behind having finer control over asymmetric cryptography. Does exclusively having asymmetric sign or encrypt helps on TF-M memory footprint? Or is there any reason behind splitting the config.\n\nThank you for helping me understanding,\nBest Regards\nMaulik",
+      "revId": "802847b6b3fa462451db87f59303c923b1e612f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
