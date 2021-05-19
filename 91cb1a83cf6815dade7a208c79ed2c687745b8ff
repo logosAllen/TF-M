@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab7a8358_c9eebb43",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-19T08:58:48Z",
+      "side": 1,
+      "message": "no change to this type. This type may be used later runtimely.",
+      "parentUuid": "59c093c5_4d94edb9",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "91cb1a83cf6815dade7a208c79ed2c687745b8ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d59ea0a3_fcec5a13",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 4
