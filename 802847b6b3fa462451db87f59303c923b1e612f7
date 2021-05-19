@@ -16,6 +16,24 @@
       "message": "Hi David,\n\nI am trying to understand the reason/use-case behind having finer control over asymmetric cryptography. Does exclusively having asymmetric sign or encrypt helps on TF-M memory footprint? Or is there any reason behind splitting the config.\n\nThank you for helping me understanding,\nBest Regards\nMaulik",
       "revId": "802847b6b3fa462451db87f59303c923b1e612f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f90fb7_2711573b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-19T09:28:27Z",
+      "side": 1,
+      "message": "Hi Maulik, good question.\nSome background:\n- A partner feedback that asymmetric encryption/decryption is usually not used during TLS. Thus it is reasonable to disable asymmetric encryption/decryption in some use cases, for example in Profile Medium, to decrease the code size and memory footprint.\n- After further investigate, asymmetric encryption in mbed TLS is actually only available when RSA is selected. If RSA algorithm is not selected, for example in Profile Medium, asymmetric encryption is empty in mbed TLS and therefore it is unnecessary to keep asymmetric encryption interface.\n- PSA Crypto API spec categorizes asymmetric encryption and asymmetric signing into two operation group.\n\nSo I add the finer control to\n- decrease code size and memory footprint in Profile Medium\n- align with PSA Crypto API spec",
+      "parentUuid": "6587b25c_739a55d6",
+      "revId": "802847b6b3fa462451db87f59303c923b1e612f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
