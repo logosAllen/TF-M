@@ -421,7 +421,11 @@ psa_status_t tfm_crypto_key_derivation_output_key(psa_invec in_vec[],
         status = psa_key_derivation_output_key(&key_attributes, operation,
                                                &encoded_key);
     }
+#ifdef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
     *key_handle = encoded_key.key_id;
+#else
+    *key_handle = (psa_key_id_t)encoded_key;
+#endif
 
     if (status == PSA_SUCCESS) {
         status = tfm_crypto_set_key_storage(index, *key_handle);

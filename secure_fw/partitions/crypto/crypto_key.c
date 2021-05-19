@@ -53,8 +53,12 @@ psa_status_t tfm_crypto_key_attributes_from_client(
     key_attributes->core.bits = client_key_attr->bits;
 
     /* Use the client key id as the key_id and its partition id as the owner */
+#ifdef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
     key_attributes->core.id.key_id = client_key_attr->id;
     key_attributes->core.id.owner = client_id;
+#else
+    key_attributes->core.id = client_key_attr->id;
+#endif
 
     return PSA_SUCCESS;
 }
@@ -78,7 +82,11 @@ psa_status_t tfm_crypto_key_attributes_to_client(
     client_key_attr->bits = key_attributes->core.bits;
 
     /* Return the key_id as the client key id, do not return the owner */
+#ifdef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
     client_key_attr->id = key_attributes->core.id.key_id;
+#else
+    client_key_attr->id = key_attributes->core.id;
+#endif
 
     return PSA_SUCCESS;
 }
@@ -255,7 +263,11 @@ psa_status_t tfm_crypto_import_key(psa_invec in_vec[],
 
     status = psa_import_key(&key_attributes, data, data_length, &encoded_key);
     /* Update the imported key id */
+#ifdef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
     *psa_key = encoded_key.key_id;
+#else
+    *psa_key = (psa_key_id_t)encoded_key;
+#endif
 
     if (status == PSA_SUCCESS) {
         handle_owner[i].owner = partition_id;
@@ -310,7 +322,11 @@ psa_status_t tfm_crypto_open_key(psa_invec in_vec[],
     encoded_key = mbedtls_svc_key_id_make(partition_id, client_key_id);
 
     status = psa_open_key(encoded_key, &encoded_key);
+#ifdef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
     *key = encoded_key.key_id;
+#else
+    *key = (psa_key_id_t)encoded_key;
+#endif
 
     if (status == PSA_SUCCESS) {
         handle_owner[i].owner = partition_id;
@@ -652,7 +668,11 @@ psa_status_t tfm_crypto_copy_key(psa_invec in_vec[],
     }
 
     status = psa_copy_key(encoded_key, &key_attributes, &target_key);
+#ifdef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
     *target_key_id = target_key.key_id;
+#else
+    *target_key_id = (psa_key_id_t)target_key;
+#endif
     if (status == PSA_SUCCESS) {
         handle_owner[i].owner = partition_id;
         handle_owner[i].key = *target_key_id;
@@ -712,7 +732,11 @@ psa_status_t tfm_crypto_generate_key(psa_invec in_vec[],
     }
 
     status = psa_generate_key(&key_attributes, &encoded_key);
+#ifdef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
     *key_handle = encoded_key.key_id;
+#else
+    *key_handle = (psa_key_id_t)encoded_key;
+#endif
 
     if (status == PSA_SUCCESS) {
         handle_owner[i].owner = partition_id;
