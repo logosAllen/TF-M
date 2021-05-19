@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a595b66_a659381a",
+        "filename": "docs/technical_references/profiles/tfm_profile_medium.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-19T09:53:59Z",
+      "side": 1,
+      "message": "The RSA key is not supported by default in this profile. So how about adding the supported keys types or supporeted key exchange mode in TLS connection to make it clear?",
+      "range": {
+        "startLine": 98,
+        "startChar": 48,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "4d9638341cbc6d844f2d7c5f859a11a1d9af77b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76131df3_805637cf",
         "filename": "docs/technical_references/profiles/tfm_profile_medium.rst",
         "patchSetId": 3
@@ -62,6 +85,30 @@
       "side": 1,
       "message": "Besides, Profile Medium selects ECDSA instead of RSA as default asymmetric algorithm.\nSo actually, Mbed TLS asymmetric encryption only support RSA based algorithms. It means that backend Mbed TLS asymmetric encryption is actually unavailable in Profile Medium. It is another reason to disable asymmetric encryption interface.",
       "parentUuid": "234733e7_6d378ee0",
+      "range": {
+        "startLine": 257,
+        "startChar": 7,
+        "endLine": 257,
+        "endChar": 42
+      },
+      "revId": "4d9638341cbc6d844f2d7c5f859a11a1d9af77b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7c5e78_da324e4e",
+        "filename": "docs/technical_references/profiles/tfm_profile_medium.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-19T09:53:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8ba0a0d_243e42c5",
       "range": {
         "startLine": 257,
         "startChar": 7,
