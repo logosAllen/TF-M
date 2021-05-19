@@ -16,6 +16,75 @@
       "message": "Verified on Staging CI with related test patch. Per-Patch pass. \nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/75/",
       "revId": "91cb1a83cf6815dade7a208c79ed2c687745b8ff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c093c5_4d94edb9",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-19T08:44:13Z",
+      "side": 1,
+      "message": "struct asset_load_info_t?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "91cb1a83cf6815dade7a208c79ed2c687745b8ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59ea0a3_fcec5a13",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-19T08:44:13Z",
+      "side": 1,
+      "message": "suggest changing to \"part_load_start\" too.",
+      "range": {
+        "startLine": 716,
+        "startChar": 51,
+        "endLine": 716,
+        "endChar": 68
+      },
+      "revId": "91cb1a83cf6815dade7a208c79ed2c687745b8ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c6408d_668e2750",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-19T08:44:13Z",
+      "side": 1,
+      "message": "Also name it with \"load\"?",
+      "range": {
+        "startLine": 754,
+        "startChar": 16,
+        "endLine": 754,
+        "endChar": 22
+      },
+      "revId": "91cb1a83cf6815dade7a208c79ed2c687745b8ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
