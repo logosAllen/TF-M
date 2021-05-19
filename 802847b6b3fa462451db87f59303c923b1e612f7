@@ -34,6 +34,29 @@
       "parentUuid": "6587b25c_739a55d6",
       "revId": "802847b6b3fa462451db87f59303c923b1e612f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb922ab_d4f74d8d",
+        "filename": "docs/technical_references/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-19T09:47:13Z",
+      "side": 1,
+      "message": "signature? Keep the same as in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/9965/2/config/profile/profile_small.cmake#22?",
+      "range": {
+        "startLine": 384,
+        "startChar": 171,
+        "endLine": 384,
+        "endChar": 188
+      },
+      "revId": "802847b6b3fa462451db87f59303c923b1e612f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
