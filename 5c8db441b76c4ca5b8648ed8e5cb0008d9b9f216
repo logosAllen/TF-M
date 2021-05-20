@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6775868_9ed240a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-20T13:58:23Z",
+      "side": 1,
+      "message": "CI still failed by irrelevant issues:\n\nCMake Error at platform/CMakeLists.txt:11 (add_library):\n  Cannot find source file:\n\n    /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/build/generated/test_services/tfm_core_test/auto_generated/load_info_tfm_ss_core_test.c\n\n  Tried extensions .c .C .c++ .cc .cpp .cxx .cu .m .M .mm .h .hh .h++ .hm\n  .hpp .hxx .in .txx\n\nPlease double check if it has been rebased to latest master with test repo version updated.\nIf issues still occur, please report it to SPM stakeholders.",
+      "revId": "5c8db441b76c4ca5b8648ed8e5cb0008d9b9f216",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
