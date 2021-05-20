@@ -65,6 +65,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12ea58a_0aae4e71",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-05-20T04:06:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab7a8358_c9eebb43",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "91cb1a83cf6815dade7a208c79ed2c687745b8ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d59ea0a3_fcec5a13",
@@ -88,6 +112,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3dfa87b_05f867e2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-05-20T04:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d59ea0a3_fcec5a13",
+      "range": {
+        "startLine": 716,
+        "startChar": 51,
+        "endLine": 716,
+        "endChar": 68
+      },
+      "revId": "91cb1a83cf6815dade7a208c79ed2c687745b8ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c6408d_668e2750",
@@ -101,6 +149,30 @@
       "writtenOn": "2021-05-19T08:44:13Z",
       "side": 1,
       "message": "Also name it with \"load\"?",
+      "range": {
+        "startLine": 754,
+        "startChar": 16,
+        "endLine": 754,
+        "endChar": 22
+      },
+      "revId": "91cb1a83cf6815dade7a208c79ed2c687745b8ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9206a52_4741f050",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-05-20T04:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c6408d_668e2750",
       "range": {
         "startLine": 754,
         "startChar": 16,
