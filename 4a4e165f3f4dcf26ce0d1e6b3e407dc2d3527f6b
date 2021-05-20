@@ -69,6 +69,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "782d3d3a_cfe4375f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-20T01:56:29Z",
+      "side": 1,
+      "message": "Just a minor question: commit message claims that only I-cache is enabled but the code comment says both I-cache and D-cache are both enabled.\nEnabling D-cache can change execution behavior and memory attributes configuration. Can you please clarify this?",
+      "revId": "4a4e165f3f4dcf26ce0d1e6b3e407dc2d3527f6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f119de35_e37b9381",
