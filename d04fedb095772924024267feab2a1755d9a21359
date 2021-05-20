@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03c25bf_4d796b88",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-05-20T09:09:49Z",
+      "side": 1,
+      "message": "need be enclosed by ()",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 30
+      },
+      "revId": "d04fedb095772924024267feab2a1755d9a21359",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
