@@ -86,6 +86,41 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19657e46_77e16e90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-05-20T09:56:33Z",
+      "side": 1,
+      "message": "David, I took the task of addressing your comment. I focused more on justifying that there are no security concerns around enabling D-cache; no changes in memory attribution is done. But not sure if you had some additional concerns.\n\nPerhaps the commit message should include \"d-cache enabling\" in the description/title, if that\u0027s desirable. Andrzej could fix that 😊\n\nOnce more, David/Anton, I am planning to update Zephyr\u0027s TF-M today, for the 2.6 release, so if you could merge this patch today, it would be ideal for us.",
+      "revId": "4a4e165f3f4dcf26ce0d1e6b3e407dc2d3527f6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2316f733_f0c80a6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-05-20T09:56:33Z",
+      "side": 1,
+      "message": "I had a closer look into the product specification for the two chip variants, nrf91 and nrf53.\n\n1. For nRF91 only instruction cache is available. The current patch is only enabling I-Cache on nRF91. The inline comment reflects that, so nothing to worry about.\n\n2. For nRF53, which is a newer SoC, both instruction and data cache is available for instruction fetch and data read access, respectively. Enabling the Data cache results in some memory access operations in flash being done a bit faster.\n\nTo my understanding, all normal memory accesses for data present in the cache are memory-mapped, so they will respect all IDAU attribution, so there\u0027s no security impact. Furthermore, reading out the cache contents via peripheral (CACHE) access is only available to Secure domain, so no issues, either.\n\nConclusion is that enabling cache won\u0027t have an impact on security attribution.\n\nYou could consult this page for further info: https://infocenter.nordicsemi.com/topic/ps_nrf5340/cache.html?cp\u003d3_0_0_4_3_0",
+      "parentUuid": "782d3d3a_cfe4375f",
+      "revId": "4a4e165f3f4dcf26ce0d1e6b3e407dc2d3527f6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f119de35_e37b9381",
