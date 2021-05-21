@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87133af_1f2636ee",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-21T09:20:58Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 680,
+        "startChar": 14,
+        "endLine": 680,
+        "endChar": 15
+      },
+      "revId": "b642d3dff0d1a599c038309bddc27ebd1e152a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9266035_f831333a",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-21T09:20:58Z",
+      "side": 1,
+      "message": "New file?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "b642d3dff0d1a599c038309bddc27ebd1e152a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d8ab71_7462f33c",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-21T09:20:58Z",
+      "side": 1,
+      "message": "How to understand this?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 71
+      },
+      "revId": "b642d3dff0d1a599c038309bddc27ebd1e152a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399e83d9_1635726b",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-21T09:20:58Z",
+      "side": 1,
+      "message": "need #include client.h",
+      "range": {
+        "startLine": 88,
+        "startChar": 10,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "b642d3dff0d1a599c038309bddc27ebd1e152a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b997e705_8ee55d9f",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-21T09:20:58Z",
+      "side": 1,
+      "message": "Indention.",
+      "revId": "b642d3dff0d1a599c038309bddc27ebd1e152a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884be058_a7b1505a",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-21T09:20:58Z",
+      "side": 1,
+      "message": "Suggest to rename it to \"load_info\".",
+      "range": {
+        "startLine": 124,
+        "startChar": 20,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "b642d3dff0d1a599c038309bddc27ebd1e152a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877d18fe_0db76199",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-21T09:20:58Z",
+      "side": 1,
+      "message": "Extra indent",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 28
+      },
+      "revId": "b642d3dff0d1a599c038309bddc27ebd1e152a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
