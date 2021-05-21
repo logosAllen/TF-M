@@ -37,7 +37,8 @@
 #include "load/spm_load_api.h"
 
 extern struct spm_partition_db_t g_spm_partition_db;
-static struct service_t *all_services;
+static struct service_t *connection_services;
+struct service_t *statless_services[STATIC_HANDLE_NUM_LIMIT];
 
 /* Pools */
 TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
@@ -245,9 +246,9 @@ struct tfm_msg_body_t *tfm_spm_get_msg_by_signal(struct partition_t *partition,
      */
     BI_LIST_FOR_EACH(node, head) {
         tmp_msg = TO_CONTAINER(node, struct tfm_msg_body_t, msg_node);
-        if (tmp_msg->service->service_db->signal == signal && msg) {
+        if (tmp_msg->service->p_ldinf->signal == signal && msg) {
             return msg;
-        } else if (tmp_msg->service->service_db->signal == signal) {
+        } else if (tmp_msg->service->p_ldinf->signal == signal) {
             msg = tmp_msg;
             BI_LIST_REMOVE_NODE(node);
         }
@@ -343,12 +344,12 @@ bool tfm_is_partition_privileged(uint32_t partition_idx)
 
 struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
 {
-    struct service_t *p_serv = all_services;
+    struct service_t *p_serv = connection_services;
 
-    while (p_serv && p_serv->service_db->sid != sid) {
-        p_serv = TFM_GET_CONTAINER_PTR(BI_LIST_NEXT_NODE(&p_serv->list),
+    while (p_serv && p_serv->p_ldinf->sid != sid) {
+        p_serv = TO_CONTAINER(BI_LIST_NEXT_NODE(&p_serv->list),
                                        struct service_t, list);
-        if (p_serv == all_services)
+        if (p_serv == connection_services)
             return NULL;
     }
 
@@ -389,14 +390,14 @@ int32_t tfm_spm_check_client_version(struct service_t *service,
 {
     TFM_CORE_ASSERT(service);
 
-    switch (SERVICE_GET_VERSION_POLICY(service->service_db->flags)) {
+    switch (SERVICE_GET_VERSION_POLICY(service->p_ldinf->flags)) {
     case TFM_VERSION_POLICY_RELAXED:
-        if (version > service->service_db->version) {
+        if (version > service->p_ldinf->version) {
             return SPM_ERROR_VERSION;
         }
         break;
     case TFM_VERSION_POLICY_STRICT:
-        if (version != service->service_db->version) {
+        if (version != service->p_ldinf->version) {
             return SPM_ERROR_VERSION;
         }
         break;
@@ -417,7 +418,7 @@ int32_t tfm_spm_check_authorization(uint32_t sid,
     TFM_CORE_ASSERT(service);
 
     if (ns_caller) {
-        if (!SERVICE_IS_NS_ACCESSIBLE(service->service_db->flags)) {
+        if (!SERVICE_IS_NS_ACCESSIBLE(service->p_ldinf->flags)) {
             return SPM_ERROR_GENERIC;
         }
     } else {
@@ -554,12 +555,12 @@ void tfm_spm_send_event(struct service_t *service,
     struct partition_t *partition = NULL;
     psa_signal_t signal = 0;
 
-    if (!msg || !service || !service->service_db || !service->partition) {
+    if (!msg || !service || !service->p_ldinf || !service->partition) {
         tfm_core_panic();
     }
 
     partition = service->partition;
-    signal = service->service_db->signal;
+    signal = service->p_ldinf->signal;
 
     /* Add message to partition message list tail */
     BI_LIST_INSERT_BEFORE(&partition->msg_list, &msg->msg_node);
@@ -663,7 +664,9 @@ uint32_t tfm_spm_init(void)
             break;
         }
 
-        load_services_assuredly(partition, &all_services);
+        load_services_assuredly(partition, &connection_services,
+                                           statless_services,
+                                           STATIC_HANDLE_NUM_LIMIT);
 
         p_cmninf = partition->p_static;
 
