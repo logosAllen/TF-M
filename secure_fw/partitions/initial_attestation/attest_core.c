@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,6 +11,8 @@
 #include "psa/client.h"
 #include "attest.h"
 #include "attest_key.h"
+#include "service_api.h"
+#include "tfm_api.h"
 #include "tfm_boot_status.h"
 #include "tfm_plat_defs.h"
 #include "tfm_plat_device_id.h"
@@ -22,18 +24,53 @@
 #include "tfm_memory_utils.h"
 #include "tfm_plat_crypto_keys.h"
 
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+#define MAX_BOOT_DATA_SIZE 128
+#define MAX_NR_BOOT_ENTRY  16
+
+/*
+ * Contains the received a single boot TLV entry content from bootloader
+ *
+ * This is a redefinition of tfm_boot_tlv_entry_data to allocate the
+ * appropriate, service dependent size of boot_data.
+ */
+struct attest_boot_tlv_entry_data {
+    struct shared_data_tlv_entry entry;
+    uint8_t data[MAX_BOOT_DATA_SIZE];
+};
+
+/*
+ * Contains the list of TLV entry types with Initial Attestation TLV major
+ *
+ * This is a redefinition of struct tfm_boot_tlv_type_list to allocate the
+ * appropriate, service dependent size of boot_entry.
+ */
+struct attest_boot_tlv_entry_list {
+    uint16_t nr;
+    uint16_t type_list[MAX_NR_BOOT_ENTRY];
+};
+
+/*
+ * Store a boot data TLV entry in service's memory.
+ *
+ * Boot status comes from the secure bootloader and primarily stored on a memory
+ * area which is shared between bootloader and SPM.
+ * SPM provides the \ref tfm_core_get_boot_entry_data() API to retrieve the
+ * service related data with the specific TLV type from shared area.
+ */
+__attribute__ ((aligned(4)))
+static struct attest_boot_tlv_entry_data boot_data;
+
+/*
+ * Store all the TLV entry types in service's memory.
+ *
+ * SPM provides the \ref tfm_core_get_boot_entry_type() API to retrieve the
+ * service related TLV entry types with the specific TLV type from shared area.
+ */
+__attribute__ ((aligned(4)))
+static struct attest_boot_tlv_entry_list boot_entry;
+#else /* BOOT_DATA_SINGLE_ENTRY_READ */
 #define MAX_BOOT_STATUS 512
-
-/* Indicates how to encode SW components' measurements in the CBOR map */
-#define EAT_SW_COMPONENT_NESTED     1  /* Nested map */
-#define EAT_SW_COMPONENT_NOT_NESTED 0  /* Flat structure */
-
-/* The algorithm used in COSE */
-#ifdef SYMMETRIC_INITIAL_ATTESTATION
-#define T_COSE_ALGORITHM              T_COSE_ALGORITHM_HMAC256
-#else
-#define T_COSE_ALGORITHM              T_COSE_ALGORITHM_ES256
-#endif
 
 /*!
  * \struct attest_boot_data
@@ -60,6 +97,18 @@ struct attest_boot_data {
  */
 __attribute__ ((aligned(4)))
 static struct attest_boot_data boot_data;
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */
+
+/* Indicates how to encode SW components' measurements in the CBOR map */
+#define EAT_SW_COMPONENT_NESTED     1  /* Nested map */
+#define EAT_SW_COMPONENT_NOT_NESTED 0  /* Flat structure */
+
+/* The algorithm used in COSE */
+#ifdef SYMMETRIC_INITIAL_ATTESTATION
+#define T_COSE_ALGORITHM              T_COSE_ALGORITHM_HMAC256
+#else
+#define T_COSE_ALGORITHM              T_COSE_ALGORITHM_ES256
+#endif
 
 /*!
  * \brief Static function to map return values between \ref psa_attest_err_t
@@ -98,6 +147,20 @@ error_mapping_to_psa_status_t(enum psa_attest_err_t attest_err)
 
 psa_status_t attest_init(void)
 {
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+    int32_t res;
+
+    res = tfm_core_get_boot_entry_type(TLV_MAJOR_IAS,
+                                   (struct tfm_boot_tlv_type_list *)&boot_entry,
+                                   sizeof(boot_entry));
+    if (res == (int32_t)TFM_SUCCESS) {
+        return PSA_SUCCESS;
+    } else if (res == (int32_t)TFM_ERROR_BUFFER_TOO_SMALL) {
+        return PSA_ERROR_BUFFER_TOO_SMALL;
+    }
+
+    return PSA_ERROR_SERVICE_FAILURE;
+#else /* BOOT_DATA_SINGLE_ENTRY_READ */
     enum psa_attest_err_t res;
 
     res = attest_get_boot_data(TLV_MAJOR_IAS,
@@ -105,6 +168,7 @@ psa_status_t attest_init(void)
                                MAX_BOOT_STATUS);
 
     return error_mapping_to_psa_status_t(res);
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */
 }
 
 /*!
@@ -170,6 +234,99 @@ static inline int32_t get_uint(const void *int_ptr,
 
     return 0;
 }
+
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+/*
+ * Static function to look up all entires in the shared data area (boot status)
+ * which belong to a specific module.
+ *
+ * \param[in]     module  The identifier of SW module to look up based on this
+ * \param[out]    claim   The type of SW module's attribute
+ * \param[out]    tlv_len Length of the shared data entry
+ * \param[in/out] tlv_ptr Pointer to the shared data entry. If its value NULL as
+ *                        input then it will starts the look up from the
+ *                        beginning of the shared data section. If not NULL then
+ *                        it continue look up from the next entry. It returns
+ *                        the address of next found entry which belongs to
+ *                        module.
+ *
+ * \retval    -1          Error, boot status is malformed
+ * \retval     0          Entry not found
+ * \retval     1          Entry found
+ */
+static int32_t attest_get_tlv_by_module(uint8_t    module,
+                                        uint8_t   *claim,
+                                        uint16_t  *tlv_len,
+                                        uint8_t  **tlv_ptr)
+{
+    uint32_t i, nr_entry = boot_entry.nr;
+    uint16_t tlv_type;
+    int32_t ret;
+
+    /* Iterates over the TLV section and check if the module fits */
+    for (i = 0; i < nr_entry; i++) {
+        tlv_type = boot_entry.type_list[i];
+
+        if (GET_IAS_MODULE(tlv_type) == module) {
+            ret = tfm_core_get_boot_entry_data(tlv_type,
+                                   (struct tfm_boot_tlv_entry_data *)&boot_data,
+                                   sizeof(boot_data));
+            if (ret != (int32_t)TFM_SUCCESS) {
+                return -1;
+            }
+
+            *tlv_ptr = (uint8_t *)&boot_data;
+            *tlv_len = boot_data.entry.tlv_len;
+            *claim = GET_IAS_CLAIM(tlv_type);
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+/*!
+ * \brief Static function to look up specific claim belongs to SW_GENERAL module
+ *
+ * \param[in]   claim    The claim ID to look for
+ * \param[out]  tlv_len  Length of the shared data entry
+ * \param[out]  tlv_ptr  Pointer to a shared data entry which belongs to the
+ *                       SW_GENERAL module.
+ *
+ * \retval    -1          Error, boot status is malformed
+ * \retval     0          Entry not found
+ * \retval     1          Entry found
+ */
+static int32_t attest_get_tlv_by_id(uint8_t    claim,
+                                    uint16_t  *tlv_len,
+                                    uint8_t  **tlv_ptr)
+{
+    uint32_t i, nr_entry = boot_entry.nr;
+    uint16_t tlv_type;
+    int32_t ret;
+
+    /* Iterates over the TLV section and check if the module fits */
+    for (i = 0; i < nr_entry; i++) {
+        tlv_type = boot_entry.type_list[i];
+
+        if ((GET_IAS_MODULE(tlv_type) == SW_GENERAL) &&
+            (GET_IAS_CLAIM(tlv_type) == claim)) {
+            ret = tfm_core_get_boot_entry_data(tlv_type,
+                                   (struct tfm_boot_tlv_entry_data *)&boot_data,
+                                   sizeof(boot_data));
+            if (ret != (int32_t)TFM_SUCCESS) {
+                return -1;
+            }
+
+            *tlv_ptr = (uint8_t *)&boot_data;
+            *tlv_len = boot_data.entry.tlv_len;
+            return 1;
+        }
+    }
+
+    return 0;
+}
+#else /* BOOT_DATA_SINGLE_ENTRY_READ */
 /*!
  * \brief Static function to look up all entires in the shared data area
  *       (boot status) which belong to a specific module.
@@ -274,6 +431,7 @@ static int32_t attest_get_tlv_by_id(uint8_t    claim,
 
     return found;
 }
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */
 
 /*!
  * \brief Static function to add the claims of all SW components to the

@@ -73,6 +73,7 @@ target_compile_definitions(tfm_psa_rot_partition_attestation
         $<$<BOOL:${ATTEST_INCLUDE_OPTIONAL_CLAIMS}>:INCLUDE_OPTIONAL_CLAIMS>
         $<$<BOOL:${ATTEST_INCLUDE_COSE_KEY_ID}>:INCLUDE_COSE_KEY_ID>
         $<$<NOT:$<BOOL:${PLATFORM_DUMMY_ATTEST_HAL}>>:CLAIM_VALUE_CHECK>
+        $<$<BOOL:${BOOT_DATA_SINGLE_ENTRY_READ}>:BOOT_DATA_SINGLE_ENTRY_READ>
 )
 
 ########################### Attest defs ########################################

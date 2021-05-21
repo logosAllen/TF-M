@@ -140,6 +140,8 @@ set(FORWARD_PROT_MSG                    OFF         CACHE BOOL      "Whether to 
 set(TFM_PARTITION_FIRMWARE_UPDATE       OFF         CACHE BOOL      "Enable firmware update partition")
 set(TFM_FWU_BOOTLOADER_LIB              "mcuboot"   CACHE STRING    "Bootloader configure file for Firmware Update partition")
 
+set(BOOT_DATA_SINGLE_ENTRY_READ         OFF         CACHE BOOL      "Read a single TLV entry from boot shared data each time to reduce memory consumption")
+
 ################################## Tests #######################################
 
 set(TFM_INTERACTIVE_TEST                OFF         CACHE BOOL      "Enable interactive tests")

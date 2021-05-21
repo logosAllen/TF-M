@@ -102,6 +102,7 @@ target_compile_definitions(tfm_spm
         $<$<CONFIG:Debug>:TFM_CORE_DEBUG>
         $<$<AND:$<BOOL:${BL2}>,$<BOOL:${MCUBOOT_MEASURED_BOOT}>>:BOOT_DATA_AVAILABLE>
         $<$<BOOL:${TFM_EXCEPTION_INFO_DUMP}>:TFM_EXCEPTION_INFO_DUMP>
+        $<$<BOOL:${BOOT_DATA_SINGLE_ENTRY_READ}>:BOOT_DATA_SINGLE_ENTRY_READ>
 )
 
 # With constant optimizations on tfm_nspc_func emits a symbol that the linker
