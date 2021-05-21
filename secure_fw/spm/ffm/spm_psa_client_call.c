@@ -16,10 +16,9 @@
 #include "tfm_nspm.h"
 #include "ffm/spm_error_base.h"
 
-#define GET_STATELESS_SERVICE(index)    (stateless_service_ref[index].p_service)
-#define GET_STATELESS_SID(index)        (stateless_service_ref[index].sid)
+#define GET_STATELESS_SERVICE(index)    (statless_services[index])
 
-extern struct stateless_service_tracking_t stateless_service_ref[];
+extern struct service_t *statless_services[];
 
 uint32_t tfm_spm_client_psa_framework_version(void)
 {
@@ -47,7 +46,7 @@ uint32_t tfm_spm_client_psa_version(uint32_t sid, bool ns_caller)
         return PSA_VERSION_NONE;
     }
 
-    return service->service_db->version;
+    return service->p_ldinf->version;
 }
 
 psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
@@ -85,7 +84,7 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
     }
 
     /* It is a PROGRAMMER ERROR if connecting to a stateless service. */
-    if (SERVICE_IS_STATELESS(service->service_db->flags)) {
+    if (SERVICE_IS_STATELESS(service->p_ldinf->flags)) {
         TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
@@ -160,7 +159,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
         }
 
         service = GET_STATELESS_SERVICE(index);
-        sid = GET_STATELESS_SID(index);
+        sid = service->p_ldinf->sid;
 
         /*
          * It is a PROGRAMMER ERROR if the caller is not authorized to access
