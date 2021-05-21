@@ -133,25 +133,17 @@ void tfm_core_validate_boot_data(void)
 #endif /* BOOT_DATA_AVAILABLE */
 }
 
-void tfm_core_get_boot_data_handler(uint32_t args[])
+static enum tfm_status_e validate_boot_data_caller_buf(uint8_t tlv_major,
+                                                       const uint8_t *buf_start,
+                                                       size_t buf_size)
 {
-    uint8_t  tlv_major = (uint8_t)args[0];
-    uint8_t *buf_start = (uint8_t *)args[1];
-    uint16_t buf_size  = (uint16_t)args[2];
-    struct tfm_boot_data *boot_data;
-#ifdef BOOT_DATA_AVAILABLE
-    uint8_t *ptr;
-    struct shared_data_tlv_entry tlv_entry;
-    uintptr_t tlv_end, offset;
-    size_t next_tlv_offset;
-#endif /* BOOT_DATA_AVAILABLE */
-#ifndef TFM_PSA_API
+#ifdef TFM_PSA_API
+    struct partition_t *partition = NULL;
+    uint32_t privileged;
+#else
     uint32_t running_partition_idx =
                 tfm_spm_partition_get_running_partition_idx();
     uint32_t res;
-#else
-    struct partition_t *partition = NULL;
-    uint32_t privileged;
 #endif
 
 #ifndef TFM_PSA_API
@@ -179,19 +171,174 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
     if (tfm_memory_check(buf_start, buf_size, false, TFM_MEMORY_ACCESS_RW,
         privileged) != SPM_SUCCESS) {
         /* Not in accessible range, return error */
-        args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
-        return;
+        return TFM_ERROR_INVALID_PARAMETER;
     }
-#endif
+#endif /* !TFM_PSA_API */
 
     if (is_boot_data_valid != BOOT_DATA_VALID) {
-        args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
-        return;
+        return TFM_ERROR_INVALID_PARAMETER;
     }
 
     /* Check whether caller has access right to given tlv_major_type */
     if (tfm_core_check_boot_data_access_policy(tlv_major)) {
-        args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
+        return TFM_ERROR_INVALID_PARAMETER;
+    }
+
+    return TFM_SUCCESS;
+}
+
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+void tfm_core_get_boot_entry_type_handler(uint32_t args[])
+{
+#ifdef BOOT_DATA_AVAILABLE
+    uint8_t major_type = (uint8_t)args[0];
+    struct tfm_boot_tlv_type_list *entry_list =
+                                       (struct tfm_boot_tlv_type_list *)args[1];
+    size_t list_size = (size_t)args[2];
+    struct tfm_boot_data *boot_data;
+    uint16_t nr = 0;
+    uintptr_t tlv_end, offset;
+    struct shared_data_tlv_entry tlv_entry;
+    uint8_t *ptr;
+    enum tfm_status_e ret;
+    size_t total_size, next_tlv_len;
+
+    ret = validate_boot_data_caller_buf(major_type, (const uint8_t *)entry_list,
+                                        list_size);
+    if (ret != TFM_SUCCESS) {
+        args[0] = (uint32_t)ret;
+        return;
+    }
+
+    boot_data = (struct tfm_boot_data *)BOOT_TFM_SHARED_DATA_BASE;
+    if (boot_data->header.tlv_magic != SHARED_DATA_TLV_INFO_MAGIC) {
+        args[0] = (uint32_t)TFM_ERROR_GENERIC;
+        return;
+    }
+
+    /* Get the boundaries of TLV section */
+    tlv_end = BOOT_TFM_SHARED_DATA_BASE + boot_data->header.tlv_tot_len;
+    offset = BOOT_TFM_SHARED_DATA_BASE + SHARED_DATA_HEADER_SIZE;
+    total_size = sizeof(entry_list->nr);
+
+    ptr = (uint8_t *)entry_list->type_list;
+    /*
+     * Iterates over the TLV section and copy TLVs entry type with requested
+     * major type to the provided buffer.
+     */
+    for (; offset < tlv_end; offset += next_tlv_len) {
+        /* Create local copy to avoid unaligned access */
+        (void)spm_memcpy(&tlv_entry, (const void *)offset,
+                         SHARED_DATA_ENTRY_HEADER_SIZE);
+
+        next_tlv_len = SHARED_DATA_ENTRY_HEADER_SIZE + tlv_entry.tlv_len;
+
+        if (GET_MAJOR(tlv_entry.tlv_type) == major_type) {
+            /* Check buffer overflow */
+            if ((total_size + sizeof(tlv_entry.tlv_type)) > list_size) {
+                args[0] = (uint32_t)TFM_ERROR_BUFFER_TOO_SMALL;
+                goto done;
+            }
+
+            /* Copy the entry header content */
+            (void)spm_memcpy(ptr, (const void *)offset,
+                             sizeof(tlv_entry.tlv_type));
+            total_size += sizeof(tlv_entry.tlv_type);
+            ptr += sizeof(tlv_entry.tlv_type);
+            nr++;
+        }
+    }
+
+    args[0] = (uint32_t)TFM_SUCCESS;
+
+done:
+    entry_list->nr = nr;
+    return;
+#else /* BOOT_DATA_AVAILABLE */
+    args[0] = (uint32_t)TFM_ERROR_GENERIC;
+    return;
+#endif /* BOOT_DATA_AVAILABLE */
+}
+
+void tfm_core_get_boot_entry_data_handler(uint32_t args[])
+{
+#ifdef BOOT_DATA_AVAILABLE
+    uint16_t tlv_type = (uint16_t)args[0];
+    uint8_t *buf_start = (uint8_t *)args[1];
+    uint16_t buf_size  = (uint16_t)args[2];
+    struct tfm_boot_data *boot_data;
+    struct shared_data_tlv_entry tlv_entry;
+    uintptr_t tlv_end, offset;
+    size_t next_tlv_len;
+    enum tfm_status_e ret;
+
+    ret = validate_boot_data_caller_buf(GET_MAJOR(tlv_type), buf_start,
+                                        buf_size);
+    if (ret != TFM_SUCCESS) {
+        args[0] = (uint32_t)ret;
+        return;
+    }
+
+    /* Get the boundaries of TLV section */
+    boot_data = (struct tfm_boot_data *)BOOT_TFM_SHARED_DATA_BASE;
+    if (boot_data->header.tlv_magic != SHARED_DATA_TLV_INFO_MAGIC) {
+        args[0] = (uint32_t)TFM_ERROR_GENERIC;
+        return;
+    }
+
+    tlv_end = BOOT_TFM_SHARED_DATA_BASE + boot_data->header.tlv_tot_len;
+    offset = BOOT_TFM_SHARED_DATA_BASE + SHARED_DATA_HEADER_SIZE;
+
+    /*
+     * Iterates over the TLV section and copy the first TLV entry content with
+     * requested major type to the provided buffer.
+     */
+    for (; offset < tlv_end; offset += next_tlv_len) {
+        /* Create local copy to avoid unaligned access */
+        (void)spm_memcpy(&tlv_entry, (const void *)offset,
+                         SHARED_DATA_ENTRY_HEADER_SIZE);
+
+        next_tlv_len = tlv_entry.tlv_len + SHARED_DATA_ENTRY_HEADER_SIZE;
+
+        if (tlv_entry.tlv_type == tlv_type) {
+            /* Check buffer overflow */
+            if (next_tlv_len > buf_size) {
+                args[0] = (uint32_t)TFM_ERROR_BUFFER_TOO_SMALL;
+                return;
+            }
+
+            (void)spm_memcpy(buf_start, (const void *)offset, next_tlv_len);
+
+            args[0] = (uint32_t)TFM_SUCCESS;
+            return;
+        }
+    }
+
+    args[0] = (uint32_t)TFM_ERROR_DOES_NOT_EXIST;
+    return;
+#else /* BOOT_DATA_AVAILABLE */
+    args[0] = (uint32_t)TFM_ERROR_GENERIC;
+    return;
+#endif /* BOOT_DATA_AVAILABLE */
+}
+#else /* BOOT_DATA_SINGLE_ENTRY_READ */
+void tfm_core_get_boot_data_handler(uint32_t args[])
+{
+    uint8_t  tlv_major = (uint8_t)args[0];
+    uint8_t *buf_start = (uint8_t *)args[1];
+    uint16_t buf_size  = (uint16_t)args[2];
+    struct tfm_boot_data *boot_data;
+#ifdef BOOT_DATA_AVAILABLE
+    uint8_t *ptr;
+    struct shared_data_tlv_entry tlv_entry;
+    uintptr_t tlv_end, offset;
+    size_t next_tlv_offset;
+#endif /* BOOT_DATA_AVAILABLE */
+    enum tfm_status_e ret;
+
+    ret = validate_boot_data_caller_buf(tlv_major, buf_start, buf_size);
+    if (ret != TFM_SUCCESS) {
+        args[0] = (uint32_t)ret;
         return;
     }
 
@@ -241,3 +388,4 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
     args[0] = (uint32_t)TFM_SUCCESS;
     return;
 }
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */

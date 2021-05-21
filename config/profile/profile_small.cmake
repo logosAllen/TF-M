@@ -36,6 +36,8 @@ set(TFM_PARTITION_FIRMWARE_UPDATE       OFF         CACHE BOOL      "Enable firm
 
 set(TFM_PARTITION_AUDIT_LOG             OFF         CACHE BOOL      "Enable Audit Log partition")
 
+set(BOOT_DATA_SINGLE_ENTRY_READ         ON          CACHE BOOL      "Read a single TLV entry from boot shared data each time to reduce memory consumption")
+
 ################################## Tests #######################################
 
 # TFM_CRYPTO_TEST_ALG_CCM is the only test mode left enabled, to go with the
@@ -50,4 +52,3 @@ set(TFM_CRYPTO_TEST_HKDF                OFF         CACHE BOOL      "Test SHA-51
 ################################## Dependencies ################################
 
 set(TFM_MBEDCRYPTO_CONFIG_PATH          "${CMAKE_SOURCE_DIR}/lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_small.h" CACHE PATH "Config to use for Mbed Crypto")
-
