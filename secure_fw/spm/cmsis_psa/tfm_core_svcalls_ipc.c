@@ -162,9 +162,18 @@ uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t *psp, uint32_t exc_return)
         tfm_arch_clear_fp_status();
         exc_return = tfm_spm_init();
         break;
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+    case TFM_SVC_GET_BOOT_ENTRY_TYPE:
+        tfm_core_get_boot_entry_type_handler(svc_args);
+        break;
+    case TFM_SVC_GET_BOOT_ENTRY_DATA:
+        tfm_core_get_boot_entry_data_handler(svc_args);
+        break;
+#else /* BOOT_DATA_SINGLE_ENTRY_READ */
     case TFM_SVC_GET_BOOT_DATA:
         tfm_core_get_boot_data_handler(svc_args);
         break;
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */
     default:
         svc_args[0] = SVC_Handler_IPC(svc_number, svc_args, exc_return);
         break;

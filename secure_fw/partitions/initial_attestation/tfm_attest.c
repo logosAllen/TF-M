@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -34,6 +34,7 @@ attest_get_caller_client_id(int32_t *caller_id)
     return attest_res;
 }
 
+#ifndef BOOT_DATA_SINGLE_ENTRY_READ
 enum psa_attest_err_t
 attest_get_boot_data(uint8_t major_type,
                      struct tfm_boot_data *boot_data,
@@ -49,3 +50,4 @@ attest_get_boot_data(uint8_t major_type,
 
     return attest_res;
 }
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */
