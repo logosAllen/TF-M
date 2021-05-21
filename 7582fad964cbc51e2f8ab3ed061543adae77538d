@@ -16,6 +16,24 @@
       "message": "I\u0027d suggest to use the nrfx APIs and symbols for this, i.e.:\n    uint32_t reset_reason;\n#if NRF_POWER_HAS_RESETREAS\n    reset_reason \u003d nrf_power_resetreas_get(NRF_POWER_NS);\n#else\n    reset_reason \u003d nrf_reset_resetreas_get(NRF_RESET_NS);\n#endif",
       "revId": "7582fad964cbc51e2f8ab3ed061543adae77538d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d75f04f_495bc890",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-05-21T15:07:46Z",
+      "side": 1,
+      "message": "That does look a lot better - thanks!",
+      "parentUuid": "d3d39cfd_353f7034",
+      "revId": "7582fad964cbc51e2f8ab3ed061543adae77538d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
