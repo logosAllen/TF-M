@@ -103,14 +103,16 @@ struct partition_t *load_a_partition_assuredly(void)
 }
 
 void load_services_assuredly(struct partition_t *p_partition,
-                             struct service_t **list_head)
+                             struct service_t **conn_services_head,
+                             struct service_t **stateless_services,
+                             uint32_t stateless_servnum)
 {
-    uint32_t i, j;
+    uint32_t i, servflags, hindex;
     struct service_t *services;
     const struct partition_load_info_t *p_cmninf;
     struct service_load_info_t *p_serv_ldinf;
 
-    if (p_partition == NULL) {
+    if (p_partition == NULL || stateless_servnum != STATIC_HANDLE_NUM_LIMIT) {
         tfm_core_panic();
     }
 
@@ -122,30 +124,32 @@ void load_services_assuredly(struct partition_t *p_partition,
 
     for (i = 0; i < p_cmninf->nservices; i++) {
         p_partition->signals_allowed |= p_serv_ldinf[i].signal;
-        services[i].service_db = &p_serv_ldinf[i];
+        services[i].p_ldinf = &p_serv_ldinf[i];
         services[i].partition = p_partition;
 
-        /* Populate the p_service of stateless_service_ref[] */
-        if (SERVICE_IS_STATELESS(p_serv_ldinf[i].flags)) {
-            for (j = 0; j < STATIC_HANDLE_NUM_LIMIT; j++) {
-                if (stateless_service_ref[j].sid == p_serv_ldinf[i].sid) {
-                    stateless_service_ref[j].p_service = &services[i];
-                    break;
-                }
-            }
-            /* Stateless service not found in tracking table */
-            if (j >= STATIC_HANDLE_NUM_LIMIT) {
-                tfm_core_panic();
-            }
-        }
         BI_LIST_INIT_NODE(&services[i].handle_list);
         BI_LIST_INIT_NODE(&services[i].list);
 
-        if (list_head) {
-            if (*list_head) {
-                BI_LIST_INSERT_AFTER(&(*list_head)->list, &services[i].list);
+        /* Populate the p_service of stateless_servrefs[] */
+        servflags = p_serv_ldinf[i].flags;
+        if (SERVICE_IS_STATELESS(servflags)) {
+            hindex = SERVICE_GET_STATELESS_HINDEX(servflags);
+            if (hindex < stateless_servnum &&
+                stateless_services[hindex] == NULL) {
+                stateless_services[hindex] = &services[i];
             } else {
-                *list_head = &services[i];
+                tfm_core_panic();
+            }
+            /* Skip chaining stateless services as they won't be looked-up. */
+            continue;
+        }
+
+        if (conn_services_head) {
+            if (*conn_services_head) {
+                BI_LIST_INSERT_AFTER(&(*conn_services_head)->list,
+                                     &services[i].list);
+            } else {
+                *conn_services_head = &services[i];
             }
         }
     }

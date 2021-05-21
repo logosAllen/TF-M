@@ -31,7 +31,7 @@ struct service_t g_services[] =
     /******** {{partition.manifest.name}} ********/
             {% for service in partition.manifest.services %}
     {{'{'}}
-        .service_db = NULL,
+        .p_ldinf = NULL,
         .partition = NULL,
         .handle_list = {0},
         .list = {0},
@@ -44,19 +44,6 @@ struct service_t g_services[] =
 
     {% endif %}
 {% endfor %}
-};
-
-/* p_service field of tracking table will be populated in spm_init() */
-struct stateless_service_tracking_t stateless_service_ref[] = {
-    {% for service in stateless_services %}
-    {{'{'}}
-            {% if service is not none %}
-        .sid = {{service.sid}},
-            {% else %}
-        .sid = 0,
-            {% endif %}
-    {{'}'}},
-    {% endfor %}
 };
 
 #endif /* __TFM_SERVICE_LIST_INC__ */
