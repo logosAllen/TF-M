@@ -100,7 +100,6 @@ target_link_libraries(tfm_spm
 target_compile_definitions(tfm_spm
     PRIVATE
         $<$<CONFIG:Debug>:TFM_CORE_DEBUG>
-        $<$<AND:$<BOOL:${BL2}>,$<BOOL:${MCUBOOT_MEASURED_BOOT}>>:BOOT_DATA_AVAILABLE>
         $<$<BOOL:${TFM_EXCEPTION_INFO_DUMP}>:TFM_EXCEPTION_INFO_DUMP>
 )
 
@@ -138,6 +137,12 @@ target_include_directories(tfm_arch
 target_include_directories(tfm_boot_status
     INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+)
+
+target_compile_definitions(tfm_boot_status
+    INTERFACE
+        $<$<AND:$<BOOL:${BL2}>,$<BOOL:${MCUBOOT_MEASURED_BOOT}>>:BOOT_DATA_AVAILABLE>
+        $<$<BOOL:${BOOT_DATA_SINGLE_ENTRY_READ}>:BOOT_DATA_SINGLE_ENTRY_READ>
 )
 
 ############################ TFM utilities #####################################

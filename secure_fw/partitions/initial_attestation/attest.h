@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -43,13 +43,14 @@ enum psa_attest_err_t {
     PSA_ATTEST_ERR_FORCE_INT_SIZE = INT_MAX
 };
 
+#ifndef BOOT_DATA_SINGLE_ENTRY_READ
 /*!
  * \brief Copy the boot data (coming from boot loader) from shared memory area
  *        to service memory area
  *
  * \param[in]   major_type  Major type of TLV entries to copy
  * \param[out]  ptr         Pointer to the buffer to store the boot data
- * \parma[in]   len         Size of the buffer to store the boot data
+ * \param[in]   len         Size of the buffer to store the boot data
  *
  * \return Returns error code as specified in \ref psa_attest_err_t
  */
@@ -57,6 +58,7 @@ enum psa_attest_err_t
 attest_get_boot_data(uint8_t major_type,
                      struct tfm_boot_data *boot_data,
                      uint32_t len);
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */
 
 /*!
  * \brief Get the ID of the caller thread.
