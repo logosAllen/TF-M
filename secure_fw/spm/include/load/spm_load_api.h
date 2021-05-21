@@ -49,6 +49,8 @@ struct partition_t *load_a_partition_assuredly(void);
  * return.
  */
 void load_services_assuredly(struct partition_t *p_partition,
-                             struct service_t **list_head);
+                             struct service_t **connection_services_listhead,
+                             struct service_t **stateless_service_reftbl,
+                             size_t stateless_service_reftbl_size);
 
 #endif /* __SPM_LOAD_API_H__ */
