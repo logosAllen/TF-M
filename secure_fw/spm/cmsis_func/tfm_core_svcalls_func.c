@@ -90,9 +90,18 @@ uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t *psp, uint32_t exc_return)
     case TFM_SVC_DISABLE_IRQ:
         tfm_spm_disable_irq_handler(svc_args);
         break;
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+    case TFM_SVC_GET_BOOT_ENTRY_TYPE:
+        tfm_core_get_boot_entry_type_handler(svc_args);
+        break;
+    case TFM_SVC_GET_BOOT_ENTRY_DATA:
+        tfm_core_get_boot_entry_data_handler(svc_args);
+        break;
+#else /* BOOT_DATA_SINGLE_ENTRY_READ */
     case TFM_SVC_GET_BOOT_DATA:
         tfm_core_get_boot_data_handler(svc_args);
         break;
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */
 #if (TFM_SPM_LOG_LEVEL > TFM_SPM_LOG_LEVEL_SILENCE)
     case TFM_SVC_OUTPUT_UNPRIV_STRING:
         svc_args[0] = tfm_hal_output_spm_log((const char *)svc_args[0],

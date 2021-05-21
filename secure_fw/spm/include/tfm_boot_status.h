@@ -211,6 +211,26 @@ struct tfm_boot_data {
     uint8_t data[];
 };
 
+/**
+ * \struct tfm_boot_tlv_entry_data
+ *
+ * \brief Store the data of a single TLV entry
+ */
+struct tfm_boot_tlv_entry_data {
+    struct shared_data_tlv_entry entry;
+    uint8_t data[];
+};
+
+/**
+ * \struct tfm_boot_tlv_type_list
+ *
+ * \brief A list of TLV types with the same tlv_major
+ */
+struct tfm_boot_tlv_type_list {
+    uint16_t nr;
+    uint16_t type_list[];
+};
+
 #define SHARED_DATA_ENTRY_HEADER_SIZE sizeof(struct shared_data_tlv_entry)
 #define SHARED_DATA_ENTRY_SIZE(size) (size + SHARED_DATA_ENTRY_HEADER_SIZE)
 
