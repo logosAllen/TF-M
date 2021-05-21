@@ -158,7 +158,17 @@ uint32_t pal_nvmem_get_addr(void)
     static bool psa_scratch_initialized = false;
     static __ALIGN(4) uint8_t __psa_scratch[PSA_TEST_SCRATCH_AREA_SIZE];
 
-    if (!psa_scratch_initialized && (nrfx_reset_reason_get() == 0)){
+    /* The POWER/RESET peripherals are defined as non-secure, so
+     * the secure domain must access the non-secure address
+     */
+    #ifdef NRF5340_XXAA_APPLICATION
+    uint32_t reset_reason = NRF_RESET_NS->RESETREAS;
+    #endif
+    #ifdef NRF9160_XXAA
+    uint32_t reset_reason = NRF_POWER_NS->RESETREAS;
+    #endif
+
+    if (!psa_scratch_initialized && (reset_reason == 0)){
         /* PSA API tests expect this area to be initialized to all 0xFFs after a
          * power-on reset.
          */
