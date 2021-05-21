@@ -39,8 +39,13 @@
 #define TFM_SVC_PSA_IRQ_DISABLE         (0x12)
 /* TF-M specific, starts from 0x40 */
 #define TFM_SVC_SPM_REQUEST             (0x40)
-#define TFM_SVC_GET_BOOT_DATA           (0x41)
-#define TFM_SVC_SPM_INIT                (0x42)
+#define TFM_SVC_SPM_INIT                (0x41)
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+#define TFM_SVC_GET_BOOT_ENTRY_TYPE     (0x42)
+#define TFM_SVC_GET_BOOT_ENTRY_DATA     (0x43)
+#else
+#define TFM_SVC_GET_BOOT_DATA           (0x44)
+#endif
 #define TFM_SVC_THREAD_NUMBER_END       (0x7F)
 #if (TFM_SPM_LOG_LEVEL > TFM_SPM_LOG_LEVEL_SILENCE)
 #define TFM_SVC_OUTPUT_UNPRIV_STRING    (TFM_SVC_THREAD_NUMBER_END)
