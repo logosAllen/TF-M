@@ -12,7 +12,7 @@
 
 {% for partition in partitions %}
 #ifdef {{partition.attr.conditional}}
-#include "{{partition.header_file}}"
+#include "{{partition.manifest_out_file}}"
 #endif /* {{partition.attr.conditional}} */
 
 {% endfor %}
