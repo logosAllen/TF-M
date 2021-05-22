@@ -36,7 +36,7 @@
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
 
-extern struct spm_partition_db_t g_spm_partition_db;
+static struct partition_t *all_partitions;
 static struct service_t *connection_services_listhead;
 struct service_t *statless_services_reftbl[STATIC_HANDLE_NUM_LIMIT];
 
@@ -260,30 +260,6 @@ struct tfm_msg_body_t *tfm_spm_get_msg_by_signal(struct partition_t *partition,
 }
 
 /**
- * \brief Returns the index of the partition with the given partition ID.
- *
- * \param[in] partition_id     Partition id
- *
- * \return the partition idx if partition_id is valid,
- *         \ref SPM_INVALID_PARTITION_IDX othervise
- */
-static uint32_t get_partition_idx(uint32_t partition_id)
-{
-    uint32_t i;
-
-    if (partition_id == INVALID_PARTITION_ID) {
-        return SPM_INVALID_PARTITION_IDX;
-    }
-
-    for (i = 0; i < g_spm_partition_db.partition_count; ++i) {
-        if (g_spm_partition_db.partitions[i].p_ldinf->pid == partition_id) {
-            return i;
-        }
-    }
-    return SPM_INVALID_PARTITION_IDX;
-}
-
-/**
  * \brief Get the flags associated with a partition
  *
  * \param[in] partition_idx     Partition index
@@ -294,7 +270,7 @@ static uint32_t get_partition_idx(uint32_t partition_id)
  */
 static uint32_t tfm_spm_partition_get_flags(uint32_t partition_idx)
 {
-    return g_spm_partition_db.partitions[partition_idx].p_ldinf->flags;
+    return all_partitions[partition_idx].p_ldinf->flags;
 }
 
 #if TFM_LVL != 1
@@ -347,10 +323,7 @@ struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
     struct service_t *p_serv = connection_services_listhead;
 
     while (p_serv && p_serv->p_ldinf->sid != sid) {
-        p_serv = TO_CONTAINER(BI_LIST_NEXT_NODE(&p_serv->list),
-                              struct service_t, list);
-        if (p_serv == connection_services_listhead)
-            return NULL;
+        p_serv = p_serv->next;
     }
 
     return p_serv;
@@ -367,12 +340,13 @@ struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
  */
 static struct partition_t *tfm_spm_get_partition_by_id(int32_t partition_id)
 {
-    uint32_t idx = get_partition_idx(partition_id);
-
-    if (idx != SPM_INVALID_PARTITION_IDX) {
-        return &(g_spm_partition_db.partitions[idx]);
+    struct partition_t *p_part = all_partitions;
+    
+    while (p_part && p_part->p_ldinf->pid != partition_id) {
+        p_part = p_part->next;
     }
-    return NULL;
+
+    return p_part;
 }
 
 struct partition_t *tfm_spm_get_running_partition(void)
@@ -659,7 +633,7 @@ uint32_t tfm_spm_init(void)
                   TFM_CONN_HANDLE_MAX_NUM);
 
     while (1) {
-        partition = load_a_partition_assuredly();
+        partition = load_a_partition_assuredly(&all_partitions);
         if (partition == NULL) {
             break;
         }

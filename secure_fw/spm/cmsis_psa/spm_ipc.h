@@ -82,7 +82,7 @@ struct tfm_msg_body_t {
  * Holds the fields that define a partition for SPM. The fields are further
  * divided to structures, to keep the related fields close to each other.
  */
-struct partition_t {
+struct __attribute__((aligned(4))) partition_t {
     const struct partition_load_info_t *p_ldinf;
     void *p_platform;
     void *p_interrupts;
@@ -93,19 +93,15 @@ struct partition_t {
     uint32_t signals_allowed;
     uint32_t signals_waiting;
     uint32_t signals_asserted;
-};
-
-struct spm_partition_db_t {
-    uint32_t partition_count;
-    struct partition_t *partitions;
+    struct partition_t *next;
 };
 
 /* RoT Service data */
-struct service_t {
+struct __attribute__((aligned(4))) service_t {
     const struct service_load_info_t *p_ldinf;     /* Service load info      */
     struct partition_t *partition;                 /* Owner of the service   */
     struct bi_list_node_t handle_list;             /* Service handle list    */
-    struct bi_list_node_t list;                    /* For list operation     */
+    struct service_t *next;                        /* For list operation     */
 };
 
 /* RoT connection handle list */
