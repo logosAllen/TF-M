@@ -16,54 +16,58 @@
 #include "load/service_defs.h"
 #include "psa/client.h"
 
-#include "secure_fw/partitions/tfm_service_list.inc"
 #include "tfm_spm_db_ipc.inc"
 
 /* Partition static data region */
 REGION_DECLARE(Image$$, TFM_SP_STATIC_LIST, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_SP_STATIC_LIST, $$RO$$Limit);
 
+/* Partition and service runtime pool region */
+REGION_DECLARE(Image$$, ER_PART_RT_POOL, $$ZI$$Base);
+REGION_DECLARE(Image$$, ER_PART_RT_POOL, $$ZI$$Limit);
+REGION_DECLARE(Image$$, ER_SERV_RT_POOL, $$ZI$$Base);
+REGION_DECLARE(Image$$, ER_SERV_RT_POOL, $$ZI$$Limit);
+
 static uintptr_t ldinf_sa = PART_REGION_ADDR(TFM_SP_STATIC_LIST, $$RO$$Base);
 static uintptr_t ldinf_ea = PART_REGION_ADDR(TFM_SP_STATIC_LIST, $$RO$$Limit);
+static uintptr_t part_pool_sa = PART_REGION_ADDR(ER_PART_RT_POOL, $$ZI$$Base);
+static uintptr_t part_pool_ea = PART_REGION_ADDR(ER_PART_RT_POOL, $$ZI$$Limit);
+static uintptr_t serv_pool_sa = PART_REGION_ADDR(ER_SERV_RT_POOL, $$ZI$$Base);
+static uintptr_t serv_pool_ea = PART_REGION_ADDR(ER_SERV_RT_POOL, $$ZI$$Limit);
 
 /* Allocate runtime space for partition from the pool. Static allocation. */
 static struct partition_t *tfm_allocate_partition_assuredly(void)
 {
-    static uint32_t partition_pool_pos = 0;
-    struct partition_t *p_partition_allocated = NULL;
+    struct partition_t *p_part_allocated = (struct partition_t *)part_pool_sa;
 
-    if (partition_pool_pos >= g_spm_partition_db.partition_count) {
+    part_pool_sa += sizeof(struct partition_t);
+    /* Pool space runs out */
+    if (part_pool_sa > part_pool_ea) {
         tfm_core_panic();
     }
 
-    p_partition_allocated = &g_spm_partition_db.partitions[partition_pool_pos];
-    partition_pool_pos++;
-
-    return p_partition_allocated;
+    return p_part_allocated;
 }
 
 /* Allocate runtime space for service from the pool. Static allocation. */
 static struct service_t *tfm_allocate_service_assuredly(uint32_t service_count)
 {
-    static uint32_t service_pool_pos = 0;
-    struct service_t *p_service_allocated = NULL;
-    uint32_t num_of_services = sizeof(g_services) / sizeof(struct service_t);
+    struct service_t *p_serv_allocated = (struct service_t *)serv_pool_sa;
 
     if (service_count == 0) {
         return NULL;
-    } else if ((service_count > num_of_services) ||
-               (service_pool_pos >= num_of_services) ||
-               (service_pool_pos + service_count > num_of_services)) {
+    }
+
+    serv_pool_sa += service_count * sizeof(struct service_t);
+    /* Pool space runs out */
+    if (serv_pool_sa > serv_pool_ea) {
         tfm_core_panic();
     }
 
-    p_service_allocated = &g_services[service_pool_pos];
-    service_pool_pos += service_count;
-
-    return p_service_allocated;
+    return p_serv_allocated;
 }
 
-struct partition_t *load_a_partition_assuredly(void)
+struct partition_t *load_a_partition_assuredly(struct partition_t **head)
 {
     struct partition_load_info_t *p_ptldinf;
     struct partition_t           *partition;
@@ -100,6 +104,12 @@ struct partition_t *load_a_partition_assuredly(void)
 
     ldinf_sa += LOAD_INFSZ_BYTES(p_ptldinf);
 
+    if (head) {
+        UNI_LIST_INSERT_AFTER(*head, partition);
+    } else {
+        tfm_core_panic();
+    }
+
     return partition;
 }
 
@@ -129,9 +139,9 @@ void load_services_assuredly(struct partition_t *p_partition,
         p_partition->signals_allowed |= p_servldinf[i].signal;
         services[i].p_ldinf = &p_servldinf[i];
         services[i].partition = p_partition;
+        services[i].next = NULL;
 
         BI_LIST_INIT_NODE(&services[i].handle_list);
-        BI_LIST_INIT_NODE(&services[i].list);
 
         /* Populate the stateless service reference table */
         serv_ldflags = p_servldinf[i].flags;
@@ -155,11 +165,10 @@ void load_services_assuredly(struct partition_t *p_partition,
             continue;
         }
 
-        if (*connection_services_listhead) {
-            BI_LIST_INSERT_AFTER(&(*connection_services_listhead)->list,
-                                 &services[i].list);
+        if (connection_services_listhead) {
+            UNI_LIST_INSERT_AFTER(*connection_services_listhead, &services[i]);
         } else {
-            *connection_services_listhead = &services[i];
+            tfm_core_panic();
         }
     }
 }

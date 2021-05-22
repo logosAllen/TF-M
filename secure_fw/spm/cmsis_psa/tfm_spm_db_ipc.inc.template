@@ -37,31 +37,4 @@
 
 {% endfor %}
 
-/**************************************************************************/
-/** The partition list for the DB */
-/**************************************************************************/
-static struct partition_t partition_list [] =
-{
-    {{'{0}'}}, /* placeholder for Non-secure internal partition */
-
-{% for partition in partitions %}
-    /* -----------------------------------------------------------------------*/
-    /* - Partition DB record for {{partition.manifest.name}} */
-    /* -----------------------------------------------------------------------*/
-    {% if partition.attr.conditional %}
-#ifdef {{partition.attr.conditional}}
-    {% endif %}
-    {{'{0}'}},
-    {% if partition.attr.conditional %}
-#endif /* {{partition.attr.conditional}} */
-    {% endif %}
-
-{% endfor %}
-};
-
-struct spm_partition_db_t g_spm_partition_db = {
-    .partition_count = ARRAY_SIZE(partition_list),
-    .partitions = partition_list,
-};
-
 #endif /* __TFM_SPM_DB_IPC_INC__ */

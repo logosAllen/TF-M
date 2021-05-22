@@ -40,7 +40,7 @@
  * return a valid pointer if succeed. Other errors simply panic
  * the system and never return.
  */
-struct partition_t *load_a_partition_assuredly(void);
+struct partition_t *load_a_partition_assuredly(struct partition_t **head);
 
 /*
  * Allocated numbers of service objects based on given partition.
