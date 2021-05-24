@@ -50,6 +50,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "950bf4a5_462551ea",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-05-24T07:13:48Z",
+      "side": 1,
+      "message": "Although it can fix the defect(https://jira.arm.com/browse/IOTPSW-4073) quickly, I think it isn\u0027t meets the multi-platform design requirement. Since the musca-b1 doesn\u0027t have the MMIO component, the project shall skip or ban the related partition initialization when we build it. The fix may need to be realized in the build configure I think.",
+      "revId": "b642d3dff0d1a599c038309bddc27ebd1e152a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9266035_f831333a",
         "filename": "secure_fw/spm/cmsis_psa/static_load.c",
         "patchSetId": 2
