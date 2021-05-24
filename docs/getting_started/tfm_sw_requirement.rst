@@ -1,17 +1,6 @@
-#####################
-Software requirements
-#####################
-
-.. |KEIL_VERSION| replace:: v5.25.2
-.. |DEV_STUDIO_VERSION| replace:: 2019.1
-
-A quick reference table is included in the
-:ref:`docs/getting_started/tfm_sw_requirement:Tool & Dependency overview` section
-of this document.
-
-****************************
-Supported build environments
-****************************
+####################################
+Select and set up build environments
+####################################
 
 TF-M officially supports a limited set of build environments and setups. In
 this context, official support means that the environments listed below
@@ -23,316 +12,335 @@ possible.
 
 The following environments are supported:
 
-    - Ubuntu 18.04 x64
-    - Windows 10 x64
+.. tabs::
 
-***********
-C compilers
-***********
+    .. group-tab:: Linux
+
+        1. version supported:
+
+           Ubuntu 18.04 x64+
+
+        2. install dependencies:
+
+        .. code-block:: bash
+
+            sudo apt-get install -y git curl wget build-essential libssl-dev python3 \
+            python3-pip cmake make
+
+        3. verify cmake version:
+
+        .. code-block:: bash
+
+            cmake --version
+
+        .. note::
+
+            Please download cmake 3.15 or later version from https://cmake.org/download/.
+
+        4. add CMake path into environment:
+
+        .. code-block:: bash
+
+            export PATH=<CMake path>/bin:$PATH
+
+    .. group-tab:: Windows
+
+        1. version supported:
+
+           Windows 10 x64
+
+        2. install dependecies:
+
+        - Git client latest version (https://git-scm.com/download/win)
+        - CMake (`native Windows version <https://cmake.org/download/>`__)
+        - GNU make (http://gnuwin32.sourceforge.net/packages/make.htm)
+        - Python3 `(native Windows version) <https://www.python.org/downloads/>`__ and
+          the pip package manager (from Python 3.4 it's included)
+
+        3. add CMake path into environment:
+
+        .. code-block:: bash
+
+            set PATH=<CMake_Path>\bin;$PATH
+
+###########################
+Install python dependencies
+###########################
+
+Clone the TF-M source code, and then install the TF-M's additional Python
+dependencies.
+
+.. tabs::
+
+    .. group-tab:: Linux
+
+        1. get the TF-M source code:
+
+        .. code-block:: bash
+
+            cd <base folder>
+            git clone https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git
+
+        2. TF-M's ``tools/requirements.txt`` file declares additional Python
+           dependencies. Install them with ``pip3``:
+
+        .. code-block:: bash
+
+            pip3 install --upgrade pip
+            cd trusted-firmware-m
+            pip3 install -r tools/requirements.txt
+
+    .. group-tab:: Windows
+
+        1. get the TF-M source code:
+
+        .. code-block:: bash
+
+            cd <base folder>
+            git clone https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git
+
+        2. TF-M's ``tools/requirements.txt`` file declares additional Python
+           dependencies. Install them with ``pip3``:
+
+        .. code-block:: bash
+
+            cd trusted-firmware-m
+            pip3 install -r tools\requirements.txt
+
+###################
+Install a toolchain
+###################
 
 To compile TF-M code, at least one of the supported compiler toolchains have to
 be available in the build environment. The currently supported compiler
 versions are:
 
     - Arm Compiler v6.10.1+
+
+      .. tabs::
+
+          .. group-tab:: Linux
+
+              - Download the standalone packages from `here <https://developer.arm.com/products/software-development-tools/compilers/arm-compiler/downloads/version-6>`__.
+              - Add Arm Compiler into environment:
+
+                .. code-block:: bash
+
+                    export PATH=<ARM_CLANG_PATH>/sw/ARMCompiler6.10.1/bin:$PATH
+                    export ARM_PRODUCT_PATH=<ARM_CLANG_PATH>/sw/mappings
+
+          .. group-tab:: Windows
+
+              - Download the standalone packages from `here <https://developer.arm.com/products/software-development-tools/compilers/arm-compiler/downloads/version-6>`__.
+              - Add Arm Compiler into environment:
+
+                .. code-block:: bash
+
+                    set PATH=<ARM_CLANG_PATH>\sw\ARMCompiler6.10.1\bin;$PATH
+                    set ARM_PRODUCT_PATH=<ARM_CLANG_PATH>\sw\mappings
+
     - GNU Arm compiler v7.3.1+
+
+      .. tabs::
+
+          .. group-tab:: Linux
+
+              - Download the GNU Arm compiler from `here <https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads>`__.
+              - Add GNU Arm into environment:
+
+                .. code-block:: bash
+
+                    export PATH=<GNU_ARM_PATH>/bin:$PATH
+
+          .. group-tab:: Windows
+
+              - Download the GNU Arm compiler from `here <https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads>`__.
+              - Add GNU Arm into environment:
+
+                .. code-block:: bash
+
+                    export PATH=<GNU_ARM_PATH>\bin;$PATH
+
     - IAR Arm compiler v8.42.x, v8.50.x
 
-.. Note::
-    - The Arm compilers above are provided via Keil uVision |KEIL_VERSION|
-      or greater and Arm Development Studio
-      |DEV_STUDIO_VERSION| or greater, or they can be downloaded as standalone
-      packages from
-      `here <https://developer.arm.com/products/software-development-tools/compilers/arm-compiler/downloads/version-6>`__.
-
-    - The GNU Arm compiler can be downloaded from
-      `here <https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads>`__.
-      On the page select *GNU Arm Embedded Toolchain: 7-2018-q2-update* or an
-      above version.
-
-    - GNU Arm compiler version *10-2020-q4-major* has an issue in CMSE support.
-      The bug is reported in `here <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=99157>`__.
-      Select other GNU Arm compiler versions instead.
-
-    - The IAR Arm compilers above are provided via IAR Embedded Workbench (Windows) or
-      IAR build tools for linux.
-      For information, see
-      `here <https://www.iar.com/iar-embedded-workbench/#!?architecture=Arm>`__ or
-      `here <https://www.iar.com/iar-embedded-workbench/build-tools-for-linux/>`__.
-
-*****
-CMake
-*****
-
-The build-system is CMake based and supports the version 3.15 or higher.
+      .. tabs::
 
-    - Please use the latest build version available.
-    - Recent versions of CMake can be downloaded from
-      https://cmake.org/download/, and older releases are available from
-      https://cmake.org/files.
+          .. group-tab:: Linux
 
-CMake handles all external dependencies, but if you wish to alter this
-behaviour, see :ref:`docs/technical_references/instructions/tfm_build_instruction:Manual
-dependency management`
+              - Download IAR build tools from `here <https://www.iar.com/iar-embedded-workbench/build-tools-for-linux/>`__.
+              - Add IAR Arm compiler into environment:
 
-********
-GNU make
-********
+                .. code-block:: bash
 
-TF-M project builds using the "Unix Makefiles" generator of CMake
-and thus GNU make is needed for the build.
+                    export PATH=<IAR_COMPILER_PATH>/bin:$PATH
 
-    - On Linux please use the version available in your distribution.
-    - On Windows, GNU make v3.81 or higher shall work fine.
+          .. group-tab:: Windows
 
-CMake generators other than "Unix Makefiles" may work too, but are not
-officially supported. You may have a good luck with Ninja.
+              - Download IAR build tools from `here <https://www.iar.com/iar-embedded-workbench/#!?architecture=Arm>`__.
+              - Add IAR Arm compiler into environment:
 
-********************************************
-Tools for configuring and programming boards
-********************************************
+                .. code-block:: bash
 
-Please follow a board secific documentation for building and programming
-tools.
+                    export PATH=<IAR_COMPILER_PATH>\bin;$PATH
 
-**************
-Typical setups
-**************
+#############################
+Build AN521 regression sample
+#############################
 
-This section lists steps to set-up TF-M build environment under Linux and Windows.
-Please also check the `Exceptions and special cases`_  chapter for any special
-requirements depending on the tools you are using.
+Here, we take building TF-M for AN521 platform with regression tests using GCC
+as an example:
 
-The build system can generate two documents: The Reference Manual and the
-User Guide. Both documents can be generated in HTML and PDF format.
+.. tabs::
 
-.. Note::
-    Support for document generation in the build environment is not mandatory.
-    Missing document generation tools will not block building the
-    TF-M firmware.
+    .. group-tab:: Linux
 
-Ubuntu
-======
+        .. code-block:: bash
 
-Setup needed tools for Ubuntu
------------------------------
+            cd trusted-firmware-m
+            cmake -S . -B cmake_build -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake -DCMAKE_BUILD_TYPE=Debug -DTEST_S=ON -DTEST_NS=ON
+            cmake --build cmake_build -- install
 
-Tools required to build sources:
+        Alternately using traditional cmake syntax
 
-    - Arm DS |DEV_STUDIO_VERSION| (Arm DS Ultimate Edition)
-      or GNU Arm compiler v7.3.1+
-    - Git tools v2.10.0
-    - CMake (see the `CMake`_ chapter)
-    - GNU Make (see the `GNU make`_ chapter)
-    - `SRecord v1.58 <http://srecord.sourceforge.net/download.html/>`__
-      (for Musca test chip boards)
-    - Python3 and the pip package manager (from Python 3.4 it's included)
-    - Python3 packages as listed in tools/requirements.txt file
+        .. code-block:: bash
 
-Tools required to generate documentation:
+            cd trusted-firmware-m
+            mkdir cmake_build
+            cd cmake_build
+            cmake .. -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake -DTEST_S=ON -DTEST_NS=ON
+            make install
 
-    - Doxygen v1.8.0 or later - for reference manual
-    - Graphviz dot v2.38.0 or later
-    - PlantUML v1.2018.11 or later
-    - Java runtime environment 1.8 or later (for running PlantUML)
-    - LaTeX - for PDF generation only
-    - PdfLaTeX - for PDF generation only
-    - Python3 packages as listed in tools/requirements.txt - for user manual
+    .. group-tab:: Windows
 
-Download and install the required tools:
+        .. code-block:: bash
 
-.. code-block:: bash
+            cd trusted-firmware-m
+            cmake -G"Unix Makefiles" -S . -B cmake_build -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake -DCMAKE_BUILD_TYPE=Debug -DTEST_S=ON -DTEST_NS=ON
+            cmake --build cmake_build -- install
 
-    sudo apt-get update
-    sudo apt-get install -y git curl wget build-essential libssl-dev python3 \
-    python3-pip doxygen graphviz default-jre doxygen-latex
-    mkdir ~/plantuml
-    curl -L http://sourceforge.net/projects/plantuml/files/plantuml.jar/download --output ~/plantuml/plantuml.jar
+        Alternately using traditional cmake syntax
 
-Clone the TF-M Sources
-(see :ref:`docs/technical_references/instructions/tfm_build_instruction:Getting the source-code`),
-then
+        .. code-block:: bash
 
-.. code-block:: bash
+            cd trusted-firmware-m
+            mkdir cmake_build
+            cd cmake_build
+            cmake -G"Unix Makefiles" .. -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake -DTEST_S=ON -DTEST_NS=ON
+            make install
 
-    pip3 install --upgrade pip
-    cd trusted-firmware-m
-    pip3 install -r tools/requirements.txt
+###########################
+Run AN521 regression sample
+###########################
 
-Finally, install C compiler (see `C compilers`_), CMake (see `CMake`_)
-and SRecord as required.
+Run the sample code on SSE-200 Fast-Model, using FVP_MPS2_AEMv8M provided by
+Arm Development Studio.
 
-Setup environment variables for Ubuntu
---------------------------------------
+.. note::
 
-To import CMake in your bash shell console:
+    Arm Development Studio is not essential to develop TF-M, you can skip this
+    section if don't want to try on Arm develop boards.
 
-.. code-block:: bash
+.. tabs::
 
-    export PATH=<CMake path>/bin:$PATH
+    .. group-tab:: Linux
 
-To import Arm Compiler v6.13 in your bash shell console:
+        1. install Arm Development Studio to get the fast-model.
 
-.. code-block:: bash
+           Download Arm Development Studio from `here <https://developer.arm.com/tools-and-software/embedded/arm-development-studio>`__.
 
-    export PATH=<ARM_DS_PATH>/sw/ARMCompiler6.13/bin:$PATH
-    export ARM_TOOL_VARIANT=ult
-    export ARM_PRODUCT_PATH=<ARM_DS_PATH>/sw/mappings
-    export ARMLMD_LICENSE_FILE=<LICENSE_FILE_PATH>
+        2. Add ``bl2.axf`` and ``tfm_s_ns_signed.bin`` to symbol files in Debug
+           Configuration menu.
 
-To import GNU Arm in your bash shell console:
+        .. code-block:: bash
 
-.. code-block:: bash
-
-    export PATH=<bash path>/bin:$PATH
-
-To import IAR Arm compiler in your bash shell console:
-
-.. code-block:: bash
-
-    export PATH=<IAR compiler path>/bin:$PATH
-
-To import PLATUML:
-
-.. code-block:: bash
-
-    export PLANTUML_JAR_PATH=~/plantuml/plantuml.jar
-
-Windows
-=======
-
-Setup needed tools for Windows
-------------------------------
-
-Tools required to build sources:
-
-    - uVision |KEIL_VERSION| or Arm DS |DEV_STUDIO_VERSION| (Arm DS Ultimate Edition)
-      or GNU Arm compiler v7.3.1+
-    - Git client latest version (https://git-scm.com/download/win)
-    - CMake (`native Windows version <https://cmake.org/download/>`__,
-      see the `CMake`_ chapter)
-    - GNU make (http://gnuwin32.sourceforge.net/packages/make.htm)
-    - `SRecord v1.63 <https://sourceforge.net/projects/srecord/>`__ (for Musca test
-      chip boards)
-    - Python3 `(native Windows version) <https://www.python.org/downloads/>`__ and
-      the pip package manager (from Python 3.4 it's included)
-    - Python3 packages as listed in tools/requirements.txt file
-
-Tools required to generate documentation:
-
-    - `Doxygen v1.8.0
-      <https://sourceforge.net/projects/doxygen/files/snapshots/doxygen-1.8-svn/
-      windows/doxygenw20140924_1_8_8.zip/download>`__
-      or later - for reference manual
-    - `Graphviz dot v2.38.0
-      <https://graphviz.gitlab.io/_pages/Download/windows/graphviz-2.38.msi>`__
-      or later
-    - `PlantUML v1.2018.11
-      <http://sourceforge.net/projects/plantuml/files/plantuml.jar/download>`__
-      or later
-    - The Java runtime 1.8 or later (for running PlantUML) is part of the Arm DS
-      installation or can be downloaded from
-      `here <https://www.java.com/en/download/>`__
-    - LaTeX - for PDF generation only
-    - PdfLaTeX - for PDF generation only
-    - `MikTeX <https://miktex.org/download>`__ - for PDF generation only
-    - Python3 packages as listed in tools/requirements.txt - for user manual
-
-Download and install the required tools from above.
-
-Clone the TF-M Sources
-(see :ref:`docs/technical_references/instructions/tfm_build_instruction:Getting the source-code`),
-then
-
-.. code-block:: bash
-
-    cd trusted-firmware-m
-    pip install -r tools\requirements.txt
-
-Finally, install C compiler (see `C compilers`_), CMake (see `CMake`_)
-and SRecord as required.
-
-Setup environment variables for Windows
----------------------------------------
-Set the environment variables, assuming that:
-
-    - CMake, doxygen, dot, and MikTeX binaries are available on the PATH.
-    - Java JVM is used from Arm DS installation.
-    - plantuml.jar is available at c:\\plantuml\\plantuml.jar
-
-To import CMake to your PATH variable:
-
-.. code-block:: bash
-
-    set PATH=<CMake_Path>\bin;$PATH
-
-To import PLATUML:
-
-.. code-block:: bash
-
-    set PLANTUML_JAR_PATH=<plantuml_Path>\plantuml.jar
-
-To set PATH for ARMDS:
-
-.. code-block:: bash
-
-    set PATH=$PATH;<ARM_DS_PATH>\sw\java\bin
-
-There are several configurations depending on a toolset you are using.
-The typical cases are listed below.
-
-Armclang + Arm DS
-
-.. code-block:: bash
-
-    set PATH=<ARM_DS_PATH>\sw\ARMCompiler6.13\bin;$PATH
-    set ARM_PRODUCT_PATH=<ARM_DS_PATH>\sw\mappings
-    set ARM_TOOL_VARIANT=ult
-    set ARMLMD_LICENSE_FILE=<LICENSE_FILE_PATH>
-
-Armclang + Keil MDK Arm
-
-.. code-block:: bash
-
-    set PATH=<uVision path>\ARM\ARMCLANG\bin;$PATH
-
-GNU Arm
-
-.. code-block:: bash
-
-    set PATH=<GNU Arm path>\bin;$PATH
-
-****************************
-Exceptions and special cases
-****************************
-
-ArmClang
-========
-    - Arm compiler specific environment variable may need updating based on
-      specific products and licenses as explained in
-      `product-and-toolkit-configuration <https://developer.arm.com/products/software-development-tools/license-management/resources/product-and-toolkit-configuration>`__.
-
-MikTeX
-======
-    - When building the documentation the first time, MikTeX might prompt for
-      installing missing LaTeX components. Please allow the MikTeX package
-      manager to set-up these.
-
-**************************
+            <DS_PATH>/sw/models/bin/FVP_MPS2_AEMv8M  \
+            --parameter fvp_mps2.platform_type=2 \
+            --parameter cpu0.baseline=0 \
+            --parameter cpu0.INITVTOR_S=0x10000000 \
+            --parameter cpu0.semihosting-enable=0 \
+            --parameter fvp_mps2.DISABLE_GATING=0 \
+            --parameter fvp_mps2.telnetterminal0.start_telnet=1 \
+            --parameter fvp_mps2.telnetterminal1.start_telnet=0 \
+            --parameter fvp_mps2.telnetterminal2.start_telnet=0 \
+            --parameter fvp_mps2.telnetterminal0.quiet=0 \
+            --parameter fvp_mps2.telnetterminal1.quiet=1 \
+            --parameter fvp_mps2.telnetterminal2.quiet=1 \
+            --application cpu0=<build_dir>/bin/bl2.axf \
+            --data cpu0=<build_dir>/bin/tfm_s_ns_signed.bin@0x10080000
+
+    .. group-tab:: Windows
+
+        1. install Arm Development Studio to get the fast-model.
+
+           Download Arm Development Studio from `here <https://developer.arm.com/tools-and-software/embedded/arm-development-studio>`__.
+
+        2. Add ``bl2.axf`` and ``tfm_s_ns_signed.bin`` to symbol files in Debug
+           Configuration menu.
+
+        .. code-block:: bash
+
+            <DS_PATH>\sw\models\bin\FVP_MPS2_AEMv8M  \
+            --parameter fvp_mps2.platform_type=2 \
+            --parameter cpu0.baseline=0 \
+            --parameter cpu0.INITVTOR_S=0x10000000 \
+            --parameter cpu0.semihosting-enable=0 \
+            --parameter fvp_mps2.DISABLE_GATING=0 \
+            --parameter fvp_mps2.telnetterminal0.start_telnet=1 \
+            --parameter fvp_mps2.telnetterminal1.start_telnet=0 \
+            --parameter fvp_mps2.telnetterminal2.start_telnet=0 \
+            --parameter fvp_mps2.telnetterminal0.quiet=0 \
+            --parameter fvp_mps2.telnetterminal1.quiet=1 \
+            --parameter fvp_mps2.telnetterminal2.quiet=1 \
+            --application cpu0=<build_dir>/bin/bl2.axf \
+            --data cpu0=<build_dir>/bin/tfm_s_ns_signed.bin@0x10080000
+
+After completing the procedure you should see the following messages on the
+DAPLink UART (baud 115200 8n1)::
+
+    [INF] Starting bootloader
+    [INF] Image 0: magic=good, copy_done=0xff, image_ok=0xff
+    [INF] Scratch: magic=bad, copy_done=0x5, image_ok=0x9
+    [INF] Boot source: primary slot
+    [INF] Swap type: none
+    [INF] Bootloader chainload address offset: 0x20000
+    [INF] Jumping to the first image slot
+    [Sec Thread] Secure image initializing!
+
+    #### Execute test suites for the protected storage service ####
+    Running Test Suite PS secure interface tests (TFM_PS_TEST_2XXX)...
+    > Executing 'TFM_PS_TEST_2001'
+      Description: 'Create interface'
+      TEST PASSED!
+    > Executing 'TFM_PS_TEST_2002'
+      Description: 'Get handle interface (DEPRECATED)'
+    This test is DEPRECATED and the test execution was SKIPPED
+      TEST PASSED!
+    > Executing 'TFM_PS_TEST_2003'
+      Description: 'Get handle with null handle pointer (DEPRECATED)'
+    This test is DEPRECATED and the test execution was SKIPPED
+      TEST PASSED!
+    > Executing 'TFM_PS_TEST_2004'
+      Description: 'Get attributes interface'
+      TEST PASSED!
+    > Executing 'TFM_PS_TEST_2005'
+      Description: 'Get attributes with null attributes struct pointer'
+    ....
+
+##########################
 Tool & Dependency overview
-**************************
+##########################
 
 To build the TF-M firmware the following tools are needed:
 
 .. csv-table:: Tool dependencies
    :header: "Name", "Version", "Component"
 
-   "C compiler",See `C compilers`_,"Firmware"
-   "CMake",See `CMake`_,
-   "GNU Make",See `GNU make`_,
-   "tf-m-tests",`CMake`_ handles it,
-   "mbed-crypto",`CMake`_ handles it,
-   "MCUboot",`CMake`_ handles it,
+   "C compiler",,"Firmware"
+   "CMake",,
+   "GNU Make",,
+   "tf-m-tests",CMake handles it,
+   "mbed-crypto",CMake handles it,
+   "MCUboot",CMake handles it,
    "Python",3.x,"Firmware, User Guide"
    "yaml",,"Firmware"
    "pyasn1",,"Firmware"
@@ -434,6 +442,17 @@ Dependency chain:
     }
 
    @enduml
+
+##########
+Next steps
+##########
+
+Here are some next steps for exploring TF-M:
+
+    - Detailed :doc:`Build instructions </docs/technical_references/instructions/tfm_build_instruction>`.
+    - :doc:`IAR Build instructions </docs/technical_references/instructions/tfm_build_instruction_iar>`.
+    - Try other :doc:`Samples and Demos </docs/technical_references/instructions/tfm_run_instruction>`.
+    - :doc:`Documentation generation </docs/technical_references/instructions/documentation_generation>`.
 
 --------------
 
