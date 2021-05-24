@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5790cc19_2c94507b",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-24T09:03:54Z",
+      "side": 1,
+      "message": "Add file.close() at a proper position.",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "08086faacad837a143a0129a6c565910d4ef56bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff72dd27_987ac9bc",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-24T09:03:54Z",
+      "side": 1,
+      "message": "Reverse the order of these two lines: get \u0027filename_base\u0027 -\u003e get \u0027outfile_name\u0027 by \u0027filename_base\u0027.\n\nSuggest changing the outfile_name to another name to represent it is for psa manifest header files/partition service signals, like what you did here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10093/3/tools/tfm_parse_manifest_list.py#165",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 54
+      },
+      "revId": "08086faacad837a143a0129a6c565910d4ef56bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
