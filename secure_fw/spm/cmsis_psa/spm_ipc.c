@@ -15,7 +15,6 @@
 #include "tfm_wait.h"
 #include "internal_errors.h"
 #include "tfm_spm_hal.h"
-#include "tfm_irq_list.h"
 #include "tfm_api.h"
 #include "tfm_secure_api.h"
 #include "tfm_memory_utils.h"
@@ -649,6 +648,7 @@ uint32_t tfm_spm_init(void)
     const struct platform_data_t *platform_data_p;
     const struct partition_load_info_t *p_cmninf;
     struct asset_desc_t *p_asset_load;
+    struct irq_load_info_t *p_irq_info;
 #ifdef TFM_FIH_PROFILE_ON
     fih_int fih_rc = FIH_FAILURE;
 #endif
@@ -714,18 +714,29 @@ uint32_t tfm_spm_init(void)
         /* TODO: This can be optimized by generating the assigned signal
          *       in code generation time.
          */
-        for (j = 0; j < tfm_core_irq_signals_count; ++j) {
-            if (tfm_core_irq_signals[j].partition_id == p_cmninf->pid) {
-                partition->signals_allowed |=
-                                        tfm_core_irq_signals[j].signal_value;
-                if ((p_cmninf->psa_ff_ver & PARTITION_INFO_VERSION_MASK)
-                    == 0x0100) {
-                    tfm_spm_hal_enable_irq(tfm_core_irq_signals[j].irq_line);
-                } else if ((p_cmninf->psa_ff_ver & PARTITION_INFO_VERSION_MASK)
-                           == 0x0101) {
-                    tfm_spm_hal_disable_irq(tfm_core_irq_signals[j].irq_line);
-                }
+        p_irq_info = (struct irq_load_info_t *)LOAD_INFO_IRQ(p_cmninf);
+        for (j = 0; j < p_cmninf->nirqs; ++j) {
+            partition->signals_allowed |= p_irq_info[j].signal;
+
+            if (tfm_spm_hal_set_secure_irq_priority(p_irq_info[j].source,
+                                                    p_irq_info[j].priority)
+                                                      != TFM_PLAT_ERR_SUCCESS) {
+                tfm_core_panic();
             }
+            if (tfm_spm_hal_set_irq_target_state(p_irq_info[j].source,
+                                                 TFM_IRQ_TARGET_STATE_SECURE)
+                                                      != TFM_PLAT_ERR_SUCCESS) {
+                tfm_core_panic();
+            }
+
+            if ((p_cmninf->psa_ff_ver & PARTITION_INFO_VERSION_MASK)
+                == 0x0100) {
+                tfm_spm_hal_enable_irq(p_irq_info[j].source);
+            } else if ((p_cmninf->psa_ff_ver & PARTITION_INFO_VERSION_MASK)
+                        == 0x0101) {
+                tfm_spm_hal_disable_irq(p_irq_info[j].source);
+            }
+            p_irq_info ++;
         }
 
         tfm_event_init(&partition->event);
@@ -922,22 +933,25 @@ void tfm_set_irq_signal(uint32_t partition_id, psa_signal_t signal,
     __enable_irq();
 }
 
-int32_t get_irq_line_for_signal(int32_t partition_id, psa_signal_t signal)
+struct irq_load_info_t *get_irq_info_for_signal(
+                                    const struct partition_load_info_t *p_ldinf,
+                                    psa_signal_t signal)
 {
     size_t i;
+    struct irq_load_info_t *irq_info;
 
     if (!IS_ONLY_ONE_BIT_IN_UINT32(signal)) {
-        return -1;
+        return NULL;
     }
 
-    for (i = 0; i < tfm_core_irq_signals_count; ++i) {
-        if (tfm_core_irq_signals[i].partition_id == partition_id &&
-            tfm_core_irq_signals[i].signal_value == signal) {
-            return tfm_core_irq_signals[i].irq_line;
+    irq_info = (struct irq_load_info_t *)LOAD_INFO_IRQ(p_ldinf);
+    for (i = 0; i < p_ldinf->nirqs; i++) {
+        if (irq_info[i].signal == signal) {
+            return &irq_info[i];
         }
     }
 
-    return SPM_ERROR_GENERIC;
+    return NULL;
 }
 
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
