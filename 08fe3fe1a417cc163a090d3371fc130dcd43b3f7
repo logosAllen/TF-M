@@ -33,6 +33,24 @@
       "message": "Thanks a lot for fix!\nCould you please check another fix of the same issue: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10079?\nIt looks like that patch fixes more typos. Shall we merge that patch instead?",
       "revId": "08fe3fe1a417cc163a090d3371fc130dcd43b3f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646cbe0a_0efa6be8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-24T02:37:39Z",
+      "side": 1,
+      "message": "Sorry for the incorrect link: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10087.\n\nThat fix has been merged.\nCould you please abandon this patch?",
+      "parentUuid": "ec8d6d16_a508f6af",
+      "revId": "08fe3fe1a417cc163a090d3371fc130dcd43b3f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
