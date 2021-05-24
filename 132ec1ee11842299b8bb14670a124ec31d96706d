@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0400037f_c5c1cc1a",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-24T02:06:18Z",
+      "side": 1,
+      "message": "The services here are findable, not the stateless services.\n\nSo... maybe \u0027findable_services\u0027?",
+      "parentUuid": "f3f24d7f_ed162895",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5b5edec_86998cac",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 5
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7b38767_cd5d32b5",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-24T02:06:18Z",
+      "side": 1,
+      "message": "Means this function returns rational results only. If there are errors it just panic and never return.\n\nWould explain it in the next iteration of coding guidelines.",
+      "parentUuid": "e5b5edec_86998cac",
+      "range": {
+        "startLine": 661,
+        "startChar": 37,
+        "endLine": 661,
+        "endChar": 46
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "509b0b74_715cc028",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-24T01:58:09Z",
       "side": 1,
       "message": "What does REFERENCE mean?",
+      "range": {
+        "startLine": 678,
+        "startChar": 30,
+        "endLine": 678,
+        "endChar": 39
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a144c53d_589e6565",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-24T02:06:18Z",
+      "side": 1,
+      "message": "It is a \u0027reference\u0027 to external symbol, may be an address or a magic number, also can be a resource ID.",
+      "parentUuid": "509b0b74_715cc028",
       "range": {
         "startLine": 678,
         "startChar": 30,
@@ -116,6 +188,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3436bb_9ba9ea65",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-24T02:06:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "97bc12a8_0044e6ee",
+      "range": {
+        "startLine": 684,
+        "startChar": 49,
+        "endLine": 684,
+        "endChar": 59
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e09e752_b1439a7b",
@@ -139,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0ef1d1_4a9adb34",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-24T02:06:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e09e752_b1439a7b",
+      "range": {
+        "startLine": 43,
+        "startChar": 29,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc98b149_3eda9567",
@@ -152,6 +272,30 @@
       "writtenOn": "2021-05-24T01:58:09Z",
       "side": 1,
       "message": "What are \u0027\u0027 for?",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a12a8ac_4487908e",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-24T02:06:18Z",
+      "side": 1,
+      "message": "For static load mechism there is no \u0027allocation\u0027 actually. But since this header is the generic load api, the \u0027\u0027 copied from static load files should be removed.",
+      "parentUuid": "dc98b149_3eda9567",
       "range": {
         "startLine": 28,
         "startChar": 12,
