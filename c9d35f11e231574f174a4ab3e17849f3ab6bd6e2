@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b581711d_70d5ec33",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-05-25T09:41:38Z",
+      "side": 1,
+      "message": "may I know why you first cast it to int16_t, then cast it to int32_t ?",
+      "range": {
+        "startLine": 81,
+        "startChar": 20,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "c9d35f11e231574f174a4ab3e17849f3ab6bd6e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
