@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fa20b2d_48ed04ce",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-25T06:40:31Z",
+      "side": 1,
+      "message": "alignment.",
+      "range": {
+        "startLine": 109,
+        "startChar": 36,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3f24d7f_ed162895",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 5
@@ -214,6 +237,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d47a4e1_d51cb1a9",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-25T06:40:31Z",
+      "side": 1,
+      "message": "space used up for partitions, tfm_core_panic()?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315f1808_f4b5dfb2",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-25T06:40:31Z",
+      "side": 1,
+      "message": "if (service_count \u003d\u003d 0) {\n    /* do not need allocation */\n    return NULL;\n} else if (xxx) {\n    /* space used up */\n    panic();\n}",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0706be1_c158762b",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-25T06:40:31Z",
+      "side": 1,
+      "message": "Should not fail, so the line 36 need to be \"panic()\".",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272f5c07_3f412bfe",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-25T06:40:31Z",
+      "side": 1,
+      "message": "suggest using \"p_part_ldinf\" here since there is a \"p_serv_ldinf\"",
+      "range": {
+        "startLine": 110,
+        "startChar": 40,
+        "endLine": 110,
+        "endChar": 48
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325fe853_dafed97c",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-25T06:40:31Z",
+      "side": 1,
+      "message": "add \"const\" too.",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 11
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7371d054_2483a3b0",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-25T06:40:31Z",
+      "side": 1,
+      "message": "remove a blank.",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e09e752_b1439a7b",
         "filename": "secure_fw/spm/include/load/partition_defs.h",
         "patchSetId": 5
@@ -254,6 +415,29 @@
         "startChar": 29,
         "endLine": 43,
         "endChar": 30
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22664d25_a737a5c5",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-25T06:40:31Z",
+      "side": 1,
+      "message": "One line comment is enough.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
       },
       "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
