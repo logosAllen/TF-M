@@ -68,6 +68,30 @@
       },
       "revId": "08086faacad837a143a0129a6c565910d4ef56bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf86655e_939b334c",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-25T03:51:19Z",
+      "side": 1,
+      "message": "If someone got concerns for the next patch, this one still can be merged and no affecting the existing mechanism.",
+      "parentUuid": "2d98db8b_4f8ed35b",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 397,
+        "endChar": 33
+      },
+      "revId": "08086faacad837a143a0129a6c565910d4ef56bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
