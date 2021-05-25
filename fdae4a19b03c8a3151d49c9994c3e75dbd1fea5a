@@ -16,6 +16,52 @@
       "message": "Generally LGTM, might come back for details later.",
       "revId": "fdae4a19b03c8a3151d49c9994c3e75dbd1fea5a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca5e30e_15d76640",
+        "filename": "secure_fw/spm/include/load/service_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-25T08:15:18Z",
+      "side": 1,
+      "message": "POLICY_MASK",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "fdae4a19b03c8a3151d49c9994c3e75dbd1fea5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a7d0a1_a506a62d",
+        "filename": "secure_fw/spm/include/load/service_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-25T08:15:18Z",
+      "side": 1,
+      "message": "1U \u003c\u003c 10",
+      "range": {
+        "startLine": 27,
+        "startChar": 49,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "fdae4a19b03c8a3151d49c9994c3e75dbd1fea5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
