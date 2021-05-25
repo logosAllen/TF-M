@@ -346,6 +346,13 @@ int32_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
                          enum tfm_memory_access_e access,
                          uint32_t privileged);
 
+/**
+ * \brief               Change to the isolation boundary of the given partition.
+ *
+ * \param[in] partition The partition of which the boundary changes to.
+ */
+void tfm_change_isolation_boundary(struct partition_t *partition);
+
 /*
  * PendSV specified function.
  *
