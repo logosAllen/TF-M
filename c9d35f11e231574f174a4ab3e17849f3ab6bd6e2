@@ -22,6 +22,30 @@
       },
       "revId": "c9d35f11e231574f174a4ab3e17849f3ab6bd6e2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e03e5ea_ccae0418",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-05-25T09:53:22Z",
+      "side": 1,
+      "message": "The type should be a int32_t integer, the reason why cast it to int16_t firstly is to keep the sign bit. For example type equal to -1, it will stored as FFFF after pack, it will parsed as 0x0000FFFF if casted to int32_t directly.",
+      "parentUuid": "b581711d_70d5ec33",
+      "range": {
+        "startLine": 81,
+        "startChar": 20,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "c9d35f11e231574f174a4ab3e17849f3ab6bd6e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
