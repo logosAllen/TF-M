@@ -33,6 +33,24 @@
       "message": "There is something wrong with the nightly CI job.\n\nStarted the per-patch check:\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/88/",
       "revId": "6a041bf0187c1c233ad9ee0951704523eb12a7a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877f3358_6c62c855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-25T04:14:41Z",
+      "side": 1,
+      "message": "CI check pass:\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/88/console",
+      "parentUuid": "8145086a_d1b15db8",
+      "revId": "6a041bf0187c1c233ad9ee0951704523eb12a7a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
