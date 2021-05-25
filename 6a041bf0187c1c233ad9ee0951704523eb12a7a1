@@ -68,6 +68,23 @@
       "message": "The new lightly CI check pass:\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/420/parameters/",
       "revId": "6a041bf0187c1c233ad9ee0951704523eb12a7a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1423552_20458327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-25T07:02:11Z",
+      "side": 1,
+      "message": "Per-patch CI job:\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/89/ after rebase.",
+      "revId": "6a041bf0187c1c233ad9ee0951704523eb12a7a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
