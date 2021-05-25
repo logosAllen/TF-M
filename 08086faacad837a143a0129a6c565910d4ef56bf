@@ -45,6 +45,29 @@
       },
       "revId": "08086faacad837a143a0129a6c565910d4ef56bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d98db8b_4f8ed35b",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-25T02:35:24Z",
+      "side": 1,
+      "message": "I believe this can be saved in the following patch: SPM: Optimize stateless service logic or a dedicated patch to remove it if you prefer.",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 397,
+        "endChar": 33
+      },
+      "revId": "08086faacad837a143a0129a6c565910d4ef56bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
