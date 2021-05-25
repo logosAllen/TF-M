@@ -16,6 +16,24 @@
       "message": "This needs to be nrf_reset_resetreas_get(), not nrf_power_resetreas_get().",
       "revId": "a5bcdb9722afb5ead3bc37a07326ad4db3989578",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d291710_6159f1d4",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-05-25T11:33:22Z",
+      "side": 1,
+      "message": "I completely missed this - thanks again!",
+      "parentUuid": "997044e1_6002dc1b",
+      "revId": "a5bcdb9722afb5ead3bc37a07326ad4db3989578",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
