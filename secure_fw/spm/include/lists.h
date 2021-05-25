@@ -7,6 +7,7 @@
 #ifndef __LISTS_H__
 #define __LISTS_H__
 
+/********* Bi-directional list operations ********/
 /* Bi-directional list structure */
 struct bi_list_node_t {
     struct bi_list_node_t *prev;
@@ -50,5 +51,25 @@ struct bi_list_node_t {
 /* Go through each node of a list */
 #define BI_LIST_FOR_EACH(node, head)              \
     for (node = (head)->next; node != head; node = (node)->next)
+
+/********* Uni-directional list operations ********/
+/*
+ * To use these single linked list operations, a head node must have been
+ * defined already. Like:
+ * struct {
+ *      uint32_t data;
+ *      User_Type *next;
+ * } head;
+ */
+
+/* Insert after current node */
+#define UNI_LIST_INSERT_AFTER(curr, node) do {    \
+    (node)->next = (curr)->next;                  \
+    (curr)->next = node;                          \
+} while(0)
+
+/* Go through each node of a list */
+#define UNI_LIST_FOR_EACH(node, head)             \
+    for (node = (head)->next; node != NULL; node = (node)->next)
 
 #endif /* __LISTS_H__ */
