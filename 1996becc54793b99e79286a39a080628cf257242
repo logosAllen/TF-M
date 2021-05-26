@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4b76091_980e18a6",
+        "filename": "docs/technical_references/tfm_fwu_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-26T05:01:08Z",
+      "side": 1,
+      "message": "I think using \u0027bootloader_image_id\u0027 is more clear then \u0027image_id\u0027 as there are different type of image id structure: the FWU image id and the bootloader image id.",
+      "parentUuid": "f1ccdcbd_2f452732",
+      "range": {
+        "startLine": 177,
+        "startChar": 66,
+        "endLine": 177,
+        "endChar": 85
+      },
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a341d3c_1d77b195",
         "filename": "interface/include/psa/update.h",
         "patchSetId": 5
@@ -107,6 +131,30 @@
       "writtenOn": "2021-05-26T03:30:54Z",
       "side": 1,
       "message": "Has it been aligned with spec maintainer?",
+      "range": {
+        "startLine": 222,
+        "startChar": 28,
+        "endLine": 222,
+        "endChar": 43
+      },
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44782db_9c9743fe",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-26T05:01:08Z",
+      "side": 1,
+      "message": "Not yet. I proposed to add the \"image id\" argument into the psa_fwu_accept() API. Because I think this argument is essential to achieve the function of this API described in the spec. Nicolas who focuses on the spec agreed with my proposal.\nBut the next release of the spec has not come out yet.",
+      "parentUuid": "4a341d3c_1d77b195",
       "range": {
         "startLine": 222,
         "startChar": 28,
@@ -140,6 +188,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ef30c8_d57c7116",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-26T05:01:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b9592ad_7847adf6",
+      "range": {
+        "startLine": 639,
+        "startChar": 12,
+        "endLine": 639,
+        "endChar": 20
+      },
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20d2aee4_63d47254",
@@ -157,6 +229,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fce946b_4a4b9a54",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-26T05:01:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "20d2aee4_63d47254",
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0c035f2_ea2fba32",
@@ -170,6 +260,30 @@
       "writtenOn": "2021-05-26T03:30:54Z",
       "side": 1,
       "message": "I\u0027m wondering if \"LOG_ERRFMT()\" shall be used here.\n- It is an error message.\n- It is a secure partition logging. It might use the sprt logging defined for SP.",
+      "range": {
+        "startLine": 663,
+        "startChar": 12,
+        "endLine": 663,
+        "endChar": 19
+      },
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4ec9bd_83a6e2af",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-26T05:01:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e0c035f2_ea2fba32",
       "range": {
         "startLine": 663,
         "startChar": 12,
