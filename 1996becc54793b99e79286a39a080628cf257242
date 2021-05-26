@@ -69,6 +69,115 @@
       "parentUuid": "1040e4e6_103fdfa4",
       "revId": "1996becc54793b99e79286a39a080628cf257242",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ccdcbd_2f452732",
+        "filename": "docs/technical_references/tfm_fwu_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-26T03:30:54Z",
+      "side": 1,
+      "message": "Can it be shortened to \"image_id\"?",
+      "range": {
+        "startLine": 177,
+        "startChar": 66,
+        "endLine": 177,
+        "endChar": 85
+      },
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a341d3c_1d77b195",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-26T03:30:54Z",
+      "side": 1,
+      "message": "Has it been aligned with spec maintainer?",
+      "range": {
+        "startLine": 222,
+        "startChar": 28,
+        "endLine": 222,
+        "endChar": 43
+      },
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9592ad_7847adf6",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-26T03:30:54Z",
+      "side": 1,
+      "message": "It can be necessary to assign an initial value for image_ok. Otherwise, some compilers may complain that this variable is used before initialization.",
+      "range": {
+        "startLine": 639,
+        "startChar": 12,
+        "endLine": 639,
+        "endChar": 20
+      },
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d2aee4_63d47254",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-26T03:30:54Z",
+      "side": 1,
+      "message": "Insert a blank line here.",
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c035f2_ea2fba32",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-26T03:30:54Z",
+      "side": 1,
+      "message": "I\u0027m wondering if \"LOG_ERRFMT()\" shall be used here.\n- It is an error message.\n- It is a secure partition logging. It might use the sprt logging defined for SP.",
+      "range": {
+        "startLine": 663,
+        "startChar": 12,
+        "endLine": 663,
+        "endChar": 19
+      },
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
