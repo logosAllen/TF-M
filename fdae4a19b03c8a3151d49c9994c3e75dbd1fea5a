@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0933925_3e72094b",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-26T03:36:46Z",
+      "side": 1,
+      "message": "Double check if user changed the numbers of stateless services.",
+      "parentUuid": "25aa1f26_b2aefcd7",
+      "range": {
+        "startLine": 108,
+        "startChar": 38,
+        "endLine": 108,
+        "endChar": 55
+      },
+      "revId": "fdae4a19b03c8a3151d49c9994c3e75dbd1fea5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f2ad9d4_3249b9b4",
         "filename": "secure_fw/spm/cmsis_psa/static_load.c",
         "patchSetId": 3
@@ -170,6 +194,30 @@
       "side": 1,
       "message": "and TFM_VERSION_POLICY_RELAXED can be removed.",
       "parentUuid": "13a7d0a1_a506a62d",
+      "range": {
+        "startLine": 27,
+        "startChar": 49,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "fdae4a19b03c8a3151d49c9994c3e75dbd1fea5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b07c92_7bf5a8c4",
+        "filename": "secure_fw/spm/include/load/service_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-26T03:36:46Z",
+      "side": 1,
+      "message": "You used a switch there so a case value must be defined.",
+      "parentUuid": "b4390fdf_9c58d070",
       "range": {
         "startLine": 27,
         "startChar": 49,
