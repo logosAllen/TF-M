@@ -16,6 +16,23 @@
       "message": "Discussion at https://developer.trustedfirmware.org/T928",
       "revId": "49d5e4a3365502d3f188a78e0612b1781e3fa67c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d11fa7e_8beb7ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2021-05-26T17:28:31Z",
+      "side": 1,
+      "message": "In addition to Kevin\u0027s comments.  There are several other reasons to make this change:\n\n1. Fetching these files from the NXP git repo doesn\u0027t add anything, since it was fetching a fixed version.\n2. Having these files in the tfm repo makes TFM builds in general more reproducible\n3. There is a possible security issue in that someone could have a man in the middle attach\n4. Makes development offline more difficult if these files have to get fetched",
+      "revId": "49d5e4a3365502d3f188a78e0612b1781e3fa67c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
