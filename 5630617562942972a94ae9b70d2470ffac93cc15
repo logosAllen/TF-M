@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d563eac5_773561c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-05-26T13:17:25Z",
+      "side": 1,
+      "message": "This is an attempt to upstream a minor fix to the post-build scripts for the STM platforms. This patch has lived in downstream (Zephyr) for quite a while. We have used it, to be able to build for the STM platforms using custom (Zephyr) GCC compilers, not GNU ARM Embedded. It has worked well, but it\u0027s a pain to have to reapply always when we update our local TFM fork, so having it accepted upstream is perhaps the right thing to aim for.",
+      "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
