@@ -258,6 +258,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ba8156_d6a300a8",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-26T02:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d47a4e1_d51cb1a9",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "315f1808_f4b5dfb2",
@@ -281,6 +305,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c969f4_51da102e",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-26T02:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "315f1808_f4b5dfb2",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0706be1_c158762b",
@@ -294,6 +342,30 @@
       "writtenOn": "2021-05-25T06:40:31Z",
       "side": 1,
       "message": "Should not fail, so the line 36 need to be \"panic()\".",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57eba344_3e9ff75f",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-05-26T02:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e0706be1_c158762b",
       "range": {
         "startLine": 97,
         "startChar": 4,
