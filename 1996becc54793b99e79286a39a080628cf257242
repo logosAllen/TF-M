@@ -51,6 +51,24 @@
       "message": "Started the new CI job:\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/93/parameters/.\nmcuboot version: fbeef9b\ntf-m refs: refs/changes/43/9943/5\ntf-m-test refs: refs/changes/31/10031/6",
       "revId": "1996becc54793b99e79286a39a080628cf257242",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d524b3c7_622e6c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-26T02:29:30Z",
+      "side": 1,
+      "message": "CI test pass:\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/93/console",
+      "parentUuid": "1040e4e6_103fdfa4",
+      "revId": "1996becc54793b99e79286a39a080628cf257242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
