@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcf352e_6a9f1571",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-27T06:50:24Z",
+      "side": 1,
+      "message": "The topic should be \"Platform:\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d563eac5_773561c4",
@@ -14,6 +37,40 @@
       "writtenOn": "2021-05-26T13:17:25Z",
       "side": 1,
       "message": "This is an attempt to upstream a minor fix to the post-build scripts for the STM platforms. This patch has lived in downstream (Zephyr) for quite a while. We have used it, to be able to build for the STM platforms using custom (Zephyr) GCC compilers, not GNU ARM Embedded. It has worked well, but it\u0027s a pain to have to reapply always when we update our local TFM fork, so having it accepted upstream is perhaps the right thing to aim for.",
+      "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072831df_ca0ac23a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-27T06:50:24Z",
+      "side": 1,
+      "message": "Minor non-technical comments.",
+      "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a13cda5_99fcdb35",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/boards/scripts/gcc/preprocess.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-27T06:50:24Z",
+      "side": 1,
+      "message": "Is it required to update the copyright year?",
       "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
