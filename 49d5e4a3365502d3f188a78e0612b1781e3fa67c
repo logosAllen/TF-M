@@ -50,6 +50,23 @@
       "message": "I agree with Kumar and Kevin on this.",
       "revId": "49d5e4a3365502d3f188a78e0612b1781e3fa67c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4a05c3_802eb09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-05-27T06:19:35Z",
+      "side": 1,
+      "message": "We want to avoid file duplication when it can be loaded easily from the original SDK project.\nTFM uses this approach already for mbedTLS, MCUboot, PSA Arch tests, TFM tests. \n\nIf changes/fixes are needed, it is possible to add patches (as TFM already does for mbedTLS and PSA tests).\nWith new SDK major release, we just update the SDK version number (as TFM does for other projects).\nWe do nothing different than TFM already have.\n\n",
+      "revId": "49d5e4a3365502d3f188a78e0612b1781e3fa67c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
