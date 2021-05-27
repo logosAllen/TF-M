@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "14f456a3_dddfc10a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-05-27T08:27:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "adcf352e_6a9f1571",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d563eac5_773561c4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -71,6 +95,24 @@
       "writtenOn": "2021-05-27T06:50:24Z",
       "side": 1,
       "message": "Is it required to update the copyright year?",
+      "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f253ec5a_8d145471",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/boards/scripts/gcc/preprocess.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-05-27T08:27:18Z",
+      "side": 1,
+      "message": "Sure, I can do that.\nWon\u0027t be adding Nordic Semiconductor in the copyright though. Will just keep the STmicro",
+      "parentUuid": "6a13cda5_99fcdb35",
       "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
