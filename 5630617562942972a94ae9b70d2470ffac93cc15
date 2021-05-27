@@ -151,6 +151,24 @@
       "parentUuid": "28d52f72_38e2b866",
       "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcff0a9_75a78f70",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/boards/scripts/gcc/preprocess.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-05-27T08:50:39Z",
+      "side": 1,
+      "message": "Updated. Not sure if I should change anything in the license header. I\u0027d still want the scripts to be licensed by ST (only) :)",
+      "parentUuid": "f6cdb8ed_70247f55",
+      "revId": "5630617562942972a94ae9b70d2470ffac93cc15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
