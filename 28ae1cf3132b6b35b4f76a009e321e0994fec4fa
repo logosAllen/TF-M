@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f3959c_d7ea741e",
+        "filename": "secure_fw/spm/cmsis_func/include/tfm_core_svc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-27T08:36:52Z",
+      "side": 0,
+      "message": "TFM_SVC_GET_CALLER_CLIENT_ID shall be already moved in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10120",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "28ae1cf3132b6b35b4f76a009e321e0994fec4fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
