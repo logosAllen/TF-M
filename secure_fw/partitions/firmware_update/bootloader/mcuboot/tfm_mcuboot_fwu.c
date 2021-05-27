@@ -19,14 +19,31 @@
 #include "tfm_memory_utils.h"
 #include "tfm_secure_api.h"
 
-#if (MCUBOOT_IMAGE_NUMBER == 1)
+#if (MCUBOOT_IMAGE_NUMBER == 1) || defined(BOOT_DATA_SINGLE_ENTRY_READ)
 #define MAX_IMAGE_INFO_LENGTH    (sizeof(struct image_version) + \
                                   SHARED_DATA_ENTRY_HEADER_SIZE)
 #else
 #define MAX_IMAGE_INFO_LENGTH    2 * (sizeof(struct image_version) + \
                                       SHARED_DATA_ENTRY_HEADER_SIZE)
 #endif
+
 #define TFM_MCUBOOT_FWU_INVALID_IMAGE_ID    0xFF
+
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+/*
+ * \struct fwu_image_info_data
+ *
+ * \brief Contains the received boot status information of a single image from
+ *        bootloader
+ *
+ * \details This is a redefinition of \ref tfm_boot_tlv_entry_data to allocate
+ *          the appropriate, service dependent size of tlv entry data.
+ */
+typedef struct fwu_image_info_data_s {
+    struct shared_data_tlv_entry entry;
+    uint8_t data[MAX_IMAGE_INFO_LENGTH];
+} fwu_image_info_data_t;
+#else /* BOOT_DATA_SINGLE_ENTRY_READ */
 /*
  * \struct fwu_image_info_data
  *
@@ -39,6 +56,7 @@ typedef struct fwu_image_info_data_s {
     struct shared_data_tlv_header header;
     uint8_t data[MAX_IMAGE_INFO_LENGTH];
 } fwu_image_info_data_t;
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */
 
 typedef struct tfm_fwu_mcuboot_ctx_s {
     /* The flash area corresponding to mcuboot_image_id. */
@@ -134,14 +152,36 @@ static bool get_next_free_index(uint8_t *index)
 
 static int fwu_bootloader_get_shared_data(void)
 {
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+    return TFM_SUCCESS;
+#else
     return tfm_core_get_boot_data(TLV_MAJOR_FWU,
                                   (struct tfm_boot_data *)&boot_shared_data,
                                   sizeof(boot_shared_data));
+#endif
 }
 
 static psa_status_t get_running_image_version(uint8_t mcuboot_image_id,
                                               struct image_version *image_ver)
 {
+#ifdef BOOT_DATA_SINGLE_ENTRY_READ
+    enum tfm_status_e res;
+    uint16_t tlv_type;
+
+    tlv_type = SET_TLV_TYPE(TLV_MAJOR_FWU,
+                            SET_FWU_MINOR(SW_VERSION, mcuboot_image_id));
+
+    res = tfm_core_get_boot_entry_data(tlv_type,
+                            (struct tfm_boot_tlv_entry_data *)&boot_shared_data,
+                            sizeof(boot_shared_data));
+    if (res == TFM_SUCCESS) {
+        memcpy(image_ver, &boot_shared_data.data,
+               boot_shared_data.entry.tlv_len);
+        return PSA_SUCCESS;
+    }
+
+    return PSA_ERROR_GENERIC_ERROR;
+#else /* BOOT_DATA_SINGLE_ENTRY_READ */
     struct shared_data_tlv_entry tlv_entry;
     uint8_t *tlv_end;
     uint8_t *tlv_curr;
@@ -173,6 +213,7 @@ static psa_status_t get_running_image_version(uint8_t mcuboot_image_id,
     }
 
     return PSA_ERROR_GENERIC_ERROR;
+#endif /* BOOT_DATA_SINGLE_ENTRY_READ */
 }
 
 psa_status_t fwu_bootloader_init(void)
