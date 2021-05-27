@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4566b1d1_e17e1e4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-27T10:00:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d3a1691_ec28142e",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "3d36485a594c34e7282be73be7a05055a36d055c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733cc5cd_f2f8e639",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-26T03:34:19Z",
       "side": 1,
       "message": "running",
+      "range": {
+        "startLine": 9,
+        "startChar": 65,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "3d36485a594c34e7282be73be7a05055a36d055c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16e31a4_2bdaf8e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-27T10:00:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "733cc5cd_f2f8e639",
       "range": {
         "startLine": 9,
         "startChar": 65,
@@ -72,6 +120,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d8c6c2fd_a29ffd2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-27T10:00:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "656f7e5c_fd365d3f",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "3d36485a594c34e7282be73be7a05055a36d055c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1b7db8b4_f4197479",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -83,6 +155,24 @@
       "writtenOn": "2021-05-26T03:34:19Z",
       "side": 1,
       "message": "Are those changes in scripts aligned with mcuboot original ones or imgtool ones?",
+      "revId": "3d36485a594c34e7282be73be7a05055a36d055c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317eeab7_8cba1f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-27T10:00:33Z",
+      "side": 1,
+      "message": "The imgtool package does not need to be changed. The scripts modified in this patch is in the tfm folder.",
+      "parentUuid": "1b7db8b4_f4197479",
       "revId": "3d36485a594c34e7282be73be7a05055a36d055c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -100,6 +190,24 @@
       "writtenOn": "2021-05-26T03:34:19Z",
       "side": 1,
       "message": "Why does it become so complex?",
+      "revId": "3d36485a594c34e7282be73be7a05055a36d055c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c13b6a_e296c87f",
+        "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-27T10:00:33Z",
+      "side": 1,
+      "message": "Because new match pattern should be added.\nThe RE_IMAGE_ROM_FIXED generated is in the following pattern:\n(((0x0) + (0x20000)))\nwhich cannot be matched by the original expression.",
+      "parentUuid": "62b0217e_694e0635",
       "revId": "3d36485a594c34e7282be73be7a05055a36d055c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
