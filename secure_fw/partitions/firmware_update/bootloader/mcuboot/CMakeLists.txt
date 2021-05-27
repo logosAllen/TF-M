@@ -40,4 +40,5 @@ target_link_libraries(tfm_psa_rot_partition_fwu
 target_compile_definitions(tfm_psa_rot_partition_fwu
     PRIVATE
         MCUBOOT_${MCUBOOT_UPGRADE_STRATEGY}
+        $<$<BOOL:${BOOT_DATA_SINGLE_ENTRY_READ}>:BOOT_DATA_SINGLE_ENTRY_READ>
 )
