@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bf93c1_2bb1646c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-05-27T06:38:28Z",
+      "side": 1,
+      "message": "A minor note: the algorithm in Profile specific Mbed TLS config file is not updated automatically by the PSA algorithm selected in Profiles.\nWhen PS_CRYPTO_AEAD_ALG is configured as GCM in NRF5340 for Profile Small/Medium, the Profile Small/Medium Mbed TLS config file still disables GCM. So it seems to still require additional steps to manually hack mbed tls config file.",
+      "range": {
+        "startLine": 11,
+        "startChar": 49,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "35ad0ac4c0fc5236aea0074e0e0abb2b10814c2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
