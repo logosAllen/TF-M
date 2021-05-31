@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cea26ae_86fd4b0d",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-31T09:53:48Z",
+      "side": 1,
+      "message": "If MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER is false, then this variable is not needed. What\u0027s the relationship of MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER and TFM_CRYPTO_KEY_MODULE_DISABLED?",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "5a82c10475f1bbd55bc0ca57673562ef2577501d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
