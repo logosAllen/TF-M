@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "088ed398_6a94eaa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-31T08:17:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71f80e23_e8d05581",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "23e41dec0cfbb2dd653775dd752b6e89459e591d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d5114f_ce95c2e1",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-31T06:49:26Z",
       "side": 1,
       "message": "_ref_tbl",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "23e41dec0cfbb2dd653775dd752b6e89459e591d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e69ffa_be20d3dc",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-31T08:17:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3d5114f_ce95c2e1",
       "range": {
         "startLine": 41,
         "startChar": 36,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98fc77f9_91d94ad6",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-31T08:17:47Z",
+      "side": 1,
+      "message": "Handle index in \u0027serv_ldflags\u0027 is generated and guaranteed to be valid by tooling.",
+      "parentUuid": "acc41599_b367ffb3",
+      "range": {
+        "startLine": 149,
+        "startChar": 12,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "23e41dec0cfbb2dd653775dd752b6e89459e591d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3455d73_96c26359",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-31T06:49:26Z",
       "side": 1,
       "message": "This block can be simplified as:\n\nif ((hidx \u003c stateless_service_reftbl_size) || stateless_service_reftbl[hidx]) {\n    tfm_core_panic();\n}\n\nstateless_service_reftbl[hidx] \u003d \u0026services[i];\ncontinue;\n\n\nIf there is any additional operation, it can be added before \"continue\" without making the if/else more complex.",
+      "range": {
+        "startLine": 150,
+        "startChar": 12,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "23e41dec0cfbb2dd653775dd752b6e89459e591d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bceebc8_09dfdba0",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-31T08:17:47Z",
+      "side": 1,
+      "message": "Good. And I found another error here.",
+      "parentUuid": "c3455d73_96c26359",
       "range": {
         "startLine": 150,
         "startChar": 12,
@@ -110,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06737397_968d5f7d",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-31T08:17:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d95ee409_c27a5513",
+      "revId": "23e41dec0cfbb2dd653775dd752b6e89459e591d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e23c683_4e1353d4",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-05-31T06:49:26Z",
       "side": 1,
       "message": "quite complex name.\nref_tbl_length is clear enough.\n\nMoreover, it is necessary to clarify whether the size means the number of elements in tbl or the whole size of the tbl.\nIf it is the nr of elements, better to name the parameter as nr_service_ref",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 65
+      },
+      "revId": "23e41dec0cfbb2dd653775dd752b6e89459e591d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df8c88d_5dd41cab",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-31T08:17:47Z",
+      "side": 1,
+      "message": "Whole size of the \u0027stateless_service_reftbl[]\u0027 table.",
+      "parentUuid": "5e23c683_4e1353d4",
       "range": {
         "startLine": 54,
         "startChar": 36,
