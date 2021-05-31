@@ -22,6 +22,30 @@
       },
       "revId": "9e31e752fee9b45f44bc2ba67567f93adcfb754b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab6e1bc_b9db5d2b",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-05-31T08:43:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cbec60e8_05aa408b",
+      "range": {
+        "startLine": 465,
+        "startChar": 27,
+        "endLine": 465,
+        "endChar": 31
+      },
+      "revId": "9e31e752fee9b45f44bc2ba67567f93adcfb754b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
