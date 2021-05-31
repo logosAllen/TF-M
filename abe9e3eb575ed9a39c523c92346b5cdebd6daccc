@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ddc22c4_e7a0b603",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-31T07:53:31Z",
+      "side": 1,
+      "message": "I think \"F\" means \"flag\". All the flags defined in image.h are named with \"F\".\nIMAGE_FROM_FIXED is used in TF-M build system pass to the imgtool finally. The option of the imgtool is named \"rom_fixed\".",
+      "parentUuid": "3c6569d5_14bf1a01",
+      "range": {
+        "startLine": 86,
+        "startChar": 61,
+        "endLine": 86,
+        "endChar": 76
+      },
+      "revId": "abe9e3eb575ed9a39c523c92346b5cdebd6daccc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e752a42_02cedb80",
         "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2021-05-31T07:02:42Z",
       "side": 1,
       "message": "Better to add comment to address the required format of image version. Otherwise, the regex is too complex to review or to follow.",
+      "revId": "abe9e3eb575ed9a39c523c92346b5cdebd6daccc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9febca_cfc565e8",
+        "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-31T07:53:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e752a42_02cedb80",
       "revId": "abe9e3eb575ed9a39c523c92346b5cdebd6daccc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
