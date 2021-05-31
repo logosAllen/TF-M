@@ -284,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2554b736_8d0e7fa7",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-05-31T06:08:52Z",
+      "side": 1,
+      "message": "This one is missed.",
+      "parentUuid": "66ba8156_d6a300a8",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "132ec1ee11842299b8bb14670a124ec31d96706d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "315f1808_f4b5dfb2",
         "filename": "secure_fw/spm/cmsis_psa/static_load.c",
         "patchSetId": 5
