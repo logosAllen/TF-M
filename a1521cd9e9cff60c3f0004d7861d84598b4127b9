@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02ff83f1_7f62ec33",
+        "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2021-06-01T09:07:41Z",
+      "side": 1,
+      "message": "Considering that this document is describing the current implementation\u0027s behavior, it would make no sense to change that at this time. \n\nYour proposal makes sense, and could be implemented as an additional patch, modifying both the python code as well as documentation.\n\nThis is the type of modification required to add new items.\nhttps://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/9883",
+      "parentUuid": "a762bb30_b4db26d5",
+      "revId": "a1521cd9e9cff60c3f0004d7861d84598b4127b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3070097_3a63c7ed",
         "filename": "docs/integration_guide/SQUAD_Dashboard.rst",
         "patchSetId": 2
