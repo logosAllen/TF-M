@@ -16,6 +16,29 @@
       "message": "Test passed on stage CI: https://ci.staging.trustedfirmware.org/blue/organizations/jenkins/tf-m-with-test-repo/detail/tf-m-with-test-repo/103/pipeline",
       "revId": "73e9a7d003679818f9db9315e2983e0d359f2cef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c6d241_2e2e2929",
+        "filename": "platform/ext/common/template/tfm_initial_attest_pub_key.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-01T09:44:24Z",
+      "side": 1,
+      "message": "what\u0027s this?",
+      "range": {
+        "startLine": 4,
+        "startChar": 28,
+        "endLine": 4,
+        "endChar": 30
+      },
+      "revId": "73e9a7d003679818f9db9315e2983e0d359f2cef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
