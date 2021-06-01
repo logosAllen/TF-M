@@ -74,8 +74,8 @@ struct partition_{{manifest.name|lower}}_load_info_t {
 #endif
 } __attribute__((aligned(4)));
 
-/* Partition static, deps, service static data. Put to a dedicated section. */
-const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower}}_static
+/* Partition load, deps, service load data. Put to a dedicated section. */
+const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower}}_load
     __attribute__((used, section(".partition_info"))) = {
     .cmn_info = {
 {% if manifest.psa_framework_version == 1.0 %}
