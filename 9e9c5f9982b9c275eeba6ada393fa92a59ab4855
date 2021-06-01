@@ -16,6 +16,24 @@
       "message": "Can you please rebase this patch to latest master branch?\nThe current parent was broken.",
       "revId": "9e9c5f9982b9c275eeba6ada393fa92a59ab4855",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c18016_3d08fd4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-06-01T10:00:20Z",
+      "side": 1,
+      "message": "Done. The CI fail is because this breaks the musca_s1 platform because we\u0027ve renamed the attest hal file. Do you think I should combine the patches?",
+      "parentUuid": "1bfd6222_85fa8912",
+      "revId": "9e9c5f9982b9c275eeba6ada393fa92a59ab4855",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
