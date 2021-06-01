@@ -194,6 +194,30 @@
       },
       "revId": "4fae5ba6a061e3f995ed9abf205eb24956497b83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395b296d_ddd5adf2",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T07:09:15Z",
+      "side": 1,
+      "message": "It is case by case.\n\nAs TF-M is introducing mitigation against fault injection, it would be more reliable to return error status by default, even thought this function is not protected by fault injection hardening library.\n\nBesides, in this pure check function, imo, the allow list is more reliable.\n\nJust a suggestion rather than a strong opinion. :)",
+      "parentUuid": "7ecae6c3_55fa08f5",
+      "range": {
+        "startLine": 916,
+        "startChar": 11,
+        "endLine": 916,
+        "endChar": 22
+      },
+      "revId": "4fae5ba6a061e3f995ed9abf205eb24956497b83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
