@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a668edb4_db13d867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-01T10:47:58Z",
+      "side": 1,
+      "message": "Better now.",
+      "revId": "873c83540e55a58fdc2e80eada6b12553e498d30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7306ccd1_84ec4e52",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-01T10:47:58Z",
+      "side": 1,
+      "message": "This one is not a FFM manifest item, can we move it into the platform scope? Let the platform decided which priority should be set.",
+      "range": {
+        "startLine": 218,
+        "startChar": 36,
+        "endLine": 218,
+        "endChar": 44
+      },
+      "revId": "873c83540e55a58fdc2e80eada6b12553e498d30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b74af0_5060c438",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-01T10:47:58Z",
+      "side": 1,
+      "message": "The logic here is trying to bind a partition with its interrupt instances in platform:\n\nbind_interrupt(partition_t *p, void *irq_ld_info, uint32_t num_of_irq_ld_info);\n\nThe return value can be a handle for subsequenct interrupt options. The platform would initialize interrupt settings (priroties for e.g.) here, and this priority is decidec inside the platform code.\n\nThis API can be implemented as a HAL, or implement inside SPM in the static load.",
+      "range": {
+        "startLine": 717,
+        "startChar": 8,
+        "endLine": 717,
+        "endChar": 37
+      },
+      "revId": "873c83540e55a58fdc2e80eada6b12553e498d30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec15c9c4_17edc6d3",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-01T10:47:58Z",
+      "side": 1,
+      "message": "Can let platform do this, hence here a function call can be saved.\n\nplatform.c:\n\n#if FFM_VER \u003d\u003d 0x100\n    ENABLE_INTERRUPT();\n#else\n    xxxxx\n#endif",
+      "range": {
+        "startLine": 737,
+        "startChar": 16,
+        "endLine": 737,
+        "endChar": 62
+      },
+      "revId": "873c83540e55a58fdc2e80eada6b12553e498d30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f73f7f_caa02a5b",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-01T10:47:58Z",
+      "side": 1,
+      "message": "Please investigate the possiblility of removing this file, if content here can be uselss.\n\nHere collects the interrutps and generate FLIH or signal for them, which can be done inside partition load manifest.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "873c83540e55a58fdc2e80eada6b12553e498d30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
