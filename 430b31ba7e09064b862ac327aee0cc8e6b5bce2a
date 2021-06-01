@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e356c44_36530a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T05:57:15Z",
+      "side": 1,
+      "message": "Minor suggestion on the comment",
+      "revId": "430b31ba7e09064b862ac327aee0cc8e6b5bce2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942299a6_c50ce4e1",
+        "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T05:57:15Z",
+      "side": 1,
+      "message": "It looks like the comment still has to follow 80 chars rule.\n# Match (x + y) expression. x or y can be HEX or DEC value.",
+      "revId": "430b31ba7e09064b862ac327aee0cc8e6b5bce2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
