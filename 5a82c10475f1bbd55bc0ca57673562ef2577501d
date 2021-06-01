@@ -70,6 +70,30 @@
       },
       "revId": "5a82c10475f1bbd55bc0ca57673562ef2577501d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a402ce5_87be4723",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T05:53:31Z",
+      "side": 1,
+      "message": "It seems like handle_owner[] is unnecessary if we don\u0027t care about the owner.\nHmmm, let me try to skip it as well. Thanks for pointing it out.",
+      "parentUuid": "7dd2847e_942ca412",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "5a82c10475f1bbd55bc0ca57673562ef2577501d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
