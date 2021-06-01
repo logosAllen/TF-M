@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93fc0cc_c5b63ff6",
+        "filename": "platform/ext/target/musca_b1/sse_200/tfm_attest_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T08:14:52Z",
+      "side": 1,
+      "message": "Is it necessary to check if size is valid?",
+      "revId": "1579a50d212678159c9f6fdc4195d4379500c783",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
