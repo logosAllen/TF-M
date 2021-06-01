@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "844e8fdf_715d1f6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-01T13:21:38Z",
+      "side": 1,
+      "message": "Hi Thomas, could you apply the linker script file change like this patch to IAR, and upload a patch?\n\nCreate BSS sections to collect some ZI data. These data are defined with __attribute__((section(.bss.xxx))).",
+      "revId": "ce16e9ceb9ae8c15a1633da82d7a1aacb2b4cacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
