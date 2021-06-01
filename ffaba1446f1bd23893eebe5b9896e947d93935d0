@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9be3fd6_c9d019ed",
+        "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Config/cmsis_driver_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-01T06:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2933b300_3d438f53",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d234853_319f730a",
         "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Driver_Flash.c",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2021-06-01T06:46:10Z",
       "side": 1,
       "message": "Does this comment match Diphda platform? The comment describes MPS2 board.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4815ac7_0e331a14",
+        "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-01T06:58:47Z",
+      "side": 1,
+      "message": "Information is not correct, thanks for pointing out.",
+      "parentUuid": "5d234853_319f730a",
       "range": {
         "startLine": 38,
         "startChar": 4,
@@ -95,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b93132b2_b74f1f3d",
+        "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-01T06:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "763e1326_919a43f1",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4452425c_769360c1",
         "filename": "platform/ext/target/arm/diphda/Native_Driver/spi_n25q256a_flash_lib.c",
         "patchSetId": 1
@@ -106,6 +178,30 @@
       "writtenOn": "2021-06-01T06:46:10Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 3,
+        "startChar": 39,
+        "endLine": 3,
+        "endChar": 51
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2bc84a_e88576cc",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/spi_n25q256a_flash_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-01T06:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4452425c_769360c1",
       "range": {
         "startLine": 3,
         "startChar": 39,
@@ -141,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "068085fa_7e499599",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/spi_n25q256a_flash_lib.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-01T06:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7e9b2da_56a92446",
+      "range": {
+        "startLine": 3,
+        "startChar": 34,
+        "endLine": 3,
+        "endChar": 51
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8fcdfa4_69177c4f",
         "filename": "platform/ext/target/arm/diphda/Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c",
         "patchSetId": 1
@@ -158,6 +278,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b364ad02_5f1d6e79",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-01T06:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8fcdfa4_69177c4f",
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e66fcb6_ecdb7e98",
         "filename": "platform/ext/target/arm/diphda/bl1/bl1_boot_hal.c",
         "patchSetId": 1
@@ -169,6 +307,30 @@
       "writtenOn": "2021-06-01T06:46:10Z",
       "side": 1,
       "message": "Please use /* */ instead of //.",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 6
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60b472b_4884719b",
+        "filename": "platform/ext/target/arm/diphda/bl1/bl1_boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-01T06:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e66fcb6_ecdb7e98",
       "range": {
         "startLine": 168,
         "startChar": 4,
@@ -204,6 +366,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85e2ef6f_1ad93962",
+        "filename": "platform/ext/target/arm/diphda/bl1/bl1_boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-01T06:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ccd5792_dd1bffcf",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 6
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad309ded_c621ae15",
         "filename": "platform/ext/target/arm/diphda/spm_hal.c",
         "patchSetId": 1
@@ -215,6 +401,30 @@
       "writtenOn": "2021-06-01T06:46:10Z",
       "side": 1,
       "message": "May I know where is this HAL implementation?\n\nIt may belong to another specific isolation configuration patch.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351aae5b_8aadae4c",
+        "filename": "platform/ext/target/arm/diphda/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-01T06:58:47Z",
+      "side": 1,
+      "message": "Ohh the function name is coming from OLD tf-m code. Its implemented above this function. Seems like the function name in NEW tf-m code is changed to \"tfm_spm_hal_setup_isolation_hw\".\n\nI think I should change the name of the function.",
+      "parentUuid": "ad309ded_c621ae15",
       "range": {
         "startLine": 73,
         "startChar": 4,
