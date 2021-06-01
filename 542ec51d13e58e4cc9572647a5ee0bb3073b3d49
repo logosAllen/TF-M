@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67187125_06cf7f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T06:13:18Z",
+      "side": 1,
+      "message": "Minor comments on comments.",
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070de724_4de7044b",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T06:13:18Z",
+      "side": 1,
+      "message": "\"so\" is unnecessary if \"as\" already exists.",
+      "range": {
+        "startLine": 463,
+        "startChar": 67,
+        "endLine": 463,
+        "endChar": 69
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d3c69d_2c816e4a",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T06:13:18Z",
+      "side": 1,
+      "message": "2?",
+      "range": {
+        "startLine": 464,
+        "startChar": 30,
+        "endLine": 464,
+        "endChar": 36
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f42cdb_6b425ab5",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T06:13:18Z",
+      "side": 1,
+      "message": "Any more details to replace \"nothing to do\"?\n\nPerhaps like \"RAM_LOAD and OVERWRITE_ONLY don\u0027t require any operation as both upgrade strategies don\u0027t support image revert.\"",
+      "range": {
+        "startLine": 463,
+        "startChar": 70,
+        "endLine": 464,
+        "endChar": 20
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0c4509_2b3760e0",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T06:13:18Z",
+      "side": 1,
+      "message": "It may be more clear if we swap the two cases:\n\nImage revert is supported in DIRECT_XIP upgrade strategy when MCUBOOT_DIRECT_XIP_REVERT is true and in SWAP upgrade strategy.",
+      "range": {
+        "startLine": 465,
+        "startChar": 20,
+        "endLine": 466,
+        "endChar": 40
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced23948_1da7d0c3",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T06:13:18Z",
+      "side": 1,
+      "message": "This sentence is too long. Split it a bit.\n\nIn these cases, the accepted image shall be set as a permanent one. Therefore, the accepted image can still be selected as the running image during next reboot up. Otherwise, the accepted image will be reverted and the previous one will be selected as the running image instead.",
+      "range": {
+        "startLine": 466,
+        "startChar": 42,
+        "endLine": 469,
+        "endChar": 58
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
