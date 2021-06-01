@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abee1905_11a991a8",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-01T06:47:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "070de724_4de7044b",
+      "range": {
+        "startLine": 463,
+        "startChar": 67,
+        "endLine": 463,
+        "endChar": 69
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71d3c69d_2c816e4a",
@@ -87,6 +111,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0263e5_b7e01de4",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-01T06:47:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71d3c69d_2c816e4a",
+      "range": {
+        "startLine": 464,
+        "startChar": 30,
+        "endLine": 464,
+        "endChar": 36
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa318f06_dd20da8d",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-01T06:47:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83f42cdb_6b425ab5",
+      "range": {
+        "startLine": 463,
+        "startChar": 70,
+        "endLine": 464,
+        "endChar": 20
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df0c4509_2b3760e0",
@@ -110,6 +182,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b53e51c_e92dea72",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-01T06:47:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df0c4509_2b3760e0",
+      "range": {
+        "startLine": 465,
+        "startChar": 20,
+        "endLine": 466,
+        "endChar": 40
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ced23948_1da7d0c3",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-06-01T06:13:18Z",
       "side": 1,
       "message": "This sentence is too long. Split it a bit.\n\nIn these cases, the accepted image shall be set as a permanent one. Therefore, the accepted image can still be selected as the running image during next reboot up. Otherwise, the accepted image will be reverted and the previous one will be selected as the running image instead.",
+      "range": {
+        "startLine": 466,
+        "startChar": 42,
+        "endLine": 469,
+        "endChar": 58
+      },
+      "revId": "542ec51d13e58e4cc9572647a5ee0bb3073b3d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25403bcf_2370c096",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-01T06:47:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ced23948_1da7d0c3",
       "range": {
         "startLine": 466,
         "startChar": 42,
