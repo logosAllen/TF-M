@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9235441_c9c4d4fd",
+        "filename": "secure_fw/spm/cmsis_func/tfm_secure_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-01T09:34:26Z",
+      "side": 1,
+      "message": "I kept the original return value of the function which is a tfm_status_e, being this an internal API specific of TF-M. I think in most of the codebase when we return a tfm_status_e we actually just specify an int32_t as return value, although this seems quite confusing. Might be worth to change the return value in the functions exposed by the secure api here to tfm_status_e ?",
+      "parentUuid": "85f0c4a5_879ec968",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "d8e83b3ec2a0b62fb60ac7be3f6a6d75c209de8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ec03e3f_517d0add",
         "filename": "secure_fw/spm/cmsis_func/tfm_secure_api.c",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-01T05:42:54Z",
       "side": 1,
       "message": "Any reason to change the type from uint32_t to int32_t?",
+      "range": {
+        "startLine": 55,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "d8e83b3ec2a0b62fb60ac7be3f6a6d75c209de8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7a151c_7108c2a8",
+        "filename": "secure_fw/spm/cmsis_func/tfm_secure_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-01T09:34:26Z",
+      "side": 1,
+      "message": "Sorry, typo.",
+      "parentUuid": "2ec03e3f_517d0add",
       "range": {
         "startLine": 55,
         "startChar": 10,
@@ -60,6 +108,30 @@
       "writtenOn": "2021-06-01T05:42:54Z",
       "side": 1,
       "message": "The original function return \"curr_part_data-\u003ecaller_client_id\" directly.\nAs you got the \"curr_part_data\" at the function begin, any reason to wrap it in  another function \"tfm_spm_read_caller_client_id\"?",
+      "range": {
+        "startLine": 81,
+        "startChar": 24,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "d8e83b3ec2a0b62fb60ac7be3f6a6d75c209de8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa33b87a_2fd360d0",
+        "filename": "secure_fw/spm/cmsis_func/tfm_secure_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-01T09:34:26Z",
+      "side": 1,
+      "message": "You\u0027re right, not needed. I will remove the function and just read the ID from the structure.",
+      "parentUuid": "675e4ea7_1900d216",
       "range": {
         "startLine": 81,
         "startChar": 24,
