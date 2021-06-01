@@ -16,6 +16,24 @@
       "message": "Does this line matter?",
       "revId": "9c7b9bec77d87a408f9d5594e429667c3c241e68",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2a7a10_fa4566ae",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-06-01T09:16:07Z",
+      "side": 0,
+      "message": "Removed after rebase.",
+      "parentUuid": "4fc390d6_c97fdfb7",
+      "revId": "9c7b9bec77d87a408f9d5594e429667c3c241e68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
