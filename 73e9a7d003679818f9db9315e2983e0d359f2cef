@@ -39,6 +39,30 @@
       },
       "revId": "73e9a7d003679818f9db9315e2983e0d359f2cef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34504eec_85724960",
+        "filename": "platform/ext/common/template/tfm_initial_attest_pub_key.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-01T09:51:23Z",
+      "side": 1,
+      "message": "Ah. typo from nowhere",
+      "parentUuid": "a6c6d241_2e2e2929",
+      "range": {
+        "startLine": 4,
+        "startChar": 28,
+        "endLine": 4,
+        "endChar": 30
+      },
+      "revId": "73e9a7d003679818f9db9315e2983e0d359f2cef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
