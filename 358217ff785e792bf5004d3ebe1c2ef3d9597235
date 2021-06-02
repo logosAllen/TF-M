@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aec3876_1a7af21d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-02T03:32:38Z",
+      "side": 1,
+      "message": "Suggest to rename the \"p_cmninf\" in spm_init to p_ldinf as well.",
+      "revId": "358217ff785e792bf5004d3ebe1c2ef3d9597235",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e68a6e_50d9bc89",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-02T03:32:38Z",
+      "side": 1,
+      "message": "load_info?\nOf course actually no one is referencing this field directly.",
+      "range": {
+        "startLine": 58,
+        "startChar": 36,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "358217ff785e792bf5004d3ebe1c2ef3d9597235",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
