@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2ed18e5_22488afa",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-02T02:10:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure which one looks more clear: expand all the checks or collapse them.\nImho, the previous one looks more readable. Can we just replace the error code?",
+      "revId": "d6c941f52a4f4b4f136cef6a1be8fd8909e96534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e208012_c89f621c",
         "filename": "secure_fw/spm/cmsis_func/spm_func.c",
         "patchSetId": 4
