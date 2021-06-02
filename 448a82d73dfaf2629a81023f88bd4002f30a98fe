@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e06b971_b608f8ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-06-02T12:15:55Z",
+      "side": 1,
+      "message": "This will allow the usage of ChachaPoly algorithm in TF-M, it is just a configuration change. I added this to all the configuration profiles but if it causes exceeded storage issues we can maybe remove it from the small profile.  ",
+      "revId": "448a82d73dfaf2629a81023f88bd4002f30a98fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
