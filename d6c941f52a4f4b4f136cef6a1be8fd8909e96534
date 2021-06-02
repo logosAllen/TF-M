@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e34370a5_5c40998f",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-02T22:45:22Z",
+      "side": 1,
+      "message": "Sorry, I meant \"svc_args[0] \u003d res;\" but I guess no big deal if it\u0027s going away anyway.",
+      "parentUuid": "78dc3b68_63f13552",
+      "range": {
+        "startLine": 955,
+        "startChar": 32,
+        "endLine": 955,
+        "endChar": 59
+      },
+      "revId": "d6c941f52a4f4b4f136cef6a1be8fd8909e96534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ade98b9_cce5a83a",
         "filename": "secure_fw/spm/ffm/tfm_boot_data.c",
         "patchSetId": 4
@@ -137,6 +161,30 @@
       "side": 1,
       "message": "This is handler code which packs the return value directly in the stacked context at svc_args[0] ready for return. To make this function return something we should change the prototype and then doing something similar in the caller anyway.",
       "parentUuid": "7ade98b9_cce5a83a",
+      "range": {
+        "startLine": 168,
+        "startChar": 28,
+        "endLine": 168,
+        "endChar": 55
+      },
+      "revId": "d6c941f52a4f4b4f136cef6a1be8fd8909e96534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9832ee9_5fd1eb2f",
+        "filename": "secure_fw/spm/ffm/tfm_boot_data.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-02T22:45:22Z",
+      "side": 1,
+      "message": "Again, sorry, I meant \"args[0] \u003d res;\"",
+      "parentUuid": "9034a28c_9c1cea5e",
       "range": {
         "startLine": 168,
         "startChar": 28,
