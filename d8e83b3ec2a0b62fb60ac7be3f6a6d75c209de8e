@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b45a2a96_6cf2839b",
+        "filename": "secure_fw/spm/cmsis_func/tfm_secure_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-06-02T01:52:23Z",
+      "side": 1,
+      "message": "Yes. Sorry, I meant \"enum tfm_status_e\".",
+      "parentUuid": "a9235441_c9c4d4fd",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "d8e83b3ec2a0b62fb60ac7be3f6a6d75c209de8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ec03e3f_517d0add",
         "filename": "secure_fw/spm/cmsis_func/tfm_secure_api.c",
         "patchSetId": 3
