@@ -41,6 +41,7 @@ include(config/set_config.cmake)
 # Load TF-M test suites setting, default build control flags
 if(TEST_S OR TEST_NS)
     include(${TFM_TEST_REPO_PATH}/test/config/set_config.cmake)
+    include(${TFM_TEST_REPO_PATH}/test/config/config_default.cmake)
     if(TEST_S)
         include(${TFM_TEST_REPO_PATH}/test/config/default_s_test_config.cmake)
     endif()
