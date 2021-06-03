@@ -60,10 +60,12 @@ config that has already been set at any of the prior stages.
    7. If it exists, TFM Profile specific config is applied from
       ``config/profile/<tfm_profile>.cmake``.
    8. ``config/config_default.cmake`` is loaded.
-   9. If TEST_S OR TEST_NS is set, then config from
-      ``${TFM_TEST_REPO_PATH}/test/config/set_config.cmake`` and
+   9. If TFM_TEST OR TEST_S OR TEST_NS OR other single test suite config like
+      TEST_NS_ATTESTATION (see Regression test configuration)is set, then config
+      from ``${TFM_TEST_REPO_PATH}/test/config/set_config.cmake`` and
       ``${TFM_TEST_REPO_PATH}/test/config/default_ns_test_config.cmake`` or
-      ``${TFM_TEST_REPO_PATH}/test/config/default_s_test_config.cmake``is
+      ``${TFM_TEST_REPO_PATH}/test/config/default_s_test_config.cmake`` or
+      ``${TFM_TEST_REPO_PATH}/test/config/default_test_config.cmake`` is
       applied.
 
 .. Warning::
@@ -125,9 +127,7 @@ important options are listed below.
 +---------------------+----------------------------------------+---------------+
 | TFM_PROFILE         | Set TFM profile.                       |               |
 +---------------------+----------------------------------------+---------------+
-| TEST_S              | Build secure regression tests.         | OFF           |
-+---------------------+----------------------------------------+---------------+
-| TEST_NS             | Build non-secure regression tests.     | OFF           |
+| TFM_TEST            | Build tests.                           | OFF           |
 +---------------------+----------------------------------------+---------------+
 | TEST_PSA_API        | Build PSA API TESTS for the given      |               |
 |                     | suite. Takes a PSA api ``SUITE`` as an |               |
@@ -137,14 +137,74 @@ important options are listed below.
 Regression test configuration
 -----------------------------
 
-Regression test configuration is controlled entirely by the ``TEST_S`` and
-``TEST_NS`` cmake variables.
+Regression test configuration is controlled entirely by the ``TFM_TEST`` and
+``TEST_NS`` or ``TEST_S`` or single test suite configuration cmake variables.
+The group test configurations and single test suite configurations are listed
+below.
 
-If regression testing is enabled, it will then enable all tests for the enabled
-secure partitions. If IPC mode is enabled via ``TFM_PSA_API`` the IPC tests will
-be enabled. QCBOR and T_COSE tests are linked to the Initial Attestation
-partition, as they are only used there. Multicore tests will be enabled if
-``TFM_MULTI_CORE_TOPOLOGY`` is enabled.
++---------------------+--------------------------------------------------------------------+---------------+
+| Parameter           | Description                                                        | Default value |
++=====================+====================================================================+===============+
+| TEST_NS             | Build non-secure regression tests.                                 | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S              | Build secure regression tests.                                     | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_ATTESTATION | Build non-secure regression Attestation tests.                     | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_T_COSE      | Build non-secure regression t_cose tests.                          | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_QCBOR       | Build non-secure regression QCBOR tests.                           | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_AUDIT       | Build non-secure regression Audit log tests.                       | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_CORE        | Build non-secure regression Core tests.                            | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_CRYPTO      | Build non-secure regression Crypto tests.                          | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_ITS         | Build non-secure regression ITS tests.                             | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_PS          | Build non-secure regression PS tests.                              | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_PLATFORM    | Build non-secure regression Platform tests.                        | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_FWU         | Build non-secure regression FWU tests.                             | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_IPC         | Build non-secure regression IPC tests.                             | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_SLIH_IRQ    | Build non-secure regression Second-Level Interrupt Handling tests. | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_FLIH_IRQ    | Build non-secure regression First-Level Interrupt Handling tests.  | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_MULTI_CORE  | Build non-secure regression multi-core tests.                      | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_ATTESTATION  | Build secure regression Attestation tests.                         | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_AUDIT        | Build secure regression Audit log tests.                           | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_CRYPTO       | Build secure regression Crypto tests.                              | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_ITS          | Build secure regression ITS tests.                                 | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_PS           | Build secure regression PS tests.                                  | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_PLATFORM     | Build secure regression Platform tests.                            | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_FWU          | Build secure regression FWU tests.                                 | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_IPC          | Build secure regression IPC tests.                                 | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+
+The related test suite can be opened when their dependencies like partitions or
+other specific configurations are set. Some test suites depend on other test
+suite and some test suites have confict with other test suite. They will be
+checked in ``${TFM_TEST_REPO_PATH}/test/config/check_config.cmake``.
+
+If TFM_TEST is enabled, it will then enable all tests for the enabled
+secure partitions. If TEST_S is enabled, it will then enable all secure tests
+for the enabled partitions. If TEST_NS is enabled, it will then enable all
+non-secure tests for the enabled partitions. If IPC mode is enabled via
+``TFM_PSA_API`` the IPC tests can be enabled. Multicore tests will be enabled
+if ``TFM_MULTI_CORE_TOPOLOGY`` is enabled.
 
 Some cryptographic tests can be enabled and disabled. This is done to prevent
 false failures from being reported when a smaller Mbed Crypto config is being
@@ -182,7 +242,8 @@ PSA test configuration
 
 PSA tests are configured by using the ``TEST_PSA_API`` cmake variable. The
 variable should be set to the name of the test suite that is desired. It is
-_not_ supported to set both ``TEST_PSA_API`` and ``TEST_S`` or ``TEST_NS``.
+_not_ supported to set both ``TEST_PSA_API`` and ``TEST_S`` or ``TEST_NS`` and
+``TFM_TEST``.
 
 The Functional API tests are:
  - ``CRYPTO``

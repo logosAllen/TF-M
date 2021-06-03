@@ -36,18 +36,79 @@ if(TFM_SYSTEM_DSP)
     message(FATAL_ERROR "Hardware DSP is currently not supported in TF-M")
 endif()
 
+if(TFM_TEST)
+    set(TEST_NS                             ON         CACHE BOOL      "Whether to build NS regression tests")
+    set(TEST_S                              ON         CACHE BOOL      "Whether to build S regression tests")
+endif()
+
+if(TEST_S OR
+    TEST_NS OR
+    TEST_NS_ATTESTATION OR
+    TEST_NS_T_COSE OR
+    TEST_NS_QCBOR OR
+    TEST_NS_AUDIT OR
+    TEST_NS_CORE OR
+    TEST_NS_CRYPTO OR
+    TEST_NS_ITS OR
+    TEST_NS_PS OR
+    TEST_NS_PLATFORM OR
+    TEST_NS_FWU OR
+    TEST_NS_IPC OR
+    TEST_NS_SLIH_IRQ OR
+    TEST_NS_FLIH_IRQ OR
+    TEST_NS_MULTI_CORE OR
+    TEST_S_ATTESTATION OR
+    TEST_S_AUDIT OR
+    TEST_S_CRYPTO OR
+    TEST_S_ITS OR
+    TEST_S_PS OR
+    TEST_S_PLATFORM OR
+    TEST_S_FWU OR
+    TEST_S_IPC)
+    set(TFM_TEST                            ON         CACHE BOOL      "Whether to build tests")
+endif()
+
 include(config/set_config.cmake)
 
 # Load TF-M test suites setting, default build control flags
-if(TEST_S OR TEST_NS)
+if(TFM_TEST)
     include(${TFM_TEST_REPO_PATH}/test/config/set_config.cmake)
-    include(${TFM_TEST_REPO_PATH}/test/config/config_default.cmake)
     if(TEST_S)
         include(${TFM_TEST_REPO_PATH}/test/config/default_s_test_config.cmake)
     endif()
     if(TEST_NS)
         include(${TFM_TEST_REPO_PATH}/test/config/default_ns_test_config.cmake)
     endif()
+
+    if(TEST_NS_ATTESTATION OR
+        TEST_NS_T_COSE OR
+        TEST_NS_QCBOR OR
+        TEST_NS_AUDIT OR
+        TEST_NS_CORE OR
+        TEST_NS_CRYPTO OR
+        TEST_NS_ITS OR
+        TEST_NS_PS OR
+        TEST_NS_PLATFORM OR
+        TEST_NS_FWU OR
+        TEST_NS_IPC OR
+        TEST_NS_SLIH_IRQ OR
+        TEST_NS_FLIH_IRQ OR
+        TEST_NS_MULTI_CORE)
+        set(TEST_NS                             ON         CACHE BOOL      "Whether to build NS regression tests")
+    endif()
+
+    if(TEST_S_ATTESTATION OR
+        TEST_S_AUDIT OR
+        TEST_S_CRYPTO OR
+        TEST_S_ITS OR
+        TEST_S_PS OR
+        TEST_S_PLATFORM OR
+        TEST_S_FWU OR
+        TEST_S_IPC)
+        set(TEST_S                              ON         CACHE BOOL      "Whether to build S regression tests")
+    endif()
+
+    include(${TFM_TEST_REPO_PATH}/test/config/config_default.cmake)
 endif()
 
 if(NOT ${CMAKE_GENERATOR} STREQUAL "Unix Makefiles" AND
@@ -87,7 +148,7 @@ tfm_toolchain_reload_compiler()
 
 include(${CMAKE_SOURCE_DIR}/config/check_config.cmake)
 
-if(TEST_S OR TEST_NS)
+if(TFM_TEST)
     include(${TFM_TEST_REPO_PATH}/test/config/check_config.cmake)
 endif()
 
@@ -113,7 +174,7 @@ if(BL2)
 endif()
 add_subdirectory(platform)
 
-if(NS AND (TEST_S OR TEST_NS))
+if(NS AND TFM_TEST)
     # Set to ${TFM_TEST_REPO_PATH}/test by default
     add_subdirectory(${TFM_TEST_PATH} ${CMAKE_CURRENT_BINARY_DIR}/test)
 endif()
