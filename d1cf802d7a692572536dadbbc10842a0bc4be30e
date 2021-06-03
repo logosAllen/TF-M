@@ -34,6 +34,264 @@
       "parentUuid": "ce7278a5_52f77440",
       "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1644190f_aac56e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "With this patch, secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc.template can be removed soon.",
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45df958f_1b9c945c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "#include \"load/irq_defs.h\"",
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aafd5c0_19f5fd94",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "load info context pointer",
+      "range": {
+        "startLine": 452,
+        "startChar": 25,
+        "endLine": 452,
+        "endChar": 41
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0683343_d1179f17",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "Remove this",
+      "range": {
+        "startLine": 458,
+        "startChar": 11,
+        "endLine": 458,
+        "endChar": 30
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f518ee_60bc78ee",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "#include \"tfm_plat_defs.h\" for TFM_PLAT_ERR_SUCCESS",
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49550d1_d38b6796",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "Can add a tab blank",
+      "range": {
+        "startLine": 185,
+        "startChar": 43,
+        "endLine": 185,
+        "endChar": 44
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed9839a_b58a31b0",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "Remove blank",
+      "range": {
+        "startLine": 191,
+        "startChar": 45,
+        "endLine": 191,
+        "endChar": 48
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd00f701_828917de",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "can be moved to last line.",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 197,
+        "endChar": 24
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddedf606_63a868c6",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "Remove space.",
+      "range": {
+        "startLine": 203,
+        "startChar": 18,
+        "endLine": 203,
+        "endChar": 19
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13b5df6_0e839305",
+        "filename": "secure_fw/spm/include/load/irq_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "new line EOF",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78700acd_3e1420cf",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "Move this ) to the end.",
+      "range": {
+        "startLine": 25,
+        "startChar": 52,
+        "endLine": 25,
+        "endChar": 53
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5715945_9931a7da",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T06:53:54Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 38,
+        "startChar": 70,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
