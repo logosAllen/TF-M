@@ -5,6 +5,8 @@
 #
 #-------------------------------------------------------------------------------
 
+include(${TFM_TEST_REPO_PATH}/test/suites/sp_test_suite.cmake)
+
 if (NOT TFM_PARTITION_PROTECTED_STORAGE)
     if(TFM_PARTITION_PSA_PROXY)
         add_library(tfm_app_rot_partition_ps INTERFACE)
@@ -42,9 +44,9 @@ target_sources(tfm_app_rot_partition_ps
         ps_utils.c
         $<$<BOOL:${PS_ENCRYPTION}>:crypto/ps_crypto_interface.c>
         $<$<BOOL:${PS_ENCRYPTION}>:ps_encrypted_object.c>
-        # The test_ps_nv_counters.c will be used instead, when secure test is ON
+        # The test_ps_nv_counters.c will be used instead, when TEST_S_PS is ON
         # and PS_TEST_NV_COUNTERS ON
-        $<$<NOT:$<AND:$<BOOL:${TEST_S}>,$<BOOL:${PS_TEST_NV_COUNTERS}>>>:nv_counters/ps_nv_counters.c>
+        $<$<NOT:$<AND:$<BOOL:${TEST_S_PS}>,$<BOOL:${PS_TEST_NV_COUNTERS}>>>:nv_counters/ps_nv_counters.c>
 )
 
 # The generated sources
