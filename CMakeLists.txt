@@ -38,6 +38,17 @@ endif()
 
 include(config/set_config.cmake)
 
+# Load TF-M test suites setting, default build control flags
+if(TEST_S OR TEST_NS)
+    include(${TFM_TEST_REPO_PATH}/test/config/set_config.cmake)
+    if(TEST_S)
+        include(${TFM_TEST_REPO_PATH}/test/config/default_s_test_config.cmake)
+    endif()
+    if(TEST_NS)
+        include(${TFM_TEST_REPO_PATH}/test/config/default_ns_test_config.cmake)
+    endif()
+endif()
+
 if(NOT ${CMAKE_GENERATOR} STREQUAL "Unix Makefiles" AND
    NOT ${CMAKE_GENERATOR} STREQUAL "Ninja")
     Message(FATAL_ERROR "Unsupported generator ${CMAKE_GENERATOR}. Hint: Try -G\"Unix Makefiles\"")
@@ -74,6 +85,10 @@ tfm_toolchain_reload_compiler()
 ############################ Config Check ######################################
 
 include(${CMAKE_SOURCE_DIR}/config/check_config.cmake)
+
+if(TEST_S OR TEST_NS)
+    include(${TFM_TEST_REPO_PATH}/test/config/check_config.cmake)
+endif()
 
 if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/check_config.cmake)
     include(platform/ext/target/${TFM_PLATFORM}/check_config.cmake)
