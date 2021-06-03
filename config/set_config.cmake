@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -49,3 +49,9 @@ endif()
 
 # Load defaults, setting options not already set
 include(config/config_default.cmake)
+
+# Load TF-M test suites setting, default build control flags
+if(TEST_S OR TEST_NS)
+    include(${TFM_TEST_REPO_PATH}/test/config/set_config.cmake)
+    include(${TFM_TEST_REPO_PATH}/test/config/default_config.cmake)
+endif()

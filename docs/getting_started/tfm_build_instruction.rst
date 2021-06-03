@@ -57,6 +57,9 @@ config that has already been set at any of the prior stages.
       accelerator type is applied if it exists.
    7. If it exists, TFM Profile specific config is applied from
       ``config/profile/<tfm_profile>.cmake``.
+   8. If TEST_S OR TEST_NS is set, then config from 
+      ``{TFM_TEST_REPO_PATH}/test/config/set_config.cmake`` and 
+      ``{TFM_TEST_REPO_PATH}/test/config/default_config.cmake``is applied.
    8. ``config/config_default.cmake`` is loaded.
 
 .. Warning::
