@@ -16,6 +16,23 @@
       "message": "Verified on Staging. \nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/104/\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/441/\n\nPlease get this patch merged together with TF-M patch https://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/10111. Otherwise CI would be blocked. ",
       "revId": "c9753112456a5825f8525e0fa9d5adfbc9f49177",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7422b919_66246298",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-03T05:22:01Z",
+      "side": 1,
+      "message": "Propose a early merge or you may have to keep rebasing. @David Hu",
+      "revId": "c9753112456a5825f8525e0fa9d5adfbc9f49177",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
