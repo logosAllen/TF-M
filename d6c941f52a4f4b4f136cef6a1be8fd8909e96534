@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e092d7b8_1762ca6f",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-03T17:53:41Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right we should propagate the error code to the callers. I have assessed this in PS6.",
+      "parentUuid": "e34370a5_5c40998f",
+      "range": {
+        "startLine": 955,
+        "startChar": 32,
+        "endLine": 955,
+        "endChar": 59
+      },
+      "revId": "d6c941f52a4f4b4f136cef6a1be8fd8909e96534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ade98b9_cce5a83a",
         "filename": "secure_fw/spm/ffm/tfm_boot_data.c",
         "patchSetId": 4
@@ -185,6 +209,30 @@
       "side": 1,
       "message": "Again, sorry, I meant \"args[0] \u003d res;\"",
       "parentUuid": "9034a28c_9c1cea5e",
+      "range": {
+        "startLine": 168,
+        "startChar": 28,
+        "endLine": 168,
+        "endChar": 55
+      },
+      "revId": "d6c941f52a4f4b4f136cef6a1be8fd8909e96534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514e8331_3e69e93f",
+        "filename": "secure_fw/spm/ffm/tfm_boot_data.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-03T17:53:41Z",
+      "side": 1,
+      "message": "Same as above, in PS6.",
+      "parentUuid": "c9832ee9_5fd1eb2f",
       "range": {
         "startLine": 168,
         "startChar": 28,
