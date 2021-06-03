@@ -56,6 +56,7 @@ TEST_S_ATTESTATION OR TEST_S_AUDIT OR TEST_S_CRYPTO OR TEST_S_ITS OR TEST_S_PS O
 
     # Set config by TF-M configuartion
     include(${TFM_TEST_REPO_PATH}/test/config/set_config.cmake)
+    include(${TFM_TEST_REPO_PATH}/test/config/common_config_default.cmake)
 
     # Load TEST_S/TEST_NS default build control flags if they are set
     if(TEST_S)
