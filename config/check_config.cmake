@@ -78,3 +78,9 @@ tfm_invalid_config(NOT TFM_FIH_PROFILE IN_LIST TFM_FIH_PROFILE_LIST)
 ########################### TF-M audit log #####################################
 
 tfm_invalid_config(TFM_PARTITION_AUDIT_LOG AND TFM_PSA_API)
+
+########################### TF-M test check #####################################
+
+if(TEST_S OR TEST_NS)
+    include(${TFM_TEST_REPO_PATH}/test/config/check_config.cmake)
+endif()
