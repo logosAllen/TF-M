@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df20ad4_ca52c7e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-03T17:55:32Z",
+      "side": 1,
+      "message": "This depends on the core test patch update available here:\n\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10211\n\nI have verified offline that this works.",
+      "revId": "444d31e3aa8d3d9c4501aa75b6d03db494e28b6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
