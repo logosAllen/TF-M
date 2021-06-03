@@ -50,6 +50,69 @@
       "message": "Wait for being merged together with CI patch",
       "revId": "c9753112456a5825f8525e0fa9d5adfbc9f49177",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bc79b6_7230ae57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-06-03T06:19:50Z",
+      "side": 1,
+      "message": "Sorry for last minute feedback",
+      "revId": "c9753112456a5825f8525e0fa9d5adfbc9f49177",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "077ce45b_2db7cc3d",
+        "filename": "platform/ext/target/arm/musca_b1/secure_enclave/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-06-03T06:19:50Z",
+      "side": 1,
+      "message": "This  should be updated too.",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 68,
+        "endChar": 33
+      },
+      "revId": "c9753112456a5825f8525e0fa9d5adfbc9f49177",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb791a2_dbeb43a7",
+        "filename": "platform/ext/target/arm/musca_b1/secure_enclave/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-06-03T06:19:50Z",
+      "side": 1,
+      "message": "And this too",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "c9753112456a5825f8525e0fa9d5adfbc9f49177",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
