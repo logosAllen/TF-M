@@ -50,14 +50,73 @@ endif()
 # Load defaults, setting options not already set
 include(config/config_default.cmake)
 
-# Load TF-M test suites setting, default build control flags
-if(TEST_S OR TEST_NS)
+# Load TF-M test suites setting
+if(TEST_S OR
+    TEST_NS OR
+    TEST_NS_ATTESTATION OR
+    TEST_NS_T_COSE OR
+    TEST_NS_QCBOR OR
+    TEST_NS_AUDIT OR
+    TEST_NS_CORE OR
+    TEST_NS_CRYPTO OR
+    TEST_NS_ITS OR
+    TEST_NS_PS OR
+    TEST_NS_PLATFORM OR
+    TEST_NS_FWU OR
+    TEST_NS_IPC OR
+    TEST_NS_SLIH_IRQ OR
+    TEST_NS_FLIH_IRQ OR
+    TEST_NS_MULTI_CORE OR
+    TEST_S_ATTESTATION OR
+    TEST_S_AUDIT OR
+    TEST_S_CRYPTO OR
+    TEST_S_ITS OR
+    TEST_S_PS OR
+    TEST_S_PLATFORM OR
+    TEST_S_FWU OR
+    TEST_S_IPC)
+
+    # Set config by TF-M configuartion
     include(${TFM_TEST_REPO_PATH}/test/config/set_config.cmake)
     include(${TFM_TEST_REPO_PATH}/test/config/common_config_default.cmake)
+
+    # Load TEST_S/TEST_NS default build control flags if they are set
     if(TEST_S)
         include(${TFM_TEST_REPO_PATH}/test/config/default_s_test_config.cmake)
     endif()
     if(TEST_NS)
         include(${TFM_TEST_REPO_PATH}/test/config/default_ns_test_config.cmake)
     endif()
+
+    # Force TEST_NS ON is single NS test ON
+    if(TEST_NS_ATTESTATION OR
+        TEST_NS_T_COSE OR
+        TEST_NS_QCBOR OR
+        TEST_NS_AUDIT OR
+        TEST_NS_CORE OR
+        TEST_NS_CRYPTO OR
+        TEST_NS_ITS OR
+        TEST_NS_PS OR
+        TEST_NS_PLATFORM OR
+        TEST_NS_FWU OR
+        TEST_NS_IPC OR
+        TEST_NS_SLIH_IRQ OR
+        TEST_NS_FLIH_IRQ OR
+        TEST_NS_MULTI_CORE)
+        set(TEST_NS                             ON         CACHE BOOL      "Whether to build NS regression tests" FORCE)
+    endif()
+
+    # Force TEST_S ON is single S test ON
+    if(TEST_S_ATTESTATION OR
+        TEST_S_AUDIT OR
+        TEST_S_CRYPTO OR
+        TEST_S_ITS OR
+        TEST_S_PS OR
+        TEST_S_PLATFORM OR
+        TEST_S_FWU OR
+        TEST_S_IPC)
+        set(TEST_S                              ON         CACHE BOOL      "Whether to build S regression tests" FORCE)
+    endif()
+
+    include(${TFM_TEST_REPO_PATH}/test/config/default_test_config.cmake)
 endif()
