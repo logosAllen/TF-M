@@ -16,6 +16,24 @@
       "message": "This will allow the usage of ChachaPoly algorithm in TF-M, it is just a configuration change. I added this to all the configuration profiles but if it causes exceeded storage issues we can maybe remove it from the small profile.  ",
       "revId": "448a82d73dfaf2629a81023f88bd4002f30a98fe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16eb3601_03d8e6e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-03T08:52:49Z",
+      "side": 1,
+      "message": "Thanks for the proposal!\n\nThe code size and memory footprint are critical in Profile Small and Profile Medium on resource constrained platforms. Therefore, the Profile Small/Medium only select a single symmetric cipher algorithm to minimize image size/memory footprint.\nAES algorithm is selected by default it is the most popular in IoT services.\n\nAdding Chacha algorithms may increase image size in Profile Small/Medium. Therefore I\u0027d suggest not to add Chacha in Profile Small/Medium.\n\nRegarding default config and Profile Large, it requires some profiling of the image size and memory consumption after adding Chacha algorithms.\nI will update my comment later.\n\nActually I\u0027d suggest to add platform specific mbedtls config, instead of modifying the default one.\nIt can be more flexible and more convenient in maintenance. Please see an example: \nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/nxp/common/mini_mbedcrypto_config.h\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/nxp/lpcxpresso55s69/lpcxpresso55s69_mbedcrypto_config.h",
+      "parentUuid": "1e06b971_b608f8ce",
+      "revId": "448a82d73dfaf2629a81023f88bd4002f30a98fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
