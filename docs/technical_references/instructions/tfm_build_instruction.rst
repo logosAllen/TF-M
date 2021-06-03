@@ -58,6 +58,9 @@ config that has already been set at any of the prior stages.
    7. If it exists, TFM Profile specific config is applied from
       ``config/profile/<tfm_profile>.cmake``.
    8. ``config/config_default.cmake`` is loaded.
+   9. If TEST_S OR TEST_NS is set, then config from
+      ``{TFM_TEST_REPO_PATH}/test/config/set_config.cmake`` and
+      ``{TFM_TEST_REPO_PATH}/test/config/default_config.cmake``is applied.
 
 .. Warning::
     This means that command-line settings are not applied when they conflict
