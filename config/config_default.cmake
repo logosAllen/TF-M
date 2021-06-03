@@ -12,8 +12,7 @@ set(CROSS_COMPILE                       arm-none-eabi CACHE STRING  "Cross-compi
 set(BL2                                 ON          CACHE BOOL      "Whether to build BL2")
 set(NS                                  ON          CACHE BOOL      "Whether to build NS app")
 
-set(TEST_S                              OFF         CACHE BOOL      "Whether to build S regression tests")
-set(TEST_NS                             OFF         CACHE BOOL      "Whether to build NS regression tests")
+set(TFM_TEST                            OFF         CACHE BOOL      "Whether to build tests")
 set(TEST_PSA_API                        ""          CACHE STRING    "Which (if any) of the PSA API tests should be compiled")
 
 set(TFM_PSA_API                         OFF         CACHE BOOL      "Use PSA api (IPC mode) instead of secure library mode")
