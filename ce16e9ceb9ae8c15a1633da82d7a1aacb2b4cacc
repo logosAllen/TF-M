@@ -16,6 +16,23 @@
       "message": "Hi Thomas, could you apply the linker script file change like this patch to IAR, and upload a patch?\n\nCreate BSS sections to collect some ZI data. These data are defined with __attribute__((section(.bss.xxx))).",
       "revId": "ce16e9ceb9ae8c15a1633da82d7a1aacb2b4cacc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a11257d_ee12913e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-06-03T10:24:46Z",
+      "side": 1,
+      "message": "Have not analyzed the semantics of the patch, but have implemented the same fix for IAR in #10208",
+      "revId": "ce16e9ceb9ae8c15a1633da82d7a1aacb2b4cacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
