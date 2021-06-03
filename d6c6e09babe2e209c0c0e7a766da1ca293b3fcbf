@@ -33,6 +33,24 @@
       "message": "So what does \"SLIH\" stand for?",
       "revId": "d6c6e09babe2e209c0c0e7a766da1ca293b3fcbf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "899bd927_be3d792c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T02:09:15Z",
+      "side": 1,
+      "message": "It stands for Second-Level Interrupt Handling.\nIn this model, interrupts are defered to Partition Thread.\nThe \"first level\" only set s a signal for the partition.\nWhen the Partition is scheduled, the interrupt gets the chance to be handled.\nYou can refer to https://developer.arm.com/documentation/aes0039/latest for details.",
+      "parentUuid": "ac850229_2138053d",
+      "revId": "d6c6e09babe2e209c0c0e7a766da1ca293b3fcbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
