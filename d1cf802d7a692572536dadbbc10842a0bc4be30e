@@ -184,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96e1117b_e0637351",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T07:32:17Z",
+      "side": 1,
+      "message": "Return value is a pointer, it does not have s sign.",
+      "parentUuid": "3dd65e9f_78615454",
+      "range": {
+        "startLine": 458,
+        "startChar": 11,
+        "endLine": 458,
+        "endChar": 30
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5f518ee_60bc78ee",
         "filename": "secure_fw/spm/cmsis_psa/static_load.c",
         "patchSetId": 2
@@ -489,6 +513,30 @@
       "side": 1,
       "message": "Shouldn\u0027t it fail compile?\nWhy didn\u0027t I get any...",
       "parentUuid": "78700acd_3e1420cf",
+      "range": {
+        "startLine": 25,
+        "startChar": 52,
+        "endLine": 25,
+        "endChar": 53
+      },
+      "revId": "d1cf802d7a692572536dadbbc10842a0bc4be30e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa657d29_9882102c",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-03T07:32:17Z",
+      "side": 1,
+      "message": "No compile error of course.\nLast item was not included in the bracket. :)",
+      "parentUuid": "f18ae7dc_c641aa9d",
       "range": {
         "startLine": 25,
         "startChar": 52,
