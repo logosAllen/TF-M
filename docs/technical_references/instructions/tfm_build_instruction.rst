@@ -60,6 +60,13 @@ config that has already been set at any of the prior stages.
    7. If it exists, TFM Profile specific config is applied from
       ``config/profile/<tfm_profile>.cmake``.
    8. ``config/config_default.cmake`` is loaded.
+   9. If ``TEST_S`` or ``TEST_NS`` or other single test suite config like
+      ``TEST_NS_ATTESTATION`` (see Regression test configuration)is set, then
+      config from ``${TFM_TEST_REPO_PATH}/test/config/set_config.cmake`` and
+      ``${TFM_TEST_REPO_PATH}/test/config/default_ns_test_config.cmake`` or
+      ``${TFM_TEST_REPO_PATH}/test/config/default_s_test_config.cmake`` or
+      ``${TFM_TEST_REPO_PATH}/test/config/default_test_config.cmake`` is
+      applied.
 
 .. Warning::
     This means that command-line settings are not applied when they conflict
@@ -132,14 +139,67 @@ important options are listed below.
 Regression test configuration
 -----------------------------
 
-Regression test configuration is controlled entirely by the ``TEST_S`` and
-``TEST_NS`` cmake variables.
+Regression test configuration is controlled entirely by ``TEST_NS`` or
+``TEST_S`` or single test suite configuration cmake variables. The group test
+configurations and single test suite configurations are listed below.
+
++---------------------+--------------------------------------------------------------------+---------------+
+| Parameter           | Description                                                        | Default value |
++=====================+====================================================================+===============+
+| TEST_NS_ATTESTATION | Build non-secure regression Attestation tests.                     | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_T_COSE      | Build non-secure regression t_cose tests.                          | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_QCBOR       | Build non-secure regression QCBOR tests.                           | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_AUDIT       | Build non-secure regression Audit log tests.                       | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_CORE        | Build non-secure regression Core tests.                            | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_CRYPTO      | Build non-secure regression Crypto tests.                          | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_ITS         | Build non-secure regression ITS tests.                             | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_PS          | Build non-secure regression PS tests.                              | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_PLATFORM    | Build non-secure regression Platform tests.                        | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_FWU         | Build non-secure regression FWU tests.                             | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_IPC         | Build non-secure regression IPC tests.                             | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_SLIH_IRQ    | Build non-secure regression Second-Level Interrupt Handling tests. | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_FLIH_IRQ    | Build non-secure regression First-Level Interrupt Handling tests.  | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_NS_MULTI_CORE  | Build non-secure regression multi-core tests.                      | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_ATTESTATION  | Build secure regression Attestation tests.                         | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_AUDIT        | Build secure regression Audit log tests.                           | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_CRYPTO       | Build secure regression Crypto tests.                              | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_ITS          | Build secure regression ITS tests.                                 | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_PS           | Build secure regression PS tests.                                  | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_PLATFORM     | Build secure regression Platform tests.                            | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_FWU          | Build secure regression FWU tests.                                 | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+| TEST_S_IPC          | Build secure regression IPC tests.                                 | OFF           |
++---------------------+--------------------------------------------------------------------+---------------+
+
+The single test suite can be opened when their dependencies like partitions or
+other specific configurations are set. Some test suites depend on other test
+suite and some test suites have confict with other test suite. They will be
+checked in ``${TFM_TEST_REPO_PATH}/test/config/check_config.cmake``.
 
 If regression testing is enabled, it will then enable all tests for the enabled
 secure partitions. If IPC mode is enabled via ``TFM_PSA_API`` the IPC tests will
-be enabled. QCBOR and T_COSE tests are linked to the Initial Attestation
-partition, as they are only used there. Multicore tests will be enabled if
-``TFM_MULTI_CORE_TOPOLOGY`` is enabled.
+be enabled. Multicore tests will be enabled if ``TFM_MULTI_CORE_TOPOLOGY`` is
+enabled.
 
 Some cryptographic tests can be enabled and disabled. This is done to prevent
 false failures from being reported when a smaller Mbed Crypto config is being
