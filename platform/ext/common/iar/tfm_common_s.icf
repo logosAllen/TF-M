@@ -40,9 +40,9 @@ define block TFM_UNPRIV_CODE with alignment = 32 {
        };
 
     /**** Section for holding partition static data */
-#define block TFM_SP_STATIC_LIST with alignment = 4 {
+define block TFM_SP_STATIC_LIST with alignment = 4 {
     ro section .partition_info object load_info_*.o,
-}
+};
 
     /**** PSA RoT RO part (CODE + RODATA) start here */
     /*
@@ -163,6 +163,16 @@ define overlay HEAP_OVL {block ARM_LIB_HEAP};
 keep {block HEAP, block ARM_LIB_HEAP};
 
 define block ER_TFM_DATA          with alignment = 8 {readwrite};
+
+define block ER_PART_RT_POOL      with alignment = 4 {
+    zi section .bss.part_runtime
+};
+
+define block ER_SERV_RT_POOL      with alignment = 4 {
+    zi section .bss.serv_runtime
+};
+
+keep {block ER_PART_RT_POOL, block ER_SERV_RT_POOL};
 
     /**** PSA RoT DATA start here */
     /*
@@ -314,6 +324,10 @@ define block PRIV_DATA with fixed order {
     overlay HEAP_OVL,
 
     block ER_TFM_DATA,
+
+    block ER_PART_RT_POOL,
+
+    block ER_SERV_RT_POOL,
 
     /**** PSA RoT DATA start here */
     /*
