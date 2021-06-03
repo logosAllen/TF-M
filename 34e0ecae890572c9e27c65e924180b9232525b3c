@@ -3,6 +3,207 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f092e681_96089498",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T08:57:22Z",
+      "side": 1,
+      "message": "I think this can be saved(I mean it is not necessary.)",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "34e0ecae890572c9e27c65e924180b9232525b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29922c3_22e46424",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T08:57:22Z",
+      "side": 1,
+      "message": "Support?",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "34e0ecae890572c9e27c65e924180b9232525b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a8c825_b2a2c24e",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T08:57:22Z",
+      "side": 1,
+      "message": "Not necessary",
+      "range": {
+        "startLine": 113,
+        "startChar": 42,
+        "endLine": 113,
+        "endChar": 43
+      },
+      "revId": "34e0ecae890572c9e27c65e924180b9232525b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4b6db1_0838780f",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T08:57:22Z",
+      "side": 1,
+      "message": "validates",
+      "range": {
+        "startLine": 113,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "34e0ecae890572c9e27c65e924180b9232525b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6236e07_2631be29",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T08:57:22Z",
+      "side": 1,
+      "message": "\" and \"",
+      "range": {
+        "startLine": 113,
+        "startChar": 60,
+        "endLine": 113,
+        "endChar": 61
+      },
+      "revId": "34e0ecae890572c9e27c65e924180b9232525b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f06c91_ac03a244",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T08:57:22Z",
+      "side": 1,
+      "message": "uses",
+      "range": {
+        "startLine": 114,
+        "startChar": 28,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "34e0ecae890572c9e27c65e924180b9232525b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82d7640_c7729b31",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T08:57:22Z",
+      "side": 1,
+      "message": "without the need to psa_connect and close",
+      "revId": "34e0ecae890572c9e27c65e924180b9232525b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c696f65e_09ba2eb4",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T08:57:22Z",
+      "side": 1,
+      "message": "These don\u0027t belong to the change of the psa_connect.",
+      "range": {
+        "startLine": 120,
+        "startChar": 65,
+        "endLine": 122,
+        "endChar": 5
+      },
+      "revId": "34e0ecae890572c9e27c65e924180b9232525b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c697a3_cefcca55",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-03T08:57:22Z",
+      "side": 1,
+      "message": "Please refer to xxxx for details",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 18
+      },
+      "revId": "34e0ecae890572c9e27c65e924180b9232525b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fd48671_8fbf8495",
         "filename": "docs/technical_references/stateless_rot_service.rst",
         "patchSetId": 5
