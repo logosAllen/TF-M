@@ -80,7 +80,8 @@ tfm_invalid_config(NOT TFM_FIH_PROFILE IN_LIST TFM_FIH_PROFILE_LIST)
 
 tfm_invalid_config(TFM_PARTITION_AUDIT_LOG AND TFM_PSA_API)
 
-########################### TF-M Tests     #####################################
+########################### TF-M test check #####################################
 
-tfm_invalid_config(TFM_ENABLE_SLIH_TEST AND TFM_ISOLATION_LEVEL GREATER 1)
-tfm_invalid_config(TFM_ENABLE_SLIH_TEST AND NOT TFM_PSA_API)
+if(TEST_S OR TEST_NS)
+    include(${TFM_TEST_REPO_PATH}/test/config/check_config.cmake)
+endif()

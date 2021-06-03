@@ -54,7 +54,7 @@ uint32_t tfm_plat_test_get_userled_mask(void);
  * the timer should be long enough so that the test service can go to the state
  * where it starts waiting for the interrupt.
  */
-#ifdef TFM_ENABLE_SLIH_TEST
+#ifdef TEST_NS_IRQ_SLIH
 TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_SLIH_TEST", "APP-ROT")
 #endif
 void tfm_plat_test_secure_timer_start(void);
@@ -62,7 +62,7 @@ void tfm_plat_test_secure_timer_start(void);
 /**
  * \brief Stops the Secure timer and clears the timer interrupt.
  */
-#ifdef TFM_ENABLE_SLIH_TEST
+#ifdef TEST_NS_IRQ_SLIH
 TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_SLIH_TEST", "APP-ROT")
 #endif
 void tfm_plat_test_secure_timer_stop(void);

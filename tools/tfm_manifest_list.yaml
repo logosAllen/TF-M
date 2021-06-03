@@ -281,7 +281,7 @@
       "manifest": "${TFM_TEST_PATH}/test_services/tfm_slih_test_service/tfm_slih_test_service.yaml",
       "source_path": "${TFM_TEST_PATH}",
       "tfm_partition_ipc": true,
-      "conditional": "TFM_ENABLE_SLIH_TEST",
+      "conditional": "TEST_NS_IRQ_SLIH",
       "version_major": 0,
       "version_minor": 1,
       "linker_pattern": {
