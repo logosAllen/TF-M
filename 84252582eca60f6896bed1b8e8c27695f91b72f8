@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb411f1_626f5d68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-06-04T11:45:33Z",
+      "side": 1,
+      "message": "@lairdjm: I applied the patch to the Laird-53 as well, but this function is only used in the psa-arch-tests and I realized there is no port for the laird-53. Are you planning to make a port of the psa-arch-tests?",
+      "revId": "84252582eca60f6896bed1b8e8c27695f91b72f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
