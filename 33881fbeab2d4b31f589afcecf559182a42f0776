@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0bc6be_67504783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T09:48:28Z",
+      "side": 1,
+      "message": "Did you figure out how many bytes it can save? It adds more source code(RO_CODE size probably is increased).\n\nAs there is only one entry for the attestion currently, how about just decrease the size of the buf to store the read data to a less value? And increase it when new entry for TLV_MAJOR_IAS is added into the shared memory in the MCUboot.",
+      "revId": "33881fbeab2d4b31f589afcecf559182a42f0776",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
