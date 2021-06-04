@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03477c9e_00013432",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "I suggest to rename \"partition_id\" to \"client id\" as it can be the client ID of a nonsecure application.",
+      "range": {
+        "startLine": 32,
+        "startChar": 50,
+        "endLine": 32,
+        "endChar": 62
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42628697_2bc08fe6",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "\"Check\"?",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 10
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051591e7_1f793a33",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "\"idx\"?",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 17
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b8fc82_2deca516",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "Ditto. How about renaming \"partition_id\" to \"client_id\"?",
+      "range": {
+        "startLine": 80,
+        "startChar": 39,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c3047b_dedff16b",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "key always equals to handle_owner[slot_idx].key, right? If so, I think either remove the key argument or replace the \"slot_idx\" with \"owner\" would be better.",
+      "range": {
+        "startLine": 101,
+        "startChar": 32,
+        "endLine": 101,
+        "endChar": 66
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a18c53_11442e33",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "Adding \"NULL\" check would be better.",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee2a1c2_8441b264",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "Can you helo me understand the benefit of add the empty define instead of behave differently in the source code where this function/macro is called?",
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c053c804_76aeff23",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "Adding \"NULL\" check would be better.",
+      "range": {
+        "startLine": 113,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c789e6e_d34fdfb5",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "Can you help me understand why this function is defined as inline?",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 14
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29885c5_ddc44b06",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "The name is a bit weird. How about encode_key_id?",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 38
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af8a745_01b55cc9",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T07:21:38Z",
+      "side": 1,
+      "message": "Adding \"NULL\" check would be better.",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
