@@ -67,6 +67,24 @@
       "message": "We want to avoid file duplication when it can be loaded easily from the original SDK project.\nTFM uses this approach already for mbedTLS, MCUboot, PSA Arch tests, TFM tests. \n\nIf changes/fixes are needed, it is possible to add patches (as TFM already does for mbedTLS and PSA tests).\nWith new SDK major release, we just update the SDK version number (as TFM does for other projects).\nWe do nothing different than TFM already have.\n\n",
       "revId": "49d5e4a3365502d3f188a78e0612b1781e3fa67c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5032d6_fc93413f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-04T12:23:28Z",
+      "side": 1,
+      "message": "Andrej, Zephyr currently does not want to allow integrating with external projects (e.g. TFM) that are pulling external external trees during build time. For the repositories you mention (mbedtls, mcuboot, etc.) TF-M CMake framework provides options for supplying paths to a pre-checked-out version of these repositories, by overriding the corresponding PATH options. In Zephyr we check out the required versions (of mbedtls, mcuboot, etc.) in our organization and then build TFM overriding the CMake PATH variables. Can you do something similar for the NXP HAL files? So the files could be part of the existing NXP HAL module repository in Zephyr and in the TFM build we would only need to override a default \u003cTFM_PLATFORM_NXP_HAL_FILE_PATH\u003e CMake variable (i.e. change it from \"DOWNLOAD\" to the actual path to the directory).\n\nOtherwise in Zephyr we only have a realistic option on maintaining ourselves downstream TFM patches, where the NXP files are checked out locally in the TFM module code-base. This is a big maintenance burden of course, and we want to avoid it.",
+      "parentUuid": "8e4a05c3_802eb09f",
+      "revId": "49d5e4a3365502d3f188a78e0612b1781e3fa67c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
