@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "387dc7e6_73e605f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-06-04T11:43:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90b7b58d_2bb63273",
+      "range": {
+        "startLine": 10,
+        "startChar": 66,
+        "endLine": 10,
+        "endChar": 84
+      },
+      "revId": "b6fe6040f0e40245d93b02259abdd15c5fc628b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e01044e_452d7125",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d98d369_17c6a608",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-06-04T11:43:56Z",
+      "side": 1,
+      "message": "Good catch! I don\u0027t see a reason to check for the reset reason when the memory has been initialized already, so I updated the patch",
+      "parentUuid": "9e01044e_452d7125",
+      "revId": "b6fe6040f0e40245d93b02259abdd15c5fc628b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f80eb5a6_152295ef",
         "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
         "patchSetId": 1
@@ -54,6 +96,24 @@
       "writtenOn": "2021-06-03T17:02:25Z",
       "side": 1,
       "message": "Are the two ways of setting is_pinreset identical? If so, why the conditional compilation?",
+      "revId": "b6fe6040f0e40245d93b02259abdd15c5fc628b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbbb4a4_be80ad26",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-06-04T11:43:56Z",
+      "side": 1,
+      "message": "They were not identical, as different platforms have different peripheral definitions and masks. However, I found a mask definition that already handles this conditional, so I was able to remove it from this patch!",
+      "parentUuid": "f80eb5a6_152295ef",
       "revId": "b6fe6040f0e40245d93b02259abdd15c5fc628b5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
