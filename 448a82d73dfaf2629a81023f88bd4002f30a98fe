@@ -34,6 +34,24 @@
       "parentUuid": "1e06b971_b608f8ce",
       "revId": "448a82d73dfaf2629a81023f88bd4002f30a98fe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59c176d_f3951254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-04T02:02:24Z",
+      "side": 1,
+      "message": "Mbed TLS also supports to add platform specific configs. Platform can add a MBEDTLS_USER_CONFIG_FILE. The Mbed TLS config file will include this platform specific config at the end:\n\n#if defined(MBEDTLS_USER_CONFIG_FILE)\n#include MBEDTLS_USER_CONFIG_FILE\n#endif",
+      "parentUuid": "16eb3601_03d8e6e2",
+      "revId": "448a82d73dfaf2629a81023f88bd4002f30a98fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
