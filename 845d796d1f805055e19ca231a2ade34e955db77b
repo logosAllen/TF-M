@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f63f6b_ec9a7126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-06-04T03:21:30Z",
+      "side": 1,
+      "message": "Verified on Staging CI. Per-Patch could pass. \nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/107/\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/448/\nSome build cases failed because Staging is not stable recently. All of them could pass after manually rebuilt. ",
+      "revId": "845d796d1f805055e19ca231a2ade34e955db77b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
