@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20653a80_56688e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-04T10:43:02Z",
+      "side": 1,
+      "message": "Copying folks from Nordic, so they are in sync. This partial re-organization of the linker script is done to save some code footprint. It is required due to the nRF IDAU special NSC section alignment requirements.",
+      "revId": "b273a8d5911440ccb52f6a0e0a8da7e1f27b2c49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
