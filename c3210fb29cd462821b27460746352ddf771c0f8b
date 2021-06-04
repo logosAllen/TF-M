@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423c481e_22d78708",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T10:04:26Z",
+      "side": 1,
+      "message": "#define SET_FWU_MINOR(sw_module, claim)  \\\nFirst mcuboot_image_id and then sw_module.",
+      "revId": "c3210fb29cd462821b27460746352ddf771c0f8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6ec2ea_1396b410",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-04T10:04:26Z",
+      "side": 1,
+      "message": "Please add this check:            \nif (tlv_entry.tlv_len !\u003d sizeof(struct image_version)) {\n                return PSA_ERROR_GENERIC_ERROR;\n            }",
+      "revId": "c3210fb29cd462821b27460746352ddf771c0f8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
