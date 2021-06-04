@@ -16,6 +16,24 @@
       "message": "@lairdjm: I applied the patch to the Laird-53 as well, but this function is only used in the psa-arch-tests and I realized there is no port for the laird-53. Are you planning to make a port of the psa-arch-tests?",
       "revId": "84252582eca60f6896bed1b8e8c27695f91b72f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df6d1d0_408f6175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-04T12:17:52Z",
+      "side": 1,
+      "message": "The psa-arch-tests port is common for nrf53 and nrf91, so maybe it works for your platform as well.",
+      "parentUuid": "1cb411f1_626f5d68",
+      "revId": "84252582eca60f6896bed1b8e8c27695f91b72f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
