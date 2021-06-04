@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40ae02e5_764d3111",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-04T07:27:43Z",
+      "side": 1,
+      "message": "This is to avoid someone uses UNI list operations on the BI list items, as they both have \u0027next\u0027.",
+      "parentUuid": "75e8bd97_97d1e7cf",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "d53fbc37e03e18e2c4a3ba3ace05367510ce27cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7bdcf86_ee6721c5",
         "filename": "secure_fw/spm/include/lists.h",
         "patchSetId": 1
