@@ -33,6 +33,24 @@
       "message": "Hi Thomas, could you rebase the patch to master branch so it can be merged?",
       "revId": "d41dbb7951db794bce7b4af2d79b767d0f6e1095",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72df6abb_8fb52a5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-06-04T09:37:59Z",
+      "side": 1,
+      "message": "I get conflicts in:\nsecure_fw/spm/cmsis_psa/static_load.c\nsecure_fw/spm/cmsis_psa/spm_ipc.h\nsecure_fw/spm/cmsis_psa/spm_ipc.c\n\nNone of this is due to my changes.\n\nDo I need some other changes, or should I just apply my fix on master instead of on top of your patch?",
+      "parentUuid": "90bfd473_2c824049",
+      "revId": "d41dbb7951db794bce7b4af2d79b767d0f6e1095",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
