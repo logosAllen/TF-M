@@ -37,7 +37,8 @@ LR_CODE S_CODE_START {
     /**** This initial section contains mainly the SPM code and RO-data */
     ER_TFM_CODE +0 ALIGN 32 {
         *.o (RESET +First)
-        * (+RO)
+        *libtfm_spm* (+RO)
+        *libplatform_s* (+RO)
     }
 
     /**** Section for holding partition RO load data */
@@ -102,11 +103,7 @@ LR_CODE S_CODE_START {
     /**** Unprivileged Secure code + RO-data starts here */
     TFM_UNPRIV_CODE +0 ALIGN 32 {
         *(SFN)
-        *armlib* (+RO)
-        *libtfm_sprt.a (+RO)
-        *psa_client.* (+RO)
-        *psa_service.* (+RO)
-        *psa_lifecycle.* (+RO)
+        * (+RO)
     }
 
     PT_RO_END +0 ALIGN 32 EMPTY 0x0 {
