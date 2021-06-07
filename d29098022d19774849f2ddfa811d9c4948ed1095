@@ -16,6 +16,24 @@
       "message": "It makes a lot of sense to move tools documents from getting started page.\nI\u0027m wondering if it is also reasonable to create a dedicated page for tools, at the same level with technical_references.\nThere are too many design documents under technical_references. I\u0027m not sure if developers can discover it if it is surrounded by dozens of design documents.\n\nIf technical_reference does be the best place to hold tools document, I\u0027d suggest to create a dedicated design doc page and move all the design documents under it. Then create a dedicated tools document page and put all tools docs under that page.",
       "revId": "d29098022d19774849f2ddfa811d9c4948ed1095",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5dc41a0_de3fe54e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T02:46:07Z",
+      "side": 1,
+      "message": "I prefer not since there will be more chapters in home page,not simple and friendly.\nBut we can create dedicated folder under the technical_reference, like \u0027design document\u0027, \u0027tools\u0027, and so on. In the home page, will introduce what the \u0027technical_reference\u0027 chapter introduce, so the reader can quickly know where to find the document they need.",
+      "parentUuid": "a0ca74ed_8b5121ce",
+      "revId": "d29098022d19774849f2ddfa811d9c4948ed1095",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
