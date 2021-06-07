@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd322577_76c14fa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-07T08:17:56Z",
+      "side": 1,
+      "message": "NOTE: This will fail on the CI until the corresponding patch in the tf-m-tests gets merged as this patch now adds a new error return code which the original test case does not expect.",
+      "revId": "b23e4ff97307d4681c9f994bb3391a2fbb2bf624",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
