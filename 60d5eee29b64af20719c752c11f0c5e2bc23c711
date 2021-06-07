@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f385dcd9_778d1b1e",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03477c9e_00013432",
+      "range": {
+        "startLine": 32,
+        "startChar": 50,
+        "endLine": 32,
+        "endChar": 62
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42628697_2bc08fe6",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9258633_c4e9507b",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42628697_2bc08fe6",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 10
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "051591e7_1f793a33",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-06-04T07:21:38Z",
       "side": 1,
       "message": "\"idx\"?",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 17
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5016ebaa_234c8f9e",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "051591e7_1f793a33",
       "range": {
         "startLine": 68,
         "startChar": 12,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccee26dc_82c12924",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "It follows the other functions. But it does be more reasonable to replace partition_id with client_id",
+      "parentUuid": "26b8fc82_2deca516",
+      "range": {
+        "startLine": 80,
+        "startChar": 39,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8c3047b_dedff16b",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2021-06-04T07:21:38Z",
       "side": 1,
       "message": "key always equals to handle_owner[slot_idx].key, right? If so, I think either remove the key argument or replace the \"slot_idx\" with \"owner\" would be better.",
+      "range": {
+        "startLine": 101,
+        "startChar": 32,
+        "endLine": 101,
+        "endChar": 66
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c2bde3_907d2641",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "Please check the functions calling this static function.\nThe handle_owner slot is not set yet while encoding this key structure.",
+      "parentUuid": "b8c3047b_dedff16b",
       "range": {
         "startLine": 101,
         "startChar": 32,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3101bd18_9a807753",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "It is intentional to skip checking NULL.\nThis is a static function and encoded_key is the private variable of the caller function. It is not passed in from other modules outside this file. Therefore I skip the check here.",
+      "parentUuid": "a3a18c53_11442e33",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ee2a1c2_8441b264",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 4
@@ -158,6 +302,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c52d01af_730dcea4",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "It is one of alternatives to handle different implementations managed by pre-processor flag.\n\nDefining an empty function can get rid of adding multiple pre-processor flags in the caller functions. It will make the main routine and caller functions more clean and readable.",
+      "parentUuid": "6ee2a1c2_8441b264",
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c053c804_76aeff23",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 4
@@ -169,6 +331,30 @@
       "writtenOn": "2021-06-04T07:21:38Z",
       "side": 1,
       "message": "Adding \"NULL\" check would be better.",
+      "range": {
+        "startLine": 113,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69834129_80b9565e",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "Similarly, it is intentional to skip checking idx. The idx is an internal variable of caller function.",
+      "parentUuid": "c053c804_76aeff23",
       "range": {
         "startLine": 113,
         "startChar": 5,
@@ -204,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30e77d5b_8eb546be",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "inline function can be embedded directly into the caller function, without actual function call and exit.\nThis function is very simple so it can be easily implemented as one or two instructions in the caller function. It can save additional function call and exit, stack save and load.",
+      "parentUuid": "3c789e6e_d34fdfb5",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 14
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d29885c5_ddc44b06",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 4
@@ -227,6 +437,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7b275ee_46c47438",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "It is following mbedtls_svc_key_id_make()",
+      "parentUuid": "d29885c5_ddc44b06",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 38
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3af8a745_01b55cc9",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 4
@@ -238,6 +472,30 @@
       "writtenOn": "2021-06-04T07:21:38Z",
       "side": 1,
       "message": "Adding \"NULL\" check would be better.",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "60d5eee29b64af20719c752c11f0c5e2bc23c711",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2d24ba_406439ec",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-07T08:35:17Z",
+      "side": 1,
+      "message": "Please see the reply above.",
+      "parentUuid": "3af8a745_01b55cc9",
       "range": {
         "startLine": 135,
         "startChar": 4,
