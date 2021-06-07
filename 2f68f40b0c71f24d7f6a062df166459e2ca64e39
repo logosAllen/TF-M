@@ -34,6 +34,24 @@
       "parentUuid": "9fed83b3_5f62bab8",
       "revId": "2f68f40b0c71f24d7f6a062df166459e2ca64e39",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b38687_4add2415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000603
+      },
+      "writtenOn": "2021-06-07T14:58:23Z",
+      "side": 1,
+      "message": "Hi David,\n\nThank you for the explanation. \n\nI think it may be problematic to compare defined/not defined states of that variable. For example, when users wish to flip between checked out repository option and download from git option, they need to delete the path in the variable, then some empty character can occur there and the program will not work correctly. In my opinion, the approach with DOWNLOAD value is more clear.\n\nI wanted to make it the same way as other external modules (MbedCrypto, PSA Arch tests, CMSIS_5 package). There the DOWNLOAD option is specified in the config_default.cmake. I can do it the same way, if it would be better instead of initializing in the platform CMakeLists. I originally was not sure if I am allowed to change general files.\n\nWhat do you think?\nThank you,\n\nMartina",
+      "parentUuid": "162fad26_88b44024",
+      "revId": "2f68f40b0c71f24d7f6a062df166459e2ca64e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
