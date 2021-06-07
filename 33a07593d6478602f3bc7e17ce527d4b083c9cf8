@@ -39,6 +39,30 @@
       },
       "revId": "33a07593d6478602f3bc7e17ce527d4b083c9cf8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b644b757_406183d4",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-07T06:38:10Z",
+      "side": 1,
+      "message": "spm_get_current_partition_assuredly()\n\nKeep a \u0027spm_\u0027 here because this function may be exported to other PRoT Services, such as TZ Context Mgnt service.",
+      "parentUuid": "dbc816c1_358dbfff",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 584,
+        "endChar": 13
+      },
+      "revId": "33a07593d6478602f3bc7e17ce527d4b083c9cf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
