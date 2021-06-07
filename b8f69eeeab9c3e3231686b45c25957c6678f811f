@@ -16,6 +16,24 @@
       "message": "- It looks good to move the full build instructions to technical references. But it may be necessary to leave a small doc to describe simple and quick instructions instead.\n- What about creating a dedicated page for instructions and IAR instructions?\n- It seems that user guide shall be kept in getting started.",
       "revId": "b8f69eeeab9c3e3231686b45c25957c6678f811f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de70addc_efb4b37c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T02:53:31Z",
+      "side": 1,
+      "message": "Thanks for your comments, following is my points:\n\n- yes, already implement that, patch will be upstream later.\n- Personally, I think it is not necessary, otherwise we can leave them in getting started page.\n- In the next patch, I will refine user guide and instead by introducing simple and quick instruction to get started with tfm",
+      "parentUuid": "8a7b7c71_94d61d63",
+      "revId": "b8f69eeeab9c3e3231686b45c25957c6678f811f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
