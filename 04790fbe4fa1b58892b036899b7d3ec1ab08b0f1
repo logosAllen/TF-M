@@ -34,6 +34,132 @@
       "parentUuid": "f5692e82_ffaa94df",
       "revId": "04790fbe4fa1b58892b036899b7d3ec1ab08b0f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c46475_ecf028e8",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T06:56:08Z",
+      "side": 1,
+      "message": "could you add the comment for it too?",
+      "revId": "04790fbe4fa1b58892b036899b7d3ec1ab08b0f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e321d14_c6d3face",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T06:56:08Z",
+      "side": 1,
+      "message": "add the introduction for these two parameters",
+      "revId": "04790fbe4fa1b58892b036899b7d3ec1ab08b0f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acba92dd_c438817b",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T06:56:08Z",
+      "side": 1,
+      "message": "over 80 columns.",
+      "range": {
+        "startLine": 193,
+        "startChar": 47,
+        "endLine": 194,
+        "endChar": 97
+      },
+      "revId": "04790fbe4fa1b58892b036899b7d3ec1ab08b0f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7daaa5d8_dde7db79",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T06:56:08Z",
+      "side": 1,
+      "message": "refine the format",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 51
+      },
+      "revId": "04790fbe4fa1b58892b036899b7d3ec1ab08b0f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ae20f6_bcaa6159",
+        "filename": "secure_fw/partitions/protected_storage/ps_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T06:56:08Z",
+      "side": 1,
+      "message": "had better to change the order of these two parameters to align with the function declaration order, will be friendly to user",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "04790fbe4fa1b58892b036899b7d3ec1ab08b0f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b990f7e_ecbc9d5d",
+        "filename": "secure_fw/partitions/protected_storage/ps_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T06:56:08Z",
+      "side": 1,
+      "message": "in",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "04790fbe4fa1b58892b036899b7d3ec1ab08b0f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
