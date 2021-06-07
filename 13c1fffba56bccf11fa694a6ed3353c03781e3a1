@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "042f42b8_f8892c70",
+        "filename": "docs/technical_references/instructions/documentation_generation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T03:06:39Z",
+      "side": 1,
+      "message": "This document is copied from the previous version  \ndocs/getting_started/tfm_sw_requirement.rst, but this page has made some refinement. If you check to the original version of it, you can find this page.\nSo I keep the same copyright year.",
+      "parentUuid": "4a1499e0_bfcc5242",
+      "range": {
+        "startLine": 139,
+        "startChar": 15,
+        "endLine": 139,
+        "endChar": 19
+      },
+      "revId": "13c1fffba56bccf11fa694a6ed3353c03781e3a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9aaa0ed_75060a80",
         "filename": "docs/technical_references/instructions/index.rst",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-04T03:35:49Z",
       "side": 1,
       "message": "Why to explicitly list all the docs?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "13c1fffba56bccf11fa694a6ed3353c03781e3a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be9cf00_d8bb6cbb",
+        "filename": "docs/technical_references/instructions/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-07T03:06:39Z",
+      "side": 1,
+      "message": "Because I want to keep reasonable order for readers. First is \u0027build\u0027, then \u0027run\u0027, last is some introduction for documentation generation.\nIf I didn\u0027t explicitly list the order, then those page will be displayed in alphabetical order which is not friendly for readers.\nI know it is not conveniently for develop to add new document in this folder, each time need to check the index.rst, but I think it is deserve the effort for the user friendly.",
+      "parentUuid": "f9aaa0ed_75060a80",
       "range": {
         "startLine": 8,
         "startChar": 0,
