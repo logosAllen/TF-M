@@ -15,8 +15,6 @@
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
 #include "load/asset_defs.h"
-#include "psa_manifest/pid.h"
-#include "psa_manifest/sid.h"
 
 #define TFM_SP_NS_PROXY_NDEPS                                   (0)
 #define TFM_SP_NS_PROXY_NSERVS                                  (0)
@@ -48,7 +46,7 @@ const struct partition_tfm_sp_ns_proxy_load_info_t
     .load_info = {
         .psa_ff_ver                 = 0x0100 | PARTITION_INFO_MAGIC,
         .pid                        = TFM_SP_NON_SECURE_ID,
-        .flags                      = PARTITION_PRI_LOWEST | SPM_PART_FLAG_IPC
+        .flags                      = (PARTITION_PRI_LOWEST - 1) | SPM_PART_FLAG_IPC
 #if TFM_MULTI_CORE_TOPOLOGY
                                     | SPM_PART_FLAG_PSA_ROT
 #endif

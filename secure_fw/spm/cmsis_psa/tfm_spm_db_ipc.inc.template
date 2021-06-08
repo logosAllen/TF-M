@@ -26,6 +26,7 @@
 static struct partition_t partition_list [] =
 {
     {{'{0}'}}, /* placeholder for Non-secure internal partition */
+    {{'{0}'}}, /* placeholder for Idle partition */
 
 {% for partition in partitions %}
     /* -----------------------------------------------------------------------*/
