@@ -188,11 +188,8 @@ void load_irqs_assuredly(struct partition_t *p_partition)
             tfm_core_panic();
         }
 
-        if (tfm_spm_hal_set_irq_target_state(p_irq_info[i].source,
-                                             TFM_IRQ_TARGET_STATE_SECURE)
-                                                      != TFM_PLAT_ERR_SUCCESS) {
-            tfm_core_panic();
-        }
+        tfm_spm_hal_set_irq_target_state(p_irq_info[i].source,
+                                         TFM_IRQ_TARGET_STATE_SECURE);
 
         if ((p_ldinf->psa_ff_ver & PARTITION_INFO_VERSION_MASK) == 0x0100) {
             tfm_spm_hal_enable_irq(p_irq_info[i].source);
