@@ -131,7 +131,8 @@ enum tfm_plat_err_t
 tfm_plat_get_initial_attest_key(uint8_t          *key_buf,
                                 uint32_t          size,
                                 struct ecc_key_t *ecc_key,
-                                psa_ecc_family_t *curve_type)
+                                psa_ecc_family_t *curve_type,
+                                int32_t *rc)
 {
     uint8_t *key_dst;
     const uint8_t *key_src;
@@ -157,6 +158,8 @@ tfm_plat_get_initial_attest_key(uint8_t          *key_buf,
     ecc_key->pubx_key_size = 0;
     ecc_key->puby_key = NULL;
     ecc_key->puby_key_size = 0;
+
+    *rc = 0x0;
 
     return TFM_PLAT_ERR_SUCCESS;
 }

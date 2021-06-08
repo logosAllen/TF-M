@@ -16,6 +16,7 @@
 #include "q_useful_buf.h"
 #include "qcbor.h"
 #include "tfm_memory_utils.h"
+#include "tfm_sp_log.h"
 
 #define ECC_P256_PUBLIC_KEY_SIZE PSA_KEY_EXPORT_ECC_PUBLIC_KEY_MAX_SIZE(256)
 
@@ -66,19 +67,25 @@ attest_register_initial_attestation_key()
     psa_key_handle_t key_handle = ATTEST_KEY_HANDLE_NOT_LOADED;
     psa_status_t crypto_res;
     psa_key_attributes_t key_attributes = psa_key_attributes_init();
+    int32_t rc = 0;
 
     if (attestation_key_handle != ATTEST_KEY_HANDLE_NOT_LOADED) {
         return PSA_ATTEST_ERR_GENERAL;
     }
 
+    LOG_INFFMT("attest service get key\r\n");
+
     /* Get the initial attestation key */
     plat_res = tfm_plat_get_initial_attest_key(key_buf, sizeof(key_buf),
-                                               &attest_key, &psa_curve);
+                                               &attest_key, &psa_curve, &rc);
 
     /* Check the availability of the private key */
     if (plat_res != TFM_PLAT_ERR_SUCCESS || attest_key.priv_key == NULL) {
+        LOG_INFFMT("attest service rc %d\r\n", rc);
         return PSA_ATTEST_ERR_GENERAL;
     }
+
+    LOG_INFFMT("attest gets priv key\r\n");
 
     /* Setup the key policy for private key */
     psa_set_key_usage_flags(&key_attributes, PSA_KEY_USAGE_SIGN);

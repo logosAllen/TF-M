@@ -156,7 +156,8 @@ enum tfm_plat_err_t
 tfm_plat_get_initial_attest_key(uint8_t          *key_buf,
                                 uint32_t          size,
                                 struct ecc_key_t *ecc_key,
-                                psa_ecc_family_t *curve_type);
+                                psa_ecc_family_t *curve_type,
+                                int32_t *rc);
 #endif /* SYMMETRIC_INITIAL_ATTESTATION */
 
 /**
