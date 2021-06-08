@@ -10,8 +10,8 @@
 #include "string.h"
 
 /* Log level = debug */
-int CC_PAL_logLevel = 3;
-#define CC_PAL_MAX_LOG_LEVEL 3
+int CC_PAL_logLevel = 10;
+#define CC_PAL_MAX_LOG_LEVEL 10
 
 #include "cc_pal_log.h"
 
