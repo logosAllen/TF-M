@@ -136,6 +136,12 @@ target_compile_definitions(platform_s
         $<$<BOOL:${FORWARD_PROT_MSG}>:USE_SECURE_ENCLAVE_MAILBOX=1>
 )
 
+target_link_libraries(platform_s
+    PRIVATE
+        tfm_partition_defs
+        tfm_sprt
+)
+
 #========================= Platform Non-Secure ================================#
 
 target_sources(platform_ns
