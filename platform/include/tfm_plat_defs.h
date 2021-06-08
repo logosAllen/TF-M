@@ -21,6 +21,7 @@ enum tfm_plat_err_t {
     TFM_PLAT_ERR_MAX_VALUE = 0x55A3,
     TFM_PLAT_ERR_INVALID_INPUT = 0xA3C5,
     TFM_PLAT_ERR_UNSUPPORTED = 0xC35A,
+    TFM_PLAT_ERR_BUFFER_TOO_SMALL = 0xC5A3,
     /* Following entry is only to ensure the error code of int size */
     TFM_PLAT_ERR_FORCE_INT_SIZE = INT_MAX
 };
