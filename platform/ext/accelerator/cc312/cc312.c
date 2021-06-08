@@ -19,6 +19,7 @@
 #include "tfm_attest_hal.h"
 #include "prod_hw_defs.h"
 #include "cc_otp_defs.h"
+#include "cc_pal_log.h"
 
 #include "region_defs.h"
 
@@ -184,8 +185,11 @@ int crypto_hw_accelerator_get_attestation_private_key(uint8_t  *buf,
     int i;
     int rc;
 
+    CC_PAL_LOG_INFO("crypto_hw_accelerator_get_attestation_private_key()\r\n");
+
     if (key == NULL ||
         *size < CC_OTP_ATTESTATION_KEY_SIZE_IN_WORDS * sizeof(uint32_t)) {
+        CC_PAL_LOG_INFO("key buff and size error\r\n");
         return -1;
     }
     *size = CC_OTP_ATTESTATION_KEY_SIZE_IN_WORDS * sizeof(uint32_t);
@@ -197,18 +201,28 @@ int crypto_hw_accelerator_get_attestation_private_key(uint8_t  *buf,
         key++;
     }
 
+    CC_PAL_LOG_INFO("IAK copy completes\r\n");
+
+#if 0
     /* Verify the zero number of private key */
     rc = get_zero_bits_count((uint32_t *)buf,
                              CC_OTP_ATTESTATION_KEY_SIZE_IN_WORDS,
                              &zero_count);
     if (rc) {
-        return -1;
+        CC_PAL_LOG_INFO("get zero bit %d\r\n", rc);
+        return -2;
     }
+
+    CC_PAL_LOG_INFO("IAK copy completes\r\n");
 
     CC_PROD_OTP_READ(otp_zero_count, CC_OTP_ATTESTATION_KEY_ZERO_COUNT_OFFSET);
     if (otp_zero_count != zero_count) {
-        return -1;
+        CC_PAL_LOG_INFO("otp_zero_count %d\r\n", rc);
+        return -3;
     }
+
+    CC_PAL_LOG_INFO("Get IAK completes\r\n");
+#endif
 
     return 0;
 }
