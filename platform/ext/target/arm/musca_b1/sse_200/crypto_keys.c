@@ -79,7 +79,7 @@ tfm_plat_get_initial_attest_key(uint8_t          *key_buf,
     int rc;
 
     if (size < key_size) {
-        return TFM_PLAT_ERR_SYSTEM_ERR;
+        return TFM_PLAT_ERR_BUFFER_TOO_SMALL;
     }
 
     /* Set the EC curve type which the key belongs to */
