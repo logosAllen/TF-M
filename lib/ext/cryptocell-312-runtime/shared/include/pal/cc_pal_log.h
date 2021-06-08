@@ -63,7 +63,7 @@
 /*! Evaluate \p CC_PAL_MAX_LOG_LEVEL in case provided by caller. */
 #define __CC_PAL_LOG_LEVEL_EVAL(level) level
 /*! The maximal log-level definition. */
-#define _CC_PAL_MAX_LOG_LEVEL __CC_PAL_LOG_LEVEL_EVAL(CC_PAL_MAX_LOG_LEVEL)
+#define _CC_PAL_MAX_LOG_LEVEL __CC_PAL_LOG_LEVEL_EVAL(CC_PAL_LOG_LEVEL_ERR)
 
 
 #ifdef __ARM_DS5__

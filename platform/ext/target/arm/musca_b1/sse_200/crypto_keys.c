@@ -20,6 +20,7 @@
 #include "psa/crypto_types.h"
 #include "crypto_hw.h"
 #include "mbedtls_cc_mng_int.h"
+#include "tfm_sp_log.h"
 
 /* FIXME: Functions in this file should be implemented by platform vendor. For
  * the security of the storage system, it is critical to use a hardware unique
@@ -75,12 +76,19 @@ tfm_plat_get_initial_attest_key(uint8_t          *key_buf,
                                 struct ecc_key_t *ecc_key,
                                 psa_ecc_family_t *curve_type)
 {
-    uint32_t key_size = initial_attestation_private_key_size;
+    uint32_t key_size;
     int rc;
 
+    LOG_INFFMT("tfm_plat_get_initial_attest_key()\n\r");
+
+    key_size = initial_attestation_private_key_size;
+
     if (size < key_size) {
+        LOG_INFFMT("Smaller size\n\r");
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
+
+    LOG_INFFMT("Start get\n\r");
 
     /* Set the EC curve type which the key belongs to */
     *curve_type = initial_attestation_curve_type;
@@ -90,8 +98,11 @@ tfm_plat_get_initial_attest_key(uint8_t          *key_buf,
     key_size = size;
 
     if (rc) {
+        LOG_INFFMT("HW get fail %d\n\r", rc);
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
+
+    LOG_INFFMT("HW get succeed\n\r");
 
     ecc_key->priv_key = key_buf;
     ecc_key->priv_key_size = key_size;
