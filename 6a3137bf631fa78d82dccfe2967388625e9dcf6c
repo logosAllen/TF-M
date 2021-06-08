@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ed3d4d_df5b0e22",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-08T03:05:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "80575e8a_3d88a1ab",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "6a3137bf631fa78d82dccfe2967388625e9dcf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c7d94ce_4304b574",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-07T08:05:20Z",
       "side": 1,
       "message": "I think this is unnecessary.\nservice,name is mandatory, just let jinja throw errors when it is not defined.\nAnd only SFN Partitions needs to declare SFN Functions.",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "6a3137bf631fa78d82dccfe2967388625e9dcf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064a845a_f952e689",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-08T03:05:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4c7d94ce_4304b574",
       "range": {
         "startLine": 84,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1dc82c_32095ad1",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-08T03:05:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26da1fc2_c80e66dc",
+      "range": {
+        "startLine": 85,
+        "startChar": 40,
+        "endLine": 85,
+        "endChar": 44
+      },
+      "revId": "6a3137bf631fa78d82dccfe2967388625e9dcf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20e82d69_14664457",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-06-07T08:05:20Z",
       "side": 1,
       "message": "This can be simplified as:\nif (1.1 \u0026 SFN \u0026 entry_init - this is optional)\n    entry_init\nelse\n    entry_point\n\nAnd add a check if both of them are defined. entry_init and point is used to init partition_load_inf.entry below. Need something for error checking.\nIf yes, then\n#error \"error_msg\" - Let compiler throw error.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "6a3137bf631fa78d82dccfe2967388625e9dcf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784280af_40434fdb",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-08T03:05:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "20e82d69_14664457",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94bbb1a_64881a0c",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-08T03:05:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d909191e_c959d3b5",
+      "range": {
+        "startLine": 98,
+        "startChar": 48,
+        "endLine": 98,
+        "endChar": 85
+      },
+      "revId": "6a3137bf631fa78d82dccfe2967388625e9dcf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8050163_77c0c95c",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-06-07T08:05:20Z",
       "side": 1,
       "message": "This is not necessary.\nCheck line #27",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "6a3137bf631fa78d82dccfe2967388625e9dcf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881a9f61_d47c6bed",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-08T03:05:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8050163_77c0c95c",
       "range": {
         "startLine": 38,
         "startChar": 8,
