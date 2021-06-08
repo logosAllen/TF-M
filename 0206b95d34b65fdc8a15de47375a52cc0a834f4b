@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ceaeda_ef0696cf",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-08T09:18:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5da02f52_ef6c4584",
+      "range": {
+        "startLine": 14,
+        "startChar": 54,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "0206b95d34b65fdc8a15de47375a52cc0a834f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9345367_2bcbcb6e",
@@ -60,6 +84,54 @@
       "writtenOn": "2021-06-07T09:41:49Z",
       "side": 1,
       "message": "It is not \"legecy\". Suggest:\nBecause connection-based and stateless services share the same API, xxxx",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "0206b95d34b65fdc8a15de47375a52cc0a834f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16b4061_3b2bd321",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-08T09:18:18Z",
+      "side": 1,
+      "message": "Not needed to compare detailed bit definition of them.\nAdd some explanation that connection-based handle will not exceed 0x3FFFFFFF and the indicator bit is always 0.",
+      "parentUuid": "e9345367_2bcbcb6e",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "0206b95d34b65fdc8a15de47375a52cc0a834f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3a29c1_22569ce9",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-08T09:18:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1966c6f2_bd4a53ee",
       "range": {
         "startLine": 52,
         "startChar": 26,
@@ -110,6 +182,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a73aaac_5801fed0",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-08T09:18:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3aeeee8b_4853723c",
+      "revId": "0206b95d34b65fdc8a15de47375a52cc0a834f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad00ca1_f6e29763",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-08T09:18:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa472444_fdb190f3",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "0206b95d34b65fdc8a15de47375a52cc0a834f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a88e26c_01def0ac",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-06-07T07:24:15Z",
       "side": 1,
       "message": "Feasibility",
+      "range": {
+        "startLine": 152,
+        "startChar": 7,
+        "endLine": 152,
+        "endChar": 19
+      },
+      "revId": "0206b95d34b65fdc8a15de47375a52cc0a834f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc4c0da_598b0e6e",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-08T09:18:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a88e26c_01def0ac",
       "range": {
         "startLine": 152,
         "startChar": 7,
@@ -156,6 +294,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "307ad76c_773ccab5",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-08T09:18:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5d8aa724_3a07e85a",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 71
+      },
+      "revId": "0206b95d34b65fdc8a15de47375a52cc0a834f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44d81ad6_6b2340f9",
@@ -169,6 +331,30 @@
       "writtenOn": "2021-06-07T07:24:15Z",
       "side": 1,
       "message": "Currently, TF-M supports ..... (remove only here).\n\nFuture expansion to support more stateless services is possible.",
+      "range": {
+        "startLine": 192,
+        "startChar": 46,
+        "endLine": 193,
+        "endChar": 73
+      },
+      "revId": "0206b95d34b65fdc8a15de47375a52cc0a834f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9cee0be_a8e94a30",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-08T09:18:18Z",
+      "side": 1,
+      "message": "\u003e Future expansion to support more stateless services is possible\n\nThis phase has been wrote at line 58 :)",
+      "parentUuid": "44d81ad6_6b2340f9",
       "range": {
         "startLine": 192,
         "startChar": 46,
