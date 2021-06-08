@@ -202,12 +202,12 @@ int crypto_hw_accelerator_get_attestation_private_key(uint8_t  *buf,
                              CC_OTP_ATTESTATION_KEY_SIZE_IN_WORDS,
                              &zero_count);
     if (rc) {
-        return -1;
+        return -2;
     }
 
     CC_PROD_OTP_READ(otp_zero_count, CC_OTP_ATTESTATION_KEY_ZERO_COUNT_OFFSET);
     if (otp_zero_count != zero_count) {
-        return -1;
+        return -3;
     }
 
     return 0;
