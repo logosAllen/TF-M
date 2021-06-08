@@ -29,9 +29,8 @@
 
 #define TFM_KEY_LEN_BYTES  16
 
-extern const psa_ecc_family_t initial_attestation_curve_type;
-extern const uint8_t  initial_attestation_private_key[];
-extern const uint32_t initial_attestation_private_key_size;
+#define IAK_PRIV_KEY_BYTES             (CC_OTP_ATTESTATION_KEY_SIZE_IN_WORDS * \
+                                        sizeof(uint32_t))
 
 extern const struct tfm_plat_rotpk_t device_rotpk[];
 extern const uint32_t rotpk_key_cnt;
@@ -75,22 +74,37 @@ tfm_plat_get_initial_attest_key(uint8_t          *key_buf,
                                 struct ecc_key_t *ecc_key,
                                 psa_ecc_family_t *curve_type)
 {
-    uint32_t key_size = initial_attestation_private_key_size;
-    int rc;
+    int cc_res;
+    static bool is_retrieved = false;
+    static uint8_t private_key[IAK_PRIV_KEY_BYTES];
+    static uint32_t key_size = IAK_PRIV_KEY_BYTES;
+    uint32_t i;
+
+    if (!key_buf || !ecc_key || !curve_type) {
+        return TFM_PLAT_ERR_INVALID_INPUT;
+    }
 
     if (size < key_size) {
-        return TFM_PLAT_ERR_SYSTEM_ERR;
+        return TFM_PLAT_ERR_BUFFER_TOO_SMALL;
     }
 
     /* Set the EC curve type which the key belongs to */
-    *curve_type = initial_attestation_curve_type;
+    *curve_type = PSA_ECC_CURVE_SECP256R1;
 
-    /* Copy the private key to the buffer, it MUST be present */
-    rc = crypto_hw_accelerator_get_attestation_private_key(key_buf, &size);
-    key_size = size;
+    if (!is_retrieved) {
+        /* Copy the private key to the buffer, it MUST be present */
+        cc_res = crypto_hw_accelerator_get_attestation_private_key(private_key,
+                                                                   &key_size);
+        if (cc_res) {
+            return TFM_PLAT_ERR_SYSTEM_ERR;
+        }
 
-    if (rc) {
-        return TFM_PLAT_ERR_SYSTEM_ERR;
+        is_retrieved = true;
+
+    }
+
+    for (i = 0; i < key_size; i++) {
+        key_buf[i] = private_key[i];
     }
 
     ecc_key->priv_key = key_buf;
