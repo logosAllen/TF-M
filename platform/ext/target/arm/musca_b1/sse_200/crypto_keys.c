@@ -75,7 +75,7 @@ tfm_plat_get_initial_attest_key(uint8_t          *key_buf,
                                 struct ecc_key_t *ecc_key,
                                 psa_ecc_family_t *curve_type)
 {
-    uint32_t key_size = initial_attestation_private_key_size;
+    uint32_t key_size = 32;
     int rc;
 
     if (size < key_size) {
@@ -83,7 +83,7 @@ tfm_plat_get_initial_attest_key(uint8_t          *key_buf,
     }
 
     /* Set the EC curve type which the key belongs to */
-    *curve_type = initial_attestation_curve_type;
+    *curve_type = PSA_ECC_CURVE_SECP256R1;
 
     /* Copy the private key to the buffer, it MUST be present */
     rc = crypto_hw_accelerator_get_attestation_private_key(key_buf, &size);

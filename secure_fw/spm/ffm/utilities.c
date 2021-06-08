@@ -8,10 +8,20 @@
 #include "fih.h"
 #include "utilities.h"
 #include "tfm_hal_platform.h"
+#include "tfm_spm_log.h"
 
 void tfm_core_panic(void)
 {
+    int lr_reg;
+
     fih_delay();
+
+    __asm volatile(
+        "MOV %0, lr                         \n"
+        : "=r" (lr_reg) : :
+    );
+
+    SPMLOG_INFMSGVAL("CORE panic lr ", lr_reg);
 
     /*
      * FixMe: In the first stage, the SPM will restart the entire system when a
