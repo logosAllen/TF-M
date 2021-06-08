@@ -651,6 +651,8 @@ uint32_t tfm_spm_init(void)
                   sizeof(struct tfm_conn_handle_t),
                   TFM_CONN_HANDLE_MAX_NUM);
 
+    SPMLOG_INFMSG("tfm pool init succeeded\r\n");
+
     while (1) {
         partition = load_a_partition_assuredly();
         if (partition == NULL) {
@@ -706,10 +708,14 @@ uint32_t tfm_spm_init(void)
 #else /* TFM_FIH_PROFILE_ON */
             if (tfm_spm_hal_configure_default_isolation(privileged,
                 platform_data_p) != TFM_PLAT_ERR_SUCCESS) {
+                SPMLOG_INFMSGVAL("Pid asset isolation configure failed ",
+                                 p_ldinf->pid);
                 tfm_core_panic();
             }
 #endif /* TFM_FIH_PROFILE_ON */
         }
+
+        SPMLOG_INFMSGVAL("Pid isolation configure succeeded ", p_ldinf->pid);
 
         partition->signals_allowed |= PSA_DOORBELL;
 
@@ -735,8 +741,11 @@ uint32_t tfm_spm_init(void)
 
         pth = &partition->sp_thread;
         if (!pth) {
+            SPMLOG_INFMSGVAL("Pid NULL pth ", p_ldinf->pid);
             tfm_core_panic();
         }
+
+        SPMLOG_INFMSGVAL("Pid valid pth ", p_ldinf->pid);
 
         /* Extendable partition load info is right after p_ldinf. */
         tfm_core_thrd_init(
@@ -755,9 +764,14 @@ uint32_t tfm_spm_init(void)
 
         /* Kick off */
         if (tfm_core_thrd_start(pth) != THRD_SUCCESS) {
+            SPMLOG_INFMSGVAL("Partition start failed ", p_ldinf->pid);
             tfm_core_panic();
         }
+
+        SPMLOG_INFMSGVAL("Partition init succeed ", p_ldinf->pid);
     }
+
+    SPMLOG_INFMSG("spm init succeeded\r\n");
 
     /*
      * All threads initialized, start the scheduler.
