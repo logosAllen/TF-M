@@ -17,4 +17,14 @@
 #include "crypto_spe.h"
 #include "psa/crypto.h"
 
+#if defined(MBEDTLS_CONFIG_FILE)
+#include MBEDTLS_CONFIG_FILE
+#endif
+
+#if defined(MBEDTLS_USER_CONFIG_FILE)
+#include MBEDTLS_USER_CONFIG_FILE
+#endif
+
+#include "tfm_mbedcrypto_check_config.h"
+
 #endif /* __TFM_MBEDCRYPTO_INCLUDE_H__ */
