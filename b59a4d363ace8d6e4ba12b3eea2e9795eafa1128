@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "811674be_d4e88ba0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2021-06-09T14:26:53Z",
+      "side": 1,
+      "message": "Yes, I\u0027m pretty sure you need a more recent compiler that that. I\u0027ve been using 10.3.0 as part of zephyr-sdk 0.13.0.",
+      "parentUuid": "4b8e842f_ce7810f0",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "b59a4d363ace8d6e4ba12b3eea2e9795eafa1128",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f35e6765_5be85735",
         "filename": "platform/ext/target/arm/mps3/an547/CMakeLists.txt",
         "patchSetId": 5
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-09T09:35:23Z",
       "side": 1,
       "message": "delete the blank line here. One is enough.",
+      "revId": "b59a4d363ace8d6e4ba12b3eea2e9795eafa1128",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0694901_e89dbd1b",
+        "filename": "platform/ext/target/arm/mps3/an547/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2021-06-09T14:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35e6765_5be85735",
       "revId": "b59a4d363ace8d6e4ba12b3eea2e9795eafa1128",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
