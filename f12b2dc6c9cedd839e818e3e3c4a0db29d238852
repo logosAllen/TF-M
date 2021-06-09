@@ -16,6 +16,24 @@
       "message": "It looks like to need to update repo \"tf-m-tests\" for this update.\n\nFileNotFoundError: [Errno 2] No such file or directory: \u0027/trusted-firmware-m/build/lib/ext/tfm_test_repo-src/test/test_services/tfm_slih_test_\nservice/tfm_slih_test_service.yaml\u0027\nCMake Error at tools/CMakeLists.txt:95 (message):\n  File generation failed\n",
       "revId": "f12b2dc6c9cedd839e818e3e3c4a0db29d238852",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf4e619_624c8f51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-09T02:35:51Z",
+      "side": 1,
+      "message": "Thanks, will take a look.",
+      "parentUuid": "d8db4d5f_5fb76bb2",
+      "revId": "f12b2dc6c9cedd839e818e3e3c4a0db29d238852",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
