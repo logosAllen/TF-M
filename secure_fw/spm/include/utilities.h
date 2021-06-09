@@ -33,6 +33,4 @@ void tfm_core_panic(void);
 #define TO_CONTAINER(ptr, type, member) \
     (type *)((unsigned long)(ptr) - offsetof(type, member))
 
-#define ERROR_MSG(msg)
-
 #endif /* __TFM_UTILS_H__ */
