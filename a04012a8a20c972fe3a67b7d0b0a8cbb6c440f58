@@ -16,6 +16,23 @@
       "message": "Already pass CI staging:\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/115/\ntest with:\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10184",
       "revId": "a04012a8a20c972fe3a67b7d0b0a8cbb6c440f58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6298eb_11f5c05f",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-09T09:44:34Z",
+      "side": 1,
+      "message": "Please also add this in build instruction \u0027cmake configuration\u0027 section to add \u0027set_config.cmake\u0027 and \u0027default_config.cmake\u0027.\nhttps://ci-builds.trustedfirmware.org/static-files/k4MmGMola55SNhamuQW6-XGcSKK_ct5rgVGAap4aRd8xNjIzMjMxMjUwODM5Ojk6YW5vbnltb3VzOmpvYi90Zi1tLWJ1aWxkLWRvY3MtbmlnaHRseS9sYXN0U3RhYmxlQnVpbGQvYXJ0aWZhY3Q\u003d/trusted-firmware-m/build/docs/user_guide/html/docs/getting_started/tfm_build_instruction.html#cmake-configuration.",
+      "revId": "a04012a8a20c972fe3a67b7d0b0a8cbb6c440f58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
