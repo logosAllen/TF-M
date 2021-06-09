@@ -17,4 +17,6 @@
 #include "crypto_spe.h"
 #include "psa/crypto.h"
 
+#include "tfm_mbedcrypto_check_config.h"
+
 #endif /* __TFM_MBEDCRYPTO_INCLUDE_H__ */
