@@ -16,6 +16,23 @@
       "message": "A good start. Looks good to me, and wait for others comment on the `fixme` thing.",
       "revId": "059c2d491f4980ec5e6fd86f96df877a46c47646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0dedaa_cc5336a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-10T01:55:47Z",
+      "side": 1,
+      "message": "Two minor suggestions:\n\n- SPMLOG_ERRMSG() doesn\u0027t append \"\\r\\n\" automatically. Therefore I\u0027m wondering if it could be better to add \"\\r\\n\" into those ERROR_MSG() strings. Otherwise, the info dump can be unreadale.\n- Can we #define ERROR_MSG() to SPMLOG_ERRMSG()? Therefore those platform log can work.",
+      "revId": "059c2d491f4980ec5e6fd86f96df877a46c47646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
