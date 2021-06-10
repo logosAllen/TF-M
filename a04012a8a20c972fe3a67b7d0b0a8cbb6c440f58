@@ -33,6 +33,52 @@
       "message": "Please also add this in build instruction \u0027cmake configuration\u0027 section to add \u0027set_config.cmake\u0027 and \u0027default_config.cmake\u0027.\nhttps://ci-builds.trustedfirmware.org/static-files/k4MmGMola55SNhamuQW6-XGcSKK_ct5rgVGAap4aRd8xNjIzMjMxMjUwODM5Ojk6YW5vbnltb3VzOmpvYi90Zi1tLWJ1aWxkLWRvY3MtbmlnaHRseS9sYXN0U3RhYmxlQnVpbGQvYXJ0aWZhY3Q\u003d/trusted-firmware-m/build/docs/user_guide/html/docs/getting_started/tfm_build_instruction.html#cmake-configuration.",
       "revId": "a04012a8a20c972fe3a67b7d0b0a8cbb6c440f58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e3b04f_34f5f6f5",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-10T02:06:21Z",
+      "side": 1,
+      "message": "It shall be added before the entire default configuration (line 51)",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "a04012a8a20c972fe3a67b7d0b0a8cbb6c440f58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99bb86aa_9071c786",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-10T02:06:21Z",
+      "side": 1,
+      "message": "TEST_S_PS shall also depends on TEST_S, right?\nIt looks like TEST_S is unnecessary if TEST_S_PS already exists.\n\nPlease check if the dependency between TEST_S_PS and TEST_S is built.",
+      "range": {
+        "startLine": 47,
+        "startChar": 43,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "a04012a8a20c972fe3a67b7d0b0a8cbb6c440f58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
