@@ -34,6 +34,24 @@
       "parentUuid": "d8db4d5f_5fb76bb2",
       "revId": "f12b2dc6c9cedd839e818e3e3c4a0db29d238852",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39d414e_f9e7d85d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-10T03:23:18Z",
+      "side": 1,
+      "message": "Yes, there is a dependency patch in test repo:\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10129\nI\u0027ve set the same topic.",
+      "parentUuid": "cbf4e619_624c8f51",
+      "revId": "f12b2dc6c9cedd839e818e3e3c4a0db29d238852",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
