@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6047b77_19cfd20e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-10T17:29:35Z",
+      "side": 1,
+      "message": "which operation is this?",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "76378b7f_21b0aaf2",
@@ -14,6 +37,92 @@
       "writtenOn": "2021-06-10T14:33:12Z",
       "side": 1,
       "message": "Title says \"Add logic for single linked list\" but it\u0027s a double list in reality :) ",
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8698750b_4dc75015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-10T17:29:35Z",
+      "side": 1,
+      "message": "Looks to me like this still needs work.\nIs there a patch that uses the new macros somewhere? That might make it easier to see what\u0027s going on here.",
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ce624b_36402ec4",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-10T17:29:35Z",
+      "side": 1,
+      "message": "This is confusing - the file doesn\u0027t define a type for a unidirectional list, only bidirectional (and these macros won\u0027t work properly on bi_list_node_t).",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f7bd35_2bec52c5",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-10T17:29:35Z",
+      "side": 1,
+      "message": "All the rest of the defines here are BI_LIST_* - why are the two new ones UNI_LIST_*?",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a06c5f2_b9cb394f",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-10T17:29:35Z",
+      "side": 1,
+      "message": "Doesn\u0027t this patch also rename next to bnext?\n(also applies in more places below)",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 20
+      },
       "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
