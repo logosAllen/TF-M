@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "225b1d15_4c6ef148",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-06-10T06:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef6298eb_11f5c05f",
+      "revId": "a04012a8a20c972fe3a67b7d0b0a8cbb6c440f58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8e3b04f_34f5f6f5",
@@ -58,6 +76,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e97977_4ae104cb",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-06-10T06:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e3b04f_34f5f6f5",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "a04012a8a20c972fe3a67b7d0b0a8cbb6c440f58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99bb86aa_9071c786",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-06-10T02:06:21Z",
       "side": 1,
       "message": "TEST_S_PS shall also depends on TEST_S, right?\nIt looks like TEST_S is unnecessary if TEST_S_PS already exists.\n\nPlease check if the dependency between TEST_S_PS and TEST_S is built.",
+      "range": {
+        "startLine": 47,
+        "startChar": 43,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "a04012a8a20c972fe3a67b7d0b0a8cbb6c440f58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539471bb_9692b6be",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-06-10T06:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99bb86aa_9071c786",
       "range": {
         "startLine": 47,
         "startChar": 43,
