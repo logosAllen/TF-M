@@ -100,6 +100,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "310631a9_80758a86",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-06-10T08:29:41Z",
+      "side": 1,
+      "message": "Well, I changed the location but it doesn\u0027t work as expected. The TEST flags rely on secure partitions\u0027 flag, so we need to load TF-M\u0027s default cmake first.",
+      "parentUuid": "c9e97977_4ae104cb",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "a04012a8a20c972fe3a67b7d0b0a8cbb6c440f58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99bb86aa_9071c786",
