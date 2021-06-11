@@ -16,6 +16,86 @@
       "message": "Please also update the https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/technical_references/ps_key_management.rst#n166 either in this patch or in a new patch.",
       "revId": "ffc1a8d5aad9a46e493883f51ec793e325db0339",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6ec492_ccee1a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T03:15:30Z",
+      "side": 1,
+      "message": "Great thanks for this enhancement!\nCan I suggest to define the key label as a structure?\n\nstruct key_label {\n   xxx uid,\n   xxx client_id,\n};\n\nSome benefits from my point of view:\n- The set_key() API can simplified with a fixed-size key_label structure.\n  table label can be defined as a fixed uid + an empty client_id.\n- The label size can be simplified\n- The construction of key_lable can be simplified a lot. memcpy is not required.",
+      "revId": "ffc1a8d5aad9a46e493883f51ec793e325db0339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1d96f0_aa754a46",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T03:15:30Z",
+      "side": 1,
+      "message": "please define it as \"sizeof()\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 31,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "ffc1a8d5aad9a46e493883f51ec793e325db0339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92188274_e696e8e6",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_table.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T03:15:30Z",
+      "side": 1,
+      "message": "const",
+      "revId": "ffc1a8d5aad9a46e493883f51ec793e325db0339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1887c613_b77aa35b",
+        "filename": "secure_fw/partitions/protected_storage/ps_utils.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T03:15:30Z",
+      "side": 1,
+      "message": "Since only ps_object_system.c calls this function, I\u0027d suggest to put this function back to ps_object_system.c as a static function.\nOtherwise, in theory, it may require memory access check since it is unknow who calls this function.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "ffc1a8d5aad9a46e493883f51ec793e325db0339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
