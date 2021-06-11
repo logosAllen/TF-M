@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfee6ca0_034d64b7",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-11T03:18:15Z",
+      "side": 1,
+      "message": "These belongs ffm-compliant Partitions only, please move them into the below if block.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "8fa76b3f33f37056d3a7099546ee6f18fc035829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519ac738_7af37734",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-11T03:18:15Z",
+      "side": 1,
+      "message": "This is not necessary.\nThe \"attr.tfm_partition_ipc\" means ffm_compliance actually.\nBesides, manifest.model is optional.\nLibrary model generation would have errors as library model paritions do not have the model attribute",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 56
+      },
+      "revId": "8fa76b3f33f37056d3a7099546ee6f18fc035829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6d9d58_65cc5c9d",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-11T03:18:15Z",
+      "side": 1,
+      "message": "Please move this check above the entry_xxx usage - above line #52\nAnd add more checks:\nif IPC and !entry_point\n    error\nelse if both\n    error\nPlease also think if more checks are needed",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "8fa76b3f33f37056d3a7099546ee6f18fc035829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e33798f_5b7f6e12",
+        "filename": "secure_fw/spm/include/load/service_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-11T03:18:15Z",
+      "side": 1,
+      "message": "suggest \"sfn\" - secure function",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "8fa76b3f33f37056d3a7099546ee6f18fc035829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3775f828_7871aa6c",
+        "filename": "secure_fw/spm/include/load/service_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-11T03:18:15Z",
+      "side": 1,
+      "message": "Secure Function",
+      "range": {
+        "startLine": 46,
+        "startChar": 43,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "8fa76b3f33f37056d3a7099546ee6f18fc035829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
