@@ -169,6 +169,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25725a85_945a69f2",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "821c9d34_d640fb70",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 1
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1731a7e_bcd5ae2b",
@@ -239,6 +263,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9efaf2_2287a9a8",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "257c7e94_ef81f950",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a775acf_5818f761",
@@ -252,6 +300,30 @@
       "writtenOn": "2021-06-11T10:20:59Z",
       "side": 1,
       "message": "It is a bit misleading to claim that TF-M only relies on those two HAL.\nPlatform may have their own requirements on device/drivers.\n\nI\u0027d suggest to just say TF-M relies on CMSIS HAL.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 97
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c28ca218_03c3fde9",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "but if you don\u0027t have at least these two CMSIS HAL TFM will not work.",
+      "parentUuid": "5a775acf_5818f761",
       "range": {
         "startLine": 34,
         "startChar": 4,
@@ -429,6 +501,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "763bdfef_79138f98",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "@David, every debugging environment will fully depend on the hardware, JTAG/SWD/any other fancy debugging probe.\n\nI can surely remove this if you feel that this advice is useless. As I answered Chris, when trying to do the exercise myself, having a debugger working prior to the porting helped me at lot.",
+      "parentUuid": "c0487651_50a6c4cf",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02d1f1d0_bbc7b2af",
         "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
         "patchSetId": 1
@@ -497,6 +593,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ec5ea6_5b92c241",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05929f9b_94773544",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7546a140_1fd46188",
@@ -514,6 +634,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45f2c4e_18e221f1",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7546a140_1fd46188",
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fdf4255_b6599968",
@@ -527,6 +665,24 @@
       "writtenOn": "2021-06-11T10:20:59Z",
       "side": 1,
       "message": "Add an empty line between sublist item and list item.",
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc8c5a4_01f263c9",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3fdf4255_b6599968",
       "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -791,6 +947,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e7438a8_789b5fc1",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "please tell me if the rewording I did for Chris is enough",
+      "parentUuid": "8331a7d5_a0808126",
+      "range": {
+        "startLine": 101,
+        "startChar": 60,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4785c05d_10be80bc",
         "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
         "patchSetId": 1
@@ -896,6 +1076,24 @@
       "writtenOn": "2021-06-11T10:20:59Z",
       "side": 1,
       "message": "Instead of raising questions for developers, what about directly listing the information that developers shall know and why it is important?\n\nFor example, \"how does the Flash need to be split between each partition\", to be honest, I\u0027m not sure if platform developers clearly understand it. The partition code/data sections are assigned by common link script automatically. The assignment or the code size of each partition, is transparent to developers.\n\nIt can make more sense to remind platform developers that by default TF-M adopts a common linking script for level 1 and level 2. Platform shall implement its own level 3 linking script to assign partition code section in Flash. Platform can implement their own linking script.",
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08e1460_9ff788c1",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "not entirely true, as a platform developer you must know your memory layout and available size.",
+      "parentUuid": "0fa2e5c8_ba2d5914",
       "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -1111,6 +1309,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "930c2866_bb01b10b",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8b0689_9f15d416",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 136,
+        "endChar": 13
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf13c195_89b05306",
@@ -1270,6 +1492,30 @@
         "startChar": 37,
         "endLine": 139,
         "endChar": 41
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb625ee_69f46b58",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T12:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89087c95_e2db6002",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 139,
+        "endChar": 11
       },
       "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
