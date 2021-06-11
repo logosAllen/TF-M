@@ -50,6 +50,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b841ae0b_050451b5",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-11T07:33:04Z",
+      "side": 1,
+      "message": "I mean remove the \u0027;\u0027 since I highlight it. It is a wrong format.",
+      "revId": "027e5bca103718c6564f04264a73c12ecaa55a09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ebd873b_f955f884",
         "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
         "patchSetId": 8
