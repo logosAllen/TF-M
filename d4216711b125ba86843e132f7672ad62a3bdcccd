@@ -93,6 +93,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ab331c_c6b3d0b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T02:52:31Z",
+      "side": 1,
+      "message": "- Where is the initialization claimed in the commit message? 😊\n- I\u0027d suggest to implement a single linked list with a specific list head, which only contains -\u003enext. With this header, it is unnecessary to check if the list header already exists.",
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26ce624b_36402ec4",
@@ -205,6 +222,29 @@
         "startChar": 16,
         "endLine": 57,
         "endChar": 20
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab37a3f_1c19a320",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T02:52:31Z",
+      "side": 1,
+      "message": "if (curr \u003d\u003d NULL)\n   curr \u003d node\n\nNULL \u003d node? Do I misunderstand it?",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 23
       },
       "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
