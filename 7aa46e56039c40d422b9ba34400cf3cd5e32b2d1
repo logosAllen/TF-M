@@ -336,6 +336,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28798e20_1ea20385",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-11T17:37:03Z",
+      "side": 1,
+      "message": "Maybe reword to something like \"The TFM stack requires at least two CMSIS ...\"?",
+      "parentUuid": "c28ca218_03c3fde9",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 97
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7c2b22f_73d1cf97",
         "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
         "patchSetId": 1
@@ -1145,6 +1169,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded1d57c_0e2a0578",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-11T17:37:03Z",
+      "side": 1,
+      "message": "I like the use of \"worlds\"",
+      "parentUuid": "1da30f2c_4cad7d47",
+      "range": {
+        "startLine": 133,
+        "startChar": 35,
+        "endLine": 133,
+        "endChar": 55
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa4d2066_d5662013",
@@ -1570,6 +1618,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c28a984_af7398e3",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-11T17:37:03Z",
+      "side": 1,
+      "message": "I think it\u0027s probably correct as-is, actually. The reason we need both is because the two cores could need different compilation options, etc (on PSoC64 one is an M4 and the other an M0+). That\u0027s true regardless of what code is actually running on the second core. If some future platform has secure code split somehow between multiple cores then we\u0027ll probably want to rename the file...",
+      "parentUuid": "d995ac81_b3456d8b",
+      "range": {
+        "startLine": 177,
+        "startChar": 48,
+        "endLine": 177,
+        "endChar": 55
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5afce562_b1bef2e2",
         "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
         "patchSetId": 1
@@ -1709,6 +1781,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44d9675_7b937574",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-11T17:37:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a17d869_862d0fdb",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 59
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6db99e9c_7ffca2f2",
@@ -1746,6 +1842,30 @@
       "side": 1,
       "message": "Both!\n\nI will add it somewhere.\n\nFor me it\u0027s obvious if you look at the other implementation, but one may not do so ;)",
       "parentUuid": "6db99e9c_7ffca2f2",
+      "range": {
+        "startLine": 276,
+        "startChar": 41,
+        "endLine": 276,
+        "endChar": 46
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bffb76c_54b47e36",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-11T17:37:03Z",
+      "side": 1,
+      "message": "Ack. Thanks.",
+      "parentUuid": "eb2a7340_08a25b70",
       "range": {
         "startLine": 276,
         "startChar": 41,
@@ -1981,6 +2101,30 @@
       "side": 1,
       "message": "I refined the wording.\n\nbut PSoC is not using the linker template, and this is only when using the templates.",
       "parentUuid": "c9b2b14e_15b01396",
+      "range": {
+        "startLine": 326,
+        "startChar": 42,
+        "endLine": 326,
+        "endChar": 81
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e61b641_df7a6362",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-11T17:37:03Z",
+      "side": 1,
+      "message": "Ack. New wording looks good to me.",
+      "parentUuid": "6ce062e7_5e1ee20e",
       "range": {
         "startLine": 326,
         "startChar": 42,
@@ -2310,6 +2454,30 @@
       "side": 1,
       "message": "these, target_cfg.c and target_cfg.h",
       "parentUuid": "1bb37d9d_bbf2372a",
+      "range": {
+        "startLine": 394,
+        "startChar": 29,
+        "endLine": 394,
+        "endChar": 34
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866aac7e_5b4d9cf6",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-11T17:37:03Z",
+      "side": 1,
+      "message": "Whoops",
+      "parentUuid": "0c19ce81_55715b6f",
       "range": {
         "startLine": 394,
         "startChar": 29,
