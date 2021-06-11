@@ -58,6 +58,41 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5d3842_23d918e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-11T01:20:36Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10148\n\nThis should be the one.",
+      "parentUuid": "8698750b_4dc75015",
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b4b77e_bafbd01b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-11T01:20:36Z",
+      "side": 1,
+      "message": "Good review. Replied the comments.",
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26ce624b_36402ec4",
@@ -71,6 +106,30 @@
       "writtenOn": "2021-06-10T17:29:35Z",
       "side": 1,
       "message": "This is confusing - the file doesn\u0027t define a type for a unidirectional list, only bidirectional (and these macros won\u0027t work properly on bi_list_node_t).",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa8d935_0cf869a4",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-11T01:20:36Z",
+      "side": 1,
+      "message": "Need to add more explaination here.\n\nA uni list is typically a pointer member \"next\" of container type. It is simple enough so save the new defination here.\n\nDefine a new type would lead to extra TO_CONTAINER to get container pointer. - Or let\u0027s remove the type defination even for BI list?",
+      "parentUuid": "26ce624b_36402ec4",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -117,6 +176,30 @@
       "writtenOn": "2021-06-10T17:29:35Z",
       "side": 1,
       "message": "Doesn\u0027t this patch also rename next to bnext?\n(also applies in more places below)",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eecf02d1_62df6ffd",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-11T01:20:36Z",
+      "side": 1,
+      "message": "b for bi\n\n\u0027\u0027 for uni\n\nThis is for preventing users apply this uni_list MACRO on bi_list type, if the variable name both are \u0027next\u0027.",
+      "parentUuid": "1a06c5f2_b9cb394f",
       "range": {
         "startLine": 57,
         "startChar": 16,
