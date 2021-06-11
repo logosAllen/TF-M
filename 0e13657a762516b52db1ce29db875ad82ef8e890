@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc66630_8233592a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-11T13:04:38Z",
+      "side": 1,
+      "message": "Looks OK to me, thanks.\nI was able to set the option in Zephyr, and the TF-M build to take the path and locate the files.\nI left some comments for improvement here.\nI\u0027d like Kevin to take a look if possible.",
+      "revId": "0e13657a762516b52db1ce29db875ad82ef8e890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27a6ddd_29ab3029",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-11T13:04:38Z",
+      "side": 1,
+      "message": "This is probably fine. I wonder only if it would be better for the option to have a default setting (such as the options in the default cmake), with some proper documentation of what it is about.",
+      "revId": "0e13657a762516b52db1ce29db875ad82ef8e890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41437e10_301b7788",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-11T13:04:38Z",
+      "side": 1,
+      "message": "there are some white space trailing in some lines here.",
+      "revId": "0e13657a762516b52db1ce29db875ad82ef8e890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
