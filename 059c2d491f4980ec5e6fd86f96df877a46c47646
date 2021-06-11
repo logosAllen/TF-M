@@ -105,6 +105,24 @@
       "parentUuid": "22081716_df6dc8b7",
       "revId": "059c2d491f4980ec5e6fd86f96df877a46c47646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e1f316_e3cd90e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-11T08:12:29Z",
+      "side": 1,
+      "message": "Hi Ken, not sure I understand correctly. Currently the HAL driver does not perform any attachment of either \\r or \\n hence it does not give meaning to either of them. Being a custom target and not really dependent on Windows or Unix conventions, we always need to append both \\r and \\n to messages being printed. If you think the HAL driver should perform any decision on this, better to keep it in a separate patch, I would like keep this patch just as a fix for the fact that currently no prints are being printed in the SPM.",
+      "parentUuid": "43a8fa7e_176f9bd7",
+      "revId": "059c2d491f4980ec5e6fd86f96df877a46c47646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
