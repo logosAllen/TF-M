@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aee6f3a_221aa578",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-06-11T13:58:08Z",
+      "side": 1,
+      "message": "The build errors are not caused by this commit:\n\n15:43:50  /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/build/generated/test_services/tfm_secure_client_service/auto_generated/load_info_tfm_secure_client_service.c:98:9: error: use of undeclared identifier \u0027TFM_ATTEST_TEST_GET_PUBLIC_KEY_SID\u0027\n\nHow is it possible? Are other changes committed without a build check? ",
+      "revId": "dd13ca9d65f94f9ffe3f876687c7a6135e7bea8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
