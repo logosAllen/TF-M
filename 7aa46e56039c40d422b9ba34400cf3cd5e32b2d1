@@ -75,6 +75,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf57cba_564a4220",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "644c59b3_8b0858f9",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85e1b33_a8b1d694",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "exist",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 6
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1ccd2f_aa840dc9",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f85e1b33_a8b1d694",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -134,6 +182,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "build",
+      "range": {
+        "startLine": 20,
+        "startChar": 29,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0fffb45_1e11c542",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1731a7e_bcd5ae2b",
       "range": {
         "startLine": 20,
         "startChar": 29,
@@ -236,6 +308,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45fe7a72_ac588da2",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a43905ae_60c86be7",
+      "range": {
+        "startLine": 37,
+        "startChar": 48,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87dd75d_b4712775",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c2b22f_73d1cf97",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75c1d51b_997857b8",
@@ -272,6 +392,30 @@
       "writtenOn": "2021-06-11T10:20:59Z",
       "side": 1,
       "message": "Agree.\n\nIs there any TF-M specific debugging suggestion? For example, does TF-M provide any mechanism to help platform to debug port?",
+      "parentUuid": "75c1d51b_997857b8",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0487651_50a6c4cf",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "True, but when I wrote it, I felt that it could be a \"good advice as a nice to have pre-requisite\". From my experience, having a debugger working prior to porting helped me a lot.\n\nWill keep this one unresolved to have opinions from other",
       "parentUuid": "75c1d51b_997857b8",
       "range": {
         "startLine": 42,
@@ -324,6 +468,30 @@
         "startChar": 0,
         "endLine": 50,
         "endChar": 67
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e81fd2d_745f11d7",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02d1f1d0_bbc7b2af",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 19
       },
       "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -386,6 +554,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3abf78_cc37a090",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "766b8d21_12cea5f8",
+      "range": {
+        "startLine": 87,
+        "startChar": 40,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbfb247d_84b60d7c",
@@ -409,6 +601,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf0cbbe_ce25502d",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfb247d_84b60d7c",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 30
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeedf01e_1ed7ac75",
@@ -422,6 +638,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "implementations",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3daa1c_9742552c",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeedf01e_1ed7ac75",
       "range": {
         "startLine": 101,
         "startChar": 23,
@@ -478,6 +718,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82d6877_84b2272c",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "reworded",
+      "parentUuid": "1f243485_5d2ba790",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9bcc7d0_b13b649a",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c68def8_77e33de8",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8331a7d5_a0808126",
@@ -524,6 +812,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be2c1a1_5afc02e2",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4785c05d_10be80bc",
+      "range": {
+        "startLine": 128,
+        "startChar": 62,
+        "endLine": 128,
+        "endChar": 67
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "103c1c37_bbf57059",
@@ -537,6 +849,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "remove \"a\"",
+      "range": {
+        "startLine": 129,
+        "startChar": 59,
+        "endLine": 129,
+        "endChar": 61
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35afeb5d_4f8352e6",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "103c1c37_bbf57059",
       "range": {
         "startLine": 129,
         "startChar": 59,
@@ -577,6 +913,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "Doesn\u0027t \"partition\" only refer to secure services?",
+      "range": {
+        "startLine": 133,
+        "startChar": 35,
+        "endLine": 133,
+        "endChar": 55
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da30f2c_4cad7d47",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "I don\u0027t know especially because the defines in flash_layout.h are FLASH_(S/NS)_PARTITION_XXX, but using it will bring confusion. I reworded it.",
+      "parentUuid": "06102d1f_2cd46b57",
       "range": {
         "startLine": 133,
         "startChar": 35,
@@ -633,6 +993,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7b0230_cf23fbeb",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb74275_b24b6556",
+      "range": {
+        "startLine": 134,
+        "startChar": 36,
+        "endLine": 134,
+        "endChar": 45
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856098cb_10dd15e6",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4d2066_d5662013",
+      "range": {
+        "startLine": 134,
+        "startChar": 53,
+        "endLine": 134,
+        "endChar": 58
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb8e7650_e20cf1bf",
@@ -679,6 +1087,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcca902_284c94f2",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "here again I was talking about S/NS world",
+      "parentUuid": "eb8e7650_e20cf1bf",
+      "range": {
+        "startLine": 136,
+        "startChar": 39,
+        "endLine": 136,
+        "endChar": 43
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf13c195_89b05306",
@@ -715,6 +1147,54 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "split",
+      "range": {
+        "startLine": 137,
+        "startChar": 34,
+        "endLine": 137,
+        "endChar": 43
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e213bd_ab1f068e",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf13c195_89b05306",
+      "range": {
+        "startLine": 137,
+        "startChar": 51,
+        "endLine": 137,
+        "endChar": 56
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee567df_a09002d1",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e87abcf_83d42ca9",
       "range": {
         "startLine": 137,
         "startChar": 34,
@@ -771,6 +1251,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57af98da_93afb07b",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1731c473_44aff216",
+      "range": {
+        "startLine": 139,
+        "startChar": 37,
+        "endLine": 139,
+        "endChar": 41
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0acdbb4_9f08b590",
@@ -784,6 +1288,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "\"second (non-secure)\", perhaps?",
+      "range": {
+        "startLine": 177,
+        "startChar": 48,
+        "endLine": 177,
+        "endChar": 55
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d995ac81_b3456d8b",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "good point, I don\u0027t know.\n\nToday TF-M\u0027s recommendation is indeed, when having 2 cores, to dedicate one for the S world, and one for the NS world, but this is because most dual cores are not V8-m (hence don\u0027t have trustzones). Nothing prevents to have dual V8-M cores. On the other hand I don\u0027t know what else  could one do with TF-M on a dual V8-M...\n\nI will let this one opened for further opinions.",
+      "parentUuid": "b0acdbb4_9f08b590",
       "range": {
         "startLine": 177,
         "startChar": 48,
@@ -817,6 +1345,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "319fec22_7382ee81",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5afce562_b1bef2e2",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 11
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89c2e301_551edf12",
@@ -830,6 +1382,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "\"flash size\"?",
+      "range": {
+        "startLine": 229,
+        "startChar": 41,
+        "endLine": 229,
+        "endChar": 103
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96de7e2_a452b379",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c2e301_551edf12",
       "range": {
         "startLine": 229,
         "startChar": 41,
@@ -863,6 +1439,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a17d869_862d0fdb",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "I suggest to leave it as is, and see if questions are raised regarding this.",
+      "parentUuid": "6db42a4c_592398f8",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 59
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6db99e9c_7ffca2f2",
@@ -876,6 +1476,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "I wonder if we need to specify somewhere that all sizes are in bytes, or is that obvious?",
+      "range": {
+        "startLine": 276,
+        "startChar": 41,
+        "endLine": 276,
+        "endChar": 46
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2a7340_08a25b70",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Both!\n\nI will add it somewhere.\n\nFor me it\u0027s obvious if you look at the other implementation, but one may not do so ;)",
+      "parentUuid": "6db99e9c_7ffca2f2",
       "range": {
         "startLine": 276,
         "startChar": 41,
@@ -909,6 +1533,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda02582_f718210d",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done for BL2",
+      "parentUuid": "30fbf11b_d1f79bab",
+      "range": {
+        "startLine": 296,
+        "startChar": 5,
+        "endLine": 296,
+        "endChar": 39
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "086cc15c_fb50ac2d",
@@ -922,6 +1570,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "I think this needs more explanation. Ideally a reference to the flag that enables code sharing, but at least a \"between BL2 and TFM\".",
+      "range": {
+        "startLine": 300,
+        "startChar": 41,
+        "endLine": 300,
+        "endChar": 89
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61852f37_b80e3300",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "086cc15c_fb50ac2d",
       "range": {
         "startLine": 300,
         "startChar": 41,
@@ -955,6 +1627,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5784c70a_479b348d",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "oups, well spotted, if NOT multicore",
+      "parentUuid": "d7b99c4f_e48925b1",
+      "range": {
+        "startLine": 322,
+        "startChar": 42,
+        "endLine": 322,
+        "endChar": 85
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1298f4fe_9d179974",
@@ -968,6 +1664,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 324,
+        "startChar": 42,
+        "endLine": 324,
+        "endChar": 85
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57beacf5_82fd8d44",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1298f4fe_9d179974",
       "range": {
         "startLine": 324,
         "startChar": 42,
@@ -1001,6 +1721,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce062e7_5e1ee20e",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "I refined the wording.\n\nbut PSoC is not using the linker template, and this is only when using the templates.",
+      "parentUuid": "c9b2b14e_15b01396",
+      "range": {
+        "startLine": 326,
+        "startChar": 42,
+        "endLine": 326,
+        "endChar": 81
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63c4dcbd_79d1f97a",
@@ -1014,6 +1758,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 328,
+        "startChar": 42,
+        "endLine": 328,
+        "endChar": 81
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a706dd45_9f8db651",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63c4dcbd_79d1f97a",
       "range": {
         "startLine": 328,
         "startChar": 42,
@@ -1047,6 +1815,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d689dfad_2d00524e",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09537b36_6b797d18",
+      "range": {
+        "startLine": 344,
+        "startChar": 74,
+        "endLine": 344,
+        "endChar": 80
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4bfd8df_d41ff4b7",
@@ -1060,6 +1852,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "\"as a\"",
+      "range": {
+        "startLine": 346,
+        "startChar": 13,
+        "endLine": 346,
+        "endChar": 14
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04813fce_49f7ec18",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4bfd8df_d41ff4b7",
       "range": {
         "startLine": 346,
         "startChar": 13,
@@ -1093,6 +1909,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76348a9d_869457cd",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3e628b8_3ecf2630",
+      "range": {
+        "startLine": 356,
+        "startChar": 45,
+        "endLine": 356,
+        "endChar": 56
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa48155_dbc796f1",
@@ -1106,6 +1946,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "\"requires\"?",
+      "range": {
+        "startLine": 373,
+        "startChar": 45,
+        "endLine": 373,
+        "endChar": 56
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bafb0d6_67980353",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa48155_dbc796f1",
       "range": {
         "startLine": 373,
         "startChar": 45,
@@ -1162,6 +2026,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69e06f4_225fdd23",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1970c545_989257cd",
+      "range": {
+        "startLine": 394,
+        "startChar": 44,
+        "endLine": 394,
+        "endChar": 50
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c19ce81_55715b6f",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "these, target_cfg.c and target_cfg.h",
+      "parentUuid": "1bb37d9d_bbf2372a",
+      "range": {
+        "startLine": 394,
+        "startChar": 29,
+        "endLine": 394,
+        "endChar": 34
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a96c8f2_6efe24e3",
@@ -1185,6 +2097,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "771eeead_4e1f5614",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a96c8f2_6efe24e3",
+      "range": {
+        "startLine": 421,
+        "startChar": 27,
+        "endLine": 421,
+        "endChar": 45
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "307ed319_25caa4d5",
@@ -1198,6 +2134,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "I didn\u0027t notice anything other than functions, so perhaps remove \"/objects\"?",
+      "range": {
+        "startLine": 439,
+        "startChar": 29,
+        "endLine": 439,
+        "endChar": 37
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45248580_83da3371",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307ed319_25caa4d5",
       "range": {
         "startLine": 439,
         "startChar": 29,
@@ -1254,6 +2214,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fdcbaf9_bca836ef",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9f35a0_09e75cfd",
+      "range": {
+        "startLine": 515,
+        "startChar": 18,
+        "endLine": 515,
+        "endChar": 25
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa63bbae_f68a396f",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "696c79ba_f6629211",
+      "range": {
+        "startLine": 515,
+        "startChar": 51,
+        "endLine": 515,
+        "endChar": 54
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "150bddb6_dff23ea6",
@@ -1300,6 +2308,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac5aba6_e3bd6a30",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1013096a_cdc051c9",
+      "range": {
+        "startLine": 553,
+        "startChar": 34,
+        "endLine": 553,
+        "endChar": 37
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c57e04_8c843e95",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150bddb6_dff23ea6",
+      "range": {
+        "startLine": 553,
+        "startChar": 10,
+        "endLine": 553,
+        "endChar": 14
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cde50f4f_cb0e349e",
@@ -1313,6 +2369,30 @@
       "writtenOn": "2021-06-10T17:19:11Z",
       "side": 1,
       "message": "\"should trigger a compilation error if none of these defines are set\"?",
+      "range": {
+        "startLine": 583,
+        "startChar": 23,
+        "endLine": 584,
+        "endChar": 60
+      },
+      "revId": "7aa46e56039c40d422b9ba34400cf3cd5e32b2d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f0a959_a08b0be1",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000504
+      },
+      "writtenOn": "2021-06-11T10:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde50f4f_cb0e349e",
       "range": {
         "startLine": 583,
         "startChar": 23,
