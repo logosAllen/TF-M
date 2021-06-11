@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe86156c_69421a4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T09:53:07Z",
+      "side": 1,
+      "message": "Please add a link to the software requirement document in rst.",
+      "revId": "16cdab0955a0e1d6a596489323ef4531a01871ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a63ea1_8b3f6be9",
+        "filename": "docs/technical_references/instructions/documentation_generation.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T09:53:07Z",
+      "side": 1,
+      "message": "Will it look more clear in list?\n\n- Reference Manual. Doxygen based.\n- User Guide. Sphinx based.\n\nBoth documents can be generated in HTML and PDF format.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 69
+      },
+      "revId": "16cdab0955a0e1d6a596489323ef4531a01871ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0c0c02_5faca971",
+        "filename": "docs/technical_references/instructions/documentation_generation.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T09:53:07Z",
+      "side": 1,
+      "message": "Build TF-M Reference Manual",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "16cdab0955a0e1d6a596489323ef4531a01871ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23ad714_22403068",
+        "filename": "docs/technical_references/instructions/documentation_generation.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T09:53:07Z",
+      "side": 1,
+      "message": "As those tools are already mentioned in software requirement, it is unnecessary to highlight \"addition\".\nPlease just claim that those tools are required for reference manual.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "16cdab0955a0e1d6a596489323ef4531a01871ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
