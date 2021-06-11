@@ -87,6 +87,57 @@
       "message": "Put a -1 to avoid merging it before Ioannis reviwes.\nMartina, hope you don\u0027t mind.",
       "revId": "c05eed6312ab5eccf0e896d34dba61f3a978313d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbb91d4_920e9fe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-11T08:15:32Z",
+      "side": 1,
+      "message": "Added some minor suggestions. Looks ok to me. I\u0027d like to test this with Zephyr; see if the build with this new option is successful. \n",
+      "revId": "c05eed6312ab5eccf0e896d34dba61f3a978313d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ff1e1e_bbe5eed2",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-11T08:15:32Z",
+      "side": 1,
+      "message": "This looks fine to me. I wonder if we should also have a \"message\" here, echo-ing during build that we are downloading from external trees",
+      "revId": "c05eed6312ab5eccf0e896d34dba61f3a978313d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f81284c_4d271b9c",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-11T08:15:32Z",
+      "side": 1,
+      "message": "Remove the commented-out line? Does this add any value?",
+      "revId": "c05eed6312ab5eccf0e896d34dba61f3a978313d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
