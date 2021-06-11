@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05a63d2_bb3b073f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T08:56:46Z",
+      "side": 1,
+      "message": "Does it make sense to move \"run instruction\" file to MPS2 folder. As more and more partner platforms are added, is it still necessary to keep a MPS2 specific document in the general document folder?",
+      "revId": "2a9bcaa35e6e2c2b4051b829a52135a88ba55bf4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbad7cf_78fb6beb",
+        "filename": "docs/technical_references/instructions/tfm_run_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-11T08:56:46Z",
+      "side": 1,
+      "message": "Please make this title more specific.\n\"Run instruction\" is very vague and confusing. Run what instruction? Run instruction to do what?\nThis document is specially  about running TF-M on SSE-220 FVP.\n\nActually I\u0027m wondering if it shall be moved to mps2 folder as platform specific document.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "2a9bcaa35e6e2c2b4051b829a52135a88ba55bf4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
