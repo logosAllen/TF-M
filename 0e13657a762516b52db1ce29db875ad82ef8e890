@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "004756d4_dbfd3843",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000603
+      },
+      "writtenOn": "2021-06-11T13:43:07Z",
+      "side": 1,
+      "message": "I have removed the variable initialization from the CMakeLists and placed it into our platform cmake config. \n\nI plan to update our LPC55S69 README file soon, so will mention there the pulling drivers during build/specifying repo path options.",
+      "parentUuid": "c27a6ddd_29ab3029",
+      "revId": "0e13657a762516b52db1ce29db875ad82ef8e890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41437e10_301b7788",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-11T13:04:38Z",
       "side": 1,
       "message": "there are some white space trailing in some lines here.",
+      "revId": "0e13657a762516b52db1ce29db875ad82ef8e890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c89dd40_af40fc7a",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000603
+      },
+      "writtenOn": "2021-06-11T13:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41437e10_301b7788",
       "revId": "0e13657a762516b52db1ce29db875ad82ef8e890",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
