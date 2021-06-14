@@ -84,7 +84,6 @@ set(DEBUG_AUTHENTICATION                CHIP_DEFAULT CACHE STRING   "Debug authe
 set(SECURE_UART1                        OFF         CACHE BOOL      "Enable secure UART1")
 
 set(CRYPTO_HW_ACCELERATOR               OFF         CACHE BOOL      "Whether to enable the crypto hardware accelerator on supported platforms")
-set(CRYPTO_HW_ACCELERATOR_OTP_STATE     OFF         CACHE STRING    "Whether to enable the crypto hardware accelerator OTP memory on supported platforms (Set to PROVISIONING to enable OTP provisioning)")
 
 set(PLATFORM_DEFAULT_ATTEST_HAL         TRUE        CACHE BOOL      "Use default attest hal implementation.")
 set(PLATFORM_DEFAULT_NV_COUNTERS        TRUE        CACHE BOOL      "Use default nv counter implementation.")

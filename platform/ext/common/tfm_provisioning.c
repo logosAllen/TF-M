@@ -263,14 +263,12 @@ enum tfm_plat_err_t tfm_plat_do_provision(void)
         if (err != TFM_PLAT_ERR_SUCCESS) {
             return err;
         }
-#ifdef SYMMETRIC_INITIAL_ATTESTATION
         err = tfm_plat_otp_write(PLAT_OTP_ID_IAK_ID,
                                  sizeof(psa_rot_prov_data.iak_id),
                                  psa_rot_prov_data.iak_id);
         if (err != TFM_PLAT_ERR_SUCCESS) {
             return err;
         }
-#endif /* SYMMETRIC_INITIAL_ATTESTATION */
 
         err = tfm_plat_otp_write(PLAT_OTP_ID_BOOT_SEED,
                                  sizeof(psa_rot_prov_data.boot_seed),
