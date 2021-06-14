@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f94e07_bcaba14b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-06-14T08:46:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure that the due to added code at the end the memory footprint will be indeed smaller. \n\nFor sure we need a smaller buffer in RAM but I think ROM code will be increased. Could you check the impact on ROM code size?\n\nInstead might the buffer size in attestation service should be made configurable (might per platform). Current size is overkill, but we can cut down drasticly, because usually only two CBOR object is in the buffer.\n\nFurthermore the original location of shared buffer is intentionaly overlapping with main stack. The expectation is that at the end of partition init all the partitions are copied their corresponding TLV data to a local buffer and original data can be lost.",
+      "revId": "6f6bfe9aa5faa3acf18ad5e3c6236aa4a13aaee2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
