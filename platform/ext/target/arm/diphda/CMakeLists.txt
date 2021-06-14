@@ -48,6 +48,7 @@ target_include_directories(platform_s
         Native_Driver
         partition
         services/include
+        cc312
 )
 
 target_sources(platform_s
@@ -99,6 +100,7 @@ target_include_directories(platform_bl2
     PUBLIC
         partition
         Device/Include
+        cc312
     PRIVATE
         .
         CMSIS_Driver/Config
