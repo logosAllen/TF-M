@@ -95,6 +95,10 @@ static int32_t SVC_Handler_IPC(uint8_t svc_num, uint32_t *ctx,
         tfm_spm_psa_eoi(ctx);
         break;
     case TFM_SVC_PSA_PANIC:
+        SPMLOG_INFMSGVAL("LR ", ctx[5]);
+        SPMLOG_INFMSGVAL("RA ", ctx[6]);
+        SPMLOG_INFMSGVAL("xPSR ", ctx[7]);
+        SPMLOG_INFMSGVAL("R12 ", ctx[4]);
         tfm_spm_psa_panic();
         break;
     case TFM_SVC_SPM_REQUEST:
