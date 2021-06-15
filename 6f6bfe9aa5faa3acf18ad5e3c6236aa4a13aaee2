@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure that the due to added code at the end the memory footprint will be indeed smaller. \n\nFor sure we need a smaller buffer in RAM but I think ROM code will be increased. Could you check the impact on ROM code size?\n\nInstead might the buffer size in attestation service should be made configurable (might per platform). Current size is overkill, but we can cut down drasticly, because usually only two CBOR object is in the buffer.\n\nFurthermore the original location of shared buffer is intentionaly overlapping with main stack. The expectation is that at the end of partition init all the partitions are copied their corresponding TLV data to a local buffer and original data can be lost.",
       "revId": "6f6bfe9aa5faa3acf18ad5e3c6236aa4a13aaee2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde8e078_59f9a620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T09:17:35Z",
+      "side": 1,
+      "message": "Good question about the code size. The code size increases 68 bytes. The total data section can decrease 350 bytes in attestation service alone. So the trade-off looks good. :)\n\nThe target of this patch is this buffer: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10137/6/secure_fw/partitions/initial_attestation/attest_core.c#b48.\nThe larger the boot data size, the more buffer can be saved.\n\nThe boot data size information may not always be available so it may be difficult to configure the buffer size during build.\nBut actually, it doesn\u0027t conflict with this optimization. The buffer size can also be configured during build for the largest item in boot data, rather than the whole boot data.\nIf later the dynamic memory allocation is support, this optimization can also co-work with dynamic memory allocation to save heap consumption.\n\nThis optimization also applies to FWU, which also reads its boot data. It can be beneficial to all the secure services which fetches boot data.",
+      "parentUuid": "81f94e07_bcaba14b",
+      "revId": "6f6bfe9aa5faa3acf18ad5e3c6236aa4a13aaee2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
