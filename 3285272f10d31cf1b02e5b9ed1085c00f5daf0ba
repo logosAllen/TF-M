@@ -16,6 +16,172 @@
       "message": "For me it is close enough. Wait for others to give comments.",
       "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da9a520_eabb1a31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:56:25Z",
+      "side": 1,
+      "message": "It looks nice to me while I\u0027d ask for some details from the point of view of secure partitions.",
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ae06d9_35268189",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:56:25Z",
+      "side": 1,
+      "message": "nit: in the table above.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1aa7d10_17e919da",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:56:25Z",
+      "side": 1,
+      "message": "Can you be more specific about \"with firmware framework version 1.1\" ?\nDoes it only require the partition to support FF v1.1 or to \"select\" FF v1.1 (disable FF v1.0 mode)?",
+      "range": {
+        "startLine": 70,
+        "startChar": 68,
+        "endLine": 71,
+        "endChar": 35
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cacd919_042e8639",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:56:25Z",
+      "side": 1,
+      "message": "Is there another flag to select whether stateless implementation or connection-based implementation in a service?",
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0672afbf_e7017eb5",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:56:25Z",
+      "side": 1,
+      "message": "proposed?\nWhat about recommended?",
+      "range": {
+        "startLine": 148,
+        "startChar": 26,
+        "endLine": 148,
+        "endChar": 34
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63688c6_7d97972d",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:56:25Z",
+      "side": 1,
+      "message": "native",
+      "range": {
+        "startLine": 157,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 24
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7427d18d_81011c57",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:56:25Z",
+      "side": 1,
+      "message": "What is purpose of the following table?\nIt doesn\u0027t provide any details of analyzed API. So how can developers know which API can support stateless?\nBesides, it is necessary to give more detailed justification. For example, 1 service is listed under Crypto but there are a lot of Crypto APIs. Better to explain why all Crypto APIs are considered as the same service and why it can support stateless.",
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14fb5197_ed5635a2",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:56:25Z",
+      "side": 1,
+      "message": "2? Better to follow PSA standard API definitions.",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 9
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
