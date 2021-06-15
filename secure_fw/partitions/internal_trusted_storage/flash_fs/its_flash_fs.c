@@ -13,6 +13,7 @@
 #include "its_flash_fs_dblock.h"
 #include "tfm_memory_utils.h"
 #include "its_utils.h"
+#include "tfm_sp_log.h"
 
 /* Filesystem-internal flags, which cannot be passed by the caller */
 #define ITS_FLASH_FS_INTERNAL_FLAGS_MASK  (UINT32_MAX - ((1U << 24) - 1))
@@ -171,6 +172,7 @@ psa_status_t its_flash_fs_prepare(its_flash_fs_ctx_t *fs_ctx)
     /* Initialize metadata block with the valid/active metablock */
     err = its_flash_fs_mblock_init(fs_ctx);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("a 0x%x\r\n", err);
         return err;
     }
 
@@ -180,8 +182,11 @@ psa_status_t its_flash_fs_prepare(its_flash_fs_ctx_t *fs_ctx)
     err = its_flash_fs_mblock_get_file_idx_flag(fs_ctx,
                                                 ITS_FLASH_FS_FLAG_DELETE, &idx);
     if (err == PSA_SUCCESS) {
-        return its_flash_fs_delete_idx(fs_ctx, idx);
+        err = its_flash_fs_delete_idx(fs_ctx, idx);
+        LOG_INFFMT("b 0x%x\r\n", err);
+        return err;
     } else if (err != PSA_ERROR_DOES_NOT_EXIST) {
+        LOG_INFFMT("c 0x%x\r\n", err);
         return err;
     }
 

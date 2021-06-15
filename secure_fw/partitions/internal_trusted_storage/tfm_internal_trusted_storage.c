@@ -16,6 +16,7 @@
 #include "tfm_its_defs.h"
 #include "tfm_its_req_mngr.h"
 #include "its_utils.h"
+#include "tfm_sp_log.h"
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 #include "ps_object_defs.h"
@@ -219,6 +220,7 @@ psa_status_t tfm_its_init(void)
 
         /* Attempt to prepare again */
         status = its_flash_fs_prepare(&fs_ctx_ps);
+        LOG_INFFMT("g 0x%x\r\n", status);
     }
 #endif /* PS_CREATE_FLASH_LAYOUT */
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */
