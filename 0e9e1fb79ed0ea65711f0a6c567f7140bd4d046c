@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "095ff739_f07a3a12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-15T10:48:52Z",
+      "side": 1,
+      "message": "In principle, this change is a \"no-op\": the random number generation can already be disable, through disabling key derivation in the user configuration. What we do here (without modifying the default behavior) is to allow the users to modify the random generation and key derivation API enabling, independent from each other. This could be useful, for instance, in the use case where the user wishes to disable the Key derivation API but still be able to use the PSA API for random number generation.",
+      "revId": "0e9e1fb79ed0ea65711f0a6c567f7140bd4d046c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
