@@ -67,6 +67,42 @@
       "message": "Hi Kumar,\n\nI see the main benefits of the feature in these three points:\n\n\t1. Our plan is to add more NXP TF-M boards soon and to regularly synchronize all their drivers with our latest SDK. When doing synchronization, it would be only needed to change the GIT tag in the pull_drivers.cmake script. Without this feature we would have to synchronize it manually \u003d\u003e put all files physically to the this repository. Now with 50 files is not such a big problem, but after adding more boards, there would be almost 150 files, which need to be synchronized every SDK release. \n\n\t2. The feature would help with the repository organization and clarity. It means, when the TF-M users do not want to use/compile our boards, they do not have to waste space with our NXP SDK files. Having all these files present in the repository will only slow down the TF-M git for all users.\n\n\t3. The approach with git tags is also good for version control, if something would break over time, the users would just need to modify the git tag in the script and download older version of these files. They would not have to return commit by commit to the working solution. \n\nYou have mentioned the possibility of the security risk (man in the middle attack). Would it be the better approach to use the Git submodules, which are encrypted? I originally planned to do it this way, but I have noticed that TF-M project does not use submodules in any other places. Or at least I can use commit hashes instead of git tag. It would not be so clear, but the security is more important. \nWhat do you think?\n\n",
       "revId": "dd13ca9d65f94f9ffe3f876687c7a6135e7bea8d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a2538c_ffa012b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:59:30Z",
+      "side": 1,
+      "message": "Please rebase the patch to latest master branch. The build error is caused because the current code base of TF-M repo in this patch is not aligned with tf-m-tests.",
+      "parentUuid": "7aee6f3a_221aa578",
+      "revId": "dd13ca9d65f94f9ffe3f876687c7a6135e7bea8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ab6300_ed66993e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T05:59:30Z",
+      "side": 1,
+      "message": "Please rebase the patch to latest master branch. The build error is caused because the current code base of TF-M repo in this patch is not aligned with tf-m-tests.",
+      "parentUuid": "f876628d_19cf2065",
+      "revId": "dd13ca9d65f94f9ffe3f876687c7a6135e7bea8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
