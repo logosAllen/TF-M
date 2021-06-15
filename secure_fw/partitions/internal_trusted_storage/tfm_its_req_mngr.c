@@ -22,6 +22,7 @@
 #include "tfm_memory_utils.h"
 #include "tfm_api.h"
 #endif
+#include "tfm_sp_log.h"
 
 #ifndef TFM_PSA_API
 static uint8_t *p_data;
@@ -305,6 +306,7 @@ static void its_signal_handle(psa_signal_t signal, its_func_t pfn)
         psa_reply(msg.handle, PSA_SUCCESS);
         break;
     default:
+        LOG_INFFMT("3\r\n");
         psa_panic();
     }
 }
@@ -316,6 +318,7 @@ psa_status_t tfm_its_req_mngr_init(void)
     psa_signal_t signals = 0;
 
     if (tfm_its_init() != PSA_SUCCESS) {
+        LOG_INFFMT("1\r\n");
         psa_panic();
     }
 
@@ -330,6 +333,7 @@ psa_status_t tfm_its_req_mngr_init(void)
         } else if (signals & TFM_ITS_REMOVE_SIGNAL) {
             its_signal_handle(TFM_ITS_REMOVE_SIGNAL, tfm_its_remove_ipc);
         } else {
+            LOG_INFFMT("2\r\n");
             psa_panic();
         }
     }

@@ -16,6 +16,7 @@
 #include "tfm_its_defs.h"
 #include "tfm_its_req_mngr.h"
 #include "its_utils.h"
+#include "tfm_sp_log.h"
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 #include "ps_object_defs.h"
@@ -145,12 +146,14 @@ psa_status_t tfm_its_init(void)
 
     status = init_fs_cfg();
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("a 0x%x\r\n", status);
         return status;
     }
 
     /* Initialise the ITS filesystem context */
     status = its_flash_fs_init_ctx(&fs_ctx_its, &fs_cfg_its, &ITS_FLASH_OPS);
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("b 0x%x\r\n", status);
         return status;
     }
 
@@ -174,6 +177,7 @@ psa_status_t tfm_its_init(void)
          */
         status = its_flash_fs_wipe_all(&fs_ctx_its);
         if (status != PSA_SUCCESS) {
+            LOG_INFFMT("c 0x%x\r\n", status);
             return status;
         }
 
@@ -185,12 +189,14 @@ psa_status_t tfm_its_init(void)
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     /* Check status of ITS initialisation before continuing with PS */
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("d 0x%x\r\n", status);
         return status;
     }
 
     /* Initialise the PS filesystem context */
     status = its_flash_fs_init_ctx(&fs_ctx_ps, &fs_cfg_ps, &PS_FLASH_OPS);
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("e 0x%x\r\n", status);
         return status;
     }
 
@@ -214,11 +220,13 @@ psa_status_t tfm_its_init(void)
          */
         status = its_flash_fs_wipe_all(&fs_ctx_ps);
         if (status != PSA_SUCCESS) {
+            LOG_INFFMT("f 0x%x\r\n", status);
             return status;
         }
 
         /* Attempt to prepare again */
         status = its_flash_fs_prepare(&fs_ctx_ps);
+        LOG_INFFMT("g 0x%x\r\n", status);
     }
 #endif /* PS_CREATE_FLASH_LAYOUT */
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */
