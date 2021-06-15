@@ -9,6 +9,7 @@
 
 #include "psa/storage_common.h"
 #include "tfm_memory_utils.h"
+#include "tfm_sp_log.h"
 
 #ifndef ITS_MAX_BLOCK_DATA_COPY
 #define ITS_MAX_BLOCK_DATA_COPY 256
@@ -812,21 +813,27 @@ psa_status_t its_flash_fs_mblock_init(struct its_flash_fs_ctx_t *fs_ctx)
     /* Initialize Flash Interface */
     err = fs_ctx->ops->init(fs_ctx->cfg);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("a 0x%x\r\n", err);
         return err;
     }
 
     err = its_init_get_active_metablock(fs_ctx);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("b 0x%x\r\n", err);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
     err = its_mblock_read_meta_header(fs_ctx);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("c 0x%x\r\n", err);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
     /* Erase the other scratch metadata block */
-    return its_mblock_erase_scratch_blocks(fs_ctx);
+    err = its_mblock_erase_scratch_blocks(fs_ctx);
+    LOG_INFFMT("d 0x%x\r\n", err);
+
+    return err;
 }
 
 psa_status_t its_flash_fs_mblock_meta_update_finalize(
