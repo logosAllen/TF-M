@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea3dcdc8_421bf084",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T06:59:50Z",
+      "side": 1,
+      "message": "Sorry that I don\u0027t know the details well.\nI mean if a service both implement connection-based and stateless. Is it required to explicitly select one type to fit the setting in manifest. Or the setting manifest will select the type during build automatically?",
+      "parentUuid": "03652680_92cb34a4",
+      "range": {
+        "startLine": 70,
+        "startChar": 68,
+        "endLine": 71,
+        "endChar": 35
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cacd919_042e8639",
         "filename": "docs/technical_references/stateless_rot_service.rst",
         "patchSetId": 8
@@ -289,6 +313,24 @@
       "side": 1,
       "message": "\u003e What is purpose of the following table?\nTo roughly estimate and suggest the services migration possibility. But it depends on the service owner.\n\n\u003e So how can developers know which API can support stateless?\nDescribed in FF-M 1.1 spec. Chapter 3 and Appendix B.\n\n\u003e Better to explain why all Crypto APIs are considered as the same service and why it can support stateless.\nNot sure why the designer implemented all APIs as one service. But after a little investigation, this service does not rely on \"connect\" and \"close\" to maintain a connection session or to keep data. It only contains standalone operations. So it should be able to be stateless.",
       "parentUuid": "7427d18d_81011c57",
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ba1e98_ad33dbb4",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T06:59:50Z",
+      "side": 1,
+      "message": "It would be much more clear if you can organize the 2nd and 3nd answer with the table together.",
+      "parentUuid": "0d034284_2e823727",
       "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
