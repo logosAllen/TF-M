@@ -9,6 +9,7 @@
 
 #include "psa/storage_common.h"
 #include "tfm_memory_utils.h"
+#include "tfm_sp_log.h"
 
 #ifndef ITS_MAX_BLOCK_DATA_COPY
 #define ITS_MAX_BLOCK_DATA_COPY 256
@@ -568,6 +569,10 @@ static psa_status_t its_mblock_validate_header_meta(
     err = its_mblock_validate_fs_version(h_meta->fs_version);
     if (err == PSA_SUCCESS) {
         err = its_mblock_validate_swap_count(fs_ctx, h_meta->active_swap_count);
+        LOG_INFFMT("s ctx 0x%x mt 0x%x\r\n", fs_ctx->cfg->erase_val,
+                                             h_meta->active_swap_count);
+    } else {
+        LOG_INFFMT("v err %d\r\n", h_meta->fs_version);
     }
 
     return err;
@@ -695,18 +700,31 @@ static psa_status_t its_init_get_active_metablock(
     err = fs_ctx->ops->read(fs_ctx->cfg, ITS_METADATA_BLOCK0,
                             (uint8_t *)&h_meta0, 0, ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
-        if (its_mblock_validate_header_meta(fs_ctx, &h_meta0) == PSA_SUCCESS) {
+        err = its_mblock_validate_header_meta(fs_ctx, &h_meta0);
+        if (err == PSA_SUCCESS) {
             num_valid_meta_blocks++;
             cur_meta_block = ITS_METADATA_BLOCK0;
+        } else {
+            LOG_INFFMT("a 0x%x\r\n", err);
+            LOG_INFFMT("flash addr 0x%x\r\n", fs_ctx->cfg->flash_area_addr);
+            LOG_INFFMT("blk id 0x%x\r\n", ITS_METADATA_BLOCK0);
+            LOG_INFFMT("blk size 0x%x\r\n", fs_ctx->cfg->block_size);
+            LOG_INFFMT("buf addr 0x%x\r\n", &h_meta0);
         }
     }
 
     err = fs_ctx->ops->read(fs_ctx->cfg, ITS_METADATA_BLOCK1,
                             (uint8_t *)&h_meta1, 0, ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
-        if (its_mblock_validate_header_meta(fs_ctx, &h_meta1) == PSA_SUCCESS) {
+        err = its_mblock_validate_header_meta(fs_ctx, &h_meta1);
+        if (err == PSA_SUCCESS) {
             num_valid_meta_blocks++;
             cur_meta_block = ITS_METADATA_BLOCK1;
+        } else {
+            LOG_INFFMT("b 0x%x\r\n", err);
+            LOG_INFFMT("flash addr 0x%x\r\n", fs_ctx->cfg->flash_area_addr);
+            LOG_INFFMT("blk id 0x%x\r\n", ITS_METADATA_BLOCK1);
+            LOG_INFFMT("buf addr 0x%x\r\n", &h_meta1);
         }
     }
 
@@ -718,6 +736,7 @@ static psa_status_t its_init_get_active_metablock(
         cur_meta_block = its_mblock_latest_meta_block(fs_ctx, &h_meta0,
                                                       &h_meta1);
     } else if (num_valid_meta_blocks == 0) {
+        LOG_INFFMT("Oops\r\n");
         return PSA_ERROR_GENERIC_ERROR;
     }
 
@@ -826,7 +845,9 @@ psa_status_t its_flash_fs_mblock_init(struct its_flash_fs_ctx_t *fs_ctx)
     }
 
     /* Erase the other scratch metadata block */
-    return its_mblock_erase_scratch_blocks(fs_ctx);
+    err = its_mblock_erase_scratch_blocks(fs_ctx);
+
+    return err;
 }
 
 psa_status_t its_flash_fs_mblock_meta_update_finalize(
