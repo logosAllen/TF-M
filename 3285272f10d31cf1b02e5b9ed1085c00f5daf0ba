@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd58495_a183a45c",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-15T06:50:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6ae06d9_35268189",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1aa7d10_17e919da",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-15T05:56:25Z",
       "side": 1,
       "message": "Can you be more specific about \"with firmware framework version 1.1\" ?\nDoes it only require the partition to support FF v1.1 or to \"select\" FF v1.1 (disable FF v1.0 mode)?",
+      "range": {
+        "startLine": 70,
+        "startChar": 68,
+        "endLine": 71,
+        "endChar": 35
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03652680_92cb34a4",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-15T06:50:28Z",
+      "side": 1,
+      "message": "The \"psa_framework_version\" attribute indicates the framework version that the partition follows.\nWhat do you mean by \"select\"?",
+      "parentUuid": "e1aa7d10_17e919da",
       "range": {
         "startLine": 70,
         "startChar": 68,
@@ -98,6 +146,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a9eee5_f72f05db",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-15T06:50:28Z",
+      "side": 1,
+      "message": "It\u0027s the \"connection_based\" manifest attribute, a compulsory attribute described in FF-M 1.1 spec.\nThis document focuses on implementation/updates in current TFM. For the manifest setting details, users should refer to spec.",
+      "parentUuid": "5cacd919_042e8639",
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0672afbf_e7017eb5",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-06-15T05:56:25Z",
       "side": 1,
       "message": "proposed?\nWhat about recommended?",
+      "range": {
+        "startLine": 148,
+        "startChar": 26,
+        "endLine": 148,
+        "endChar": 34
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c85cb61_1a8ad2e6",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-15T06:50:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0672afbf_e7017eb5",
       "range": {
         "startLine": 148,
         "startChar": 26,
@@ -144,6 +234,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece85f7b_c6317218",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-15T06:50:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c63688c6_7d97972d",
+      "range": {
+        "startLine": 157,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 24
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7427d18d_81011c57",
@@ -163,6 +277,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d034284_2e823727",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-15T06:50:28Z",
+      "side": 1,
+      "message": "\u003e What is purpose of the following table?\nTo roughly estimate and suggest the services migration possibility. But it depends on the service owner.\n\n\u003e So how can developers know which API can support stateless?\nDescribed in FF-M 1.1 spec. Chapter 3 and Appendix B.\n\n\u003e Better to explain why all Crypto APIs are considered as the same service and why it can support stateless.\nNot sure why the designer implemented all APIs as one service. But after a little investigation, this service does not rely on \"connect\" and \"close\" to maintain a connection session or to keep data. It only contains standalone operations. So it should be able to be stateless.",
+      "parentUuid": "7427d18d_81011c57",
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14fb5197_ed5635a2",
         "filename": "docs/technical_references/stateless_rot_service.rst",
         "patchSetId": 8
@@ -174,6 +306,30 @@
       "writtenOn": "2021-06-15T05:56:25Z",
       "side": 1,
       "message": "2? Better to follow PSA standard API definitions.",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 9
+      },
+      "revId": "3285272f10d31cf1b02e5b9ed1085c00f5daf0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4015dfe_ec7a1935",
+        "filename": "docs/technical_references/stateless_rot_service.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-15T06:50:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14fb5197_ed5635a2",
       "range": {
         "startLine": 186,
         "startChar": 8,
