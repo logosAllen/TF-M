@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bf7d3b_7328c925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-15T11:29:51Z",
+      "side": 1,
+      "message": "Sure I can also modify the #ifdef directive there to also use the newly introduced TFM_CRYPTO_RNG_MODULE_DISABLED. I\u0027ll just do that, and wait for you and Summer to review",
+      "parentUuid": "7bbf7b6f_1dfa9fcb",
+      "revId": "0bdf2c049b439cf09d20e21df7299496d8c63d5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2710dd7_86b3e0f9",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-15T11:00:26Z",
       "side": 1,
       "message": "Is this necessary?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "0bdf2c049b439cf09d20e21df7299496d8c63d5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766a09ea_f15ac62c",
+        "filename": "secure_fw/partitions/crypto/crypto_rng.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-06-15T11:29:51Z",
+      "side": 1,
+      "message": "Yeap, not sure about that. I pasted the original include list, and cleaned it up, but I guess i missed that one. I\u0027ll try to remove and see how CI will react.",
+      "parentUuid": "a2710dd7_86b3e0f9",
       "range": {
         "startLine": 17,
         "startChar": 0,
