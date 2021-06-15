@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6e7d59d4_d03f5c9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad91093_0443d316",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1147e7e9_e566a973",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -166,6 +190,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "835db6b6_06b56136",
+        "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Config/cmsis_driver_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9be3fd6_c9d019ed",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d234853_319f730a",
@@ -203,6 +251,30 @@
       "side": 1,
       "message": "Information is not correct, thanks for pointing out.",
       "parentUuid": "5d234853_319f730a",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88539ac0_e627a315",
+        "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4815ac7_0e331a14",
       "range": {
         "startLine": 38,
         "startChar": 4,
@@ -260,6 +332,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3c95bd_fb133381",
+        "filename": "platform/ext/target/arm/diphda/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b93132b2_b74f1f3d",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4452425c_769360c1",
@@ -307,6 +403,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "858837b8_b408a210",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/spi_n25q256a_flash_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2bc84a_e88576cc",
+      "range": {
+        "startLine": 3,
+        "startChar": 39,
+        "endLine": 3,
+        "endChar": 51
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f15b5e83_d84a8191",
@@ -320,6 +440,24 @@
       "writtenOn": "2021-06-01T14:18:18Z",
       "side": 1,
       "message": "And the same comment as before. It should be in drivers folder on in platform.",
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedcaa10_970a7f6a",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/spi_n25q256a_flash_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "This is TF-M code which does not have a common driver folder.",
+      "parentUuid": "f15b5e83_d84a8191",
       "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -355,6 +493,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "67c12f84_4fd77cc0",
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eea2e97_ca7cd567",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/spi_n25q256a_flash_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e89b2d5d_d69ae5dc",
       "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -406,6 +562,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35953be_7896cbcf",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/spi_n25q256a_flash_lib.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068085fa_7e499599",
+      "range": {
+        "startLine": 3,
+        "startChar": 34,
+        "endLine": 3,
+        "endChar": 51
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8fcdfa4_69177c4f",
@@ -437,6 +617,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "f8fcdfa4_69177c4f",
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdb64d2_39b6d5f1",
+        "filename": "platform/ext/target/arm/diphda/Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b364ad02_5f1d6e79",
       "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -505,6 +703,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb77d92_dda391c7",
+        "filename": "platform/ext/target/arm/diphda/bl1/bl1_boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b60b472b_4884719b",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 6
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ccd5792_dd1bffcf",
@@ -542,6 +764,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "8ccd5792_dd1bffcf",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 6
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a185979_cd38535c",
+        "filename": "platform/ext/target/arm/diphda/bl1/bl1_boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e2ef6f_1ad93962",
       "range": {
         "startLine": 190,
         "startChar": 4,
@@ -613,6 +859,30 @@
       "side": 1,
       "message": "Also, it might not be right to call \"select_xip_mode\" inside tfm_spm_hal_init_isolation_hw.  Isolation word used here seems like has meaning with TF-M isolation. The fucntion \"select_xip_mode\" puts the flash controller back to XIP mode, which prevents host writes.",
       "parentUuid": "351aae5b_8aadae4c",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "ffaba1446f1bd23893eebe5b9896e947d93935d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c201dcd1_b254fd78",
+        "filename": "platform/ext/target/arm/diphda/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-06-15T16:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d16c8e03_5eb648d9",
       "range": {
         "startLine": 73,
         "startChar": 4,
