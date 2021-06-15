@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbf7b6f_1dfa9fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T11:00:26Z",
+      "side": 1,
+      "message": "Thanks a lot! It is really helpful.\n\nCan you please check if this function also requires update?\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/crypto/tfm_crypto_secure_api.c#n1378",
+      "revId": "0bdf2c049b439cf09d20e21df7299496d8c63d5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2710dd7_86b3e0f9",
+        "filename": "secure_fw/partitions/crypto/crypto_rng.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-15T11:00:26Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "0bdf2c049b439cf09d20e21df7299496d8c63d5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
