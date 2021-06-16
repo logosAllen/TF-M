@@ -69,6 +69,30 @@
       },
       "revId": "e34afddb9d8917091db51a4abd87429c1b33ca14",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec11adce_83ede07b",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-16T07:04:19Z",
+      "side": 1,
+      "message": "Line 689 fetch the empty slot so the key can be put in that slot.\nLine 708 checks whether the key owner matches the client which requested this operation.\n\nThese are two different purposes.",
+      "parentUuid": "74df3d91_7320726e",
+      "range": {
+        "startLine": 689,
+        "startChar": 3,
+        "endLine": 692,
+        "endChar": 5
+      },
+      "revId": "e34afddb9d8917091db51a4abd87429c1b33ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
