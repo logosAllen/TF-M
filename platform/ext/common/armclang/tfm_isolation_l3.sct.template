@@ -42,7 +42,7 @@ LR_CODE S_CODE_START {
     }
 
     /**** Section for holding partition RO load data */
-    TFM_SP_LOAD_LIST +0 ALIGN 4 {
+    SP_LOAD_LIST +0 ALIGN 4 {
         *(.part_load)
     }
 

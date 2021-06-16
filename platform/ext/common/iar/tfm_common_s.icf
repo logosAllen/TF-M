@@ -40,7 +40,7 @@ define block TFM_UNPRIV_CODE with alignment = 32 {
        };
 
     /**** Section for holding partition RO load data */
-define block TFM_SP_LOAD_LIST with alignment = 4 {
+define block SP_LOAD_LIST with alignment = 4 {
     ro section .part_load object load_info_*.o,
 };
 
@@ -212,7 +212,7 @@ define block LR_CODE with fixed order {
        block ER_TFM_CODE,
        block TFM_UNPRIV_CODE,
 
-       block TFM_SP_LOAD_LIST,
+       block SP_LOAD_LIST,
 
        block TFM_PSA_CODE_START,
 
