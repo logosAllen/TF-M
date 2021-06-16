@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71658816_efba51cd",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-16T06:07:16Z",
+      "side": 1,
+      "message": "may i know why skip idx checking? how about \u0027idx \u003e TFM_CRYPTO_MAX_KEY_HANDLES\u0027?",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "e34afddb9d8917091db51a4abd87429c1b33ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74df3d91_7320726e",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-16T06:07:16Z",
+      "side": 1,
+      "message": "From my view, it seems pointless to add this code. What\u0027s the effect to get the empty slot? since you will get slot in line 706.",
+      "range": {
+        "startLine": 689,
+        "startChar": 3,
+        "endLine": 692,
+        "endChar": 5
+      },
+      "revId": "e34afddb9d8917091db51a4abd87429c1b33ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
