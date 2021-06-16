@@ -187,6 +187,30 @@
       },
       "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc3b06d_16b32c41",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-16T09:28:48Z",
+      "side": 1,
+      "message": "after comparison, I suggest to keep like this since here we introduce the run instruction both in linux and windows, while in tfm_run_instruction.rst just introduce in linux. \nthere are some differences between them.\nI provide the detailed run instruction link in the \u0027next step\u0027 section, so if the user want to know more details, they can refer to the link.",
+      "parentUuid": "bde4b036_fe05a14b",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 27
+      },
+      "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
