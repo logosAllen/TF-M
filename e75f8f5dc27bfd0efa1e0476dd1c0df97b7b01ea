@@ -259,6 +259,30 @@
       },
       "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25ac941_a6e5c9c9",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-16T09:48:04Z",
+      "side": 1,
+      "message": "The the document name shall be changed. sw_requirement only covers the SW requirements.\n\nDevelopers may also directly read the rst file and then may missed the other content.",
+      "parentUuid": "aa55eed1_79b17eea",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 27
+      },
+      "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
