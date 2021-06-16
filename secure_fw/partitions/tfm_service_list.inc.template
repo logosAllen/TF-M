@@ -23,23 +23,21 @@
 struct service_t g_services[] =
 {
 {% for partition in partitions %}
-    {% if partition.attr.tfm_partition_ipc %}
-        {% if partition.manifest.services %}
-            {% if partition.attr.conditional %}
+    {% if partition.manifest.services %}
+        {% if partition.attr.conditional %}
 #ifdef {{partition.attr.conditional}}
-            {% endif %}
+        {% endif %}
     /******** {{partition.manifest.name}} ********/
-            {% for service in partition.manifest.services %}
+        {% for service in partition.manifest.services %}
     {{'{'}}
-        .p_ldinf = NULL,
-        .partition = NULL,
-        .handle_list = {0},
-        .list = {0},
+    .p_ldinf = NULL,
+    .partition = NULL,
+    .handle_list = {0},
+    .list = {0},
     {{'}'}},
-            {% endfor %}
-            {% if partition.attr.conditional %}
+        {% endfor %}
+        {% if partition.attr.conditional %}
 #endif /* {{partition.attr.conditional}} */
-            {% endif %}
         {% endif %}
 
     {% endif %}
