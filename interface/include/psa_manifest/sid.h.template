@@ -15,7 +15,7 @@ extern "C" {
 #endif
 
 {% for partition in partitions %}
-    {% if partition.attr.tfm_partition_ipc %}
+    {% if partition.attr.ffm_compliant %}
 /******** {{partition.manifest.name}} ********/
         {% if partition.manifest.services %}
             {% for service in partition.manifest.services %}

@@ -260,7 +260,7 @@ def process_stateless_services(partitions, stateless_index_max_num):
         if partition['manifest']['psa_framework_version'] < 1.1:
             continue
         # Skip the Non-IPC partitions
-        if partition['attr']['tfm_partition_ipc'] is not True:
+        if partition['attr']['ffm_compliant'] is not True:
             continue
         for service in partition['manifest']['services']:
             if 'connection_based' not in service:

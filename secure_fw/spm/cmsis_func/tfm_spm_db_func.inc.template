@@ -143,7 +143,7 @@ const struct spm_partition_static_data_t static_data_list[] =
     {% endif %}
     {{'{'}}
         .partition_id         = {{partition.manifest.name}},
-    {% if partition.attr.tfm_partition_ipc %}
+    {% if partition.attr.ffm_compliant %}
         .partition_flags      = SPM_PART_FLAG_IPC
     {% else %}
         .partition_flags      = 0

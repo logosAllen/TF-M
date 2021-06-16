@@ -23,7 +23,7 @@
 struct service_t g_services[] =
 {
 {% for partition in partitions %}
-    {% if partition.attr.tfm_partition_ipc %}
+    {% if partition.attr.ffm_compliant %}
         {% if partition.manifest.services %}
             {% if partition.attr.conditional %}
 #ifdef {{partition.attr.conditional}}

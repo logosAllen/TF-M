@@ -14,7 +14,7 @@
 extern "C" {
 #endif
 
-{% if attr.tfm_partition_ipc %}
+{% if attr.ffm_compliant %}
     {% set ns = namespace(iterator_counter=0) %}
     {% if manifest.services %}
         {% for service in manifest.services %}
@@ -40,7 +40,7 @@ extern "C" {
 #define {{"%-55s"|format(irq_data.signal)}} (1U << ({{"%d"|format(irq_ns.irq_iterator_counter)}} + 4))
         {% set irq_ns.irq_iterator_counter = irq_ns.irq_iterator_counter - 1 %}
     {% endfor %}
-    {% if attr.tfm_partition_ipc %}
+    {% if attr.ffm_compliant %}
         {% if (ns.iterator_counter - 1) >= (irq_ns.irq_iterator_counter + 1) %}
 
 #error "Secure service and IRQ signal values overlap!"
@@ -60,7 +60,7 @@ psa_flih_result_t {{irq.name|lower}}_flih(void);
     {% endif %}
 {% else %}
     {# If no RoT Service is defined in the services attribute, then at least one IRQ must be declared. #}
-    {% if attr.tfm_partition_ipc %}
+    {% if attr.ffm_compliant %}
         {% if (manifest.services is not defined) or ((manifest.services | length()) == 0) %}
 #error "At least one IRQ must be declared!"
         {% endif %}
