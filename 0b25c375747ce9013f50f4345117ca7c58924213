@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80ed915_b1a5380a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-16T08:13:36Z",
+      "side": 1,
+      "message": "Staging nightly CI succeeds with the tf-m-tests patch https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10318 and the patch to enabled RAM_FS on Musca-B1 OTP board: https://ci.staging.trustedfirmware.org/blue/organizations/jenkins/tf-m-nightly/detail/tf-m-nightly/90/pipeline.\n\nStaging CI succeeds with tf-m-tests patch https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10318: https://ci.staging.trustedfirmware.org/blue/organizations/jenkins/tf-m-with-test-repo/detail/tf-m-with-test-repo/119/pipeline/",
+      "revId": "0b25c375747ce9013f50f4345117ca7c58924213",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
