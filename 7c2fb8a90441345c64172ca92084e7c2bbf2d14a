@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "969cbffd_4da5dfe4",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-06-16T06:00:36Z",
+      "side": 1,
+      "message": "This will be done in another patch.",
+      "parentUuid": "f5a9fc2c_5530aab3",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 16
+      },
+      "revId": "7c2fb8a90441345c64172ca92084e7c2bbf2d14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "667d1614_077e5340",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-15T02:34:45Z",
       "side": 1,
       "message": "so the library name is still platform_s, right? is there a target called as platfom_spm?\n\nthe secure platform code would be used for two targets: spm and partitions.\n\nSo the target SHOULD be separated, but because of historic reasons, it MAY not be done easily.",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "7c2fb8a90441345c64172ca92084e7c2bbf2d14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ff5098_61b8cc98",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-06-16T06:00:36Z",
+      "side": 1,
+      "message": "The library name is libplatform_s.a. Seems there is no target named as platform_spm.",
+      "parentUuid": "667d1614_077e5340",
       "range": {
         "startLine": 24,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88db250_ef8a840f",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-06-16T06:00:36Z",
+      "side": 1,
+      "message": "This will be done in another patch.",
+      "parentUuid": "89d445b2_bfecf0cf",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "7c2fb8a90441345c64172ca92084e7c2bbf2d14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4be3d3e1_efd268ef",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-06-15T02:34:45Z",
       "side": 1,
       "message": "Why using ld style here?",
+      "range": {
+        "startLine": 84,
+        "startChar": 33,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "7c2fb8a90441345c64172ca92084e7c2bbf2d14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2efde3_f6323cbc",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-06-16T06:00:36Z",
+      "side": 1,
+      "message": "This object could also be matched in another section. Writing in this way could make it more specific and make sure it could be picked up into this section.",
+      "parentUuid": "4be3d3e1_efd268ef",
       "range": {
         "startLine": 84,
         "startChar": 33,
@@ -153,6 +249,30 @@
       "writtenOn": "2021-06-15T02:34:45Z",
       "side": 1,
       "message": "Check if this is needed.",
+      "range": {
+        "startLine": 468,
+        "startChar": 16,
+        "endLine": 468,
+        "endChar": 24
+      },
+      "revId": "7c2fb8a90441345c64172ca92084e7c2bbf2d14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525f2da1_c05464af",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-06-16T06:00:36Z",
+      "side": 1,
+      "message": ".en_frame is in crt_begin.o and crt_end.o.",
+      "parentUuid": "14ac3f6b_c3f782e6",
       "range": {
         "startLine": 468,
         "startChar": 16,
