@@ -153,6 +153,30 @@
       },
       "revId": "2a9bcaa35e6e2c2b4051b829a52135a88ba55bf4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e501a58_3a5bbc02",
+        "filename": "docs/technical_references/instructions/tfm_run_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-06-16T03:46:36Z",
+      "side": 1,
+      "message": "Right. It sounds like a platform specific instructions. We should leave these kind of work to the platform owners in the future?\nAs this document is from the \"old\" age, so let\u0027s keep it as Run TF-M example on Arm platforms\" for now.\nComments? @David Hu, @Summer Qin.",
+      "parentUuid": "d7b691a5_d455e070",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "2a9bcaa35e6e2c2b4051b829a52135a88ba55bf4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
