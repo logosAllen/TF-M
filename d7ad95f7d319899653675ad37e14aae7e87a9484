@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7d24ce3_2b4f13dd",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-06-16T08:53:23Z",
+      "side": 1,
+      "message": "According to the ARMCLANG reference [1], the linker assignment of the input section is based on a pair that is the most specific. This object could also be matched by other section with \"RO-CODE\". As it is expected to be picked up here, it needs to be more specific than \"RO-CODE\". So \".text* .rodata*\" is used in this section. \n\nhttps://developer.arm.com/documentation/101754/0613/armlink-Reference/Scatter-loading-Features/How-the-linker-resolves-multiple-matches-when-processing-scatter-files?lang\u003den",
+      "parentUuid": "5e0288ed_44c8a340",
+      "range": {
+        "startLine": 84,
+        "startChar": 32,
+        "endLine": 84,
+        "endChar": 66
+      },
+      "revId": "d7ad95f7d319899653675ad37e14aae7e87a9484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23251cc5_6f47f976",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-16T08:07:15Z",
       "side": 1,
       "message": "Is this placed in UNPRIV OR PRIV section in current code base?",
+      "range": {
+        "startLine": 452,
+        "startChar": 9,
+        "endLine": 452,
+        "endChar": 17
+      },
+      "revId": "d7ad95f7d319899653675ad37e14aae7e87a9484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be22bf6_302aab64",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-06-16T08:53:23Z",
+      "side": 1,
+      "message": "It was placed in the PRIV section. But seems UNPRIV section is enough for it.",
+      "parentUuid": "23251cc5_6f47f976",
       "range": {
         "startLine": 452,
         "startChar": 9,
