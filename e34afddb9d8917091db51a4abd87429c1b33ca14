@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60e94d83_f0bb585e",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-16T07:01:02Z",
+      "side": 1,
+      "message": "The idx is got inside the functions in this file. It is not from other files outside.\nBesides, it is usually got from check_handle_owner(), in which the value is already checked.",
+      "parentUuid": "71658816_efba51cd",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "e34afddb9d8917091db51a4abd87429c1b33ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74df3d91_7320726e",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 6
