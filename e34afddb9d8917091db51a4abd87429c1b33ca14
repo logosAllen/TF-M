@@ -116,6 +116,30 @@
       },
       "revId": "e34afddb9d8917091db51a4abd87429c1b33ca14",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0baad33c_b079e684",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-16T08:31:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c04daaf_e276b8c2",
+      "range": {
+        "startLine": 706,
+        "startChar": 47,
+        "endLine": 706,
+        "endChar": 49
+      },
+      "revId": "e34afddb9d8917091db51a4abd87429c1b33ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
