@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88011beb_fb8a550c",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-16T06:27:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9fdf32e1_8f36af95",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 60
+      },
+      "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07013cc4_1afb5c82",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-16T06:13:49Z",
       "side": 1,
       "message": "This method can only work in current shell.\nPlease just remind user to add CMake path into environment, without specifying the bash shell console.",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c002a263_09e59143",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-16T06:27:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07013cc4_1afb5c82",
       "range": {
         "startLine": 41,
         "startChar": 24,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5fb926_7e1ed467",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-16T06:27:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ccd24fcc_8d44d0fc",
+      "range": {
+        "startLine": 136,
+        "startChar": 39,
+        "endLine": 136,
+        "endChar": 62
+      },
+      "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b898d2c8_13bc077e",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-06-16T06:13:49Z",
       "side": 1,
       "message": "This example is already mentioned in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10197.\nThis section can be replaced by a link to that document.\n\nBesides, the Arm DS or FVP is not essential to developers who don\u0027t work on Arm develop boards.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 27
+      },
+      "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde4b036_fe05a14b",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-16T06:27:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b898d2c8_13bc077e",
       "range": {
         "startLine": 232,
         "startChar": 0,
