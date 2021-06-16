@@ -211,6 +211,30 @@
       },
       "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999095ba_701de166",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-16T09:36:07Z",
+      "side": 1,
+      "message": "Actually, imoo, this section is irrelevant to this document at all.\n\nThis document describes the software required for TF-M build. But this section is all about running TF-M on Arm FVP in Arm DS-5. Neither DS-5 nor FVP is essential to other vendors. It is too much Arm specific.\n\nSo I\u0027d suggest either entirely remove this section or just put a simple description with a link.",
+      "parentUuid": "cfc3b06d_16b32c41",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 27
+      },
+      "revId": "e75f8f5dc27bfd0efa1e0476dd1c0df97b7b01ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
