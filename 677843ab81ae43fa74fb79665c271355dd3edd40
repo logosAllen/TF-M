@@ -16,6 +16,24 @@
       "message": "What is the status? Is this patch Okay to be merged? Any dependencies?",
       "revId": "677843ab81ae43fa74fb79665c271355dd3edd40",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6036b1_e388869d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-16T01:52:14Z",
+      "side": 1,
+      "message": "the patch is ready to merge, but it is not the first one of these \u0027docs-refine\u0027 series patches, so could you help to review all these series patches?",
+      "parentUuid": "6f506575_05a2284d",
+      "revId": "677843ab81ae43fa74fb79665c271355dd3edd40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
