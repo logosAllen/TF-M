@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7237ed87_b0c1764b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-16T09:36:29Z",
+      "side": 1,
+      "message": "Will update the new patch set, more comments are added.",
+      "parentUuid": "f6047b77_19cfd20e",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "76378b7f_21b0aaf2",
@@ -128,6 +152,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7741963_e9cae329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-16T09:36:29Z",
+      "side": 1,
+      "message": "Adding a specific list head, which only contains \"-\u003enext\" sounds proper. It also makes single linked list operations easier.",
+      "parentUuid": "ece1d6ac_0b4c2e65",
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26ce624b_36402ec4",
@@ -200,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40035138_ee3aef7f",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-16T09:36:29Z",
+      "side": 1,
+      "message": "To define macros for operating on single linked list.",
+      "parentUuid": "96f7bd35_2bec52c5",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a06c5f2_b9cb394f",
         "filename": "secure_fw/spm/include/lists.h",
         "patchSetId": 3
@@ -235,6 +301,30 @@
       "side": 1,
       "message": "b for bi\n\n\u0027\u0027 for uni\n\nThis is for preventing users apply this uni_list MACRO on bi_list type, if the variable name both are \u0027next\u0027.",
       "parentUuid": "1a06c5f2_b9cb394f",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78569a4b_e35928e8",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-16T09:36:29Z",
+      "side": 1,
+      "message": "I think \"bnext\" name change is unnecessary.",
+      "parentUuid": "eecf02d1_62df6ffd",
       "range": {
         "startLine": 57,
         "startChar": 16,
