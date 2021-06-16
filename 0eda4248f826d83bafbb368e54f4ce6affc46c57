@@ -16,6 +16,24 @@
       "message": "I\u0027m wondering if it does matter that the same value represents different priorities on platforms. It looks fine to me as long as platforms can manage the values well.\nIs it reasonable to let platform define the TFM_DEFAULT_SECURITY_IRQ_PRIORITY value?\n\nBesides, if the priority argument is removed from HAL API, how can platform to configure the priority?",
       "revId": "0eda4248f826d83bafbb368e54f4ce6affc46c57",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940f26b7_90eecf0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-16T09:43:51Z",
+      "side": 1,
+      "message": "Here is the long story.\nPartition manifest of FF-M does not have any IRQ priority attribute.\nBut the priority has to be set correctly so a TF-M specific tfm_irq_priority was added.\nNow I\u0027d like to avoid implemention defined attributes in manifest.\nActually the default value was just a trigger. The real purpose of this patch is to remove the tfm_irq_priority attribute.\nAnd then SPM wouldn\u0027t know (and it does not need to know) what priority to set for IRQs.\nWithout the priority argument in HAL API, platforms have the most flexibility to set priorities. For example, they could have some pre-defined mappings between IRQ numbers and priority basing on there use case.",
+      "parentUuid": "1be9ca45_f245b634",
+      "revId": "0eda4248f826d83bafbb368e54f4ce6affc46c57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
