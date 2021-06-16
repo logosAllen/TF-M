@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ef25ee2_641ba577",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-16T09:33:38Z",
+      "side": 1,
+      "message": "Oh, it belongs to platform_s as well.",
+      "parentUuid": "edebe0ee_875f09c6",
+      "range": {
+        "startLine": 84,
+        "startChar": 32,
+        "endLine": 84,
+        "endChar": 66
+      },
+      "revId": "d7ad95f7d319899653675ad37e14aae7e87a9484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23251cc5_6f47f976",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 6
