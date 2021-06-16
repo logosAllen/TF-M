@@ -93,6 +93,30 @@
       },
       "revId": "6199f98c0f6308b1b903c7c537221f57277b385d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5555eefd_58b89d57",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-16T12:56:02Z",
+      "side": 1,
+      "message": "I guess a typical size of tfm_s is more general here. The tfm_s size varies with different configuration.\n\nThat\u0027s why I suggest to put the TF-M SQUAD document \u003c/docs/integration_guide/SQUAD_Dashboard\u003e here. The SQUAD document can specify the configuration of the binary size listed in the SQUAD.",
+      "parentUuid": "5299b254_202d7f77",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 20
+      },
+      "revId": "6199f98c0f6308b1b903c7c537221f57277b385d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
