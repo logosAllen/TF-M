@@ -196,12 +196,12 @@ SECTIONS
     Image$$TFM_UNPRIV_CODE$$RO$$Limit = ADDR(.TFM_UNPRIV_CODE) + SIZEOF(.TFM_UNPRIV_CODE);
 
     /**** Section for holding partition RO load data */
-    .TFM_SP_LOAD_LIST : ALIGN(4)
+    .SP_LOAD_LIST : ALIGN(4)
     {
        KEEP(*(.part_load))
     } > FLASH
-    Image$$TFM_SP_LOAD_LIST$$RO$$Base = ADDR(.TFM_SP_LOAD_LIST);
-    Image$$TFM_SP_LOAD_LIST$$RO$$Limit = ADDR(.TFM_SP_LOAD_LIST) + SIZEOF(.TFM_SP_LOAD_LIST);
+    Image$$SP_LOAD_LIST$$RO$$Base = ADDR(.SP_LOAD_LIST);
+    Image$$SP_LOAD_LIST$$RO$$Limit = ADDR(.SP_LOAD_LIST) + SIZEOF(.SP_LOAD_LIST);
     . = ALIGN(32);
 
     /**** PSA RoT RO part (CODE + RODATA) start here */
