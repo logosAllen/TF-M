@@ -373,6 +373,30 @@
       },
       "revId": "6199f98c0f6308b1b903c7c537221f57277b385d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a605f082_f4b25ab0",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-17T05:28:08Z",
+      "side": 1,
+      "message": "It is quite helpful to put a link to TF-M SQUAD page. I just think adding a link to TF-M SQUAD document here may help developers to understand those metrics better.\n\nIf developers find out the image size on their platform is different from the value in SQUAD, or the SQUAD number doesn\u0027t fit their expectation, the TF-M SQUAD page doesn\u0027t provide any details of how those size values come from. The document, instead, can tell under which configuration those size values are achieved. It can enable developers to understand the difference of their image sizes.\n\nBut I also agree to append such an additional notice that the image size may vary under different configurations, build types and platform settings.",
+      "parentUuid": "0c4c3999_5da1b0e7",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 20
+      },
+      "revId": "6199f98c0f6308b1b903c7c537221f57277b385d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
