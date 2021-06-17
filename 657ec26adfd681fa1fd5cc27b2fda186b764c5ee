@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dbc4381_113006b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-17T05:52:46Z",
+      "side": 1,
+      "message": "tfm_partition_ipc was introduced to ditingush if partitions support library model only.\nThe FF-M v1.1 introduces a new SFN Model which is a alternative of IPC Model.\nThis attribute becomes confusing because IPC or SFN, it is declared by \"model\" attribute in Partition manifest.\nThis TFM attribute is actually about Library Model only or not.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "657ec26adfd681fa1fd5cc27b2fda186b764c5ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2be360ba_edddd521",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -14,6 +37,30 @@
       "writtenOn": "2021-06-16T20:47:55Z",
       "side": 1,
       "message": "\"FF-M compliant\" seems like it could have multiple interpretations, if only because FF-M defines three isolation levels. Not sure what to suggest to refine it, though, sorry...",
+      "range": {
+        "startLine": 301,
+        "startChar": 51,
+        "endLine": 301,
+        "endChar": 65
+      },
+      "revId": "657ec26adfd681fa1fd5cc27b2fda186b764c5ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db58c928_5f59a0d9",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-17T05:52:46Z",
+      "side": 1,
+      "message": "Right, I don\u0027t like this naming and haven\u0027t come out a better either.\nThe story goes back to when there was no FF-M spec yet and TF-M had already implemented some frameworks and several Secure Partitions. That was the Library Mode.\nLater the FF-M spec came out and TF-M implemented another framework, aka IPC Mode. But the programming model of the two Modes for Secure Partitions are different. So we need to make the Lib Mode Partitions support IPC Mode gradually. Meanwhile most of the Partition codes can be shared, including the manifests. And that\u0027s what this attribute is about: has this Partition supported the IPC Model.\nAnd now we have SFN Mode, an alternative to IPC Model, they should share manifests as well.\nSo this attribute becomes confusing.",
+      "parentUuid": "2be360ba_edddd521",
       "range": {
         "startLine": 301,
         "startChar": 51,
