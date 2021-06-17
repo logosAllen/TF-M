@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb3092e_78196634",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2021-06-17T17:12:13Z",
+      "side": 1,
+      "message": "I think when BOOT_DATA_SINGLE_ENTRY_READ is defined, the value of MAX_IMAGE_INFO_LENGTH should be different than in case of MCUBOOT_IMAGE_NUMBER\u003d1. Its length could be reduced with SHARED_DATA_ENTRY_HEADER_SIZE (size of struct shared_data_tlv_entry) as it is already defined as a separate data item in the fwu_image_info_data_s structure.\nThe data buffer will only contain the image version.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 64
+      },
+      "revId": "2cd8310fc802e5adfaf4c07be8e0b86101bb1181",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
