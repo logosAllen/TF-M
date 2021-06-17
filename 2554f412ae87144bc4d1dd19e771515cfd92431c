@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9f1176_7af75832",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-17T02:37:57Z",
+      "side": 1,
+      "message": "typo: about",
+      "range": {
+        "startLine": 12,
+        "startChar": 46,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "2554f412ae87144bc4d1dd19e771515cfd92431c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1217e3dd_e5b4d8f7",
+        "filename": "platform/ext/target/arm/mps3/an547/README.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-17T02:37:57Z",
+      "side": 1,
+      "message": "please rebase the patch to latest, I think it should be \n\u0027/docs/getting_started/tfm_build_instruction\u0027 now.",
+      "range": {
+        "startLine": 7,
+        "startChar": 56,
+        "endLine": 7,
+        "endChar": 99
+      },
+      "revId": "2554f412ae87144bc4d1dd19e771515cfd92431c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
