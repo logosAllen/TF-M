@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ceacb4c_26dba385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-06-17T13:54:51Z",
+      "side": 1,
+      "message": "I think that your proposal regarding the usage of a struct make a lot of sense David. I am happy to hear your thoughts. Note that I had to mark the struct as packed in order to avoid some strange padding issues otherwise. Is this acceptable in TF-M?  ",
+      "revId": "3fd2f0b911b3349ba956e7cb9b4af622186022a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
