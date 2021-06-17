@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -58,18 +58,18 @@ static struct mpu_armv8m_region_cfg_t isolation_regions[] = {
     },
 };
 #else /* TFM_LVL == 3 */
-#define MPU_REGION_VENEERS              0
-#define MPU_REGION_TFM_UNPRIV_CODE      1
-#define MPU_REGION_NS_STACK             2
-#define PARTITION_REGION_RO             3
-#define PARTITION_REGION_RW_STACK       4
-#define PARTITION_NS_DATA               5   //NXP
+#define MPU_REGION_VENEERS             0
+#define MPU_REGION_UNPRIV_CODE         1
+#define MPU_REGION_NS_STACK            2
+#define PARTITION_REGION_RO            3
+#define PARTITION_REGION_RW_STACK      4
+#define PARTITION_NS_DATA              5   //NXP
 #ifdef TFM_SP_META_PTR_ENABLE
-#define MPU_REGION_SP_META_PTR          7
+#define MPU_REGION_SP_META_PTR         7
 #endif /* TFM_SP_META_PTR_ENABLE */
 
-REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
-REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
+REGION_DECLARE(Image$$, UNPRIV_CODE, $$RO$$Base);
+REGION_DECLARE(Image$$, UNPRIV_CODE, $$RO$$Limit);
 REGION_DECLARE(Image$$, TFM_APP_CODE_START, $$Base);
 REGION_DECLARE(Image$$, TFM_APP_CODE_END, $$Base);
 REGION_DECLARE(Image$$, TFM_APP_RW_STACK_START, $$Base);
@@ -141,11 +141,11 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
 #endif
 
     /* TFM Core unprivileged code region */
-    region_cfg.region_nr = MPU_REGION_TFM_UNPRIV_CODE;
+    region_cfg.region_nr = MPU_REGION_UNPRIV_CODE;
     region_cfg.region_base =
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
+        (uint32_t)&REGION_NAME(Image$$, UNPRIV_CODE, $$RO$$Base);
     region_cfg.region_limit =
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
+        (uint32_t)&REGION_NAME(Image$$, UNPRIV_CODE, $$RO$$Limit);
     region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_CODE_IDX;
     region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
@@ -155,7 +155,7 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     }
 
 #if TARGET_DEBUG_LOG //NXP
-    LOG_MSG("Code = [0x%x, 0x%x] \r\n", region_cfg.region_base, region_cfg.region_limit);    
+    LOG_MSG("Code = [0x%x, 0x%x] \r\n", region_cfg.region_base, region_cfg.region_limit);
 #endif
 
     /* NSPM PSP */

@@ -186,7 +186,7 @@ SECTIONS
     } > FLASH
 
     /**** Unprivileged Secure code starts here */
-    .ER_UNPRIV_CODE : ALIGN(32)
+    .UNPRIV_CODE : ALIGN(32)
     {
         *(SFN)
         *(.text*)
@@ -214,8 +214,8 @@ SECTIONS
 
         . = ALIGN(32);
     } > FLASH
-    Image$$TFM_UNPRIV_CODE$$RO$$Base = ADDR(.ER_UNPRIV_CODE);
-    Image$$TFM_UNPRIV_CODE$$RO$$Limit = ADDR(.ER_UNPRIV_CODE) + SIZEOF(.ER_UNPRIV_CODE);
+    Image$$UNPRIV_CODE$$RO$$Base = ADDR(.UNPRIV_CODE);
+    Image$$UNPRIV_CODE$$RO$$Limit = ADDR(.UNPRIV_CODE) + SIZEOF(.UNPRIV_CODE);
 
     /* Position tag */
     . = ALIGN(32);

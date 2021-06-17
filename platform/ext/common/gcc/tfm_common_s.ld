@@ -440,7 +440,7 @@ SECTIONS
     /**** PSA RoT DATA end here */
     Image$$TFM_PSA_RW_STACK_END$$Base = .;
 
-    .TFM_UNPRIV_CODE : ALIGN(32)
+    .UNPRIV_CODE : ALIGN(32)
     {
         *(SFN)
         *(.text*)
@@ -467,8 +467,8 @@ SECTIONS
         KEEP(*(.eh_frame*))
         . = ALIGN(32);
     } > FLASH
-    Image$$TFM_UNPRIV_CODE$$RO$$Base = ADDR(.TFM_UNPRIV_CODE);
-    Image$$TFM_UNPRIV_CODE$$RO$$Limit = ADDR(.TFM_UNPRIV_CODE) + SIZEOF(.TFM_UNPRIV_CODE);
+    Image$$UNPRIV_CODE$$RO$$Base = ADDR(.UNPRIV_CODE);
+    Image$$UNPRIV_CODE$$RO$$Limit = ADDR(.UNPRIV_CODE) + SIZEOF(.UNPRIV_CODE);
 
 #ifdef RAM_VECTORS_SUPPORT
     .ramVectors (NOLOAD) : ALIGN(256)

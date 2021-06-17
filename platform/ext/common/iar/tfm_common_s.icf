@@ -27,7 +27,7 @@ define block ER_TFM_CODE with fixed order, alignment = 8, maximum size = S_CODE_
        readonly
 };
 
-define block TFM_UNPRIV_CODE with alignment = 32 {
+define block UNPRIV_CODE with alignment = 32 {
        section SFN,
        ro section .rodata object tfm_*_secure_api.o,
        ro object *6M_tl*.a,
@@ -210,7 +210,7 @@ define block SRAM_WATERMARK with size = 0 { };
 
 define block LR_CODE with fixed order {
        block ER_TFM_CODE,
-       block TFM_UNPRIV_CODE,
+       block UNPRIV_CODE,
 
        block TFM_SP_LOAD_LIST,
 

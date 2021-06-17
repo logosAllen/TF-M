@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -16,19 +16,19 @@
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 #define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
 
-#define MPU_REGION_VENEERS              0
-#define MPU_REGION_TFM_UNPRIV_CODE      1
-#define MPU_REGION_NS_STACK             2
-#define PARTITION_REGION_RO             3
-#define PARTITION_REGION_RW_STACK       4
+#define MPU_REGION_VENEERS             0
+#define MPU_REGION_UNPRIV_CODE         1
+#define MPU_REGION_NS_STACK            2
+#define PARTITION_REGION_RO            3
+#define PARTITION_REGION_RW_STACK      4
 #ifdef TFM_SP_META_PTR_ENABLE
-#define MPU_REGION_SP_META_PTR          7
+#define MPU_REGION_SP_META_PTR         7
 #endif /* TFM_SP_META_PTR_ENABLE */
 
 REGION_DECLARE(Load$$LR$$, LR_VENEER, $$Base);
 REGION_DECLARE(Load$$LR$$, LR_VENEER, $$Limit);
-REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
-REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
+REGION_DECLARE(Image$$, UNPRIV_CODE, $$RO$$Base);
+REGION_DECLARE(Image$$, UNPRIV_CODE, $$RO$$Limit);
 REGION_DECLARE(Image$$, TFM_APP_CODE_START, $$Base);
 REGION_DECLARE(Image$$, TFM_APP_CODE_END, $$Base);
 REGION_DECLARE(Image$$, TFM_APP_RW_STACK_START, $$Base);
@@ -53,9 +53,9 @@ const struct mpu_armv8m_region_cfg_t region_cfg[] = {
     },
     /* TFM Core unprivileged code region */
     {
-        MPU_REGION_TFM_UNPRIV_CODE,
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base),
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit),
+        MPU_REGION_UNPRIV_CODE,
+        (uint32_t)&REGION_NAME(Image$$, UNPRIV_CODE, $$RO$$Base),
+        (uint32_t)&REGION_NAME(Image$$, UNPRIV_CODE, $$RO$$Limit),
         MPU_ARMV8M_MAIR_ATTR_CODE_IDX,
         MPU_ARMV8M_XN_EXEC_OK,
         MPU_ARMV8M_AP_RO_PRIV_UNPRIV,
