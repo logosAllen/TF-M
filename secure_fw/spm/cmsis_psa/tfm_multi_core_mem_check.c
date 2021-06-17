@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -95,8 +95,8 @@ void tfm_get_mem_region_security_attr(const void *p, size_t s,
 }
 
 #if TFM_LVL == 2
-REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
-REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
+REGION_DECLARE(Image$$, UNPRIV_CODE, $$RO$$Base);
+REGION_DECLARE(Image$$, UNPRIV_CODE, $$RO$$Limit);
 #ifdef TFM_SP_META_PTR_ENABLE
 REGION_DECLARE(Image$$, TFM_SP_META_PTR, $$RW$$Base);
 REGION_DECLARE(Image$$, TFM_SP_META_PTR, $$RW$$Limit);
@@ -140,8 +140,8 @@ void tfm_get_secure_mem_region_attr(const void *p, size_t s,
     p_attr->is_valid = true;
 
     /* TFM Core unprivileged code region */
-    base = (uintptr_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
-    limit = (uintptr_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit) - 1;
+    base = (uintptr_t)&REGION_NAME(Image$$, UNPRIV_CODE, $$RO$$Base);
+    limit = (uintptr_t)&REGION_NAME(Image$$, UNPRIV_CODE, $$RO$$Limit) - 1;
     if (check_address_range(p, s, base, limit) == TFM_SUCCESS) {
         p_attr->is_priv_rd_allow = true;
         p_attr->is_priv_wr_allow = false;

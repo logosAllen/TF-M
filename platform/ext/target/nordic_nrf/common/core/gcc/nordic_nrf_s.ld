@@ -173,7 +173,7 @@ SECTIONS
         __zero_table_end__ = .;
     } > FLASH
 
-    .TFM_UNPRIV_CODE : ALIGN(32)
+    .UNPRIV_CODE : ALIGN(32)
     {
         *libc_nano*:*(.text*)
         *libc_nano*:*(.rodata*)
@@ -192,8 +192,8 @@ SECTIONS
         *tfm_log_raw.*(.rodata*)
         . = ALIGN(32);
     } > FLASH
-    Image$$TFM_UNPRIV_CODE$$RO$$Base = ADDR(.TFM_UNPRIV_CODE);
-    Image$$TFM_UNPRIV_CODE$$RO$$Limit = ADDR(.TFM_UNPRIV_CODE) + SIZEOF(.TFM_UNPRIV_CODE);
+    Image$$UNPRIV_CODE$$RO$$Base = ADDR(.UNPRIV_CODE);
+    Image$$UNPRIV_CODE$$RO$$Limit = ADDR(.UNPRIV_CODE) + SIZEOF(.UNPRIV_CODE);
 
     /**** Section for holding partition RO load data */
     .TFM_SP_LOAD_LIST : ALIGN(4)
