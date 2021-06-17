@@ -16,6 +16,24 @@
       "message": "Hi Mark, since CI doesn\u0027t cover Musca-B1 SE, do you mind putting a brief note in the comment to indicate the Musca-B1 SE build pass under a specific configuration?",
       "revId": "195f3ca5be786d48f28ce41aca8c3ed11d1e0515",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b92796_c62d60ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-06-17T09:28:17Z",
+      "side": 1,
+      "message": "Of course,\n\nBuild of Musca-B1 SSE-200 platform with FORWARD_PROT_MSG flag set to on was successful:\ncmake -S . -B build_musca_sse200 -DTFM_PLATFORM\u003darm/musca_b1/sse_200 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_GNUARM.cmake -DCMAKE_BUILD_TYPE\u003dRelease -DFORWARD_PROT_MSG\u003dON",
+      "parentUuid": "8cbbbfcb_ede6e047",
+      "revId": "195f3ca5be786d48f28ce41aca8c3ed11d1e0515",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
