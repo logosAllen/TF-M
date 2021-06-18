@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe8bb58_48dfed90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-18T02:46:31Z",
+      "side": 1,
+      "message": "The current method will be kept. Don\u0027t worry :)\n\nThis alternative is introduced for extremely resource-constrained use cases, such as in Profile Small. The control flag to enable this alternative is OFF by default. So the current method is selected by default.\n\nI agree to you that it is very feasible to configure the buffer size according to the platform specific configurations. But it doesn\u0027t conflict this new alternative.\nBut I prefer not to fully assume that the shared data can always be known in advance. The platforms may have different variants and there can be various types of shared data. It can be also more complex the manage this size values among different platforms.",
+      "parentUuid": "18b5072f_058071f3",
+      "revId": "8f34bcdc20e8e3eaeaa808005a8f78f66b3aaa0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "261910eb_2f52adeb",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e97b926_12950caa",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-18T02:46:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "261910eb_2f52adeb",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 32
+      },
+      "revId": "8f34bcdc20e8e3eaeaa808005a8f78f66b3aaa0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e657444f_3f13abcb",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-06-17T19:51:57Z",
       "side": 1,
       "message": "Sorry, just nitpicking (feel free to ignore it)... shall we rename this item to have a longer and more intuitive name?\nSomething like \"element_nr\" or \"element_number\".",
+      "range": {
+        "startLine": 230,
+        "startChar": 13,
+        "endLine": 230,
+        "endChar": 15
+      },
+      "revId": "8f34bcdc20e8e3eaeaa808005a8f78f66b3aaa0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a883a9_6724c859",
+        "filename": "secure_fw/spm/include/tfm_boot_status.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-18T02:46:31Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Will extend the field!",
+      "parentUuid": "e657444f_3f13abcb",
       "range": {
         "startLine": 230,
         "startChar": 13,
