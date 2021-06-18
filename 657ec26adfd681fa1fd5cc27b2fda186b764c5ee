@@ -194,6 +194,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbe974d_2f137be5",
+        "filename": "interface/include/psa_manifest/sid.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-18T07:21:45Z",
+      "side": 1,
+      "message": "Yes, this one can be removed.",
+      "parentUuid": "8006d581_88817afc",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "657ec26adfd681fa1fd5cc27b2fda186b764c5ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93550793_0a7c3093",
@@ -241,6 +265,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5141ea13_04527393",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-18T07:21:45Z",
+      "side": 1,
+      "message": "yes it can be removed",
+      "parentUuid": "8fc40e56_fd409faf",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "657ec26adfd681fa1fd5cc27b2fda186b764c5ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d44d50_d1fdb7d8",
@@ -278,6 +326,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "b0d44d50_d1fdb7d8",
+      "range": {
+        "startLine": 100,
+        "startChar": 48,
+        "endLine": 100,
+        "endChar": 81
+      },
+      "revId": "657ec26adfd681fa1fd5cc27b2fda186b764c5ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68d883d_dc0ff157",
+        "filename": "secure_fw/partitions/partition_load_info.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-18T07:21:45Z",
+      "side": 1,
+      "message": "it will vanish after rebase.",
+      "parentUuid": "ca475d39_7d917b88",
       "range": {
         "startLine": 100,
         "startChar": 48,
