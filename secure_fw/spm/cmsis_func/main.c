@@ -18,6 +18,9 @@
 #include "tfm_spm_hal.h"
 #include "tfm_spm_log.h"
 #include "tfm_version.h"
+#if defined(OTP_NV_COUNTERS_RAM_EMULATION) || !defined(BL2)
+#include "tfm_plat_provisioning.h"
+#endif /* defined(OTP_NV_COUNTERS_RAM_EMULATION) || !defined(BL2) */
 
 /*
  * Avoids the semihosting issue
@@ -91,6 +94,18 @@ static fih_int tfm_core_init(void)
     if (hal_status != TFM_HAL_SUCCESS) {
         FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
     }
+
+#if defined(OTP_NV_COUNTERS_RAM_EMULATION) || !defined(BL2)
+    /* Perform provisioning, if not performed by BL2 */
+    if (tfm_plat_provisioning_is_required()) {
+        plat_err = tfm_plat_provisioning_perform();
+        if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+            FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
+        }
+    } else {
+        tfm_plat_provisioning_check_for_dummy_keys();
+    }
+#endif /* defined(OTP_NV_COUNTERS_RAM_EMULATION) || !defined(BL2) */
 
     /* Configures architecture */
     tfm_arch_config_extensions();
