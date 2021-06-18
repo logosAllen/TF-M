@@ -142,6 +142,7 @@ set(CRYPTO_IOVEC_BUFFER_SIZE            5120        CACHE STRING    "Default siz
 # TODO CRYPTO_KEY_ID_ENCODES_OWNER shall be aligned with underlying crypto
 # library key ID encoding configuration
 set(CRYPTO_KEY_ID_ENCODES_OWNER         ON          CACHE BOOL      "Encode client ID into Crypto PSA key ID")
+set(CRYPTO_NV_SEED                      ON          CACHE BOOL      "Use stored NV seed to provide entropy")
 
 set(TFM_PARTITION_INITIAL_ATTESTATION   ON          CACHE BOOL      "Enable Initial Attestation partition")
 set(SYMMETRIC_INITIAL_ATTESTATION       OFF         CACHE BOOL      "Use symmetric crypto for inital attestation")
