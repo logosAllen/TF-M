@@ -21,7 +21,7 @@
 #include "low_level_flash.h"
 
 struct flash_range nvm_psa_its_vect[] = {
-	{ FLASH_NV_COUNTERS_AREA_OFFSET, FLASH_ITS_AREA_OFFSET + FLASH_ITS_AREA_SIZE - 1},
+	{ FLASH_OTP_NV_COUNTERS_AREA_OFFSET, FLASH_ITS_AREA_OFFSET + FLASH_ITS_AREA_SIZE - 1},
 };
 
 struct low_level_device FLASH0_DEV =  {
