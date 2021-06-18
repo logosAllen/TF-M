@@ -16,7 +16,6 @@ Supported Platforms
     :glob:
 
     target/arm/**
-    otp_provisioning.rst
 
 .. toctree::
     :maxdepth: 1
