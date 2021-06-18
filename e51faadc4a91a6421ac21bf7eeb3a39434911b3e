@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80fabcb_4c9f9df1",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-18T11:30:53Z",
+      "side": 1,
+      "message": "Would it be more reliable to read CONTROL register, than directly returning PRIVILEGED?",
+      "range": {
+        "startLine": 317,
+        "startChar": 11,
+        "endLine": 317,
+        "endChar": 40
+      },
+      "revId": "e51faadc4a91a6421ac21bf7eeb3a39434911b3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
