@@ -34,6 +34,24 @@
       "parentUuid": "3ceacb4c_26dba385",
       "revId": "3fd2f0b911b3349ba956e7cb9b4af622186022a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3676bca8_54511fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-06-18T16:21:35Z",
+      "side": 1,
+      "message": "Sure, take your time. There are configurations that the compilers add padding to the structs in order to make the easier to read for the cpu (follow the required alignment). The packed attribute removes any padding added by the compiler. In my struct I have a int32_t object and a uint64_t object. So I expected no padding whatsoever. But after running the code I realized that there is some padding added which makes the code to fail. \n\nFor this test, to identify the memory easily I hard-coded the client_id as: 0xB1B2B3B4 and the uid as: 0xF1F2F3F4F5F6F7F8. \n\nIf I don\u0027t use the packed attribute I see the following layout when I read the memory of the g_ps_object from gdb: \n\u003cg_ps_object\u003e: 0xb1b2b3b4 0x000000 0xf5f6f7f8 0xf1f2f3f4\n\nIf I use the packed attribute then the memory of the g_ps_object seems as I would expect: \n\u003cg_ps_object\u003e: 0xb1b2b3b4 0xf5f6f7f8 0xf1f2f3f4",
+      "parentUuid": "709229ac_0e58d2db",
+      "revId": "3fd2f0b911b3349ba956e7cb9b4af622186022a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
