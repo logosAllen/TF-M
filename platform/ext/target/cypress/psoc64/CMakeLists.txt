@@ -123,7 +123,6 @@ target_sources(platform_s
         ./driver_smpu.c
         ./driver_ppu.c
         ./driver_dap.c
-        ./nv_counters.c
         ./services/src/tfm_platform_system.c
         ./Device/Source/device_definition.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
