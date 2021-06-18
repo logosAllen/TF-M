@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b731a42_c557fd9b",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-06-18T02:29:40Z",
+      "side": 1,
+      "message": "The test configuration depends on the TF-M partition flags, so it should be set when TFM default configuration is included.",
+      "parentUuid": "bfc43021_be78606b",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "b120573dbcbeebf3966920239ecd84e9e57d14c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a34db050_12913a29",
         "filename": "docs/getting_started/tfm_build_instruction.rst",
         "patchSetId": 9
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fba91acb_8d6e9ddf",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-06-18T02:29:40Z",
+      "side": 1,
+      "message": "It is a mistake when I set the TEST configuration before TFM  including the entire config_default.cmake, I found the cmake failure so I reset the order but forgot to reset it in document.",
+      "parentUuid": "a34db050_12913a29",
+      "revId": "b120573dbcbeebf3966920239ecd84e9e57d14c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0321608b_c2ad2cfa",
         "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
         "patchSetId": 9
@@ -54,6 +96,30 @@
       "writtenOn": "2021-06-16T10:01:54Z",
       "side": 1,
       "message": "I guess it can be more general to describe it as \"PS secure test\".",
+      "range": {
+        "startLine": 45,
+        "startChar": 63,
+        "endLine": 45,
+        "endChar": 73
+      },
+      "revId": "b120573dbcbeebf3966920239ecd84e9e57d14c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac6ffb2_c8be9baa",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-06-18T02:29:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0321608b_c2ad2cfa",
       "range": {
         "startLine": 45,
         "startChar": 63,
