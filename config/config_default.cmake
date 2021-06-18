@@ -92,8 +92,8 @@ set(PLATFORM_DUMMY_CRYPTO_KEYS          TRUE        CACHE BOOL      "Use dummy c
 set(PLATFORM_DUMMY_ROTPK                TRUE        CACHE BOOL      "Use dummy root of trust public key. Dummy key is the public key for the default keys in bl2. Should not be used in production.")
 set(PLATFORM_DUMMY_IAK                  TRUE        CACHE BOOL      "Use dummy initial attestation_key. Should not be used in production.")
 set(PLATFORM_DEFAULT_UART_STDOUT        TRUE        CACHE BOOL      "Use default uart stdout implementation.")
-set(PLATFORM_DUMMY_NV_SEED              FALSE       CACHE BOOL      "Use dummy NV seed implementation. Should not be used in production.")
-set(PLATFORM_DEFAULT_OTP                  TRUE      CACHE BOOL      "Use trusted on-chip flash to implement OTP memory")
+set(PLATFORM_DUMMY_NV_SEED              TRUE        CACHE BOOL      "Use dummy NV seed implementation. Should not be used in production.")
+set(PLATFORM_DEFAULT_OTP                TRUE        CACHE BOOL      "Use trusted on-chip flash to implement OTP memory")
 
 set(TFM_DUMMY_PROVISIONING                TRUE      CACHE BOOL      "Provision with dummy values. NOT to be used in production")
 
@@ -134,6 +134,7 @@ set(CRYPTO_IOVEC_BUFFER_SIZE            5120        CACHE STRING    "Default siz
 # TODO CRYPTO_KEY_ID_ENCODES_OWNER shall be aligned with underlying crypto
 # library key ID encoding configuration
 set(CRYPTO_KEY_ID_ENCODES_OWNER         ON          CACHE BOOL      "Encode client ID into Crypto PSA key ID")
+set(CRYPTO_NV_SEED                      ON          CACHE BOOL      "Use stored NV seed to provide entropy")
 
 set(TFM_PARTITION_INITIAL_ATTESTATION   ON          CACHE BOOL      "Enable Initial Attestation partition")
 set(SYMMETRIC_INITIAL_ATTESTATION       OFF         CACHE BOOL      "Use symmetric crypto for inital attestation")
