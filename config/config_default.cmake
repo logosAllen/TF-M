@@ -95,6 +95,8 @@ set(PLATFORM_DEFAULT_UART_STDOUT        TRUE        CACHE BOOL      "Use default
 set(PLATFORM_DUMMY_NV_SEED              FALSE       CACHE BOOL      "Use dummy NV seed implementation. Should not be used in production.")
 set(PLATFORM_DEFAULT_OTP                  TRUE      CACHE BOOL      "Use trusted on-chip flash to implement OTP memory")
 
+set(TFM_DUMMY_PROVISIONING                TRUE      CACHE BOOL      "Provision with dummy values. NOT to be used in production")
+
 ############################ Partitions ########################################
 
 set(TFM_PARTITION_PROTECTED_STORAGE     ON          CACHE BOOL      "Enable Protected Storage partition")

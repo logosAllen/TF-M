@@ -13,6 +13,7 @@
 #include "tfm_hal_defs.h"
 #include "tfm_hal_platform.h"
 #include "tfm_hal_isolation.h"
+#include "tfm_plat_provisioning.h"
 #include "tfm_irq_list.h"
 #include "tfm_nspm.h"
 #include "tfm_spm_hal.h"
@@ -56,6 +57,14 @@ static fih_int tfm_core_init(void)
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
     }
+
+#ifndef BL2
+    /* Perform provisioning, if not performed by BL2 */
+    plat_err = tfm_plat_do_provision();
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
+    }
+#endif /* !Bl2 */
 
     /* Configures debug authentication */
 #ifdef TFM_FIH_PROFILE_ON
