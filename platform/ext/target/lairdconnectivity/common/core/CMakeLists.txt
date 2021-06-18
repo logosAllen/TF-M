@@ -61,7 +61,6 @@ target_sources(platform_s
         ${NRF_FOLDER_PATH}/native_drivers/spu.c
         ${NRF_FOLDER_PATH}/spm_hal.c
         ${NRF_FOLDER_PATH}/tfm_hal_isolation.c
-        nv_counters.c
         plat_test.c
 )
 
