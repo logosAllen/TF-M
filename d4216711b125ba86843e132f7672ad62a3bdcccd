@@ -335,6 +335,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc068b88_cc8a5ca7",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-19T05:56:02Z",
+      "side": 1,
+      "message": "It is for avoid people apply UNI_LIST_INSERT_AFTER on a bi-directional list object.",
+      "parentUuid": "78569a4b_e35928e8",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "d4216711b125ba86843e132f7672ad62a3bdcccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ab37a3f_1c19a320",
