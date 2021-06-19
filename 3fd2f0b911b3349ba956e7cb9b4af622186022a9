@@ -52,6 +52,24 @@
       "parentUuid": "709229ac_0e58d2db",
       "revId": "3fd2f0b911b3349ba956e7cb9b4af622186022a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c8c329_b1dfc81a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-19T14:31:43Z",
+      "side": 1,
+      "message": "It looks like the toolchain enforces 8-byte alignment for psa_storage_uid_t as it is an uint64_t type.\nIt might be solved by putting psa_storage_uid_t before client_id. But I\u0027m not sure if it is a must as the actual type of psa_storage_uid_t shall be transparent to us.\n\nMay I know why this padding concerns you? If sizeof(struct ps_key_label) is always used, the padding may be transparent either.",
+      "parentUuid": "3676bca8_54511fcc",
+      "revId": "3fd2f0b911b3349ba956e7cb9b4af622186022a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
