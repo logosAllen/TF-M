@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dba4914a_5cf8faa4",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-21T06:06:31Z",
+      "side": 1,
+      "message": "Ah, sorry, I was thinking of \\ref irq_signal.",
+      "parentUuid": "4b165869_c4e77756",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 7
+      },
+      "revId": "b15923ca42095fcefc0731cf37433e01bd9f4e84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96e13847_cab606a3",
         "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
         "patchSetId": 3
@@ -107,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d40ca306_db02d731",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-21T06:06:31Z",
+      "side": 1,
+      "message": "I was not able to.\nNow it has been, but this patch is not updated yet.\nSorry.",
+      "parentUuid": "96e13847_cab606a3",
+      "revId": "b15923ca42095fcefc0731cf37433e01bd9f4e84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bb60cb6_02a4b442",
         "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
         "patchSetId": 3
@@ -118,6 +160,30 @@
       "writtenOn": "2021-06-21T05:54:17Z",
       "side": 1,
       "message": "Is it necessary to panic it? Sometime reset can be always called by default to make sure IRQ is under correct status.",
+      "range": {
+        "startLine": 688,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 5
+      },
+      "revId": "b15923ca42095fcefc0731cf37433e01bd9f4e84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632f9bb2_cc22a6f0",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-21T06:06:31Z",
+      "side": 1,
+      "message": "It\u0027s a programmer error defined by FF-M. And handling of programmer error in TF-M is \"panic\".\nBut I don\u0027t understand your second half comment?",
+      "parentUuid": "7bb60cb6_02a4b442",
       "range": {
         "startLine": 688,
         "startChar": 0,
