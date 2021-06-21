@@ -54,6 +54,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e96bb7_a811a760",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-06-21T10:19:11Z",
+      "side": 1,
+      "message": "Just a few comments:\n- The overlay of TFM_SHARED_DATA and MSP stack is error prone with this single boot entry model. They must be allocated to not overlap. But this has also an impact on the final memory footprint saving.\n- Might supporting two solution to get boot data is too heavy: maintancne cost + new config option + documentation update. Should not we support only a single solution, i.e.: single ready entry, to fit all devie type? \n- The invalidation of entries in the TFM_SHARED_DATA is not part of the original design. However, it can be crucial in scenarios when device is warm restarted and might SRAM retains its content and the old entries won\u0027t be overwritten by the new onces (SW upgrade in progress). I think the content of TFM_SHARED_DATA should be deleted as part of the device restart process (managed by TF-M).",
+      "revId": "8f34bcdc20e8e3eaeaa808005a8f78f66b3aaa0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "261910eb_2f52adeb",
