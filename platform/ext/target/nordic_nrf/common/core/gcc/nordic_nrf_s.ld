@@ -153,8 +153,8 @@ SECTIONS
         LONG (ADDR(.TFM_BSS))
         LONG (SIZEOF(.TFM_BSS))
 #if !defined(TFM_PSA_API)
-        LONG (ADDR(.TFM_SECURE_STACK))
-        LONG (SIZEOF(.TFM_SECURE_STACK))
+        LONG (ADDR(.SECURE_STACK))
+        LONG (SIZEOF(.SECURE_STACK))
 #endif /* !defined(TFM_PSA_API) */
         LONG (ADDR(.TFM_PSA_ROT_LINKER_BSS))
         LONG (SIZEOF(.TFM_PSA_ROT_LINKER_BSS))
@@ -314,7 +314,7 @@ VENEERS()
     } > FLASH
 
     /**** Base address of secure data area */
-    .tfm_secure_data_start :
+    .SECURE_DATA_START :
     {
         . = ABSOLUTE(S_DATA_START) ;
     } > RAM
@@ -380,12 +380,12 @@ VENEERS()
 #endif
 
 #if !defined(TFM_PSA_API)
-    .TFM_SECURE_STACK : ALIGN(128)
+    .SECURE_STACK : ALIGN(128)
     {
         . += 0x2000;
     } > RAM
-    Image$$TFM_SECURE_STACK$$ZI$$Base = ADDR(.TFM_SECURE_STACK);
-    Image$$TFM_SECURE_STACK$$ZI$$Limit = ADDR(.TFM_SECURE_STACK) + SIZEOF(.TFM_SECURE_STACK);
+    Image$$SECURE_STACK$$ZI$$Base = ADDR(.SECURE_STACK);
+    Image$$SECURE_STACK$$ZI$$Limit = ADDR(.SECURE_STACK) + SIZEOF(.SECURE_STACK);
 #endif /* !defined(TFM_PSA_API) */
 
 #if (TFM_LVL == 1)
@@ -482,7 +482,7 @@ VENEERS()
 #ifdef TFM_MULTI_CORE_TOPOLOGY
 #ifdef S_DATA_PRIV_START
     /**** Privileged data area base address specified by multi-core platform */
-    .tfm_secure_priv_data_boundary :
+    .SECURE_PRIV_DATA_BOUNDARY :
     {
         . = ABSOLUTE(S_DATA_PRIV_START) ;
     } > RAM

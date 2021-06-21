@@ -49,11 +49,11 @@ struct iovec_params_t {
 #error Multi core is not supported by Function mode
 #endif
 
-REGION_DECLARE_T(Image$$, TFM_SECURE_STACK, $$ZI$$Base, uint32_t);
-REGION_DECLARE_T(Image$$, TFM_SECURE_STACK, $$ZI$$Limit, struct iovec_args_t)[];
+REGION_DECLARE_T(Image$$, SECURE_STACK, $$ZI$$Base, uint32_t);
+REGION_DECLARE_T(Image$$, SECURE_STACK, $$ZI$$Limit, struct iovec_args_t)[];
 
 static uint32_t *tfm_secure_stack_seal =
-    ((uint32_t *)&REGION_NAME(Image$$, TFM_SECURE_STACK, $$ZI$$Limit)[-1]) - 2;
+    ((uint32_t *)&REGION_NAME(Image$$, SECURE_STACK, $$ZI$$Limit)[-1]) - 2;
 
 REGION_DECLARE_T(Image$$, ARM_LIB_STACK_SEAL, $$ZI$$Base, uint32_t)[];
 
@@ -63,21 +63,21 @@ REGION_DECLARE_T(Image$$, ARM_LIB_STACK_SEAL, $$ZI$$Base, uint32_t)[];
 void tfm_spm_seal_psp_stacks(void)
 {
     /*
-     * The top of TFM_SECURE_STACK is used for iovec parameters, we need to
+     * The top of SECURE_STACK is used for iovec parameters, we need to
      * place the seal between iovec parameters and partition stack.
      *
-     * Image$$TFM_SECURE_STACK$$ZI$$Limit-> +-------------------------+
+     * Image$$SECURE_STACK$$ZI$$Limit-> +-------------------------+
      *                                      |                         |
      *                                      | iovec parameters for    |
      *                                      | partition               |
-     * (Image$$TFM_SECURE_STACK$$ZI$$Limit -|                         |
+     * (Image$$SECURE_STACK$$ZI$$Limit -|                         |
      * sizeof(iovec_args_t)) ->             +-------------------------+
      *                                      | Stack Seal              |
      *                                      +-------------------------+
      *                                      |                         |
      *                                      |    Partition stack      |
      *                                      |                         |
-     * Image$$TFM_SECURE_STACK$$ZI$$Base->  +-------------------------+
+     * Image$$SECURE_STACK$$ZI$$Base->  +-------------------------+
      */
     *(tfm_secure_stack_seal) = TFM_STACK_SEAL_VALUE;
     *(tfm_secure_stack_seal + 1) = TFM_STACK_SEAL_VALUE;
@@ -388,7 +388,7 @@ static enum tfm_status_e check_irq_partition_state(
 static struct iovec_args_t *get_iovec_args_stack_address(uint32_t partition_idx)
 {
     /* Save the iovecs on the common stack. */
-    return &REGION_NAME(Image$$, TFM_SECURE_STACK, $$ZI$$Limit)[-1];
+    return &REGION_NAME(Image$$, SECURE_STACK, $$ZI$$Limit)[-1];
 }
 
 /**
@@ -509,7 +509,7 @@ static enum tfm_status_e tfm_start_partition(
      */
     partition_psp = (uint32_t) tfm_secure_stack_seal;
     partition_psplim =
-        (uint32_t)&REGION_NAME(Image$$, TFM_SECURE_STACK, $$ZI$$Base);
+        (uint32_t)&REGION_NAME(Image$$, SECURE_STACK, $$ZI$$Base);
 
     /* Store the context for the partition call */
     tfm_spm_partition_set_caller_partition_idx(partition_idx,
