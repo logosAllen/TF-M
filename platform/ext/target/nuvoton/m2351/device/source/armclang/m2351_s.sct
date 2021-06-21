@@ -188,7 +188,7 @@ LR_CODE S_CODE_START {
 #endif
 
     /**** Base address of secure data area */
-    TFM_SECURE_DATA_START S_DATA_START {
+    SECURE_DATA_START S_DATA_START {
     }
 
     /*
@@ -226,7 +226,7 @@ LR_CODE S_CODE_START {
 #endif
 
 #if !defined(TFM_PSA_API)
-    TFM_SECURE_STACK +0 ALIGN 128 EMPTY 0x2000 {
+    SECURE_STACK +0 ALIGN 128 EMPTY 0x2000 {
     }
 #endif /* !defined(TFM_PSA_API) */
 
@@ -334,7 +334,7 @@ LR_CODE S_CODE_START {
 #ifdef TFM_MULTI_CORE_TOPOLOGY
 #ifdef S_DATA_PRIV_START
     /**** Privileged data area base address specified by multi-core platform */
-    TFM_SECURE_PRIV_DATA_BOUNDARY S_DATA_PRIV_START {
+    SECURE_PRIV_DATA_BOUNDARY S_DATA_PRIV_START {
     }
 #endif
 
