@@ -63,6 +63,69 @@
       "message": "Basically fine the comm",
       "revId": "b15923ca42095fcefc0731cf37433e01bd9f4e84",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b165869_c4e77756",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T05:54:17Z",
+      "side": 1,
+      "message": "Not a fan of doxygen but is \\arg require here or not?",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 7
+      },
+      "revId": "b15923ca42095fcefc0731cf37433e01bd9f4e84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e13847_cab606a3",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T05:54:17Z",
+      "side": 1,
+      "message": "Why not implement it?",
+      "revId": "b15923ca42095fcefc0731cf37433e01bd9f4e84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb60cb6_02a4b442",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T05:54:17Z",
+      "side": 1,
+      "message": "Is it necessary to panic it? Sometime reset can be always called by default to make sure IRQ is under correct status.",
+      "range": {
+        "startLine": 688,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 5
+      },
+      "revId": "b15923ca42095fcefc0731cf37433e01bd9f4e84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
