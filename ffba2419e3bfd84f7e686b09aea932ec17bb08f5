@@ -34,6 +34,98 @@
       "parentUuid": "f36dced3_c963552c",
       "revId": "ffba2419e3bfd84f7e686b09aea932ec17bb08f5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88289aab_19424ce0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T05:44:54Z",
+      "side": 1,
+      "message": "Probably you can define an empty function for TFM_LVL \u003d\u003d 1 and implement TFM_LVL !\u003d 1 case.\nIt can get rid of all those #if TFM_LVL !\u003d 1 in this function.",
+      "range": {
+        "startLine": 856,
+        "startChar": 5,
+        "endLine": 856,
+        "endChar": 34
+      },
+      "revId": "ffba2419e3bfd84f7e686b09aea932ec17bb08f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86c4438_7b7ee25c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T05:44:54Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 875,
+        "startChar": 6,
+        "endLine": 875,
+        "endChar": 8
+      },
+      "revId": "ffba2419e3bfd84f7e686b09aea932ec17bb08f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd8aa8b_9d85e13d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T05:44:54Z",
+      "side": 1,
+      "message": "Can it be moved to spm_ipc.c as a static function or even an inline one?\nIt is only called by a single function in spm_ipc.c.",
+      "range": {
+        "startLine": 360,
+        "startChar": 5,
+        "endLine": 360,
+        "endChar": 34
+      },
+      "revId": "ffba2419e3bfd84f7e686b09aea932ec17bb08f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fca9138_e74e2404",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T05:44:54Z",
+      "side": 1,
+      "message": "what about naming it as \"next\"?",
+      "range": {
+        "startLine": 360,
+        "startChar": 55,
+        "endLine": 360,
+        "endChar": 64
+      },
+      "revId": "ffba2419e3bfd84f7e686b09aea932ec17bb08f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
