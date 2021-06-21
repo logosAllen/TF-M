@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdc9bbf_5664af8e",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T06:24:58Z",
+      "side": 1,
+      "message": "I\u0027m wondering if this piece of \"default\" map can be moved to a default_flash_map.c.\nWhen DEFAULT_MCUBOOT_FLASH_MAP is set, CMake will include default_flash_map.c. Otherwise, CMake includes the platform specific one.\n\nTherefore, this flash_map.c can just maintain extern flash_map[] and nr_entry. It can ignore the DEFAULT_MCUBOOT_FLASH_MAP flag and get rid of #if/#else pair.\n\nIf the default flash map is moved out, \"target.h\" include may be removed as well. So probably the DEFAULT_MCUBOOT_FLASH_MAP can be skipped in \"target.h\".",
+      "revId": "13c553590c678cffdcc3aadc809535cc1c62a27c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
