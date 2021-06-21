@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d9788e_c27ee833",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-06-21T15:08:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "257e17b5_6481128a",
+      "revId": "30c61f12efdce243f2fb6eda5877cbb23480c9b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52f13dca_cd8b2f68",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "No, NRF_TRUSTZONE_NONSECURE is a define that is present in Nordic\u0027s cross-RTOS HAL layer. It signifies that we are building a _strictly_ Non-Secure firmware.",
       "parentUuid": "52f13dca_cd8b2f68",
+      "range": {
+        "startLine": 168,
+        "startChar": 26,
+        "endLine": 168,
+        "endChar": 52
+      },
+      "revId": "30c61f12efdce243f2fb6eda5877cbb23480c9b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecface4c_bd0a181f",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-06-21T15:08:28Z",
+      "side": 1,
+      "message": "This function is only called by the nRF tgt_ff and tgt_dev_apis implementations, so the scratch area won\u0027t be flushed unless it is a psa-arch-tests-build. That said, the function could definitely be if-def\u0027ed to only compile it in psa-arch-test-builds. I wasn\u0027t able to find a suitable define to check for, is there a define to tell it\u0027s psa-arch-tests?",
+      "parentUuid": "7a6757e0_dd58e658",
       "range": {
         "startLine": 168,
         "startChar": 26,
