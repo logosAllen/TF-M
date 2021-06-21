@@ -16,6 +16,24 @@
       "message": "Can you please try this patch in staging CI and share test result?",
       "revId": "0f41a3d2872b456822694600e0530b237ec895d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47d1b49_b5e9e2fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-21T02:27:54Z",
+      "side": 1,
+      "message": "Right, forget to put the test result:\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/120/\nBut it needs rebase, I\u0027ll triggter a new one.",
+      "parentUuid": "015612c7_0a0107e7",
+      "revId": "0f41a3d2872b456822694600e0530b237ec895d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
