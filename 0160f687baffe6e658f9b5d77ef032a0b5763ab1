@@ -16,6 +16,24 @@
       "message": "Generally good, what is the plan for:\n\n#define TFM_SVC_SFN_REQUEST             (0x2)\n#define TFM_SVC_SFN_RETURN              (0x3)\n\nAre they still necessary?",
       "revId": "0160f687baffe6e658f9b5d77ef032a0b5763ab1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85996de5_a392d6dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-21T09:03:54Z",
+      "side": 1,
+      "message": "Yes, they are still necessary as they are needed as entry points into the SPM, i.e. to cross an isolation boundary to request a partition or return from a partition, the flow still has to go through an SVC call. The main difference is that not all the bulk of the processing is done in Handler mode now:\n\n#define TFM_SVC_SFN_REQUEST             (0x2) -\u003e takes ~250 cycles\n#define TFM_SVC_SFN_RETURN              (0x3) -\u003e takes ~250 cycles\n#define TFM_SVC_SFN_COMPLETION          (0x4) -\u003e takes ~100 cycles\n\nWhile the remaining SPM processing is done in Privileged Thread mode, i.e. at reduced priority than original solution.",
+      "parentUuid": "bd2b67dc_ae201c00",
+      "revId": "0160f687baffe6e658f9b5d77ef032a0b5763ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
