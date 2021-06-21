@@ -3,6 +3,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e81da2f2_168e26ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T11:28:40Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 10,
+        "startChar": 70,
+        "endLine": 10,
+        "endChar": 71
+      },
+      "revId": "deef70baf9e8894e80c2f356b809224e94da67ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0bec1f_2364cd01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T11:28:40Z",
+      "side": 1,
+      "message": "It can be separated as a single sentence.\n\nThis attribute becomes confusing to indicate the models.",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "deef70baf9e8894e80c2f356b809224e94da67ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102a4ac7_2f9a9476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-21T11:28:40Z",
+      "side": 1,
+      "message": "A general question: sid.h and manifestfilename templates both check tfm_partition_ipc before any parse. But this check is removed by this patch. So where is the check executed now? Is it still required?",
+      "revId": "deef70baf9e8894e80c2f356b809224e94da67ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ef97138_bdf621e4",
         "filename": "secure_fw/partitions/manifestfilename.template",
         "patchSetId": 2
