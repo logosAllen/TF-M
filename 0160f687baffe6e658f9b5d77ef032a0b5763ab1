@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2b67dc_ae201c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-21T06:57:31Z",
+      "side": 1,
+      "message": "Generally good, what is the plan for:\n\n#define TFM_SVC_SFN_REQUEST             (0x2)\n#define TFM_SVC_SFN_RETURN              (0x3)\n\nAre they still necessary?",
+      "revId": "0160f687baffe6e658f9b5d77ef032a0b5763ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
