@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4818455d_83d1df22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-21T06:49:42Z",
+      "side": 1,
+      "message": "Well, as the bi list and uni list applies different mechanisms - which needs some effort to clarify, and the subsequent patch is based on it, tend to merge this one if it has no obvious problem, and create a follow up patch to clean the list operations.\n\nFYI:\nbi list defines a specific type, and need to involve this type as part of container object. Need a TO CONTAINER call when retrieve the container object.\n\nuni list needs to define a container type pointer as the next. Using a dummy object as header, or use pointer of pointer as reference are both effective ways when adjusting list members.\n\nWe need to investigate if:\n\n- Avoid defining specific types for list objects, but require the container type to define specific name objects (or the name can be one parameter for the MACRO). This would save one extra TO CONTAINER usage.\n- Check if it is easy to use a 2nd stage referencing for list pointers, which is useful for uni list especially.",
+      "revId": "905b08bd76f92d3a0b60f056b4eb0695531fa037",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6c2a148_b374f258",
