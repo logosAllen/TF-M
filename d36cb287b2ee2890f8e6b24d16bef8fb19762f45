@@ -16,6 +16,23 @@
       "message": "Please check the following build warnings：\n- /home/buildslave/workspace/tf-m-build-docs/trusted-firmware-m/build/docs/temp/docs/getting_started/tfm_sw_requirement.rst:152: WARNING: undefined label: docs/technical_references/instructions/tfm_build_instruction:getting the source-code (if the link has no caption the label must precede a section header)\n- /home/buildslave/workspace/tf-m-build-docs/trusted-firmware-m/build/docs/temp/docs/getting_started/tfm_sw_requirement.rst:243: WARNING: undefined label: docs/technical_references/instructions/tfm_build_instruction:getting the source-code (if the link has no caption the label must precede a section header)",
       "revId": "d36cb287b2ee2890f8e6b24d16bef8fb19762f45",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "785696fa_b816a96d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-22T01:58:22Z",
+      "side": 1,
+      "message": "Please rebase to latest code base and trigger CI to see if the warning is eliminated.",
+      "revId": "d36cb287b2ee2890f8e6b24d16bef8fb19762f45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
