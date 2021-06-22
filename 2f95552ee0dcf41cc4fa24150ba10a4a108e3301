@@ -24,6 +24,29 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5882c95_dd30286e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-22T01:41:14Z",
+      "side": 1,
+      "message": "Since WFI is used, is it necessary to directly say \"interrupt\"?",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "930de8fa_8d44a44d",
@@ -55,6 +78,69 @@
       "side": 1,
       "message": "Ah, sorry. Should put it into another patch\u0027s comment.",
       "parentUuid": "930de8fa_8d44a44d",
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ef9544_19df976c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-22T01:41:14Z",
+      "side": 1,
+      "message": "I\u0027m wondering which one makes more sense:\n- Waiting in secure world\n- Go back to non-secure and let non-secure app run\n\nThe first one is more straightforward. The second seems to be very complex but the latency may be lower",
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14cf47f_11665090",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-22T01:41:14Z",
+      "side": 1,
+      "message": "Why is it in PSA RoT?\nDoes WFI require privileged?",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286482e9_c4c500b2",
+        "filename": "secure_fw/partitions/ns_proxy_partition/load_info_ns_proxy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-22T01:41:14Z",
+      "side": 1,
+      "message": "over 80 chars.",
+      "range": {
+        "startLine": 49,
+        "startChar": 67,
+        "endLine": 49,
+        "endChar": 84
+      },
       "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
