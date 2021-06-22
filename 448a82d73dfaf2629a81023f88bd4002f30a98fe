@@ -70,6 +70,24 @@
       "parentUuid": "f59c176d_f3951254",
       "revId": "448a82d73dfaf2629a81023f88bd4002f30a98fe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42255f80_1d6af225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-06-22T11:25:42Z",
+      "side": 1,
+      "message": "Adding a custom mbedcrypto configuration file is fitted better downstream I believe so I will close this PR.",
+      "parentUuid": "4ee01949_f58e979e",
+      "revId": "448a82d73dfaf2629a81023f88bd4002f30a98fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
