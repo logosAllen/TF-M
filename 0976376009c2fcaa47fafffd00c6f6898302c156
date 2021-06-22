@@ -34,6 +34,41 @@
       "parentUuid": "3823626e_7188f481",
       "revId": "0976376009c2fcaa47fafffd00c6f6898302c156",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3ebed7_d0b82e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-22T12:08:34Z",
+      "side": 1,
+      "message": "Thank Jaime for the information. The commit has been merged in mcuboot.",
+      "revId": "0976376009c2fcaa47fafffd00c6f6898302c156",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d74f26e_45bf5cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-22T12:08:34Z",
+      "side": 1,
+      "message": "Thanks for information!\n\nI guess the commit should be: https://github.com/mcu-tools/mcuboot/commit/5442658d3248d7863b5a67d6080833ed86101e36\n\nIt is actually strange that a single patch shows two commit ID in mcuboot github.\ncommit 5442658 has another link: https://github.com/mcu-tools/mcuboot/pull/1025/commits/2551bcaf8040810167c02cfdd696e6d6695af2c7.\nThe change you mentioned also has another link: https://github.com/mcu-tools/mcuboot/pull/974/commits/b005cde0550ec3fe25da6777e5335cae72a11918",
+      "parentUuid": "dc5271e6_adca5e9d",
+      "revId": "0976376009c2fcaa47fafffd00c6f6898302c156",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
