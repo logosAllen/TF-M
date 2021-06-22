@@ -16,6 +16,24 @@
       "message": "The commit has not been merged yet. Put -2 to avoid merging.\nPlease also upload a patch to CI to update MCUBoot version in CI script.\n",
       "revId": "0976376009c2fcaa47fafffd00c6f6898302c156",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5271e6_adca5e9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-06-22T11:40:58Z",
+      "side": 1,
+      "message": "The change is merged to mcuboot main branch now: https://github.com/mcu-tools/mcuboot/commit/ccaf7f881462cc9a5ebf2981e465920128010658\n\nIt\u0027s included in the commit referenced by this patch",
+      "parentUuid": "3823626e_7188f481",
+      "revId": "0976376009c2fcaa47fafffd00c6f6898302c156",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
