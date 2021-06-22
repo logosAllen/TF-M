@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1cad8a_e78cd776",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-22T02:27:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c74b963_9b07a809",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5882c95_dd30286e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-22T01:41:14Z",
       "side": 1,
       "message": "Since WFI is used, is it necessary to directly say \"interrupt\"?",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133a6988_d47a8906",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-22T02:27:45Z",
+      "side": 1,
+      "message": "Well, should be all *other* Partitoins wait for signals - psa_wait(signal), the idle Partitions waits for *interrupt*.",
+      "parentUuid": "e5882c95_dd30286e",
       "range": {
         "startLine": 10,
         "startChar": 4,
@@ -124,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2681d87_650d8954",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-22T02:27:45Z",
+      "side": 1,
+      "message": "No.\nIt was APP RoT.\nA problem came out for L3.\nBecause this is a special Partition managed manually (it does not have manifest), in the L3 linker scripts there is no dedicated section for its private data (currently only the stack declared in idle_partition.c).\nSo its data would be put into TFM_ER_DATA which is privileged access only.\nTo solve this easily, I changed it to PRoT. I think there is not any risks?\nAnother alternative might be to put a decicated section for its stack, similar to the ns_proxy partition which uses the ARM_LIB_STACK.",
+      "parentUuid": "d14cf47f_11665090",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "286482e9_c4c500b2",
         "filename": "secure_fw/partitions/ns_proxy_partition/load_info_ns_proxy.c",
         "patchSetId": 1
@@ -135,6 +207,30 @@
       "writtenOn": "2021-06-22T01:41:14Z",
       "side": 1,
       "message": "over 80 chars.",
+      "range": {
+        "startLine": 49,
+        "startChar": 67,
+        "endLine": 49,
+        "endChar": 84
+      },
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d654c01_caa75429",
+        "filename": "secure_fw/partitions/ns_proxy_partition/load_info_ns_proxy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-22T02:27:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "286482e9_c4c500b2",
       "range": {
         "startLine": 49,
         "startChar": 67,
@@ -158,6 +254,30 @@
       "writtenOn": "2021-06-21T11:12:36Z",
       "side": 1,
       "message": "This one is unnecessary, any one is referencing it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d27317_133acb8f",
+        "filename": "secure_fw/spm/include/spm_partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-22T02:27:45Z",
+      "side": 1,
+      "message": "Yes, the load_info.c",
+      "parentUuid": "2675484e_c380ca23",
       "range": {
         "startLine": 27,
         "startChar": 8,
