@@ -124,6 +124,24 @@
       "parentUuid": "cc66359f_d5762efe",
       "revId": "3fd2f0b911b3349ba956e7cb9b4af622186022a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0677487e_2058d761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-22T12:34:26Z",
+      "side": 1,
+      "message": "I reproduced this issue with GNUARM in regression tests.\nI can debug it now in AN521 FVP.\n\nIf this patch is urgent to you, we can merge it after it gets enough approval. I suspect that the root cause is hidden in other places. So it is likely that a dedicated patch is required even if we find out the root cause.",
+      "parentUuid": "36d95c2b_fd5cf1b2",
+      "revId": "3fd2f0b911b3349ba956e7cb9b4af622186022a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
