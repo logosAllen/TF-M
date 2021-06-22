@@ -34,6 +34,29 @@
       "parentUuid": "6e56b265_de02fc9e",
       "revId": "5a0e90274be7295db3937df478247b591950ba53",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac9954a_deb6a84e",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-22T02:48:59Z",
+      "side": 1,
+      "message": "Please note that there is note about existing issue of 10.2.0:\n\n\"GNU Arm compiler version 10-2020-q4-major has an issue in CMSE support. The bug is reported in here. Select other GNU Arm compiler versions instead.\"\nSee original https://tf-m-user-guide.trustedfirmware.org/docs/getting_started/tfm_sw_requirement.html.\n\nPlease add the note back.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 30
+      },
+      "revId": "5a0e90274be7295db3937df478247b591950ba53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
