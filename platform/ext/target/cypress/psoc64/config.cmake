@@ -18,6 +18,11 @@ set(NUM_MAILBOX_QUEUE_SLOT              4           CACHE BOOL      "Number of m
 
 set(PLATFORM_DUMMY_NV_COUNTERS          FALSE       CACHE BOOL      "Use dummy nv counter implementation. Should not be used in production.")
 
+################################## Dependencies ################################
+
+set(CY_P64_UTILS_LIB_PATH               "DOWNLOAD"  CACHE PATH      "Path to p64_utils repo (or DOWNLOAD to fetch automatically")
+set(CY_P64_UTILS_LIB_VERSION            "release-v1.0.0" CACHE STRING "The version of p64_utils to use")
+
 # Disable default PDL IPC configuration. Use Cy_Platform_Init() in
 # in psoc6_system_init_cm4.c and psoc6_system_init_cm0p.c instead.
 add_definitions(-DCY_IPC_DEFAULT_CFG_DISABLE)
