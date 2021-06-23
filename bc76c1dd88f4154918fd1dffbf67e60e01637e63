@@ -16,6 +16,24 @@
       "message": "The implementation is good for me. I think it would be better to mention it in profile small design document tfm_profile_small.rst, since this specific implementation is different from medium and large profiles and is a specific feature only in small profile.",
       "revId": "bc76c1dd88f4154918fd1dffbf67e60e01637e63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b615cdfe_c2d59332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-23T13:05:18Z",
+      "side": 1,
+      "message": "It makes sense.\nI just think Profile Small document may become too complex if every tiny configure is listed. I\u0027d prefer to just list the major features in Profile Small document.\nThe details can be found in Profile Small specific CMake config.",
+      "parentUuid": "b1c7e60c_d9c35dc3",
+      "revId": "bc76c1dd88f4154918fd1dffbf67e60e01637e63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
