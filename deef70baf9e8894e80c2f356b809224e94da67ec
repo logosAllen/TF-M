@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e701ed52_89f89b9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-23T03:41:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e81da2f2_168e26ca",
+      "range": {
+        "startLine": 10,
+        "startChar": 70,
+        "endLine": 10,
+        "endChar": 71
+      },
+      "revId": "deef70baf9e8894e80c2f356b809224e94da67ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0bec1f_2364cd01",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-21T11:28:40Z",
       "side": 1,
       "message": "It can be separated as a single sentence.\n\nThis attribute becomes confusing to indicate the models.",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "deef70baf9e8894e80c2f356b809224e94da67ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e44c61e_1897a034",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-23T03:41:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef0bec1f_2364cd01",
       "range": {
         "startLine": 11,
         "startChar": 26,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb10310f_d9d52394",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-23T03:41:49Z",
+      "side": 1,
+      "message": "Check the attribute of tfm_partition_ipc to distinguish whether library mode or not. I think after this change, there is no such check any more and not required.",
+      "parentUuid": "102a4ac7_2f9a9476",
+      "revId": "deef70baf9e8894e80c2f356b809224e94da67ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3fe9247_b711e676",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-06-22T10:10:10Z",
       "side": 1,
       "message": "suggest to change to \"services\"",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "deef70baf9e8894e80c2f356b809224e94da67ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00cc0b2_eea9c6c6",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-23T03:41:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d3fe9247_b711e676",
       "range": {
         "startLine": 38,
         "startChar": 17,
@@ -147,6 +237,30 @@
       "writtenOn": "2021-06-21T08:07:25Z",
       "side": 1,
       "message": "Where is the check of \"IRQ\" numbers?\n\nAnd suggest putting the check outside the \"{% if manifest.irqs %}\" loop.",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 188
+      },
+      "revId": "deef70baf9e8894e80c2f356b809224e94da67ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66b05b4_6f1f187b",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-23T03:41:49Z",
+      "side": 1,
+      "message": "The check for IRQ numbers are moved to #66-#69",
+      "parentUuid": "89501be8_12334495",
       "range": {
         "startLine": 62,
         "startChar": 7,
