@@ -111,12 +111,36 @@ def process_partition_manifests(manifest_list_files):
         manifest_list[idx]['pid'] = pid
         pid_list.append(pid)
 
-    for manifest_item in manifest_list:
+  # checking for duplicated sid
+    sid_list=[]
+    partition_list_sid=[]
+    service_list=[]
+    sig_duplicated_partition=[]
+    sig_duplicated_sig=[]
+    sig_duplicated_service=[]
+    for i, manifest_item in enumerate(manifest_list):
         # Replace environment variables in the manifest path
         manifest_path = os.path.expandvars(manifest_item['manifest'])
         file = open(manifest_path)
         manifest = manifest_validation(yaml.safe_load(file))
         file.close()
+
+        if 'services' in manifest.keys():
+            for service_item in manifest['services']:
+                for k in range (len(sid_list)):
+                    sid_item=sid_list[k]
+                    #print("checking")
+                    if ((service_item['sid'] == sid_item) & (manifest['name']!="TFM_SP_PSA_PROXY") & (service_item['name'] != service_list[k])): #TFM_SP_PSA_PROXY is a special case,  you can call the PSA proxy with a particular SID, and it'll forward that call on to the partition that actually handles that SID
+                        sig_duplicated_partition.append(partition_list_sid[k])
+                        sig_duplicated_partition.append(manifest['name'])
+                        sig_duplicated_sig.append(sid_item)
+                        sig_duplicated_sig.append(service_item['sid'])
+                        sig_duplicated_service.append(service_list[k])
+                        sig_duplicated_service.append(service_item['name'])
+
+                sid_list.append(service_item['sid'])
+                partition_list_sid.append(manifest['name'])
+                service_list.append(service_item['name'])
 
         manifest_dir, manifest_name = os.path.split(manifest_path)
         manifest_out_basename = manifest_name.replace('.yaml', '').replace('.json', '')
@@ -145,6 +169,18 @@ def process_partition_manifests(manifest_list_files):
                                "header_file": manifest_head_file,
                                "intermedia_file": intermedia_file,
                                "loadinfo_file": load_info_file})
+
+    if len(sig_duplicated_sig)!=0:
+        print("The following signals have duplicated sids."
+        "A Service requires a unique sid")
+        for i in range(len(sig_duplicated_sig)):
+            print("Partition: {parti} , Service: {servi} , SID: {sidn}".format(
+                parti=sig_duplicated_partition[i],
+                servi=sig_duplicated_service[i],
+                sidn=sig_duplicated_sig[i])
+                 )
+
+        raise Exception("Duplicated SID found, check above for details")
 
     return partition_list
 
