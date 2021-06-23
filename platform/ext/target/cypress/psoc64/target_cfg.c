@@ -56,6 +56,56 @@ const struct memory_region_limits memory_regions = {
 REGION_DECLARE(Load$$LR$$, LR_SECONDARY_PARTITION, $$Base);
 #endif /* BL2 */
 
+/* UART RX and TX pins */
+const cy_stc_gpio_pin_config_t CYBSP_UART_RX_config =
+{
+    .outVal = 1,
+    .driveMode = CY_GPIO_DM_HIGHZ,
+    .hsiom = CYBSP_UART_RX_HSIOM,
+    .intEdge = CY_GPIO_INTR_DISABLE,
+    .intMask = 0UL,
+    .vtrip = CY_GPIO_VTRIP_CMOS,
+    .slewRate = CY_GPIO_SLEW_FAST,
+    .driveSel = CY_GPIO_DRIVE_1_2,
+    .vregEn = 0UL,
+    .ibufMode = 0UL,
+    .vtripSel = 0UL,
+    .vrefSel = 0UL,
+    .vohSel = 0UL,
+};
+#if defined (CY_USING_HAL)
+const cyhal_resource_inst_t CYBSP_UART_RX_obj =
+{
+    .type = CYHAL_RSC_GPIO,
+    .block_num = CYBSP_UART_RX_PORT_NUM,
+    .channel_num = CYBSP_UART_RX_PIN,
+};
+#endif //defined (CY_USING_HAL)
+const cy_stc_gpio_pin_config_t CYBSP_UART_TX_config =
+{
+    .outVal = 1,
+    .driveMode = CY_GPIO_DM_STRONG_IN_OFF,
+    .hsiom = CYBSP_UART_TX_HSIOM,
+    .intEdge = CY_GPIO_INTR_DISABLE,
+    .intMask = 0UL,
+    .vtrip = CY_GPIO_VTRIP_CMOS,
+    .slewRate = CY_GPIO_SLEW_FAST,
+    .driveSel = CY_GPIO_DRIVE_1_2,
+    .vregEn = 0UL,
+    .ibufMode = 0UL,
+    .vtripSel = 0UL,
+    .vrefSel = 0UL,
+    .vohSel = 0UL,
+};
+#if defined (CY_USING_HAL)
+const cyhal_resource_inst_t CYBSP_UART_TX_obj =
+{
+    .type = CYHAL_RSC_GPIO,
+    .block_num = CYBSP_UART_TX_PORT_NUM,
+    .channel_num = CYBSP_UART_TX_PIN,
+};
+#endif //defined (CY_USING_HAL)
+
 /* To write into AIRCR register, 0x5FA value must be write to the VECTKEY field,
  * otherwise the processor ignores the write.
  */
@@ -132,6 +182,16 @@ void platform_init(void)
     if (clk_rc != CY_SYSCLK_SUCCESS) {
         SPMLOG_INFMSG("WARNING: Failed to configure timer1 clock\r\n");
     }
+
+    Cy_GPIO_Pin_Init(CYBSP_UART_RX_PORT, CYBSP_UART_RX_PIN, &CYBSP_UART_RX_config);
+    #if defined (CY_USING_HAL)
+    cyhal_hwmgr_reserve(&CYBSP_UART_RX_obj);
+    #endif //defined (CY_USING_HAL)
+
+    Cy_GPIO_Pin_Init(CYBSP_UART_TX_PORT, CYBSP_UART_TX_PIN, &CYBSP_UART_TX_config);
+    #if defined (CY_USING_HAL)
+    cyhal_hwmgr_reserve(&CYBSP_UART_TX_obj);
+    #endif //defined (CY_USING_HAL)
 
     Cy_Platform_Init();
 
