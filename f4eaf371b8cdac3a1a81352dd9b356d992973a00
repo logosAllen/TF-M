@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e001a8b5_a5a27b30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-06-23T02:33:20Z",
+      "side": 1,
+      "message": "I\u0027m OK with the structure change and move the build doc command to a dedicated file.\nThe only think I think we need to improve is that there seems no link in the original build instruction or getting started page to point out the user where to find the doc for building doc.\nBut as you have follow-up patch which added it as in \"next step\" section in getting-started page. So I\u0027m OK that if they can merge together.",
+      "revId": "f4eaf371b8cdac3a1a81352dd9b356d992973a00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
