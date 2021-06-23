@@ -7,6 +7,10 @@
 
 cmake_minimum_required(VERSION 3.15)
 
+# We usually don't need these messages, and they make it difficult to scan the
+# build log for error and warning messages, so we disable theme here.
+set(CMAKE_INSTALL_MESSAGE NEVER)
+
 set(TFM_VERSION 1.3.0)
 
 ############################ CONFIGURATION #####################################
