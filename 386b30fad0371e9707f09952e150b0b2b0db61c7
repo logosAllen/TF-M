@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040860bb_7d65be55",
+        "filename": "secure_fw/spm/cmsis_func/tfm_secure_irq_handlers.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-23T08:58:42Z",
+      "side": 1,
+      "message": "This part ports the core logic in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/manifestfilename.template#n52 that are for library model",
+      "revId": "386b30fad0371e9707f09952e150b0b2b0db61c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
