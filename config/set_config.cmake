@@ -14,6 +14,15 @@ if (TFM_EXTRA_CONFIG_PATH)
     include(${TFM_EXTRA_CONFIG_PATH})
 endif()
 
+# We usually don't need these messages, and they make it difficult to scan the
+# build log for error and warning messages, so we disable theme here.
+if(DEFINED BUILD_LOG_VERBOSE AND BUILD_LOG_VERBOSE EQUAL 0)
+    set(CMAKE_INSTALL_MESSAGE NEVER)
+    set(PARSE_MANIFEST_QUIET 1)
+    set(PARTITION_CONFIG_QUIET 1)
+    set(MEMORY_USAGE_QUIET 1)
+endif()
+
 # Load PSA config, setting options not already set
 if (TEST_PSA_API)
     include(config/tests/config_test_psa_api.cmake)
