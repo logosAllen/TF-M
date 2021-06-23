@@ -16,6 +16,24 @@
       "message": "A question: will it enhance the NS side real-time if let system go back to non-secure when secure is idle?\n",
       "revId": "fa1431f4689682729a90a5bc9d27882939128725",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "758b9719_9cd66703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-23T07:29:43Z",
+      "side": 1,
+      "message": "Before this patch: S interrupt is not supported so no IDLE state is there. Preemting partition thread is possible.\nAfter this patch: NS preemptiong IDLE state is possible.\n\nIt is a 0-\u003e1 thing so it can not be `enhanced`.\n\nIf you are referring to preempting executing partition thread, they are almost the same - one preempting S execution, one preempting S IDLE.\n\nDelivery the S exectuion to NS is another mechanism, which is more complicated and needs customzied API for that - we wont cover this usage at current stage.",
+      "parentUuid": "93e31840_a834a7da",
+      "revId": "fa1431f4689682729a90a5bc9d27882939128725",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
