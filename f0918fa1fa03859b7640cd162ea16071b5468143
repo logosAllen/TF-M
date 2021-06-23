@@ -142,6 +142,30 @@
       },
       "revId": "f0918fa1fa03859b7640cd162ea16071b5468143",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2125b4b7_3da5bd40",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-23T07:42:27Z",
+      "side": 1,
+      "message": "The defaul version of mcuboot is behind the lasted mcuboot version. And the lastest mcuboot version has not been integrated with TFM yet. As far as I know, the multiple image support in DIRECT XIP and RAM loading mode introduced a big chnage. Integrating the lastest mcuboot version should be done firstly.",
+      "parentUuid": "815b12c9_7e692085",
+      "range": {
+        "startLine": 23,
+        "startChar": 116,
+        "endLine": 23,
+        "endChar": 121
+      },
+      "revId": "f0918fa1fa03859b7640cd162ea16071b5468143",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
