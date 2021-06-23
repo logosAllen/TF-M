@@ -76,6 +76,7 @@ add_custom_command(OUTPUT ${OUTPUT_FILES}
                                   -m ${MANIFEST_LISTS}
                                   -f ${GENERATED_FILE_LISTS}
                                   -o ${CMAKE_BINARY_DIR}/generated
+                                  -q
     DEPENDS ${TEMPLATE_FILES} ${MANIFEST_FILES}
     DEPENDS ${MANIFEST_LISTS}
 )
@@ -88,6 +89,7 @@ execute_process(
                                   -m ${MANIFEST_LISTS}
                                   -f ${GENERATED_FILE_LISTS}
                                   -o ${CMAKE_BINARY_DIR}/generated
+                                  -q
     RESULT_VARIABLE RET
 )
 
