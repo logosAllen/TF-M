@@ -7,6 +7,15 @@
 
 cmake_minimum_required(VERSION 3.15)
 
+# We usually don't need these messages, and they make it difficult to scan the
+# build log for error and warning messages, so we disable theme here.
+if(DEFINED BUILD_LOG_VERBOSE AND BUILD_LOG_VERBOSE EQUAL 0)
+    set(CMAKE_INSTALL_MESSAGE NEVER)
+    set(PARSE_MANIFEST_QUIET 1)
+    set(PARTITION_CONFIG_QUIET 1)
+    set(MEMORY_USAGE_QUIET 1)
+endif()
+
 include(version.cmake)
 
 ############################ CONFIGURATION #####################################
