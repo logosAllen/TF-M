@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "950cbe00_b152ef70",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-24T09:00:44Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "b6c2a148_b374f258",
+      "revId": "905b08bd76f92d3a0b60f056b4eb0695531fa037",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2036d75_cc5c3d02",
         "filename": "secure_fw/spm/include/lists.h",
         "patchSetId": 6
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-21T03:25:45Z",
       "side": 1,
       "message": "Better to mention that next shall be set as NULL at initialization.",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "905b08bd76f92d3a0b60f056b4eb0695531fa037",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b3fcdc_a4bfaaba",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-24T09:00:44Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "a2036d75_cc5c3d02",
       "range": {
         "startLine": 61,
         "startChar": 19,

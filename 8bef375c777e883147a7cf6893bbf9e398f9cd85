@@ -39,6 +39,30 @@
       },
       "revId": "8bef375c777e883147a7cf6893bbf9e398f9cd85",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e726ebf_7609eb5c",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-24T09:00:44Z",
+      "side": 1,
+      "message": "Also fix the missing blank in above codes:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10147/7/secure_fw/spm/include/lists.h#21\nand so on.",
+      "parentUuid": "abe4c50f_a6039e8d",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "8bef375c777e883147a7cf6893bbf9e398f9cd85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
