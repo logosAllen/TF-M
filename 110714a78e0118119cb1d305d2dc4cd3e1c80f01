@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "240b38dd_1befbd0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2021-06-24T13:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce76dbf9_58626d20",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "953c2210_02511481",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "\u003e If I understand correctly, the parse is execute prior to the build.\n\u003e Can you pls give an example of how those generation messages corrupt the build log?\n\nHi David: I think the issue here is that there is so much info output, much of it unnecessary, that it\u0027s very hard to see the warnings from the build process. This patch makes those warnings far more visible, and likely to be spotted and hopefully addressed by new users.",
       "parentUuid": "953c2210_02511481",
+      "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a096793_fb4ec11d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2021-06-24T13:46:35Z",
+      "side": 1,
+      "message": "As kevin wrote, This is not \"corrupting\" the build log. Instead, it\u0027s lengthening the build log with information that is not helpful to what I expect the average user or porter needs. It makes it harder to find the warnings and errors, as these extra prints are in the way; that is, I have to search the log for the messages that don\u0027t start with \"Generating\"...\n\nI think this is more of an issue that it looks like at first glance; It\u0027s pretty easy to dismiss these as easy to filter out with tools such as grep. I think the real issue is that with this much build output you\u0027re unwittingly training developers to ignore the build log as it mostly contains information that is not relevant to them. After making this change, I noticed that there\u0027s actually several warnings that I had missed before, convincing me of this point.",
+      "parentUuid": "d3f83180_394e8200",
       "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
