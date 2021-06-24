@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce76dbf9_58626d20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-24T07:49:00Z",
+      "side": 1,
+      "message": "Can you please add a topic \"Tools\"?\nTools: .....",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953c2210_02511481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-24T07:49:00Z",
+      "side": 1,
+      "message": "If I understand correctly, the parse is execute prior to the build.\nCan you pls give an example of how those generation messages corrupt the build log?",
+      "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
