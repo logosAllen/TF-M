@@ -110,6 +110,23 @@
       "message": "Dear platform owners, please be aware of this change and put comments if any. Thanks.",
       "revId": "6eb7e7181d028ca1d8f59cfb19ad97cd3ea36e55",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50563d9b_5432fb0d",
+        "filename": "platform/ext/target/arm/musca_b1/sse_200/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-06-24T06:58:54Z",
+      "side": 1,
+      "message": "Let\u0027s make it as a global definition for default security priority (not hardcoded 2).\nBTW: Why it is 2? Not other value? Just curious.",
+      "revId": "6eb7e7181d028ca1d8f59cfb19ad97cd3ea36e55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
