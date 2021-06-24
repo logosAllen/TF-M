@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6126067_cd703fba",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-24T07:20:31Z",
+      "side": 1,
+      "message": "A further question: will p_ldinf be NULL?\n@mingyang @kevin",
+      "range": {
+        "startLine": 330,
+        "startChar": 47,
+        "endLine": 330,
+        "endChar": 54
+      },
+      "revId": "89f7bfd409a0d0b050027e231298ce901aab4c7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2341c36_5754483e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-24T07:20:31Z",
+      "side": 1,
+      "message": "Pls update the indentation",
+      "range": {
+        "startLine": 332,
+        "startChar": 8,
+        "endLine": 332,
+        "endChar": 12
+      },
+      "revId": "89f7bfd409a0d0b050027e231298ce901aab4c7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c80c01ef_f5a6c4c3",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
