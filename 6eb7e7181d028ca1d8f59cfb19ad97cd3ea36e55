@@ -181,6 +181,24 @@
       "parentUuid": "8402bdbe_95d44fe7",
       "revId": "6eb7e7181d028ca1d8f59cfb19ad97cd3ea36e55",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968cacc9_a6200b1f",
+        "filename": "platform/ext/target/arm/musca_b1/sse_200/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-24T09:58:13Z",
+      "side": 1,
+      "message": "A formula, the value is platform dependent.",
+      "parentUuid": "46cb0624_f9a430f9",
+      "revId": "6eb7e7181d028ca1d8f59cfb19ad97cd3ea36e55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
