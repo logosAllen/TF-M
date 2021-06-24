@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b8d505_21157cbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-24T03:33:21Z",
+      "side": 1,
+      "message": "Avoid merging const strings under Armclang\n\nArmclang default merges const strings with the same content, which causes data access violation under high isolation levels. Apply \u0027--no_merge\u0027 to the linker to suppress this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "afc0e35b08c3a7370c1fda3d1cc91243db07ded5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427526b2_e9cff789",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-24T03:33:21Z",
+      "side": 1,
+      "message": "Is it possible that add this switch under isolation level 2/3 only?",
+      "range": {
+        "startLine": 63,
+        "startChar": 7,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "afc0e35b08c3a7370c1fda3d1cc91243db07ded5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
