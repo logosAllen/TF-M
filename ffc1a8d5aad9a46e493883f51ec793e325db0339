@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2dae98_0396481c",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-06-24T14:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1d96f0_aa754a46",
+      "range": {
+        "startLine": 26,
+        "startChar": 31,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "ffc1a8d5aad9a46e493883f51ec793e325db0339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92188274_e696e8e6",
@@ -75,6 +99,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de4cdae_29c83412",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_table.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-06-24T14:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92188274_e696e8e6",
+      "revId": "ffc1a8d5aad9a46e493883f51ec793e325db0339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1887c613_b77aa35b",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-06-11T03:15:30Z",
       "side": 1,
       "message": "Since only ps_object_system.c calls this function, I\u0027d suggest to put this function back to ps_object_system.c as a static function.\nOtherwise, in theory, it may require memory access check since it is unknow who calls this function.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "ffc1a8d5aad9a46e493883f51ec793e325db0339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cd973a_a74ab47f",
+        "filename": "secure_fw/partitions/protected_storage/ps_utils.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-06-24T14:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1887c613_b77aa35b",
       "range": {
         "startLine": 32,
         "startChar": 0,
