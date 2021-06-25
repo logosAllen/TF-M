@@ -213,10 +213,9 @@ def process_partition_manifests(manifest_list_files, extra_manifests_list):
                                'loadinfo_file': load_info_file})
 
     # Automatically assign PIDs for partitions without 'pid' attribute
-    pid = 256
+    pid = max(pid_list, default = TFM_PID_BASE - 1)
     for idx in no_pid_manifest_idx:
-        while pid in pid_list:
-            pid += 1
+        pid += 1
         manifest_list[idx]['pid'] = pid
         pid_list.append(pid)
 
