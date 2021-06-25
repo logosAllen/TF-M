@@ -31,7 +31,7 @@ This document uses the following terms and abbreviations.
 ************
 Introduction
 ************
-Secure Partition is an execution environment that provides the following
+A Secure Partition is an execution environment that provides the following
 functions to Root of Trust (RoT) Services:
 
 - Access to resources, protection of its own code and data.
@@ -39,6 +39,9 @@ functions to Root of Trust (RoT) Services:
 
 Each Secure Partition is a single thread of execution and the smallest unit of
 isolation.
+
+A Secure Partition exposes a number of Secure Services to other partitions and optionally to the non-secure firmware.
+The secure services appear as function calls to the user.
 
 This document mainly describes how to add a secure partition in TF-M and
 focuses on the configuration, manifest, implement rules. The actual
@@ -63,14 +66,18 @@ The main steps to add a secure partition are as follows:
 
 Add source folder
 =================
-Add a source folder under ``<TF-M base folder>/secure_fw/partitions`` for the new
+Add a source folder for the new
 secure partition (Let's take EXAMPLE as the folder name):
 
 This folder should include those parts:
 
 - Manifest file: EXAMPLE.yaml
-- CMake configuration files
+- CMake files (CMakeLists.txt)
 - Source code files
+
+The source folder can be located "in-tree", e.g. in  ``<TF-M base folder>/secure_fw/partitions``, or "out-of-tree", i.e. completely outside the TF-M folder structure.
+When located out-of-tree, the TFM_EXTRA_MANIFEST_LIST_PATH and TFM_EXTRA_PARTITION_CMAKE_PATH should be configured to point to a dedicated manifest list file and to the directory containing the partition's CMakeLists.txt file respectively.
+The manifest list file points to the dedicated manifest file of the partition, and can potentially specify multiple new partitions if needed.
 
 Add manifest
 ============
@@ -132,7 +139,8 @@ Here is a manifest reference example for the IPC model, please refer to
 
 Secure Partition ID Distribution
 --------------------------------
-Every Secure Partition has an identifier (ID). TF-M will generate a header file
+Every Secure Partition has an identifier (PID), which is specified in the manifest list file.
+TF-M will generate a header file
 that includes definitions of the Secure Partition IDs. The header file is
 ``<TF-M base folder>/interface/include/psa_manifest/pid.h``. Each definition
 uses the ``name`` attribute in the manifest as its name and the value is
@@ -152,9 +160,9 @@ configuration`_.
 
 RoT Service ID (SID) Distribution
 ---------------------------------
-An RoT Service is identified by its RoT Service ID (SID). A SID is a 32-bit
-number that is associated with a symbolic name in the Secure Partition
-manifest. The bits [31:12] uniquely identify the vendor of the RoT Service.
+An RoT (Secure) Service is identified by its RoT Service ID (SID).
+A SID is a 32-bit number that uniquely identifies the RoT Service.
+The bits [31:12] uniquely identify the vendor of the RoT Service.
 The remaining bits [11:0] can be used at the discretion of the vendor.
 
 Here is the RoT Service ID table used in TF-M.
@@ -250,8 +258,8 @@ The ``signal`` must be the upper case of the secure function name.
 
   "secure_functions": [
     {
-      "name": "TFM_EXAMPLE_A",
-      "signal": "EXAMPLE_A_FUNC",
+      "name": "ROT_A",
+      "signal": "TFM_ROT_A_FUNC",
       "sid": "0x00000000",
       "non_secure_clients": true,
       "version": 1,
@@ -263,19 +271,21 @@ Add configuration
 The following configuration tasks are required for the newly added secure
 partition:
 
-Add CMake configure files
--------------------------
+Add CMake files
+---------------
 - CMakeLists.txt, which is the compilation configuration for this module.
 
 The current CMake configuration should also be updated, by updating
 config_default.cmake to include the definition of the newly introduced partition
 and adding the relevant subdirectoy in ``secure_fw/CMakeLists.txt``.
-Please refer to the source code of TF-M for more detail.
+Please refer to the source code of other partitions in TF-M for more detail.
 
 Update manifest list
 --------------------
 The ``<TF-M base folder>/tools/tfm_manifest_list.yaml`` is used to collect
 necessary information of secure partition.
+If building out-of-tree, a separate manifest list file must be created and provided to the build system via the TFM_EXTRA_MANIFEST_LIST_PATH config.
+The build system will then combine the new list file with the main file specified above.
 
 - ``name``: The name string of the secure partition.
 - ``short_name``: should be the same as the ``name`` in the secure partition
@@ -283,10 +293,10 @@ necessary information of secure partition.
 - ``manifest``: the relative path of the manifest file to TF-M root.
 - ``tfm_partition_ipc``: indicate if this partition is compatible with the IPC
   model.
-- ``conditional``: Optional. Configure control macro for this partition.
+- ``conditional``: Configure the macro for inclusion of this partition.
 - ``version_major``: major version the partition manifest.
 - ``version_minor``: minor version the partition manifest.
-- ``pid``: Secure Partition ID value distributed in chapter `Secure Partition
+- ``pid``: Optional. Secure Partition ID value distributed in chapter `Secure Partition
   ID Distribution`_.
 
 Reference configuration example:
@@ -304,28 +314,26 @@ Reference configuration example:
       "pid": 256
     }
 
-.. Note::
-   The manifest configuration can be placed in a different external manifest
-   list. In this case, the cmake variable TFM_EXTRA_MANIFEST_LIST_PATH should be
-   set to the path of the external manifest list.
-
 Implement the RoT services
 ==========================
 To implement RoT services, the partition needs a source file which contains the
-implementations of the services, as well as the partition entry point. The user
-can create this source file under
-``<TF-M base folder>/secure_fw/partitions/EXAMPLE/EXAMPLE.c``. The linker
+implementations of the services, as well as the partition entry point functions. The user
+can create this source file e.g. under
+``<TF-M base folder>/secure_fw/partitions/EXAMPLE/EXAMPLE.c``, or in an out-of-tree directory.
+The linker
 detects source files according to the pattern matching defined by the
 "linker_pattern" attribute in the ``tfm_manifest_list.yaml`` file.
+
+Note: It is important to do proper validity (length) checking in all services, as all arguments are provided as buffers.
 
 As an example, the RoT service with SID **ROT_A** will be implemented.
 
 Entry point function
 --------------------
-This function acts as a main() function for the partition.
+This function acts as a main() function for the partition, meaning it will be called as part of the initialization of the system.
 On incoming signals for service calls, the entry point function handles
 signals by calling the relevant service function.
-An example entry point is given
+An example entry point for the IPC model is given here:
 
 .. code-block:: c
 
@@ -467,3 +475,4 @@ Reference
 --------------
 
 *Copyright (c) 2019-2021, Arm Limited. All rights reserved.*
+*Copyright (c) 2021, Nordic Semiconductor ASA. All rights reserved.*
