@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "939ff2c5_39833623",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-25T02:22:13Z",
+      "side": 1,
+      "message": "Adding a configuration is easy, the problem is how do we know if there are any interrupts enabled? We might need to set the default config to ON.",
+      "parentUuid": "e3db06e4_aae1b56c",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "fa1431f4689682729a90a5bc9d27882939128725",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d7ffd53_6207543f",
         "filename": "secure_fw/partitions/idle_partition/idle_partition_defs.h",
         "patchSetId": 2
@@ -108,6 +132,30 @@
       "writtenOn": "2021-06-25T01:19:42Z",
       "side": 1,
       "message": "As you only got a very simple partition you can move this to the source file.",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "fa1431f4689682729a90a5bc9d27882939128725",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a6769a_1466e481",
+        "filename": "secure_fw/partitions/idle_partition/idle_partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-25T02:22:13Z",
+      "side": 1,
+      "message": "It\u0027s shared between load_info.c and the idle_partition.c.",
+      "parentUuid": "4d7ffd53_6207543f",
       "range": {
         "startLine": 8,
         "startChar": 8,
