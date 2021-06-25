@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15c3afb6_15df2a16",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-25T02:33:17Z",
+      "side": 1,
+      "message": "About #1, are you referring to that:\n#if TFM_LVL \u003d\u003d 1\n    /* Nothing to do for isolation level 1 */\n    return;\nis not necessary? Well, it is not. Don\u0027t know why I wrote like this.\nAbout #2, it\u0027s a good suggestion, but it is not what this patch originally was about - I only wanted to move the codes an API for interrupt handling to use. But...let me do that anyway.",
+      "parentUuid": "4f033aee_00bb6a4f",
+      "revId": "8bc648c34c14c925f0cf0bb605185d2e779dc171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f93b19c_04633ad0",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-24T10:15:37Z",
       "side": 1,
       "message": "what about tfm_*load*/*config*_isolation_boundary?",
+      "range": {
+        "startLine": 354,
+        "startChar": 9,
+        "endLine": 354,
+        "endChar": 15
+      },
+      "revId": "8bc648c34c14c925f0cf0bb605185d2e779dc171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19950087_24756365",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-25T02:33:17Z",
+      "side": 1,
+      "message": "I prefer \"set_up\", it\u0027s used in HAL API as well:\nset_up_partition_boundary\nset_up_isolation_boundary\nset_up_partition_isolation_boundary\n?",
+      "parentUuid": "6f93b19c_04633ad0",
       "range": {
         "startLine": 354,
         "startChar": 9,
