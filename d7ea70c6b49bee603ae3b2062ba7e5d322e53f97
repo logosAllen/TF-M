@@ -33,6 +33,23 @@
       "message": "Staging CI pass: https://ci.staging.trustedfirmware.org/blue/organizations/jenkins/tf-m-with-test-repo/detail/tf-m-with-test-repo/123/",
       "revId": "d7ea70c6b49bee603ae3b2062ba7e5d322e53f97",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b98053_ecaffbe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-25T08:17:18Z",
+      "side": 1,
+      "message": "Profile Small regression test pass with Armclang and Debug build on AN521",
+      "revId": "d7ea70c6b49bee603ae3b2062ba7e5d322e53f97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
