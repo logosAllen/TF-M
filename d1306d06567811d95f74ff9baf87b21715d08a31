@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056cdf74_9819cacb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-25T07:47:51Z",
+      "side": 1,
+      "message": "Add this config since Mbed TLS configuration shall not be included in tf-m-tests.\nTherefore a dedicated Crypto config shall be added to control the test case (as showed in https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10450).",
+      "revId": "d1306d06567811d95f74ff9baf87b21715d08a31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
