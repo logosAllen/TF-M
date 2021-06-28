@@ -135,6 +135,24 @@
       "parentUuid": "ca4f43d9_f5336efd",
       "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6667a2b5_5ac617f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-28T07:40:33Z",
+      "side": 1,
+      "message": "Hi Jimmy, if a short log is required, can you try to remove the VERBOSE\u003d1 from the build command? The output will be quite clean then.\n\nActually, I\u0027m a bit confused. I guess that your point is the build output is too long. Do I misunderstand? Imoo, the manifest generating messages are very few compared to actual make build output. If the build output is too long, perhaps removing VERBOSE\u003d1 can help.\n\nThe \"warnings\" listed are not all warnings actually. Most of them are highlights. For example, MBEDTLS_TEST_NULL_ENTROPY warnings tell developers that entropy source is not implemented.\nThe last one does be an issue and we have been working on it. Please let us know if you find any new build warning or issue.",
+      "parentUuid": "34855afe_3abb7847",
+      "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
