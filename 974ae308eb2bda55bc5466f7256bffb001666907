@@ -16,6 +16,29 @@
       "message": "I guess this answers my question on the other review :-)",
       "revId": "974ae308eb2bda55bc5466f7256bffb001666907",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7775b69_42d4a3ce",
+        "filename": "platform/ext/target/cypress/psoc64/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-06-28T20:23:27Z",
+      "side": 1,
+      "message": "Add Cypress/Infineon copyright?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 1
+      },
+      "revId": "974ae308eb2bda55bc5466f7256bffb001666907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
