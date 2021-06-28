@@ -132,7 +132,12 @@
 #define NS_CODE_LIMIT   (NS_CODE_START + NS_CODE_SIZE - 1)
 
 #define NS_DATA_START   (NS_RAM_ALIAS(S_DATA_SIZE))
-#define NS_DATA_SIZE    (TOTAL_RAM_SIZE - S_DATA_SIZE)
+#ifdef PSA_API_TEST_IPC
+    /* Last SRAM region must be kept secure for PSA FF tests */
+    #define NS_DATA_SIZE    (TOTAL_RAM_SIZE - S_DATA_SIZE - SPU_SRAM_REGION_SIZE)
+#else
+    #define NS_DATA_SIZE    (TOTAL_RAM_SIZE - S_DATA_SIZE)
+#endif
 #define NS_DATA_LIMIT   (NS_DATA_START + NS_DATA_SIZE - 1)
 
 /* NS partition information is used for SPU configuration */
@@ -166,9 +171,33 @@
 #define BOOT_TFM_SHARED_DATA_LIMIT (BOOT_TFM_SHARED_DATA_BASE + \
                                     BOOT_TFM_SHARED_DATA_SIZE - 1)
 
-/* Region used by psa-arch-tests to keep state */
+/* Regions used by psa-arch-tests to keep state */
 #define PSA_TEST_SCRATCH_AREA_SIZE (0x400)
+
+#ifdef PSA_API_TEST_IPC
+/* Firmware Framework test suites */
+#define FF_TEST_PARTITION_SIZE 0x100
+#define PSA_TEST_SCRATCH_AREA_BASE (NS_DATA_LIMIT + 1 - \
+                                    PSA_TEST_SCRATCH_AREA_SIZE - \
+                                    FF_TEST_PARTITION_SIZE)
+
+#define FF_TEST_NVMEM_REGION_SIZE PSA_TEST_SCRATCH_AREA_SIZE
+#define FF_TEST_NVMEM_REGION_START PSA_TEST_SCRATCH_AREA_BASE
+#define FF_TEST_NVMEM_REGION_END FF_TEST_NVMEM_REGION_START + FF_TEST_NVMEM_REGION_SIZE
+
+#define FF_TEST_MMIO_REGION_START             FF_TEST_NVMEM_REGION_END
+#define FF_TEST_MMIO_REGION_END              (FF_TEST_MMIO_REGION_START + \
+                                              FF_TEST_PARTITION_SIZE)
+#define FF_TEST_SERVER_PARTITION_MMIO_START   FF_TEST_MMIO_REGION_END
+#define FF_TEST_SERVER_PARTITION_MMIO_END    (FF_TEST_SERVER_PARTITION_MMIO_START + \
+                                              FF_TEST_PARTITION_SIZE)
+#define FF_TEST_DRIVER_PARTITION_MMIO_START   FF_TEST_SERVER_PARTITION_MMIO_END
+#define FF_TEST_DRIVER_PARTITION_MMIO_END    (FF_TEST_DRIVER_PARTITION_MMIO_START + \
+                                              FF_TEST_PARTITION_SIZE)
+#else
+/* Development APIs test suites */
 #define PSA_TEST_SCRATCH_AREA_BASE (NS_DATA_LIMIT + 1 - \
                                     PSA_TEST_SCRATCH_AREA_SIZE)
+#endif /* PSA_API_TEST_IPC */
 
 #endif /* __REGION_DEFS_H__ */

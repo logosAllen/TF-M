@@ -23,14 +23,22 @@
 #include <helpers/nrfx_reset_reason.h>
 #include <nrf_board.h>
 #include <region_defs.h>
+
+#ifdef PSA_API_TEST_NS
 #include <tfm_platform_api.h>
 #include <log/tfm_log.h>
+#endif
 
 #define TIMER_RELOAD_VALUE (1*1000*1000)
 #define USERLED_MASK       (1UL)
 
 
 static bool initialized = false;
+
+void pal_timer_init_ns(uint32_t ticks);
+void pal_timer_start_ns(void);
+void pal_timer_stop_ns(void);
+uint32_t pal_nvmem_get_addr(void);
 
 static void gpio_init(void)
 {
@@ -139,7 +147,7 @@ void pal_timer_stop_ns(void)
     timer_stop(NRF_TIMER1);
 }
 
-#if !defined(TFM_ENABLE_SLIH_TEST)
+#if !defined(TFM_ENABLE_SLIH_TEST) && defined(PSA_API_TEST_NS)
 /* Watchdog timeout handler. */
 void TIMER1_Handler(void)
 {
