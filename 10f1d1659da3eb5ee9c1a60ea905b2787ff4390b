@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0372b223_15e9561d",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000203
+      },
+      "writtenOn": "2021-06-28T21:11:26Z",
+      "side": 1,
+      "message": "I think I got these patches in the right order? This is added by the p64_utils patch.",
+      "parentUuid": "706eab2e_70897389",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "10f1d1659da3eb5ee9c1a60ea905b2787ff4390b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1dd977e_dde47937",
         "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2021-06-28T20:03:27Z",
       "side": 1,
       "message": "Probably makes sense to have the function definition here rather than a separate declaration.",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "10f1d1659da3eb5ee9c1a60ea905b2787ff4390b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b8792b_6bf2ce56",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000203
+      },
+      "writtenOn": "2021-06-28T21:11:26Z",
+      "side": 1,
+      "message": "ok. Will do.",
+      "parentUuid": "f1dd977e_dde47937",
       "range": {
         "startLine": 38,
         "startChar": 27,
