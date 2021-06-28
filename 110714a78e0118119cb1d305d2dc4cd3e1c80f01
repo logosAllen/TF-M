@@ -153,6 +153,24 @@
       "parentUuid": "34855afe_3abb7847",
       "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4bf496_14418317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2021-06-28T14:12:50Z",
+      "side": 1,
+      "message": "\u003e can you try to remove the VERBOSE\u003d1 from the build command\n\nI don\u0027t use VERBOSE\u003d1, so I\u0027m only commenting on the VERBOSE\u003d\u003cdefault\u003e, presumably VERBOSE\u003d0, build logs.\n\n\u003e The output will be quite clean then\n\nThe output, at least with ninja, is still quite cluttered with Generating and Installing messages.\n\n\u003e I guess that your point is the build output is too long.\n\nThat\u0027s the idea.\n\n\u003e the manifest generating messages are very few compared to actual make build output. \n\nI use ninja, there\u0027s almost no output from it. Like I said, that linked jenkins job looks very different from my builds. my actual build output is exactly as I had posted before. The generating messages are 2-3x more verbose than that, In my experience.\n\n\u003e The \"warnings\" listed are not all warnings actually. Most of them are highlights.\n\nI don\u0027t know what you mean by this, but I also don\u0027t see that it\u0027s relevant. The MbedTLS stuff is warnings.\n\n\u003e  Please let us know if you find any new build warning or issue.\n\nHappy to. I\u0027m also happy to fix them and submbit the changes that correct them.\n\n\n--------\n\nHonestly, I don\u0027t understand what\u0027s contentious about this change. I don\u0027t see that there\u0027s much information provided by these messages and I included a method for turning them back on.\n\nIt seems to me this would be less contentious if the new quiet flag was included when VERBOSE\u003d0. Does this sound like a reasonable compromise to you?",
+      "parentUuid": "6667a2b5_5ac617f5",
+      "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
