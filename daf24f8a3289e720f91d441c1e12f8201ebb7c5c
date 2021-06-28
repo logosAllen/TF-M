@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4737a82_8a38b249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Thanks David!",
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d005c9_9713362f",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-06-28T06:41:17Z",
       "side": 1,
       "message": "Is it a bit over-simplified? Can I suggest to remove this?\nAll the details and definitions can be found in FF-M spec.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be60e3ea_6edf0b02",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "I wanted to clarify that the \"secure services\" refers to the function API. It might be hard to clarify this without causing confusion, so I can leave it out.",
+      "parentUuid": "06d005c9_9713362f",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -41,6 +82,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bea54e2_9f5cde98",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ffc0097_c59b7c42",
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c76d87e7_95e413ae",
@@ -54,6 +113,30 @@
       "writtenOn": "2021-06-28T06:41:17Z",
       "side": 1,
       "message": "If it is \"in-tree\", then it must be placed in ``\u003cTF-M base folder\u003e/secure_fw/partitions``. So \"e.g\" can be optional.",
+      "range": {
+        "startLine": 78,
+        "startChar": 44,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36e319f_27bd3065",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c76d87e7_95e413ae",
       "range": {
         "startLine": 78,
         "startChar": 44,
@@ -110,6 +193,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6da6a3e_8200262e",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f98d3b5_d69c5a17",
+      "range": {
+        "startLine": 79,
+        "startChar": 63,
+        "endLine": 79,
+        "endChar": 94
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "468133a9_91eb032d",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cfb7edd9_c3052915",
+      "range": {
+        "startLine": 79,
+        "startChar": 30,
+        "endLine": 79,
+        "endChar": 58
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ccd87b_74d558b1",
@@ -123,6 +254,30 @@
       "writtenOn": "2021-06-28T06:41:17Z",
       "side": 1,
       "message": "RoT Service is the term from FF-M spec. Better to align with FF-M spec.",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 23
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34872160_c3b5c424",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "I wanted to clarify that a RoT Service is the same as a secure service (if this is not correct, all the more reason to clarify). Maybe we can instead mention \"RoT Service\" when explaining secure services above?",
+      "parentUuid": "97ccd87b_74d558b1",
       "range": {
         "startLine": 163,
         "startChar": 3,
@@ -158,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7100e8a8_82f6b6bb",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "ROT_A is used in the other examples, as well as the explanatory text, so should be aligned IMO. Please advise.",
+      "parentUuid": "3567c126_25a09c8f",
+      "range": {
+        "startLine": 261,
+        "startChar": 15,
+        "endLine": 261,
+        "endChar": 18
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "584c3ec5_e503c4c8",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -169,6 +348,30 @@
       "writtenOn": "2021-06-28T06:41:17Z",
       "side": 1,
       "message": "existing ?",
+      "range": {
+        "startLine": 281,
+        "startChar": 35,
+        "endLine": 281,
+        "endChar": 41
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7befc6d_6a12aa54",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "584c3ec5_e503c4c8",
       "range": {
         "startLine": 281,
         "startChar": 35,
@@ -196,6 +399,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096734f5_b2ac4137",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48f25383_84968ee8",
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a963ac6_13dd9b01",
@@ -209,6 +430,30 @@
       "writtenOn": "2021-06-28T06:41:17Z",
       "side": 1,
       "message": "diito",
+      "range": {
+        "startLine": 287,
+        "startChar": 112,
+        "endLine": 287,
+        "endChar": 140
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d16f4b_b3e6ee72",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a963ac6_13dd9b01",
       "range": {
         "startLine": 287,
         "startChar": 112,
@@ -238,6 +483,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95725376_cd47ea70",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "I tried to remove it, and got a build error. If that\u0027s a bug, I can instead report it and leave this line with the \"Optional\".",
+      "parentUuid": "6f6248e4_e20a5344",
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "598d713b_ffcc4edf",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -249,6 +512,30 @@
       "writtenOn": "2021-06-28T06:41:17Z",
       "side": 1,
       "message": "function. Only one entry point for each partition.",
+      "range": {
+        "startLine": 320,
+        "startChar": 70,
+        "endLine": 320,
+        "endChar": 79
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094fbfab_b7e9ec17",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "598d713b_ffcc4edf",
       "range": {
         "startLine": 320,
         "startChar": 70,
@@ -307,6 +594,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e425019_b1ed18c2",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "I\u0027m referring to checking that the length of an argument buffer is as expected. You cannot assume that a 4 byte argument is 4 bytes, since an attacker could pass a differently sized argument. So each argument must still be length checked in the implementation.\n\nThe text is not quite clear on this. How about:\n\n\"It is important to check that all argument buffers have a valid length. E.g. you must check that an uint32_t argument is 4 bytes long.\"",
+      "parentUuid": "e5da8c8a_6944073c",
+      "range": {
+        "startLine": 327,
+        "startChar": 6,
+        "endLine": 327,
+        "endChar": 119
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42734e5_b809135d",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5724b5a_01cdafbc",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 6
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95591794_50a20ce3",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -318,6 +653,30 @@
       "writtenOn": "2021-06-28T06:41:17Z",
       "side": 1,
       "message": "As shown in the example below, initialization is optional or just a step in the main(). Besides, the initialization step only works in IPC Model. It is the initialization of this partition, not the *system*.\nPerhaps it can be rephrased that \"main() can also include initialization of the partition in *IPC Model*. \"",
+      "range": {
+        "startLine": 333,
+        "startChar": 59,
+        "endLine": 333,
+        "endChar": 128
+      },
+      "revId": "daf24f8a3289e720f91d441c1e12f8201ebb7c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb9a085_d1877283",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-06-28T07:04:05Z",
+      "side": 1,
+      "message": "I wanted to explain when the user can expect this function to be called by the SPM, i.e. the function is called while the system is being initialized (AFAICT).",
+      "parentUuid": "95591794_50a20ce3",
       "range": {
         "startLine": 333,
         "startChar": 59,
