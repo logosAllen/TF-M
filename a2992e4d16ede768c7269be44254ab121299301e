@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d01c27_55cefa8f",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-29T09:25:30Z",
+      "side": 1,
+      "message": "Can (uint32_t)\u0026REGION_NAME(Image$$, ARM_LIB_STACK_MSP, $$ZI$$Limit) - (uint32_t)msp be wrapped with ()?",
+      "range": {
+        "startLine": 172,
+        "startChar": 12,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "a2992e4d16ede768c7269be44254ab121299301e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
