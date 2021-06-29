@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e86bde50_9fbbbd0d",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-29T07:28:50Z",
+      "side": 1,
+      "message": "It is a bit similar to the idle case in dual-core.\nThe idle thread is set as privileged since it is a core-level sleep. It may requires privileged mode to configure some core registers to let the core enter low power mode.\n\nI\u0027m not sure if single Armv8-M has the same requirement. If WFI works fine without any other platform specific ops, probably it is more safe to grant this thread with the lowest permission, even though I do not see any vulnerability.",
+      "parentUuid": "c2681d87_650d8954",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "286482e9_c4c500b2",
         "filename": "secure_fw/partitions/ns_proxy_partition/load_info_ns_proxy.c",
         "patchSetId": 1
