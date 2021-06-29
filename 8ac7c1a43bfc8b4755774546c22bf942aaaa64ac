@@ -16,6 +16,24 @@
       "message": "As a simple and customized partition, you can do one of these things:\n\n- Put everything in one .c, as you dont need manifest.\n- Or you need to create 2 or 3 .c files, one .c for thread body (does not need to care about stack size things), the other 1 or 2 files for manifests (One can be enough).\n\nNow you combined stack declarations with thread body, and leave load into in a standalone .c...",
       "revId": "8ac7c1a43bfc8b4755774546c22bf942aaaa64ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77043bf_82bf750b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-29T05:46:40Z",
+      "side": 1,
+      "message": "OK, a single file then.",
+      "parentUuid": "20f29a0e_a5575517",
+      "revId": "8ac7c1a43bfc8b4755774546c22bf942aaaa64ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
