@@ -34,6 +34,24 @@
       "parentUuid": "bd2b67dc_ae201c00",
       "revId": "0160f687baffe6e658f9b5d77ef032a0b5763ab1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf14dda_b4eef1b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-29T12:39:34Z",
+      "side": 1,
+      "message": "Just wanted to add to clarify: they are needed when services are called from NS callers as the NS domain is unprivileged.",
+      "parentUuid": "85996de5_a392d6dd",
+      "revId": "0160f687baffe6e658f9b5d77ef032a0b5763ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
