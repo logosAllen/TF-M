@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b600c13f_63bd2d0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-29T09:38:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4772c1f5_d88d248b",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "212b885b53358986e66a7defa98d1e889a23a815",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8445e03f_4452de31",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -124,6 +148,30 @@
       "writtenOn": "2021-06-29T09:32:35Z",
       "side": 1,
       "message": "How about setting two APIs:\ntfm_change_priviledge(): change the privilidge in lvl2, lvl3, and merge the codes with original \"tfm_spm_partition_change_privilege\".\n\ntfm_set_assets_isolation_boundary(): set data/mmio isolation boundary.\n\nUse them like this:\n```\nvoid tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)\n{\n    ....\n    tfm_change_priviledge();\n    tfm_set_assets_isolation_boundary();\n    ....\n}\n```",
+      "range": {
+        "startLine": 832,
+        "startChar": 8,
+        "endLine": 832,
+        "endChar": 37
+      },
+      "revId": "212b885b53358986e66a7defa98d1e889a23a815",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a043b62_98f43689",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-29T09:38:36Z",
+      "side": 1,
+      "message": "Change privileged mode can be considered as part of the set_up_boundary.\nBesides if use two APIs, here needs two APIs too:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/9988/4/secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c#178",
+      "parentUuid": "e08315d5_62a73e32",
       "range": {
         "startLine": 832,
         "startChar": 8,
