@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7aa24d52_3a7d8881",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-06-29T02:27:14Z",
+      "side": 1,
+      "message": "The TFM_INTERACTIVE_TEST is a part of TEST_NS_CORE and test_service of tfm_core, and TFM_PERIPH_ACCESS_TEST either. So these flags can be moved to test repo if necessary.",
+      "parentUuid": "a1a19c71_6b081700",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 26
+      },
+      "revId": "6a6fe44a8cc41fc83f57c290387390aab7f3f13f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83a7a7ad_1ef82ffd",
         "filename": "config/set_config.cmake",
         "patchSetId": 11
