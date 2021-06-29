@@ -204,6 +204,30 @@
       },
       "revId": "bb8a59940567564044a88c03193f06b5d2c29f6e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bdec17_8f3123a9",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-29T08:27:05Z",
+      "side": 1,
+      "message": "I see. My concern is the current dummy implementation can be quite confusing with default value.\nIf no IRQ is enabled, I\u0027d suggest to make the platform specific API implementation as empty one.",
+      "parentUuid": "eee39a6f_4e9cd673",
+      "range": {
+        "startLine": 216,
+        "startChar": 20,
+        "endLine": 216,
+        "endChar": 55
+      },
+      "revId": "bb8a59940567564044a88c03193f06b5d2c29f6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
