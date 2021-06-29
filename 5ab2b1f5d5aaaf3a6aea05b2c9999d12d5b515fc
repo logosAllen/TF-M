@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635aea64_bfa89f90",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-29T10:18:06Z",
+      "side": 1,
+      "message": "Moved up so that partitions/idle_partition could add_sources to tfm_spm",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "5ab2b1f5d5aaaf3a6aea05b2c9999d12d5b515fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8ffe34_680c3558",
+        "filename": "secure_fw/partitions/idle_partition/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-29T10:18:06Z",
+      "side": 1,
+      "message": "This is to put the idle_thread symbol to ER_TFM_CODE section as that is a PRoT function.\nAdding a tfm_prot_rot_partition_idle library didn\u0027t work because there was not a dedicated section for this Partition (for isolation L3) - it has no manifest.\nPutting it into tfm_spm is a workaround, it\u0027s prot anyway.\nAdding manifest for this idle Partition didn\u0027t work either because it has no services or IRQs but the FF-M and manifest tool require at least there is one service or IRQ in one Partition.",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "5ab2b1f5d5aaaf3a6aea05b2c9999d12d5b515fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
