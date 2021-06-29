@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa70d12a_f749b2a3",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-29T08:15:32Z",
+      "side": 1,
+      "message": "They might have a pre-defined map of irq_line and priorities.\nOr if they have very limited IRQs for SPE, then they could:\nif irq_line \u003d\u003d TIMER0_IRQ\n   set_priority for timer0\nelse if irq_line \u003d\u003d ...\n\nAnyway, it\u0027s totally up to platforms, they are given the most flexibilities.",
+      "parentUuid": "4fd38cc0_6e193684",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "bb8a59940567564044a88c03193f06b5d2c29f6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "089bbc8e_91c52b3d",
         "filename": "platform/include/tfm_spm_hal.h",
         "patchSetId": 6
@@ -148,6 +172,30 @@
       "writtenOn": "2021-06-29T07:51:13Z",
       "side": 1,
       "message": "Imoo, if the priority argument is removed, this function shall be named as set *default*_priority.\nAlternatively, the priority can be still kept and the SPM common routine passes the default value into this function. This alternative can get rid of those changes to platform files.\n\nI cannot tell any difference between this patch and the alternative.",
+      "range": {
+        "startLine": 216,
+        "startChar": 20,
+        "endLine": 216,
+        "endChar": 55
+      },
+      "revId": "bb8a59940567564044a88c03193f06b5d2c29f6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee39a6f_4e9cd673",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-29T08:15:32Z",
+      "side": 1,
+      "message": "It should not be named as *default*_xxx because the priority can be set to any proper value. Defaul value is just the current implementation.\nPassing the default value is meaningless.\nFirst SPM does not need to know the priority value\nAnd the passed default value might not be used at all.\nFinally the default value (I mean the real value, not the definition in this patch) is platform specific.",
+      "parentUuid": "089bbc8e_91c52b3d",
       "range": {
         "startLine": 216,
         "startChar": 20,
