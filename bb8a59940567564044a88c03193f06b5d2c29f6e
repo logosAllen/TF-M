@@ -133,6 +133,29 @@
       },
       "revId": "bb8a59940567564044a88c03193f06b5d2c29f6e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089bbc8e_91c52b3d",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-29T07:51:13Z",
+      "side": 1,
+      "message": "Imoo, if the priority argument is removed, this function shall be named as set *default*_priority.\nAlternatively, the priority can be still kept and the SPM common routine passes the default value into this function. This alternative can get rid of those changes to platform files.\n\nI cannot tell any difference between this patch and the alternative.",
+      "range": {
+        "startLine": 216,
+        "startChar": 20,
+        "endLine": 216,
+        "endChar": 55
+      },
+      "revId": "bb8a59940567564044a88c03193f06b5d2c29f6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
