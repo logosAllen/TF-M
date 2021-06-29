@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4eedae_5f620ef6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-29T13:09:33Z",
+      "side": 1,
+      "message": "Not all SVC cases in \"SVC_Handler_IPC()\" are PSA APIs?\nAll of them are blocked.",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "b994d81f9cb5f76875b4205283ece465e47b9621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
