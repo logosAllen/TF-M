@@ -22,6 +22,30 @@
       },
       "revId": "2b60a9f26cbdd80d7af33b925e2f85ce1636038a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7c4f0a_2e7bd168",
+        "filename": "docs/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-06-29T02:30:35Z",
+      "side": 1,
+      "message": "Yeah, there are some build warnings and errors in pdf generations. I suggest first turn warnings into error attribute in html generation.",
+      "parentUuid": "385a2087_224d3ccd",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "2b60a9f26cbdd80d7af33b925e2f85ce1636038a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
