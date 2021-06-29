@@ -293,6 +293,30 @@
       },
       "revId": "bb8a59940567564044a88c03193f06b5d2c29f6e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb6c395_afad10db",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-29T09:10:44Z",
+      "side": 1,
+      "message": "OK, I see you point.\nActually tests need this API, we can do this:\nIn the definition of this API, we put the current implementation as test only:\n#if ENABLED_SLIH_TEST OR FLIH_TEST\n    NVIC_SetPriority(irq_line, DEFAULT_IRQ_PRIORITY);\n#endif\n\nAnd what comment are you talking about?",
+      "parentUuid": "99e4fe22_b35a65dc",
+      "range": {
+        "startLine": 216,
+        "startChar": 20,
+        "endLine": 216,
+        "endChar": 55
+      },
+      "revId": "bb8a59940567564044a88c03193f06b5d2c29f6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
