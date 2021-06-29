@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc5b1e98_460a2190",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-29T09:18:18Z",
+      "side": 1,
+      "message": "I\u0027m not very sure about the first part of the comment, at least I didn\u0027t see anything on the wfi instruction itself.\nOn the second part, I also prefered to make it as a ARoT. But there are some implementation difficulties, yes there are several, not only one. Some of them are tricky. I really don\u0027t want to explain the details here , but trust me, this is the last thing I wanted to do - make it a PRoT to workaround those tricky issues.",
+      "parentUuid": "e86bde50_9fbbbd0d",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "2f95552ee0dcf41cc4fa24150ba10a4a108e3301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "286482e9_c4c500b2",
         "filename": "secure_fw/partitions/ns_proxy_partition/load_info_ns_proxy.c",
         "patchSetId": 1
