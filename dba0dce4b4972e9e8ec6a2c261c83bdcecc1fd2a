@@ -16,6 +16,29 @@
       "message": "Verified with this feature enabled in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10139/12.",
       "revId": "dba0dce4b4972e9e8ec6a2c261c83bdcecc1fd2a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4a8d2c_88d69ad1",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-29T10:38:28Z",
+      "side": 1,
+      "message": "The shared memory should be read at the init of the partition.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "dba0dce4b4972e9e8ec6a2c261c83bdcecc1fd2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
