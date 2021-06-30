@@ -93,6 +93,30 @@
       },
       "revId": "29e0737e61970ded6c9725d7aa289d72c0fd9984",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe37703_5be85af5",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-30T08:59:36Z",
+      "side": 1,
+      "message": "Please keep #if as few as possible.\nIt is more common to implement two tfm_set_up_isolation_boundary() for LVL \u003d 1 and LVL !\u003d1.\nCallers doesn\u0027t need to know the differences.",
+      "parentUuid": "306d36e5_ececacf2",
+      "range": {
+        "startLine": 781,
+        "startChar": 5,
+        "endLine": 781,
+        "endChar": 34
+      },
+      "revId": "29e0737e61970ded6c9725d7aa289d72c0fd9984",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
