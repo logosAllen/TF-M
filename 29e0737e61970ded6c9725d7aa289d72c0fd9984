@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472acd0e_7168129b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T08:15:51Z",
+      "side": 1,
+      "message": "Fixes unused warning for L1",
+      "range": {
+        "startLine": 739,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 16
+      },
+      "revId": "29e0737e61970ded6c9725d7aa289d72c0fd9984",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
