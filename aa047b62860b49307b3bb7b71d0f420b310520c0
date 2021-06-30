@@ -16,6 +16,23 @@
       "message": "Verified on Staging, warnings could be treated as errors as expected. \nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-docs/995/",
       "revId": "aa047b62860b49307b3bb7b71d0f420b310520c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea7634d_634e289f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-30T09:57:49Z",
+      "side": 1,
+      "message": "May I know if this requires sphinx to be upgraded to 2.0.1?",
+      "revId": "aa047b62860b49307b3bb7b71d0f420b310520c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
