@@ -70,6 +70,24 @@
       "parentUuid": "f87fbe33_2af1da85",
       "revId": "e7a0c83161be817296f7065f7c19c80d3e9fe5f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad28fdcd_84b0ab2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-30T11:02:24Z",
+      "side": 1,
+      "message": "Hi David, I am going to revert the patch that caused the issue as there seems to be failure in the nightly regression that need to be understood better. Unfortunately those cases are not covered by the CI and I could not reproduce them locally in my setup, apologies for the confusion. I will close this patch and incorporate it again in the original patch when it\u0027s ready to be merged.",
+      "parentUuid": "356263e4_f56b9481",
+      "revId": "e7a0c83161be817296f7065f7c19c80d3e9fe5f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
