@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ff6468_9e34dffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-30T08:26:54Z",
+      "side": 1,
+      "message": "I agree the driver can be shared. The problem is, the device structure (CMSDK_TIMER0_DEV_S) exists in platform_s. So even if a partition accesses driver via sprt, it may crash if it doesn\u0027t own permission to access CMSDK_TIMER0_DEV_S in platform_s. The permission required to access CMSDK_TIMER0_DEV_S can be not explicitly showed.\n\nIdeally, it is more reasonable to assign a dedicated partition to manage the timer resource. Imoo, a more straightforward alternative is to make the test partitions as PSA RoT thus they can directly access plat_test.",
+      "parentUuid": "756ada26_8356238e",
+      "revId": "c1d8feb34eb5e57e4ec28b7f7059aea7dd5ced70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09942c12_5635f957",
@@ -96,6 +114,30 @@
       "side": 1,
       "message": "- Does it mean only one of SLIH test and FLIH test can be enabled?\nYes, because they share the same timer for testing.\nA check is added by the next patch:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10449/3/config/check_config.cmake#87",
       "parentUuid": "36be4128_ef405c28",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "c1d8feb34eb5e57e4ec28b7f7059aea7dd5ced70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421075f9_69293938",
+        "filename": "platform/include/tfm_plat_test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-30T08:26:54Z",
+      "side": 1,
+      "message": "Probably the check shall be moved into the current one.",
+      "parentUuid": "2381d1ca_49b4941c",
       "range": {
         "startLine": 66,
         "startChar": 7,
