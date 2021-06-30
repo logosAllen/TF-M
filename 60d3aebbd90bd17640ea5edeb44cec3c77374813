@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccc25ccc_98472a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-06-30T09:37:28Z",
+      "side": 1,
+      "message": "Need a concern from platform owners regarding the changes if we want to keep it. Selective enablement (via Cmake list) is another confusion.",
+      "parentUuid": "edc833bf_271d86c3",
+      "revId": "60d3aebbd90bd17640ea5edeb44cec3c77374813",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74cbabf0_6beede8f",
         "filename": "platform/ext/target/arm/mps2/an519/retarget/platform_retarget_dev.c",
         "patchSetId": 3
