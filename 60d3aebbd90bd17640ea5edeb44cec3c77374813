@@ -22,6 +22,30 @@
       },
       "revId": "60d3aebbd90bd17640ea5edeb44cec3c77374813",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7561770f_2f49d5f1",
+        "filename": "platform/ext/target/arm/mps2/an519/retarget/platform_retarget_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T07:53:02Z",
+      "side": 1,
+      "message": "Yes, it was originally there.\nBut actually with the previous patch.\nSLIH test can be enabled on AN521 and AN519.\nI\u0027ll remove the invalid_check.",
+      "parentUuid": "74cbabf0_6beede8f",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 71
+      },
+      "revId": "60d3aebbd90bd17640ea5edeb44cec3c77374813",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
