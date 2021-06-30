@@ -46,6 +46,30 @@
       },
       "revId": "d1b5c7307ad313cfe41590eecffe2b9852f5bd55",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932c20e9_ca248101",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-06-30T12:15:10Z",
+      "side": 0,
+      "message": "All option are documented here, because otherwise they aren\u0027t documented anywhere. This means the file will keep growing, this isn\u0027t a problem.",
+      "parentUuid": "2070b63b_466605f7",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 8
+      },
+      "revId": "d1b5c7307ad313cfe41590eecffe2b9852f5bd55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
