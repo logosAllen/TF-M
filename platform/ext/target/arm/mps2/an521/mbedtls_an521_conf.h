@@ -25,6 +25,11 @@ extern "C" {
 #define MBEDTLS_PLATFORM_NV_SEED_WRITE_MACRO tfm_plat_crypto_nv_seed_write
 #endif
 
+/* Enable PEM support */
+#define MBEDTLS_BASE64_C
+#define MBEDTLS_PEM_PARSE_C
+#define MBEDTLS_PEM_WRITE_C
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */
