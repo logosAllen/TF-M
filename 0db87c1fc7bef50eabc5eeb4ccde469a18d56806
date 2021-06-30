@@ -33,6 +33,23 @@
       "message": "This patch needs its dependency https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10390 to be merged first.\nThat dependency patch can be merged independently, it does not depends on this one.",
       "revId": "0db87c1fc7bef50eabc5eeb4ccde469a18d56806",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc897ae_5b19a544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-30T16:08:34Z",
+      "side": 1,
+      "message": "Not sure if it would affect perpatch CI, put one +2 here and ask other people to merge if there is no problem.",
+      "revId": "0db87c1fc7bef50eabc5eeb4ccde469a18d56806",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
