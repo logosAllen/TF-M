@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74cbabf0_6beede8f",
+        "filename": "platform/ext/target/arm/mps2/an519/retarget/platform_retarget_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-06-30T07:49:24Z",
+      "side": 1,
+      "message": "The SLIH works on isolation level 1, the TFM_LINK_SET_XX_IN_PARTITION_SECTION(\"TFM_SP_SLIH_TEST\", \"APP-ROT\") seems not needed.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 71
+      },
+      "revId": "60d3aebbd90bd17640ea5edeb44cec3c77374813",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
