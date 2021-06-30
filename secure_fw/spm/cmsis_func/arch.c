@@ -59,10 +59,10 @@ void tfm_disable_irq(psa_signal_t irq_signal)
 __attribute__((naked))
 void tfm_sfn_completion(enum tfm_status_e res, uint32_t exc_return, uintptr_t msp)
 {
-    __ASM volatile("MSR msp, %0\n"
-                   "SVC %1\n"
+    __ASM volatile("MSR msp, r2\n"
+                   "SVC %0\n"
                    "BX LR\n"
-                   : : "r" (msp), "I" (TFM_SVC_SFN_COMPLETION) : );
+                   : : "I" (TFM_SVC_SFN_COMPLETION) : );
 }
 
 __attribute__((naked))
