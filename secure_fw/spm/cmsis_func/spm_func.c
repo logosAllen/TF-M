@@ -948,9 +948,16 @@ void tfm_spm_partition_completion_handler(enum tfm_status_e res, uint32_t exc_re
         tfm_secure_api_error_handler();
     }
 
-    __set_MSP((uint32_t)msp + sizeof(struct tfm_state_context_t));
+    uint32_t msp_stack_val = (uint32_t)msp + sizeof(struct tfm_state_context_t);
 
-    tfm_arch_trigger_exc_return(exc_return);
+    /* Equivalent to a call to __set_MSP() and then tfm_arch_trigger_exc_return
+     * with the exc_return value received as parameter in the handler
+     */
+    __ASM volatile (
+        "MSR msp, %0\n"
+        "MOV R0, %1\n"
+        "B tfm_arch_trigger_exc_return"
+        : : "r" (msp_stack_val), "r" (exc_return) : );
 }
 
 /* This SVC handler is called, if a thread mode execution environment is to
