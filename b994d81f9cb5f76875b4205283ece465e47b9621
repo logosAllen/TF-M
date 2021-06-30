@@ -119,6 +119,78 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5080fb5d_13b13ed8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T06:15:14Z",
+      "side": 1,
+      "message": "Sure.\nWhen there is no interrupts at all.\nThe main consumer of the Main Stack is SVC and PendSV Handler (in addtion to other exceptions).\nBoth of them ensures that exception return to Thread Mode without have any extra contents on main stack.\nFor FLIH Functions, if they are privileged they use the Main Stack directly. If they are de-privileged, when they are running (in Thread Mode using the PSP) the Main Stack has the following contents:\n- the saved R4 - R11 of Handler Mode\n- Contexts saved that are needed when FLIH Functions return back to SVC Handler",
+      "parentUuid": "237f7376_3c59eb44",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "b994d81f9cb5f76875b4205283ece465e47b9621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86692f7e_33197859",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T06:15:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "61984d4f_2c947ebf",
+      "range": {
+        "startLine": 11,
+        "startChar": 38,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "b994d81f9cb5f76875b4205283ece465e47b9621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6056908d_8e1b3524",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T06:15:14Z",
+      "side": 1,
+      "message": "Right, maybe in addtion to",
+      "parentUuid": "7e8908ff_9d330e0a",
+      "range": {
+        "startLine": 11,
+        "startChar": 55,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "b994d81f9cb5f76875b4205283ece465e47b9621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cda36ef_3b83f234",
         "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
         "patchSetId": 4
@@ -130,6 +202,30 @@
       "writtenOn": "2021-06-30T06:00:42Z",
       "side": 1,
       "message": "Main stack",
+      "range": {
+        "startLine": 174,
+        "startChar": 15,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "b994d81f9cb5f76875b4205283ece465e47b9621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09eae32d_0ea77b46",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T06:15:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9cda36ef_3b83f234",
       "range": {
         "startLine": 174,
         "startChar": 15,
