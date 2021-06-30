@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38f1f6b_da227cfd",
+        "filename": "secure_fw/partitions/idle_partition/idle_partition.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-06-30T07:13:42Z",
+      "side": 1,
+      "message": "static check fail here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "ceb8287560fd95a85c23e8e2f391cbafa60ec2f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
