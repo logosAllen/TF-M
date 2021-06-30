@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ab7ea2_d8ec7e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-06-30T07:58:35Z",
+      "side": 1,
+      "message": "Not sure if it is a good example for other cases or platforms, to put timer driver into sprt. It may be difficult to manage which partition can access HW resource.\n\nTimer driver is just a piece of code. The timer device structure is defined in platform_retarget_dev.c and the structure is hard-coded in the timer driver. If the test partition is unable to access the structure, it is meaningless to let the driver be shared.\n\nTherefore, it is a quite confusing reference: driver is put into sprt but the device is put in privileged area (right ?). Driver can be called by any partition but it may crash if the partition does own privileged to access device.",
+      "revId": "c1d8feb34eb5e57e4ec28b7f7059aea7dd5ced70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
