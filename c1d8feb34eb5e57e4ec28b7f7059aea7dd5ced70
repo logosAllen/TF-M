@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "756ada26_8356238e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T08:10:31Z",
+      "side": 1,
+      "message": "I think these changes make sense as I explained in the commit message.\nTimer drivers is shared by timers. They are just control logics.\nWhile the timers themselves, they could be declared by any Partitions and might need isolations.\nThis is achieved by \"assigning\" the timer structure to the Partitions:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10449/3/platform/ext/target/arm/mps2/an521/retarget/platform_retarget_dev.c#310\nDevices are not always privileged. Off course, the current implementation is not a good one but at least it works.",
+      "parentUuid": "55ab7ea2_d8ec7e7f",
+      "revId": "c1d8feb34eb5e57e4ec28b7f7059aea7dd5ced70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36be4128_ef405c28",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-30T08:00:13Z",
       "side": 1,
       "message": "Does it mean only one of SLIH test and FLIH test can be enabled?\nIt is not specified in test or document. Probably an additional check in CMake is required if so.",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "c1d8feb34eb5e57e4ec28b7f7059aea7dd5ced70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2381d1ca_49b4941c",
+        "filename": "platform/include/tfm_plat_test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T08:10:31Z",
+      "side": 1,
+      "message": "- Does it mean only one of SLIH test and FLIH test can be enabled?\nYes, because they share the same timer for testing.\nA check is added by the next patch:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10449/3/config/check_config.cmake#87",
+      "parentUuid": "36be4128_ef405c28",
       "range": {
         "startLine": 66,
         "startChar": 7,
