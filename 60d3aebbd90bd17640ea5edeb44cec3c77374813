@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4013ca70_b93c8c11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T08:12:18Z",
+      "side": 1,
+      "message": "Not in all platforms.\nThey are only tested on AN521 and AN519.\nWhere do you suggest to add the test infomation, in commit message, document (I believe we don\u0027t have a proper one) or patch comment?",
+      "parentUuid": "614ed3b2_96d6fdc3",
+      "revId": "60d3aebbd90bd17640ea5edeb44cec3c77374813",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74cbabf0_6beede8f",
