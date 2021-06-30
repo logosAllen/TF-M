@@ -22,6 +22,29 @@
       },
       "revId": "29e0737e61970ded6c9725d7aa289d72c0fd9984",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aadb0fe_d169deec",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-06-30T08:45:12Z",
+      "side": 1,
+      "message": "It is used by \"tfm_flih_prepare_depriv_flih()\" and \"tfm_flih_return_to_isr()\" here.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/9988/7/secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c#146",
+      "range": {
+        "startLine": 781,
+        "startChar": 5,
+        "endLine": 781,
+        "endChar": 34
+      },
+      "revId": "29e0737e61970ded6c9725d7aa289d72c0fd9984",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
