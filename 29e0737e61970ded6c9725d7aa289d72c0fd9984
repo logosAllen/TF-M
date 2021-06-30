@@ -45,6 +45,30 @@
       },
       "revId": "29e0737e61970ded6c9725d7aa289d72c0fd9984",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306d36e5_ececacf2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T08:53:06Z",
+      "side": 1,
+      "message": "Oops, so which one is better?\n1. Add if for set_up_boundary - this changes less\n2. Add if for all occurencies of tfm_set_up_isolation_boundary - this indicates L1 does not need set up boundary explicitly.",
+      "parentUuid": "4aadb0fe_d169deec",
+      "range": {
+        "startLine": 781,
+        "startChar": 5,
+        "endLine": 781,
+        "endChar": 34
+      },
+      "revId": "29e0737e61970ded6c9725d7aa289d72c0fd9984",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
