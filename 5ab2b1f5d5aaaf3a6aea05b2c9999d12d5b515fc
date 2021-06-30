@@ -62,6 +62,24 @@
       "message": "Can you pls take a look at https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/ffm/utilities.c?\n\nDo you think if it is necessary to add fault injection mitigation here?\nI\u0027m concerned that if a inject glitch may jump the while (1) and executes the random code behind this partition. As this partition is privileged, then the random code can own privileged permission.\n\nAnother while(1) can be added to capture any jumps out of previous while (1).\nA fih_delay() can be inserted before the 2nd while(1).",
       "revId": "5ab2b1f5d5aaaf3a6aea05b2c9999d12d5b515fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea1305b_33a07179",
+        "filename": "secure_fw/partitions/idle_partition/idle_partition.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T04:00:04Z",
+      "side": 1,
+      "message": "- Do you think if it is necessary to add fault injection mitigation here\nI\u0027m not sure. It might be since it\u0027s in low-power mode here, easy to detect, right?\nI think there is no harm to add the mitigation anyway.",
+      "parentUuid": "db1b598b_ad7dc488",
+      "revId": "5ab2b1f5d5aaaf3a6aea05b2c9999d12d5b515fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
