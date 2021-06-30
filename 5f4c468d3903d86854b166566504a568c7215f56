@@ -22,6 +22,30 @@
       },
       "revId": "5f4c468d3903d86854b166566504a568c7215f56",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2250a7_e82f7fef",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-06-30T07:38:42Z",
+      "side": 1,
+      "message": "- Must it be panic() if the signal is not asserted?\nWell, it\u0027s a programmer error defined by FF-M and TF-M panics core for programmer errors.\n- if a partition calls reset_signal() to make sure all the signals are cleaned-up during partition init, is it an allowed use case?\nIt is not allowed.\nPartitions are only allowed to clear *IRQ* signals to tell SPM they have finished interrupt handling.\nThe SPM ensures no signals are asserted during initialization.\nAnd in runtime it\u0027s also SPM\u0027s responsibility to manage *service* signals.",
+      "parentUuid": "591d57df_f315254b",
+      "range": {
+        "startLine": 693,
+        "startChar": 8,
+        "endLine": 693,
+        "endChar": 22
+      },
+      "revId": "5f4c468d3903d86854b166566504a568c7215f56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
