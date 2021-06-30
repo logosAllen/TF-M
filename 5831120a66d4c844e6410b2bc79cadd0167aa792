@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e4ac00_21736656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-06-30T12:09:09Z",
+      "side": 1,
+      "message": "This patch re-proposed the optimisation for Library mode which was reverted with 0ac5bb494b540a4c26864e8ef5848c27a19227fb. It needs to be extensively verified though the nightly\nregression tests before the patch is merged. If somebody from Shanghai office can help triggering it the nightly regression in the staging area that would be great.",
+      "revId": "5831120a66d4c844e6410b2bc79cadd0167aa792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
