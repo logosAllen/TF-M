@@ -141,6 +141,24 @@
       "parentUuid": "c833b5e9_9af2347a",
       "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd7c983_5c51ecbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-01T08:56:53Z",
+      "side": 1,
+      "message": "The DIRECT_XIP_REVERT should be enabled by default. It is a feature in MCUboot and no addtional resource is required. Actually, in other MCUboot upgrade strategy, such as SWAP, the revert functionality is enabled by default and there is not flag to configure that. A good upgrade mode should support the REVERT mechanism and that is why I enabled it by default.\nBy the way, the PR has been merged. Tests can be done based on the merged commit.",
+      "parentUuid": "d3663177_894f6b3e",
+      "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
