@@ -143,6 +143,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "debb4df4_95ee821f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-07-01T09:25:55Z",
+      "side": 1,
+      "message": "It might still be worth making the buffer size configurable per partition. The current size in the attestation partition is for sure overestimated. Profile-Small can reduce this size, but all TF-M config options can be set on the platform level as well. I would expect that a certain platform, especially the tiny ones, where this optimization really matters, would not have a diverse SW stack, which introduce a lot of variance in the size of shared data per partiton.",
+      "parentUuid": "077a2cb2_0c2d15a0",
+      "revId": "8f34bcdc20e8e3eaeaa808005a8f78f66b3aaa0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "261910eb_2f52adeb",
