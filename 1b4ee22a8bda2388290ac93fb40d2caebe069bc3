@@ -65,6 +65,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17750b07_29e0d86e",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-01T08:38:54Z",
+      "side": 1,
+      "message": "I am ok with just \"manifest.xxx | length \u003d\u003d 0\".",
+      "parentUuid": "af03b3d1_90ac9a43",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 83
+      },
+      "revId": "1b4ee22a8bda2388290ac93fb40d2caebe069bc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72455277_8965f629",
@@ -112,6 +136,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f7fa07_8e2300b5",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-01T08:38:54Z",
+      "side": 1,
+      "message": "Let\u0027s stay the same here.",
+      "parentUuid": "0d5d0655_263bc862",
+      "range": {
+        "startLine": 33,
+        "startChar": 56,
+        "endLine": 33,
+        "endChar": 79
+      },
+      "revId": "1b4ee22a8bda2388290ac93fb40d2caebe069bc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f2bc064_ece6de6f",
@@ -129,6 +177,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d2a453_9b2b02fb",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-01T08:38:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f2bc064_ece6de6f",
+      "revId": "1b4ee22a8bda2388290ac93fb40d2caebe069bc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f8353cd_57cd6e08",
@@ -142,6 +208,24 @@
       "writtenOn": "2021-07-01T06:24:07Z",
       "side": 1,
       "message": "Suggest to remove this blank line as well.",
+      "revId": "1b4ee22a8bda2388290ac93fb40d2caebe069bc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c087c11e_3eb213ee",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-01T08:38:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f8353cd_57cd6e08",
       "revId": "1b4ee22a8bda2388290ac93fb40d2caebe069bc3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
