@@ -105,6 +105,24 @@
       "parentUuid": "6a268db2_b704800e",
       "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c833b5e9_9af2347a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-01T08:26:34Z",
+      "side": 1,
+      "message": "I think it\u0027s pretty reasonable to have default to off - as we\u0027ve seen it\u0027s not impossible for it to cause problems on non-direct_xip platforms, and while we\u0027ll probably fix all of those issues in mcuboot, it\u0027s possible for more to come up.\n\nThere\u0027s also an argument to be made that since direct_xip_revert is a subfeature of direct_xip, we might want to default it to off and let platforms decide whether they want it, as otherwise by enabling direct_xip you\u0027d also get direct_xip_revert immediately, without having changed any config, which could be a little confusing.\n\nDo you think all platforms that use direct_xip will want to use revert? Are there any requirements (e.g. a flash scratch space)?",
+      "parentUuid": "3792c602_9baa71b2",
+      "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
