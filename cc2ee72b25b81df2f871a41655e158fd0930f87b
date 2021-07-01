@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81ce5c4_09ae5fe6",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-01T03:42:04Z",
+      "side": 1,
+      "message": "It seems all these folders are also included in platform_s and platform_ns. Can these also be put into platform_common_interface?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "cc2ee72b25b81df2f871a41655e158fd0930f87b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
