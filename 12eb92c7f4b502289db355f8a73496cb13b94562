@@ -87,6 +87,24 @@
       "parentUuid": "bcac706f_1fdddebc",
       "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3792c602_9baa71b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-01T08:13:29Z",
+      "side": 1,
+      "message": "Sorry, I cannot get your point.\nThe DIRECT_XIP_REVERT should only take effect in mcuboot only when DIRECT_XIP is enabled. In other modes, this flag has no effect at all.",
+      "parentUuid": "6a268db2_b704800e",
+      "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
