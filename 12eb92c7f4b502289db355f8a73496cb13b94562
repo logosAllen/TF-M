@@ -69,6 +69,24 @@
       "parentUuid": "7c2550cc_e4df5f1e",
       "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a268db2_b704800e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-07-01T07:52:02Z",
+      "side": 1,
+      "message": "Its not merged yet, and this patch, irrespective of that fix, is to protect platforms from mcuboot wrong configurations issues. And the above mcuboot fix is not related to RAM_LOADING. Instead of using XIP_REVERT along with DIRECT_XIP config, the issue was the use of XIP_REVERT stand alone.",
+      "parentUuid": "bcac706f_1fdddebc",
+      "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
