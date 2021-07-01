@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b55b75d_3561d46f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-01T07:46:49Z",
+      "side": 1,
+      "message": "Thanks for the updates, could you keep every line less than 80 charactors?\n",
+      "revId": "777cc8360e7ad67978db37a84759a7a67a07b293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc74950_ef2b3f89",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-01T07:46:49Z",
+      "side": 1,
+      "message": "\"with a set of APIs\"?",
+      "range": {
+        "startLine": 43,
+        "startChar": 116,
+        "endLine": 43,
+        "endChar": 117
+      },
+      "revId": "777cc8360e7ad67978db37a84759a7a67a07b293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb37128_c77f6d7e",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-01T07:46:49Z",
+      "side": 1,
+      "message": "And also suggest to move TFM_EXTRA_PARTITION_CMAKE_PATH to \u003cAdd CMake files\u003e section.",
+      "range": {
+        "startLine": 78,
+        "startChar": 69,
+        "endLine": 78,
+        "endChar": 99
+      },
+      "revId": "777cc8360e7ad67978db37a84759a7a67a07b293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e27d964_37e7c3cb",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-01T07:46:49Z",
+      "side": 1,
+      "message": "Since it is also memtioned in the \u003cUpdate manifest list\u003e section, I suggest to remove it here.\nAnd this section is talking about \"source folder\", put the manifest list here might cause confusion.",
+      "range": {
+        "startLine": 78,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "777cc8360e7ad67978db37a84759a7a67a07b293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108fc511_5bd25e17",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-01T07:46:49Z",
+      "side": 1,
+      "message": "Actually TF-M supports PID auto-generation for test purpose Partitions.\nPlease re-word this. So basiclly:\n\"which can be specified in the manifest list file, or left unspecified to let the TF-M generate one automatically.\"",
+      "range": {
+        "startLine": 141,
+        "startChar": 48,
+        "endLine": 141,
+        "endChar": 93
+      },
+      "revId": "777cc8360e7ad67978db37a84759a7a67a07b293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dc6dd8_724d6db5",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-01T07:46:49Z",
+      "side": 1,
+      "message": "Would you mind change the \"ID\" to \"PID\" in Terms and abbreviations section.\nI believe that\u0027s what the \"ID\" meant.",
+      "range": {
+        "startLine": 141,
+        "startChar": 42,
+        "endLine": 141,
+        "endChar": 45
+      },
+      "revId": "777cc8360e7ad67978db37a84759a7a67a07b293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0aafb0_af254eb3",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-01T07:46:49Z",
+      "side": 1,
+      "message": "Could you elaborate more?\nDo you mean Partitions need to check permissions when they read or write any client buffer?\nThat\u0027s done through psa_read and psa_write. The framework ensures the permissons.\nSo actually Partitions does not need to do those validations.",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 116
+      },
+      "revId": "777cc8360e7ad67978db37a84759a7a67a07b293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
