@@ -123,6 +123,24 @@
       "parentUuid": "3792c602_9baa71b2",
       "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3663177_894f6b3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-01T08:29:36Z",
+      "side": 1,
+      "message": "Also @Sherry, the patch you linked is to fix some header guards to make it true that direct_xip_revert only makes changes when direct_xip is enabled. Currently, while that patch is not merged, enabling direct_xip_revert causes some code to compile _regardless_ of which mode is enabled, which is why we\u0027ve had problems with bugs in that code.\n\nSee https://github.com/mcu-tools/mcuboot/pull/1042/files#diff-a004fdf5907914a360ce1e7da94221c0165d1c4c8ba7b8c4eaf67bd63af395c1L2250",
+      "parentUuid": "c833b5e9_9af2347a",
+      "revId": "12eb92c7f4b502289db355f8a73496cb13b94562",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
