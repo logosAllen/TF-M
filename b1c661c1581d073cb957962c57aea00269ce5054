@@ -16,6 +16,24 @@
       "message": "Does library model needs this parse file?",
       "revId": "b1c661c1581d073cb957962c57aea00269ce5054",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71cbd936_f122fae0",
+        "filename": "secure_fw/partitions/manifestfilename.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-02T06:33:40Z",
+      "side": 1,
+      "message": "Library mode don\u0027t need this file.",
+      "parentUuid": "c263afbd_5c326528",
+      "revId": "b1c661c1581d073cb957962c57aea00269ce5054",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
