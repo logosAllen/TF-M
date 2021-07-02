@@ -33,6 +33,23 @@
       "message": "Manual regression triggered for Armclang builds (AN521 and Musca-B1):\n\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-nightly/96/\n\nAll tests passing (apart for the ones relative to Qemu -\u003e due to a bug with Qemu, compatibility with it is broken until Qemu 6.1 is released and picked up by the CI environment).\n\nTests need to be repeated with Gnuarm.",
       "revId": "5831120a66d4c844e6410b2bc79cadd0167aa792",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d71271_337d664d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-07-02T02:36:20Z",
+      "side": 1,
+      "message": "Here is the verification on Staging CI: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-nightly/98/\nBuilds and tests on AN521 \u0026 MUSCA_B1 with both GNUARM \u0026 ARMCLANG could pass in library mode. \n\nPlease get this CI patch merged to disable tests on QEMU before merging this TF-M patch. Otherwise CI nightly job would be blocked by the QEMU issue. https://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/10530",
+      "revId": "5831120a66d4c844e6410b2bc79cadd0167aa792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
