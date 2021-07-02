@@ -189,6 +189,24 @@
       "parentUuid": "cc4bf496_14418317",
       "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d79362_af9f2769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2021-07-02T13:06:17Z",
+      "side": 1,
+      "message": "It was pretty simple to make the quiet flag to this script depend on VERBOS!\u003d1, so I did that. I hope that helps move this patch forward.",
+      "parentUuid": "cc4bf496_14418317",
+      "revId": "110714a78e0118119cb1d305d2dc4cd3e1c80f01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

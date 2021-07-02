@@ -51,6 +51,42 @@
       "message": "Hi, I would prefer keeping these logs by default, and add an option to suppress them if users want.",
       "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b777f004_12626ab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2021-07-02T13:06:17Z",
+      "side": 1,
+      "message": "The current series enables the prints when VERBOSE\u003d1 is passed to the build. Is that sufficient?",
+      "parentUuid": "a46df585_4a0b875d",
+      "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e755ca8f_da473a2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2021-07-02T13:06:17Z",
+      "side": 1,
+      "message": "\u003e It[install messages] directly tells whether files are exported as expected. Previously sometimes developers forgot to export some critical files during development and the integration with NS side was broken. So we will check the install message for some key files sometimes.\n\nI think this would be better solved by testing. Further, if it\u0027s used sometimes, I think it\u0027s a good candidate for output during VERBOSE\u003d1, which it is. (also, Installing... is the next patch, but it\u0027s fine to discuss both here)\n\n\u003e I don\u0027t see a strong reason to hide those messages just for searching warnings more easily. \n\nMy experience has been that any extra effort that developers have to go through to find the warnings significantly reduces the chance that they will be fixed. I find this enough reason to hide messages that are only sometimes used.\n\n\u003e Compared to the hundreds of build log lines, ... \n\u003e I also tried Ninja as Jimmy did. It is even more clear than using make.\n\nYeah, agreed that CMake produces overly verbose makefiles. Aside from recommending that developers use Ninja, I don\u0027t know of any other workarounds.\n\n\u003e The Ninja by default only dumps warnings so it is very easy to find one between \"Generating ...\" and \"Installing ...\".\n\nSo, that\u0027s the thing I want to avoid: finding the warnings. Also, this series makes this mode almost as easy to find warnings/errors as possible: it\u0027s them and sizes in the log. \n\n\u003e I\u0027m happy to add the \"quite mode\" into TF-M output. But I\u0027d prefer to disable the quite mode by default. You can enable it in your environment.\n\nI have several thoughts on this:\n - Quiet sounds like VERBOSE\u003d0 to me\n - Many people build TF-M as a dependency to Zepyhr, FreeRTOS, etc. and can\u0027t change the build invocation without modifying those build system (I happen to be in this camp)\n - It would be nice to have fewer differences between my environment and yours\n\n\u003e So what about adding a build parameter to control the output?\n\nVERBOSE already controls the output; VERBOSE\u003d1 enables it and VERBOSE\u003d0 silences it.\n\nI take it you\u0027re asking for some other, potentially non-standard, build parameter?",
+      "parentUuid": "0be69565_7f69c1e8",
+      "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
