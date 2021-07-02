@@ -16,6 +16,24 @@
       "message": "I\u0027d like to give my +1 to the idea of minimising the output of the build process. At present, it\u0027s very hard to see any meaningful warnings from the noise, and it feels like an unnecessary additional task for users to have to grep through large log messages every time.",
       "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be69565_7f69c1e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-02T03:36:51Z",
+      "side": 1,
+      "message": "Hi Kevin, the install messages are actually important in actual TF-M port. It directly tells whether files are exported as expected. Previously sometimes developers forgot to export some critical files during development and the integration with NS side was broken. So we will check the install message for some key files sometimes.\n\nI don\u0027t see a strong reason to hide those messages just for searching warnings more easily. As shown in the CI output, the warnings are clearly separated from parse tool output and installing messages. It is also easy to distinguish \"Generating ...\" and \"Installing ...\" prefixes from normal build output.\n\nCompared to the hundreds of build log lines, there are only dozens of \"Generating ...\" and \"Installing ...\". Simplifying the build log seems more reasonable. The build log output can be simplified without \"VERBOSE\u003d1\". Or you can redirect the build output to a file so the screen will only show warnings/errors.\n \nI also tried Ninja as Jimmy did. It is even more clear than using make. The Ninja by default only dumps warnings so it is very easy to find one between \"Generating ...\" and \"Installing ...\".\n\nI\u0027m happy to add the \"quite mode\" into TF-M output. But I\u0027d prefer to disable the quite mode by default. You can enable it in your environment.\nSo what about adding a build parameter to control the output?",
+      "parentUuid": "f6810923_d22f1f13",
+      "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
