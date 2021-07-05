@@ -87,6 +87,24 @@
       "parentUuid": "0be69565_7f69c1e8",
       "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d089e1_3e5b6918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-05T07:04:04Z",
+      "side": 1,
+      "message": "Hi Jimmy, I understand that the output log is very long. But I don\u0027t think it is reasonable to hide other important information to make the build log short.\n\nEven if generating and installing information are hidden, there are still hundreds of build log lines. With VERBOSE \u003d 1, the output is even more complex. Compared to hundreds of build log lines, I don\u0027t think the dozens of generating and installing lines, which can be skipped by a page down/page up, are the critical issues.\n\nBesides, when integrating TF-M with RTOS, TF-M is usually built as a secure image, decoupled from NS side build. The configuration and header files are exported to NS side (the export information is demonstrated by installing messages)\nFor example: TF-M + FreeRTOS on Cypress PSoC 64:\nhttps://github.com/cypresssemiconductorco/amazon-freertos/tree/master/vendors/cypress/MTB/psoc6/psoc64tfm\nSo I\u0027m not sure whether removing those important output can help in integration.",
+      "parentUuid": "e755ca8f_da473a2b",
+      "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
