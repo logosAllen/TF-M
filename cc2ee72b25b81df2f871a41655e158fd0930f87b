@@ -70,6 +70,30 @@
       },
       "revId": "cc2ee72b25b81df2f871a41655e158fd0930f87b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf21408_2cfeced3",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-05T08:06:24Z",
+      "side": 1,
+      "message": "My concern was that the idea of the platform common interface was that you could write cmake targets that could link easily to this interface, and then be included in any or all of the three platforms (s, ns, bl2) because every platform_ has an implementation for everything in the common interface.\n\nI was slightly concerned it\u0027d turn out that something in one of these headers would turn out to be unimplemented / hard to implement for one of the platforms, and then we\u0027d not be able to rely on everything in the common interface being implemented.\n\nBut I think given we have little control over the header includes (since all we can do is to include subdirectories) it doesn\u0027t make sense to try to control the content of this target as strictly as I originally planned, so I think it makes sense to add the rest of the headers.",
+      "parentUuid": "995b484d_29c6b8d7",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "cc2ee72b25b81df2f871a41655e158fd0930f87b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
