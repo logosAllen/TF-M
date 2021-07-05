@@ -1,0 +1,109 @@
+From 28c25f0370795ded0267eea4d2b13f8ea25ecde9 Mon Sep 17 00:00:00 2001
+From: Summer Qin <summer.qin@arm.com>
+Date: Tue, 6 Jul 2021 18:12:50 +0800
+Subject: [PATCH] Align mcuboot apis with mbedtls3.0
+
+Some mcuboot apis are incompatible with mbedtls 3.0.
+Align these apis.
+
+Signed-off-by: Summer Qin <summer.qin@arm.com>
+---
+ boot/bootutil/include/bootutil/crypto/sha256.h |  6 +++---
+ boot/bootutil/src/image_rsa.c                  | 16 ++++++++--------
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/boot/bootutil/include/bootutil/crypto/sha256.h b/boot/bootutil/include/bootutil/crypto/sha256.h
+index 00c3218..04da111 100644
+--- a/boot/bootutil/include/bootutil/crypto/sha256.h
++++ b/boot/bootutil/include/bootutil/crypto/sha256.h
+@@ -56,7 +56,7 @@ typedef mbedtls_sha256_context bootutil_sha256_context;
+ static inline void bootutil_sha256_init(bootutil_sha256_context *ctx)
+ {
+     mbedtls_sha256_init(ctx);
+-    (void)mbedtls_sha256_starts_ret(ctx, 0);
++    (void)mbedtls_sha256_starts(ctx, 0);
+ }
+ 
+ static inline void bootutil_sha256_drop(bootutil_sha256_context *ctx)
+@@ -70,13 +70,13 @@ static inline int bootutil_sha256_update(bootutil_sha256_context *ctx,
+                                          const void *data,
+                                          uint32_t data_len)
+ {
+-    return mbedtls_sha256_update_ret(ctx, data, data_len);
++    return mbedtls_sha256_update(ctx, data, data_len);
+ }
+ 
+ static inline int bootutil_sha256_finish(bootutil_sha256_context *ctx,
+                                           uint8_t *output)
+ {
+-    return mbedtls_sha256_finish_ret(ctx, output);
++    return mbedtls_sha256_finish(ctx, output);
+ }
+ #endif /* MCUBOOT_USE_MBED_TLS */
+ 
+diff --git a/boot/bootutil/src/image_rsa.c b/boot/bootutil/src/image_rsa.c
+index 1a1727e..e9e8f85 100644
+--- a/boot/bootutil/src/image_rsa.c
++++ b/boot/bootutil/src/image_rsa.c
+@@ -88,12 +88,12 @@ bootutil_parse_rsakey(mbedtls_rsa_context *ctx, uint8_t **p, uint8_t *end)
+         return -2;
+     }
+ 
+-    if ((rc = mbedtls_asn1_get_mpi(p, end, &ctx->N)) != 0 ||
+-      (rc = mbedtls_asn1_get_mpi(p, end, &ctx->E)) != 0) {
++    if ((rc = mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_PRIVATE(N))) != 0 ||
++      (rc = mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_PRIVATE(E))) != 0) {
+         return -3;
+     }
+ 
+-    ctx->len = mbedtls_mpi_size(&ctx->N);
++    ctx->MBEDTLS_PRIVATE(len) = mbedtls_mpi_size(&ctx->MBEDTLS_PRIVATE(N));
+ 
+     if (*p != end) {
+         return -4;
+@@ -101,7 +101,7 @@ bootutil_parse_rsakey(mbedtls_rsa_context *ctx, uint8_t **p, uint8_t *end)
+ 
+     /* The mbedtls version is more than 2.6.1 */
+ #if MBEDTLS_VERSION_NUMBER > 0x02060100
+-    rc = mbedtls_rsa_import(ctx, &ctx->N, NULL, NULL, NULL, &ctx->E);
++    rc = mbedtls_rsa_import(ctx, &ctx->MBEDTLS_PRIVATE(N), NULL, NULL, NULL, &ctx->MBEDTLS_PRIVATE(E));
+     if (rc != 0) {
+         return -5;
+     }
+@@ -112,7 +112,7 @@ bootutil_parse_rsakey(mbedtls_rsa_context *ctx, uint8_t **p, uint8_t *end)
+         return -6;
+     }
+ 
+-    ctx->len = mbedtls_mpi_size(&ctx->N);
++    ctx->MBEDTLS_PRIVATE(len) = mbedtls_mpi_size(&ctx->MBEDTLS_PRIVATE(N));
+ 
+     return 0;
+ }
+@@ -171,7 +171,7 @@ bootutil_cmp_rsasig(mbedtls_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
+     int rc = 0;
+     fih_int fih_rc = FIH_FAILURE;
+ 
+-    if (ctx->len != PSS_EMLEN || PSS_EMLEN > MBEDTLS_MPI_MAX_SIZE) {
++    if (ctx->MBEDTLS_PRIVATE(len) != PSS_EMLEN || PSS_EMLEN > MBEDTLS_MPI_MAX_SIZE) {
+         rc = -1;
+         goto out;
+     }
+@@ -296,13 +296,13 @@ bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
+     uint8_t *cp;
+     uint8_t *end;
+ 
+-    mbedtls_rsa_init(&ctx, 0, 0);
++    mbedtls_rsa_init(&ctx);
+ 
+     cp = (uint8_t *)bootutil_keys[key_id].key;
+     end = cp + *bootutil_keys[key_id].len;
+ 
+     rc = bootutil_parse_rsakey(&ctx, &cp, end);
+-    if (rc || slen != ctx.len) {
++    if (rc || slen != ctx.MBEDTLS_PRIVATE(len)) {
+         mbedtls_rsa_free(&ctx);
+         goto out;
+     }
+-- 
+2.17.1
+
