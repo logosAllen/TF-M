@@ -22,6 +22,30 @@
       },
       "revId": "1dc37df46109828454077978c46e7f20784a7d2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca44ffce_6cf1374e",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-07-05T02:34:33Z",
+      "side": 1,
+      "message": "The warning disappears.",
+      "parentUuid": "6bfcfba2_51867506",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 20
+      },
+      "revId": "1dc37df46109828454077978c46e7f20784a7d2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
