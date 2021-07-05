@@ -122,6 +122,24 @@
       "parentUuid": "4501938c_c1c72efb",
       "revId": "0976376009c2fcaa47fafffd00c6f6898302c156",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703caa3a_abce3872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-07-05T07:27:20Z",
+      "side": 1,
+      "message": "Hi Satish, \nSorry that MCUBOOT was only updated on Staging CI (not Open CI) for verification. Builds and tests passed in per-patch job. Here is the test link [1]. \nPatch to update MCUBOOT version on Open CI is still in review [2]. Please get it merged together with this TF-M patch. 😊\n\n[1]: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/127/\n[2]: https://review.trustedfirmware.org/c/ci/tf-m-job-configs/+/10537",
+      "parentUuid": "7ac780d2_7f3c5d0b",
+      "revId": "0976376009c2fcaa47fafffd00c6f6898302c156",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
