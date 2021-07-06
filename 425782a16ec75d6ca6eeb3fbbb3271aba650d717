@@ -16,6 +16,155 @@
       "message": "Verified on Staging CI with MCUBOOT version updated to 1c45624. \nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/127/\nBuilds and tests in per-patch job could pass. ",
       "revId": "425782a16ec75d6ca6eeb3fbbb3271aba650d717",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd260d3_1b5b04eb",
+        "filename": "platform/ext/target/arm/diphda/Device/Include/platform_irq.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-06T02:58:35Z",
+      "side": 1,
+      "message": "Do you mind to keep 4 spaces indentation?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 2
+      },
+      "revId": "425782a16ec75d6ca6eeb3fbbb3271aba650d717",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f40da59_22c638ef",
+        "filename": "platform/ext/target/arm/diphda/readme.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-06T02:58:35Z",
+      "side": 1,
+      "message": "Please remove the unnecessary #s.\nThe length of # should be the same as that of title text.",
+      "range": {
+        "startLine": 1,
+        "startChar": 11,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "425782a16ec75d6ca6eeb3fbbb3271aba650d717",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b980bd_d56160fe",
+        "filename": "platform/ext/target/arm/diphda/readme.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-06T02:58:35Z",
+      "side": 1,
+      "message": "Do you mind putting some build command examples here?",
+      "revId": "425782a16ec75d6ca6eeb3fbbb3271aba650d717",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471c7188_fa3b5f3b",
+        "filename": "platform/ext/target/arm/diphda/tfm_rotpk.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-06T02:58:35Z",
+      "side": 1,
+      "message": "nit: perhaps rotpk_hash_size shall be checked if it is NULL before fetching its value.",
+      "revId": "425782a16ec75d6ca6eeb3fbbb3271aba650d717",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "509cd1ec_0cf284b2",
+        "filename": "platform/ext/target/arm/diphda/tfm_rotpk.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-06T02:58:35Z",
+      "side": 1,
+      "message": "Can you combine line 123 and line 124 into one line?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 10
+      },
+      "revId": "425782a16ec75d6ca6eeb3fbbb3271aba650d717",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e412c5f_6998fc87",
+        "filename": "platform/ext/target/arm/diphda/tfm_rotpk.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-06T02:58:35Z",
+      "side": 1,
+      "message": "Can this be moved above and combined with the directive in line 113?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 39
+      },
+      "revId": "425782a16ec75d6ca6eeb3fbbb3271aba650d717",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7684b18a_1423ea1e",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-06T02:58:35Z",
+      "side": 1,
+      "message": "Duplicated with line 14",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "425782a16ec75d6ca6eeb3fbbb3271aba650d717",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
