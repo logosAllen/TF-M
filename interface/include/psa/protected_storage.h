@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -29,6 +29,15 @@ extern "C" {
 #define PSA_PS_API_VERSION_MINOR  0
 
 // This version of the header file is associated with 1.0 final release
+
+/*
+ * Crypto message types that distinguish crypto services.
+ */
+#define TFM_PS_SET                1001
+#define TFM_PS_GET                1002
+#define TFM_PS_GET_INFO           1003
+#define TFM_PS_REMOVE             1004
+#define TFM_PS_GET_SUPPORT        1005
 
 /**
  * \brief Create a new, or modify an existing, uid/value pair
