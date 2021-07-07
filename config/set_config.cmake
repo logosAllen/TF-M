@@ -50,6 +50,11 @@ endif()
 # Load defaults, setting options not already set
 include(config/config_default.cmake)
 
+# Load mcuboot specific default.cmake
+if (BL2)
+    include(${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/mcuboot_default_config.cmake)
+endif()
+
 # Load TF-M regression test suites setting
 
 get_cmake_property(CACHE_VARS CACHE_VARIABLES)
