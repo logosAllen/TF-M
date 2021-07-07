@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -14,7 +14,17 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/tfm_manifest_list.yaml
                ${CMAKE_CURRENT_BINARY_DIR}/tfm_manifest_list.yaml)
 
 set(MANIFEST_LISTS ${CMAKE_CURRENT_BINARY_DIR}/tfm_manifest_list.yaml)
-set(MANIFEST_LISTS ${MANIFEST_LISTS} ${TFM_EXTRA_MANIFEST_LIST_PATH})
+
+if (TFM_EXTRA_MANIFEST_LIST)
+    if (NOT EXISTS ${TFM_EXTRA_MANIFEST_LIST})
+        message(FATAL_ERROR "Extra manifest list ${TFM_EXTRA_MANIFEST_LIST} doesn't exist")
+    endif()
+
+    configure_file(${TFM_EXTRA_MANIFEST_LIST}
+                   ${CMAKE_CURRENT_BINARY_DIR}/extra_manifest_list.yaml)
+    set(MANIFEST_LISTS ${MANIFEST_LISTS}
+                       ${CMAKE_CURRENT_BINARY_DIR}/extra_manifest_list.yaml)
+endif()
 
 if ("${TEST_PSA_API}" STREQUAL "IPC")
     configure_file(${CMAKE_CURRENT_SOURCE_DIR}/tfm_psa_ff_test_manifest_list.yaml

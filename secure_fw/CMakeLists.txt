@@ -31,6 +31,9 @@ add_subdirectory(partitions/firmware_update)
 add_subdirectory(partitions/tfm_ffm11_partition)
 add_subdirectory(partitions/ns_proxy_partition)
 add_subdirectory(partitions/idle_partition)
+if (TFM_EXTRA_PARTITION_PATH)
+    add_subdirectory(${TFM_EXTRA_PARTITION_PATH} ${CMAKE_CURRENT_BINARY_DIR}/partitions/extra_partition)
+endif()
 
 target_include_directories(secure_fw
     INTERFACE

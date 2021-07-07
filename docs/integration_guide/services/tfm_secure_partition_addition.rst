@@ -287,6 +287,10 @@ necessary information of secure partition.
 - ``version_minor``: minor version the partition manifest.
 - ``pid``: Secure Partition ID value distributed in chapter `Secure Partition
   ID Distribution`_.
+- ``output_dir``: Optional. The secure partition can specify the relative path
+  to root directory of TF-M generated files. The secure partition can specify a
+  generated path which is inddependent from its source code path, via
+  ``output_dir``.
 
 Reference configuration example:
 
@@ -305,7 +309,7 @@ Reference configuration example:
 
 .. Note::
    The manifest configuration can be placed in a different external manifest
-   list. In this case, the cmake variable TFM_EXTRA_MANIFEST_LIST_PATH should be
+   list. In this case, the cmake variable ``TFM_EXTRA_MANIFEST_LIST`` should be
    set to the path of the external manifest list.
 
 Implement the RoT services
