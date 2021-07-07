@@ -216,6 +216,41 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44502970_b4c7866d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-07T09:59:27Z",
+      "side": 1,
+      "message": "Hi Georgios, Sherry\u0027s patch can solve the padding issue. But I\u0027m wondering if the label in this patch may also bring a similar issue:\nDifferent toolchains may (although unlikely) implement different padding schemes. Therefore the actual length and content of the label can be different with diverse toolchains. New image built by another toolchain may calculate a different key, which will cause PS read/write failure.\n\nSo it is essential to make sure the label content is consistent with different toolchains. It looks like \"pack\" attribute is still mandatory even after Sherry\u0027s fix is merged. But with \"pack\", the member address may be unaligned and unaligned access may occur while reading/writing them.\n\nSo your previous implementation, with a label array, looks more safe actually. Alternatively, if label is still defined as a structure, it requires an additional step to construct a temporary array to memcpy label fields without padding, before key generation.",
+      "parentUuid": "1b3bbe07_6518baec",
+      "revId": "3fd2f0b911b3349ba956e7cb9b4af622186022a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dde393_b7abb5e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-07T09:59:27Z",
+      "side": 1,
+      "message": "Thanks Georgios for finding an issue in PS partition.\nI\u0027d like to put -1",
+      "revId": "3fd2f0b911b3349ba956e7cb9b4af622186022a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5271a7b_7efe888d",
