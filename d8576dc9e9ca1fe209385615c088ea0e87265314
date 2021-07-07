@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043579d7_7e78434f",
+        "filename": "platform/ext/target/arm/mps2/an519/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-07T07:18:46Z",
+      "side": 1,
+      "message": "SLIH test Partition and FLIH test Partition access the timer as ARoT partition.\nPut the driver to SPRT and therefore SLIH and FLIH tests can both access it.",
+      "range": {
+        "startLine": 108,
+        "startChar": 10,
+        "endLine": 108,
+        "endChar": 98
+      },
+      "revId": "d8576dc9e9ca1fe209385615c088ea0e87265314",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
