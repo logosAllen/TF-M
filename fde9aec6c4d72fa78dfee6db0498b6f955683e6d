@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84afcc77_d6b333e0",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-07T09:46:34Z",
+      "side": 1,
+      "message": "What about\n\"\nToolchains may add padding byte after iv array in crypto.ref structure.\nSeparate the copies of header.info and iv array to skip the padding byte.\n\"",
+      "range": {
+        "startLine": 153,
+        "startChar": 29,
+        "endLine": 157,
+        "endChar": 59
+      },
+      "revId": "fde9aec6c4d72fa78dfee6db0498b6f955683e6d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37b5ad3_fa311d8e",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-07T09:46:34Z",
+      "side": 1,
+      "message": "What about\n\"\nToolchains may add padding byte after iv array in crypto.ref structure.\nThe padding byte shall not be written into the storage area.\n\"\n\nThe patch comment is very detailed and helpful. It is very clear when readers understand this issue or have seen the original implementation.\nWithout the issue background or comparison with original implementation, the description can be simplified a bit.",
+      "range": {
+        "startLine": 188,
+        "startChar": 75,
+        "endLine": 191,
+        "endChar": 69
+      },
+      "revId": "fde9aec6c4d72fa78dfee6db0498b6f955683e6d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
