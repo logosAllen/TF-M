@@ -365,15 +365,9 @@ static void ps_signal_handle(psa_signal_t signal, ps_func_t pfn)
 
     status = psa_get(signal, &msg);
     switch (msg.type) {
-    case PSA_IPC_CONNECT:
-        psa_reply(msg.handle, PSA_SUCCESS);
-        break;
     case PSA_IPC_CALL:
         status = pfn();
         psa_reply(msg.handle, status);
-        break;
-    case PSA_IPC_DISCONNECT:
-        psa_reply(msg.handle, PSA_SUCCESS);
         break;
     default:
         psa_panic();
