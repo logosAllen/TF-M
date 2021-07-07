@@ -36,6 +36,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4434a5b9_257265a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-07T08:40:09Z",
+      "side": 1,
+      "message": "Hi Oyvind, following your patch, I created a secure partition outside TF-M and tried out-of-tree build. According to my experiments, it may require to refine more in TF-M. Therefore I create another patch: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10562.\n\nThe idea of my patch is still based on yours 😊\nSome minor differences:\n- I rename TFM_EXTRA_PARTITION_CMAKE_PATH as TFM_EXTRA_PARTITION_PATH, to indicate that it also contains  partition source code and manifest files, besides CMake files. The partition\u0027s manifest file can also use TFM_EXTRA_PARTITION_PATH and therefore the manifest file can be path independent.\n    ```\n    \"manifest\": \"${TFM_EXTRA_PARTITION_PATH}/extra_partition.yaml\",\n    ```\n- I add an ``output_path`` attribute in manifest list to support the partition to specify its preferred generated file directory, which can be independent to its source code structure.",
+      "revId": "5466e2015ca59157ebec8312552fd39c718e0b89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b6acbb0_e7afd0b3",
