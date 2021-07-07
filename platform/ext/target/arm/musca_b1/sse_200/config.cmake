@@ -42,3 +42,12 @@ endif()
 set(TFM_EXTRA_GENERATED_FILE_LIST_PATH  ${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/arm/musca_b1/generated_file_list.yaml  CACHE PATH "Path to extra generated file list. Appended to stardard TFM generated file list." FORCE)
 
 set(PSA_API_TEST_TARGET                 "musca_b1"   CACHE STRING    "Target to use when building the PSA API tests")
+
+if(TFM_PSA_API)
+    if (TFM_ENABLE_FLIH_TEST)
+        message(FATAL_ERROR "FLIH_TEST has not been supported!")
+    else()
+        # FLIH and SLIH testing can not be enabled at the same time
+        set(TFM_ENABLE_SLIH_TEST      TRUE         CACHE BOOL      "Enable SLIH testing")
+    endif()
+endif()
