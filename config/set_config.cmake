@@ -47,6 +47,11 @@ if (TFM_PSA_API)
     include(config/tfm_ipc_config_default.cmake)
 endif()
 
+# Load mcuboot specific default.cmake
+if (BL2)
+    include(${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/mcuboot_default_config.cmake)
+endif()
+
 # Load defaults, setting options not already set
 include(config/config_default.cmake)
 
