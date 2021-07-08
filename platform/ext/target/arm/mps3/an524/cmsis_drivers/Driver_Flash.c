@@ -181,10 +181,15 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
     volatile uint32_t mem_base = FLASH0_DEV->memory_base;
     uint32_t start_addr = mem_base + addr;
     int32_t rc = 0;
+     uint32_t byte_cnt = cnt << DriverCapabilities.data_width;
+    FlashStatus.error=0;
+    FlashStatus.busy=1;
 
     /* Check flash memory boundaries */
-    rc = is_range_valid(FLASH0_DEV, addr + cnt);
+    rc = is_range_valid(FLASH0_DEV, addr + byte_cnt);
     if (rc != 0) {
+        FlashStatus.error=1;
+        FlashStatus.busy=0;
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
@@ -193,8 +198,9 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
         start_addr = FLASH_REDIRECT_DEST + (addr - FLASH_REDIRECT_BASE);
     }
 
-    memcpy(data, (void *)start_addr, cnt);
-    return ARM_DRIVER_OK;
+    memcpy(data, (void *)start_addr, byte_cnt);
+    FlashStatus.busy=0;
+    return cnt;
 }
 
 static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
@@ -203,12 +209,16 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
     volatile uint32_t mem_base = FLASH0_DEV->memory_base;
     uint32_t start_addr = mem_base + addr;
     int32_t rc = 0;
-
+    uint32_t byte_cnt = cnt << DriverCapabilities.data_width;
+    FlashStatus.error=0;
+    FlashStatus.busy=1;
     /* Check flash memory boundaries and alignment with minimal write size */
-    rc  = is_range_valid(FLASH0_DEV, addr + cnt);
+    rc  = is_range_valid(FLASH0_DEV, addr + byte_cnt);
     rc |= is_write_aligned(FLASH0_DEV, addr);
-    rc |= is_write_aligned(FLASH0_DEV, cnt);
+    rc |= is_write_aligned(FLASH0_DEV, byte_cnt);
     if (rc != 0) {
+        FlashStatus.error=1;
+        FlashStatus.busy=0;
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
@@ -216,21 +226,28 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
     if (addr >= FLASH_REDIRECT_BASE && addr <= FLASH_REDIRECT_LIMIT) {
         start_addr = FLASH_REDIRECT_DEST + (addr - FLASH_REDIRECT_BASE);
         /* PS Flash is emulated over BRAM. use memcpy function. */
-        memcpy((void *)start_addr, data, cnt);
+        memcpy((void *)start_addr, data, byte_cnt);
+        FlashStatus.busy=0;
     } else {
         /* Flash driver for QSPI is not ready */
+        FlashStatus.error=1;
+        FlashStatus.busy=0;
         return ARM_DRIVER_ERROR_UNSUPPORTED;
     }
-    return ARM_DRIVER_OK;
+    return cnt;
 }
 
 static int32_t ARM_Flash_EraseSector(uint32_t addr)
 {
     uint32_t rc = 0;
+    FlashStatus.error=0;
+    FlashStatus.busy=1;
 
     rc  = is_range_valid(FLASH0_DEV, addr);
     rc |= is_sector_aligned(FLASH0_DEV, addr);
     if (rc != 0) {
+        FlashStatus.error=1;
+        FlashStatus.busy=0;
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
@@ -241,8 +258,12 @@ static int32_t ARM_Flash_EraseSector(uint32_t addr)
                               + (addr - FLASH_REDIRECT_BASE)),
                      FLASH0_DEV->data->erased_value,
                      FLASH0_DEV->data->sector_size);
+
+        FlashStatus.busy=0;
     } else {
         /* Flash driver for QSPI is not ready */
+        FlashStatus.error=1;
+        FlashStatus.busy=0;
         return ARM_DRIVER_ERROR_UNSUPPORTED;
     }
     return ARM_DRIVER_OK;
@@ -253,6 +274,8 @@ static int32_t ARM_Flash_EraseChip(void)
     uint32_t i;
     uint32_t addr = FLASH0_DEV->memory_base;
     int32_t rc = ARM_DRIVER_ERROR_UNSUPPORTED;
+    FlashStatus.error=0;
+    FlashStatus.busy=1;
 
     /* Check driver capability erase_chip bit */
     if (DriverCapabilities.erase_chip == 1) {
@@ -273,6 +296,7 @@ static int32_t ARM_Flash_EraseChip(void)
             rc = ARM_DRIVER_OK;
         }
     }
+    FlashStatus.busy=0;
     return rc;
 }
 
