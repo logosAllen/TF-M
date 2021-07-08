@@ -196,11 +196,12 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
     bool is_valid = true;
     uint32_t extra_bytes = 0;
     uint32_t extra_word = 0;
+    uint32_t byte_cnt = cnt << DriverCapabilities.data_width;
 
     ARM_FLASH0_STATUS.error = DRIVER_STATUS_NO_ERROR;
 
     /* Check Flash memory boundaries */
-    is_valid = is_range_valid(&ARM_FLASH0_DEV, addr + cnt);
+    is_valid = is_range_valid(&ARM_FLASH0_DEV, addr + byte_cnt);
     if(is_valid != true) {
         ARM_FLASH0_STATUS.error = DRIVER_STATUS_ERROR;
         return ARM_DRIVER_ERROR_PARAMETER;
@@ -208,17 +209,28 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
 
     ARM_FLASH0_STATUS.busy = DRIVER_STATUS_BUSY;
 
-    if (cnt % data_width_byte[DriverCapabilities.data_width] != 0) {
-        extra_bytes = cnt % data_width_byte[DriverCapabilities.data_width];
-        cnt -= extra_bytes;
+
+    /*TODO:
+      this should do nothing, but need confirm. byte_cnt should always be divisable.
+    */
+    if (byte_cnt % data_width_byte[DriverCapabilities.data_width] != 0) {
+        extra_bytes = byte_cnt % data_width_byte[DriverCapabilities.data_width];
+        byte_cnt -= extra_bytes;
     }
 
-    err = mt25ql_command_read(ARM_FLASH0_DEV.dev, addr, data, cnt);
 
+    err = mt25ql_command_read(ARM_FLASH0_DEV.dev, addr, data, byte_cnt);
+
+    /*
+    TODO: this should mot run at all,
+    extra bytes=0 forever if the input is words,
+    also need confirm
+    */
     if (extra_bytes != 0) {
-        err = mt25ql_command_read(ARM_FLASH0_DEV.dev, addr + cnt, &extra_word,
+        err = mt25ql_command_read(ARM_FLASH0_DEV.dev, addr + byte_cnt,
+                                &extra_word,
                                 data_width_byte[DriverCapabilities.data_width]);
-        memcpy((char *) data + cnt, &extra_word, extra_bytes);
+        memcpy((char *) data + byte_cnt, &extra_word, extra_bytes);
     }
 
     ARM_FLASH0_STATUS.busy = DRIVER_STATUS_IDLE;
@@ -228,22 +240,24 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
         return ARM_DRIVER_ERROR;
     }
 
-    return ARM_DRIVER_OK;
+    return cnt;
 }
 
 static int32_t ARM_Flash_ProgramData(uint32_t addr,
                                      const void *data, uint32_t cnt)
 {
     enum mt25ql_error_t err = MT25QL_ERR_NONE;
+    uint32_t byte_cnt = cnt << DriverCapabilities.data_width;
 
     ARM_FLASH0_STATUS.error = DRIVER_STATUS_NO_ERROR;
+
 
     /* Check Flash memory boundaries and alignment with minimum write size
      * (program_unit), data size also needs to be a multiple of program_unit.
      */
-    if(!(is_range_valid(&ARM_FLASH0_DEV, addr + cnt) &&
+    if(!(is_range_valid(&ARM_FLASH0_DEV, addr + byte_cnt) &&
          is_write_aligned(&ARM_FLASH0_DEV, addr)     &&
-         is_write_aligned(&ARM_FLASH0_DEV, cnt)      )) {
+         is_write_aligned(&ARM_FLASH0_DEV, byte_cnt)      )) {
 
         ARM_FLASH0_STATUS.error = DRIVER_STATUS_ERROR;
         return ARM_DRIVER_ERROR_PARAMETER;
@@ -251,7 +265,7 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr,
 
     ARM_FLASH0_STATUS.busy = DRIVER_STATUS_BUSY;
 
-    err = mt25ql_command_write(ARM_FLASH0_DEV.dev, addr, data, cnt);
+    err = mt25ql_command_write(ARM_FLASH0_DEV.dev, addr, data, byte_cnt);
 
     ARM_FLASH0_STATUS.busy = DRIVER_STATUS_IDLE;
 
@@ -260,7 +274,7 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr,
         return ARM_DRIVER_ERROR;
     }
 
-    return ARM_DRIVER_OK;
+    return cnt;
 }
 
 static int32_t ARM_Flash_EraseSector(uint32_t addr)
