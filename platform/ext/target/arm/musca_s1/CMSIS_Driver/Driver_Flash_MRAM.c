@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -176,16 +176,22 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
 {
     uint32_t start_addr = FLASH0_DEV->memory_base + addr;
     int32_t rc = 0;
+    uint32_t byte_cnt = cnt << DriverCapabilities.data_width;
+    FlashStatus.error=0;
+    FlashStatus.busy=1;
 
     /* Check flash memory boundaries */
-    rc = is_range_valid(FLASH0_DEV, addr + cnt);
+    rc = is_range_valid(FLASH0_DEV, addr + byte_cnt);
     if (rc != 0) {
+        FlashStatus.error=1;
+        FlashStatus.busy=0;
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
     /* Flash interface just emulated over MRAM, use memcpy */
-    memcpy(data, (void *)start_addr, cnt);
-    return ARM_DRIVER_OK;
+    memcpy(data, (void *)start_addr, byte_cnt);
+    FlashStatus.busy=0;
+    return cnt;
 }
 
 static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
@@ -195,18 +201,25 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
     int32_t rc;
     bool cache_is_used = false;
     bool mram_fast_read_is_used = false;
+    uint32_t byte_cnt = cnt << DriverCapabilities.data_width;
+    FlashStatus.error=0;
+    FlashStatus.busy=1;
 
     /* Check flash memory boundaries and alignment with minimal write size */
-    rc  = is_range_valid(FLASH0_DEV, addr + cnt);
+    rc  = is_range_valid(FLASH0_DEV, addr + byte_cnt);
     rc |= is_write_aligned(FLASH0_DEV, addr);
-    rc |= is_write_aligned(FLASH0_DEV, cnt);
+    rc |= is_write_aligned(FLASH0_DEV, byte_cnt);
     if (rc != 0) {
+        FlashStatus.error=1;
+        FlashStatus.busy=0;
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
     /* Check if the flash area to write the data was erased previously */
-    rc = is_flash_ready_to_write((const uint8_t*)start_addr, cnt);
+    rc = is_flash_ready_to_write((const uint8_t*)start_addr, byte_cnt);
     if (rc != 0) {
+        FlashStatus.error=1;
+        FlashStatus.busy=0;
         return ARM_DRIVER_ERROR;
     }
 
@@ -224,7 +237,7 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
     }
 
     /* Flash interface just emulated over MRAM, use memcpy */
-    memcpy((void *)start_addr, data, cnt);
+    memcpy((void *)start_addr, data, byte_cnt);
 
     if (mram_fast_read_is_used) {
         musca_s1_scc_mram_fast_read_enable(&MUSCA_S1_SCC_DEV);
@@ -234,7 +247,8 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
         arm_cache_enable_blocking(&SSE_200_CACHE_DEV);
     }
 
-    return ARM_DRIVER_OK;
+    FlashStatus.busy=0;
+    return cnt;
 }
 
 static int32_t ARM_Flash_EraseSector(uint32_t addr)
@@ -243,10 +257,14 @@ static int32_t ARM_Flash_EraseSector(uint32_t addr)
     uint32_t rc;
     bool cache_is_used = false;
     bool mram_fast_read_is_used = false;
+    FlashStatus.error=0;
+    FlashStatus.busy=1;
 
     rc  = is_range_valid(FLASH0_DEV, addr);
     rc |= is_sector_aligned(FLASH0_DEV, addr);
     if (rc != 0) {
+        FlashStatus.error=1;
+        FlashStatus.busy=0;
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
@@ -275,7 +293,7 @@ static int32_t ARM_Flash_EraseSector(uint32_t addr)
     if (cache_is_used) {
         arm_cache_enable_blocking(&SSE_200_CACHE_DEV);
     }
-
+    FlashStatus.busy=0;
     return ARM_DRIVER_OK;
 }
 
@@ -286,7 +304,8 @@ static int32_t ARM_Flash_EraseChip(void)
     int32_t rc = ARM_DRIVER_ERROR_UNSUPPORTED;
     bool cache_is_used = false;
     bool mram_fast_read_is_used = false;
-
+    FlashStatus.error=0;
+    FlashStatus.busy=1;
     /* Disable cache and invalidate before changing MRAM content */
     if (arm_cache_is_enabled(&SSE_200_CACHE_DEV)) {
         cache_is_used = true;
@@ -319,7 +338,7 @@ static int32_t ARM_Flash_EraseChip(void)
     if (cache_is_used) {
         arm_cache_enable_blocking(&SSE_200_CACHE_DEV);
     }
-
+    FlashStatus.busy=0;
     return rc;
 }
 
