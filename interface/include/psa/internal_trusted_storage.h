@@ -28,6 +28,14 @@ extern "C" {
                                        */
 // This version of the header file is associated with 1.0 final release.
 
+/*
+ * ITS message types that distinguish ITS services.
+ */
+#define TFM_ITS_SET                1001
+#define TFM_ITS_GET                1002
+#define TFM_ITS_GET_INFO           1003
+#define TFM_ITS_REMOVE             1004
+
 /**
  * \brief Create a new, or modify an existing, uid/value pair
  *
