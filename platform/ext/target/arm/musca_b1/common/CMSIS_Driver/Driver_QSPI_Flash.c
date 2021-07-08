@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2013-2021 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -183,11 +183,12 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
 {
     enum mt25ql_error_t err = MT25QL_ERR_NONE;
     bool is_valid = true;
+    uint32_t byte_cnt = cnt << DriverCapabilities.data_width;
 
     ARM_FLASH0_STATUS.error = DRIVER_STATUS_NO_ERROR;
 
     /* Check Flash memory boundaries */
-    is_valid = is_range_valid(&ARM_FLASH0_DEV, addr + cnt);
+    is_valid = is_range_valid(&ARM_FLASH0_DEV, addr + byte_cnt);
     if(is_valid != true) {
         ARM_FLASH0_STATUS.error = DRIVER_STATUS_ERROR;
         return ARM_DRIVER_ERROR_PARAMETER;
@@ -195,7 +196,7 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
 
     ARM_FLASH0_STATUS.busy = DRIVER_STATUS_BUSY;
 
-    err = mt25ql_command_read(ARM_FLASH0_DEV.dev, addr, data, cnt);
+    err = mt25ql_command_read(ARM_FLASH0_DEV.dev, addr, data, byte_cnt);
 
     ARM_FLASH0_STATUS.busy = DRIVER_STATUS_IDLE;
 
@@ -204,7 +205,7 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
         return ARM_DRIVER_ERROR;
     }
 
-    return ARM_DRIVER_OK;
+    return cnt;
 }
 
 static int32_t ARM_Flash_ProgramData(uint32_t addr,
@@ -213,13 +214,14 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr,
     enum mt25ql_error_t err = MT25QL_ERR_NONE;
 
     ARM_FLASH0_STATUS.error = DRIVER_STATUS_NO_ERROR;
+    uint32_t byte_cnt = cnt << DriverCapabilities.data_width;
 
     /* Check Flash memory boundaries and alignment with minimum write size
      * (program_unit), data size also needs to be a multiple of program_unit.
      */
-    if(!(is_range_valid(&ARM_FLASH0_DEV, addr + cnt) &&
+    if(!(is_range_valid(&ARM_FLASH0_DEV, addr + byte_cnt) &&
          is_write_aligned(&ARM_FLASH0_DEV, addr)     &&
-         is_write_aligned(&ARM_FLASH0_DEV, cnt)      )) {
+         is_write_aligned(&ARM_FLASH0_DEV, byte_cnt)      )) {
 
         ARM_FLASH0_STATUS.error = DRIVER_STATUS_ERROR;
         return ARM_DRIVER_ERROR_PARAMETER;
@@ -227,7 +229,7 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr,
 
     ARM_FLASH0_STATUS.busy = DRIVER_STATUS_BUSY;
 
-    err = mt25ql_command_write(ARM_FLASH0_DEV.dev, addr, data, cnt);
+    err = mt25ql_command_write(ARM_FLASH0_DEV.dev, addr, data, byte_cnt);
 
     ARM_FLASH0_STATUS.busy = DRIVER_STATUS_IDLE;
 
@@ -236,7 +238,7 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr,
         return ARM_DRIVER_ERROR;
     }
 
-    return ARM_DRIVER_OK;
+    return cnt;
 }
 
 static int32_t ARM_Flash_EraseSector(uint32_t addr)
