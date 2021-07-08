@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171301a5_fd2a3128",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Can you add doxygen style descriptions for each of the fields? This would help self-documenting the code and the design",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfbf60cf_9cdb80d9",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Instead of storing it as pointer, it would probably help readability to have an accessor macro or inline function, i.e. struct plat_otp_layout_t *get_otp_base() {return (struct (plat_otp_layout_t *)(DX_BASE_CC + OTP_BASE_OFFSET)}, so that callers can extract fields from the layout by using get_otp_base()-\u003emy_field",
+      "range": {
+        "startLine": 78,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56120ec_791d2f72",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Please add a description of where the offset 0x2000 is coming from (Better to use a #define for the offset and document that define)",
+      "range": {
+        "startLine": 79,
+        "startChar": 31,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15bdfcb_1da4fc8a",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Would be good to have a comment here which describes how the read is being performed (i.e. describe the alignment offset purpose etc)",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 67
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8318db_7959be3d",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Should we use cc_pal_mem.c abstracted function for platform-specific behaviour? I think that will eventually turn into a call into memcpy(), but probably helps keeping the code more generic. I understand though the memcpy() et al. are directly used in order parts of the SW stack without going through that abstraction.",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd0f759_f6ab2900",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Put offsets in #define and document them.",
+      "range": {
+        "startLine": 115,
+        "startChar": 50,
+        "endLine": 115,
+        "endChar": 56
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fac2c90_34e9229d",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Do we have any particular constraint on the read, i.e. only word reads etc? A possible performance-improved version of count 1 bit algorithm is as follows:\n\nunsigned count_ones(unsigned num)\n{\n  unsigned counter \u003d 0;\n\n  while (num) {\n    counter++;\n    num \u0026\u003d (num-1);\n  }\n\n  return counter;\n}\n\nthis is for 32-bit words, can be extended as needed for multiple words or for reading byte by byte",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529cb706_afaa6c34",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Check platform functions here as well.",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 14
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc39ec6_007a7ea9",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "I think all public functions of this module should be prefixed from tfm_plat as they all belong to the tfm platform HAL.",
+      "range": {
+        "startLine": 239,
+        "startChar": 20,
+        "endLine": 239,
+        "endChar": 44
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f33930a_7167f810",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Should we use the available APIs to read the lcs? similarly to what is done in the attest_hal.c? Where the values are mapped to CC values to TFM values. I would like to minimize the number of different functions doing the same thing.",
+      "range": {
+        "startLine": 316,
+        "startChar": 13,
+        "endLine": 316,
+        "endChar": 65
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63bd6289_7580f220",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "offset better to be in #defines. Plus, as we do poling of register bit in another part of this file, would be good to have a macro associated to accessing it.",
+      "range": {
+        "startLine": 349,
+        "startChar": 50,
+        "endLine": 349,
+        "endChar": 56
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d995a46_d6377977",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Not really clear to me what the 2 factor has to do with the conversion from words to byte... :) Maybe better trying to be more explicative with the computation done here.",
+      "range": {
+        "startLine": 352,
+        "startChar": 23,
+        "endLine": 353,
+        "endChar": 16
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78914d49_c895d34b",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Put in #define.",
+      "range": {
+        "startLine": 355,
+        "startChar": 48,
+        "endLine": 355,
+        "endChar": 54
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45bc9ce_ecd5c645",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Be consistent with spaces after if\u0027s.",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 6
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1eaa1b_d9ce6c19",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "Do we have any reference to a design document which describes events and state transitions? If not, maybe better to add some more explanations in comments.",
+      "range": {
+        "startLine": 474,
+        "startChar": 4,
+        "endLine": 474,
+        "endChar": 43
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df04225_6805db67",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-08T16:08:27Z",
+      "side": 1,
+      "message": "better to add references to documentation for this bit",
+      "range": {
+        "startLine": 493,
+        "startChar": 19,
+        "endLine": 493,
+        "endChar": 34
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
