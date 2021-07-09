@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c9074f_4684f91c",
+        "filename": "platform/ext/target/arm/mps2/an519/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-07-09T07:55:39Z",
+      "side": 1,
+      "message": "Hi Kevin,\nCan also use \"$\u003c$\u003cNOT:$\u003cOR:$\u003cBOOL:${TFM_ENABLE_SLIH_TEST}\u003e,$\u003cBOOL:${TFM_ENABLE_FLIH_TEST}\u003e\u003e\u003e:xxx\u003e\", just adding a \"NOT\" at the start of \"line 110\" expression since these two are opposite conditions.",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 93
+      },
+      "revId": "c69ab907a5db7a9bf4fb654ca61b5d6b1309847f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
