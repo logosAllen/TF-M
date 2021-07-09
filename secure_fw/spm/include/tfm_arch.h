@@ -26,6 +26,11 @@
 
 #define XPSR_T32            0x01000000
 
+/* Exception numbers */
+#define EXC_NUM_THREAD_MODE             (0)
+#define EXC_NUM_SVCALL                  (11)
+#define EXC_NUM_PENDSV                  (14)
+
 /* General core state context */
 struct tfm_state_context_t {
     uint32_t    r0;
