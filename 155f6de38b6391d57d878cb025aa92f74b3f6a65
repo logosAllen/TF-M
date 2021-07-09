@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91246ec8_78d8e558",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-07-09T22:46:32Z",
+      "side": 1,
+      "message": "Yeah, I was clearly confused when I wrote that - sorry!",
+      "parentUuid": "a5c2c0e5_ef1b31a5",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f090481a_c02c3e69",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Cheers for the catch - I tried to double-check the maths on all of these but inevitably a few mistakes slipped through.",
       "parentUuid": "747e75b7_e6396f4b",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab9c5b3_15afb9fb",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-07-09T22:46:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dee79f76_d9e51817",
       "range": {
         "startLine": 33,
         "startChar": 1,
