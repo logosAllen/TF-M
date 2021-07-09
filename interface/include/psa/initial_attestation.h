@@ -24,6 +24,12 @@
 extern "C" {
 #endif
 
+/*
+ * Initial Attestation message types that distinguish Attest services.
+ */
+#define TFM_ATTEST_GET_TOKEN       1001
+#define TFM_ATTEST_GET_TOKEN_SIZE  1002
+
 /**
  * \brief PSA INITIAL ATTESTATION API version
  *
