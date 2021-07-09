@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74dbe059_081a3482",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-09T11:24:35Z",
+      "side": 1,
+      "message": "The improvement is in readability. When I first had reviewed the function below, I would not know where otp comes from without having a look at other parts of the code. A method that returns the base address, helps modularizing the code and the interactions between different functions. Re debuggability, I don\u0027t think it really changes much, otp remains a global variable in the debugger. If we think inlining might not be done properly by the compiler, we might use function-style macros (although I still prefer inline functions and I trust compilers to work properly :) )",
+      "parentUuid": "08161f00_c1f78f98",
+      "range": {
+        "startLine": 78,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d56120ec_791d2f72",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "This isn\u0027t really platform-specific though. As long as that function implements the semantics of memcpy then it\u0027s fine to use, so I can\u0027t obviously see a situation where we\u0027d need to swap it.\n\nAlso, this would be pulling in cc_pal_mem where we don\u0027t currently link to it, which increases linking complexity slightly.",
       "parentUuid": "0d8318db_7959be3d",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795a4ff4_cac0a6f3",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-09T11:24:35Z",
+      "side": 1,
+      "message": "In the current implementation, they are not platform specific, for any of our platforms. But in general, there might be cases where the platform wants to redefine those functions to fulfill some particular platform specific constraint or add additional security requirements (for example, related to timings). I think this was the rationale beyond the introduction of the tfm_ abstraction for this kind of operations (see tfm_memcpy).\n\nNow we have two different kind of abstraction layers, one due to the integration of the CC stack with the TF-M HAL, and the one provided by TF-M itself. So, ideally, to be logically consistent, we should use cc_pal_xxx functions in the CC stack, and redefine those functions to tfm_memcpy() for a \"TF-M HAL\" based platform, because in our use-cases we are integrating the CC stack into TF-M. This causes overhead though, and I think this style is not followed consistently in the rest of the CC stack anyway. To summarise, we have three options:\n\n1. memcpy() - simple, less generic\n2. tfm_memcpy() - follows the TF-M imposed abstraction.\n3. cc_pal_mem_xxx (i.e. CC_memCopyPlat) and create an abstraction layer in CC which targets a \"TF-M based platform\". - This is probably overkill for this patch, and needs to be re-evaluated for performance/complexity/requirements tradeoffs.\n\nI would either go 1 or 2 in this case. I leave it to you if you strongly feel that using 2 is not adding anything here, we can go for 1. Currently this does not have any impact, tut that would make me question the usefulness of the tfm_memcpy() et al. abstractions in the rest of the codebase for the future.",
+      "parentUuid": "fc6eb0e8_a99b6279",
       "range": {
         "startLine": 106,
         "startChar": 8,
@@ -449,6 +497,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86e97e50_d2e886dd",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-09T11:24:35Z",
+      "side": 1,
+      "message": "Ah, I see, I only reviewed this file so far so I missed other changes. As long as we don\u0027t duplicate things, I am ok whatever strategy followed. I would probably still add a dedicated public function just to read the LCS though, as it looks like an important use cases which deserves a tfm_plat_get_lcs() instead of tfm_plat_read_otp(PLAT_OTP_ID_LCS, ...) (even though the former ends up just wrapping on the latter). Only one minor requirement: keep a dedicated function to map from CC-LCSs to TFM-LCSs encodings.",
+      "parentUuid": "dbc16a5c_c53fa8ed",
+      "range": {
+        "startLine": 316,
+        "startChar": 13,
+        "endLine": 316,
+        "endChar": 65
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63bd6289_7580f220",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -484,6 +556,30 @@
       "side": 1,
       "message": "ack - though it\u0027s not the same register we\u0027re polling (as per the comments at on the reads.)",
       "parentUuid": "63bd6289_7580f220",
+      "range": {
+        "startLine": 349,
+        "startChar": 50,
+        "endLine": 349,
+        "endChar": 56
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f2889f_fde95ee7",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-09T11:24:35Z",
+      "side": 1,
+      "message": "Yes, I was thinking on having something like\n\nwhile (CHECK_MY_BIT(name_of_the_register) {\n};",
+      "parentUuid": "f7b8b76d_c1a49590",
       "range": {
         "startLine": 349,
         "startChar": 50,
