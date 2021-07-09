@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08161f00_c1f78f98",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "I\u0027m not too sure about this - one large advantage of having it as a pointer is that you can read it easily using a debugger.\n\nI\u0027m not sure what benefit changing this to a getter function would have - we lose some minor things (particularly if the compiler doesn\u0027t inline the function properly), and don\u0027t seem to gain much.",
+      "parentUuid": "dfbf60cf_9cdb80d9",
+      "range": {
+        "startLine": 78,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d56120ec_791d2f72",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2021-07-08T16:08:27Z",
       "side": 1,
       "message": "Please add a description of where the offset 0x2000 is coming from (Better to use a #define for the offset and document that define)",
+      "range": {
+        "startLine": 79,
+        "startChar": 31,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abf94f6_ba49489c",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "d56120ec_791d2f72",
       "range": {
         "startLine": 79,
         "startChar": 31,
@@ -95,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0cb0980_8410a8b4",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "Ack, will document the alignment issues, and how we work around them",
+      "parentUuid": "b15bdfcb_1da4fc8a",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 67
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d8318db_7959be3d",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -106,6 +178,30 @@
       "writtenOn": "2021-07-08T16:08:27Z",
       "side": 1,
       "message": "Should we use cc_pal_mem.c abstracted function for platform-specific behaviour? I think that will eventually turn into a call into memcpy(), but probably helps keeping the code more generic. I understand though the memcpy() et al. are directly used in order parts of the SW stack without going through that abstraction.",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6eb0e8_a99b6279",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "This isn\u0027t really platform-specific though. As long as that function implements the semantics of memcpy then it\u0027s fine to use, so I can\u0027t obviously see a situation where we\u0027d need to swap it.\n\nAlso, this would be pulling in cc_pal_mem where we don\u0027t currently link to it, which increases linking complexity slightly.",
+      "parentUuid": "0d8318db_7959be3d",
       "range": {
         "startLine": 106,
         "startChar": 8,
@@ -141,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0f37fe0_e79fd0fc",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "8dd0f759_f6ab2900",
+      "range": {
+        "startLine": 115,
+        "startChar": 50,
+        "endLine": 115,
+        "endChar": 56
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fac2c90_34e9229d",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -152,6 +272,30 @@
       "writtenOn": "2021-07-08T16:08:27Z",
       "side": 1,
       "message": "Do we have any particular constraint on the read, i.e. only word reads etc? A possible performance-improved version of count 1 bit algorithm is as follows:\n\nunsigned count_ones(unsigned num)\n{\n  unsigned counter \u003d 0;\n\n  while (num) {\n    counter++;\n    num \u0026\u003d (num-1);\n  }\n\n  return counter;\n}\n\nthis is for 32-bit words, can be extended as needed for multiple words or for reading byte by byte",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea26ce8_dabfb290",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "No constraints on this one, it\u0027s just a simple implementation. I\u0027ll swap it out for your one (though performance isn\u0027t super critical because it only gets a couple of times on startup / provisioning)",
+      "parentUuid": "7fac2c90_34e9229d",
       "range": {
         "startLine": 118,
         "startChar": 0,
@@ -210,6 +354,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0ca84c5_cf78d0cb",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "This should be static, good catch",
+      "parentUuid": "0fc39ec6_007a7ea9",
+      "range": {
+        "startLine": 239,
+        "startChar": 20,
+        "endLine": 239,
+        "endChar": 44
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f33930a_7167f810",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -221,6 +389,30 @@
       "writtenOn": "2021-07-08T16:08:27Z",
       "side": 1,
       "message": "Should we use the available APIs to read the lcs? similarly to what is done in the attest_hal.c? Where the values are mapped to CC values to TFM values. I would like to minimize the number of different functions doing the same thing.",
+      "range": {
+        "startLine": 316,
+        "startChar": 13,
+        "endLine": 316,
+        "endChar": 65
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2dde36_ba06b099",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "The attest hal files for the musca b1/s1 have been removed as part of this change :) So effectively that function has been moved into this file.\n\nThose functions used crypto_hw_accelerator_get_lcs to read the LCS. I think in future we might want to remove that function and tidy up that API, since the default way to get the LCS should now be though the OTP apis. \n\nWe can either remove that and call directly into the cryptocell apis here, or leave it for now and call into crypto_hw_accelerator_get_lcs, or leave this as-is. What do you think?",
+      "parentUuid": "0f33930a_7167f810",
       "range": {
         "startLine": 316,
         "startChar": 13,
@@ -256,6 +448,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7b8b76d_c1a49590",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "ack - though it\u0027s not the same register we\u0027re polling (as per the comments at on the reads.)",
+      "parentUuid": "63bd6289_7580f220",
+      "range": {
+        "startLine": 349,
+        "startChar": 50,
+        "endLine": 349,
+        "endChar": 56
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d995a46_d6377977",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -267,6 +483,30 @@
       "writtenOn": "2021-07-08T16:08:27Z",
       "side": 1,
       "message": "Not really clear to me what the 2 factor has to do with the conversion from words to byte... :) Maybe better trying to be more explicative with the computation done here.",
+      "range": {
+        "startLine": 352,
+        "startChar": 23,
+        "endLine": 353,
+        "endChar": 16
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d984eb_0432db35",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "ack, this has now confused a few people.",
+      "parentUuid": "1d995a46_d6377977",
       "range": {
         "startLine": 352,
         "startChar": 23,
@@ -302,6 +542,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8804df6_f76ce3db",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "78914d49_c895d34b",
+      "range": {
+        "startLine": 355,
+        "startChar": 48,
+        "endLine": 355,
+        "endChar": 54
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e45bc9ce_ecd5c645",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -313,6 +577,30 @@
       "writtenOn": "2021-07-08T16:08:27Z",
       "side": 1,
       "message": "Be consistent with spaces after if\u0027s.",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 6
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ddfa59a_fb620d3e",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e45bc9ce_ecd5c645",
       "range": {
         "startLine": 356,
         "startChar": 4,
@@ -348,6 +636,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8d64ce8_945392ad",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "Should be described by the PSA spec, I\u0027d hope at least. I can add a LCS transition note in the header for this file.",
+      "parentUuid": "af1eaa1b_d9ce6c19",
+      "range": {
+        "startLine": 474,
+        "startChar": 4,
+        "endLine": 474,
+        "endChar": 43
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1df04225_6805db67",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -359,6 +671,30 @@
       "writtenOn": "2021-07-08T16:08:27Z",
       "side": 1,
       "message": "better to add references to documentation for this bit",
+      "range": {
+        "startLine": 493,
+        "startChar": 19,
+        "endLine": 493,
+        "endChar": 34
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e52900_8199cf94",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:01:17Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "1df04225_6805db67",
       "range": {
         "startLine": 493,
         "startChar": 19,
