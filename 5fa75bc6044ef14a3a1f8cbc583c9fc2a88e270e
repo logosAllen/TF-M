@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba1b102_61026e7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-07-09T23:01:02Z",
+      "side": 1,
+      "message": "As it stands, this breaks the PSoC64 build.\nI do like the idea of providing a common implementation of this functionality, though, and I\u0027m happy to test on PSoC64.\n\n$ cmake -S . -B build_GNUARM_Relwithdebinfo \u0027-GUnix Makefiles\u0027 -DTFM_PLATFORM\u003dcypress/psoc64 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_GNUARM.cmake -DCMAKE_BUILD_TYPE\u003dRelwithdebinfo -DTEST_NS\u003dON -DTEST_S\u003dON -DTFM_ISOLATION_LEVEL\u003d2\n[...]\n/lhome/cbrand/work/trees_2/psoc6_atfm/trusted-firmware-m/platform/ext/target/cypress/psoc64/driver_smpu.c:242: undefined reference to `nvc_flash_block\u0027\ncollect2: error: ld returned 1 exit status\nsecure_fw/CMakeFiles/tfm_s.dir/build.make:440: recipe for target \u0027bin/tfm_s.axf\u0027 failed\ngmake[2]: *** [bin/tfm_s.axf] Error 1\n",
+      "revId": "5fa75bc6044ef14a3a1f8cbc583c9fc2a88e270e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85ce6ff_dd6cfe2c",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-07-09T23:01:02Z",
+      "side": 1,
+      "message": "Should these be conditional on BL2? It seems that a significant amount of code could disappear if we\u0027re not building BL2",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 37
+      },
+      "revId": "5fa75bc6044ef14a3a1f8cbc583c9fc2a88e270e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8bbeb3_9ecbfa7a",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-07-09T23:01:02Z",
+      "side": 1,
+      "message": "In tfm_plat_read_nv_counter(), the PS ones were conditional on TFM_PARTITION_PROTECTED_STORAGE - presumably the same should be true here...?",
+      "range": {
+        "startLine": 196,
+        "startChar": 8,
+        "endLine": 196,
+        "endChar": 36
+      },
+      "revId": "5fa75bc6044ef14a3a1f8cbc583c9fc2a88e270e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
