@@ -16,6 +16,24 @@
       "message": "A minor concern is: DEFAULT_MCUBOOT_FLASH_MAP directives make the files much complex and unreadable.\nMay I suggest to put the default map into a dedicated default flash map file? Then DEFAULT_MCUBOOT_FLASH_MAP directive is only used to control whether this default flash map file is included.\nThe existing flash map files can maintain the common logic.",
       "revId": "02f12761c2d8e390888d0d56f1e6cfc025d82731",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd7ae74_7d69f28b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-07-09T10:05:29Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "a647281f_d135fa02",
+      "revId": "02f12761c2d8e390888d0d56f1e6cfc025d82731",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
