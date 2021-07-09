@@ -8,6 +8,7 @@
 #include "bitops.h"
 #include "psa/service.h"
 #include "spm_ipc.h"
+#include "tfm_arch.h"
 #include "tfm_core_utils.h"
 #include "tfm_memory_utils.h"
 #include "load/partition_defs.h"
@@ -25,14 +26,35 @@
 #define GET_STATELESS_SERVICE(index)    (stateless_services_ref_tbl[index])
 extern struct service_t *stateless_services_ref_tbl[];
 
+/* Get the ns_caller info from context */
+static bool tfm_spm_is_ns_caller(void)
+{
+    struct partition_t *partition = tfm_spm_get_running_partition();
+    bool ns_caller = false;
+
+    if (!partition) {
+        tfm_core_panic();
+    }
+
+    /* Multi-core NS PSA API request is processed by pendSV. */
+    if (__get_active_exc_num() == EXC_NUM_PENDSV) {
+        ns_caller = true;
+    } else {
+        ns_caller = (partition->p_ldinf->pid == TFM_SP_NON_SECURE_ID);
+    }
+
+    return ns_caller;
+}
+
 uint32_t tfm_spm_client_psa_framework_version(void)
 {
     return PSA_FRAMEWORK_VERSION;
 }
 
-uint32_t tfm_spm_client_psa_version(uint32_t sid, bool ns_caller)
+uint32_t tfm_spm_client_psa_version(uint32_t sid)
 {
     struct service_t *service;
+    bool ns_caller = tfm_spm_is_ns_caller();
 
     /*
      * It should return PSA_VERSION_NONE if the RoT Service is not
@@ -54,14 +76,14 @@ uint32_t tfm_spm_client_psa_version(uint32_t sid, bool ns_caller)
     return service->p_ldinf->version;
 }
 
-psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
-                                        bool ns_caller)
+psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
 {
     struct service_t *service;
     struct tfm_msg_body_t *msg;
     struct tfm_conn_handle_t *connect_handle;
     int32_t client_id;
     psa_handle_t handle;
+    bool ns_caller = tfm_spm_is_ns_caller();
 
     /*
      * It is a PROGRAMMER ERROR if the RoT Service does not exist on the
@@ -131,7 +153,7 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
 psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
                                      const psa_invec *inptr, size_t in_num,
                                      psa_outvec *outptr, size_t out_num,
-                                     bool ns_caller, uint32_t privileged)
+                                     uint32_t privileged)
 {
     psa_invec invecs[PSA_MAX_IOVEC];
     psa_outvec outvecs[PSA_MAX_IOVEC];
@@ -141,6 +163,12 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     int i, j;
     int32_t client_id;
     uint32_t sid, version, index;
+    bool ns_caller = tfm_spm_is_ns_caller();
+
+    /* The request type must be zero or positive. */
+    if (type < 0) {
+        TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
+    }
 
     /* It is a PROGRAMMER ERROR if in_len + out_len > PSA_MAX_IOVEC. */
     if ((in_num > PSA_MAX_IOVEC) ||
@@ -309,12 +337,13 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     return PSA_SUCCESS;
 }
 
-void tfm_spm_client_psa_close(psa_handle_t handle, bool ns_caller)
+void tfm_spm_client_psa_close(psa_handle_t handle)
 {
     struct service_t *service;
     struct tfm_msg_body_t *msg;
     struct tfm_conn_handle_t *conn_handle;
     int32_t client_id;
+    bool ns_caller = tfm_spm_is_ns_caller();
 
     /* It will have no effect if called with the NULL handle */
     if (handle == PSA_NULL_HANDLE) {
