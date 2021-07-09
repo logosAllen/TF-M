@@ -425,6 +425,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbc16a5c_c53fa8ed",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-09T09:57:35Z",
+      "side": 1,
+      "message": "One possible issue with this is that we\u0027ve ifdefed in a bunch of special-case code for the musca_s1 into the cryptocell library (including the mbedtls_mng_lcsGet function we\u0027re talking about here), which is likely to cause problems.",
+      "parentUuid": "3c2dde36_ba06b099",
+      "range": {
+        "startLine": 316,
+        "startChar": 13,
+        "endLine": 316,
+        "endChar": 65
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63bd6289_7580f220",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
