@@ -152,17 +152,18 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
 
 psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
                                      const psa_invec *inptr, size_t in_num,
-                                     psa_outvec *outptr, size_t out_num,
-                                     uint32_t privileged)
+                                     psa_outvec *outptr, size_t out_num)
 {
     psa_invec invecs[PSA_MAX_IOVEC];
     psa_outvec outvecs[PSA_MAX_IOVEC];
     struct tfm_conn_handle_t *conn_handle;
+    struct partition_t *partition;
     struct service_t *service;
     struct tfm_msg_body_t *msg;
     int i, j;
     int32_t client_id;
     uint32_t sid, version, index;
+    uint32_t privileged = TFM_PARTITION_UNPRIVILEGED_MODE;
     bool ns_caller = tfm_spm_is_ns_caller();
 
     /* The request type must be zero or positive. */
@@ -253,6 +254,20 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
         /* FixMe: Need to implement one mechanism to resolve this failure. */
         tfm_core_panic();
     }
+
+#if defined(TFM_MULTI_CORE_TOPOLOGY) || defined(FORWARD_PROT_MSG)
+    /* Multi-core NS client is unprivileged. */
+    if (__get_active_exc_num() == EXC_NUM_PENDSV) {
+        privileged = TFM_PARTITION_UNPRIVILEGED_MODE;
+    }
+#else
+    partition = tfm_spm_get_running_partition();
+    if (!partition) {
+        tfm_core_panic();
+    }
+    privileged = tfm_spm_partition_get_privileged_mode(
+                                                    partition->p_ldinf->flags);
+#endif
 
     /*
      * Read client invecs from the wrap input vector. It is a PROGRAMMER ERROR
