@@ -1,0 +1,325 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a981ce9_2ae4c6ce",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Is this still required with workaround patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10628/1/lib/ext/mbedcrypto/0003-Disable-export-MbedTLSTargets.patch?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca681d8_a33af75e",
+        "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "If SHA256 already work perfectly, I guess it is unnecessary to enable SHA224.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d756a45_358a209a",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Can you pls confirm the tag?",
+      "range": {
+        "startLine": 189,
+        "startChar": 41,
+        "endLine": 189,
+        "endChar": 65
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112af5a6_102e8541",
+        "filename": "interface/include/psa/crypto_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "If this head file is added, this file https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/crypto/tfm_mbedcrypto_include.h shall be removed.\n\nHowever, I\u0027d prefer to keep tfm_mbedcrypto_include.h and get rid of this crypto_platform.h\nThis interface/psa folder shall provide a standard PSA Crypto API, without as few mbed TLS as possible.",
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0203ef01_e496c631",
+        "filename": "lib/ext/mbedcrypto/0003-Disable-export-MbedTLSTargets.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Why not directly remove those export?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfe6e87_e98b5987",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_medium.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Please disable it.",
+      "range": {
+        "startLine": 1795,
+        "startChar": 0,
+        "endLine": 1795,
+        "endChar": 24
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9800d437_c44269f1",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_medium.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Please disable it.",
+      "range": {
+        "startLine": 1825,
+        "startChar": 0,
+        "endLine": 1825,
+        "endChar": 24
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2007997c_edddb7d7",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_small.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Please disable it.",
+      "range": {
+        "startLine": 1795,
+        "startChar": 0,
+        "endLine": 1795,
+        "endChar": 24
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe51befb_08b1c687",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_small.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Please disable it.",
+      "range": {
+        "startLine": 1825,
+        "startChar": 0,
+        "endLine": 1825,
+        "endChar": 24
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde0c534_3dd24eb7",
+        "filename": "lib/ext/psa_arch_tests/0001-Fix-wrong-expected-return-value-in-test-46-and-47.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Can you point me to the issue ticket, if it exists?",
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b9d618_25462014",
+        "filename": "lib/ext/psa_arch_tests/0002-Enable-Crypto-1.0-test-cases.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "So Arch test doesn\u0027t provide a way to configure CRYPTO_1_0?",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1005e709_6a608268",
+        "filename": "lib/ext/psa_arch_tests/0002-Enable-Crypto-1.0-test-cases.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "CRYPTO_1_0 is defined above in line 26. Why to remove this directive?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea15eecf_699f0a97",
+        "filename": "lib/ext/psa_arch_tests/0003-Workaround-for-removal-of-initial-attest-get-public-.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "TAB",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8b2f90_5e9bec02",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Please update this block.",
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c71b06_9b63bc41",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T06:29:32Z",
+      "side": 1,
+      "message": "Similar issue here.\noperation is not updated actually.",
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
