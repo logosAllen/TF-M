@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8595734_ef249734",
+        "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T03:02:06Z",
+      "side": 1,
+      "message": "Please use ON instead.",
+      "range": {
+        "startLine": 15,
+        "startChar": 38,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "db19c477d517d70775482760b9a7174de0c04bd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce98503b_e65ff8cf",
+        "filename": "platform/ext/target/arm/musca_b1/sse_200/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T03:02:06Z",
+      "side": 1,
+      "message": "Please use ON instead.",
+      "range": {
+        "startLine": 51,
+        "startChar": 38,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "db19c477d517d70775482760b9a7174de0c04bd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750ee43b_59c4fe88",
+        "filename": "platform/ext/target/arm/musca_b1/sse_200/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T03:02:06Z",
+      "side": 1,
+      "message": "The two branch can be separated.\n\n```\n    if (TFM_ENABLE_FLIH_TEST)\n        message(FATAL_ERROR \"FLIH_TEST has not been supported!\")\n\n    # FLIH and SLIH testing can not be enabled at the same time\n    set(TFM_ENABLE_SLIH_TEST      TRUE         CACHE BOOL      \"Enable SLIH testing\")\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 89
+      },
+      "revId": "db19c477d517d70775482760b9a7174de0c04bd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
