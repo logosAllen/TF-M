@@ -1,0 +1,365 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3d2d8f_0b5a748a",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "Pls use ON instead.",
+      "range": {
+        "startLine": 96,
+        "startChar": 42,
+        "endLine": 96,
+        "endChar": 52
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76fd8937_2949f655",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "alignment :)",
+      "range": {
+        "startLine": 96,
+        "startChar": 40,
+        "endLine": 96,
+        "endChar": 42
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cacaad6e_ffa6c127",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "missing a , ?",
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884d221b_ebe7652a",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "nit: over 80 chars",
+      "range": {
+        "startLine": 57,
+        "startChar": 80,
+        "endLine": 57,
+        "endChar": 85
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cec784a_ffd6eede",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "suggest to change it as sizeof(*values)",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 82
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "437d9d27_cbbd0215",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "Will there be any padding between structure members?\n\nDifferent toolchains may add different paddings. (Rarely) Different version of images built by diverse toolchains may behavior differently.\n\nThe behavior can be consistent with different toolchains, if the structures can be programed one by one, skipping the paddings. But it can be more complex of course.",
+      "range": {
+        "startLine": 87,
+        "startChar": 53,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a45ccb_959bf285",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "nit: over 80 chars",
+      "range": {
+        "startLine": 104,
+        "startChar": 55,
+        "endLine": 104,
+        "endChar": 86
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ad8955_e9862c49",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "suggest sizeof(*values)",
+      "range": {
+        "startLine": 115,
+        "startChar": 31,
+        "endLine": 115,
+        "endChar": 68
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d667ef_04829db2",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "The data are bit-wise value?",
+      "range": {
+        "startLine": 116,
+        "startChar": 38,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6ee138_c9654f86",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "Probably tfm_memcmp()?\nNeed @Ken and @Kevin\u0027s help.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e16e0d9_4f8a0edf",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "|| can be aligned with \"values\" as they are in the same level.",
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e5b6c5_1dc98f36",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "Perhaps #ifndef/#define pair is still required here.",
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a99f61_d3a0c69c",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "Is a struct required to wrap this array?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17fb1f5_cc1ee9ed",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "missing a ,?",
+      "range": {
+        "startLine": 9,
+        "startChar": 68,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f35f949_5e9b48ae",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "Does the actual read size matter?",
+      "range": {
+        "startLine": 43,
+        "startChar": 70,
+        "endLine": 43,
+        "endChar": 77
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85022a30_1a0627c6",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "Does the actual write length matter?",
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8088b909_fd600436",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:06:47Z",
+      "side": 1,
+      "message": "Is this empty line intended?",
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
