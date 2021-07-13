@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ed61bd08_1ceada04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T03:39:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2219ebc2_53e56a90",
+      "revId": "3b177b6dbada72b1b0f082258cba407ce6b8163e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a824d218_50626ce8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-13T03:11:38Z",
       "side": 1,
       "message": "Interesting patch.\nI\u0027d like confirm the use case of this out-of-tree build first:\nQ1: What\u0027s inside the out-of-tree folder? I\u0027m expect the following:\n - A manifest list yaml like https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10636/1/test/test_services/tfm_test_manifest_list.yaml that descripts the Secure Partitions in the folder\n - Sub-folders contain Secure Partitions codes: a Partition manifest, build support (CMakeLists.txt) and the core logic c codes.\nQ2: Looks like multiple manifest list is supported, does it mean multiple out-of-tree folder is supported? Or is it a single out-of-tree folder that contains multiple manifest list?",
+      "revId": "3b177b6dbada72b1b0f082258cba407ce6b8163e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dca55b9_ced51c46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T03:39:16Z",
+      "side": 1,
+      "message": "A1: The folder doesn\u0027t matter.\n    TFM_EXTRA_MANIFEST_LIST --\u003e manifest list --\u003e manifest file.\n    TFM_EXTRA_PARTITION_PATH --\u003e secure partition folders, each of which contains a CMakeLists.txt\n\n    But usually it is expected that the out-of-tree partitions can be implemented as:\n    - A single out-of-tree partition\n      The folder consists of\n      a. manifest list\n      b. manifest file. Referred by a relative path in manifest list\n      c. CMakeLists.txt\n      d. source code.\n\n    - Multiple out-of-tree partitions\n      a. Top-level folder containing multiple out-of-tree partitions.\n         Take TF-M test services as an example: Multiple manifest lists and a single top-level CMakeLists.txt. Only the top-level folder is specified in TFM_EXTRA_PARTITION_PATH.\n         But neither the number of manifests or the number of folders maters.\n\n      b. Separated folders. Each partition owns its own folder\n         Each folder is implemented as a single out-of-tree partition\n\nA2: See the answer above",
+      "parentUuid": "a824d218_50626ce8",
       "revId": "3b177b6dbada72b1b0f082258cba407ce6b8163e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
