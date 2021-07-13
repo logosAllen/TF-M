@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdf5b1ed_67ba293f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-07-13T06:41:11Z",
+      "side": 1,
+      "message": "The TFM regression tests have supported a NV counter emulation in RAM.\nDoes this implementation still supports it?\nIf not, do you have it in plans?\nAs we have the PS and ITS RAM emulation, it is good to have a possibility of OTP \u0026 NV Counter emulation in RAM too.",
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec6f69f_f309f5b0",
         "filename": "platform/ext/common/template/nv_counters.c",
         "patchSetId": 1
