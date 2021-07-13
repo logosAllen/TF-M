@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cd954b_a4e22d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T02:35:08Z",
+      "side": 1,
+      "message": "Sorry if enabling ALT brings trouble.\n\nMBEDTLS_AES_SETKEY_DEC_ALT and MBEDTLS_AES_DECRYPT_ALT are intended to decrease mbed TLS library code size and memory footprint in Profile Small. Profile Small selects AES-CCM by default. AES-CCM encryption and decryption share the same routine and therefore AES decryption functions are replaced by two empty functions for optimization.\n\nThe two empty functions are implemented in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/crypto/tfm_mbedcrypto_alt.c.\n\nI guess the problem is, this alt file is not built when HW accelerator is available since I thought platform HW accelerator driver usually provided mebd TLS alt functions.\n\nSo instead of disabling those two alt, can I suggest to include tfm_mbedcrypto_alt.c even if HW accelerator is available?\nFor example, adding a control flag to enable mbed TLS alt. Profile Small can enable this flag by default and platforms can share tfm_mbedcrypto_alt.c.\n\nAlternatively, platform can also implement its own mbed TLS config file to replace Profile Small default one. So it is more flexible for platform to configure mbed TLS features according to its own capabilities.",
+      "revId": "da09a31ec87ad08af919ae1b5c866c5a755f19e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
