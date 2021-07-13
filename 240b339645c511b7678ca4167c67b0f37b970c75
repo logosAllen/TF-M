@@ -16,6 +16,24 @@
       "message": "Hi David,\n\nWe have handled all the outstanding comments on the Diphda patch series. Others involved in the review have also looked at the code. What is remaining for us to merge these patches?\n\nKind regards,\nSatish",
       "revId": "240b339645c511b7678ca4167c67b0f37b970c75",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b831d2_ccbb9e3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T07:48:52Z",
+      "side": 1,
+      "message": "TF-M is figuring out a MCUboot commit for v1.4 release. Need someone else to double check whether the MCUboot update won\u0027t conflict the release. Please wait for a minute.",
+      "parentUuid": "d19bae07_dec23052",
+      "revId": "240b339645c511b7678ca4167c67b0f37b970c75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
