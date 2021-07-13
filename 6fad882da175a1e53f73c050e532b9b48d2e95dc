@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59b2c93_d4cb36bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:56:31Z",
+      "side": 1,
+      "message": "Please add a brief introduction of what TF-M provisioning is.",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "501ba985_a9c1ccb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:56:31Z",
+      "side": 1,
+      "message": "- Can I suggest to extract the provisioning.rst as a dedicated document?\n- It can be confusing to \"do provisioning\" every time during TF-M boots up. Probably the implementation can be refined a bit.",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e382f9_5a99529a",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:56:31Z",
+      "side": 1,
+      "message": "Add provisioning when NO BL2? Can you specify the configure logic?",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9218c49_611e2bb5",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:56:31Z",
+      "side": 1,
+      "message": "Is it possible to include the existing asset files, rather than copying them again?",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22f6231_fe379e11",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:56:31Z",
+      "side": 1,
+      "message": "Usually the dummy data is separated from functions.\nFunctions can be always included and dummy data file can be replaced.",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14402788_b130e8a0",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:56:31Z",
+      "side": 1,
+      "message": "nit: over 80 chars.",
+      "range": {
+        "startLine": 196,
+        "startChar": 78,
+        "endLine": 196,
+        "endChar": 88
+      },
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb231226_e57ff032",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:56:31Z",
+      "side": 1,
+      "message": "Shall it be replaced by low-level TF-M log?",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 18
+      },
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31c6dfd_8112d8f5",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:56:31Z",
+      "side": 1,
+      "message": "I guess it can be optional. Will double check.",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027be189_6e123bf2",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-13T09:56:31Z",
+      "side": 1,
+      "message": "The description is confusing to me.\nI don\u0027t think the provisioning is always performed, right? It looks like it usually just checks the lifecycle status and complaints it is a dummy key.\nThe description and \"do provisioning\" sounds like the provisioning actually executes always.\n\nDo you think if it makes more sense to split the tfm_plat_do_provision()?\n- Add a provisioning lifecycle status API to check the LCS. It will always be called to make sure TF-M is in correct lcs.\n- Only execute tfm_plat_do_provision() with dummy provisioning flag enabled here.",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
