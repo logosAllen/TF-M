@@ -110,6 +110,30 @@
       },
       "revId": "25e6e88f487e3f3a23872ceef0ce082d40534824",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a2a4dd_75323719",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T07:31:29Z",
+      "side": 1,
+      "message": "Even though there is no such check mechanism, Crypto shall be considered as a special case and line 50/54 shall be changed accordingly.\n\nBesides, it is essential to put a comment why Crypto is treated in a special way. Please do remind your developers to add enough comments.",
+      "parentUuid": "27a01a04_742e51e5",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "25e6e88f487e3f3a23872ceef0ce082d40534824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
