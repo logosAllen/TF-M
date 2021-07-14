@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffc3317_cc3dc2c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "Hi Salome\u0027, thanks for the patch. Some general comments:\n\n1. Proposal for function naming: cc3xx_psa_hash.c (and associated cc3xx_psa_hash.h) -\u003e Also, I think it could be doable just to put both .c and .h at the base, i.e. remove /src and /include folder separation\n2. Several comments related to code style, mainly revolve around just following the TF-M codestyle and be consistent\n",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a42b107_b05b3e32",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "my vote on function naming would be cc3xx_psa_hash.c (and associated cc3xx_psa_hash.h), to hold both single part and multi part APIs, and common functions to be marked as static.",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9867ff_35bdb273",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "un-needed additional spaces between type and variable name. Multiple occurrences in the file.",
+      "range": {
+        "startLine": 21,
+        "startChar": 31,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bdaeb5_63274c65",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "align to the type above.",
+      "range": {
+        "startLine": 22,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3251a53_d23f5610",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "non-needed spaces between type and variable name.",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6b161f_f1c2bf8c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "Use /* */ consistently for comments.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 74
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1dbe6fe_9cfda6c6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "This looks above 80 chars in my editor. Double check for this type of error in other files and other lines.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 109
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccb932f_07bd4143",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "Functions should open with the parenthesis on a new line.",
+      "range": {
+        "startLine": 145,
+        "startChar": 50,
+        "endLine": 145,
+        "endChar": 52
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d254638_db4bc2b3",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "align to the switch() statement above",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 25
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a3727e_5baceaee",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "add space after the if",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 6
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1942f4b9_33846642",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-14T17:31:11Z",
+      "side": 1,
+      "message": "open parenthesis should be at the same line of the if",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 5
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
