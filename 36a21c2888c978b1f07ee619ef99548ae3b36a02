@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83114ee2_0350ebbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T10:08:14Z",
+      "side": 1,
+      "message": "Use NV seed file-based entropy source by default",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "36a21c2888c978b1f07ee619ef99548ae3b36a02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bae672_56275787",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T10:08:14Z",
+      "side": 1,
+      "message": "Use NV seed file-based entropy source by default",
+      "range": {
+        "startLine": 95,
+        "startChar": 68,
+        "endLine": 95,
+        "endChar": 100
+      },
+      "revId": "36a21c2888c978b1f07ee619ef99548ae3b36a02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa38b5cc_0576d2db",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T10:08:14Z",
+      "side": 1,
+      "message": "PLATFORM_DUMMY_NV_SEED_ENTROPY",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "36a21c2888c978b1f07ee619ef99548ae3b36a02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2580471_c1dbbf4b",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T10:08:14Z",
+      "side": 1,
+      "message": "An alternative:\n- Comment MBEDTLS_ENTROPY_NV_SEED here\n- Define MBEDTLS_ENTROPY_NV_SEED in tfm_nv_seed_entropy_config.h\n- Remove undef MBEDTLS_ENTROPY_NV_SEED from hw_accelerator_config.h\n\n\nWhich one do you prefer?",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 839,
+        "endChar": 31
+      },
+      "revId": "36a21c2888c978b1f07ee619ef99548ae3b36a02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4206f0d9_0f1bedba",
+        "filename": "platform/ext/target/arm/mps2/an519/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T10:08:14Z",
+      "side": 1,
+      "message": "Can this set be moved to Crypto\u0027s commone CMakeLists.txt?\n\nif (PLATFORM_DUMMY_NV_SEED_ENTROPY)\n    set(...)\nendif()\n\nSo all the platforms without HW accelerator don\u0027t need to copy this line.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 221
+      },
+      "revId": "36a21c2888c978b1f07ee619ef99548ae3b36a02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5712166_80a3ac08",
+        "filename": "platform/include/mbedtls_nv_seed_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T10:08:14Z",
+      "side": 1,
+      "message": "Probably it shall be named as mbedlts_nv_seed_entropy_config.h",
+      "revId": "36a21c2888c978b1f07ee619ef99548ae3b36a02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
