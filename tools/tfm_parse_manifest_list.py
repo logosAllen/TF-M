@@ -128,7 +128,7 @@ def process_partition_manifests(manifest_list_files):
         Remove the `source_path` portion of the filepaths, so that it can be
         interpreted as a relative path from the OUT_DIR.
         """
-        if 'source_path' in manifest_item:
+        if 'source_path' in manifest_item and OUT_DIR is not None:
             # Replace environment variables in the source path
             source_path = os.path.expandvars(manifest_item['source_path'])
             manifest_head_file = os.path.relpath(manifest_head_file, start = source_path)
@@ -136,9 +136,9 @@ def process_partition_manifests(manifest_list_files):
             load_info_file = os.path.relpath(load_info_file, start = source_path)
 
         if OUT_DIR is not None:
-            manifest_head_file = os.path.join(OUT_DIR, manifest_head_file)
-            intermedia_file = os.path.join(OUT_DIR, intermedia_file)
-            load_info_file = os.path.join(OUT_DIR, load_info_file)
+            manifest_head_file = os.path.join(OUT_DIR, manifest_head_file).replace('\\', '/')
+            intermedia_file = os.path.join(OUT_DIR, intermedia_file).replace('\\', '/')
+            load_info_file = os.path.join(OUT_DIR, load_info_file).replace('\\', '/')
 
         partition_list.append({"manifest": manifest, "attr": manifest_item,
                                "manifest_out_basename": manifest_out_basename,
@@ -386,11 +386,6 @@ def main():
 
     manifest_list = [os.path.abspath(x) for x in args.manifest_args]
     gen_file_list = [os.path.abspath(x) for x in args.gen_file_args]
-
-    # Arguments could be relative path.
-    # Convert to absolute path as we are going to change diretory later
-    if OUT_DIR is not None:
-        OUT_DIR = os.path.abspath(OUT_DIR)
 
     """
     Relative path to TF-M root folder is supported in the manifests
