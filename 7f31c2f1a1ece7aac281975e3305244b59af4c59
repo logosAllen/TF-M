@@ -50,6 +50,24 @@
       "message": "Please rebase to the latest master branch.",
       "revId": "7f31c2f1a1ece7aac281975e3305244b59af4c59",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c502ac_34a0b9d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-07-14T12:19:54Z",
+      "side": 1,
+      "message": "Hello David, thank you for the comments! \n\nI understand your concern regarding the possible variations in the size of the UID but I cannot fully get why we need the aforementioned changes. If we implement what you are suggesting we will keep the UID and the client_id in our struct and, as you mentioned, we will have to fill a uint8_t table (either the ps_crypto_buf or anything else)  at some point so that we can use it in the key_derivation function. This will eventually mean that we need to have a table which holds the data and your concern is regarding the fixed size of this table. Isn\u0027t that easier to statically calculate the the size of the key_label tabel the same way that ps_crypto_buf does and keep the same implementation? Am I missing something here? I personally don\u0027t like to reuse buffers too much and this seems a bit more clean to me. Please let me know what you think :)",
+      "parentUuid": "5fc90eee_9230affd",
+      "revId": "7f31c2f1a1ece7aac281975e3305244b59af4c59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
