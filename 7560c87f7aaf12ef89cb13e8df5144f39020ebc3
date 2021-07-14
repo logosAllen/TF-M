@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558d5bd7_4c55838b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T05:51:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it is necessary.\nThe boot data is provided by bootloader. Bootloader may always generate those information no matter whether the partition is enabled or not.",
+      "revId": "7560c87f7aaf12ef89cb13e8df5144f39020ebc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
