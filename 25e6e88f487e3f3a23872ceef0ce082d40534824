@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f47ad52_c94fceb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T06:55:52Z",
+      "side": 1,
+      "message": "Please rephrase the description.\nThere is not such service called as \"Proxy crypto service\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "25e6e88f487e3f3a23872ceef0ce082d40534824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932a66fe_81ba9b47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T06:55:52Z",
+      "side": 1,
+      "message": "Please specify why change that into stateless.",
+      "revId": "25e6e88f487e3f3a23872ceef0ce082d40534824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2cc6f8_fcec290c",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T06:55:52Z",
+      "side": 1,
+      "message": "Perhaps this workaround can be improved more. Line 50 and line 54 shall be changed accordingly.\n\nIt shall check whether the target service is stateless or not. If it is, line 50 and line 54 shall be skipped.\nBesides, I\u0027d guess to add a static function to check stateless.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "25e6e88f487e3f3a23872ceef0ce082d40534824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
