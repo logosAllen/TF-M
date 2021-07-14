@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d08a33a_fd5696c4",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-14T05:55:41Z",
+      "side": 1,
+      "message": "This is to let platforms have there own manifest list - check the next patch and the commit message of this patch for the intention of this patch.\n\nOh, I guess your point is \"here\"? Yeah, it should be in default_config.",
+      "parentUuid": "d580071d_f67cd30a",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "1e1e7be1b0aae4446fd5f23873e3c865bebc9514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "034a1571_c40b7ab6",
         "filename": "tools/CMakeLists.txt",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-14T05:39:51Z",
       "side": 1,
       "message": "MANIFEST_LISTS_SOURCE is just a file. Why treat it as a list?\nIf it can be configured as a list, probably it shall be exported in default_config.cmake",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "1e1e7be1b0aae4446fd5f23873e3c865bebc9514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fab74d1_e2e93802",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-14T05:55:41Z",
+      "side": 1,
+      "message": "It is a list and it could have only one or more manifests.\n- exported in default_config.cmake\nHmmm, I think so. Otherwise nobody would know there is this configuration.\nRight I guess line #13 should be moved to dfeault_config.cmake.",
+      "parentUuid": "034a1571_c40b7ab6",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c634ba33_b329d76d",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-14T05:55:41Z",
+      "side": 1,
+      "message": "Hmmm, this was the original implementation, it did use \"list\".\nNot sure what\u0027s the differences.",
+      "parentUuid": "26e4e726_756f15ca",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "1e1e7be1b0aae4446fd5f23873e3c865bebc9514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10b1c459_6b1aa9a7",
         "filename": "tools/CMakeLists.txt",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2021-07-14T05:39:51Z",
       "side": 1,
       "message": "It may be too strict. It just requires the same configure_file() to parse the extra manifest list.",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "1e1e7be1b0aae4446fd5f23873e3c865bebc9514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447f6006_ba4987ec",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-14T05:55:41Z",
+      "side": 1,
+      "message": "This is the issue you met when you support the out-of-tree build feature.\nThe extra manifest lists are not \"configure_file\"-ed anywhere, requiring the user who provided the extra lists to do that.\nBut your out-of-tree patches have fixed this issue, I guess we can leave it here - not adding this comment.",
+      "parentUuid": "10b1c459_6b1aa9a7",
       "range": {
         "startLine": 22,
         "startChar": 30,
