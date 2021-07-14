@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -10,10 +10,16 @@ find_package(Python3)
 
 ############################### Manifest declaration ###########################
 
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/tfm_manifest_list.yaml
-               ${CMAKE_CURRENT_BINARY_DIR}/tfm_manifest_list.yaml)
+set(MANIFEST_LISTS_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/tfm_manifest_list.yaml CACHE FILEPATH "Original manifest lists that might contain ENV. varibles in path")
 
-set(MANIFEST_LISTS ${CMAKE_CURRENT_BINARY_DIR}/tfm_manifest_list.yaml)
+# For each manifest list, replace the ENV. varibles with the real values
+foreach(list_src ${MANIFEST_LISTS_SOURCE})
+    get_filename_component(list_name ${list_src} NAME)
+    configure_file(${list_src} ${CMAKE_CURRENT_BINARY_DIR}/${list_name})
+    set(MANIFEST_LISTS ${MANIFEST_LISTS} ${CMAKE_CURRENT_BINARY_DIR}/${list_name})
+endforeach()
+
+# Extra manifest lists should NOT have ENV. varibles
 set(MANIFEST_LISTS ${MANIFEST_LISTS} ${TFM_EXTRA_MANIFEST_LIST_PATH})
 
 if ("${TEST_PSA_API}" STREQUAL "IPC")
