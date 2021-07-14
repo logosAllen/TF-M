@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3781079_222a3771",
+        "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9d36cdfb_ce4b0479",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d756a45_358a209a",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Yes, the tag got from psa arch test team.",
       "parentUuid": "9d756a45_358a209a",
+      "range": {
+        "startLine": 189,
+        "startChar": 41,
+        "endLine": 189,
+        "endChar": 65
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa4a957_f853ad25",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67f7e122_d9b7c237",
       "range": {
         "startLine": 189,
         "startChar": 41,
@@ -271,6 +319,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4894f87_e82a3175",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_medium.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36cead1c_2c27d1fb",
+      "range": {
+        "startLine": 1795,
+        "startChar": 0,
+        "endLine": 1795,
+        "endChar": 24
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9800d437_c44269f1",
@@ -365,6 +437,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "087b9d7e_a7175679",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_small.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "694760e5_ba40bb72",
+      "range": {
+        "startLine": 1795,
+        "startChar": 0,
+        "endLine": 1795,
+        "endChar": 24
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe51befb_08b1c687",
@@ -443,6 +539,24 @@
       "side": 1,
       "message": "have not create, just compare with spec, will report it psa arch team\nMay I know where is the best suitable place to create the issue ticket? psa arch test github repo?",
       "parentUuid": "cde0c534_3dd24eb7",
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe7a2a5_9b6a4ca6",
+        "filename": "lib/ext/psa_arch_tests/0001-Fix-wrong-expected-return-value-in-test-46-and-47.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T09:58:16Z",
+      "side": 1,
+      "message": "Yeah, Psa arch test github sounds good.",
+      "parentUuid": "dddb8d30_e031fb7c",
       "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -531,6 +645,30 @@
       "side": 1,
       "message": "I try to define CRYPTO_1_0 in test_crypto_common.h, it can work for all crypto test case since they will include test_crypto_common.h.\nFor pal_crypto_intf.c file, it is not. And in this file, psa_hash_suspend and psa_hash_resume are not supported by mbedtls 3.0. So I just remove the definition for the already supported operations.",
       "parentUuid": "1005e709_6a608268",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c830d5_eede5776",
+        "filename": "lib/ext/psa_arch_tests/0002-Enable-Crypto-1.0-test-cases.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T09:58:16Z",
+      "side": 1,
+      "message": "It may be because pal_crypto_inftf.c doesn\u0027t include test_crypto_common.h.\n\nProbably you can try set CRYPTO_1_O in pal_common.h, instead of in tes_crypto_common.h\nTest includes pal_common.h.",
+      "parentUuid": "f56c39f3_a39aeb52",
       "range": {
         "startLine": 37,
         "startChar": 0,
