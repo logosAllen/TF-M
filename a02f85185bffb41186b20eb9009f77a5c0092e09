@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3d8a94_3d5aebc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-14T12:45:55Z",
+      "side": 1,
+      "message": "I know it from weekly meeting and have asked Kevin for next step.",
+      "parentUuid": "9c9d5c88_eabd21ac",
+      "revId": "a02f85185bffb41186b20eb9009f77a5c0092e09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e630c6e_6abab9ff",
@@ -59,6 +77,54 @@
         "startChar": 9,
         "endLine": 63,
         "endChar": 15
+      },
+      "revId": "a02f85185bffb41186b20eb9009f77a5c0092e09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548e2ca8_f582a818",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-14T12:45:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a96e1ef5_3b9f3f2e",
+      "range": {
+        "startLine": 63,
+        "startChar": 9,
+        "endLine": 63,
+        "endChar": 15
+      },
+      "revId": "a02f85185bffb41186b20eb9009f77a5c0092e09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289d695f_54cf142d",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-14T12:45:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e630c6e_6abab9ff",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 26
       },
       "revId": "a02f85185bffb41186b20eb9009f77a5c0092e09",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
