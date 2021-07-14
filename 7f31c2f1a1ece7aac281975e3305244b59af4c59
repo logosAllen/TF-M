@@ -16,6 +16,23 @@
       "message": "I applied the previous version of the patch here with minor changes. It would be nice if this can go in soon :) ",
       "revId": "7f31c2f1a1ece7aac281975e3305244b59af4c59",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc90eee_9230affd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T03:45:29Z",
+      "side": 1,
+      "message": "Thanks for the quick update (and sorry for the trouble of defining the label as a structure 😜)\n\nThe patch now looks good to me. But I still have a minor concern about key_label[].\nThe size of key_label[] is fixed as 12 bytes but *in theory* struct psa_storage_uid_t may vary. So I\u0027m wondering if any alternative also makes sense, besides statically assigning a 12-byte array. (I\u0027m also interested why sizeof(ref-\u003ekey_label[]) is used in ps_crypto_setkey(), instead of PS_KEY_LABEL_LEN_BYTES directly).\n\nCan you pls check if the following minor changes based on your patch make sense?\n- Can we still separate client ID and UID in struct ref, to get rid of PS_KEY_LABEL_LEN_BYTES?\n    struct {\n        ...\n        psa_storage_uid_t uid;\n        int32_t client_id;\n    } ref;\n- In ps_object_read()/ps_object_write()/ps_object_create(), we just fill ref-\u003euid and ref-\u003eclient_id.\n- Move ps_utils_fill_key_label() into ps_object_auth_decrypt()/ps_object_auth_encrypt().\n  But this ps_utils_fill_key_label() can become a static one and can re-use the static array ps_crypto_buf[] in ps_encrypto_object.c to organize the key_lable with ref-\u003euid and ref-\u003eclient_id.\n- The static array ps_crypto_buf[] is then passed to ps_crypto_setkey().\n\nWith the above changes, we don\u0027t have to care about the length of the key_label. The length can be got in runtime by sizeof(psa_storage_uid_t) + sizeof(client_id), for ps_crypto_setkey() or buffer size check in ps_utils_fill_key_label()",
+      "revId": "7f31c2f1a1ece7aac281975e3305244b59af4c59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
