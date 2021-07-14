@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d580071d_f67cd30a",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T05:39:51Z",
+      "side": 1,
+      "message": "Why introduce a CACHE variable here? Why not just use tfm_manifest_list.yaml directly?",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "1e1e7be1b0aae4446fd5f23873e3c865bebc9514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034a1571_c40b7ab6",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T05:39:51Z",
+      "side": 1,
+      "message": "MANIFEST_LISTS_SOURCE is just a file. Why treat it as a list?\nIf it can be configured as a list, probably it shall be exported in default_config.cmake",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "1e1e7be1b0aae4446fd5f23873e3c865bebc9514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e4e726_756f15ca",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T05:39:51Z",
+      "side": 1,
+      "message": "What about list(APPEND MANIFEST_LISTS ${CMAKE_CURRENT_BINARY_DIR}/${list_name})?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "1e1e7be1b0aae4446fd5f23873e3c865bebc9514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b1c459_6b1aa9a7",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-14T05:39:51Z",
+      "side": 1,
+      "message": "It may be too strict. It just requires the same configure_file() to parse the extra manifest list.",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "1e1e7be1b0aae4446fd5f23873e3c865bebc9514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
