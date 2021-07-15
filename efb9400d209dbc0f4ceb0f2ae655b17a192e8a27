@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f74f25d_66cf86e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-07-15T10:27:45Z",
+      "side": 1,
+      "message": "Over 80 columns.",
+      "range": {
+        "startLine": 9,
+        "startChar": 71,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "efb9400d209dbc0f4ceb0f2ae655b17a192e8a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d87e3d_4a9a62df",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-07-15T10:27:45Z",
+      "side": 1,
+      "message": "what\u0027s the intention of this postfix?",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "efb9400d209dbc0f4ceb0f2ae655b17a192e8a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39ebe72_a137acbd",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-07-15T10:27:45Z",
+      "side": 1,
+      "message": "The name sounds like it is a file. But it is a \"list\" of files?\n\"TFM_EXTRA_MANIFEST_LIST_FILES\"?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "efb9400d209dbc0f4ceb0f2ae655b17a192e8a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
