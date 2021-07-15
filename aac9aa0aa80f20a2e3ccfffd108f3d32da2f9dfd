@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a6338e_1893c530",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-15T02:22:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39558137_1ec15027",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "aac9aa0aa80f20a2e3ccfffd108f3d32da2f9dfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fbac5e0_232427af",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-14T10:15:11Z",
       "side": 1,
       "message": "TEST_NS and TEST_S shall still be controlled independently.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 109
+      },
+      "revId": "aac9aa0aa80f20a2e3ccfffd108f3d32da2f9dfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1c518a_36198d2c",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-15T02:22:18Z",
+      "side": 1,
+      "message": "Well if  TFM_TEST is ON, it equals TEST_S\u003dON TEST_NS\u003dON, I want to make it easier to start test build without change CI test logic, so CI can still use TEST_S\u003dON TEST_NS\u003dON to build all test.",
+      "parentUuid": "5fbac5e0_232427af",
       "range": {
         "startLine": 40,
         "startChar": 4,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a0589a9_a0d7bbb9",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-15T02:22:18Z",
+      "side": 1,
+      "message": "In my opinion, it\u0027s a ‘revolution’ for the cmake structure, TFM_TEST will be the main flag to decide whether start build test, the command line will be shorter. So TEST_S/TEST_NS can be replaced. I will create a meeting to talk about it.",
+      "parentUuid": "234f6010_96006d75",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 96
+      },
+      "revId": "aac9aa0aa80f20a2e3ccfffd108f3d32da2f9dfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "863882ae_3deeafac",
         "filename": "config/config_default.cmake",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2021-07-14T10:15:11Z",
       "side": 1,
       "message": "TEST_S and TEST_NS shall be kept and exported to build command line.\nWe have to keep the test control backward compatible.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 93
+      },
+      "revId": "aac9aa0aa80f20a2e3ccfffd108f3d32da2f9dfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5904f9e_feb86ab5",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-15T02:22:18Z",
+      "side": 1,
+      "message": "I have moved TEST_S/TEST_NS into test repo, they are same as TEST_S_XXX OR TEST_NS_XXX. The priority is:\nTFM_TEST \u003e TEST_S/TEST_NS \u003e TEST_S_XXX/TEST_NS_XXX",
+      "parentUuid": "863882ae_3deeafac",
       "range": {
         "startLine": 14,
         "startChar": 0,
