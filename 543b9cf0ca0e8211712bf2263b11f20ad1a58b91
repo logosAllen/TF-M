@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b80fdb4b_6efc29c0",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T02:49:10Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move this into the dedicated config set file.\nLet\u0027s keep this root CMakeLists.txt as simple as possible.",
+      "parentUuid": "82109e8e_e346ba44",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 7
+      },
+      "revId": "543b9cf0ca0e8211712bf2263b11f20ad1a58b91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0d8d7b8_c0577df3",
         "filename": "CMakeLists.txt",
         "patchSetId": 15
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "same as reply up.",
       "parentUuid": "e0d8d7b8_c0577df3",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "543b9cf0ca0e8211712bf2263b11f20ad1a58b91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f5f95a_8d009544",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T02:49:10Z",
+      "side": 1,
+      "message": "ditto. Let\u0027s make this root cmake file simple",
+      "parentUuid": "d968b809_d1b41385",
       "range": {
         "startLine": 88,
         "startChar": 0,
