@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e870c5cf_b31fe973",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-15T02:42:21Z",
+      "side": 1,
+      "message": "On second thoughts, I think the configurable manifest list does not need to be \"lists\". One list is enough.",
+      "parentUuid": "8fab74d1_e2e93802",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "1e1e7be1b0aae4446fd5f23873e3c865bebc9514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26e4e726_756f15ca",
         "filename": "tools/CMakeLists.txt",
         "patchSetId": 1
