@@ -434,9 +434,9 @@ int32_t mpc_init_cfg(void)
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
-    ret = mpc_data_region1->ConfigRegion(MPC_ISRAM1_RANGE_BASE_S,
-                                   MPC_ISRAM1_RANGE_LIMIT_S,
-                                   ARM_MPC_ATTR_SECURE);
+    ret = mpc_data_region1->ConfigRegion(MPC_ISRAM1_RANGE_BASE_NS,
+                                   MPC_ISRAM1_RANGE_LIMIT_NS,
+                                   ARM_MPC_ATTR_NONSECURE);
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
