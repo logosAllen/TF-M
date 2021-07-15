@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89462740_e0b1a93f",
+        "filename": "interface/include/psa/crypto_values.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T09:01:27Z",
+      "side": 1,
+      "message": "Is this necessary in TF-M?",
+      "range": {
+        "startLine": 2115,
+        "startChar": 8,
+        "endLine": 2115,
+        "endChar": 34
+      },
+      "revId": "db361034c84d7df9b8d752f34878a03eeff4f331",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
