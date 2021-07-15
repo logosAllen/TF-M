@@ -22,6 +22,30 @@
       },
       "revId": "fabbe120ce8fee562aed8359d0ed26f9c731a8c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10ca5bd_c55e2548",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000603
+      },
+      "writtenOn": "2021-07-15T09:16:14Z",
+      "side": 1,
+      "message": "Hi David, \nthank you for the link. Your patch has already solved that use case, so I can remove my modification on line 131 as you have specified the output_path option for the yml files instead. \n\nBut I am just curious if in your patch would not be a collision between output_path (declared in the yml) and OUT_DIR variable (output folder attribute of the Python script). When users want to generate all files to the common output folder just in case to compare contents, they would specify -o. But in this case the conflict may occur as the output_path option with original location is still present in yml file. I think it would be better to prioritize to not use the output_path as the OUT_DIR is specified. Could you please look at it?",
+      "parentUuid": "91c9baa5_84963d09",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "fabbe120ce8fee562aed8359d0ed26f9c731a8c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
