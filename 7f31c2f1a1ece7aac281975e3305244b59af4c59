@@ -68,6 +68,24 @@
       "parentUuid": "5fc90eee_9230affd",
       "revId": "7f31c2f1a1ece7aac281975e3305244b59af4c59",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6702fb47_276f10e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T06:50:38Z",
+      "side": 1,
+      "message": "Sorry for confusing you.\n\nLet me make the sequence more specific:\n\n1. In ps_object_read()/ps_object_write()/ps_object_create(), fill the client_id and uid in the ref structure.\n   ```\n   #ifdef PS_ENCRYPTION\n    g_ps_object.header.crypto.ref.client_id \u003d client_id;\n    g_ps_object.header.crypto.ref.uid \u003d uid;\n    err \u003d ps_encrypted_object_read/write(g_obj_tbl_info.fid, \u0026g_ps_object);\n   ```\n\n2. ps_encrypted_object_read/write() --\u003e ps_object_auth_decrypt/encrypt()\n\n3. ps_object_auth_decrypt/encrypt() construct the key label:\n   ps_crypto_buf[] (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10198/12/secure_fw/partitions/protected_storage/ps_encrypted_object.c#33) is a large buffer and therefore it is unnecessary to static allocate another buffer to hold key lable.\n   \n   uid and client_id can be copied into ps_crypto_buf[], as ps_encrypted_object.c() does.\n   tfm_memcpy(ps_crypto_buf, \u0026object-\u003eheader.crypto.ref.uid,\n              sizeof(object-\u003eheader.crypto.ref.uid));\n   tfm_memcpy(ps_crypto_buf + sizeof(object-\u003eheader.crypto.ref.uid),\n              \u0026object-\u003eheader.crypto.ref.uid,\n              sizeof(\u0026object-\u003eheader.crypto.ref.uid));\n\n4. The call ps_crypto_setkey(ps_crypto_buf,\n                             sizeof(object-\u003eheader.crypto.ref.uid) + sizeof(object-\u003eheader.crypto.ref.uid));\n\nIn the routine above:\n- It can skip assigning a static buffer whose length concerns me a bit.\n- ps_utils_fill_key_label() becomes a simple static function in ps_encrypted_object.c.",
+      "parentUuid": "49c502ac_34a0b9d9",
+      "revId": "7f31c2f1a1ece7aac281975e3305244b59af4c59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
