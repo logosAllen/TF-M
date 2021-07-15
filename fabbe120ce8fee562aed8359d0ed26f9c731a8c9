@@ -46,6 +46,30 @@
       },
       "revId": "fabbe120ce8fee562aed8359d0ed26f9c731a8c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "949a27ae_ee59a94d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T09:27:44Z",
+      "side": 1,
+      "message": "Hi Martina, the output_path is a relative path to OUT_DIR, when OUT_DIR is not None, in the out-of-tree build patch. output_path will be concatenated to OUT_DIR eventually.\n\nDo you mind giving me some corner case examples, so I can try if my patch can survive?",
+      "parentUuid": "a10ca5bd_c55e2548",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "fabbe120ce8fee562aed8359d0ed26f9c731a8c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
