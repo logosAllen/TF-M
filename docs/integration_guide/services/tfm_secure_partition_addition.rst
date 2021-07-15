@@ -280,11 +280,17 @@ necessary information of secure partition.
 - ``short_name``: should be the same as the ``name`` in the secure partition
   manifest file.
 - ``manifest``: the relative path of the manifest file to TF-M root.
+  In out-of-tree secure partition, ``manifest`` can be an absolute path or the
+  relative path to the current manifest list file.
 - ``conditional``: Optional. Configure control macro for this partition.
 - ``version_major``: major version the partition manifest.
 - ``version_minor``: minor version the partition manifest.
 - ``pid``: Secure Partition ID value distributed in chapter `Secure Partition
   ID Distribution`_.
+- ``output_dir``: Optional. The secure partition can specify the relative path
+  to root directory of TF-M generated files. The secure partition can specify a
+  generated path which is independent from its source code path, via
+  ``output_dir``.
 
 Reference configuration example:
 
@@ -299,11 +305,6 @@ Reference configuration example:
       "version_minor": 1,
       "pid": 256
     }
-
-.. Note::
-   The manifest configuration can be placed in a different external manifest
-   list. In this case, the cmake variable TFM_EXTRA_MANIFEST_LIST_PATH should be
-   set to the path of the external manifest list.
 
 Implement the RoT services
 ==========================
@@ -433,6 +434,98 @@ it from somewhere. One option is to create a new testsuite, such as
 Once the test and service has been implemented, the project can be built and
 executed. The user should see the "Hello World" message in the console as
 received by the testsuite.
+
+Out-of-tree secure partition build
+----------------------------------
+
+TF-M supports out-of-tree secure partition build. Developers can configure
+``TFM_EXTRA_MANIFEST_LIST_FILES`` and ``TFM_EXTRA_PARTITION_PATHS`` in build
+command line to include out-of-tree secure partitions, whose source code folders
+are maintained outside TF-M repo.
+
+- ``TFM_EXTRA_MANIFEST_LIST_FILES`` consists of the absolute path(s) of the
+  manifest list(s) of out-of-tree secure partition(s).
+  Use semicolons ``;`` to separate multiple manifest list paths.
+- ``TFM_EXTRA_PARTITION_PATHS`` consists of the absoluate directories of the
+  out-of-tree secure partition source code folder(s). The source code folder(s)
+  shall contain CMake files.
+  Use semicolons ``;`` to separate multiple out-of-tree secure partition
+  directorires.
+
+A single out-of-tree secure partition folder can be orignazied as the figure
+below.
+
+::
+
+  secure partition folder
+        ├── CMakeLists.txt
+        ├── manifest_list.yaml
+        ├── out_of_tree_partition_manifest.yaml
+        └── source code
+
+In the example above, ``TFM_EXTRA_MANIFEST_LIST_FILES`` and
+``TFM_EXTRA_PARTITION_PATHS`` in the build command can be configured as listed
+below.
+
+.. code-block:: bash
+
+  -DTFM_EXTRA_MANIFEST_LIST_FILES=<Absolute path to manifest_list.yaml>
+  -DTFM_EXTRA_PARTITION_PATHS=<Absolute path to secure partition folder>
+
+Multiple out-of-tree secure partitions can be origanzied in diverse structures.
+For example, multiple secure partitions can be maintained under the same
+directory as shown below.
+
+::
+
+  top-level folder
+        ├── Partition 1
+        │       ├── CMakeLists.txt
+        │       ├── partition_1_manifest.yaml
+        │       └── source code
+        ├── Partition 2
+        │       └── ...
+        ├── Partition 3
+        │       └── ...
+        ├── manifest_list.yaml
+        └── Root CMakeLists.txt
+
+In the example above, a root CMakeLists.txt includes all the partitions'
+CMakLists.txt. The manifest_list.yaml lists all partitions' manifest files.
+``TFM_EXTRA_MANIFEST_LIST_FILES`` and ``TFM_EXTRA_PARTITION_PATHS`` in build
+command line can be configured as listed below.
+
+.. code-block:: bash
+
+  -DTFM_EXTRA_MANIFEST_LIST_FILES=<Absolute path to root manifes_list.yaml>
+  -DTFM_EXTRA_PARTITION_PATHS=<Absolute path to top-level folder>
+
+Alternatively, out-of-tree secure partitions can be separated in different
+folders.
+
+::
+
+    partition 1 folder                    partition 2 folder
+        ├── CMakeLists.txt                    ├── CMakeLists.txt
+        ├── manifest_list_1.yaml              ├── manifest_list_2.yaml
+        ├── partition_1_manifest.yaml         ├── partition_2_manifest.yaml
+        └── source code                       └── source code
+
+In the example above, each secure partition manages its own manifest files and
+CMakeLists.txt. ``TFM_EXTRA_MANIFEST_LIST_FILES`` and
+``TFM_EXTRA_PARTITION_PATHS`` in build command line can be configured as listed
+below.
+
+.. code-block:: bash
+
+  -DTFM_EXTRA_MANIFEST_LIST_FILES=<Abs path to manifes_list_1.yaml>;<Abs path to manifes_list_2.yaml>
+  -DTFM_EXTRA_PARTITION_PATHS=<Abs path to part 1 folder>;<Abs path to part 2 folder>
+
+.. Note::
+
+   Manifest list paths in ``TFM_EXTRA_MANIFEST_LIST_FILES`` do NOT have to be
+   one-to-one mapping to secure partition directories in
+   ``TFM_EXTRA_PARTITION_PATHS``. The orders don't matter either.
 
 Further Notes
 -------------
