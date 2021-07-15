@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40bf1962_31a18fda",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T03:11:55Z",
+      "side": 1,
+      "message": "Please don\u0027t change the current test control logic.\nIt is still reasonable to control S and NS respectively.",
+      "parentUuid": "7f1c518a_36198d2c",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 109
+      },
+      "revId": "aac9aa0aa80f20a2e3ccfffd108f3d32da2f9dfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "234f6010_96006d75",
         "filename": "CMakeLists.txt",
         "patchSetId": 3
@@ -144,6 +168,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1109c3fc_dddeda47",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T03:11:55Z",
+      "side": 1,
+      "message": "Please don\u0027t break the current test control logic. It will break developers\u0027 work and CI setting.",
+      "parentUuid": "8a0589a9_a0d7bbb9",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 96
+      },
+      "revId": "aac9aa0aa80f20a2e3ccfffd108f3d32da2f9dfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa23bb0_85dd1151",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T03:11:55Z",
+      "side": 1,
+      "message": "It looks more reasonable to move those into config_default.cmake. Otherwise, as this block shows, it may make this root cmake list more complex.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 67
+      },
+      "revId": "aac9aa0aa80f20a2e3ccfffd108f3d32da2f9dfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "863882ae_3deeafac",
         "filename": "config/config_default.cmake",
         "patchSetId": 3
@@ -179,6 +250,30 @@
       "side": 1,
       "message": "I have moved TEST_S/TEST_NS into test repo, they are same as TEST_S_XXX OR TEST_NS_XXX. The priority is:\nTFM_TEST \u003e TEST_S/TEST_NS \u003e TEST_S_XXX/TEST_NS_XXX",
       "parentUuid": "863882ae_3deeafac",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 93
+      },
+      "revId": "aac9aa0aa80f20a2e3ccfffd108f3d32da2f9dfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf071ad_44ba4af8",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T03:11:55Z",
+      "side": 1,
+      "message": "Please keep current test control logic.",
+      "parentUuid": "e5904f9e_feb86ab5",
       "range": {
         "startLine": 14,
         "startChar": 0,
