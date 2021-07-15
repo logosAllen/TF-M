@@ -70,6 +70,30 @@
       },
       "revId": "fabbe120ce8fee562aed8359d0ed26f9c731a8c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e779246_cc56bcad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000603
+      },
+      "writtenOn": "2021-07-15T10:22:16Z",
+      "side": 1,
+      "message": "Hi David, thanks for explanation, now it makes sense to me. Just for my use case it was better to ignore output_path if the OUT_DIR is specified, because I often flip between the options updating files directly in their locations (test_service folder is outside the root directory), and having them all in the common folder. So now it would be needed to always remark output_path option in the yml for this case. But it is not an error of the patch, your solution is then more universal.  I have downloaded and tested your patch and it worked well.",
+      "parentUuid": "949a27ae_ee59a94d",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "fabbe120ce8fee562aed8359d0ed26f9c731a8c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
