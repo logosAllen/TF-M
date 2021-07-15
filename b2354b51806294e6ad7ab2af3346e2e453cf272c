@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc30dd2_0041c443",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-15T09:06:38Z",
+      "side": 1,
+      "message": "Can we specify it more?\nlike src_idx \u003d 0, target_idx \u003d 0?",
+      "range": {
+        "startLine": 684,
+        "startChar": 12,
+        "endLine": 684,
+        "endChar": 28
+      },
+      "revId": "b2354b51806294e6ad7ab2af3346e2e453cf272c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
