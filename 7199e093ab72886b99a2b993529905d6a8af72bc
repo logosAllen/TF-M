@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5449a9f5_acc0aae4",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-16T03:02:24Z",
+      "side": 1,
+      "message": "white spaces",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "7199e093ab72886b99a2b993529905d6a8af72bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae36ebf_6704e2bf",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-16T03:02:24Z",
+      "side": 1,
+      "message": "Will this line take effect?\nTEST_NS/TEST_S are already configured in line 51. If they are set as OFF in line 51 or not set via command line, then this ON will take effect, I guess.\nCan you double check?",
+      "revId": "7199e093ab72886b99a2b993529905d6a8af72bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
