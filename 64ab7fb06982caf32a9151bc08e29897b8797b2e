@@ -22,6 +22,30 @@
       },
       "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d056b8_092cfc59",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-16T07:22:40Z",
+      "side": 1,
+      "message": "In this patch, the test configs haven\u0027t been moved to test repo, and in test repo set_config.cmake, ONLY the new test build control configs are set, nothing to do with TF-M\u0027s test configs in TF-M/config/config_default.cmake",
+      "parentUuid": "64686115_103226fc",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
