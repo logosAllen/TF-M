@@ -37,6 +37,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63f5d863_4b655a6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-16T08:34:06Z",
+      "side": 1,
+      "message": "This just uses the (emulated) flash-drivers that were already in place, so if the NV counters were previously in RAM-emulated flash then we\u0027d now be storing both the NV counters and the OTP in RAM-emulated flash.",
+      "parentUuid": "fdf5b1ed_67ba293f",
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c38a55b_2ce23032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-16T08:34:06Z",
+      "side": 1,
+      "message": "The patchset makes a few changes:\n* The dummy NV counters implementation is now a real implementation, with support for asynchronous power loss\n* The old NV counters flash area is now used to store both the flash nv-counters, and also the emulated OTP in internal flash. In platforms that have real OTP, the OTP data is stored there. We need this so that the OTP api has a backend that works on every platform.\n* The NV counters are now split between using OTP-backing and using the flash NV counters implementation (Note that by default both the OTP and NV counters will be in flash however). The BL2 counters are in OTP, and the PS counters are in flash. The reason for this is that OTP counters are limited to small numbers of updates by their unary representation, where the PS counters need to be much larger so that they can support large amounts of PS writes.\n\nSo notably, we _are_ storing OTP data in internal flash where a platform doesn\u0027t support actual OTP, though the actual changes to do this are in another commit.\n\nThis naming change reflects that we\u0027re also storing the OTP data in that area, and the size bump allows for a backup sector.",
+      "parentUuid": "8c03ab70_c7a25f52",
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec6f69f_f309f5b0",
         "filename": "platform/ext/common/template/nv_counters.c",
         "patchSetId": 1
