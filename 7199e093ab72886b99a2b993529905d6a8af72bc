@@ -81,6 +81,24 @@
       "parentUuid": "fae36ebf_6704e2bf",
       "revId": "7199e093ab72886b99a2b993529905d6a8af72bc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de864c7_adbf803f",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-16T03:23:00Z",
+      "side": 1,
+      "message": "Another way is: \n\n\nif(TEST_S)\n        include(${TFM_TEST_REPO_PATH}/test/config/default_s_test_config.cmake)\nendif()\nif(TEST_NS)\n        include(${TFM_TEST_REPO_PATH}/test/config/default_ns_test_config.cmake)\nendif()\nif(TEST_NS_ATTESTATION OR\n        TEST_NS_T_COSE OR\n        TEST_NS_QCBOR OR\n        TEST_NS_AUDIT OR\n        TEST_NS_CORE OR\n        TEST_NS_CRYPTO OR\n        TEST_NS_ITS OR\n        TEST_NS_PS OR\n        TEST_NS_PLATFORM OR\n        TEST_NS_FWU OR\n        TEST_NS_IPC OR\n        TEST_NS_SLIH_IRQ OR\n        TEST_NS_FLIH_IRQ OR\n        TEST_NS_MULTI_CORE)\n        set(TEST_NS                             ON         CACHE BOOL      \"Whether to build NS regression tests\")\nendif()\n\nif(TEST_S_ATTESTATION OR\n        TEST_S_AUDIT OR\n        TEST_S_CRYPTO OR\n        TEST_S_ITS OR\n        TEST_S_PS OR\n        TEST_S_PLATFORM OR\n        TEST_S_FWU OR\n        TEST_S_IPC)\n        set(TEST_S                              ON         CACHE BOOL      \"Whether to build S regression tests\")\nendif()\n\n# Load defaults, setting options not already set\ninclude(config/config_default.cmake)\n\nI think this way is better than use FORCE",
+      "parentUuid": "a354f7a6_bf47395c",
+      "revId": "7199e093ab72886b99a2b993529905d6a8af72bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
