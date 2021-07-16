@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b36bc5_73d020da",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c744ebc_b2cd4e3c",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e2da80_07e16d1d",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-16T11:13:28Z",
       "side": 1,
       "message": "The build system can\u0027t find this file. Did you make any other changes to the CMake not in this patch?",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6654b0e_a8bd855c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/hash_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "This file is in an include directory already added in top level cmake files so it should be able to find it, not sure why it doesn\u0027t work for you",
+      "parentUuid": "56e2da80_07e16d1d",
       "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad5d63c9_30de3493",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/hash_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "We need this in the source file. The \"if defined MBEDTLS_SHA1_C\" etc in the setup functions. Arguably I could put this directly in the source file since it is not needed here",
+      "parentUuid": "938399e6_343624a7",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb5b6ad4_ce425668",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/hash_common.h",
         "patchSetId": 1
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2e6627e_9ecda717",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/hash_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "The algorithm is already stored in the HashContext_t struct so it seemed redundant to do that, + I didn\u0027t want to introduce yet another layer of struct. But on the other hand this is probably what the other capabilities will do so I might have to do that for homogeneity",
+      "parentUuid": "cb5b6ad4_ce425668",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "775f8d7b_1bfb909b",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/hash_common.h",
         "patchSetId": 1
@@ -116,6 +188,24 @@
       "writtenOn": "2021-07-16T11:13:28Z",
       "side": 1,
       "message": "Can you add a comment to conclude the include guard: /* HASH_COMMON_H */",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf6a824_e4f8d5a6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/hash_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "775f8d7b_1bfb909b",
       "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -151,6 +241,24 @@
       "side": 1,
       "message": "I agree except, IMO, common functions should be moved into separate internal files to prevent the cc3xx_psa_*.c files growing too large.",
       "parentUuid": "5a42b107_b05b3e32",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8390bb_bb5ff3bf",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "I would tend to agree with having only one file to make the file structure simpler. I get that for other capabilities that isn\u0027t possible due to the number of internal functions, but for the hash operation it seems just simpler to me to have the private functions in the same file, I don\u0027t think it would make the file excessively large.",
+      "parentUuid": "af3e8564_aac14672",
       "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -195,6 +303,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70027273_edeff900",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9867ff_35bdb273",
+      "range": {
+        "startLine": 21,
+        "startChar": 31,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "412aae2b_768475a4",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a3124e0_0164b2da",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7bdaeb5_63274c65",
@@ -208,6 +358,30 @@
       "writtenOn": "2021-07-14T17:31:11Z",
       "side": 1,
       "message": "align to the type above.",
+      "range": {
+        "startLine": 22,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42afaccf_4f11b8cc",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7bdaeb5_63274c65",
       "range": {
         "startLine": 22,
         "startChar": 24,
@@ -241,6 +415,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "635f04b1_e5b246d4",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3251a53_d23f5610",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2f7eb37_e5d7ce55",
@@ -258,6 +456,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f93c8e4_a2e57f07",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f7eb37_e5d7ce55",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b6b161f_f1c2bf8c",
@@ -271,6 +487,30 @@
       "writtenOn": "2021-07-14T17:31:11Z",
       "side": 1,
       "message": "Use /* */ consistently for comments.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 74
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61d0166_b879f040",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6b161f_f1c2bf8c",
       "range": {
         "startLine": 32,
         "startChar": 4,
@@ -304,6 +544,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f7af85_c4a93917",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1dbe6fe_9cfda6c6",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 109
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ccb932f_07bd4143",
@@ -317,6 +581,30 @@
       "writtenOn": "2021-07-14T17:31:11Z",
       "side": 1,
       "message": "Functions should open with the parenthesis on a new line.",
+      "range": {
+        "startLine": 145,
+        "startChar": 50,
+        "endLine": 145,
+        "endChar": 52
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2010f6fc_a2c91a44",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccb932f_07bd4143",
       "range": {
         "startLine": 145,
         "startChar": 50,
@@ -344,6 +632,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de6446b_29861707",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e123d90_fca87e86",
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d254638_db4bc2b3",
@@ -357,6 +663,30 @@
       "writtenOn": "2021-07-14T17:31:11Z",
       "side": 1,
       "message": "align to the switch() statement above",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 25
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99da5db1_ff5fcd51",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d254638_db4bc2b3",
       "range": {
         "startLine": 231,
         "startChar": 8,
@@ -390,6 +720,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6a2ebe_517704f2",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a3727e_5baceaee",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 6
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1942f4b9_33846642",
@@ -403,6 +757,30 @@
       "writtenOn": "2021-07-14T17:31:11Z",
       "side": 1,
       "message": "open parenthesis should be at the same line of the if",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 5
+      },
+      "revId": "6bfcf393c9c0f5a5ed6c8faa264dfae82d065ef1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb7d886_3ff4ce7f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/hash_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-16T17:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1942f4b9_33846642",
       "range": {
         "startLine": 255,
         "startChar": 4,
