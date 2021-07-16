@@ -99,6 +99,24 @@
       "parentUuid": "a354f7a6_bf47395c",
       "revId": "7199e093ab72886b99a2b993529905d6a8af72bc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4785f3b9_17349007",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-16T03:34:49Z",
+      "side": 1,
+      "message": "Way 2 has a conflict, include default cmake file must after set_config, the code is:\n\n# Set test default configuration\nif(TEST_S)\n    include(${TFM_TEST_REPO_PATH}/test/config/set_config.cmake)\n    include(${TFM_TEST_REPO_PATH}/test/config/common_config_default.cmake)\n    include(${TFM_TEST_REPO_PATH}/test/config/default_s_test_config.cmake)\nendif()\nif(TEST_NS)\n    include(${TFM_TEST_REPO_PATH}/test/config/set_config.cmake)\n    include(${TFM_TEST_REPO_PATH}/test/config/common_config_default.cmake)\n    include(${TFM_TEST_REPO_PATH}/test/config/default_ns_test_config.cmake)\nendif()\n\n# Check NS test configuration\nif(TEST_NS_ATTESTATION OR\n    TEST_NS_T_COSE OR\n    TEST_NS_QCBOR OR\n    TEST_NS_AUDIT OR\n    TEST_NS_CORE OR\n    TEST_NS_CRYPTO OR\n    TEST_NS_ITS OR\n    TEST_NS_PS OR\n    TEST_NS_PLATFORM OR\n    TEST_NS_FWU OR\n    TEST_NS_IPC OR\n    TEST_NS_SLIH_IRQ OR\n    TEST_NS_FLIH_IRQ OR\n    TEST_NS_MULTI_CORE)\n    set(TEST_NS                             ON         CACHE BOOL      \"Whether to build NS regression tests\")\nendif()\n\n# Check S test configuration\nif(TEST_S_ATTESTATION OR\n    TEST_S_AUDIT OR\n    TEST_S_CRYPTO OR\n    TEST_S_ITS OR\n    TEST_S_PS OR\n    TEST_S_PLATFORM OR\n    TEST_S_FWU OR\n    TEST_S_IPC)\n    set(TEST_S                              ON         CACHE BOOL      \"Whether to build S regression tests\")\nendif()\n\n# Load defaults, setting options not already set\ninclude(config/config_default.cmake)\n\n# Load TF-M test suites setting, default build control flags\nif(TEST_S OR TEST_NS)\n    include(${TFM_TEST_REPO_PATH}/test/config/set_config.cmake)\n    include(${TFM_TEST_REPO_PATH}/test/config/common_config_default.cmake)\n    include(${TFM_TEST_REPO_PATH}/test/config/default_test_config.cmake)\nendif()\n\n\n\nbut test repo\u0027s set config must before TF-M\u0027s set config, it cannot achieve the requirement.",
+      "parentUuid": "0de864c7_adbf803f",
+      "revId": "7199e093ab72886b99a2b993529905d6a8af72bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
