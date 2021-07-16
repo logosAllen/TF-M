@@ -135,6 +135,24 @@
       "message": "Sorry I\u0027m note familiar with Python but can the logic be more clear if `sourec_path` branch is combined into \u0027OUT_DIR\u0027 not None branch?\n\n    if OUT_DIR is not None:\n        if \u0027source_path\u0027 in manifest_item:\n            ...\n\n        manifest_head_file \u003d os.path.join(OUT_DIR, manifest_head_file).replace(\u0027\\\\\u0027, \u0027/\u0027)\n        intermedia_file \u003d os.path.join(OUT_DIR, intermedia_file).replace(\u0027\\\\\u0027, \u0027/\u0027)\n        load_info_file \u003d os.path.join(OUT_DIR, load_info_file).replace(\u0027\\\\\u0027, \u0027/\u0027)",
       "revId": "fabbe120ce8fee562aed8359d0ed26f9c731a8c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129fc762_e60f8a4f",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-07-16T02:31:00Z",
+      "side": 1,
+      "message": "I believe so.",
+      "parentUuid": "af75bd6f_c97e3b06",
+      "revId": "fabbe120ce8fee562aed8359d0ed26f9c731a8c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
