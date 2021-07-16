@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64686115_103226fc",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-16T06:33:34Z",
+      "side": 1,
+      "message": "Can you pls double check if any corner case will occur?\n\nMajor test configs are configured below, after TF-M configures are setup. It is reasonable to me.\nBut there are test configs already set in config_default.cmake in line 51. Will those configs conflict with the test setting starting from line 53.",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
