@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d15fc69d_c1fae7ff",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-16T06:30:48Z",
+      "side": 1,
+      "message": "Yeah, I move it at last, after default_s/default_ns config.",
+      "parentUuid": "17bfe60b_7d18f909",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "7199e093ab72886b99a2b993529905d6a8af72bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5449a9f5_acc0aae4",
         "filename": "config/set_config.cmake",
         "patchSetId": 6
@@ -156,6 +180,24 @@
       "side": 1,
       "message": "Some general comments:\n\n- I\u0027m wondering if those test config setting can be moved tf-m-test repo. It is a bit too complex to be kept in TF-M config. It reverts the effort of the previous patch, which just moves tf-m-test config away.\n- I\u0027d suggest to introduce new tf-m-tests *internal* flags to control tf-m test NS/S framework. It can clarify the relationship of TEST_S/NS and single test case.\n   TEST_NS\u003dON: TEST_NS_FRAMEWORK\u003dON + All the test ON\n   Single NS test\u003dON: TEST_NS_FRAMEWORK\u003dON + single NS test\u003dON",
       "parentUuid": "4785f3b9_17349007",
+      "revId": "7199e093ab72886b99a2b993529905d6a8af72bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db043ccb_a42f5bce",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-16T06:30:48Z",
+      "side": 1,
+      "message": "May I confirm:\nSingle NS test\u003dON: TEST_NS_FRAMEWORK\u003dON + single NS test\u003dON\nHere TEST_NS is still OFF? \nSo in test repo all TEST_NS/TEST_S shall be replaced by TEST_FRAMEWORK_ON/TEST_FRAMEWORK_OFF?",
+      "parentUuid": "cfc717fa_b46d9f10",
       "revId": "7199e093ab72886b99a2b993529905d6a8af72bc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
