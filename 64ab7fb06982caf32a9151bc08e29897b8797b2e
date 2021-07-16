@@ -70,6 +70,30 @@
       },
       "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e16e6d6_ac9fb269",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-16T07:36:08Z",
+      "side": 1,
+      "message": "Seems in my past test, all single test configs can be set ON with default value on AN521, and large, medium, small profile on AN521 can build too.",
+      "parentUuid": "ee681b0a_d48ffeec",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
