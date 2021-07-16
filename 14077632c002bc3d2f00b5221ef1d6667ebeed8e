@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5cd538_966cd3e4",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-16T01:59:35Z",
+      "side": 1,
+      "message": "The direct_xip build time error is fixed in the latest mcuboot commit(50b06ae). Maybe that fix is also required. Can you check it?",
+      "range": {
+        "startLine": 188,
+        "startChar": 41,
+        "endLine": 188,
+        "endChar": 48
+      },
+      "revId": "14077632c002bc3d2f00b5221ef1d6667ebeed8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
