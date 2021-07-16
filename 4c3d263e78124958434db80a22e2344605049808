@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7910b62_780b216f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-07-16T06:10:12Z",
+      "side": 1,
+      "message": "The partition manifest is not included in manifest list, and related variables will not be defined in source files. What if not setting it to OFF?",
+      "parentUuid": "f30ba0a4_fcd2752f",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "4c3d263e78124958434db80a22e2344605049808",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9582a807_196d5647",
         "filename": "config/config_default.cmake",
         "patchSetId": 2
