@@ -46,6 +46,30 @@
       },
       "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee681b0a_d48ffeec",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-16T07:26:02Z",
+      "side": 1,
+      "message": "For example, can you double check that those configs\u0027 default value won\u0027t conflict with the starting in line 53?\n\n```\nset(TFM_INTERACTIVE_TEST                OFF         CACHE BOOL      \"Enable interactive tests\")\nset(TFM_PERIPH_ACCESS_TEST              OFF         CACHE BOOL      \"Enable peripheral access tests\")\n\nset(PS_TEST_NV_COUNTERS                 ON          CACHE BOOL      \"Use the test NV counters to test Protected Storage rollback scenarios\")\n\nset(TFM_CRYPTO_TEST_ALG_CBC             ON          CACHE BOOL      \"Test CBC cryptography mode\")\nset(TFM_CRYPTO_TEST_ALG_CCM             ON          CACHE BOOL      \"Test CCM cryptography mode\")\nset(TFM_CRYPTO_TEST_ALG_CFB             ON          CACHE BOOL      \"Test CFB cryptography mode\")\nset(TFM_CRYPTO_TEST_ALG_CTR             ON          CACHE BOOL      \"Test CTR cryptography mode\")\nset(TFM_CRYPTO_TEST_ALG_GCM             ON          CACHE BOOL      \"Test GCM cryptography mode\")\nset(TFM_CRYPTO_TEST_ALG_SHA_512         ON          CACHE BOOL      \"Test SHA-512 cryptography algorithm\")\nset(TFM_CRYPTO_TEST_HKDF                ON          CACHE BOOL      \"Test SHA-512 cryptography algorithm\")\n\nset(TFM_FWU_TEST_REQUEST_REBOOT         OFF         CACHE BOOL      \"Test psa_fwu_request_reboot\")\nset(TFM_FWU_TEST_WRITE_WITH_NULL        OFF         CACHE BOOL      \"Test psa_fwu_write with data block NULL\")\nset(TFM_FWU_TEST_QUERY_WITH_NULL        OFF         CACHE BOOL      \"Test psa_fwu_query with info NULL\")\nset(TFM_FWU_TEST_SECURE                 OFF         CACHE BOOL      \"Enable the secure firmware update tests\")\n\nset(ATTEST_TEST_GET_PUBLIC_KEY          OFF         CACHE BOOL      \"Require to retrieve Initial Attestation public in runtime for test purpose\")\n```",
+      "parentUuid": "c4d056b8_092cfc59",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
