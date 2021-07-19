@@ -93,6 +93,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b7cd13_66d21d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-19T04:00:06Z",
+      "side": 1,
+      "message": "There are also some partners\u0027 specific mbedtls config file. Can you pls check if they shall be updated as well?\nFor example, mini_mbedcrypto_config.h under NXP.",
+      "revId": "1cd71b78c7e7bd6d81281b785adb88614e3518b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23e82785_3ff21439",
