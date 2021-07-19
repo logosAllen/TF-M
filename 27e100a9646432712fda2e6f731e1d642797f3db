@@ -16,6 +16,23 @@
       "message": "Please add test cases in test repo.\nOtherwise it is unknow if they work as expected.",
       "revId": "27e100a9646432712fda2e6f731e1d642797f3db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6897bc8d_0bf65907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-19T03:53:20Z",
+      "side": 1,
+      "message": "The new APIs can not be covered by existing test cases.\nPlease add regression test case to verify them",
+      "revId": "27e100a9646432712fda2e6f731e1d642797f3db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
