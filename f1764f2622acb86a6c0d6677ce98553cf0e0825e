@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1947b016_1b8659f0",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-07-19T10:54:13Z",
+      "side": 1,
+      "message": "Please do not enable something (SHA224) if it is not used by TFM Services \u0026 not mandatory for TLS, to avoid unwanted footprint increase for Small and Medium profiles.\nBut, it may be enabled for the Large profile.",
+      "revId": "f1764f2622acb86a6c0d6677ce98553cf0e0825e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
