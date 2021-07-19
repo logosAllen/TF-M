@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a65db53a_d3a76d34",
+        "filename": "platform/ext/target/arm/mps2/an519/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-19T04:00:42Z",
+      "side": 1,
+      "message": "It doesn\u0027t require any complex knowledge.\nPlease just have a try.\n\nMove the duplicated set commands from multiple accelerator .config to Crypto service\u0027s common CMakLists.txt.",
+      "parentUuid": "569b4a5f_db850c0e",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 221
+      },
+      "revId": "36a21c2888c978b1f07ee619ef99548ae3b36a02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5712166_80a3ac08",
         "filename": "platform/include/mbedtls_nv_seed_config.h",
         "patchSetId": 1
@@ -267,6 +291,24 @@
       "side": 1,
       "message": "maybe mbedtls_entropy_nv_seed_config.h will be better since it is aligned with \u0027MBEDTLS_ENTROPY_NV_SEED\u0027",
       "parentUuid": "c5712166_80a3ac08",
+      "revId": "36a21c2888c978b1f07ee619ef99548ae3b36a02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc37d5a_07efba5c",
+        "filename": "platform/include/mbedtls_nv_seed_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-19T04:00:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88dd15f1_072a74ff",
       "revId": "36a21c2888c978b1f07ee619ef99548ae3b36a02",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
