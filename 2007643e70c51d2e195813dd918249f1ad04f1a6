@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb937e1d_5147f586",
+        "filename": "interface/src/tfm_crypto_ipc_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-07-19T13:58:56Z",
+      "side": 0,
+      "message": "psa_asymmetric_sign \u0026 psa_asymmetric_verify:  They are still defined in interface/include/psa/crytpo_compat.h. Are they still required for backward compatibility? Thanks",
+      "range": {
+        "startLine": 883,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 33
+      },
+      "revId": "2007643e70c51d2e195813dd918249f1ad04f1a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
