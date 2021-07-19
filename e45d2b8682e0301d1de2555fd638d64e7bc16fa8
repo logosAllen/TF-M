@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9d2000_08aba948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-19T16:40:34Z",
+      "side": 1,
+      "message": "Hi Abbas, thanks for the patch it looks good so far. I have a few comments but nothing major.",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd21946_4527fe7f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/cc3xx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-19T16:40:34Z",
+      "side": 1,
+      "message": "If you have added the include directory in the CMakeList you don\u0027t need to specify it here as well",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9fab684_b0841ec9",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/cc3xx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-19T16:40:34Z",
+      "side": 1,
+      "message": "Change to /* */ comment for consistency, same thing in other files",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65b23cd_8256ed52",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-19T16:40:34Z",
+      "side": 1,
+      "message": "Why do you need a dummy here? IIUC, unless you are planning to put some ifdefs around the cipher variable, there is no need as the union will never be empty",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5135f489_9ab0cddc",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-19T16:40:34Z",
+      "side": 1,
+      "message": "No need to specify the \"include\" directory",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d09fab9_1c76f89f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-19T16:40:34Z",
+      "side": 1,
+      "message": "Any reason why you\u0027re not directly using the AesContext_t struct instead of always casting from cc3xx_aes_context? It seems you always use the casted pointer so why not get rid of cc3xx_aes_context_t altogether?",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef85b78d_e832e5b6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-19T16:40:34Z",
+      "side": 1,
+      "message": "I might be wrong but I think the usual way to go is to default the return value on an error code like PSA_ERROR_CORRUPTION_DETECTED for example",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660328c9_eeb6f147",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-19T16:40:34Z",
+      "side": 1,
+      "message": "Missing space between functions",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
