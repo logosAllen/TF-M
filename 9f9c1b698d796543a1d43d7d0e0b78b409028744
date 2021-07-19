@@ -723,6 +723,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1b39470_de5400fa",
+        "filename": "lib/ext/psa_arch_tests/0002-Enable-Crypto-1.0-test-cases.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-19T03:51:16Z",
+      "side": 1,
+      "message": "So why not defining CRYPTO_1_0 in pal_common.h and remove psa_hash_suspend and psa_hash_resume tests.\nIt looks more smooth.",
+      "parentUuid": "0e27a67f_251cffa2",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "9f9c1b698d796543a1d43d7d0e0b78b409028744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea15eecf_699f0a97",
         "filename": "lib/ext/psa_arch_tests/0003-Workaround-for-removal-of-initial-attest-get-public-.patch",
         "patchSetId": 1
