@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93154767_d6bc6a12",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-19T17:08:00Z",
+      "side": 1,
+      "message": "If you make this PUBLIC, we can include the headers in Mbed TLS.",
+      "revId": "2460deaa7449d4d2cc331e19715417254e0a7eae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
