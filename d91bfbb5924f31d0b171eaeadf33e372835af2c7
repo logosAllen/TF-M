@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ea3358_5a9c0bfc",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/accelerator/rsa_alt.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-20T06:54:26Z",
+      "side": 1,
+      "message": "I think also should add MBEDTLS_PRIVATE for mutex",
+      "range": {
+        "startLine": 83,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "d91bfbb5924f31d0b171eaeadf33e372835af2c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
