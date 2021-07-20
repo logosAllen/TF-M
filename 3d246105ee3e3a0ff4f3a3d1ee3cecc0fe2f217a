@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f8d7b1_c1609977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-07-20T09:51:07Z",
+      "side": 1,
+      "message": "Looks good to me.\n\nAnd for the comment from Maulik:\nThe comment sounds make sense, but updates can be deferred a bit with a new patch later - as the code block here has a few inconsistent items to be refined, for example:\n\n- The function name is `check_handle_owner` but the parameters given are named with `id`.\n\nLet\u0027s keep going and wait for refining patches later, as these items are not critical.",
+      "revId": "3d246105ee3e3a0ff4f3a3d1ee3cecc0fe2f217a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "622544df_3b84c057",
