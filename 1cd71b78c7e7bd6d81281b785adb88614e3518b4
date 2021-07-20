@@ -298,6 +298,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1e1fd6e_d74902e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-20T02:56:25Z",
+      "side": 1,
+      "message": "Hi Andrej,\n\nUpdate the mbedtls team reply for sha 224:\nThe reason for this design is that SHA-256 and SHA-224 have essentially the same code but different constants, and likewise for SHA-512 and SHA-384. \nIt is not possible yet to enable SHA-384 without SHA-512, SHA-224 without SHA-256 or SHA-256 without SHA-224. These are implementation limitations due to missing #ifdef in various places. They expect to lift these limitations in one of the next 3.x releases.\n\nAnd for platform/ext/target/nxp/common/mini_mbedcrypto_config.h, thanks for sharing with us your plan, but we need to cover it this time, not to break build and run for nxp current platforms work.",
+      "parentUuid": "a53475a1_a5ff12e1",
+      "revId": "1cd71b78c7e7bd6d81281b785adb88614e3518b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23e82785_3ff21439",
         "filename": "interface/include/psa/crypto.h",
         "patchSetId": 4
