@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e213b1_46d80a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-07-20T06:13:03Z",
+      "side": 1,
+      "message": "Thank you for the patch Abbas! ",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd21946_4527fe7f",
@@ -48,6 +65,57 @@
       "writtenOn": "2021-07-19T16:40:34Z",
       "side": 1,
       "message": "Change to /* */ comment for consistency, same thing in other files",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5abd2e_fb47ecac",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-07-20T06:13:03Z",
+      "side": 1,
+      "message": "I don\u0027t see the value of this here to be honest, why shall we not use the internal AesContext_t directly?",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5055bb6_4d8e45c4",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-07-20T06:13:03Z",
+      "side": 1,
+      "message": "Just wondering, what is the argument of having these as an array instead of a pointer?",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31a1ff2_575ad469",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-07-20T06:13:03Z",
+      "side": 1,
+      "message": "I would personally prefer to not use custom symbols for ifdefs. Ideally I would try to avoid ifdefs all together but if we need to use some I would use the ones from the config file. My first thought was to use the MBEDTLS_PSA_ACCEL_AES but there is a need for some discussion about that. A union maybe is a better idea all together if the context sizes are not vastly different in sizes.",
       "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -116,6 +184,58 @@
       "writtenOn": "2021-07-19T16:40:34Z",
       "side": 1,
       "message": "I might be wrong but I think the usual way to go is to default the return value on an error code like PSA_ERROR_CORRUPTION_DETECTED for example",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83288c5_213992d4",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-07-20T06:13:03Z",
+      "side": 1,
+      "message": "Let\u0027s have some error as default indeed.",
+      "parentUuid": "ef85b78d_e832e5b6",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a79e481_2f9af8bc",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-07-20T06:13:03Z",
+      "side": 1,
+      "message": "For better consistency let\u0027s use either CC_PalMemSetZero here.",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b323858d_157d528a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-07-20T06:13:03Z",
+      "side": 1,
+      "message": "I would suggest to use CC_PalMemCopy, overall for all the memory operation I would suggest to use the macros in the this file: \nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/plain/lib/ext/cryptocell-312-runtime/shared/include/pal/cc_pal_mem.h",
       "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
