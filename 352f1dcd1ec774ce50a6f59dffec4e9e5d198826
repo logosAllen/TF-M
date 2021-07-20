@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20bcdd6a_88e317f6",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-20T10:50:06Z",
+      "side": 1,
+      "message": "Yeah, make sense! But anyway, we can refine this in a new patch since all crypto api define sfn_id in library model.",
+      "parentUuid": "554e174e_45886077",
+      "range": {
+        "startLine": 874,
+        "startChar": 9,
+        "endLine": 874,
+        "endChar": 46
+      },
+      "revId": "352f1dcd1ec774ce50a6f59dffec4e9e5d198826",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56fe6fd6_bf88d88e",
         "filename": "interface/src/tfm_crypto_ipc_api.c",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-20T09:57:24Z",
       "side": 1,
       "message": "The before the assignment, \u0027status\u0027 should be checked whether it is \u0027PSA_SUCCESS\u0027.",
+      "range": {
+        "startLine": 908,
+        "startChar": 4,
+        "endLine": 908,
+        "endChar": 39
+      },
+      "revId": "352f1dcd1ec774ce50a6f59dffec4e9e5d198826",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2e8d38_5b8c201b",
+        "filename": "interface/src/tfm_crypto_ipc_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-20T10:50:06Z",
+      "side": 1,
+      "message": "same as before",
+      "parentUuid": "56fe6fd6_bf88d88e",
       "range": {
         "startLine": 908,
         "startChar": 4,
