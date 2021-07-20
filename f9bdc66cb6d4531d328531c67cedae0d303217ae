@@ -16,6 +16,23 @@
       "message": "An important and simple patch, would merge after CI pass.",
       "revId": "f9bdc66cb6d4531d328531c67cedae0d303217ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ee5ea4_d3706c8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-20T05:38:45Z",
+      "side": 1,
+      "message": "Mannually verified with \ncmake -S ./ -B build -DTFM_PLATFORM\u003darm/musca_b1/sse_200 -DMCUBOOT_IMAGE_NUMBER\u003d2 -DMCUBOOT_HW_KEY\u003dOFF -DCMAKE_BUILD_TYPE\u003dDebug -D TFM_NS_CLIENT_IDENTIFICATION\u003dOFF -DMCUBOOT_SIGNATURE_TYPE\u003dRSA -DITS_MAX_ASSET_SIZE\u003d1300 -DPS_RAM_FS\u003dON -DMCUBOOT_SIGNATURE_KEY_LEN\u003d2048 -DCRYPTO_HW_ACCELERATOR\u003dOFF  -DCRYPTO_ENGINE_BUF_SIZE\u003d0x8000 -DMCUBOOT_ENC_IMAGES\u003dON -DMCUBOOT_ENCRYPT_RSA\u003dON\n\nwith the AWS OTA server.",
+      "revId": "f9bdc66cb6d4531d328531c67cedae0d303217ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
