@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad341b9b_bfb0af09",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-07-20T07:43:41Z",
+      "side": 1,
+      "message": "This file belong to cmsis implementation layer but contains many common psa api logic. We need to summerize them later.",
+      "range": {
+        "startLine": 30,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "28062c6e1a1d80e1abf75231a9d38919112dc26c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b46e47_3b98c30d",
+        "filename": "secure_fw/spm/ffm/psa_client_service_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-07-20T07:43:41Z",
+      "side": 1,
+      "message": "Do we need to use a #ifdef preprocessor to distinguish the RPC vs TZ impl?",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "28062c6e1a1d80e1abf75231a9d38919112dc26c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
