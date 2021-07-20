@@ -16,6 +16,24 @@
       "message": "Why does only this platform need changing?",
       "revId": "a901408d4a64e71d8d3b4fd8748b22c10ea75c33",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53526569_10ebaee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-20T03:06:26Z",
+      "side": 1,
+      "message": "actually, since two extra veneer functions are added (psa_sign_message, psa_verify_message), CMSE_VENEER_REGION_SIZE should be expanded for each platforms. However, we found other platforms is okay without size change except musca_b1. I don\u0027t want to waste memory, so just increase the size for the platform needs.\nBut you reminder me of partners\u0027 platforms, I haven\u0027t build them. will do that!",
+      "parentUuid": "1e066424_3a664016",
+      "revId": "a901408d4a64e71d8d3b4fd8748b22c10ea75c33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
