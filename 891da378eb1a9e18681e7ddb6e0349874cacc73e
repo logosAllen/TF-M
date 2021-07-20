@@ -51,6 +51,24 @@
       "message": "-1 until we sort out how to handle mbedtls platform config, I don\u0027t like the idea that we\u0027re removing a feature silently in order to implement something unrelated.",
       "revId": "891da378eb1a9e18681e7ddb6e0349874cacc73e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce29704f_830609b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-20T11:20:10Z",
+      "side": 1,
+      "message": "Ah yes I see that. Looks like a reasonable solution (though of course it provides no actual security, just like the previous NULL_ENTROPY)",
+      "parentUuid": "88330fa6_6f7be3f9",
+      "revId": "891da378eb1a9e18681e7ddb6e0349874cacc73e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
