@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7518fb2e_b31c195d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-20T02:46:54Z",
+      "side": 1,
+      "message": "Good memory, it is true! I had one patch to fix this: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10632",
+      "parentUuid": "52a2be66_c408ace4",
+      "revId": "36be188cd5cd0c5e87e26e94a1904c72bb1f8005",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "662dd052_3b3a66ad",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-19T13:58:56Z",
       "side": 1,
       "message": "Should we also update T_COSE_ERR_TAMPERING_DETECTED to T_COSE_ERR_CORRUPTION_DETECTED to align with PSA api changes?",
+      "range": {
+        "startLine": 103,
+        "startChar": 50,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "36be188cd5cd0c5e87e26e94a1904c72bb1f8005",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5dd4fc1_35c07583",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-20T02:46:54Z",
+      "side": 1,
+      "message": "I think it would be better if t_cose library itself aligns their definitions with psa apis. Then we maybe update the t_cose. I think we can raise a ticket to suggest them update.",
+      "parentUuid": "662dd052_3b3a66ad",
       "range": {
         "startLine": 103,
         "startChar": 50,
