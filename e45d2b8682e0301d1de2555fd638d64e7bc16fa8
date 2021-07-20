@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87be61a4_3f36700d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/cc3xx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T10:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cd21946_4527fe7f",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9fab684_b0841ec9",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-19T16:40:34Z",
       "side": 1,
       "message": "Change to /* */ comment for consistency, same thing in other files",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7978ddc_bf8440ae",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/cc3xx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T10:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fab684_b0841ec9",
       "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -137,6 +173,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbae7fb_e794b8b0",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T10:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e65b23cd_8256ed52",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5135f489_9ab0cddc",
@@ -154,6 +208,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b9beba_419af01a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T10:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5135f489_9ab0cddc",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d09fab9_1c76f89f",
@@ -167,6 +239,24 @@
       "writtenOn": "2021-07-19T16:40:34Z",
       "side": 1,
       "message": "Any reason why you\u0027re not directly using the AesContext_t struct instead of always casting from cc3xx_aes_context? It seems you always use the casted pointer so why not get rid of cc3xx_aes_context_t altogether?",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1400e43e_c1042cc5",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T10:06:23Z",
+      "side": 1,
+      "message": "The idea here is to create a loose coupling between the interface and driver code. This makes maintenance easier since, if in the future, the driver is changed, the interface can remain practically unchanged. Furthermore, if the CC3XX driver is to be used as a reference implementation of the PSA driver interface, the interface code can be reused with minimal modification. I\u0027m going to hold onto this dream a little longer, but I will succumb the more pushback I get.",
+      "parentUuid": "9d09fab9_1c76f89f",
       "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -202,6 +292,24 @@
       "side": 1,
       "message": "Let\u0027s have some error as default indeed.",
       "parentUuid": "ef85b78d_e832e5b6",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b96c66_edde7968",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T10:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e83288c5_213992d4",
       "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -253,6 +361,24 @@
       "writtenOn": "2021-07-19T16:40:34Z",
       "side": 1,
       "message": "Missing space between functions",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab037c3_245b2d89",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T10:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660328c9_eeb6f147",
       "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
