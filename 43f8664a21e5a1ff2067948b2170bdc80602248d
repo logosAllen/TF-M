@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a675ba_e435a8e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-07-20T07:48:43Z",
+      "side": 1,
+      "message": "\u0027d better insert one extra patch before this one to abstract the `privileged` related patches.\n\n`privileged` is an arch concept, which should not show in common logic - that is the purpose of this patch.\n\nBut the problem is, privileged is not abstracted, we now still need to check arch setting to know if current partition is privileged or not. We should leave this to platform/arch to decide. We need to use HAL/System API to encode privileged flag into a platform/system specific magic number, and give this magic number to platform/system to let them decide what kinds of next operations to be done.",
+      "revId": "43f8664a21e5a1ff2067948b2170bdc80602248d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
