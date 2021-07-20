@@ -50,16 +50,19 @@ static psa_status_t forward_psa_call_to_secure_enclave(psa_signal_t signal,
     struct psa_client_params_t params;
     int32_t ret;
 
-    params.psa_call_params.type = PSA_IPC_CALL;
-
     if (signal == TFM_CRYPTO_SIGNAL) {
         /*
          * The TF-M crypto service has been changed to stateless service, set
          * the params with the stateless handle.
          */
         params.psa_call_params.handle = TFM_CRYPTO_HANDLE;
+        params.psa_call_params.type = msg->type;
+    } else if (signal == TFM_PROTECTED_STORAGE_SIGNAL) {
+        params.psa_call_params.handle = TFM_PROTECTED_STORAGE_HANDLE;
+        params.psa_call_params.type = msg->type;
     } else {
         params.psa_call_params.handle = *((psa_handle_t *)msg->rhandle);
+        params.psa_call_params.type = PSA_IPC_CALL;
     }
 
     status = psa_proxy_put_msg_into_shared_mem(msg, &params);
@@ -139,26 +142,6 @@ static void get_sid_and_version_for_signal(psa_signal_t signal, uint32_t *sid,
         *sid = TFM_SP_PLATFORM_NV_COUNTER_SID;
         *version = TFM_SP_PLATFORM_NV_COUNTER_VERSION;
         break;
-    case TFM_PS_SET_SIGNAL:
-        *sid = TFM_PS_SET_SID;
-        *version = TFM_PS_SET_VERSION;
-        break;
-    case TFM_PS_GET_SIGNAL:
-        *sid = TFM_PS_GET_SID;
-        *version = TFM_PS_GET_VERSION;
-        break;
-    case TFM_PS_GET_INFO_SIGNAL:
-        *sid = TFM_PS_GET_INFO_SID;
-        *version = TFM_PS_GET_INFO_VERSION;
-        break;
-    case TFM_PS_REMOVE_SIGNAL:
-        *sid = TFM_PS_REMOVE_SID;
-        *version = TFM_PS_REMOVE_VERSION;
-        break;
-    case TFM_PS_GET_SUPPORT_SIGNAL:
-        *sid = TFM_PS_GET_SUPPORT_SID;
-        *version = TFM_PS_GET_SUPPORT_VERSION;
-        break;
     default:
         psa_panic();
         break;
@@ -219,8 +202,14 @@ static void handle_signal(psa_signal_t signal)
         psa_reply(msg.handle, PSA_SUCCESS);
         break;
     default:
-        psa_panic();
-        break;
+        if (signal == TFM_CRYPTO_SIGNAL ||
+            signal == TFM_PROTECTED_STORAGE_SIGNAL) {
+            status = forward_psa_call_to_secure_enclave(signal, &msg);
+            psa_reply(msg.handle, status);
+        } else {
+            psa_panic();
+            break;
+        }
     }
 }
 
