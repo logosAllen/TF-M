@@ -16,6 +16,23 @@
       "message": "Add the return value check before the assignment.",
       "revId": "adb55fd029012226384163666808142c3e535adb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a75a0f5_5c511f62",
+        "filename": "secure_fw/partitions/crypto/crypto_cipher.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-07-20T10:13:59Z",
+      "side": 1,
+      "message": "Hi Summer, Do we need include check here for output buffer size as per psa spec? For e.g.\nif(output_size \u003c  PSA_CIPHER_ENCRYPT_OUTPUT_MAX_SIZE(...){\n    return PSA_ERROR_BUFFER_TOO_SMALL;\n}\n\nIf yes, can you please do similar changes for other functions added? Thank you.",
+      "revId": "adb55fd029012226384163666808142c3e535adb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
