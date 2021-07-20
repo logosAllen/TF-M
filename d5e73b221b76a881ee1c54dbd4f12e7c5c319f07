@@ -46,6 +46,30 @@
       },
       "revId": "d5e73b221b76a881ee1c54dbd4f12e7c5c319f07",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178de78a_f0b67a48",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-20T10:03:47Z",
+      "side": 0,
+      "message": "That\u0027s not a correct way to do this - the platform config file allows platforms to change their mbedtls settings, so if it is removed then platforms can no longer reconfigure mbedtls.\n\nThe issue is really with how this was originally implemented - the nv seed implementation shouldn\u0027t have used MBEDTLS_USER_CONFIG (via TFM_MBEDCRYPTO_PLATFORM_EXTRA_CONFIG_PATH), and should have instead added a special config for NV_SEED.\n\nI made this change in my patches to NV_SEED (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10590/1), I think it\u0027d be better to take an approach like that.",
+      "parentUuid": "e01a7622_6c14412b",
+      "range": {
+        "startLine": 141,
+        "startChar": 19,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "d5e73b221b76a881ee1c54dbd4f12e7c5c319f07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

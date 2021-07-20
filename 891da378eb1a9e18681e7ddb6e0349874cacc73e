@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2642a5bd_428967ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-20T10:03:47Z",
+      "side": 1,
+      "message": "@Summer Has this been tested under library mode? There are some subtleties with calling ITS functions during crypto service init under library mode which caused issues with the OTP implementation of NV seed.",
+      "revId": "891da378eb1a9e18681e7ddb6e0349874cacc73e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
