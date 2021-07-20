@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d9e8df_ac1f2067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-07-20T02:42:05Z",
+      "side": 1,
+      "message": "Almost good.",
+      "revId": "f1764f2622acb86a6c0d6677ce98553cf0e0825e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af637fd_0a39d1cc",
+        "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-07-20T02:42:05Z",
+      "side": 1,
+      "message": "Duplicated?",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "f1764f2622acb86a6c0d6677ce98553cf0e0825e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1947b016_1b8659f0",
