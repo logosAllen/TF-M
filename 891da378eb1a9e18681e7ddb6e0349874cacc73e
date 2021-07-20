@@ -16,6 +16,24 @@
       "message": "@Summer Has this been tested under library mode? There are some subtleties with calling ITS functions during crypto service init under library mode which caused issues with the OTP implementation of NV seed.",
       "revId": "891da378eb1a9e18681e7ddb6e0349874cacc73e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88330fa6_6f7be3f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-20T11:07:24Z",
+      "side": 1,
+      "message": "Yes, test on library. But actually, it just direct copy dummy nv seed to a static array, so will not call ITS functions. So dummy nv seed is not suitable for production, I give the warning when platforms use dummy NV seed.",
+      "parentUuid": "2642a5bd_428967ea",
+      "revId": "891da378eb1a9e18681e7ddb6e0349874cacc73e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

@@ -70,6 +70,30 @@
       },
       "revId": "d5e73b221b76a881ee1c54dbd4f12e7c5c319f07",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30742b71_01018bb3",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-20T11:07:24Z",
+      "side": 0,
+      "message": "Yes, that\u0027s what I orignal design idea. But David comment Prevent touching mbed TLS config file directly and suggest to use this way. We need to align the idea.",
+      "parentUuid": "178de78a_f0b67a48",
+      "range": {
+        "startLine": 141,
+        "startChar": 19,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "d5e73b221b76a881ee1c54dbd4f12e7c5c319f07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
