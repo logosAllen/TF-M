@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0ea9d05_10f7f32e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T14:52:38Z",
+      "side": 1,
+      "message": "The idea was to create a loose coupling between the interface and driver code. Since both you and Salomé flagged it, I removed it and am now using AesContext_t directly.",
+      "parentUuid": "bc5abd2e_fb47ecac",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5055bb6_4d8e45c4",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
         "patchSetId": 1
@@ -141,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1547472f_7ec7615a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T14:52:38Z",
+      "side": 1,
+      "message": "We need to set aside space inside the structure for the array. If it were a pointer, we would get a segmentation fault when attempting to access its members.",
+      "parentUuid": "a5055bb6_4d8e45c4",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a31a1ff2_575ad469",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
         "patchSetId": 1
@@ -152,6 +188,24 @@
       "writtenOn": "2021-07-20T06:13:03Z",
       "side": 1,
       "message": "I would personally prefer to not use custom symbols for ifdefs. Ideally I would try to avoid ifdefs all together but if we need to use some I would use the ones from the config file. My first thought was to use the MBEDTLS_PSA_ACCEL_AES but there is a need for some discussion about that. A union maybe is a better idea all together if the context sizes are not vastly different in sizes.",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b410d840_f766f536",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T14:52:38Z",
+      "side": 1,
+      "message": "This came up at our weekly sync on Friday. The ifdefs are useful for including/excluding functionality based on the driver description file. In future, we will extract the CC3XX_* macros from configuration options in the JSON; however, for now, we can add them to the Cmake. Furthermore, I don’t think we should have any MBEDTLS_* macros inside the PSA driver interface. It should be possible to compile the driver independently of the core. As such, we should avoid utilizing code too closely tied to Mbed TLS.",
+      "parentUuid": "a31a1ff2_575ad469",
       "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -349,6 +403,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75245518_a0fcb1f4",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T14:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a79e481_2f9af8bc",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b323858d_157d528a",
@@ -362,6 +434,24 @@
       "writtenOn": "2021-07-20T06:13:03Z",
       "side": 1,
       "message": "I would suggest to use CC_PalMemCopy, overall for all the memory operation I would suggest to use the macros in the this file: \nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/plain/lib/ext/cryptocell-312-runtime/shared/include/pal/cc_pal_mem.h",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c14462_a4a9a299",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-20T14:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b323858d_157d528a",
       "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
