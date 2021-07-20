@@ -69,6 +69,24 @@
       "parentUuid": "88330fa6_6f7be3f9",
       "revId": "891da378eb1a9e18681e7ddb6e0349874cacc73e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10488fd_db8448d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-07-20T14:15:32Z",
+      "side": 1,
+      "message": "Do you have an idea for this? This platform thing is similiar to a Partition HAL item, while now we leave this to the partitions. Which means crypto partition should define how the platform could provide an entropy thing.\n\nThis patch uses a switch for dummy entropy - but I dont think it is a big problem, I would discuss with Summer about the possibility to create a follow-up patch to make the solution solid. If that is applicable, I would no bother changing this one, as it would lead to a rebase for patches on it while we are closing to the tag time.",
+      "parentUuid": "d01d3aae_cbaec00f",
+      "revId": "891da378eb1a9e18681e7ddb6e0349874cacc73e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
