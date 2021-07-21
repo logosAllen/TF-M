@@ -129,6 +129,30 @@
       },
       "revId": "36be188cd5cd0c5e87e26e94a1904c72bb1f8005",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76329e54_ba953daf",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T02:13:55Z",
+      "side": 1,
+      "message": "Please also note t_cose and PSA are two independent projects. It can be unnecessary to enforce t_cose to align with PSA.\n\nIt is unclear yet whether this t_cose error code was added by TF-M or was an original one in t_cose. If it is a t_cose specific error code, it is unnecessary to enforce t_cose to fully align with TF-M.",
+      "parentUuid": "9843d841_afb8d268",
+      "range": {
+        "startLine": 103,
+        "startChar": 50,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "36be188cd5cd0c5e87e26e94a1904c72bb1f8005",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
