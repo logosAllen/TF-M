@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d4f223_5d215d27",
+        "filename": "secure_fw/partitions/idle_partition/idle_partition.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-07-21T03:12:19Z",
+      "side": 1,
+      "message": "The code should be like this:\n\n#ifdef TFM_FIH_PROFILE_ON\nfih_delay\n#endif\n\nwhile (1) {\n    if (psa_wait(PSA_WAIT_ANY, PSA_POLL) \u003d\u003d 0) {\n        __WFI();\n    }\n}",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "0d66daefc9cb7eac7b5b42252b97b6ee9cd595ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
