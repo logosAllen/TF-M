@@ -33,6 +33,24 @@
       "message": "@Satish, I updated the MCUboot to version 4f80913 in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10740 which is planed to be merged into the coming release. The \"4f80913\" is newer than the version you speficied.",
       "revId": "d3e14640cabd788ac52b8c7ff2fffad9f42aba1a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef76747_c9a9e7bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T06:42:54Z",
+      "side": 1,
+      "message": "Hi Satish, is it acceptable to merge Diphda patch after TF-M v1.4 release? Currently we are struggling to align and fix issues between MCUBoot and TF-M, with new Mbed TLS version. The versions can be updated time by time. This patch set may have to be rebased frequently.\n\nAfter v1.4 release, with a stable MCUboot version, I guess this patch can be skipped and other patches can be quickly merged after rebase.",
+      "parentUuid": "b06d2a44_d49abcbe",
+      "revId": "d3e14640cabd788ac52b8c7ff2fffad9f42aba1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
