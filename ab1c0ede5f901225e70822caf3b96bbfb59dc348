@@ -16,6 +16,57 @@
       "message": "Thanks for the review Georgios. I addressed your comments.",
       "revId": "ab1c0ede5f901225e70822caf3b96bbfb59dc348",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f968690b_7f9cf324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-21T11:07:21Z",
+      "side": 1,
+      "message": "Hi Abbas, just a couple more (minor) comments I found when testing my cmac patch on top of yours",
+      "revId": "ab1c0ede5f901225e70822caf3b96bbfb59dc348",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb250e8_807b3b69",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_aes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-21T11:07:21Z",
+      "side": 1,
+      "message": "aes_setkey seems to only be used internally in this file, so you should mark it as a static function. I\u0027ll let you check if other functions of this file need to be marked as static as well.",
+      "revId": "ab1c0ede5f901225e70822caf3b96bbfb59dc348",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589b29df_4398583c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-07-21T11:07:21Z",
+      "side": 1,
+      "message": "Same comment here, cipher_setup is only called from here so better mark it as static",
+      "revId": "ab1c0ede5f901225e70822caf3b96bbfb59dc348",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
