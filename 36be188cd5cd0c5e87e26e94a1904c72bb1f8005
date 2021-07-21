@@ -153,6 +153,30 @@
       },
       "revId": "36be188cd5cd0c5e87e26e94a1904c72bb1f8005",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6dc5b2b_1dc0ca27",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-07-21T06:18:38Z",
+      "side": 1,
+      "message": "Okay, Agreed.",
+      "parentUuid": "76329e54_ba953daf",
+      "range": {
+        "startLine": 103,
+        "startChar": 50,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "36be188cd5cd0c5e87e26e94a1904c72bb1f8005",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
