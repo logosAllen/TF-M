@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d294ed2_93ac77b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-07-21T02:43:44Z",
+      "side": 1,
+      "message": "It is crucial update, since psa crypto arch test failed because of this issue, I think we can merge it because it has no dependencies with mbedtls 3.0.0.",
+      "parentUuid": "ee187c88_3f6d445f",
+      "revId": "3d246105ee3e3a0ff4f3a3d1ee3cecc0fe2f217a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "622544df_3b84c057",
