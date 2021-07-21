@@ -105,6 +105,30 @@
       },
       "revId": "36be188cd5cd0c5e87e26e94a1904c72bb1f8005",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9843d841_afb8d268",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T02:09:30Z",
+      "side": 1,
+      "message": "It can be unnecessary to raise a ticket.\n\nt_cose code is directly copied into TF-M, unlike tf-m-tests or mbed tls. Actually we changed a lot of code in TF-M t_cose code. Probably the PSA API supported was added by TF-M. The two copies can be incompatible now.\n\nI\u0027d suggest to fix it by ourselves later.",
+      "parentUuid": "3d516c54_729c9d57",
+      "range": {
+        "startLine": 103,
+        "startChar": 50,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "36be188cd5cd0c5e87e26e94a1904c72bb1f8005",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
