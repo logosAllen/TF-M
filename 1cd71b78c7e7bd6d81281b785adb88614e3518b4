@@ -388,6 +388,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9a4e003_7d051acf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T02:24:39Z",
+      "side": 1,
+      "message": "Hi Andrej, additional information got from mbed TLS team. It is confirmed that the code size/memory footprint won\u0027t be different in v3.0.0 due to this new SHA224 flag.",
+      "parentUuid": "0fef6022_d8d8b9a0",
+      "revId": "1cd71b78c7e7bd6d81281b785adb88614e3518b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23e82785_3ff21439",
         "filename": "interface/include/psa/crypto.h",
         "patchSetId": 4
