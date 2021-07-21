@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "903d3292_01f24d28",
+        "filename": "secure_fw/partitions/idle_partition/idle_partition.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T02:19:26Z",
+      "side": 1,
+      "message": "Other PROT partitions are randomly called and the response time can vary. Therefore it is not so critical yet to cover all PROT partitions (but it does be necessary to go through them).\n\nWhile it is much easier to know when this idle partition will run and exit. For example, we can let a secure partition to wait for a signal, while other partitions are sleeping. Then attackers can repeatedly try to inject faults.",
+      "parentUuid": "787f97bc_cf8e5464",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "0f903d31dbd23c0347938463fe696ca8a53abb47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3c958a4_398f7153",
         "filename": "secure_fw/partitions/idle_partition/idle_partition.c",
         "patchSetId": 2
