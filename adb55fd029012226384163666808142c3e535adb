@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73909056_fe367f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T06:00:48Z",
+      "side": 1,
+      "message": "Hi Summer, imho, it would be better to add status check before assignment.\nI checked the Crypto API spec. It just says the length is returned on success. It doesn\u0027t mention failure behavior.\nTF-M API implementation fully depends on mbed TLS implementation. As PSA Crypto spec doesn\u0027t specify the behavior, it can be implementation defined. Besides, TF-M Crypto tfm_crypto_call_sfn() always writes back the outvec got from API without status check. So the content in outvec.length is not guaranteed. In the worst case, it can be something saved in last crypto operation.\n\nCurrently, the quickest way is add status check in the new API implementation. Later we may need to optimize the entire Crypto routine. Adding status check in non-secure side may not always work in all the scenarios.",
+      "revId": "adb55fd029012226384163666808142c3e535adb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2a247d_67d35337",
@@ -121,6 +138,23 @@
       "side": 1,
       "message": "It can be unnecessary.\n\nThe iv length check is irrelevant. mbed TLS just makes sure that the buffer length must be larger then iv length. The detailed length check is done deeply in mbed TLS internal implementation (cipher_update()). As we rely on mbed TLS to complete the length check as the cryptographic length can be complex.\n\nBesides, imho, PSA_CIPHER_ENCRYPT_OUTPUT_MAX_SIZE is more proper to define a large enough buffer for all crypto operations, instead of for accurate buffer length check.",
       "parentUuid": "c301b897_8aa52d7a",
+      "revId": "adb55fd029012226384163666808142c3e535adb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3936f5_26b06b0c",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T06:00:48Z",
+      "side": 1,
+      "message": "I think we shall add status check before assignment. The content in out_vec[0].len is undefined.",
       "revId": "adb55fd029012226384163666808142c3e535adb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
