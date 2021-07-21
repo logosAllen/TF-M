@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53cd886f_692c25b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "\"Control\" alone seems better.\n\"Add single test\" doesn\u0027t fit this patch",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3e71c1_58e66524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "The framework looks good to me. Let\u0027s keep improving the details.",
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889e7929_6643695c",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "Will line 32 and line 33 be unnecessary as line 34 and line 35 cover TEST_S/TEST_NS?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26074b08_8202ce20",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "The previous style looks better:\n\n    if (TEST_S OR\n        TEST_NS OR\n        TEST_NS_ATTESTATION OR\n        ...\n       )\n\nI asked in CMake forum whether there is a better to implement if() with so many configs but haven\u0027t got any help yet.\nBut we still need to think over if any optimization exists.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 126
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f17403a_91f102a9",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "Probably we can move the complex logic block into a top-level set config file in tf-m-tests.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7ab14f_ae1ca3b0",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "trailing space",
+      "range": {
+        "startLine": 64,
+        "startChar": 77,
+        "endLine": 64,
+        "endChar": 78
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76d4290_5c040828",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "Probably TEST_S_ATTESTATION?\nIf attestation test is not enabled, it is unnecessary to build attestation file.",
+      "range": {
+        "startLine": 53,
+        "startChar": 148,
+        "endLine": 53,
+        "endChar": 164
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae248dcf_aa5ec3d6",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "Similarly, TEST_NS_ATTESTATION can be more accurate.",
+      "range": {
+        "startLine": 90,
+        "startChar": 148,
+        "endLine": 90,
+        "endChar": 165
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab67b2f9_619a3125",
+        "filename": "platform/ext/target/arm/mps2/an519/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "Probably TEST_NS_PLATFORM || TEST_S_PLATFORM ?",
+      "range": {
+        "startLine": 97,
+        "startChar": 23,
+        "endLine": 97,
+        "endChar": 70
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3459df_8e699d91",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 103,
+        "startChar": 23,
+        "endLine": 103,
+        "endChar": 70
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af602d4_9eb24508",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-21T14:16:02Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it is necessary to change TEST_NS/TEST_S to TEST_FRAMEWORK_S/TEST_FRAMEWORK_NS.\nFLASH_LAYOUT_FOR_TEST is set to extend flash area since TEST_NS/TEST_S requires much larger flash area.\n\n(Fortunately,) It may be unnecessary to set this flag for a single test case. This is exactly what this patch is trying to achieve. :)",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 70
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
