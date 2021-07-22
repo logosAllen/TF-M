@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e12f9196_600413cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T07:45:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f74f25d_66cf86e2",
+      "range": {
+        "startLine": 9,
+        "startChar": 71,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "efb9400d209dbc0f4ceb0f2ae655b17a192e8a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0d87e3d_4a9a62df",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-15T10:27:45Z",
       "side": 1,
       "message": "what\u0027s the intention of this postfix?",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "efb9400d209dbc0f4ceb0f2ae655b17a192e8a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f511e72_8a59bc98",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T07:45:43Z",
+      "side": 1,
+      "message": "Developers may name out-of-tree partitions with the same names, for example,  \"test partition\", \"dev partition\" or \"extra partition\".\nThe postfix can distinguish the partitions with the same name in build.",
+      "parentUuid": "a0d87e3d_4a9a62df",
       "range": {
         "startLine": 35,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c210901d_23ec1d03",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T07:45:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b39ebe72_a137acbd",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "efb9400d209dbc0f4ceb0f2ae655b17a192e8a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3789744_09e7ca75",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-07-15T15:01:23Z",
       "side": 1,
       "message": "# Build up and put the generated files to the specified \"output_path\"",
+      "range": {
+        "startLine": 153,
+        "startChar": 12,
+        "endLine": 154,
+        "endChar": 30
+      },
+      "revId": "efb9400d209dbc0f4ceb0f2ae655b17a192e8a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32efc4b4_9d69145d",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T07:45:43Z",
+      "side": 1,
+      "message": "output_path is a relative path. So the purpose here is to generate the actual absolute path.",
+      "parentUuid": "c3789744_09e7ca75",
       "range": {
         "startLine": 153,
         "startChar": 12,
