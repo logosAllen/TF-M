@@ -70,6 +70,11 @@ target_link_libraries(platform_s
         tfm_spm
 )
 
+target_compile_definitions(platform_s
+    PRIVATE
+        $<$<BOOL:${PLATFORM_IS_FVP}>:PLATFORM_IS_FVP>
+)
+
 #========================= Platform BL2 =======================================#
 
 set(BL2_SOURCE ${CMAKE_SOURCE_DIR}/bl2)
@@ -87,6 +92,11 @@ target_sources(platform_bl2
         bl2_boot_hal.c
         bl2_security_cnt.c
         tfm_rotpk.c
+)
+
+target_compile_definitions(platform_bl2
+    PRIVATE
+        $<$<BOOL:${PLATFORM_IS_FVP}>:PLATFORM_IS_FVP>
 )
 
 target_sources(bl2
