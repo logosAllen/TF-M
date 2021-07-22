@@ -69,6 +69,24 @@
       "parentUuid": "5ef76747_c9a9e7bf",
       "revId": "d3e14640cabd788ac52b8c7ff2fffad9f42aba1a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0ed71c_62bcd276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T02:14:38Z",
+      "side": 1,
+      "message": "Hi Satish, V1.4 release RC 1 has been tagged.\nThe MCUBoot version freezes in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/config_default.cmake#n188.\n\nRelease process may take 1 weeks or more, depending on the manual test cost and issues found.\nWe can rebase the patches and start review in parallel with release.",
+      "parentUuid": "e2b651c8_360715cd",
+      "revId": "d3e14640cabd788ac52b8c7ff2fffad9f42aba1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
