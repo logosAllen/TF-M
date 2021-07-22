@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77d2f747_dadd52c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-22T10:59:34Z",
+      "side": 1,
+      "message": "Where should the provisining.rst be moved to? under docs?\n\nI think directly putting in an LCS check might get a bit messy, but I will split the functions and rename them to make it a bit neater",
+      "parentUuid": "501ba985_a9c1ccb6",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2e382f9_5a99529a",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-13T09:56:31Z",
       "side": 1,
       "message": "Add provisioning when NO BL2? Can you specify the configure logic?",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4bc5ae_7cbf9a6b",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-22T10:59:34Z",
+      "side": 1,
+      "message": "If BL2 is enabled, provisioning is done in BL2 (since we need to provision the rotpk keys to load the secure image). If we aren\u0027t using BL2, when we need to include the provisioning code in the secure image.",
+      "parentUuid": "d2e382f9_5a99529a",
       "range": {
         "startLine": 56,
         "startChar": 12,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23627867_0cfd42cf",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-22T10:59:34Z",
+      "side": 1,
+      "message": "They\u0027re in a variety of formats on disk (pem keys etc). I think in future we could write a script that would compile the on-disk data into a binary bundle, which could then be linked into the image, but that\u0027s a large change on its own so should be considered as a future enhancement.",
+      "parentUuid": "d9218c49_611e2bb5",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d22f6231_fe379e11",
         "filename": "platform/ext/common/tfm_provisioning.c",
         "patchSetId": 1
@@ -94,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "426e77f8_1831b53b",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-22T10:59:34Z",
+      "side": 1,
+      "message": "We could put them into a separate file, but I think that we\u0027ve had requests from people using TF-M with IDEs that conditionally including files causes problems, and they prefer big ifdefs.",
+      "parentUuid": "d22f6231_fe379e11",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14402788_b130e8a0",
         "filename": "platform/ext/common/tfm_provisioning.c",
         "patchSetId": 1
@@ -105,6 +183,30 @@
       "writtenOn": "2021-07-13T09:56:31Z",
       "side": 1,
       "message": "nit: over 80 chars.",
+      "range": {
+        "startLine": 196,
+        "startChar": 78,
+        "endLine": 196,
+        "endChar": 88
+      },
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f40f390_bf39a803",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-22T10:59:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14402788_b130e8a0",
       "range": {
         "startLine": 196,
         "startChar": 78,
@@ -140,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7466ed1_a14da765",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-22T10:59:34Z",
+      "side": 1,
+      "message": "Unfortunately, this file is included either in BL2 or the TF-M secure image, so we can\u0027t guarantee which log macro we can use. I don\u0027t really think it should be using printf directly, but I\u0027m not sure what the solution is",
+      "parentUuid": "bb231226_e57ff032",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 18
+      },
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d31c6dfd_8112d8f5",
         "filename": "platform/ext/common/tfm_provisioning.c",
         "patchSetId": 1
@@ -151,6 +277,24 @@
       "writtenOn": "2021-07-13T09:56:31Z",
       "side": 1,
       "message": "I guess it can be optional. Will double check.",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26eeac0_49f2a43c",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-22T10:59:34Z",
+      "side": 1,
+      "message": "That would be useful. I just duplicated the exact behaviour from the current attest hal, but I wasn\u0027t sure why there was a big difference between symmetric and non-symmetric",
+      "parentUuid": "d31c6dfd_8112d8f5",
       "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
