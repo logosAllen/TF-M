@@ -16,6 +16,23 @@
       "message": "Two ",
       "revId": "122a45dc72216e9983f1f8cbf75aec03454c3086",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453ad0e8_7a68fb96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T13:10:19Z",
+      "side": 1,
+      "message": "Two minor comments:\n- MBEDTLS_ENTROPY_NV_SEED is not bound to PLATFORM_DUMMY_NV_SEED. What will happen if PLATFORM_DUMMY_NV_SEED is set but MBEDTLS_ENTROPY_NV_SEED is not?\n  CRYPTO_HW_ACCELERATOR is paired with MBEDTLS_ENTROPY_NV_SEED in mbed TLS config but CRYPTO_HW_ACCELERATOR is paired with PLATFORM_DUMMY_NV_SEED in CMake.\n\n- I\u0027d suggest to specify the conditional check of \"mbedtls_entropy_nv_seed_config.h\"\n\n  #ifdef CRYPTO_HW_ACCELERATOR\n  #include \"mbedtls_accelerator_config.h\"\n  #elif *MBEDTLS_ENTROPY_NV_SEED(PLATFORM_DUMMY_NV_SEED?)*\n  #include \"mbedtls_entropy_nv_seed_config.h\"\n  #endif",
+      "revId": "122a45dc72216e9983f1f8cbf75aec03454c3086",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
