@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8ac3650f_19e4f010",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-22T05:57:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6f566ff_703f7157",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ae3e71c1_58e66524",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -526,6 +550,30 @@
       "side": 1,
       "message": "I believe (most) single test doesn\u0027t require to extend flash area.\nLet\u0027s try if keeping TEST_NS/TEST_S can work with all the tests. You can select some test cases with large code size to build.\n\nThe basic idea is, I still prefer to keep TEST_FRAMEWORK_NS/S as tf-m-tests specific private config, transparent to TF-M.",
       "parentUuid": "5a1940a8_4db1accd",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 70
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be71687_b801c432",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-22T05:57:57Z",
+      "side": 1,
+      "message": "Well I\u0027ll check the boundary of flash extend.",
+      "parentUuid": "28e8572e_90e0e005",
       "range": {
         "startLine": 22,
         "startChar": 22,
