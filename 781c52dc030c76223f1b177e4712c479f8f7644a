@@ -1,0 +1,404 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1f5f60_a30bca29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "The document is quite clear. Some comments though.",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcff593e_bec18f79",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "carried out",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86803847_41df9c43",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "I\u0027d suggest to add a dedicated section for SLIH and FLIH respectively.\nAll the descriptions to the same model can be collected together under its section.",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7dff854_b66e236a",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "in SLIH handler",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d902b5_44b4d324",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "FLIH handler",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5ba6d3_76ae1906",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "It can be confusing.\nYou probably actually mean some APIs may cause issue if they are used in FLIH handler. \"Allowing too many APIs\" may mislead developers that the root cause is related to code size.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ca6f7a_5e6be1f0",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "And can be removed.\nBesides, line 46 can be moved above to be combined with line 36.\nIt can be more clear to combine all descriptions to each model together.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 4
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f4bff8_c99425f4",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "Bind",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f85233_823d3c45",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "Add",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dccdd55_929197da",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "Probably it can be more clear to add two sections for 1.0 manifest and 1.1 manifest.",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17dc58fe_4e66a6ec",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "I guess the code block requires { } wrap, according to https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/technical_references/design_docs/tfm_secure_irq_handling.rst#n18.",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007fc247_ce0296e9",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "source and signal can be organized as a list.",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0474431_4d668aed",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "- \u0027source\u0027: A string identifies the interrupt source. Mandatory. It can be ....",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c8dde4_a7827a40",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "A secure partition shall be granted two parts of permissions to access a device.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 15
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774a3bf1_b69145cd",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "You need to declare the MMIO region in the ``mmio_regions`` attributes in the Secure Partition manifest, to enable the Secure Partition to access it.",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28bb4287_29fc6bb4",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "\"defined\" alone is enough.",
+      "range": {
+        "startLine": 165,
+        "startChar": 49,
+        "endLine": 165,
+        "endChar": 65
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099688cd_2bd68cea",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "An example perhaps?",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e9890f_5462ccae",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "CMake?",
+      "range": {
+        "startLine": 192,
+        "startChar": 16,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75aee110_1e0ea1ed",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "automatically",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836e0929_9d357259",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-22T04:16:03Z",
+      "side": 1,
+      "message": "Probably you can point readers to existing implementation for reference, such as AN521 and Musca-B1.",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
