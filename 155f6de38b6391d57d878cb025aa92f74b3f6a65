@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25143a73_b8754599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-07-23T12:37:03Z",
+      "side": 1,
+      "message": "\u003eit\u0027d add at least some extra complexity\n\nNV Counters in RAM are already implemented in regression tests.\nSo they can be reused for a general implementation.\n\nBTW:\n1) We are still using the ITS/PS emulation in RAM in our SDK, to avoid unwanted Flash degradation. So it is enabled by default (in our SDK).\n2) We are using the RAM emulation when adding a new platform and Flash driver is not ready yet or not stable. For this case, NV counters should be in RAM too.",
+      "parentUuid": "de513eb6_dfb0245d",
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec6f69f_f309f5b0",
         "filename": "platform/ext/common/template/nv_counters.c",
         "patchSetId": 1
