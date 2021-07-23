@@ -72,6 +72,78 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ad4849a_86fd40db",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "Yep this will be default. \"Dummy\" isn\u0027t used here, since having OTP backed by internal flash that\u0027s locked to secure-privileged access is fine to use in production.\n\nThere\u0027s a further change in the patchset to swap the names of the other variables over once we\u0027ve swapped in the sensible implementations.",
+      "parentUuid": "1fa989c3_95729a74",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5878e174_3d03f449",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76fd8937_2949f655",
+      "range": {
+        "startLine": 96,
+        "startChar": 40,
+        "endLine": 96,
+        "endChar": 42
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa06c7a6_8f5f6b2c",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "I think TRUE might actually make more sense here - It\u0027s the same as the _DUMMY_ variables above",
+      "parentUuid": "3e3d2d8f_0b5a748a",
+      "range": {
+        "startLine": 96,
+        "startChar": 42,
+        "endLine": 96,
+        "endChar": 52
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cacaad6e_ffa6c127",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
         "patchSetId": 1
@@ -83,6 +155,24 @@
       "writtenOn": "2021-07-13T09:06:47Z",
       "side": 1,
       "message": "missing a , ?",
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56088371_6dd640a0",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cacaad6e_ffa6c127",
       "revId": "a400d3210075193aaed445431121c51dffa01ccf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -135,6 +225,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e84b7ccb_20e4e6c3",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "it goes over a couple of times in this file, but generally there\u0027s not an obvious place to split the line when it does. This might fall under the \"unless it significantly improves readability\" get-out clause in the rule.\n\nI\u0027ll double-check if there are any I can split so they still make sense.",
+      "parentUuid": "884d221b_ebe7652a",
+      "range": {
+        "startLine": 57,
+        "startChar": 80,
+        "endLine": 57,
+        "endChar": 85
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754b7fc5_59b6b5c4",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1cec784a_ffd6eede",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 82
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "437d9d27_cbbd0215",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
         "patchSetId": 1
@@ -146,6 +284,30 @@
       "writtenOn": "2021-07-13T09:06:47Z",
       "side": 1,
       "message": "Will there be any padding between structure members?\n\nDifferent toolchains may add different paddings. (Rarely) Different version of images built by diverse toolchains may behavior differently.\n\nThe behavior can be consistent with different toolchains, if the structures can be programed one by one, skipping the paddings. But it can be more complex of course.",
+      "range": {
+        "startLine": 87,
+        "startChar": 53,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f06420_6acf467a",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "All the structs are using the cmsis_compiler.h PACKED_STRUCT, which causes the toolchain to not add padding into the structure. I also think that it\u0027s not usual to pad the end of a struct (maybe unless it\u0027s in an array), mostly between the members",
+      "parentUuid": "437d9d27_cbbd0215",
       "range": {
         "startLine": 87,
         "startChar": 53,
@@ -227,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b0a8af8_feaa23d2",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "The way OTP is implemented physically means that you can\u0027t set a 1 bit to a 0 bit, but you can set a 0 bit too a 1 bit. Here it\u0027s being emulated in flash, so we use the logical or to prevent 1 bits being unset.",
+      "parentUuid": "e9d667ef_04829db2",
+      "range": {
+        "startLine": 116,
+        "startChar": 38,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b6ee138_c9654f86",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
         "patchSetId": 1
@@ -250,6 +436,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eba15f87_bb863255",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "This is used by the OTP api, which is also used in the bootloader so can\u0027t use the tfm_ functions since those are only defined for the sprtl. I was also chatting to Antonio about this - I think in future we might want to add some definitions of these common functions to the HAL so we can use them everywhere.",
+      "parentUuid": "7b6ee138_c9654f86",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e16e0d9_4f8a0edf",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
         "patchSetId": 1
@@ -261,6 +471,24 @@
       "writtenOn": "2021-07-13T09:06:47Z",
       "side": 1,
       "message": "|| can be aligned with \"values\" as they are in the same level.",
+      "revId": "a400d3210075193aaed445431121c51dffa01ccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1b0c14_d9645866",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:05:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e16e0d9_4f8a0edf",
       "revId": "a400d3210075193aaed445431121c51dffa01ccf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
