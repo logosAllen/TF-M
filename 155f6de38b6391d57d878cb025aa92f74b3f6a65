@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de513eb6_dfb0245d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T12:27:53Z",
+      "side": 1,
+      "message": "Ah I see, I wasn\u0027t aware of that feature.\n\nIt\u0027s not enabled for the regression tests anymore, and no platform enables it by default, so the only way it\u0027d be turned on is via a command-line switch.\n\nI\u0027m hesitant to implement this for the OTP/NV area as well, because it\u0027d add at least some extra complexity, and it seems unclear how much the ram emulation is used (If you use it / know of someone who uses it please let me know). Without some more information on the usecases for it, I\u0027d prefer to leave it for now and implement it as/when it\u0027s asked for as a feature.\n\nI\u0027ve also had a quick chat to Jamie about the reasons for the RAM_FS flags being originally implemented, and the major reason seems to have been to avoid wear on the flash while running the regression tests. The OTP is written far less than the ITS/PS, so we think it shouldn\u0027t be necessary to have the RAM emulation for that reason.",
+      "parentUuid": "8ffbe8c6_cd3a1966",
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec6f69f_f309f5b0",
         "filename": "platform/ext/common/template/nv_counters.c",
         "patchSetId": 1
