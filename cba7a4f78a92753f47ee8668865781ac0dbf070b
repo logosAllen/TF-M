@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f1b6fb_4f7064d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-23T04:58:10Z",
+      "side": 1,
+      "message": "\"vary on different compilers\"?",
+      "range": {
+        "startLine": 11,
+        "startChar": 61,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "cba7a4f78a92753f47ee8668865781ac0dbf070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c334dc70_93a7a076",
@@ -14,6 +37,46 @@
       "writtenOn": "2021-07-22T14:14:05Z",
       "side": 1,
       "message": "Thank you for the patch David, that looks good to me!",
+      "revId": "cba7a4f78a92753f47ee8668865781ac0dbf070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c389298_b014c3e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-23T04:58:10Z",
+      "side": 1,
+      "message": "Reviewed in details. Only two minor comments.",
+      "revId": "cba7a4f78a92753f47ee8668865781ac0dbf070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c89c44_3ea1db1f",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-23T04:58:10Z",
+      "side": 1,
+      "message": "How about sizeof(ps_crypto_buf ) / sizeof(ps_crypto_buf[0])?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 26
+      },
       "revId": "cba7a4f78a92753f47ee8668865781ac0dbf070b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
