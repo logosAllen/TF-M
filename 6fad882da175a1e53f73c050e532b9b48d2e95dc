@@ -71,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7fdbdd_4c202abc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T10:39:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b626b53_f77b26f5",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2e382f9_5a99529a",
@@ -368,6 +386,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ad10c55_5de2d830",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T10:39:40Z",
+      "side": 1,
+      "message": "The problem is the log macros are defined in the SPM / mcuboot layer, so you need to include those layers in the platform layer and it gets quite circular. Ideally at some point we should move a generic log header definition into the HAL / platform layer and then just provide a different implementation in different places.\n\nFor now, I\u0027ve moved it over to calling stdio_output_string directly. This is portable, should prevent any code-size issues and I don\u0027t think will cause issues with L3 isolation (since the provisioning code is only run inside the SPM)",
+      "parentUuid": "2c92f1a0_c47e83b2",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 18
+      },
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d31c6dfd_8112d8f5",
         "filename": "platform/ext/common/tfm_provisioning.c",
         "patchSetId": 1
@@ -415,6 +457,24 @@
       "side": 1,
       "message": "Key ID is only required when ATTEST_INCLUDE_COSE_KEY_ID is selected. ATTEST_INCLUDE_COSE_KEY_ID is OFF by default.\nSo this can be removed to simplify the flow.\n\nThis key ID is COSE term, not from PSA Attestation.\n\nAsymmetric key based attestation protocol distributes public key to remote verifier. As public key is public, the remote verifier can fetch all the public keys to calculate the hash value to match the one in attestation token, to identify the token signer.\n\nSymmetric key based attestation protocol distribute symmetric key to remote verifier. The symmetric key is sensitive and therefore the remote verifier may not be allowed to access all the services\u0027 symmetric keys. So I add a cose key ID field in symmetric attestation cose token to help verifier to identify the token sender.\nBut the actual usage scenario is unclear (symmetric attestation is not so popular).\nSo you can remove it now.",
       "parentUuid": "a26eeac0_49f2a43c",
+      "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c981875_d0e7f992",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T10:39:40Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll make it conditional on the COSE_KEY_ID switch instead, but maybe not remove it completely.",
+      "parentUuid": "2f27e2e5_c7bb4203",
       "revId": "6fad882da175a1e53f73c050e532b9b48d2e95dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
