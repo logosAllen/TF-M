@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e9aa6d_d187512f",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:11:40Z",
+      "side": 1,
+      "message": "Yep okay that makes sense",
+      "parentUuid": "74dbe059_081a3482",
+      "range": {
+        "startLine": 78,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d56120ec_791d2f72",
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "In the current implementation, they are not platform specific, for any of our platforms. But in general, there might be cases where the platform wants to redefine those functions to fulfill some particular platform specific constraint or add additional security requirements (for example, related to timings). I think this was the rationale beyond the introduction of the tfm_ abstraction for this kind of operations (see tfm_memcpy).\n\nNow we have two different kind of abstraction layers, one due to the integration of the CC stack with the TF-M HAL, and the one provided by TF-M itself. So, ideally, to be logically consistent, we should use cc_pal_xxx functions in the CC stack, and redefine those functions to tfm_memcpy() for a \"TF-M HAL\" based platform, because in our use-cases we are integrating the CC stack into TF-M. This causes overhead though, and I think this style is not followed consistently in the rest of the CC stack anyway. To summarise, we have three options:\n\n1. memcpy() - simple, less generic\n2. tfm_memcpy() - follows the TF-M imposed abstraction.\n3. cc_pal_mem_xxx (i.e. CC_memCopyPlat) and create an abstraction layer in CC which targets a \"TF-M based platform\". - This is probably overkill for this patch, and needs to be re-evaluated for performance/complexity/requirements tradeoffs.\n\nI would either go 1 or 2 in this case. I leave it to you if you strongly feel that using 2 is not adding anything here, we can go for 1. Currently this does not have any impact, tut that would make me question the usefulness of the tfm_memcpy() et al. abstractions in the rest of the codebase for the future.",
       "parentUuid": "fc6eb0e8_a99b6279",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ae6021_c64d94fa",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:11:40Z",
+      "side": 1,
+      "message": "My preference would be 2, but we can\u0027t do that since the tfm_memory_utils.h is only implemented in TF-M, and this also needs to run in BL2.\n\nIn future I think this should be moved to the TF-M hal, but for now I\u0027ll go with 1 and add some \nTODOs to remind that it\u0027s important to change it later.",
+      "parentUuid": "795a4ff4_cac0a6f3",
       "range": {
         "startLine": 106,
         "startChar": 8,
@@ -509,6 +557,30 @@
       "side": 1,
       "message": "Ah, I see, I only reviewed this file so far so I missed other changes. As long as we don\u0027t duplicate things, I am ok whatever strategy followed. I would probably still add a dedicated public function just to read the LCS though, as it looks like an important use cases which deserves a tfm_plat_get_lcs() instead of tfm_plat_read_otp(PLAT_OTP_ID_LCS, ...) (even though the former ends up just wrapping on the latter). Only one minor requirement: keep a dedicated function to map from CC-LCSs to TFM-LCSs encodings.",
       "parentUuid": "dbc16a5c_c53fa8ed",
+      "range": {
+        "startLine": 316,
+        "startChar": 13,
+        "endLine": 316,
+        "endChar": 65
+      },
+      "revId": "e13958da0405411ef911430a4da078be242e2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd765132_fc2fb103",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:11:40Z",
+      "side": 1,
+      "message": "Yep, I\u0027ll split the translation function out.\n\nI\u0027m hesitant to add a special-case for the LCS though. In the next patchset I\u0027ve added a new LCS representation which works properly with the OTP semantics, and the otp_read will use that. \n\nI\u0027d imagine that anything in the tf-m runtime will want to instead use the tfm_attest_hal_get_security_lifecycle, which returns a TFM SLC.\n\nSince everything is likely to want to use that function, I don\u0027t think adding a special case makes sense since probably the attest hal function will be the only one to get the LCS from the OTP.\n\nIn future, we might want to rename the attest hal function since it should probably be more generic than attestation.",
+      "parentUuid": "86e97e50_d2e886dd",
       "range": {
         "startLine": 316,
         "startChar": 13,
