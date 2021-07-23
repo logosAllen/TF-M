@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3ee094_fcae6e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:08:07Z",
+      "side": 1,
+      "message": "Ack, sorry I missed that one in testing.",
+      "parentUuid": "bba1b102_61026e7c",
+      "revId": "5fa75bc6044ef14a3a1f8cbc583c9fc2a88e270e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85ce6ff_dd6cfe2c",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93514b1c_6de70587",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:08:07Z",
+      "side": 1,
+      "message": "It\u0027s actually the other way round. We need these for the PS nv counters, but the BL2 nv counters are now backed by the OTP HAL.\n\nIf we sort out the PS parts of the ifdef, then the unused functions should be removed. Likewise with the BL2 counters, though I\u0027d probably still leave in the top-level switch-case statements since otherwise we\u0027d need to redo the logic if we added any other NV counters.",
+      "parentUuid": "f85ce6ff_dd6cfe2c",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 37
+      },
+      "revId": "5fa75bc6044ef14a3a1f8cbc583c9fc2a88e270e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e8bbeb3_9ecbfa7a",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-07-09T23:01:02Z",
       "side": 1,
       "message": "In tfm_plat_read_nv_counter(), the PS ones were conditional on TFM_PARTITION_PROTECTED_STORAGE - presumably the same should be true here...?",
+      "range": {
+        "startLine": 196,
+        "startChar": 8,
+        "endLine": 196,
+        "endChar": 36
+      },
+      "revId": "5fa75bc6044ef14a3a1f8cbc583c9fc2a88e270e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ef43a8_d5f3e294",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T09:08:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e8bbeb3_9ecbfa7a",
       "range": {
         "startLine": 196,
         "startChar": 8,
