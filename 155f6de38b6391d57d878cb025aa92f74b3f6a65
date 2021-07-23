@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c77808c_acad945d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T10:34:19Z",
+      "side": 1,
+      "message": "I think I\u0027m possibly a bit confused about the RAM emulation.\n\nAs I understand it it\u0027s split into two parts:\n\n1) Some platforms have the entire PS/ITS area emulated in RAM. This is done by using a dummy flash driver which is effectively just memcpy.\n\n2) The regression tests use a dummy version of the PS nv counters, which are then emulated in RAM.\n\nI don\u0027t know of any other ways we use RAM emulation. Do you know which file the one you\u0027re talking about is in?\n\nWith regard to the ones I described above, the changes here interact with them by:\n\n1) If a platform uses ITS emulated in RAM, then the new NV counters / OTP area will also be emulated in RAM, since it by default uses the same flash driver as ITS.\n\n2) There isn\u0027t any interaction with the PS test counters. When the PS test counters are being used then it will not call into the NV counters HAL / the OTP hal.",
+      "parentUuid": "e3119919_1034423c",
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec6f69f_f309f5b0",
         "filename": "platform/ext/common/template/nv_counters.c",
         "patchSetId": 1
