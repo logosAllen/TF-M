@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed9ebcf_0cce8ac3",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_aes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-23T08:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb250e8_807b3b69",
+      "revId": "ab1c0ede5f901225e70822caf3b96bbfb59dc348",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "589b29df_4398583c",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-21T11:07:21Z",
       "side": 1,
       "message": "Same comment here, cipher_setup is only called from here so better mark it as static",
+      "revId": "ab1c0ede5f901225e70822caf3b96bbfb59dc348",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02a84d8_8a9373a7",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-07-23T08:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "589b29df_4398583c",
       "revId": "ab1c0ede5f901225e70822caf3b96bbfb59dc348",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
