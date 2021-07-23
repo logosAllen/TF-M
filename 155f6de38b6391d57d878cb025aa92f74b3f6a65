@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ffbe8c6_cd3a1966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-07-23T10:48:31Z",
+      "side": 1,
+      "message": "There is no a \"some platforms\", this is own PS/ITS general implementation which may be enabled for any platform. \nIt is enabled by PS_RAM_FS and ITS_RAM_FS. They were set by default for regression tests (at least, in the past).\nThis is not a platform-specific code or driver.\n\nSo, logically, something like this should be implemented for NV counters.",
+      "parentUuid": "5c77808c_acad945d",
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec6f69f_f309f5b0",
         "filename": "platform/ext/common/template/nv_counters.c",
         "patchSetId": 1
