@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55e3e425_15724de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-07-23T12:48:38Z",
+      "side": 1,
+      "message": "The NV counters emulation in the regression tests is a very simple implementation, so isn\u0027t that useful for implementing RAM emulation. I think the ITS_RAM_FS approach is the better one, there\u0027s just some trickiness with swapping the flash driver.\n\nSince it\u0027s needed for your SDK then I\u0027ll add it.",
+      "parentUuid": "25143a73_b8754599",
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec6f69f_f309f5b0",
         "filename": "platform/ext/common/template/nv_counters.c",
         "patchSetId": 1
