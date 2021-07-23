@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "08306b62_a74fd85e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-23T05:38:16Z",
+      "side": 1,
+      "message": "psa_storage_uid_t is defined as an uint64_t now. So its size is constant with different compilers.\nIt concerns me that if PSA storage API changes the definition of psa_storage_uid_t, the fixed array size may be broken",
+      "parentUuid": "34f1b6fb_4f7064d4",
+      "range": {
+        "startLine": 11,
+        "startChar": 61,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "cba7a4f78a92753f47ee8668865781ac0dbf070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c334dc70_93a7a076",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-23T04:58:10Z",
       "side": 1,
       "message": "How about sizeof(ps_crypto_buf ) / sizeof(ps_crypto_buf[0])?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "cba7a4f78a92753f47ee8668865781ac0dbf070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e5bcfc7_43b26e3e",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-23T05:38:16Z",
+      "side": 1,
+      "message": "PS_CRYPTO_BUF_LEN is pre-defined and therefore it is more convenient, imoo.",
+      "parentUuid": "41c89c44_3ea1db1f",
       "range": {
         "startLine": 42,
         "startChar": 8,
