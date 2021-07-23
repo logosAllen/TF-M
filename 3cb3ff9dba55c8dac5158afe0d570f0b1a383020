@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71a814b7_e2f120dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-23T14:27:46Z",
+      "side": 1,
+      "message": "Can it be more specific? For example, \"in isolation level 1\"?",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "3cb3ff9dba55c8dac5158afe0d570f0b1a383020",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "270e70b1_124b3bb2",
         "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
         "patchSetId": 2
