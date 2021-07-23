@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69516f87_869ac833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-23T16:51:27Z",
+      "side": 1,
+      "message": "Thanks, minor comments.",
+      "revId": "79116d7a33e72c1287a6b634b498a2c6e8bbc5bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c56be67_1a46de48",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-23T16:51:27Z",
+      "side": 1,
+      "message": "Group functions with doxygen style delimiters:\n\n/*!\n * \\defgroup public Public functions\n *\n */\n/*!@{*/\n\n\u003cthe implementation of your functions\u003e\n\n\n/*!@}*/",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "79116d7a33e72c1287a6b634b498a2c6e8bbc5bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b837894e_a5a970d8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-23T16:51:27Z",
+      "side": 1,
+      "message": "Multiple comment line to use the:\n\n/*\n *\n *\n */\n\nstyle, I think it helps identifies a comment block.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "79116d7a33e72c1287a6b634b498a2c6e8bbc5bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfc4186_9ccd57f7",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-23T16:51:27Z",
+      "side": 1,
+      "message": "Nitpicking: we should have { } also for single-statement if to improve readability",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 31
+      },
+      "revId": "79116d7a33e72c1287a6b634b498a2c6e8bbc5bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efcbf96b_3466c4a0",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-23T16:51:27Z",
+      "side": 1,
+      "message": "probably better to zeroize *hash_length \u003d 0 in case of failure as well, for consistency.",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 5
+      },
+      "revId": "79116d7a33e72c1287a6b634b498a2c6e8bbc5bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7700cdb_70a81fdf",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-23T16:51:27Z",
+      "side": 1,
+      "message": "Add {} also here in the if and else branches.",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 31
+      },
+      "revId": "79116d7a33e72c1287a6b634b498a2c6e8bbc5bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
