@@ -39,6 +39,23 @@
       },
       "revId": "87d250c51f441f06a2f2f6ae32a1624631403243",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de0de12_f6743390",
+        "filename": "cmake/Findpython_sphinx-rtd-theme.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-07-23T13:20:17Z",
+      "side": 1,
+      "message": "What\u0027s the difference between Findpython_sphinx_rtd_theme.cmake and Findpython_sphinx-rtd-theme.cmake?\n\nIt seems pip support both names. But both cmake files call sphinx_rtd_theme. Won\u0027t it be sphinx-rtd-theme here?\nBesides, as docs/CMakeLists.txt looks for sphinx-rtd-theme, will Findpython_sphinx-rtd-theme.cmake alone work?",
+      "revId": "87d250c51f441f06a2f2f6ae32a1624631403243",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
