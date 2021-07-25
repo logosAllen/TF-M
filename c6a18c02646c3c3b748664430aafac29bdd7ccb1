@@ -16,6 +16,23 @@
       "message": "Want to see the design in the tech forum before we going to merge these patches. This is an important topic, which needs wide discussion.",
       "revId": "c6a18c02646c3c3b748664430aafac29bdd7ccb1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8aad9c9_1675cdfa",
+        "filename": "docs/integration_guide/tfm_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-07-25T08:49:43Z",
+      "side": 1,
+      "message": "We are planning no restricting tfm prefix for documents (sources should be the same case), in case there are so many tfm_*.rst inside the docs folder which makes them pointless -- the docs is under `tfm/docs` already so the documents are tfm documents already.",
+      "revId": "c6a18c02646c3c3b748664430aafac29bdd7ccb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
