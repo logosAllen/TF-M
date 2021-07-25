@@ -66,6 +66,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "320503c7_12f8e5b1",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-07-25T09:35:39Z",
+      "side": 1,
+      "message": "This switch case is missing the SHA1 case. Please add that when you can.",
+      "revId": "79116d7a33e72c1287a6b634b498a2c6e8bbc5bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbfc4186_9ccd57f7",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_hash.c",
         "patchSetId": 8
