@@ -16,6 +16,52 @@
       "message": "I have gone through the patch series. A good progress towards out of tree support.\n\nIt is workable now, and I wondered if it is possible to do more this time, which could make the patch better, or we can leave subsequent work in another patch group:\n\n- We dont need to treat those builtin partitions and out of tree partitions different. We can just unify them, use one variable to include them together.\n\n- Some other comments require a wide discussion, I would talk to you when you are back. The basic concept is, the manifest can cover most of the partiton attributes. The list file is a workaround file actually, and it is platform specific. If platform does not require a fixed PID for a specific partition, the list file can be absent, as most of the item can be derived from the setting in the manifest file.",
       "revId": "c88ce3a3b811c0f0f40766de2d3c5325d73842bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8a8c03_18124218",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-26T06:09:40Z",
+      "side": 1,
+      "message": "Have to be smicolons? I thought space should also work?",
+      "range": {
+        "startLine": 448,
+        "startChar": 17,
+        "endLine": 448,
+        "endChar": 22
+      },
+      "revId": "c88ce3a3b811c0f0f40766de2d3c5325d73842bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a303dc5_027b536e",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-26T06:09:40Z",
+      "side": 1,
+      "message": "Suggest to add something like:\nTF-M build system \u003csearches\u003e CMakeLists.txt of Partitions in the folders.\nfor easier understanding.",
+      "range": {
+        "startLine": 450,
+        "startChar": 54,
+        "endLine": 451,
+        "endChar": 28
+      },
+      "revId": "c88ce3a3b811c0f0f40766de2d3c5325d73842bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
