@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84d21bfd_ac3e0255",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-26T06:53:10Z",
+      "side": 1,
+      "message": "I think here check needs to be moved into test repo, because FRAMEWORK hasn\u0027t been set.",
+      "parentUuid": "4fb6d2ed_6f1c6d32",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26074b08_8202ce20",
         "filename": "config/set_config.cmake",
         "patchSetId": 1
@@ -479,6 +503,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "8c3459df_8e699d91",
+      "range": {
+        "startLine": 103,
+        "startChar": 23,
+        "endLine": 103,
+        "endChar": 70
+      },
+      "revId": "099bca7b4220cdd6e389253a39b01881cd74b45d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63fd3f97_11dfa454",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-26T06:53:10Z",
+      "side": 1,
+      "message": "I know we need to make the condition accurate, but with my test, TEST_NS_SLIH_IRQ\u0027s service will use the function https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/mps2/an521/plat_test.c#n57, so the limit condition will make a dependency between TEST_NS_SLIH_IRQ and TEST_NS_PLATFORM OR TEST_S_PLATFORM.",
+      "parentUuid": "d8a880b2_2eed6718",
       "range": {
         "startLine": 103,
         "startChar": 23,
