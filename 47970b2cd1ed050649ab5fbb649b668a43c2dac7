@@ -16,6 +16,52 @@
       "message": "dependency patch\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10794",
       "revId": "47970b2cd1ed050649ab5fbb649b668a43c2dac7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab4a6ed_a5528d36",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-26T03:06:12Z",
+      "side": 1,
+      "message": "How are these values selected?",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "47970b2cd1ed050649ab5fbb649b668a43c2dac7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142fd662_738bcfb8",
+        "filename": "secure_fw/partitions/protected_storage/tfm_protected_storage.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-26T03:06:12Z",
+      "side": 1,
+      "message": "Please add the handle distribution in \"RoT Service Stateless Handle Distribution\", tfm_secure_partition_addition.rst.",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "47970b2cd1ed050649ab5fbb649b668a43c2dac7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
