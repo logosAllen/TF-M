@@ -102,6 +102,30 @@
       },
       "revId": "b8f7ee49802b035817e88854ed4f42d191c33032",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e71bd3_611550d7",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-26T07:29:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e192274e_a4c2ba66",
+      "range": {
+        "startLine": 207,
+        "startChar": 21,
+        "endLine": 207,
+        "endChar": 55
+      },
+      "revId": "b8f7ee49802b035817e88854ed4f42d191c33032",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
