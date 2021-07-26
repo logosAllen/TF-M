@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d04f481_92aa1964",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-26T06:30:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eda5b097_f21fe8d9",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "47970b2cd1ed050649ab5fbb649b668a43c2dac7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ab4a6ed_a5528d36",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "The values you mentioned wouldn\u0027t conflict with services types.\nService/messege types are not universally exclusive.\nThey are only exclusive within a Secure Partition.",
       "parentUuid": "0589c200_2176f08a",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "47970b2cd1ed050649ab5fbb649b668a43c2dac7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaef348b_b2288f94",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-26T06:30:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b53356ac_9fd656c1",
       "range": {
         "startLine": 36,
         "startChar": 34,
