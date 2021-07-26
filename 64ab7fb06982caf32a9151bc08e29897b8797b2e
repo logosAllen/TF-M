@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1b635f_cda2a5dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-26T03:38:56Z",
+      "side": 1,
+      "message": "Generally LGTM.",
+      "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64686115_103226fc",
@@ -91,6 +108,29 @@
         "startChar": 15,
         "endLine": 51,
         "endChar": 35
+      },
+      "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1f98d3_0031cb41",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 19
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-07-26T03:38:56Z",
+      "side": 1,
+      "message": "In the future, we should not have NS or S tests.\nThe NS and S tests I believe were introduced for Secure Services which have two sets of APIs and they are split to two test suites.\nActually they can be merged.\nAdding \"NS\" for SLIH/FLIH tests is confusing (and there could be more) because these tests don\u0027t have differences between \"NS\" and \"S\" and might only have one only.",
+      "range": {
+        "startLine": 266,
+        "startChar": 22,
+        "endLine": 266,
+        "endChar": 38
       },
       "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
