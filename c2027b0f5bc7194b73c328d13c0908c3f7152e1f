@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee57c9e_b6c70983",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-07-27T11:13:19Z",
+      "side": 1,
+      "message": "Sorry, noticed this at the very end... we should probably remove the reference to multipart API as this patch now covers all of hash. And also good to add a longer description of the patch in addition to the title.",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "c2027b0f5bc7194b73c328d13c0908c3f7152e1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
