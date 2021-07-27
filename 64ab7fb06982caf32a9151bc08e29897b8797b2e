@@ -134,6 +134,30 @@
       },
       "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34e9615_05b8529a",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 19
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-07-27T01:51:06Z",
+      "side": 1,
+      "message": "The TEST_NS and TEST_S are used to make it compatible with CI logic, and this patch has been merged into the patch 10767: Build: Add and control single test without TEST_S/TEST_NS [TF-M repo] | https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10767, so this patch will not be updated any more.",
+      "parentUuid": "2e1f98d3_0031cb41",
+      "range": {
+        "startLine": 266,
+        "startChar": 22,
+        "endLine": 266,
+        "endChar": 38
+      },
+      "revId": "64ab7fb06982caf32a9151bc08e29897b8797b2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
