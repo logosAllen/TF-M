@@ -696,11 +696,11 @@ uint32_t tfm_spm_init(void)
         p_asset_load = (struct asset_desc_t *)LOAD_INFO_ASSET(p_ldinf);
         for (i = 0; i < p_ldinf->nassets; i++) {
             /* Skip the memory-based asset */
-            if (!(p_asset_load[i].attr & ASSET_DEV_REF_BIT)) {
+            if (!(p_asset_load[i].attr & ASSET_ATTR_NAMED_MMIO)) {
                 continue;
             }
 
-            platform_data_p = REFERENCE_TO_PTR(p_asset_load[i].dev.addr_ref,
+            platform_data_p = REFERENCE_TO_PTR(p_asset_load[i].dev.dev_ref,
                                                struct platform_data_t *);
 
             /*
@@ -797,7 +797,7 @@ static void set_up_boundary(const struct partition_load_info_t *p_ldinf)
         if (p_ldinf->nassets == 0) {
             tfm_core_panic();
         }
-        if (p_asset->attr & ASSET_DEV_REF_BIT) {
+        if (p_asset->attr & ASSET_ATTR_NAMED_MMIO) {
             tfm_core_panic();
         }
         /* FIXME: only MPU-based implementations are supported currently */

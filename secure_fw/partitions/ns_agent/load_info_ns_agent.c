@@ -71,7 +71,7 @@ const struct partition_tfm_sp_ns_agent_load_info_t
                                                                     $$ZI$$Base),
             .mem.addr_y             = PART_REGION_ADDR(ARM_LIB_STACK,
                                                                    $$ZI$$Limit),
-            .attr                   = ASSET_MEM_RD_BIT | ASSET_MEM_WR_BIT,
+            .attr                   = ASSET_ATTR_READ_WRITE,
         },
     },
 #endif

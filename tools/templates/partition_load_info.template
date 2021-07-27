@@ -162,17 +162,35 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
         {
             .mem.addr_x             = PART_REGION_ADDR(PT_{{manifest.name}}_PRIVATE, _DATA_START$$Base),
             .mem.addr_y             = PART_REGION_ADDR(PT_{{manifest.name}}_PRIVATE, _DATA_END$$Base),
-            .attr                   = ASSET_MEM_RD_BIT | ASSET_MEM_WR_BIT,
+            .attr                   = ASSET_ATTR_READ_WRITE,
         },
 {% if counter.asset_counter > 0 %}
     {% for region in manifest.mmio_regions %}
         {% if region.conditional %}
 #ifdef {{region.conditional}}
         {% endif %}
+        {% if region.base and region.size %}
         {
-            .dev.addr_ref           = PTR_TO_REFERENCE({{region.name}}),
-            .attr                   = ASSET_DEV_REF_BIT,
+            .mem.addr_x             = {{region.base}},
+            .mem.addr_y             = {{region.base}} + {{region.size}},
+            .attr                   = ASSET_ATTR_NUMBERED_MMIO
+            {% if region.permission == "READ-WRITE" %}
+                                    | ASSET_ATTR_READ_WRITE,
+            {% else %}
+                                    | ASSET_ATTR_READ_ONLY,
+            {% endif %}
         },
+        {% elif region.name %}
+        {
+            .dev.dev_ref            = PTR_TO_REFERENCE({{region.name}}),
+            .attr                   = ASSET_ATTR_NAMED_MMIO
+            {% if region.permission == "READ-WRITE" %}
+                                    | ASSET_ATTR_READ_WRITE,
+            {% else %}
+                                    | ASSET_ATTR_READ_ONLY,
+            {% endif %}
+        },
+        {% endif %}
         {% if region.conditional %}
 #endif
         {% endif %}
@@ -186,10 +204,28 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
         {% if region.conditional %}
 #ifdef {{region.conditional}}
         {% endif %}
+        {% if region.base and region.size %}
         {
-            .dev.addr_ref           = PTR_TO_REFERENCE({{region.name}}),
-            .attr                   = ASSET_DEV_REF_BIT,
+            .mem.addr_x             = {{region.base}},
+            .mem.addr_y             = {{region.base}} + {{region.size}},
+            .attr                   = ASSET_ATTR_NUMBERED_MMIO
+            {% if region.permission == "READ-WRITE" %}
+                                    | ASSET_ATTR_READ_WRITE,
+            {% else %}
+                                    | ASSET_ATTR_READ_ONLY,
+            {% endif %}
         },
+        {% elif region.name %}
+        {
+            .dev.dev_ref            = PTR_TO_REFERENCE({{region.name}}),
+            .attr                   = ASSET_ATTR_NAMED_MMIO
+            {% if region.permission == "READ-WRITE" %}
+                                    | ASSET_ATTR_READ_WRITE,
+            {% else %}
+                                    | ASSET_ATTR_READ_ONLY,
+            {% endif %}
+        },
+        {% endif %}
         {% if region.conditional %}
 #endif
         {% endif %}
