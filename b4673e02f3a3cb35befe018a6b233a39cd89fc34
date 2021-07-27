@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ceb30b_d9291402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-07-27T16:15:25Z",
+      "side": 1,
+      "message": "Hello, \nCan you please review this minor patch to relocate qcbor util outside TF-M as they are only used by attestation test suite.\nThank you\nMaulik",
+      "revId": "b4673e02f3a3cb35befe018a6b233a39cd89fc34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
