@@ -51,8 +51,8 @@ static psa_status_t forward_message_to_secure_enclave(psa_signal_t signal,
     int32_t ret;
 
     /*
-     * The TF-M Crypto, Protected Storage and ITS service has been changed to
-     * stateless service, set the params with the stateless handle.
+     * The TF-M Crypto, Protected Storage, ITS and Attestation service has been
+     * changed to stateless service, set the params with the stateless handle.
      */
     if (signal == TFM_CRYPTO_SIGNAL) {
         params.psa_call_params.handle = TFM_CRYPTO_HANDLE;
@@ -62,6 +62,9 @@ static psa_status_t forward_message_to_secure_enclave(psa_signal_t signal,
         params.psa_call_params.type = msg->type;
     } else if (signal == TFM_INTERNAL_TRUSTED_STORAGE_SIGNAL) {
         params.psa_call_params.handle = TFM_INTERNAL_TRUSTED_STORAGE_HANDLE;
+        params.psa_call_params.type = msg->type;
+    } else if (signal == TFM_ATTESTATION_SIGNAL) {
+        params.psa_call_params.handle = TFM_ATTESTATION_HANDLE;
         params.psa_call_params.type = msg->type;
     } else {
         params.psa_call_params.handle = *((psa_handle_t *)msg->rhandle);
@@ -108,14 +111,6 @@ static void get_sid_and_version_for_signal(psa_signal_t signal, uint32_t *sid,
     case TFM_CRYPTO_SIGNAL:
         *sid = TFM_CRYPTO_SID;
         *version = TFM_CRYPTO_VERSION;
-        break;
-    case TFM_ATTEST_GET_TOKEN_SIGNAL:
-        *sid = TFM_ATTEST_GET_TOKEN_SID;
-        *version = TFM_ATTEST_GET_TOKEN_VERSION;
-        break;
-    case TFM_ATTEST_GET_TOKEN_SIZE_SIGNAL:
-        *sid = TFM_ATTEST_GET_TOKEN_SIZE_SID;
-        *version = TFM_ATTEST_GET_TOKEN_SIZE_VERSION;
         break;
     case TFM_SP_PLATFORM_SYSTEM_RESET_SIGNAL:
         *sid = TFM_SP_PLATFORM_SYSTEM_RESET_SID;
