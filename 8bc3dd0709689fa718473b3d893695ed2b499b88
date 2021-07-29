@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1558f5_4e605b3e",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-29T03:49:45Z",
+      "side": 1,
+      "message": "TFM_SECURE_CLIENT_2_ID_ITS_ACCESS_CTRL in the test repo is defined to 1001.\nIt is also used to distinguish msg.type.",
+      "parentUuid": "ac20e097_2920331b",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "8bc3dd0709689fa718473b3d893695ed2b499b88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182b7181_e2621435",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-28T10:07:19Z",
       "side": 1,
       "message": "The name is to generic. I\u0027d suggest something more specific, for example TFM_PS_SRV, (TFM_)PROTECTED_STORAGE_SERVICE",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "8bc3dd0709689fa718473b3d893695ed2b499b88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdfd3b4_fe2dec89",
+        "filename": "secure_fw/partitions/protected_storage/tfm_protected_storage.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-07-29T03:49:45Z",
+      "side": 1,
+      "message": "Prefer TFM_PROTECTED_STORAGE_SERVICE.",
+      "parentUuid": "182b7181_e2621435",
       "range": {
         "startLine": 55,
         "startChar": 15,
