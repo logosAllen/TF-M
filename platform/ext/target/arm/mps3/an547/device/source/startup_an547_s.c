@@ -345,9 +345,15 @@ extern const pFunc __VECTOR_TABLE[496];
  *----------------------------------------------------------------------------*/
 void Reset_Handler(void)
 {
+  __disable_irq();
   __set_MSPLIM((uint32_t)(&__MSP_STACK_LIMIT));
+  __set_MSP((uint32_t)(&__MSP_INITIAL_SP));
 
   SystemInit();                             /* CMSIS System Initialization */
+
+  __set_PSP((uint32_t)(&__INITIAL_SP));
+  __set_PSPLIM((uint32_t)(&__STACK_LIMIT));
+
   __ASM volatile("MRS     R0, control\n"    /* Get control value */
                  "ORR     R0, R0, #2\n"     /* Select switch to PSP */
                  "MSR     control, R0\n"    /* Load control register */
