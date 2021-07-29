@@ -39,6 +39,23 @@
       "message": "Please add spaces to make it align with \"MSP\"",
       "revId": "2b94d0b1125c0bfb8e208d81d061d72229b2574b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5bb6de_5b96ba17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-29T12:40:47Z",
+      "side": 1,
+      "message": "I suggest to separate the patch into separate patches. Only merge the one which is required to fix the tfm core panic issue into TFM V1.4",
+      "revId": "2b94d0b1125c0bfb8e208d81d061d72229b2574b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
