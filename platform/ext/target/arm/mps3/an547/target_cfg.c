@@ -360,18 +360,6 @@ enum tfm_plat_err_t mpc_init_cfg(void)
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 
-#ifdef BL2
-    ret = Driver_SRAM_MPC.ConfigRegion(
-                                      memory_regions.secondary_partition_base,
-                                      memory_regions.secondary_partition_limit,
-                                      ARM_MPC_ATTR_NONSECURE);
-    if (ret != ARM_DRIVER_OK) {
-        ERROR_MSG("Failed to Configure MPC for SRAM!");
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
-#endif
-
-
     /* Lock down not used MPC's */
     Driver_QSPI_MPC.LockDown();
     Driver_ISRAM1_MPC.LockDown();
