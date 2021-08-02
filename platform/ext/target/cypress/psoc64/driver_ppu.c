@@ -14,8 +14,7 @@
  * limitations under the License.
  */
 
-#include "log/tfm_log.h"
-
+#include "tfm_spm_log.h"
 #include "driver_ppu.h"
 #include "pc_config.h"
 #include "ppu_config.h"
@@ -222,7 +221,8 @@ cy_en_prot_status_t PPU_Configure(const PPU_Resources *ppu_dev)
 #endif
 
     default:
-        LOG_MSG("Unexpected peripheral type %d\r\n", ppu_dev->ppu_type);
+        SPMLOG_INFMSGVAL("Unexpected peripheral type ", ppu_dev->ppu_type);
+        SPMLOG_INFMSG("\r\n");
         return CY_PROT_BAD_PARAM;
     }
 

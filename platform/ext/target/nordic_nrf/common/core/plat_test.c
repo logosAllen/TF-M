@@ -27,8 +27,7 @@
 
 #if defined(PSA_API_TEST_NS) && !defined(PSA_API_TEST_IPC)
 #include <tfm_platform_api.h>
-#include <log/tfm_log.h>
-#endif
+#include <tfm_spm_log.h>
 
 #define TIMER_RELOAD_VALUE (1*1000*1000)
 
@@ -103,7 +102,8 @@ void TIMER1_Handler(void)
     pal_timer_stop_ns();
     int ret = tfm_platform_system_reset();
     if (ret) {
-        LOG_MSG("Reset failed: %d\n", ret);
+        SPMLOG_INFMSGVAL("Reset failed: ", ret);
+        SPMLOG_INFMSG("\r\n");
     }
 }
 #endif

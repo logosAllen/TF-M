@@ -27,7 +27,7 @@
 #include <drivers/include/nrfx_twi_twim.h>
 #include <lcz_board.h>
 #include <tfm_platform_api.h>
-#include <log/tfm_log.h>
+#include <tfm_spm_log.h>
 
 #ifndef RTE_TWIM2
 #error "RTE_TWIM2 must be defined to enable use of the I2C (TWI) GPIO port expander"
@@ -111,7 +111,8 @@ void TIMER1_Handler(void)
     pal_timer_stop_ns();
     int ret = tfm_platform_system_reset();
     if (ret) {
-        LOG_MSG("Reset failed: %d\n", ret);
+        SPMLOG_INFMSGVAL("Reset failed: ", err);
+        SPMLOG_INFMSG("\r\n");
     }
 }
 #endif

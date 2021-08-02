@@ -14,7 +14,6 @@
 #include "target_cfg.h"
 #include "tfm_hal_isolation.h"
 #include "region_defs.h" //NXP
-#include "log/tfm_log.h"
 #include "tfm_peripherals_def.h"
 #include "tfm_core_utils.h"
 #include "load/partition_defs.h"
@@ -22,6 +21,7 @@
 #include "load/spm_load_api.h"
 /* It can be retrieved from the MPU_TYPE register. */
 #define MPU_REGION_NUM                  8
+#include "tfm_spm_log.h"
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 static uint32_t n_configured_regions = 0;
@@ -114,7 +114,7 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 
     mpu_armv8m_clean(&dev_mpu_s);
-#if TFM_LVL == 3    
+#if TFM_LVL == 3
     int32_t i;
     /*
      * Update MPU region numbers. The numbers start from 0 and are continuous.
@@ -152,8 +152,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     n_configured_regions++;
 
 #if TARGET_DEBUG_LOG //NXP
-    LOG_MSG("=== [MPU Unpriviladged] =======\r\n");
-    LOG_MSG("Veneers = [0x%x, 0x%x] \r\n", region_cfg.region_base, region_cfg.region_limit);
+    SPMLOG_INFMSGVAL("Veneers = [", region_cfg.region_base);
+    SPMLOG_INFMSGVAL(",", region_cfg.region_limit);
+    SPMLOG_INFMSG("]\r\n");
 #endif
 
     /* TFM Core unprivileged code region */
@@ -172,7 +173,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     n_configured_regions++;
 
 #if TARGET_DEBUG_LOG //NXP
-    LOG_MSG("Code = [0x%x, 0x%x] \r\n", region_cfg.region_base, region_cfg.region_limit);    
+    SPMLOG_INFMSGVAL("Code = [", region_cfg.region_base);
+    SPMLOG_INFMSGVAL(",", region_cfg.region_limit);
+    SPMLOG_INFMSG("]\r\n");
 #endif
 
     /* NSPM PSP */
@@ -191,7 +194,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     n_configured_regions++;
 
 #if TARGET_DEBUG_LOG //NXP
-    LOG_MSG("NS STACK = [0x%x, 0x%x] \r\n", region_cfg.region_base, region_cfg.region_limit); 
+    SPMLOG_INFMSGVAL("NS STACK = [", region_cfg.region_base);
+    SPMLOG_INFMSGVAL(",", region_cfg.region_limit);
+    SPMLOG_INFMSG("]\r\n");
 #endif
 
     /* RO region */
@@ -210,7 +215,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     n_configured_regions++;
 
 #if TARGET_DEBUG_LOG //NXP
-    LOG_MSG("RO APP CODE = [0x%x, 0x%x] \r\n", region_cfg.region_base, region_cfg.region_limit); 
+    SPMLOG_INFMSGVAL("RO APP CODE = [", region_cfg.region_base);
+    SPMLOG_INFMSGVAL(",", region_cfg.region_limit);
+    SPMLOG_INFMSG("]\r\n");
 #endif
 
     /* RW, ZI and stack as one region */
@@ -229,8 +236,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     n_configured_regions++;
 
 #if TARGET_DEBUG_LOG //NXP
-    LOG_MSG("RW,ZI APP = [0x%x, 0x%x] \r\n", region_cfg.region_base, region_cfg.region_limit); 
-    LOG_MSG("===============================\r\n");
+    SPMLOG_INFMSGVAL("RW,ZI APP = [", region_cfg.region_base);
+    SPMLOG_INFMSGVAL(",", region_cfg.region_limit);
+    SPMLOG_INFMSG("]\r\n");
 #endif
 
     /* NS Data, mark as nonpriviladged */ //NXP
@@ -247,8 +255,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     n_configured_regions++;
 
 #if TARGET_DEBUG_LOG
-    LOG_MSG("NS Data = [0x%x, 0x%x] \r\n", NS_DATA_START, NS_DATA_LIMIT); 
-    LOG_MSG("===============================\r\n");
+    SPMLOG_INFMSGVAL("NS Data = [", NS_DATA_START);
+    SPMLOG_INFMSGVAL(",", NS_DATA_LIMIT);
+    SPMLOG_INFMSG("]\r\n");
 #endif
 
 #ifdef TFM_SP_META_PTR_ENABLE
