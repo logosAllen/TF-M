@@ -59,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9c3fa7_ae186d37",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bcff593e_bec18f79",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86803847_41df9c43",
@@ -72,6 +96,24 @@
       "writtenOn": "2021-07-22T04:16:03Z",
       "side": 1,
       "message": "I\u0027d suggest to add a dedicated section for SLIH and FLIH respectively.\nAll the descriptions to the same model can be collected together under its section.",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bb68ac_a1001a4b",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "I\u0027m trying to keep this introduction as brief as possible.\nOtherwise, it would be interpreting the FF-M 1.1.",
+      "parentUuid": "86803847_41df9c43",
       "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -93,6 +135,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "849da901_aaebd336",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e7dff854_b66e236a",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8d902b5_44b4d324",
@@ -106,6 +166,30 @@
       "writtenOn": "2021-07-22T04:16:03Z",
       "side": 1,
       "message": "FLIH handler",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd520b6_4f9cef8c",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8d902b5_44b4d324",
       "range": {
         "startLine": 40,
         "startChar": 19,
@@ -141,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "456df8ca_c855e389",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Yeah, I have removed this.",
+      "parentUuid": "ab5ba6d3_76ae1906",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0ca6f7a_5e6be1f0",
         "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
         "patchSetId": 2
@@ -164,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dc073d7_09de6116",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "I have rephrased this part",
+      "parentUuid": "f0ca6f7a_5e6be1f0",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 4
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90f4bff8_c99425f4",
         "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
         "patchSetId": 2
@@ -175,6 +307,30 @@
       "writtenOn": "2021-07-22T04:16:03Z",
       "side": 1,
       "message": "Bind",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1cc57a_5ae2ea00",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90f4bff8_c99425f4",
       "range": {
         "startLine": 60,
         "startChar": 2,
@@ -210,6 +366,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48e2a9e8_f6bee86a",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Would simply this step to Integrate the interrupt handling function because adding the function to VTOR is only one of the approaches.",
+      "parentUuid": "18f85233_823d3c45",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4dccdd55_929197da",
         "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
         "patchSetId": 2
@@ -221,6 +401,24 @@
       "writtenOn": "2021-07-22T04:16:03Z",
       "side": 1,
       "message": "Probably it can be more clear to add two sections for 1.0 manifest and 1.1 manifest.",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a54d3e9_a479de38",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4dccdd55_929197da",
       "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -242,6 +440,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c8bf92_4486222e",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17dc58fe_4e66a6ec",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "007fc247_ce0296e9",
@@ -259,6 +475,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72df866_8ecbeb7b",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "007fc247_ce0296e9",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0474431_4d668aed",
@@ -272,6 +506,30 @@
       "writtenOn": "2021-07-22T04:16:03Z",
       "side": 1,
       "message": "- \u0027source\u0027: A string identifies the interrupt source. Mandatory. It can be ....",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670f10d5_7724ee96",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0474431_4d668aed",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -305,6 +563,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa50872_ecc2b61c",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21c8dde4_a7827a40",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 15
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "774a3bf1_b69145cd",
@@ -322,6 +604,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad5f1c91_c673101d",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "774a3bf1_b69145cd",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28bb4287_29fc6bb4",
@@ -335,6 +635,30 @@
       "writtenOn": "2021-07-22T04:16:03Z",
       "side": 1,
       "message": "\"defined\" alone is enough.",
+      "range": {
+        "startLine": 165,
+        "startChar": 49,
+        "endLine": 165,
+        "endChar": 65
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1b3ea4_be55c5b3",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28bb4287_29fc6bb4",
       "range": {
         "startLine": 165,
         "startChar": 49,
@@ -364,6 +688,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fe432d4_3ab61749",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "As mentioned below the struct name must be platform_data_t.\nSo I believe it\u0027s easy for audience to search examples.",
+      "parentUuid": "099688cd_2bd68cea",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88e9890f_5462ccae",
         "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
         "patchSetId": 2
@@ -387,6 +729,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39eb16ef_18048f09",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Looks like it\u0027s not supported?",
+      "parentUuid": "88e9890f_5462ccae",
+      "range": {
+        "startLine": 192,
+        "startChar": 16,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75aee110_1e0ea1ed",
         "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
         "patchSetId": 2
@@ -398,6 +764,24 @@
       "writtenOn": "2021-07-22T04:16:03Z",
       "side": 1,
       "message": "automatically",
+      "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f3c4cf_0359c4a6",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-03T09:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75aee110_1e0ea1ed",
       "revId": "781c52dc030c76223f1b177e4712c479f8f7644a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
