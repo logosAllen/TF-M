@@ -41,6 +41,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d38269e_ad9eacb7",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-05T06:40:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "639329be_9cd85190",
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07f7d085_3ab013d1",
@@ -54,6 +72,30 @@
       "writtenOn": "2021-08-05T03:03:17Z",
       "side": 1,
       "message": "You are duplicating the APIs in this header.\nWhat\u0027s happening?",
+      "range": {
+        "startLine": 324,
+        "startChar": 13,
+        "endLine": 324,
+        "endChar": 29
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f6e98b_96abfa9b",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-05T06:40:52Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "07f7d085_3ab013d1",
       "range": {
         "startLine": 324,
         "startChar": 13,
@@ -156,6 +198,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c536403_ef6f1826",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-05T06:40:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39d8ae8f_9908e214",
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a3666d_5823dba7",
@@ -202,6 +262,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e5c93b_d18bc76d",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-05T06:40:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "656342ff_1d5d4fec",
+      "range": {
+        "startLine": 131,
+        "startChar": 40,
+        "endLine": 131,
+        "endChar": 54
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee58733_b1949000",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-05T06:40:52Z",
+      "side": 1,
+      "message": "Partition APIs\u0027 argument formats are aligned with the spec.\nClient APIs are not aligned.\nWhat do you mean by exceptions?",
+      "parentUuid": "38a3666d_5823dba7",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06725287_074b60a8",
@@ -215,6 +323,30 @@
       "writtenOn": "2021-08-05T03:03:17Z",
       "side": 1,
       "message": "usages are",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 17
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d230f6cd_4bde8d9f",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-05T06:40:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06725287_074b60a8",
       "range": {
         "startLine": 137,
         "startChar": 9,
