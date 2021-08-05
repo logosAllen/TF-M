@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955c53df_e1699042",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "I think the reason is not that simple and easy to explain, so I suggest to remove this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639329be_9cd85190",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "Let me still put a note here, I\u0027m aware of this file is finally removed.\nSince this for SVC only, the file should be moved and renamed.",
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f7d085_3ab013d1",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "You are duplicating the APIs in this header.\nWhat\u0027s happening?",
+      "range": {
+        "startLine": 324,
+        "startChar": 13,
+        "endLine": 324,
+        "endChar": 29
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92547f57_042b45fc",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "Have you check if any legecy headers can be removed",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 16
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c7d871_6cf2a545",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "I believe these API implementations are not new, skipping reviewing.",
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f4aaed_43d4b075",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "Should create a spm_psa_{partition/service}(_call).h\nI would prefer spm_psa_service_call.h just to align with the spm_psa_client_call.h.\nAnd both of the names could be refined, later.",
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d8ae8f_9908e214",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "Duplicated.",
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a3666d_5823dba7",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "Are they completely align the the spec? Any exceptions?",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656342ff_1d5d4fec",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "privilged use *only*.",
+      "range": {
+        "startLine": 131,
+        "startChar": 40,
+        "endLine": 131,
+        "endChar": 54
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06725287_074b60a8",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-05T03:03:17Z",
+      "side": 1,
+      "message": "usages are",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 17
+      },
+      "revId": "f415b715bd462e346affcacdfefc6fd13f6f96f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
