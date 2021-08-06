@@ -16,6 +16,23 @@
       "message": "Record the checkpatch fail in this patch, would be fixed after this patch series.",
       "revId": "22a3faf4c41150d15868c0bd369c40d02a222988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9bce57_d31a0d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-06T08:27:55Z",
+      "side": 1,
+      "message": "The check patch fail is fixed in the next patch:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10703/8/secure_fw/spm/cmsis_psa/spm_ipc.c#618",
+      "revId": "22a3faf4c41150d15868c0bd369c40d02a222988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
