@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a1da0c1_fb43e26b",
+        "filename": "interface/include/tfm_its_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-09T06:50:00Z",
+      "side": 1,
+      "message": "What\u0027s the relationship between the value here and \"SID\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "ea2fc86a84322d4a59e3ab16e160d3e0a104355b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "539fa74b_272a5b98",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.yaml",
         "patchSetId": 2
