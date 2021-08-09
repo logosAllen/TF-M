@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33c3c17_d1fa72bd",
+        "filename": "interface/include/tfm_its_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-09T07:28:56Z",
+      "side": 1,
+      "message": "The ITS Partition has several services (set, get, etc...).\nIf we convert them to different stateless services, they would take up to 4 stateless handles. In the currently implementation only 32 at max stateless handle is supported.\nSo as Shawn said, to save the handles. ITS is changing to have only one Service, with different TYPES.\n\nSo, these definitions are different TYPES in one service. And they use to be different SERVICES.\nThe types are distingushed in psa_call by the param \"type\".\n\nPS: for non-stateless (connection-based) services, they can also have different service types. We just didn\u0027t implement such kind of services.",
+      "parentUuid": "a4b872cb_1da5c207",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "ea2fc86a84322d4a59e3ab16e160d3e0a104355b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "539fa74b_272a5b98",
