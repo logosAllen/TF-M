@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc44796_d94d36dd",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2021-08-10T08:55:04Z",
+      "side": 1,
+      "message": "I think it should be:\n\n #define PSA_TEST_SCRATCH_AREA_BASE (NS_DATA_LIMIT + 1 - \\\n                                     PSA_TEST_SCRATCH_AREA_SIZE)\n\nso that the area is actually placed at the end of the non-secure RAM (in the current form it is placed one byte before) and the area itself stays word-aligned (currently it is not).",
+      "revId": "4b569f6a02592688a31df379b223d0bc49debe68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
