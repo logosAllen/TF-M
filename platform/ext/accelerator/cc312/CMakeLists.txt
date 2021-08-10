@@ -35,6 +35,7 @@ if(BL2)
 endif()
 
 ################################ BL2 ###########################################
+
 if(BL2)
     target_sources(bl2_crypto_hw
         PRIVATE
@@ -70,7 +71,6 @@ if(BL2)
     target_link_libraries(bl2_cc312
         PRIVATE
             bl2_mbedcrypto
-        PUBLIC
             platform_bl2
     )
     target_link_libraries(bl2_mbedcrypto
@@ -78,6 +78,14 @@ if(BL2)
             bl2_cc312
         PUBLIC
             bl2_crypto_hw
+    )
+    target_link_libraries(bl2_mbedx509
+        PRIVATE
+            platform_bl2
+    )
+    target_link_libraries(bl2_mbedtls
+        PRIVATE
+            platform_bl2
     )
 
     target_link_libraries(cc312_cdmpu
