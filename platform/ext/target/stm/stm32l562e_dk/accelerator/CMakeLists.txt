@@ -103,7 +103,3 @@ target_link_libraries(platform_s
     PRIVATE
         crypto_service_crypto_hw
 )
-
-
-
-
