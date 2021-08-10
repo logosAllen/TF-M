@@ -308,10 +308,11 @@ uint32_t tfm_spm_partition_get_privileged_mode(uint32_t partition_flags)
 
 struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
 {
-    struct service_t *p_serv;
+    struct service_t *p_serv, *p_prev;
 
-    UNI_LIST_FOR_EACH(p_serv, &services_listhead) {
+    UNI_LIST_FOR_EACH_PREV(p_prev, p_serv, &services_listhead) {
         if (p_serv->p_ldinf->sid == sid) {
+            UNI_LIST_MOVE_AFTER(&services_listhead, p_prev, p_serv);
             return p_serv;
         }
     }
