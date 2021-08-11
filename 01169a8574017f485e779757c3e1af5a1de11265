@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f7e8f2_6e679179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-11T09:35:21Z",
+      "side": 1,
+      "message": "But this API is not only called by the FWU partition but also called by MCUboot which is taken as the bootloader by all the platforms in TFM.",
+      "parentUuid": "e8264068_9d3c2775",
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "972aab6c_e3e385d5",
