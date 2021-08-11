@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19c54d4_31281901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-11T12:53:56Z",
+      "side": 1,
+      "message": "Some initial comments. I think the higher priotity ones should be to fix the headers for proper licensing (and add the missing headers in some files).",
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0ea6d0_6b377d06",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-11T12:53:56Z",
+      "side": 1,
+      "message": "Can we align the licenses of the files to the rest of the TF-M project, i.e. BSD-3? I noticed some of the files in this PR are missing the license header completely as well?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb005ab_322cdc91",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-11T12:53:56Z",
+      "side": 1,
+      "message": "Is this the only bit Nordic-specific? Does this involve only some additional specific security level specification (in term of parameter sizes?). If that\u0027s so, I don\u0027t see any problem in adding them. And it would probably be better to drop the comment \"Nordic added\", as that would imply that is specific to Nordic platforms.",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224f996e_9569b2c7",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-11T12:53:56Z",
+      "side": 1,
+      "message": "Has this been tested with CC-312 and TUNNEL mode enabled? Tunnel mode will basically enable the hardware to perform both steps (i.e. Cipher and CBC-MAC) in a single step without driver intervention, by feeding the output of the AES block to the input of the MAC block, as per my understanding. It\u0027s fine that the current code disables this by default, but as we have code here that does that, would be good to check if that eventually works.",
+      "range": {
+        "startLine": 462,
+        "startChar": 4,
+        "endLine": 462,
+        "endChar": 27
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f25b6ea_6c6201ca",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-11T12:53:56Z",
+      "side": 1,
+      "message": "As we force always CCM, is there anyway to support CCM* in the current high level interface?",
+      "range": {
+        "startLine": 722,
+        "startChar": 13,
+        "endLine": 722,
+        "endChar": 47
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be02168_e7b17990",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-11T12:53:56Z",
+      "side": 1,
+      "message": "Agree, would be better to drop the mbedtls name in these before merging.",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f662fc2_46decb96",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-11T12:53:56Z",
+      "side": 1,
+      "message": "Wouldn\u0027t be better to use the CryptoCell PAL function for memory zeroing? i.e.  CC_PalMemSetZero()",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8782f889_a3213b11",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-11T12:53:56Z",
+      "side": 1,
+      "message": "Can we check for occurrences of lines which exceed more than 80 chars?",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 110
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768d82f4_ebce9cc3",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-11T12:53:56Z",
+      "side": 1,
+      "message": "Can we align opening brackets for if/while/for/do etc. on the opening line of statements?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 9
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
