@@ -246,6 +246,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c16d2810_0f36d847",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-08-11T10:02:27Z",
+      "side": 1,
+      "message": "If the alignment size is 4 bytes, this will read up to 3 bytes which is the maximum size of the buffer. This will not work at all on nordic platforms using QSPI which require 4-byte reads",
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90b7e937_badd09f7",
         "filename": "platform/ext/target/arm/mps2/an519/partition/flash_layout.h",
         "patchSetId": 6
@@ -298,6 +315,24 @@
       "side": 1,
       "message": "Does platform\\ext\\target\\lairdconnectivity\\common\\core\\cmsis_drivers\\Driver_QSPI.c support unaligned programdata?\nI checked the platform\\ext\\target\\lairdconnectivity\\common\\core\\cmsis_drivers\\Driver_QSPI.c. It seems only support words aligned.\nstatic int32_t ARM_QSPI_Flash_ProgramData(uint32_t addr, const void *data,\n                                     uint32_t cnt)\n{\n    uint32_t err;\n\n    /* Only aligned writes of full 32-bit words are allowed. */\n    if ((addr % sizeof(uint32_t)) || (cnt % sizeof(uint32_t))) {\n        return ARM_DRIVER_ERROR_PARAMETER;\n    }\n....\n}",
       "parentUuid": "ab489a5b_dbef7508",
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853bbf77_346763a7",
+        "filename": "platform/ext/target/lairdconnectivity/common/bl5340/partition/flash_layout.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-08-11T10:02:27Z",
+      "side": 1,
+      "message": "I was thinking more of the read part, e.g. on Nordic chips you have 4-byte alignment for reading and writing, this only addresses the writing aspect of it, the read function from our board deals with unaligned reads. This patch seems to only address half",
+      "parentUuid": "6ebea704_36db7858",
       "revId": "01169a8574017f485e779757c3e1af5a1de11265",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
