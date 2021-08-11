@@ -218,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da89cf71_17f37ad0",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-11T10:15:40Z",
+      "side": 1,
+      "message": "This should never happen as\naligned_off \u003d ADDRESS_ALIGN(off, FLASH_PROGRAM_UNIT). aligned_off is the greatest value which is not greater than off while and aligned to FLASH_PROGRAM_UNIT.\nFor example, off \u003d 7, FLASH_PROGRAM_UNIT \u003d4, then aligned_off \u003d 4.\n\nIf in case this error happen, then return error directly.",
+      "parentUuid": "4ed216ab_be0673e8",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24819aea_94ad9963",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 6
@@ -275,6 +299,24 @@
       "writtenOn": "2021-08-11T10:02:27Z",
       "side": 1,
       "message": "If the alignment size is 4 bytes, this will read up to 3 bytes which is the maximum size of the buffer. This will not work at all on nordic platforms using QSPI which require 4-byte reads",
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b40573_704e03f8",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-11T10:15:40Z",
+      "side": 1,
+      "message": "Does QSPI on nordic only support 4-byte aligned read?",
+      "parentUuid": "c16d2810_0f36d847",
       "revId": "01169a8574017f485e779757c3e1af5a1de11265",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
