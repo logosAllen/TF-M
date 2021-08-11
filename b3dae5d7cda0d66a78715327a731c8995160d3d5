@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08340d57_3d209264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:52:05Z",
+      "side": 1,
+      "message": "Pls remove the unnecessary type cast.",
+      "revId": "b3dae5d7cda0d66a78715327a731c8995160d3d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b2bdc6_25167542",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:52:05Z",
+      "side": 1,
+      "message": "It is strange to add a type cast.",
+      "range": {
+        "startLine": 120,
+        "startChar": 17,
+        "endLine": 120,
+        "endChar": 31
+      },
+      "revId": "b3dae5d7cda0d66a78715327a731c8995160d3d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2bd814_becc0d82",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:52:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 124,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 30
+      },
+      "revId": "b3dae5d7cda0d66a78715327a731c8995160d3d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a4c25f_6cde9b6d",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:52:05Z",
+      "side": 1,
+      "message": "So can Attest service work in v1.0 status?\nWhat about Library model if setting \"model\": \"IPC\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "b3dae5d7cda0d66a78715327a731c8995160d3d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1045dc01_a682cd5e",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:52:05Z",
+      "side": 1,
+      "message": "4 stateless handles?\nHow to calculate the number of handles?",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "b3dae5d7cda0d66a78715327a731c8995160d3d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
