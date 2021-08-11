@@ -85,9 +85,6 @@ static psa_status_t cmac_setkey(AesContext_t *ctx, const unsigned char *key,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    /* update key information in the context */
-    ctx->cryptoKey = USER_KEY;
-
     /* Copy user key to context */
     CC_PalMemCopy(ctx->keyBuf, key, PSA_BITS_TO_BYTES(keybits));
 
