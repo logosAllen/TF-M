@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66ea1fdc_65fe62fd",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T14:57:57Z",
+      "side": 1,
+      "message": "It is intended.\nThe purpose is to enable developers to implement manifest file address as a relative path to manifest list. Therefore, partition developers don\u0027t need to care about the partition source code path.\n\nThe manifest file can be fetched by combining manifest list path (passed in via command line) and manifest file relative path.\n\nHowever, it is difficult to track manifest list path. The original manifest list path is lost after configure_file(). So I add another element to record the original path for each manifest file in OUT_OF_TREE_MANIFEST_LIST.\nSee https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10562/4/tools/CMakeLists.txt#20.\n\nThen OUT_OF_TREE_MANIFEST_LIST is passed in tfm_parse_manifest_list.py. The original path is fetched in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10562/4/tools/tfm_parse_manifest_list.py#111 and is then combined with manifest file relative path (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10562/4/tools/tfm_parse_manifest_list.py#140).",
+      "parentUuid": "40fbddce_836bfcb5",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "7906df0a189de3b45904cd6561a5ee2a19fffca1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cbcc453_c35defef",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-05T08:31:01Z",
       "side": 1,
       "message": "manifest*s* is better.",
+      "range": {
+        "startLine": 395,
+        "startChar": 39,
+        "endLine": 395,
+        "endChar": 47
+      },
+      "revId": "7906df0a189de3b45904cd6561a5ee2a19fffca1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a778d573_754c5843",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T14:57:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2cbcc453_c35defef",
       "range": {
         "startLine": 395,
         "startChar": 39,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94408cb3_39eccf6e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T14:57:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3624f3ca_41d235b2",
+      "range": {
+        "startLine": 397,
+        "startChar": 38,
+        "endLine": 397,
+        "endChar": 46
+      },
+      "revId": "7906df0a189de3b45904cd6561a5ee2a19fffca1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4e0779_bc79cc80",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-05T08:31:01Z",
       "side": 1,
       "message": "What does this mean?\nI thought this arg should be a file list.",
+      "range": {
+        "startLine": 401,
+        "startChar": 57,
+        "endLine": 401,
+        "endChar": 75
+      },
+      "revId": "7906df0a189de3b45904cd6561a5ee2a19fffca1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbb1d4c_58e814eb",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T14:57:57Z",
+      "side": 1,
+      "message": "See https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10562/4/tools/CMakeLists.txt#20",
+      "parentUuid": "3a4e0779_bc79cc80",
       "range": {
         "startLine": 401,
         "startChar": 57,
