@@ -35,6 +35,184 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8264068_9d3c2775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:07:01Z",
+      "side": 1,
+      "message": "I\u0027d suggest to define the new program unit as a FWU specific one.\nIt can be only defined in the platforms require FWU service.\n\nSo you can skip touching all the platforms",
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972aab6c_e3e385d5",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:07:01Z",
+      "side": 1,
+      "message": "It is a bit complicated.\nWhat about describing the purpose of this macro, instead of describing the calculation?",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27fc9c76_e37dde41",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:07:01Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 77
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70642e5_e24f12f9",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:07:01Z",
+      "side": 1,
+      "message": "\"len\" may fit more.",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed216ab_be0673e8",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:07:01Z",
+      "side": 1,
+      "message": "When will this happen?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24819aea_94ad9963",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:07:01Z",
+      "side": 1,
+      "message": "I\u0027m wondering if LENGTH_ALIGN(len *-* add_padding_size, FLASH_PROGRAM_UNIT) makes more sense.\n\nThe add_padding_size should be written within the previous program unit. Right?\nSo the actual aligned length in second write operation \u003d ceiling_align(len - add_padding_size);\n\nThen padding len \u003d aligned_len - (len - add_padding_size);\n\n|---------------|**********|*****************************|++++++++++|\n           aligned_off    off\n                |\u003c----------------- len ----------------\u003e|  padding\n                           |\u003c--------------aligned_len-------------\u003e|",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 53
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4464cb_2e5b4eb3",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:07:01Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 5
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b7e937_badd09f7",
+        "filename": "platform/ext/target/arm/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-11T08:07:01Z",
+      "side": 1,
+      "message": "It can be confusing as TFM_HAL_PS_PROGRAM_UNIT and TFM_HAL_ITS_PROGRAM_UNIT are also defined.\nConsidering there can be multiple flash devices and images can be written to a specific area, this macro can be specified as TFM_HAL_*FWU*_PROGRAM_UNIT, distinguished from ITS and PS.",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab489a5b_dbef7508",
