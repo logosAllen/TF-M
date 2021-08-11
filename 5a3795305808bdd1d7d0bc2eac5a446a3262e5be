@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c86bcbd_d0771744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-11T10:21:07Z",
+      "side": 1,
+      "message": "Thank you for the patch Salome, here is my review.",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db82123_784f3dbe",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-11T10:21:07Z",
+      "side": 1,
+      "message": "I think that we only use the 32 since we don\u0027t support sha512. Probably it is better to remove all the references of the MBEDTLS_MD* as well.",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c071feb8_e8f944bc",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-11T10:21:07Z",
+      "side": 1,
+      "message": "Since CryptoCell does not support many of these please remove them.",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d0e88d_46908f1c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-11T10:21:07Z",
+      "side": 1,
+      "message": "Nit: Fix the indentation here.",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af941ab_dba3bf26",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-11T10:21:07Z",
+      "side": 1,
+      "message": "I would propose to use the PSA_BITS_TO_BYTES for all our conversions from bits to bytes. And the PSA_BYTES_TO_BITS in all the reverse conversions.",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa0b4fda_86a177c3",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-11T10:21:07Z",
+      "side": 1,
+      "message": "Why do we need this check? Since this should be the first call in the driver the operation can be assigned to memory that is not zeroized, right?",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
