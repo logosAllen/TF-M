@@ -323,6 +323,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b09cdb75_9efe185d",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-08-11T10:58:47Z",
+      "side": 1,
+      "message": "Yes, see https://infocenter.nordicsemi.com/index.jsp?topic\u003d%2Fps_nrf5340%2Fqspi.html\u0026cp\u003d3_0_0_6_24_2\u0026anchor\u003dregister.READ.SRC\n\u003e READ.SRC: Word-aligned flash memory source address.\n\u003e READ.DST: Word-aligned RAM destination address.\n\u003e READ.CNT: Read transfer length in number of bytes. The length must be a multiple of 4 bytes.",
+      "parentUuid": "38b40573_704e03f8",
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90b7e937_badd09f7",
         "filename": "platform/ext/target/arm/mps2/an519/partition/flash_layout.h",
         "patchSetId": 6
