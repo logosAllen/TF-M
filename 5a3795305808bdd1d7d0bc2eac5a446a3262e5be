@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb1d4e36_3ac58020",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-12T14:16:11Z",
+      "side": 1,
+      "message": "If this is needed only for MBEDTLS_SHA1_C and MBEDTLS_SHA256_C, I would remove it and remove them from the switch{} case construct below. If SHA1 / SHA256 are not supported, the high level mbedcrypto modules should never pass a wrong algorithm indicator anyway into the CC stack.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8db82123_784f3dbe",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
         "patchSetId": 5
