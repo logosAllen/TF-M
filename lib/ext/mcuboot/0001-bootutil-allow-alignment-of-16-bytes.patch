@@ -1,0 +1,67 @@
+From 505ba88679cb9ed1994168c1ec60f7d0c0d325d7 Mon Sep 17 00:00:00 2001
+From: Michel Jaouen <michel.jaouen@st.com>
+Date: Wed, 26 May 2021 14:13:11 +0200
+Subject: [PATCH] bootutil: allow alignment of 16 bytes.
+
+---
+ boot/bootutil/include/bootutil/bootutil_public.h | 3 +++
+ scripts/imgtool/image.py                         | 4 ++--
+ scripts/imgtool/main.py                          | 2 +-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
+ mode change 100755 => 100644 scripts/imgtool/main.py
+
+diff --git a/boot/bootutil/include/bootutil/bootutil_public.h b/boot/bootutil/include/bootutil/bootutil_public.h
+index 60aeef0..8bf2a80 100644
+--- a/boot/bootutil/include/bootutil/bootutil_public.h
++++ b/boot/bootutil/include/bootutil/bootutil_public.h
+@@ -71,7 +71,10 @@ extern "C" {
+ /** Swapping encountered an unrecoverable error */
+ #define BOOT_SWAP_TYPE_PANIC    0xff
+ 
++/* allow usage of other alignment in example 16 , according to platform constraint*/
++#ifndef BOOT_MAX_ALIGN
+ #define BOOT_MAX_ALIGN          8
++#endif
+ 
+ #define BOOT_MAGIC_GOOD     1
+ #define BOOT_MAGIC_BAD      2
+diff --git a/scripts/imgtool/image.py b/scripts/imgtool/image.py
+index 684c6b3..db13c24 100644
+--- a/scripts/imgtool/image.py
++++ b/scripts/imgtool/image.py
+@@ -43,7 +43,7 @@ IMAGE_HEADER_SIZE = 32
+ BIN_EXT = "bin"
+ INTEL_HEX_EXT = "hex"
+ DEFAULT_MAX_SECTORS = 128
+-MAX_ALIGN = 8
++MAX_ALIGN = 16
+ DEP_IMAGES_KEY = "images"
+ DEP_VERSIONS_KEY = "versions"
+ MAX_SW_TYPE_LENGTH = 12  # Bytes
+@@ -520,7 +520,7 @@ class Image():
+         if overwrite_only:
+             return MAX_ALIGN * 2 + magic_size
+         else:
+-            if write_size not in set([1, 2, 4, 8]):
++            if write_size not in set([1, 2, 4, 8, 16]):
+                 raise click.BadParameter("Invalid alignment: {}".format(
+                     write_size))
+             m = DEFAULT_MAX_SECTORS if max_sectors is None else max_sectors
+diff --git a/scripts/imgtool/main.py b/scripts/imgtool/main.py
+old mode 100755
+new mode 100644
+index dd6c044..d05bec6
+--- a/scripts/imgtool/main.py
++++ b/scripts/imgtool/main.py
+@@ -288,7 +288,7 @@ class BasedIntParamType(click.ParamType):
+               help='Specify the value of security counter. Use the `auto` '
+               'keyword to automatically generate it from the image version.')
+ @click.option('-v', '--version', callback=validate_version,  required=True)
+-@click.option('--align', type=click.Choice(['1', '2', '4', '8']),
++@click.option('--align', type=click.Choice(['1', '2', '4', '8', '16']),
+               required=True)
+ @click.option('--public-key-format', type=click.Choice(['hash', 'full']),
+               default='hash', help='In what format to add the public key to '
+-- 
+2.32.0.windows.2
+
