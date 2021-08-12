@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d039f378_a2f7e194",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-12T13:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce0ea6d0_6b377d06",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb005ab_322cdc91",
@@ -133,6 +157,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "465d5b71_098f7acc",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-12T13:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be02168_e7b17990",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f662fc2_46decb96",
@@ -146,6 +194,30 @@
       "writtenOn": "2021-08-11T12:53:56Z",
       "side": 1,
       "message": "Wouldn\u0027t be better to use the CryptoCell PAL function for memory zeroing? i.e.  CC_PalMemSetZero()",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f078dc8_2a3d79a5",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-12T13:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f662fc2_46decb96",
       "range": {
         "startLine": 40,
         "startChar": 3,
