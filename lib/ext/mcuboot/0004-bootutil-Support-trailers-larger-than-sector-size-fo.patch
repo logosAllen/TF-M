@@ -1,0 +1,48 @@
+From 15f0aa9176330c4159727c6d98a49126135a68d8 Mon Sep 17 00:00:00 2001
+From: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
+Date: Tue, 30 Nov 2021 17:27:48 -0300
+Subject: [PATCH 4/7] bootutil: Support trailers larger than sector size for
+ swap scratch
+
+Signed-off-by: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
+---
+ boot/bootutil/src/swap_scratch.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/boot/bootutil/src/swap_scratch.c b/boot/bootutil/src/swap_scratch.c
+index 1ce0c62..0979ff5 100644
+--- a/boot/bootutil/src/swap_scratch.c
++++ b/boot/bootutil/src/swap_scratch.c
+@@ -490,6 +490,7 @@ boot_swap_sectors(int idx, uint32_t sz, struct boot_loader_state *state,
+     const struct flash_area *fap_scratch;
+     uint32_t copy_sz;
+     uint32_t trailer_sz;
++    uint32_t sector_sz;
+     uint32_t img_off;
+     uint32_t scratch_trailer_off;
+     struct boot_swap_state swap_state;
+@@ -514,6 +515,21 @@ boot_swap_sectors(int idx, uint32_t sz, struct boot_loader_state *state,
+      * controls if special handling is needed (swapping last sector).
+      */
+     last_sector = boot_img_num_sectors(state, BOOT_PRIMARY_SLOT) - 1;
++    sector_sz = boot_img_sector_size(state, BOOT_PRIMARY_SLOT, last_sector);
++
++    if (sector_sz < trailer_sz) {
++        uint32_t trailer_sector_sz = sector_sz;
++
++        while (trailer_sector_sz < trailer_sz) {
++            /* Consider that the image trailer may span across sectors of
++             * different sizes.
++             */
++            sector_sz = boot_img_sector_size(state, BOOT_PRIMARY_SLOT, --last_sector);
++
++            trailer_sector_sz += sector_sz;
++        }
++    }
++
+     if ((img_off + sz) >
+         boot_img_sector_off(state, BOOT_PRIMARY_SLOT, last_sector)) {
+         copy_sz -= trailer_sz;
+-- 
+2.32.0.windows.2
+
