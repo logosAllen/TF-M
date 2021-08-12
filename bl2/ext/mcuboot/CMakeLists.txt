@@ -30,6 +30,7 @@ target_link_libraries(bootutil
 target_compile_definitions(bootutil
     PRIVATE
         $<$<BOOL:${DEFAULT_MCUBOOT_FLASH_MAP}>:DEFAULT_MCUBOOT_FLASH_MAP>
+        $<$<STREQUAL:${MCUBOOT_ALIGN_VAL},16>:MCUBOOT_BOOT_MAX_ALIGN=16>
 )
 
 target_include_directories(mcuboot_config
@@ -128,7 +129,7 @@ add_custom_command(OUTPUT tfm_s_signed.bin
         --layout $<TARGET_OBJECTS:signing_layout_s>
         -k ${MCUBOOT_KEY_S}
         --public-key-format $<IF:$<BOOL:${MCUBOOT_HW_KEY}>,full,hash>
-        --align 1
+        --align ${MCUBOOT_ALIGN_VAL}
         --pad
         --pad-header
         -H 0x400
