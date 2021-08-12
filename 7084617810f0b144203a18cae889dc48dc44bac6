@@ -50,6 +50,24 @@
       "message": "Is \"auto\" implemented yet? Can the handle ID be allocated automatically and exported in a header file as SID/PID?\nOtherwise, the handle assignment can be a mess as well like SID/PID configuration with more and more partitions.",
       "revId": "7084617810f0b144203a18cae889dc48dc44bac6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877bf4c2_2b405631",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-08-12T08:15:38Z",
+      "side": 1,
+      "message": "“auto” is implemented, but in this case, the stateless handle value of tf-m service and service in Proxy partition should be keep aligned. Change the stateless handle to \u0027auto\u0027 make it difficult to keep consistent.",
+      "parentUuid": "3529f63e_c84e5701",
+      "revId": "7084617810f0b144203a18cae889dc48dc44bac6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
