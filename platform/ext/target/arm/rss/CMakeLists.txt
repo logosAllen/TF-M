@@ -76,6 +76,8 @@ target_add_scatter_file(bl1_2
 
 #========================= Platform Secure ====================================#
 
+add_subdirectory(rss_comms)
+
 target_include_directories(platform_s
     PUBLIC
         .
@@ -117,7 +119,7 @@ target_sources(platform_s
         tfm_interrupts.c
         tfm_peripherals_def.c
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
-        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
+        tfm_hal_isolation_mpu_v8m.c
         $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
