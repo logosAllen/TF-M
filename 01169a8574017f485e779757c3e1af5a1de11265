@@ -194,6 +194,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5565ae9_e311452a",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-12T10:56:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27fc9c76_e37dde41",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 77
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d70642e5_e24f12f9",
@@ -384,6 +408,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "834f0e9d_0bc3121a",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-12T10:56:52Z",
+      "side": 1,
+      "message": "I will remove this check as len_padding_size is always \u003c FLASH_PROGRAM_UNIT.",
+      "parentUuid": "9c4464cb_2e5b4eb3",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 5
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd506fa6_e87d8e0e",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 6
@@ -395,6 +443,24 @@
       "writtenOn": "2021-08-12T06:47:59Z",
       "side": 1,
       "message": "I\u0027m wondering address overflow check shall be added.\nThe actual write length is larger than the input length.",
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfeb69f2_70218fd2",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-12T10:56:52Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "bd506fa6_e87d8e0e",
       "revId": "01169a8574017f485e779757c3e1af5a1de11265",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -483,6 +549,30 @@
       "writtenOn": "2021-08-12T06:47:59Z",
       "side": 1,
       "message": "Sorry I haven\u0027t finished going through the whole block as it is a bit complicated for me to read.\nCan I suggest to replace \u0027j\u0027 with a variable with a more specific name, such as idx_written/idx_has_written?",
+      "range": {
+        "startLine": 144,
+        "startChar": 39,
+        "endLine": 144,
+        "endChar": 40
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3350389_aca33b31",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-12T10:56:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "47869e5d_9590a3d7",
       "range": {
         "startLine": 144,
         "startChar": 39,
