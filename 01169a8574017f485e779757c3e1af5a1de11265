@@ -265,6 +265,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "829cf662_60389090",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-12T03:10:45Z",
+      "side": 1,
+      "message": "The aligned_len here is the whole write size, including the add_padding_size which has been written.",
+      "parentUuid": "24819aea_94ad9963",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 53
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c4464cb_2e5b4eb3",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 6
@@ -335,6 +359,24 @@
       "side": 1,
       "message": "Yes, see https://infocenter.nordicsemi.com/index.jsp?topic\u003d%2Fps_nrf5340%2Fqspi.html\u0026cp\u003d3_0_0_6_24_2\u0026anchor\u003dregister.READ.SRC\n\u003e READ.SRC: Word-aligned flash memory source address.\n\u003e READ.DST: Word-aligned RAM destination address.\n\u003e READ.CNT: Read transfer length in number of bytes. The length must be a multiple of 4 bytes.",
       "parentUuid": "38b40573_704e03f8",
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01cda14_f20f856c",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-12T03:10:45Z",
+      "side": 1,
+      "message": "Accordingly to https://www.keil.com/pack/doc/CMSIS/Driver/html/group__flash__interface__gr.html#ga223138342383219896ed7e255faeb99a, the CMSIS flash driver ARM_Flash_ReadData() API should support data type aligned address read. But there is not alignment requirement for \u0027cnt\u0027.\nSo the flash driver should support unaligned read, ie, it should support read 3 bytes.\n\nI noticed that the ARM_QSPI_Flash_ReadData() API in \\platform\\ext\\target\\lairdconnectivity\\common\\core\\cmsis_drivers\\Driver_QSPI.c indeed handles the count alignment while not handle the address unalignment.\n\nSo I will add the unalignment address read support in the flash_area_read() API later.",
+      "parentUuid": "b09cdb75_9efe185d",
       "revId": "01169a8574017f485e779757c3e1af5a1de11265",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
