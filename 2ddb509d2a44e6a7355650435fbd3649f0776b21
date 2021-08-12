@@ -33,6 +33,23 @@
       "message": "Staging CI succeed: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/153/",
       "revId": "2ddb509d2a44e6a7355650435fbd3649f0776b21",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2732d789_8d00c4ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-08-12T14:19:41Z",
+      "side": 1,
+      "message": "Actually one thing - I think MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER needs to be mandatory when building Mbed TLS for the crypto partition, otherwise partitions could access each other\u0027s keys and non-secure could access a secure partition\u0027s keys. So I would propose removing all the #ifdef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER in the code and replace it with a single error\n\n    #ifndef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER\n    #error MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER must be enabled\n    #endif",
+      "revId": "2ddb509d2a44e6a7355650435fbd3649f0776b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
