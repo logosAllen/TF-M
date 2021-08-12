@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeaaec92_ccea3737",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "If you don\u0027t mind, I\u0027d suggest to follow your previous style:\n(Note the space between if and \u0027(\u0027)\n\n    if (TEST_S OR\n        TEST_NS OR\n        ...\n\nIt probably looks more clear (to me).",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 126
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e20cc8_69dc1ef3",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "The section below can be referred by `Regression test configuration`_.\n\"`\" is the key left to number \"1\" on the keyboard.",
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eab66f9_18a76e18",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "configuration",
+      "range": {
+        "startLine": 143,
+        "startChar": 32,
+        "endLine": 143,
+        "endChar": 61
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3c5f0b_d6065211",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "The default values seem to be a little meaningless here.\nCan we remove it? Perhaps we can summarize that all the test configurations are disabled by defaut.",
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430a5515_44324bb4",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "Put it in another sentence.\n\"On the other hand, some test suites conflict with some configuration or test suites.\"",
+      "range": {
+        "startLine": 196,
+        "startChar": 10,
+        "endLine": 196,
+        "endChar": 61
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa878c9_7354983a",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "Test configurations and dependencies",
+      "range": {
+        "startLine": 196,
+        "startChar": 63,
+        "endLine": 196,
+        "endChar": 67
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceae0702_9dd2ad53",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "suites",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 6
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37b6db0_478b37dd",
+        "filename": "platform/ext/target/arm/mps2/an519/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "$\u003cBOOL:${TFM_TEST}\u003e ?",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 70
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aee98c9_687ca427",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "ditto. As you introduce \"TFM_TEST\", it may be used here.",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 70
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f96a794d_8650cd98",
+        "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T07:46:36Z",
+      "side": 1,
+      "message": "It is a good catch.",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
