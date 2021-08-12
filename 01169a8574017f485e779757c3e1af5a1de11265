@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bc42127_4a6bca32",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-12T03:16:07Z",
+      "side": 1,
+      "message": "Maybe I should rename the macro name.",
+      "parentUuid": "972aab6c_e3e385d5",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27fc9c76_e37dde41",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 6
@@ -183,6 +207,30 @@
       "writtenOn": "2021-08-11T08:07:01Z",
       "side": 1,
       "message": "\"len\" may fit more.",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d274f35d_ff78d972",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-12T03:16:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d70642e5_e24f12f9",
       "range": {
         "startLine": 27,
         "startChar": 21,
