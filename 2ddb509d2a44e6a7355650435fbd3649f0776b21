@@ -68,6 +68,24 @@
       "parentUuid": "2732d789_8d00c4ea",
       "revId": "2ddb509d2a44e6a7355650435fbd3649f0776b21",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac146db0_1d89fc65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-08-12T14:54:37Z",
+      "side": 1,
+      "message": "Even in isolation level 1 you need to protect against NS trying to access a secure partition\u0027s keys, so I don\u0027t think this is ever safe to disable.",
+      "parentUuid": "0b6d34d4_3191857a",
+      "revId": "2ddb509d2a44e6a7355650435fbd3649f0776b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
