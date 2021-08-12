@@ -1,0 +1,50 @@
+From 5d429894c840cbd4fc651f38631518fe1d7ee9bf Mon Sep 17 00:00:00 2001
+From: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
+Date: Mon, 22 Nov 2021 18:45:48 -0300
+Subject: [PATCH 5/5] docs: Update Image Trailer documentation according to
+ latest changes
+
+Signed-off-by: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
+---
+ docs/design.md | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/docs/design.md b/docs/design.md
+index e5e94b3..394e645 100755
+--- a/docs/design.md
++++ b/docs/design.md
+@@ -396,16 +396,28 @@ image trailer. An image trailer has the following structure:
+     |                 Encryption key 0 (16 octets) [*]              |
+     |                                                               |
+     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
++    |                    0xff padding as needed                     |
++    |  (BOOT_MAX_ALIGN minus 16 octets from Encryption key 0) [*]   |
++    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+     |                 Encryption key 1 (16 octets) [*]              |
+     |                                                               |
+     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
++    |                    0xff padding as needed                     |
++    |  (BOOT_MAX_ALIGN minus 16 octets from Encryption key 1) [*]   |
++    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+     |                      Swap size (4 octets)                     |
+     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+-    |   Swap info   |           0xff padding (7 octets)             |
++    |                    0xff padding as needed                     |
++    |        (BOOT_MAX_ALIGN minus 4 octets from Swap size)         |
++    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
++    |   Swap info   |  0xff padding (BOOT_MAX_ALIGN minus 1 octet)  |
++    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
++    |   Copy done   |  0xff padding (BOOT_MAX_ALIGN minus 1 octet)  |
+     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+-    |   Copy done   |           0xff padding (7 octets)             |
++    |   Image OK    |  0xff padding (BOOT_MAX_ALIGN minus 1 octet)  |
+     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+-    |   Image OK    |           0xff padding (7 octets)             |
++    |                    0xff padding as needed                     |
++    |         (BOOT_MAX_ALIGN minus 16 octets from MAGIC)           |
+     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+     |                       MAGIC (16 octets)                       |
+     |                                                               |
+-- 
+2.32.0.windows.2
+

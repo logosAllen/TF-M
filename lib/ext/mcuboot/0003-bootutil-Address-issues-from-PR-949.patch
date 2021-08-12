@@ -1,0 +1,237 @@
+From 990f1403aa786c7e0b4c71d4dd08c11e511f7830 Mon Sep 17 00:00:00 2001
+From: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
+Date: Mon, 22 Nov 2021 16:17:14 -0300
+Subject: [PATCH 3/5] bootutil: Address issues from PR 949
+
+Signed-off-by: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
+---
+ .../include/bootutil/bootutil_public.h        | 14 ++++++----
+ .../include/bootutil/enc_key_public.h         | 10 ++++---
+ boot/bootutil/src/bootutil_misc.c             | 15 ++++++++---
+ boot/bootutil/src/bootutil_priv.h             | 18 ++++++++-----
+ boot/bootutil/src/bootutil_public.c           | 26 ++++++++++---------
+ 5 files changed, 52 insertions(+), 31 deletions(-)
+
+diff --git a/boot/bootutil/include/bootutil/bootutil_public.h b/boot/bootutil/include/bootutil/bootutil_public.h
+index 0b65a21..50cf28f 100644
+--- a/boot/bootutil/include/bootutil/bootutil_public.h
++++ b/boot/bootutil/include/bootutil/bootutil_public.h
+@@ -47,6 +47,14 @@
+ extern "C" {
+ #endif
+ 
++#ifndef ALIGN_UP
++#define ALIGN_UP(num, align)    (((num) + ((align) - 1)) & ~((align) - 1))
++#endif
++
++#ifndef ALIGN_DOWN
++#define ALIGN_DOWN(num, align)  ((num) & ~((align) - 1))
++#endif
++
+ /** Attempt to boot the contents of the primary slot. */
+ #define BOOT_SWAP_TYPE_NONE     1
+ 
+@@ -75,14 +83,12 @@ extern "C" {
+ 
+ #ifdef MCUBOOT_BOOT_MAX_ALIGN
+ #define BOOT_MAX_ALIGN          MCUBOOT_BOOT_MAX_ALIGN
+-#define BOOT_MAGIC_ALIGN_SIZE \
+-    ((((BOOT_MAGIC_SZ - 1) / BOOT_MAX_ALIGN) + 1) * BOOT_MAX_ALIGN)
++#define BOOT_MAGIC_ALIGN_SIZE   ALIGN_UP(BOOT_MAGIC_SZ, BOOT_MAX_ALIGN)
+ #else
+ #define BOOT_MAX_ALIGN          8
+ #define BOOT_MAGIC_ALIGN_SIZE   BOOT_MAGIC_SZ
+ #endif
+ 
+-
+ #define BOOT_MAGIC_GOOD     1
+ #define BOOT_MAGIC_BAD      2
+ #define BOOT_MAGIC_UNSET    3
+@@ -97,8 +103,6 @@ extern "C" {
+ #define BOOT_FLAG_UNSET     3
+ #define BOOT_FLAG_ANY       4  /* NOTE: control only, not dependent on sector */
+ 
+-#define BOOT_MAGIC_SZ (sizeof boot_img_magic)
+-
+ #define BOOT_EFLASH      1
+ #define BOOT_EFILE       2
+ #define BOOT_EBADIMAGE   3
+diff --git a/boot/bootutil/include/bootutil/enc_key_public.h b/boot/bootutil/include/bootutil/enc_key_public.h
+index 1f992c4..6874cfb 100644
+--- a/boot/bootutil/include/bootutil/enc_key_public.h
++++ b/boot/bootutil/include/bootutil/enc_key_public.h
+@@ -32,18 +32,20 @@
+ extern "C" {
+ #endif
+ 
++#ifndef ALIGN_UP
++#define ALIGN_UP(num, align)    (((num) + ((align) - 1)) & ~((align) - 1))
++#endif
++
+ #ifdef MCUBOOT_AES_256
+ #define BOOT_ENC_KEY_SIZE       32
+ #else
+ #define BOOT_ENC_KEY_SIZE       16
+ #endif
+ 
+-#define BOOT_ENC_KEY_ALIGN_SIZE \
+-    ((((BOOT_ENC_KEY_SIZE - 1) / BOOT_MAX_ALIGN) + 1) * BOOT_MAX_ALIGN)
+-
++#define BOOT_ENC_KEY_ALIGN_SIZE ALIGN_UP(BOOT_ENC_KEY_SIZE, BOOT_MAX_ALIGN)
+ 
+ #define TLV_ENC_RSA_SZ    256
+-#define TLV_ENC_KW_SZ     BOOT_ENC_KEY_SIZE + 8
++#define TLV_ENC_KW_SZ     (BOOT_ENC_KEY_SIZE + 8)
+ #define TLV_ENC_EC256_SZ  (65 + 32 + BOOT_ENC_KEY_SIZE)
+ #define TLV_ENC_X25519_SZ (32 + 32 + BOOT_ENC_KEY_SIZE)
+ 
+diff --git a/boot/bootutil/src/bootutil_misc.c b/boot/bootutil/src/bootutil_misc.c
+index f0dfbf9..f14a7eb 100644
+--- a/boot/bootutil/src/bootutil_misc.c
++++ b/boot/bootutil/src/bootutil_misc.c
+@@ -148,6 +148,15 @@ boot_status_off(const struct flash_area *fap)
+     return flash_area_get_size(fap) - off_from_end;
+ }
+ 
++static int
++boot_magic_decode(const uint32_t *magic)
++{
++    if (memcmp(magic, boot_img_magic, BOOT_MAGIC_SZ) == 0) {
++        return BOOT_MAGIC_GOOD;
++    }
++    return BOOT_MAGIC_BAD;
++}
++
+ static inline uint32_t
+ boot_magic_off(const struct flash_area *fap)
+ {
+@@ -157,7 +166,7 @@ boot_magic_off(const struct flash_area *fap)
+ static inline uint32_t
+ boot_image_ok_off(const struct flash_area *fap)
+ {
+-    return (boot_magic_off(fap) - BOOT_MAX_ALIGN) & ~(BOOT_MAX_ALIGN - 1);
++    return ALIGN_DOWN(boot_magic_off(fap) - BOOT_MAX_ALIGN, BOOT_MAX_ALIGN);
+ }
+ 
+ static inline uint32_t
+@@ -284,7 +293,7 @@ boot_read_enc_key(int image_index, uint8_t slot, struct boot_status *bs)
+             }
+         }
+ #else
+-        rc = flash_area_read(fap, off, bs->enckey[slot], BOOT_ENC_KEY_SIZE);
++        rc = flash_area_read(fap, off, bs->enckey[slot], BOOT_ENC_KEY_ALIGN_SIZE);
+ #endif
+         flash_area_close(fap);
+     }
+@@ -332,7 +341,7 @@ boot_write_enc_key(const struct flash_area *fap, uint8_t slot,
+ #if MCUBOOT_SWAP_SAVE_ENCTLV
+     rc = flash_area_write(fap, off, bs->enctlv[slot], BOOT_ENC_TLV_ALIGN_SIZE);
+ #else
+-    rc = flash_area_write(fap, off, bs->enckey[slot], BOOT_ENC_KEY_SIZE);
++    rc = flash_area_write(fap, off, bs->enckey[slot], BOOT_ENC_KEY_ALIGN_SIZE);
+ #endif
+     if (rc != 0) {
+         return BOOT_EFLASH;
+diff --git a/boot/bootutil/src/bootutil_priv.h b/boot/bootutil/src/bootutil_priv.h
+index 7214e7d..3d6874d 100644
+--- a/boot/bootutil/src/bootutil_priv.h
++++ b/boot/bootutil/src/bootutil_priv.h
+@@ -109,24 +109,28 @@ struct boot_status {
+  *  |                 Encryption key 0 (16 octets) [*]              |
+  *  |                                                               |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+- *  |  0xff padding as needed (BOOT_MAX_ALIGN - 16 EK0 octets) [*]  |
++ *  |                    0xff padding as needed                     |
++ *  |  (BOOT_MAX_ALIGN minus 16 octets from Encryption key 0) [*]   |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+  *  |                 Encryption key 1 (16 octets) [*]              |
+  *  |                                                               |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+- *  |  0xff padding as needed (BOOT_MAX_ALIGN - 16 EK1 octets) [*]  |
++ *  |                    0xff padding as needed                     |
++ *  |  (BOOT_MAX_ALIGN minus 16 octets from Encryption key 1) [*]   |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+  *  |                      Swap size (4 octets)                     |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+- *  | 0xff padding as needed (BOOT_MAX_ALIGN - 4 Swap Size octets)  |
++ *  |                    0xff padding as needed                     |
++ *  |        (BOOT_MAX_ALIGN minus 4 octets from Swap size)         |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+- *  |   Swap info   |   0xff padding (BOOT_MAX_ALIGN - 1 octets)    |
++ *  |   Swap info   |  0xff padding (BOOT_MAX_ALIGN minus 1 octet)  |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+- *  |   Copy done   |   0xff padding (BOOT_MAX_ALIGN - 1 octets)    |
++ *  |   Copy done   |  0xff padding (BOOT_MAX_ALIGN minus 1 octet)  |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+- *  |   Image OK    |   0xff padding (BOOT_MAX_ALIGN - 1 octets)    |
++ *  |   Image OK    |  0xff padding (BOOT_MAX_ALIGN minus 1 octet)  |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+- *  |   0xff padding as needed (BOOT_MAX_ALIGN - 16 MAGIC octets)   |
++ *  |                    0xff padding as needed                     |
++ *  |         (BOOT_MAX_ALIGN minus 16 octets from MAGIC)           |
+  *  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+  *  |                       MAGIC (16 octets)                       |
+  *  |                                                               |
+diff --git a/boot/bootutil/src/bootutil_public.c b/boot/bootutil/src/bootutil_public.c
+index eb38da1..6a82e6b 100644
+--- a/boot/bootutil/src/bootutil_public.c
++++ b/boot/bootutil/src/bootutil_public.c
+@@ -146,7 +146,7 @@ boot_magic_off(const struct flash_area *fap)
+ static inline uint32_t
+ boot_image_ok_off(const struct flash_area *fap)
+ {
+-    return boot_magic_off(fap) - BOOT_MAX_ALIGN;
++    return ALIGN_DOWN(boot_magic_off(fap) - BOOT_MAX_ALIGN, BOOT_MAX_ALIGN);
+ }
+ 
+ static inline uint32_t
+@@ -319,25 +319,27 @@ boot_write_magic(const struct flash_area *fap)
+     uint32_t pad_off;
+     int rc;
+     uint8_t magic[BOOT_MAGIC_ALIGN_SIZE];
+-    uint8_t erased_val;   
++    uint8_t erased_val;
+ 
+     off = boot_magic_off(fap);
+-    /* image_trailer structure was modified with additional padding such that 
+-     * the pad+magic ends up in a flash minimum write region. The address 
+-     * returned by boot_magic_off() is the start of magic which is not the 
+-     * start of the flash write boundary and thus writes to the magic will fail. 
+-     * To account for this change, write to magic is first padded with 0xFF 
+-     * before writing to the trailer. */
++
++    /* image_trailer structure was modified with additional padding such that
++     * the pad+magic ends up in a flash minimum write region. The address
++     * returned by boot_magic_off() is the start of magic which is not the
++     * start of the flash write boundary and thus writes to the magic will fail.
++     * To account for this change, write to magic is first padded with 0xFF
++     * before writing to the trailer.
++     */
+     pad_off = off & ~(BOOT_MAX_ALIGN - 1);
+-    
++
+     erased_val = flash_area_erased_val(fap);
+ 
+     memset(&magic[0], erased_val, sizeof(magic));
+     memcpy(&magic[BOOT_MAGIC_ALIGN_SIZE - BOOT_MAGIC_SZ], boot_img_magic, BOOT_MAGIC_SZ);
+ 
+     BOOT_LOG_DBG("writing magic; fa_id=%d off=0x%lx (0x%lx)",
+-                 fap->fa_id, (unsigned long)off,
+-                 (unsigned long)(fap->fa_off + off));
++                 flash_area_get_id(fap), (unsigned long)off,
++                 (unsigned long)(flash_area_get_off(fap) + off));
+     rc = flash_area_write(fap, pad_off, &magic[0], BOOT_MAGIC_ALIGN_SIZE);
+ 
+     if (rc != 0) {
+@@ -362,7 +364,7 @@ boot_write_trailer(const struct flash_area *fap, uint32_t off,
+     int rc;
+ 
+     align = flash_area_align(fap);
+-    align = (inlen + align - 1) & ~(align - 1);
++    align = ALIGN_UP(inlen, align);
+     if (align > BOOT_MAX_ALIGN) {
+         return -1;
+     }
+-- 
+2.32.0.windows.2
+

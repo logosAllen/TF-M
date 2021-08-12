@@ -17,6 +17,7 @@ set(MCUBOOT_HW_KEY                      ON          CACHE BOOL      "Whether to 
 set(MCUBOOT_UPGRADE_STRATEGY            "OVERWRITE_ONLY" CACHE STRING "Upgrade strategy for images")
 set(BL2_HEADER_SIZE                     0x400       CACHE STRING    "Header size")
 set(BL2_TRAILER_SIZE                    0x400       CACHE STRING    "Trailer size")
+set(MCUBOOT_ALIGN_VAL                   1           CACHE STRING    "align option to build image with imgtool")
 
 # Specifying a scope of the accepted values of MCUBOOT_UPGRADE_STRATEGY for
 # platforms to choose a specific upgrade strategy for images. These certain

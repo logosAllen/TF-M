@@ -1,0 +1,86 @@
+From 8a2e135659459b989c95cf638300560dcf356b19 Mon Sep 17 00:00:00 2001
+From: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
+Date: Mon, 22 Nov 2021 18:44:11 -0300
+Subject: [PATCH 4/5] bootutil: Clean up references to image magic
+
+Signed-off-by: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
+---
+ boot/bootutil/include/bootutil/bootutil_public.h | 5 -----
+ boot/bootutil/src/bootutil_misc.c                | 5 -----
+ boot/bootutil/src/bootutil_priv.h                | 5 +++++
+ boot/bootutil/src/bootutil_public.c              | 4 +---
+ 4 files changed, 6 insertions(+), 13 deletions(-)
+
+diff --git a/boot/bootutil/include/bootutil/bootutil_public.h b/boot/bootutil/include/bootutil/bootutil_public.h
+index 50cf28f..c2c302d 100644
+--- a/boot/bootutil/include/bootutil/bootutil_public.h
++++ b/boot/bootutil/include/bootutil/bootutil_public.h
+@@ -262,11 +262,6 @@ int
+ boot_read_swap_state(const struct flash_area *fa,
+                      struct boot_swap_state *state);
+ 
+-#define BOOT_MAGIC_ARR_SZ \
+-    (sizeof boot_img_magic / sizeof boot_img_magic[0])
+-
+-extern const uint32_t boot_img_magic[4];
+-
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/boot/bootutil/src/bootutil_misc.c b/boot/bootutil/src/bootutil_misc.c
+index f14a7eb..79e7eb0 100644
+--- a/boot/bootutil/src/bootutil_misc.c
++++ b/boot/bootutil/src/bootutil_misc.c
+@@ -46,11 +46,6 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
+ /* Currently only used by imgmgr */
+ int boot_current_slot;
+ 
+-extern const uint32_t boot_img_magic[];
+-
+-#define BOOT_MAGIC_ARR_SZ \
+-    (sizeof boot_img_magic / sizeof boot_img_magic[0])
+-
+ /**
+  * @brief Determine if the data at two memory addresses is equal
+  *
+diff --git a/boot/bootutil/src/bootutil_priv.h b/boot/bootutil/src/bootutil_priv.h
+index 3d6874d..23a0f48 100644
+--- a/boot/bootutil/src/bootutil_priv.h
++++ b/boot/bootutil/src/bootutil_priv.h
+@@ -142,6 +142,11 @@ struct boot_status {
+ 
+ extern const uint32_t boot_img_magic[4];
+ 
++#define BOOT_MAGIC_ARR_SZ \
++    (sizeof(boot_img_magic) / sizeof(boot_img_magic[0]))
++
++_Static_assert(sizeof(boot_img_magic) == BOOT_MAGIC_SZ, "Invalid size for image magic");
++
+ #ifdef MCUBOOT_IMAGE_NUMBER
+ #define BOOT_IMAGE_NUMBER          MCUBOOT_IMAGE_NUMBER
+ #else
+diff --git a/boot/bootutil/src/bootutil_public.c b/boot/bootutil/src/bootutil_public.c
+index 6a82e6b..9b1cd2b 100644
+--- a/boot/bootutil/src/bootutil_public.c
++++ b/boot/bootutil/src/bootutil_public.c
+@@ -51,6 +51,7 @@
+ #endif
+ 
+ #include "bootutil/boot_public_hooks.h"
++#include "bootutil_priv.h"
+ 
+ #ifdef CONFIG_MCUBOOT
+ BOOT_LOG_MODULE_DECLARE(mcuboot);
+@@ -65,9 +66,6 @@ const uint32_t boot_img_magic[] = {
+     0x8079b62c,
+ };
+ 
+-#define BOOT_MAGIC_ARR_SZ \
+-    (sizeof boot_img_magic / sizeof boot_img_magic[0])
+-
+ struct boot_swap_table {
+     uint8_t magic_primary_slot;
+     uint8_t magic_secondary_slot;
+-- 
+2.32.0.windows.2
+
