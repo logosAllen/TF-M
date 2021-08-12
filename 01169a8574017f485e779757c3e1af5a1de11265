@@ -335,6 +335,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e62d454_b3c409de",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T06:47:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "829cf662_60389090",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 53
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c4464cb_2e5b4eb3",
@@ -354,6 +378,23 @@
         "endLine": 132,
         "endChar": 5
       },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd506fa6_e87d8e0e",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T06:47:59Z",
+      "side": 1,
+      "message": "I\u0027m wondering address overflow check shall be added.\nThe actual write length is larger than the input length.",
       "revId": "01169a8574017f485e779757c3e1af5a1de11265",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -425,6 +466,52 @@
       "side": 1,
       "message": "Accordingly to https://www.keil.com/pack/doc/CMSIS/Driver/html/group__flash__interface__gr.html#ga223138342383219896ed7e255faeb99a, the CMSIS flash driver ARM_Flash_ReadData() API should support data type aligned address read. But there is not alignment requirement for \u0027cnt\u0027.\nSo the flash driver should support unaligned read, ie, it should support read 3 bytes.\n\nI noticed that the ARM_QSPI_Flash_ReadData() API in \\platform\\ext\\target\\lairdconnectivity\\common\\core\\cmsis_drivers\\Driver_QSPI.c indeed handles the count alignment while not handle the address unalignment.\n\nSo I will add the unalignment address read support in the flash_area_read() API later.",
       "parentUuid": "b09cdb75_9efe185d",
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47869e5d_9590a3d7",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T06:47:59Z",
+      "side": 1,
+      "message": "Sorry I haven\u0027t finished going through the whole block as it is a bit complicated for me to read.\nCan I suggest to replace \u0027j\u0027 with a variable with a more specific name, such as idx_written/idx_has_written?",
+      "range": {
+        "startLine": 144,
+        "startChar": 39,
+        "endLine": 144,
+        "endChar": 40
+      },
+      "revId": "01169a8574017f485e779757c3e1af5a1de11265",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65a6fe2_b18d39cc",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-12T06:47:59Z",
+      "side": 1,
+      "message": "Probably it shall explain j \u003c len case instead.",
+      "range": {
+        "startLine": 172,
+        "startChar": 29,
+        "endLine": 173,
+        "endChar": 72
+      },
       "revId": "01169a8574017f485e779757c3e1af5a1de11265",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
