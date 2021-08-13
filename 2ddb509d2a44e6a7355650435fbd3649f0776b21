@@ -122,6 +122,24 @@
       "parentUuid": "c491236a_7418724e",
       "revId": "2ddb509d2a44e6a7355650435fbd3649f0776b21",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887efe22_9e25be41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-08-13T09:29:29Z",
+      "side": 1,
+      "message": "It was the tfm_crypto_check_handle_owner() that checked this before",
+      "parentUuid": "063dd4c2_7c162d81",
+      "revId": "2ddb509d2a44e6a7355650435fbd3649f0776b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
