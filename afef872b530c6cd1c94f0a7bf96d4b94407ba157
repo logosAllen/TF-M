@@ -24,6 +24,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69f234c_8fe6108a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-08-13T04:42:56Z",
+      "side": 1,
+      "message": "Please refine the comments reviewers gave.",
+      "revId": "afef872b530c6cd1c94f0a7bf96d4b94407ba157",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "227e21bc_5da8bd47",
@@ -37,6 +54,30 @@
       "writtenOn": "2021-08-12T10:16:38Z",
       "side": 1,
       "message": "Why not just base",
+      "range": {
+        "startLine": 174,
+        "startChar": 17,
+        "endLine": 174,
+        "endChar": 23
+      },
+      "revId": "afef872b530c6cd1c94f0a7bf96d4b94407ba157",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97983383_7d14cb94",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-08-13T04:42:56Z",
+      "side": 1,
+      "message": "it is just natural style thing, at the beginning this variable is re-used, it can be base/end or ref_addr/ref_flags depends on different types, hence the variable is a/b, or x/y thing. Now it is explict that it is a memory start and end, so it is okay to renmae it as base/end. But looks: start/limit has the same length which looks more aligned?",
+      "parentUuid": "227e21bc_5da8bd47",
       "range": {
         "startLine": 174,
         "startChar": 17,
