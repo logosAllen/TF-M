@@ -80,6 +80,30 @@
       },
       "revId": "3c36220c83d03a28545fba9d9b865ec9c40d90aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c74ffe6_f613f6d3",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-13T08:55:37Z",
+      "side": 1,
+      "message": "Oh, actually it is unnecessary to duplicate the check.\ncrypto_key.c is always built and the check is always active. The key module control flag just controls the key APIs.\n\nBut anyway, it may be better to collect all the key set/get in crypto_key.c later.",
+      "parentUuid": "7d6f3456_8ce1d815",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "3c36220c83d03a28545fba9d9b865ec9c40d90aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
