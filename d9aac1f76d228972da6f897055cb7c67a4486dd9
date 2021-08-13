@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64f3c4f3_dfba1d34",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-13T14:42:35Z",
+      "side": 1,
+      "message": "I was just wondering if they shall be declared as \"static\" :)",
+      "parentUuid": "3e4c8df5_e2c89d6a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "d9aac1f76d228972da6f897055cb7c67a4486dd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e17e8073_0ee92ebd",
         "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I remember that was the conclusion when I first set this up, but as I was looking into it now I realized the TF-M regression tests aren\u0027t compiling in this branch. I\u0027m not sure this is related, but either way I\u0027ll investigate further and get back when everything is compiling.",
       "parentUuid": "e17e8073_0ee92ebd",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 19
+      },
+      "revId": "d9aac1f76d228972da6f897055cb7c67a4486dd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837a0dbe_f26d4f30",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-13T14:42:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af1f47fb_38cb2280",
       "range": {
         "startLine": 152,
         "startChar": 5,
@@ -196,6 +244,24 @@
       "side": 1,
       "message": "Correct 😊",
       "parentUuid": "5eefea39_2865feda",
+      "revId": "d9aac1f76d228972da6f897055cb7c67a4486dd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3dc2449_c96876ac",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-13T14:42:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "788aaa6b_12b00d73",
       "revId": "d9aac1f76d228972da6f897055cb7c67a4486dd9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
