@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984b836a_4d0974ce",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-13T07:38:41Z",
+      "side": 1,
+      "message": "Please correct me if I missed any background (sorry I didn\u0027t attend the last tech forum).\nIs it reasonable to implement the OTP functionalities as a PSA RoT Partition?\n\nImo, TF-M usually (or typically) runs on the platforms in \"Secured\" lifecycle. It can be a bit confusing to maintain an OTP step in TF-M main init routine.\nIt can be more flexible to develop and easier to maintain an OTP secure partition.\nOf course it becomes a bit inconvenient to start OTP then. A factory provisioning agent is required in NS or S side to trigger and control the OTP sequence.",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
