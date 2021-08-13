@@ -16,6 +16,23 @@
       "message": "Staging CI passed: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/157/",
       "revId": "3c36220c83d03a28545fba9d9b865ec9c40d90aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9e380d_5ac1b588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-13T08:40:45Z",
+      "side": 1,
+      "message": "PSA Arch crypto test case 218 can pass with this fix: https://github.com/ARM-software/psa-arch-tests/pull/279",
+      "revId": "3c36220c83d03a28545fba9d9b865ec9c40d90aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
