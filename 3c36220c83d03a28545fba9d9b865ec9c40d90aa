@@ -33,6 +33,29 @@
       "message": "PSA Arch crypto test case 218 can pass with this fix: https://github.com/ARM-software/psa-arch-tests/pull/279",
       "revId": "3c36220c83d03a28545fba9d9b865ec9c40d90aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f95b2da_cbc0a8da",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-08-13T08:50:36Z",
+      "side": 1,
+      "message": "Hi David, Do we need here same check as in crypto_key.c?\n#ifndef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER\n#error \"MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER must be selected in Mbed TLS config file\"\n#endif",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "3c36220c83d03a28545fba9d9b865ec9c40d90aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
