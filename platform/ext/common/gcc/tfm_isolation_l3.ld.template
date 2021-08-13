@@ -410,6 +410,22 @@ SECTIONS
 
     {% endif %}
 {% endfor %}
+
+    /* Position tag */
+    . = ALIGN(32);
+    Image$$PT_TFM_NS_AGENT_PRIVATE_DATA_START$$Base = .;
+
+    .ER_TFM_NS_AGENT_RWZI : ALIGN(32)
+    {
+        *tfm_*partition_ns_agent.*:*(.data*)
+        *tfm_*partition_ns_agent.*:*(.bss*)
+        . = ALIGN(32);
+    } > RAM AT> FLASH
+
+    /* Position tag */
+    . = ALIGN(32);
+    Image$$PT_TFM_NS_AGENT_PRIVATE_DATA_END$$Base = .;
+
     /**** APPLICATION RoT DATA end here */
 
     /* Position tag */

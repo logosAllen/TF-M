@@ -224,6 +224,18 @@ LR_CODE S_CODE_START {
     {% endif %}
 {% endfor %}
 
+    PT_TFM_NS_AGENT_PRIVATE_DATA_START +0 ALIGN 32 {
+        /* Position tag */
+    }
+
+    ER_TFM_NS_AGENT_RWZI +0 ALIGN 32 {
+        *tfm_*partition_ns_agent.* (+RW +ZI)
+    }
+
+    PT_TFM_NS_AGENT_PRIVATE_DATA_END +0 ALIGN 32 {
+        /* Position tag */
+    }
+
     PT_SRAM_WATERMARK +0 EMPTY 0x0 {
         /* Position tag */
     }
