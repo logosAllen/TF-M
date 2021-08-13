@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f45c1f42_d15a1edf",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "They are removed to test repo check config as:\n\ntfm_invalid_config(TEST_FRAMEWORK_S  AND TEST_PSA_API)\ntfm_invalid_config(TEST_FRAMEWORK_NS AND TEST_PSA_API)\n\nI can use tfm_invalid_config(TFM_TEST and TEST_PSA_API) here and remove the check above.",
+      "parentUuid": "73e2aecd_50bd7b69",
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eeaaec92_ccea3737",
         "filename": "config/set_config.cmake",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2021-08-12T07:46:36Z",
       "side": 1,
       "message": "If you don\u0027t mind, I\u0027d suggest to follow your previous style:\n(Note the space between if and \u0027(\u0027)\n\n    if (TEST_S OR\n        TEST_NS OR\n        ...\n\nIt probably looks more clear (to me).",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 126
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60764237_e9cb48ab",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eeaaec92_ccea3737",
       "range": {
         "startLine": 54,
         "startChar": 10,
@@ -75,6 +117,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18f3f12_d8e84a63",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90e20cc8_69dc1ef3",
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eab66f9_18a76e18",
@@ -98,6 +158,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5d724c_0d9133a2",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8eab66f9_18a76e18",
+      "range": {
+        "startLine": 143,
+        "startChar": 32,
+        "endLine": 143,
+        "endChar": 61
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c3c5f0b_d6065211",
@@ -111,6 +195,24 @@
       "writtenOn": "2021-08-12T07:46:36Z",
       "side": 1,
       "message": "The default values seem to be a little meaningless here.\nCan we remove it? Perhaps we can summarize that all the test configurations are disabled by defaut.",
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6816f5d_bf75054d",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c3c5f0b_d6065211",
       "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -184,6 +286,78 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbd0581_98dd0096",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "430a5515_44324bb4",
+      "range": {
+        "startLine": 196,
+        "startChar": 10,
+        "endLine": 196,
+        "endChar": 61
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd724cf0_afbb4f19",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0fa878c9_7354983a",
+      "range": {
+        "startLine": 196,
+        "startChar": 63,
+        "endLine": 196,
+        "endChar": 67
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44174db_5097d130",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ceae0702_9dd2ad53",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 6
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b37b6db0_478b37dd",
@@ -197,6 +371,30 @@
       "writtenOn": "2021-08-12T07:46:36Z",
       "side": 1,
       "message": "$\u003cBOOL:${TFM_TEST}\u003e ?",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 70
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df58329_13745aea",
+        "filename": "platform/ext/target/arm/mps2/an519/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b37b6db0_478b37dd",
       "range": {
         "startLine": 97,
         "startChar": 15,
@@ -230,6 +428,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac9219e_527181fb",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2aee98c9_687ca427",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 70
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f96a794d_8650cd98",
@@ -243,6 +465,30 @@
       "writtenOn": "2021-08-12T07:46:36Z",
       "side": 1,
       "message": "It is a good catch.",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "2524949c87dca19bb5ad3419c0251c1f9e1a1f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e1509c_351e47c1",
+        "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-13T01:00:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f96a794d_8650cd98",
       "range": {
         "startLine": 11,
         "startChar": 33,
