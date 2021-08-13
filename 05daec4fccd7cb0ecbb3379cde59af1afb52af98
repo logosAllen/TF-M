@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10cee025_d29dafc4",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-08-13T06:16:48Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "0a9dc14e_fab57307",
+      "range": {
+        "startLine": 316,
+        "startChar": 19,
+        "endLine": 316,
+        "endChar": 45
+      },
+      "revId": "05daec4fccd7cb0ecbb3379cde59af1afb52af98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc88d639_f22fa31f",
         "filename": "secure_fw/spm/include/lists.h",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-12T10:11:49Z",
       "side": 1,
       "message": "Where is p_prev defined?",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 15
+      },
+      "revId": "05daec4fccd7cb0ecbb3379cde59af1afb52af98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b5485d_4dcbaf0c",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-08-13T06:16:48Z",
+      "side": 1,
+      "message": "p_prev is defined in function using this macro, per Ken\u0027s comment, put \"if\" statement inside the macro.",
+      "parentUuid": "fc88d639_f22fa31f",
       "range": {
         "startLine": 80,
         "startChar": 8,
