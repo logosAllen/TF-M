@@ -46,6 +46,30 @@
       },
       "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6efca2_202810f7",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-13T09:09:34Z",
+      "side": 1,
+      "message": "There\u0027s potentially an option where we disable the image signature validation while not in SE LCS, and then we can move this logic into a secure partition.\n\nThis would be quite neat actually, but it\u0027d require a patch to mcuboot, because currently that does the image validation / version checking and the signature check at the same time. We still want to do things like a hash check, for integrity\u0027s sake, and want to boot a valid image, but don\u0027t want the signature validation. What are your thoughts on that one?",
+      "parentUuid": "1d4961f7_d6362558",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
