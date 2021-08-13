@@ -104,6 +104,30 @@
       },
       "revId": "3c36220c83d03a28545fba9d9b865ec9c40d90aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e429b398_2400b54a",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-08-13T09:00:51Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "4c74ffe6_f613f6d3",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "3c36220c83d03a28545fba9d9b865ec9c40d90aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
