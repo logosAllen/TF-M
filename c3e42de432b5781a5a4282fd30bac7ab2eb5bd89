@@ -18,6 +18,46 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "299d80b9_3a91677b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-08-13T05:14:24Z",
+      "side": 1,
+      "message": "Please check if HAL document need to be updated, please update it, in this patch. Do not need to create another patch.",
+      "revId": "c3e42de432b5781a5a4282fd30bac7ab2eb5bd89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f387cf47_89615356",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-08-13T05:14:24Z",
+      "side": 1,
+      "message": "Here is a bit design rationale:\n\nWe should not update partition\u0027s internal member in a HAL callee, as SPM and HAL are two conceptual modules (but inside SPM, we can see calle update SPM data structures anywhere, as they actually all private functions).\n\nYou got several choices, if we need to return the error code:\n\n- Put a error container pointer as parameter.\n- Create a MACRO:\n  #define PARTITION_BIND(part, handle) part-\u003emmio_handle \u003d handle.\n  This could hint the reader explictly that a bind is required.\n- Using a getlasterror mechanism, but this needs much modification.",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 79
+      },
+      "revId": "c3e42de432b5781a5a4282fd30bac7ab2eb5bd89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4c7e680_c08d49e4",
