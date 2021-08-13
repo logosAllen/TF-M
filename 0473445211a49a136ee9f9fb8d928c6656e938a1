@@ -274,6 +274,24 @@
       "message": "How about library model? Seems no NV seed in library.\nHave you test your patch in library model? From my experience, NV Seed is must to have if your platform has no hardware accelerator from mbedtl-3.0.0",
       "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3397d14a_45957030",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-13T10:32:29Z",
+      "side": 1,
+      "message": "Yep. Under library model the seed will still be provisioned into OTP, but instead of it then being put into ITS by `tfm_plat_crypto_provision_entropy_seed`, the nv seed code will just return the dummy seed every time. This is the same as how it works in 1.4, there\u0027s no real change there.",
+      "parentUuid": "bf4c117d_2e04b6ad",
+      "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
