@@ -257,6 +257,23 @@
       },
       "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4c117d_2e04b6ad",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-08-13T09:40:28Z",
+      "side": 1,
+      "message": "How about library model? Seems no NV seed in library.\nHave you test your patch in library model? From my experience, NV Seed is must to have if your platform has no hardware accelerator from mbedtl-3.0.0",
+      "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
