@@ -70,6 +70,30 @@
       },
       "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e525225_f61f20ef",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-13T09:31:06Z",
+      "side": 1,
+      "message": "This does potentially cause issues if we can\u0027t boot into TF-M due to hardware constraints - i.e. if a platform has OTP memory, which needs to be provisioned before the external flash is attached to the device. In that case we wouldn\u0027t be able to boot TF-M to get into the provisioning partition. This doesn\u0027t happen if we leave the provisioning as part of the earliest bootloader, since we\u0027d then be able to run it in whatever the primary boot vector is pointing at (probably real ROM in this scenario)",
+      "parentUuid": "2e6efca2_202810f7",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
