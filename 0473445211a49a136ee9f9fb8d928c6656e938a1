@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "260265e1_e136a366",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-13T08:40:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f27a2990_b4364e14",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ec70edd8_de685e56",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2021-08-13T02:49:38Z",
       "side": 1,
       "message": "Hi Raef,\nCould you explain the relationship between CRYPTO_HW_ACCELERTOR, PLATFORM_DUMMY_NV_SEED and CRYPTO_NV_SEED and usage for them?\nHow about library model? which nv seed should use if no hardware accelerator?",
+      "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cf1d5f_66403dc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-13T08:40:14Z",
+      "side": 1,
+      "message": "So it works exactly as it does currently in 1.4, I\u0027ve just changed the configuration a bit. (and load the seed from OTP if it doesn\u0027t exist in ITS)\n\nWe need to have an entropy source, so this needs to either be provided by a TRNG or a NV seed. Currently we assume the CRYPTO_HW_ACCELERATOR provides a TRNG, which might need to be split in future. for the nv seed case, CRYPTO_NV_SEED as a variable controls whether mbedtls will use an NV seed for entropy, while PLATFORM_DEFAULT_NV_SEED controls whether we will compile the default implementation.\n\nThe main change here is that a platform could set `CRYPTO_NV_SEED \u003d ON` and `CRYPTO_DEFAULT_NV_SEED \u003d OFF`, which would then allow it to provide it\u0027s own implementation of NV seeds in it\u0027s platform layer.",
+      "parentUuid": "ec70edd8_de685e56",
       "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2f6a628_4828065b",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-13T08:40:14Z",
+      "side": 1,
+      "message": "See the main comment for my reply on what the variables are used for. This check is saying that it\u0027s invalid to not have an entropy source at all (either needs an NV seed or a HW accelerator)\n\nFor the library mode incompatibility, currently this is isn\u0027t configurable - if you use the default implementation of NV seed in IPC, it\u0027ll be a functional one, and if you compile library mode it\u0027ll be the dummy RAM one. This is made clear with a runtime warning that it\u0027s using the dummy implementation.\n\nWe _could_ add another config option to allow the user to select the dummy seed, but we\u0027d then need a bunch of if(library) set dummy nv seed, and this actually isn\u0027t supported that well in the cmake config system.",
+      "parentUuid": "92de9534_9f30e6d6",
+      "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b334bea_ceec91b9",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_extra_nv_seed.h",
         "patchSetId": 3
@@ -71,6 +131,30 @@
       "writtenOn": "2021-08-13T02:49:38Z",
       "side": 1,
       "message": "model",
+      "range": {
+        "startLine": 8,
+        "startChar": 68,
+        "endLine": 8,
+        "endChar": 72
+      },
+      "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5b345c_90509d01",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_extra_nv_seed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-13T08:40:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b334bea_ceec91b9",
       "range": {
         "startLine": 8,
         "startChar": 68,
@@ -104,6 +188,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e420d27e_b527e97e",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_extra_nv_seed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-13T08:40:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf9a3add_72567957",
+      "range": {
+        "startLine": 10,
+        "startChar": 66,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4facdc6a_f8ec0168",
@@ -117,6 +225,30 @@
       "writtenOn": "2021-08-13T02:49:38Z",
       "side": 1,
       "message": "MBEDTLS_TEST_NULL_ENTROPY already removed from mbedtls-3.0.0.\nSo no need to check it",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "0473445211a49a136ee9f9fb8d928c6656e938a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e60c011_359134bc",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_extra_nv_seed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-13T08:40:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4facdc6a_f8ec0168",
       "range": {
         "startLine": 21,
         "startChar": 0,
