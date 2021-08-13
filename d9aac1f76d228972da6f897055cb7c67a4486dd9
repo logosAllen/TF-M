@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0432cda_45fd4c3f",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-08-13T15:10:07Z",
+      "side": 1,
+      "message": "Oh, right 😄 No, they\u0027re called from the psa-arch-tests code 👍\n\n(Either way I like the header file declaration better :) )",
+      "parentUuid": "64f3c4f3_dfba1d34",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "d9aac1f76d228972da6f897055cb7c67a4486dd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e17e8073_0ee92ebd",
         "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
         "patchSetId": 2
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "af1f47fb_38cb2280",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 19
+      },
+      "revId": "d9aac1f76d228972da6f897055cb7c67a4486dd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51772d2c_4eeb097a",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-08-13T15:10:07Z",
+      "side": 1,
+      "message": "Did some more digging, and for sure the timer is only used for PSA Arch dev-apis tests. Seems the compilation errors started appearing when I set plat_test.c to \u0027PUBLIC\u0027 for the platform_s cmake target. I couldn\u0027t figure out why plat_test.c has to be public, but I found a better way to only include the timer when it\u0027s needed (instead of excluding it when it breaks compilation)",
+      "parentUuid": "837a0dbe_f26d4f30",
       "range": {
         "startLine": 152,
         "startChar": 5,
