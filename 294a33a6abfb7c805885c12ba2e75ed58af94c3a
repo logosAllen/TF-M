@@ -16,6 +16,23 @@
       "message": "Verified by staging with test repo dependency patch\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/156/console",
       "revId": "294a33a6abfb7c805885c12ba2e75ed58af94c3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc762b3_443e8fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-08-14T02:49:06Z",
+      "side": 1,
+      "message": "After all comments addressed in other patches, involve the commit change in this patch, and then we get them merged in one group.",
+      "revId": "294a33a6abfb7c805885c12ba2e75ed58af94c3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
