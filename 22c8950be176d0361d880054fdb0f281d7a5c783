@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e71bd9d_965f4c73",
+        "filename": "interface/src/tfm_ps_ipc_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-08-14T02:42:08Z",
+      "side": 1,
+      "message": "Looks like this one is for IPC only, and the tfm_ps_secure_api.c contains impl for both library and IPC. Is there any part in these two files can be re-used?",
+      "revId": "22c8950be176d0361d880054fdb0f281d7a5c783",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
