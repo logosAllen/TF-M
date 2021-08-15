@@ -58,12 +58,24 @@ target_sources(platform_s
         Device/Source/system_core_init.c
         Native_Driver/uart_pl011_drv.c
         Native_Driver/mhu_v2_x.c
-        Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c
-        Native_Driver/spi_n25q256a_flash_lib.c
         spm_hal.c
         tfm_hal_isolation.c
         $<$<BOOL:TFM_PARTITION_PLATFORM>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
+
+if (PLATFORM_IS_FVP)
+target_sources(platform_s
+    PRIVATE
+        Native_Driver/spi_strataflashj3_flash_lib.c
+        Native_Driver/cfi_drv.c
+)
+else()
+target_sources(platform_s
+    PRIVATE
+        Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c
+        Native_Driver/spi_n25q256a_flash_lib.c
+)
+endif()
 
 target_link_libraries(platform_s
     PUBLIC
@@ -86,13 +98,25 @@ target_sources(platform_bl2
         Device/Source/device_definition.c
         Device/Source/system_core_init.c
         Native_Driver/uart_pl011_drv.c
-        Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c
-        Native_Driver/spi_n25q256a_flash_lib.c
         fip_parser/fip_parser.c
         bl2_boot_hal.c
         bl2_security_cnt.c
         tfm_rotpk.c
 )
+
+if (PLATFORM_IS_FVP)
+target_sources(platform_bl2
+    PRIVATE
+        Native_Driver/spi_strataflashj3_flash_lib.c
+        Native_Driver/cfi_drv.c
+)
+else()
+target_sources(platform_bl2
+    PRIVATE
+        Native_Driver/xilinx_pg153_axi_qspi_controller_drv.c
+        Native_Driver/spi_n25q256a_flash_lib.c
+)
+endif()
 
 target_compile_definitions(platform_bl2
     PRIVATE
