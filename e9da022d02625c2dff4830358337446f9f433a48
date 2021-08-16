@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09427217_8987af08",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-16T03:34:46Z",
+      "side": 1,
+      "message": "Is it reasonable to check if (len_padding_size), to skip this step if len_padding_size \u003d\u003d 0?",
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9aeafe4_6407568b",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-16T03:34:46Z",
+      "side": 1,
+      "message": "len_padding_size \u003c FLASH_PROGRAM_UNIT.\nSo is it necessary to check i?\n\nProbably a single memcpy is enough:\nmemcpy(add_padding + i, len_padding, len_padding_size);",
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0886812_c5707967",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-16T03:34:46Z",
+      "side": 1,
+      "message": "Some execution steps seem to be a bit overlapping.\nCan it be re-org as the following 4 steps? The major difference combines line222 ~ lin233 with line270~line296\n\nif (add_padding_size) {\n   /* Only take care of add_padding_size.\n    * Don\u0027t handle len_padding_size, even if src_written_idx \u003d\u003d len\n    */\n   ...\n}\n\nif (src_written_idx \u003c len) {\n   /* Deal with the data starting from PROGRAM_UNIT alignment to last_unit_start_off */\n   ....\n}\n\nif (len_padding_size) {\n   /* Deal with the remaining data + len_padding_size.\n    * It doesn\u0027t matter (add_padding_size + len) \u003c PROGRAM_UNIT, or not\n    */\n   ...\n}\n\n/* Finally program all the data together */",
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90840628_912da7eb",
+        "filename": "platform/ext/target/arm/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-16T03:34:46Z",
+      "side": 1,
+      "message": "Can it be more specific? A platform may consist of different types of flash. For example ITS and PS may have different program unit.\nSo it can be necessary to specify the use case of this macro and therefore the target flash program unit can be decided.\n\nCan it be renamed as:\nTFM_HAL_IMAGE_UPDATE_PROGRAM_UNIT?",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
