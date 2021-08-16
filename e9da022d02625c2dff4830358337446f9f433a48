@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9cd1adb_e1ec85de",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-16T06:56:11Z",
+      "side": 1,
+      "message": "I believe it can be optimized.\n\n- You can directly read the **ENTIRE** Flash program unit area into **first_blk_buf**.\n- Write src data into first_blk_buf, to **override** the data starting from offset add_padding_size. The length \u003d min(PROGRAM_UNIT - add_paddings_size, len).\n- Then directly program the *first_blk_buf* into flash. You don\u0027t have to worry about len_padding_size as it reads the entire flash area.\n\n- If (PROGRAM_UNIT - add_padding_size \u003c len)\n    - Program the following program unit area.\n    - if (len_padding_size)\n        - Copy the **ENTIRE** last flash program unit.\n        - Override the beginning of the area\n        - Program back.\n\nWith the changes above\n- All copies can be completed by memcpy. It is unnecessary to copy single byte or maintain index.\n- You don\u0027t have to complete unaligned read operation.",
+      "parentUuid": "f268c4bb_01270210",
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90840628_912da7eb",
         "filename": "platform/ext/target/arm/mps2/an519/partition/flash_layout.h",
         "patchSetId": 10
