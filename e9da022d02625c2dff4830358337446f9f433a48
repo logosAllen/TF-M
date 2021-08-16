@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05663762_8efee6c7",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-16T05:46:19Z",
+      "side": 1,
+      "message": "In the for loop, it len_padding_size \u003d\u003d0, then the for loop will not enter at all as it checks k \u003c len_padding_size",
+      "parentUuid": "09427217_8987af08",
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9aeafe4_6407568b",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 10
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b33274d7_4d75aa2c",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-16T05:46:19Z",
+      "side": 1,
+      "message": "Yes, len_padding_size should always \u003c FLASH_PROGRAM_UNIT. I added the check of i just to ensure the avoiding overflow.",
+      "parentUuid": "c9aeafe4_6407568b",
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0886812_c5707967",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 10
@@ -48,6 +84,24 @@
       "writtenOn": "2021-08-16T03:34:46Z",
       "side": 1,
       "message": "Some execution steps seem to be a bit overlapping.\nCan it be re-org as the following 4 steps? The major difference combines line222 ~ lin233 with line270~line296\n\nif (add_padding_size) {\n   /* Only take care of add_padding_size.\n    * Don\u0027t handle len_padding_size, even if src_written_idx \u003d\u003d len\n    */\n   ...\n}\n\nif (src_written_idx \u003c len) {\n   /* Deal with the data starting from PROGRAM_UNIT alignment to last_unit_start_off */\n   ....\n}\n\nif (len_padding_size) {\n   /* Deal with the remaining data + len_padding_size.\n    * It doesn\u0027t matter (add_padding_size + len) \u003c PROGRAM_UNIT, or not\n    */\n   ...\n}\n\n/* Finally program all the data together */",
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f268c4bb_01270210",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-16T05:46:19Z",
+      "side": 1,
+      "message": "If (adding_padding_len) src_written_idx\u003d\u003dlen has to be handled firstly as in this case, there is only one program unit to write. The total write length is PRORAM_UNIT in this case.",
+      "parentUuid": "b0886812_c5707967",
       "revId": "e9da022d02625c2dff4830358337446f9f433a48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
