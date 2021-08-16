@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ef9bbb_c150b098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "Lots of nitpickings and suggest to use \"Secure Partition\" with capital initials as it\u0027s an terminology defined by FF-M.",
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e003f233_e4d9fe05",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "Suggestion:\nThe relative path to \u003cbuild_dir\u003e/generated to hold the generated files for the Secure Partition. By default, [where are the files?]. \u003cMay add some explanitions why this ourput_dir is needed?\u003e",
+      "range": {
+        "startLine": 289,
+        "startChar": 28,
+        "endLine": 292,
+        "endChar": 17
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f367046_5fed6376",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "Suggest to move this sentence to after the first one.\n\"F-M supports building out-of-tree secure partitions whose source code folders are maintained outside TF-M repo\"",
+      "range": {
+        "startLine": 442,
+        "startChar": 53,
+        "endLine": 443,
+        "endChar": 33
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e248c9c6_c5d134f7",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "How about:\n\"is a list of out-of-tree Secure Partition manifest lists which absolute paths.\"",
+      "range": {
+        "startLine": 445,
+        "startChar": 36,
+        "endLine": 446,
+        "endChar": 54
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d87d03_65defa7f",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "Could be better:\n\"to separate manifest lists\" - appending \"paths\" might imply these are “paths only\" but expections are \"path\" with file name as well.",
+      "range": {
+        "startLine": 447,
+        "startChar": 23,
+        "endLine": 447,
+        "endChar": 63
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b01d00_6431294a",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "\"is a list of absoluate paths of the out-of-tree Secure Partition source codes\"?",
+      "range": {
+        "startLine": 448,
+        "startChar": 32,
+        "endLine": 449,
+        "endChar": 52
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee75f8df_913187f4",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "should be surrounded by ````",
+      "range": {
+        "startLine": 450,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 16
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a197b626_293cd3c8",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "should?",
+      "range": {
+        "startLine": 466,
+        "startChar": 51,
+        "endLine": 466,
+        "endChar": 55
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93db5dbd_e2b1d221",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "\"\u003cAbsolute path to Secure Partition folder\u003e/manifest_list.yaml\" is more clear.",
+      "range": {
+        "startLine": 471,
+        "startChar": 34,
+        "endLine": 471,
+        "endChar": 71
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8917a36f_b65dadfc",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 472,
+        "startChar": 45,
+        "endLine": 472,
+        "endChar": 47
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95cdc7ec_5bca634d",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "Is it \"add_subdirectory\"?\nWorth to put how to include - very simply description is enough.",
+      "range": {
+        "startLine": 492,
+        "startChar": 44,
+        "endLine": 492,
+        "endChar": 53
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969cdada_67eb59cd",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "should?",
+      "range": {
+        "startLine": 495,
+        "startChar": 13,
+        "endLine": 495,
+        "endChar": 17
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e26ec21_50f0bf0d",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 499,
+        "startChar": 34,
+        "endLine": 499,
+        "endChar": 75
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d5c85e_ac6f20a9",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-16T03:43:35Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 520,
+        "startChar": 34,
+        "endLine": 520,
+        "endChar": 67
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
