@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4617655_f152722e",
+        "filename": "platform/include/tfm_plat_otp.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000468
+      },
+      "writtenOn": "2021-08-16T07:50:24Z",
+      "side": 1,
+      "message": "Each bit of OTP can be changed from 1 to 0,but cannot be changed from 0 to 1",
+      "range": {
+        "startLine": 52,
+        "startChar": 67,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "ff5dd8e8da2ce95cf446c56cef576292d5dcb3b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
