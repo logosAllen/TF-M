@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a104de6d_8f4fd787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-16T05:58:37Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "299d80b9_3a91677b",
+      "revId": "c3e42de432b5781a5a4282fd30bac7ab2eb5bd89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f387cf47_89615356",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-08-13T05:14:24Z",
       "side": 1,
       "message": "Here is a bit design rationale:\n\nWe should not update partition\u0027s internal member in a HAL callee, as SPM and HAL are two conceptual modules (but inside SPM, we can see calle update SPM data structures anywhere, as they actually all private functions).\n\nYou got several choices, if we need to return the error code:\n\n- Put a error container pointer as parameter.\n- Create a MACRO:\n  #define PARTITION_BIND(part, handle) part-\u003emmio_handle \u003d handle.\n  This could hint the reader explictly that a bind is required.\n- Using a getlasterror mechanism, but this needs much modification.",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 79
+      },
+      "revId": "c3e42de432b5781a5a4282fd30bac7ab2eb5bd89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84a79dc_6887eacb",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-16T05:58:37Z",
+      "side": 1,
+      "message": "\u003e Create a MACRO\n\u003e #define PARTITION_BIND(part, handle) part-\u003emmio_handle \u003d handle.\nUse the macro inside HAL or in the SPM?",
+      "parentUuid": "f387cf47_89615356",
       "range": {
         "startLine": 338,
         "startChar": 4,
