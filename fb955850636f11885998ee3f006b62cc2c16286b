@@ -142,6 +142,30 @@
       },
       "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf95c01_2d0c7ce2",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-16T09:48:20Z",
+      "side": 1,
+      "message": "Sorry several more comments:\n\n\u003e We also don\u0027t have a mechanism in cmake for including secure partition code in BL2\n\n- I mean that you can implement the actual OTP functions in a dedicated file. BL2, IPC model, library model just call OTP functions from this file.\n  IPC model and library model actually add interfaces to communicate with NS and secure partition. So perhaps the actual OTP functionalities can be separated from IPC model and library model interface. BL2 can only include the OTP functions file without IPC/library model interface.\n\n\u003e things like the crypto partition init and ITS init all use keys from OTP, and they wouldn\u0027t be able to make those calls during the init phase\n\n- What\u0027s dependency between OTP and Crypto? Crypto depends on OTP or OTP requires Crypto?\n\n- According to the patch, the OTP is put in the main init phase so I guess Crypto and ITS requires OTP, right?\n  It does be difficult to maintain such a dependency between partitions: OTP is not always enabled and Crypto/ITS doesn\u0027t directly call OTP service.\n  I asked SPM developers and it seems to be only possible to let OTP partition init run before others by setting OTP partitions priority higher than others.\n\n  So can OTP init be split from OTP runtime functions? OTP init can be executed in platform (HW) init.\n\n\u003e For the standalone image, you\u0027d effectively create another output .bin file, with it\u0027s own scatter/startup, that only called into the provisioning code\n\n- It is a stupid question: which features are OTP functionalities expected to provide?\n  Are those OTP functionalities only used in factory provisioning, or also available for runtime secure services?",
+      "parentUuid": "c30c9469_5c6df0b7",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
