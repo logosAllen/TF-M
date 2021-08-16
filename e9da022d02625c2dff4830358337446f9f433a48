@@ -127,6 +127,30 @@
       },
       "revId": "e9da022d02625c2dff4830358337446f9f433a48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b9e60a_55ea1838",
+        "filename": "platform/ext/target/arm/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-16T05:50:39Z",
+      "side": 1,
+      "message": "It is also used by MCUboot besides FWU and also the flash driver uses the name \"FLASH_DEV_NAME\". So how about TFM_HAL_MCUBOOT_FWU_PROGRAM_UNIT?",
+      "parentUuid": "90840628_912da7eb",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
