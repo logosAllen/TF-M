@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a24970c7_f7d17d20",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-16T14:21:39Z",
+      "side": 1,
+      "message": "Not sure what you mean here. SHA1 and SHA256 are supported in CC, it is just a matter of whether or not we decide to enable them. In TF-M it is true that SHA1 is not enabled, therefore I need those macros for the tests to pass. Should we then enable in CC only what TF-M authorizes?",
+      "parentUuid": "cb1d4e36_3ac58020",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8db82123_784f3dbe",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
         "patchSetId": 5
@@ -54,6 +78,24 @@
       "writtenOn": "2021-08-11T10:21:07Z",
       "side": 1,
       "message": "I think that we only use the 32 since we don\u0027t support sha512. Probably it is better to remove all the references of the MBEDTLS_MD* as well.",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc992e9_388fc89a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-16T14:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8db82123_784f3dbe",
       "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -71,6 +113,24 @@
       "writtenOn": "2021-08-11T10:21:07Z",
       "side": 1,
       "message": "Since CryptoCell does not support many of these please remove them.",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c158d93e_9b546127",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-16T14:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c071feb8_e8f944bc",
       "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -94,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "299b9dea_3ea4b787",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-16T14:21:39Z",
+      "side": 1,
+      "message": "What is the problem with the indentation? switch and case keywords should be aligned according to tf-m coding standards",
+      "parentUuid": "b7d0e88d_46908f1c",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7af941ab_dba3bf26",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
         "patchSetId": 5
@@ -111,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb997ae6_654d2523",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-16T14:21:39Z",
+      "side": 1,
+      "message": "Is this kind of conversion used elsewhere? As far as I\u0027m concerned I\u0027m only using it here. If it is used in other APIs then yes it would be a good idea to have some kind of utils file with this kind of definitions, but we probably need to ask the rest of the team to see if it is necessary.",
+      "parentUuid": "7af941ab_dba3bf26",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa0b4fda_86a177c3",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
         "patchSetId": 5
@@ -122,6 +218,24 @@
       "writtenOn": "2021-08-11T10:21:07Z",
       "side": 1,
       "message": "Why do we need this check? Since this should be the first call in the driver the operation can be assigned to memory that is not zeroized, right?",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54ac9cd_0daaab81",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-16T14:21:39Z",
+      "side": 1,
+      "message": "Technically yes but the operation should always be initialized with zeros, and the context should be zeroized as well when the operation finishes of if it is aborted. If it is not the case then something went wrong and we probably don\u0027t want to continue anyway. Plus I don\u0027t think we want to be reusing contexts that might potentially hold sensitive information from a previous operation, so I think it is safer to do this check, unless we are guaranteed that the core will do it for us, but I\u0027m not sure we have a straight answer to that at the moment.",
+      "parentUuid": "aa0b4fda_86a177c3",
       "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
