@@ -466,6 +466,24 @@
       "parentUuid": "5020f5b4_357e9d8f",
       "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb297a0_d372bd21",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-17T15:23:04Z",
+      "side": 1,
+      "message": "Great, since this is the way to initialize it then of course what you did makes sense. Thank you for the clarification!",
+      "parentUuid": "5662a078_8d1a033a",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
