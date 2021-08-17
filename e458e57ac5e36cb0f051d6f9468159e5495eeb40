@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1410b2_234a7929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-17T20:20:01Z",
+      "side": 1,
+      "message": "Is this still needed in platform/ext/accelerator/cc312/CMakeLists.txt :\n\n#Include platform specific defs (registers etc)\ntarget_include_directories(crypto_service_cc312\n    BEFORE\n    PUBLIC\n    ${CC312_PATH}/shared/hw/include/${TFM_PLATFORM}",
+      "revId": "e458e57ac5e36cb0f051d6f9468159e5495eeb40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
