@@ -22,6 +22,30 @@
       },
       "revId": "fc22dc252abbe470757f7c1e4bb5ff9b88ca7534",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07325a8d_50fa6ab0",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-08-17T13:00:57Z",
+      "side": 1,
+      "message": "The type must be set on the first invocation of CMake, hence the reason for the comment above, where you see that set(TFM_MBED_CRYPTO_CONFIG_TYPE \u003cval\u003e) or -DTFM_MBED_CRYPTO_CONFIG_TYPE\u003d\u003cval\u003e  is described.\n\nThe string provided after CACHE STRING \u003cdocstring\u003e is the string that will be presented to a user re-configuring the build system using cmake-gui.\nSuch as user will be presented with: Type of the *_MBEDCRYPTO_CONFIG_PATH variables, used internally\nThe used internally simply means here that the user should not modify this cache setting.\n\nSee also: https://cmake.org/cmake/help/latest/command/set.html\n\n\u003e The \u003cdocstring\u003e must be specified as a line of text providing a quick summary of the option for presentation \u003e to cmake-gui(1) users.",
+      "parentUuid": "28d58540_9aa6d4a7",
+      "range": {
+        "startLine": 190,
+        "startChar": 114,
+        "endLine": 190,
+        "endChar": 124
+      },
+      "revId": "fc22dc252abbe470757f7c1e4bb5ff9b88ca7534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
