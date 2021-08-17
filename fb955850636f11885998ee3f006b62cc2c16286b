@@ -166,6 +166,30 @@
       },
       "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a95cc70_340424fe",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-17T12:57:26Z",
+      "side": 1,
+      "message": "\u003e It is a stupid question: which features are OTP functionalities expected to provide?\n\nthe OTP hal provides read/write access to the OTP.\n\nIf you check the rest of this patchset, you\u0027ll see that the platform layer has been swapped over from copying dummy keys, to loading keys using the OTP HAL. I think every partition relies on at least on OTP read call via the platform layer.\n\nThis is used by some secure partitions to access data, for example the ITS partition uses the OTP HAL to read the HUK, so it can then derive a key from it. This is the reason why the OTP read/write functionality can\u0027t be put into a secure partition, because we need to be able to do OTP reads during the secure partition init phase.\n\nThe provisioning code uses the OTP HAL to write into the OTP the keys that are required, as well as to read the lifecycle state to determine what provisioning is required. This also can\u0027t be moved into a secure partition, since the writing of the HUK needs to happen before the ITS partition tries to retrieve it to derive the ITS key.\n\n\u003e OTP is not always enabled\n\nIf we did somehow resolve the issues with init, we\u0027d have to have the OTP partition be always enabled, since every other partition would have a dependency on it (With the exception of the crypto partition if the board has a TRNG).\n\nSo I don\u0027t think adding this functionality to a secure partition is reasonable at this point. The downside of the current method is that application-rot partitions can\u0027t access the OTP, which may be an issue in the future, and would be solved by moving the functionality into a secure partition.",
+      "parentUuid": "fcf95c01_2d0c7ce2",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
