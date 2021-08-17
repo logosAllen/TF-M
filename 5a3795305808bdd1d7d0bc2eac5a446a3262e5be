@@ -161,6 +161,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfad5075_6abe1ded",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-17T12:16:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4cb1381b_14b67ea1",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8db82123_784f3dbe",
@@ -284,6 +308,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27c5ba3_7acc6205",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-17T12:16:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c7cd20_94ce3da9",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7af941ab_dba3bf26",
@@ -339,6 +381,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f677e012_cb2290a0",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-17T12:16:35Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t see those definitions, in this case you\u0027re right, I\u0027ll use them, thanks!",
+      "parentUuid": "1fccb7fc_97f9fe8d",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa0b4fda_86a177c3",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
         "patchSetId": 5
@@ -386,6 +446,24 @@
       "side": 1,
       "message": "Correct me if I am wrong but what you are describing are assumptions about what the memory should look like. Which can make sense in the middle of an operation but how do they work in start of it? Assuming that operation is a user provided pointer let\u0027s say that a user allocates this variable to the heap and then passes that to mac_setup. This check here can actually make the mac_setup to fail right? Since the content of it can be anything technically.",
       "parentUuid": "e54ac9cd_0daaab81",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5662a078_8d1a033a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-17T12:16:35Z",
+      "side": 1,
+      "message": "I am indeed assuming that the operation will be created and initialized using either PSA_MAC_OPERATION_INIT or set to zero with a memset (which is basically the same), sorry if this was unclear. This is what the software version of the crypto operations require, and I think that is something we should also have. That way we can make sure that we are using a fresh context and not reusing a stale one for example.",
+      "parentUuid": "5020f5b4_357e9d8f",
       "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
