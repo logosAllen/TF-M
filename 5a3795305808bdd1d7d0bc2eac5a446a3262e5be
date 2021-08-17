@@ -268,6 +268,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3c7cd20_94ce3da9",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-17T10:57:26Z",
+      "side": 1,
+      "message": "Oups, didn\u0027t know that. Thanks for sharing!",
+      "parentUuid": "299b9dea_3ea4b787",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7af941ab_dba3bf26",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
         "patchSetId": 5
@@ -303,6 +321,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fccb7fc_97f9fe8d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-17T10:57:26Z",
+      "side": 1,
+      "message": "These definitions exist already in the crypto_sizes.h header file here: \n\nhttps://github.com/ARMmbed/mbedtls/blob/development_2.x/include/psa/crypto_sizes.h\n\nSo for consistency I would propose to use them as much as possible.",
+      "parentUuid": "fb997ae6_654d2523",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa0b4fda_86a177c3",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
         "patchSetId": 5
@@ -332,6 +368,24 @@
       "side": 1,
       "message": "Technically yes but the operation should always be initialized with zeros, and the context should be zeroized as well when the operation finishes of if it is aborted. If it is not the case then something went wrong and we probably don\u0027t want to continue anyway. Plus I don\u0027t think we want to be reusing contexts that might potentially hold sensitive information from a previous operation, so I think it is safer to do this check, unless we are guaranteed that the core will do it for us, but I\u0027m not sure we have a straight answer to that at the moment.",
       "parentUuid": "aa0b4fda_86a177c3",
+      "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5020f5b4_357e9d8f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-17T10:57:26Z",
+      "side": 1,
+      "message": "Correct me if I am wrong but what you are describing are assumptions about what the memory should look like. Which can make sense in the middle of an operation but how do they work in start of it? Assuming that operation is a user provided pointer let\u0027s say that a user allocates this variable to the heap and then passes that to mac_setup. This check here can actually make the mac_setup to fail right? Since the content of it can be anything technically.",
+      "parentUuid": "e54ac9cd_0daaab81",
       "revId": "5a3795305808bdd1d7d0bc2eac5a446a3262e5be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
