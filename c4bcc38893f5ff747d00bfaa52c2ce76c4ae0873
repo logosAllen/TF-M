@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31d1e00_46835861",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e003f233_e4d9fe05",
+      "range": {
+        "startLine": 289,
+        "startChar": 28,
+        "endLine": 292,
+        "endChar": 17
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f367046_5fed6376",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-16T03:43:35Z",
       "side": 1,
       "message": "Suggest to move this sentence to after the first one.\n\"F-M supports building out-of-tree secure partitions whose source code folders are maintained outside TF-M repo\"",
+      "range": {
+        "startLine": 442,
+        "startChar": 53,
+        "endLine": 443,
+        "endChar": 33
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6c29bd_2747f0e7",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f367046_5fed6376",
       "range": {
         "startLine": 442,
         "startChar": 53,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26dfa70c_0dfc6045",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e248c9c6_c5d134f7",
+      "range": {
+        "startLine": 445,
+        "startChar": 36,
+        "endLine": 446,
+        "endChar": 54
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81d87d03_65defa7f",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-16T03:43:35Z",
       "side": 1,
       "message": "Could be better:\n\"to separate manifest lists\" - appending \"paths\" might imply these are “paths only\" but expections are \"path\" with file name as well.",
+      "range": {
+        "startLine": 447,
+        "startChar": 23,
+        "endLine": 447,
+        "endChar": 63
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9a9529_cb14509b",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81d87d03_65defa7f",
       "range": {
         "startLine": 447,
         "startChar": 23,
@@ -181,6 +277,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e3aafc1_4c53ea21",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "should \u003d can",
+      "parentUuid": "a197b626_293cd3c8",
+      "range": {
+        "startLine": 466,
+        "startChar": 51,
+        "endLine": 466,
+        "endChar": 55
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93db5dbd_e2b1d221",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 3
@@ -192,6 +312,30 @@
       "writtenOn": "2021-08-16T03:43:35Z",
       "side": 1,
       "message": "\"\u003cAbsolute path to Secure Partition folder\u003e/manifest_list.yaml\" is more clear.",
+      "range": {
+        "startLine": 471,
+        "startChar": 34,
+        "endLine": 471,
+        "endChar": 71
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c08e4ac_7f025e98",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93db5dbd_e2b1d221",
       "range": {
         "startLine": 471,
         "startChar": 34,
@@ -225,6 +369,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d439ab_24b627e4",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8917a36f_b65dadfc",
+      "range": {
+        "startLine": 472,
+        "startChar": 45,
+        "endLine": 472,
+        "endChar": 47
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95cdc7ec_5bca634d",
@@ -238,6 +406,30 @@
       "writtenOn": "2021-08-16T03:43:35Z",
       "side": 1,
       "message": "Is it \"add_subdirectory\"?\nWorth to put how to include - very simply description is enough.",
+      "range": {
+        "startLine": 492,
+        "startChar": 44,
+        "endLine": 492,
+        "endChar": 53
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd555f3f_b2f4b55d",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95cdc7ec_5bca634d",
       "range": {
         "startLine": 492,
         "startChar": 44,
@@ -271,6 +463,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60662285_7e705afd",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "969cdada_67eb59cd",
+      "range": {
+        "startLine": 495,
+        "startChar": 13,
+        "endLine": 495,
+        "endChar": 17
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e26ec21_50f0bf0d",
@@ -294,6 +510,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11bad07_06a4738c",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e26ec21_50f0bf0d",
+      "range": {
+        "startLine": 499,
+        "startChar": 34,
+        "endLine": 499,
+        "endChar": 75
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d5c85e_ac6f20a9",
@@ -307,6 +547,30 @@
       "writtenOn": "2021-08-16T03:43:35Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 520,
+        "startChar": 34,
+        "endLine": 520,
+        "endChar": 67
+      },
+      "revId": "c4bcc38893f5ff747d00bfaa52c2ce76c4ae0873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221cd85c_13c1c775",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-18T14:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95d5c85e_ac6f20a9",
       "range": {
         "startLine": 520,
         "startChar": 34,
