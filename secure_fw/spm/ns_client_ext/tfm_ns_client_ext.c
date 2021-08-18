@@ -1,0 +1,126 @@
+/*
+ * Copyright (c) 2021, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+#include "tfm_arch.h"
+#include "tfm_nspm.h"
+#include "tfm_ns_client_ext.h"
+#include "tfm_ns_ctx.h"
+
+#define MAKE_NS_CLIENT_TOKEN(tid, gid, idx)             \
+                            (((tid & 0xff)              \
+                             | ((gid & 0xff) << 8)      \
+                             | ((idx & 0xff) << 16))    \
+                             & 0x00ffffff)
+#define NS_CLIENT_TOKEN_TO_CTX_IDX(token)   (((token) >> 16) & 0xff)
+
+__tfm_nspm_secure_gateway_attributes__
+uint32_t ns_client_acquire_ctx(uint8_t group_id, uint8_t thread_id)
+{
+    uint8_t ns_ctx_idx;
+
+    if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
+        /* This veneer should only be called by NS RTOS in handler mode */
+        return TFM_NS_CLIENT_ERR_INVALID_ACCESS;
+    }
+
+    /* Try to allocate the non-secure context */
+    if (!acquire_ns_ctx(group_id, &ns_ctx_idx)) {
+        return TFM_NS_CLIENT_INVALID_TOKEN;
+    }
+
+    /* Return the token */
+    return MAKE_NS_CLIENT_TOKEN(thread_id, group_id, ns_ctx_idx);
+}
+
+__tfm_nspm_secure_gateway_attributes__
+uint32_t ns_client_release_ctx(uint32_t token)
+{
+    /* Free the context slot assiged */
+    uint8_t ctx_idx;
+    uint8_t gid;
+    uint8_t tid;
+
+    if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
+        /* This veneer should only be called by NS RTOS in handler mode */
+        return TFM_NS_CLIENT_ERR_INVALID_ACCESS;
+    }
+
+    if (token == TFM_NS_CLIENT_INVALID_TOKEN) {
+        return TFM_NS_CLIENT_ERR_INVALID_TOKEN;
+    } else {
+        /* Extract the context index, group ID and thread ID from the token */
+        ctx_idx = NS_CLIENT_TOKEN_TO_CTX_IDX(token);
+        gid = NS_CLIENT_TOKEN_TO_GID(token);
+        tid = NS_CLIENT_TOKEN_TO_TID(token);
+    }
+
+    if (!release_ns_ctx(gid, tid, ctx_idx)) {
+        return TFM_NS_CLIENT_ERR_INVALID_TOKEN;
+    } else {
+        return TFM_NS_CLIENT_ERR_SUCCESS;
+    }
+}
+
+__tfm_nspm_secure_gateway_attributes__
+uint32_t ns_client_load_ctx(uint32_t token, int32_t nsid)
+{
+    uint8_t ctx_idx;
+    uint8_t gid;
+    uint8_t tid;
+
+    if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
+        /* This veneer should only be called by NS RTOS in handler mode */
+        return TFM_NS_CLIENT_ERR_INVALID_ACCESS;
+    }
+
+    /* Check if NSID is valid */
+    if (nsid >= 0) {
+        return TFM_NS_CLIENT_ERR_INVALID_NSID;
+    }
+
+    if (token == TFM_NS_CLIENT_INVALID_TOKEN) {
+        return TFM_NS_CLIENT_ERR_INVALID_TOKEN;
+    } else {
+        /* Extract the context index, group ID and thread ID from the token */
+        ctx_idx = NS_CLIENT_TOKEN_TO_CTX_IDX(token);
+        gid = NS_CLIENT_TOKEN_TO_GID(token);
+        tid = NS_CLIENT_TOKEN_TO_TID(token);
+    }
+
+    if (!load_ns_ctx(gid, tid, nsid, ctx_idx)) {
+        return TFM_NS_CLIENT_ERR_INVALID_TOKEN;
+    } else {
+        return TFM_NS_CLIENT_ERR_SUCCESS;
+    }
+}
+
+__tfm_nspm_secure_gateway_attributes__
+uint32_t ns_client_save_ctx(uint32_t token)
+{
+    uint8_t ctx_idx;
+    uint8_t gid;
+    uint8_t tid;
+
+    if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
+        /* This veneer should only be called by NS RTOS in handler mode */
+        return TFM_NS_CLIENT_ERR_INVALID_ACCESS;
+    }
+
+    if (token == TFM_NS_CLIENT_INVALID_TOKEN) {
+        return TFM_NS_CLIENT_ERR_INVALID_TOKEN;
+    } else {
+        /* Extract the context index, group ID and thread ID from the token */
+        ctx_idx = NS_CLIENT_TOKEN_TO_CTX_IDX(token);
+        gid = NS_CLIENT_TOKEN_TO_GID(token);
+        tid = NS_CLIENT_TOKEN_TO_TID(token);
+    }
+
+    if (!save_ns_ctx(gid, tid, ctx_idx)) {
+        return TFM_NS_CLIENT_ERR_INVALID_TOKEN;
+    } else {
+        return TFM_NS_CLIENT_ERR_SUCCESS;
+    }
+}
