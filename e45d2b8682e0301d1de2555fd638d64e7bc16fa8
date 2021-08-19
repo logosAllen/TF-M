@@ -211,6 +211,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc24fc3_f059e4c4",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-08-19T10:12:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59806feb_e768d904",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a31a1ff2_575ad469",
@@ -260,6 +278,24 @@
       "side": 1,
       "message": "My understanding is that the json file is part of the PSA specification so I expected that the macros generated from it would be PSA macros. But the macros from the json file should be static, as far as I understand, not configurable. I thought that the json file will just list what the driver can do. Afterwards the psa configuration file will enable/disable functionality based on the user preferences. Did you get another verdict from the spec?",
       "parentUuid": "b410d840_f766f536",
+      "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642ee24c_be0abf6f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-08-19T10:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba044af_753cd6c8",
       "revId": "e45d2b8682e0301d1de2555fd638d64e7bc16fa8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
