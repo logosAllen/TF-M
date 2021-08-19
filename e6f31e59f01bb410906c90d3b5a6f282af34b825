@@ -46,6 +46,30 @@
       },
       "revId": "e6f31e59f01bb410906c90d3b5a6f282af34b825",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "105767eb_4f2bfe0e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-19T08:32:18Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "4879b3f6_dc005b16",
+      "range": {
+        "startLine": 740,
+        "startChar": 0,
+        "endLine": 742,
+        "endChar": 9
+      },
+      "revId": "e6f31e59f01bb410906c90d3b5a6f282af34b825",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
