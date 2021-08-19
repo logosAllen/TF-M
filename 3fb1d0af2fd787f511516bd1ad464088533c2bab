@@ -16,6 +16,24 @@
       "message": "It can actually be declared as a static function in the next file.",
       "revId": "3fb1d0af2fd787f511516bd1ad464088533c2bab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2b8dd2_c7663f80",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-19T05:46:34Z",
+      "side": 1,
+      "message": "So the idea here is the psa_api.* contain only the PSA APIs logics.\nImplementation specific codes are put here.",
+      "parentUuid": "41aee079_91720823",
+      "revId": "3fb1d0af2fd787f511516bd1ad464088533c2bab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
