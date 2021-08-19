@@ -97,7 +97,7 @@ psa_status_t cc3xx_internal_ecdsa_verify(const psa_key_attributes_t *attributes,
         return err;
     }
 
-    psa_hash_mode_to_cc_hash_mode(alg, do_hashing, &hash_mode);
+    cc3xx_psa_hash_mode_to_cc_hash_mode(alg, do_hashing, &hash_mode);
 
     cc_err = CC_EcdsaVerify(&pVerifyUserContext, &pUserPublKey, hash_mode,
                             (uint8_t *)signature, signature_length,
@@ -174,7 +174,7 @@ psa_status_t cc3xx_internal_ecdsa_sign(
         goto cleanup;
     }
 
-    psa_hash_mode_to_cc_hash_mode(alg, do_hashing, &hash_mode);
+    cc3xx_psa_hash_mode_to_cc_hash_mode(alg, do_hashing, &hash_mode);
 
     if (PSA_ALG_ECDSA_IS_DETERMINISTIC(alg)) {
         /* When deterministic ECDSA is used we don't support
@@ -260,7 +260,7 @@ psa_status_t cc3xx_internal_rsa_verify(const psa_key_attributes_t *attributes,
         goto cleanup;
     }
 
-    psa_hash_mode_to_cc_hash_mode(alg, do_hashing, &hash_mode);
+    cc3xx_psa_hash_mode_to_cc_hash_mode(alg, do_hashing, &hash_mode);
 
     if (PSA_ALG_IS_RSA_PKCS1V15_SIGN(alg)) {
         cc_err = CC_RsaPkcs1V15Verify(pPubUserContext, pUserPubKey, hash_mode,
@@ -319,7 +319,7 @@ psa_status_t cc3xx_internal_rsa_sign(const psa_key_attributes_t *attributes,
         goto cleanup;
     }
 
-    psa_hash_mode_to_cc_hash_mode(alg, do_hashing, &hash_mode);
+    cc3xx_psa_hash_mode_to_cc_hash_mode(alg, do_hashing, &hash_mode);
 
     err = cc3xx_ctr_drbg_get_ctx(&rnd_ctx);
     if (err != PSA_SUCCESS) {
