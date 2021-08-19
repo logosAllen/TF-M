@@ -271,6 +271,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b729c643_3d9cbce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-19T12:28:45Z",
+      "side": 1,
+      "message": "It\u0027s in the next patch (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10587/4) since that adds the actual OTP implementation. Parameter is OTP_NV_COUNTERS_RAM_EMULATION",
+      "parentUuid": "d256663d_5a3a40b9",
+      "revId": "155f6de38b6391d57d878cb025aa92f74b3f6a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec6f69f_f309f5b0",
         "filename": "platform/ext/common/template/nv_counters.c",
         "patchSetId": 1
