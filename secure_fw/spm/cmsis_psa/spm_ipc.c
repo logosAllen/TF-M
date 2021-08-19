@@ -35,6 +35,7 @@
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
 #include "load/irq_defs.h"
+#include "tfm_nspm.h"
 
 /* Partition and service runtime data list head/runtime data table */
 static struct partition_head_t partitions_listhead;
@@ -771,6 +772,11 @@ uint32_t tfm_spm_init(void)
         if (p_ldinf->pid == TFM_SP_NON_SECURE_ID) {
             p_ns_entry_thread = pth;
             pth->param = (void *)tfm_spm_hal_get_ns_entry_point();
+
+            /* Init the nonsecure context. */
+#ifndef TFM_MULTI_CORE_TOPOLOGY
+            tfm_nspm_ctx_init();
+#endif
         }
 
         /* Kick off */
