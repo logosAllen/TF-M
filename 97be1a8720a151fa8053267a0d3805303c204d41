@@ -51,6 +51,24 @@
       "message": "Do you mind if you merge the ECB/CTR/CBC/OFB function with the mode as a parameter to reduce the code? That\u0027s the only difference that I can see (apart from an error message).",
       "revId": "97be1a8720a151fa8053267a0d3805303c204d41",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1f8faf_2fcacbfb",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_aes.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-08-19T11:42:37Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "02115699_178cc0b4",
+      "revId": "97be1a8720a151fa8053267a0d3805303c204d41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
