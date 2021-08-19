@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8879f2bd_aea2d66b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-08-19T14:17:46Z",
+      "side": 1,
+      "message": "Nit: Probably its better to return PSA_SUCCESS here",
+      "revId": "9b516d1595a76596795d7397b9a845f0e8fa7dc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
