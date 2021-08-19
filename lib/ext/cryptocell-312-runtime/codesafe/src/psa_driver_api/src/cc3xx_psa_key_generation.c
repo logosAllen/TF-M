@@ -3,7 +3,7 @@
 #include "cc3xx_internal_rsa_util.h"
 #include "cc3xx_internal_asn1_util.h"
 #include "cc3xx_psa_key_generation.h"
-#include "entropy_poll.h"
+#include "mbedtls/entropy_poll.h"
 #include "psa/crypto.h"
 
 #include "mbedtls_cc_ec_mont_edw_error.h"

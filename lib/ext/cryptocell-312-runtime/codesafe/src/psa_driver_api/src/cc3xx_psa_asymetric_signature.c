@@ -8,7 +8,7 @@
 
 #include "mbedtls/asn1write.h"
 #include "mbedtls/ecdsa.h"
-#include "entropy_poll.h"
+#include "mbedtls/entropy_poll.h"
 
 #include "cc_ecc_internal.h"
 
@@ -72,9 +72,8 @@ static int super_random(void *p_rng, unsigned char *output, size_t output_size)
     return 0;
 }
 
-static void psa_hash_mode_to_cc_hash_mode(psa_algorithm_t alg,
-                                          bool performHashing,
-                                          void *hash_mode)
+void psa_hash_mode_to_cc_hash_mode(psa_algorithm_t alg, bool performHashing,
+                                   void *hash_mode)
 {
 
   psa_algorithm_t hash_alg = PSA_ALG_SIGN_GET_HASH(alg);

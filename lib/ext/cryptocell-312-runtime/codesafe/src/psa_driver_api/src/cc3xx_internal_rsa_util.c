@@ -650,7 +650,7 @@ psa_status_t cc3xx_rsa_cc_error_to_psa_error(CCError_t cc_error)
     case CC_RSA_PUB_KEY_VALIDATION_TAG_ERROR:
     case CC_RSA_USER_CONTEXT_VALIDATION_TAG_ERROR:
     case CC_RSA_WRONG_PRIVATE_KEY_TYPE:
-    case CC_RSA_INVALID_INPUT_POINTER:
+    // case CC_RSA_INVALID_INPUT_POINTER_ERROR: // Where does this come from?
     case CC_RSA_INVALID_MESSAGE_VAL:
     case CC_RSA_INVALID_MESSAGE_DATA_SIZE_IN_SSL_CASE:
     case CC_RSA_ERROR_IN_DECRYPTED_BLOCK_PARSING:
