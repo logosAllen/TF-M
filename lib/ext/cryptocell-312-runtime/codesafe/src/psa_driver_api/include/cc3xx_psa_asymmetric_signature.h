@@ -9,6 +9,7 @@
 #define CC3XX_PSA_ASYMMETRIC_SIGNATURE_H
 
 #include "psa/crypto.h"
+#include <stdbool.h>
 
 psa_status_t cc3xx_sign_message(const psa_key_attributes_t *attributes,
                                 const uint8_t *key, size_t key_length,

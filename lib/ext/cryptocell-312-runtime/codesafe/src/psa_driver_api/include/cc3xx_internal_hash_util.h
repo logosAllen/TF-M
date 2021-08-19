@@ -10,7 +10,7 @@
 
 #include "psa/crypto.h"
 
-void psa_hash_mode_to_cc_hash_mode(psa_algorithm_t alg,
+void cc3xx_psa_hash_mode_to_cc_hash_mode(psa_algorithm_t alg,
                                    bool performHashing,
                                    void *hash_mode);
 
