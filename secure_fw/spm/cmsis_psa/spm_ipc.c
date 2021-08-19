@@ -11,8 +11,7 @@
 #include "fih.h"
 #include "psa/client.h"
 #include "psa/service.h"
-#include "tfm_thread.h"
-#include "tfm_wait.h"
+#include "thread.h"
 #include "internal_errors.h"
 #include "tfm_spm_hal.h"
 #include "tfm_api.h"
@@ -34,12 +33,13 @@
 #include "load/service_defs.h"
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
-#include "load/interrupt_defs.h"
 
 /* Partition and service runtime data list head/runtime data table */
 static struct partition_head_t partitions_listhead;
 static struct service_head_t services_listhead;
 struct service_t *stateless_services_ref_tbl[STATIC_HANDLE_NUM_LIMIT];
+
+struct thread_t *pth_curr;
 
 /* Pools */
 TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
@@ -48,11 +48,6 @@ TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
 /* The veneer section names come from the scatter file */
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
-
-void spm_interrupt_handler(struct partition_load_info_t *p_ldinf,
-                           psa_signal_t signal,
-                           uint32_t irq_line,
-                           psa_flih_func flih_func);
 
 #include "tfm_secure_irq_handlers_ipc.inc"
 
@@ -317,12 +312,7 @@ struct partition_t *tfm_spm_get_partition_by_id(int32_t partition_id)
 
 struct partition_t *tfm_spm_get_running_partition(void)
 {
-    struct tfm_core_thread_t *pth = tfm_core_thrd_get_curr();
-    struct partition_t *partition;
-
-    partition = TO_CONTAINER(pth, struct partition_t, sp_thread);
-
-    return partition;
+    return TO_CONTAINER(pth_curr, struct partition_t, thrd);
 }
 
 int32_t tfm_spm_check_client_version(struct service_t *service,
@@ -397,7 +387,7 @@ struct tfm_msg_body_t *tfm_spm_get_msg_from_handle(psa_handle_t msg_handle)
     struct tfm_msg_body_t *p_msg;
     int32_t partition_id;
     struct tfm_conn_handle_t *p_conn_handle =
-                                     tfm_spm_to_handle_instance(msg_handle);
+                                    tfm_spm_to_handle_instance(msg_handle);
 
     if (is_valid_chunk_data_in_pool(
         conn_handle_pool, (uint8_t *)p_conn_handle) != 1) {
@@ -453,7 +443,7 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
     /* Clear message buffer before using it */
     spm_memset(msg, 0, sizeof(struct tfm_msg_body_t));
 
-    tfm_event_init(&msg->ack_evnt);
+    THRD_SYNC_INIT(&msg->ack_evnt);
     msg->magic = TFM_MSG_MAGIC;
     msg->service = service;
     msg->caller_outvec = caller_outvec;
@@ -509,8 +499,8 @@ void tfm_spm_send_event(struct service_t *service,
     partition->signals_asserted |= signal;
 
     if (partition->signals_waiting & signal) {
-        tfm_event_wake(
-                    &partition->event,
+        thrd_wake_up(
+                    &partition->waitobj,
                     (partition->signals_asserted & partition->signals_waiting));
         partition->signals_waiting &= ~signal;
     }
@@ -520,7 +510,7 @@ void tfm_spm_send_event(struct service_t *service,
      * thread.
      */
     if (!is_tfm_rpc_msg(msg)) {
-        tfm_event_wait(&msg->ack_evnt);
+        thrd_wait_on(&msg->ack_evnt, pth_curr);
     }
 }
 
@@ -638,14 +628,9 @@ int32_t tfm_spm_get_client_id(bool ns_caller)
 
 uint32_t tfm_spm_init(void)
 {
-    struct partition_t *partition;
-    struct tfm_core_thread_t *pth, *p_ns_entry_thread = NULL;
+    struct partition_t *partition, *ns_partition;
     const struct partition_load_info_t *p_ldinf;
-    void *p_boundaries = NULL;
-
-#ifdef TFM_FIH_PROFILE_ON
-    fih_int fih_rc = FIH_FAILURE;
-#endif
+    void *p_param, *p_boundaries = NULL;
 
     tfm_pool_init(conn_handle_pool,
                   POOL_BUFFER_SIZE(conn_handle_pool),
@@ -690,57 +675,46 @@ uint32_t tfm_spm_init(void)
         partition->p_boundaries = p_boundaries;
         partition->signals_allowed |= PSA_DOORBELL;
 
-        tfm_event_init(&partition->event);
+        THRD_SYNC_INIT(&partition->waitobj);
         BI_LIST_INIT_NODE(&partition->msg_list);
 
-        pth = &partition->sp_thread;
+        THRD_INIT(&partition->thrd, &partition->thrd_data,
+                  TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_ldinf->flags)));
 
-        /* Extendable partition load info is right after p_ldinf. */
-        tfm_core_thrd_init(
-                    pth,
-                    POSITION_TO_ENTRY(p_ldinf->entry, tfm_core_thrd_entry_t),
-                    NULL,
-                    LOAD_ALLOCED_STACK_ADDR(p_ldinf) + p_ldinf->stack_size,
-                    LOAD_ALLOCED_STACK_ADDR(p_ldinf));
-
-        pth->prior = TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_ldinf->flags));
-
+        p_param = NULL;
         if (p_ldinf->pid == TFM_SP_NON_SECURE_ID) {
-            p_ns_entry_thread = pth;
-            pth->param = (void *)tfm_spm_hal_get_ns_entry_point();
+            ns_partition = partition;
+            p_param = (void *)tfm_spm_hal_get_ns_entry_point();
         }
 
-        /* Kick off */
-        if (tfm_core_thrd_start(pth) != THRD_SUCCESS) {
-            tfm_core_panic();
-        }
+        thrd_start(&partition->thrd,
+                   POSITION_TO_ENTRY(p_ldinf->entry, thrd_fn_t), p_param,
+                   LOAD_ALLOCED_STACK_ADDR(p_ldinf),
+                   LOAD_ALLOCED_STACK_ADDR(p_ldinf) + p_ldinf->stack_size);
     }
 
-    /*
-     * All threads initialized, start the scheduler.
-     *
-     * NOTE:
-     * It is worthy to give the thread object to scheduler if the background
-     * context belongs to one of the threads. Here the background thread is the
-     * initialization thread who calls SPM SVC, which re-uses the non-secure
-     * entry thread's stack. After SPM initialization is done, this stack is
-     * cleaned up and the background context is never going to return. Tell
-     * the scheduler that the current thread is non-secure entry thread.
-     */
-    tfm_core_thrd_start_scheduler(p_ns_entry_thread);
-
-    return p_ns_entry_thread->arch_ctx.lr;
+    return thrd_start_scheduler(&pth_curr);
 }
 
-void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
-{
-    struct partition_t *p_part_curr, *p_part_next;
-    struct tfm_core_thread_t *pth_next = tfm_core_thrd_get_next();
-    struct tfm_core_thread_t *pth_curr = tfm_core_thrd_get_curr();
+union composite_return_t {
+    struct {
+        uint32_t  val1;
+        uint32_t  val2;
+    }double32regs;
+    uint64_t val64;
+};
 
-    if (pth_next != NULL && pth_curr != pth_next) {
-        p_part_curr = TO_CONTAINER(pth_curr, struct partition_t, sp_thread);
-        p_part_next = TO_CONTAINER(pth_next, struct partition_t, sp_thread);
+uint64_t do_schedule(void)
+{
+    union composite_return_t retvals;
+
+    struct partition_t *p_part_curr, *p_part_next;
+    struct thread_t *pth_next = thrd_next();
+
+    p_part_curr = TO_CONTAINER(pth_curr, struct partition_t, thrd);
+    p_part_next = TO_CONTAINER(pth_next, struct partition_t, thrd);
+
+    if (pth_next != NULL && p_part_curr != p_part_next) {
 
         /*
          * If required, let the platform update boundary based on its
@@ -753,7 +727,6 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
                 tfm_core_panic();
             }
         }
-        tfm_core_thrd_switch_context(p_actx, pth_curr, pth_next);
     }
 
     /*
@@ -761,6 +734,13 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
      * Empty operation on single Armv8-M platform.
      */
     tfm_rpc_client_call_handler();
+
+    retvals.double32regs.val1 = (uint32_t)pth_curr->p_thrd_data;
+    retvals.double32regs.val2 = (uint32_t)pth_next->p_thrd_data;
+
+    pth_curr = pth_next;
+
+    return retvals.val64;
 }
 
 void update_caller_outvec_len(struct tfm_msg_body_t *msg)
@@ -787,24 +767,10 @@ void update_caller_outvec_len(struct tfm_msg_body_t *msg)
     }
 }
 
-void notify_with_signal(int32_t partition_id, psa_signal_t signal)
+void spm_assert_signal(void *p_pt, psa_signal_t signal)
 {
-    struct partition_t *partition = NULL;
+    struct partition_t *partition = (struct partition_t *)p_pt;
 
-    /*
-     * The value of partition_id must be greater than zero as the target of
-     * notification must be a Secure Partition, providing a Non-secure
-     * Partition ID is a fatal error.
-     */
-    if (!TFM_CLIENT_ID_IS_S(partition_id)) {
-        tfm_core_panic();
-    }
-
-    /*
-     * It is a fatal error if partition_id does not correspond to a Secure
-     * Partition.
-     */
-    partition = tfm_spm_get_partition_by_id(partition_id);
     if (!partition) {
         tfm_core_panic();
     }
@@ -812,17 +778,16 @@ void notify_with_signal(int32_t partition_id, psa_signal_t signal)
     partition->signals_asserted |= signal;
 
     if (partition->signals_waiting & signal) {
-        tfm_event_wake(
-                      &partition->event,
-                      partition->signals_asserted & partition->signals_waiting);
+        thrd_wake_up(&partition->waitobj,
+                     partition->signals_asserted & partition->signals_waiting);
         partition->signals_waiting &= ~signal;
     }
 }
 
 __attribute__((naked))
-static void tfm_flih_deprivileged_handling(uint32_t p_ldinf,
-                                           psa_flih_func flih_func,
-                                           psa_signal_t signal)
+static psa_flih_result_t tfm_flih_deprivileged_handling(void *p_pt,
+                                                        psa_flih_func fn_flih,
+                                                        void *p_thrd_data)
 {
     __ASM volatile("SVC %0           \n"
                    "BX LR            \n"
@@ -834,37 +799,33 @@ void spm_interrupt_handler(struct partition_load_info_t *p_ldinf,
                            uint32_t irq_line,
                            psa_flih_func flih_func)
 {
-    int32_t pid;
     psa_flih_result_t flih_result;
+    struct partition_t *p_pt;
 
-    pid = p_ldinf->pid;
+    p_pt = tfm_spm_get_partition_by_id(p_ldinf->pid);
+    if (!p_pt) {
+        tfm_core_panic();
+    }
 
     if (flih_func == NULL) {
         /* SLIH Model Handling */
-        __disable_irq();
         tfm_spm_hal_disable_irq(irq_line);
-        notify_with_signal(pid, signal);
-        __enable_irq();
-        return;
+        flih_result = PSA_FLIH_SIGNAL;
+    } else {
+        /* FLIH Model Handling */
+        if (tfm_spm_partition_get_privileged_mode(p_ldinf->flags) ==
+                                                TFM_PARTITION_PRIVILEGED_MODE) {
+            flih_result = flih_func();
+        } else {
+            flih_result = tfm_flih_deprivileged_handling(p_pt, flih_func,
+                                                         pth_curr->p_thrd_data);
+        }
     }
 
-    /* FLIH Model Handling */
-    if (tfm_spm_partition_get_privileged_mode(p_ldinf->flags) ==
-                                                TFM_PARTITION_PRIVILEGED_MODE) {
-        flih_result = flih_func();
-        if (flih_result == PSA_FLIH_SIGNAL) {
-            __disable_irq();
-            notify_with_signal(pid, signal);
-            __enable_irq();
-        } else if (flih_result != PSA_FLIH_NO_SIGNAL) {
-            /*
-             * Nothing needed to do for PSA_FLIH_NO_SIGNAL
-             * But if the flih_result is invalid, should panic.
-             */
-            tfm_core_panic();
-        }
-    } else {
-        tfm_flih_deprivileged_handling((uint32_t)p_ldinf, flih_func, signal);
+    if (flih_result == PSA_FLIH_SIGNAL) {
+        __disable_irq();
+        spm_assert_signal(p_pt, signal);
+        __enable_irq();
     }
 }
 
@@ -933,7 +894,7 @@ void tfm_spm_validate_caller(uint32_t *p_ctx, uint32_t exc_return)
          * preempts veneer. Check if veneer stack contains multiple contexts.
          */
         stacked_ctx_pos = (uintptr_t)p_ctx +
-                          sizeof(struct tfm_state_context_t) +
+                          sizeof(struct state_context_t) +
                           TFM_STACK_SEALED_SIZE;
 
         if (is_stack_alloc_fp_space(exc_return)) {
@@ -946,7 +907,8 @@ void tfm_spm_validate_caller(uint32_t *p_ctx, uint32_t exc_return)
             stacked_ctx_pos += TFM_BASIC_FP_CONTEXT_WORDS * sizeof(uint32_t);
         }
 
-        if (stacked_ctx_pos != p_cur_sp->sp_thread.stk_top) {
+        if (stacked_ctx_pos != (LOAD_ALLOCED_STACK_ADDR(p_cur_sp->p_ldinf)
+                                              + p_cur_sp->p_ldinf->stack_size)) {
             tfm_core_panic();
         }
     }

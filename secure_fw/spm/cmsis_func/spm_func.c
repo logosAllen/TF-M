@@ -102,7 +102,7 @@ static int32_t tfm_secure_lock;
 static int32_t tfm_secure_api_initializing = 1;
 
 static uint32_t *prepare_partition_iovec_ctx(
-                             const struct tfm_state_context_t *svc_ctx,
+                             const struct state_context_t *svc_ctx,
                              const struct tfm_sfn_req_s *desc_ptr,
                              const struct iovec_args_t *iovec_args,
                              uint32_t *dst)
@@ -138,7 +138,7 @@ static uint32_t *prepare_partition_iovec_ctx(
  * \return A pointer pointing at the created stack frame.
  */
 static int32_t *prepare_partition_irq_ctx(
-                             const struct tfm_state_context_t *svc_ctx,
+                             const struct state_context_t *svc_ctx,
                              sfn_t unpriv_handler,
                              int32_t *dst)
 {
@@ -161,8 +161,8 @@ static int32_t *prepare_partition_irq_ctx(
     return dst;
 }
 
-static void restore_caller_ctx(const struct tfm_state_context_t *svc_ctx,
-                               struct tfm_state_context_t *target_ctx)
+static void restore_caller_ctx(const struct state_context_t *svc_ctx,
+                               struct state_context_t *target_ctx)
 {
     /* ReturnAddress = resume veneer after second SVC */
     target_ctx->ra = svc_ctx->ra;
@@ -470,13 +470,13 @@ static enum tfm_status_e tfm_start_partition(
     uint32_t partition_psp, partition_psplim;
     uint32_t partition_state;
     uint32_t caller_partition_state;
-    struct tfm_state_context_t *svc_ctx;
+    struct state_context_t *svc_ctx;
     uint32_t caller_partition_id;
     int32_t client_id;
     struct iovec_args_t *iovec_args;
 
     psp = __get_PSP();
-    svc_ctx = (struct tfm_state_context_t *)psp;
+    svc_ctx = (struct state_context_t *)psp;
     caller_flags = tfm_spm_partition_get_flags(caller_partition_idx);
 
     /* Check partition state consistency */
@@ -557,7 +557,7 @@ static enum tfm_status_e tfm_start_partition(
 
 static enum tfm_status_e tfm_start_partition_for_irq_handling(
                                             uint32_t excReturn,
-                                            struct tfm_state_context_t *svc_ctx)
+                                            struct state_context_t *svc_ctx)
 {
     uint32_t handler_partition_id = svc_ctx->r0;
     sfn_t unpriv_handler = (sfn_t)svc_ctx->r1;
@@ -622,7 +622,7 @@ static enum tfm_status_e tfm_return_from_partition(uint32_t *excReturn)
     uint32_t return_partition_flags;
     uint32_t psp = __get_PSP();
     size_t i;
-    struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)psp;
+    struct state_context_t *svc_ctx = (struct state_context_t *)psp;
     struct iovec_args_t *iovec_args;
 
     if (current_partition_idx == SPM_INVALID_PARTITION_IDX) {
@@ -649,7 +649,7 @@ static enum tfm_status_e tfm_return_from_partition(uint32_t *excReturn)
          */
         /* Restore caller context */
         restore_caller_ctx(svc_ctx,
-            (struct tfm_state_context_t *)ret_part_data->stack_ptr);
+            (struct state_context_t *)ret_part_data->stack_ptr);
         *excReturn = ret_part_data->lr;
         __set_PSP(ret_part_data->stack_ptr);
         REGION_DECLARE_T(Image$$, ARM_LIB_STACK, $$ZI$$Base, uint32_t)[];
@@ -683,7 +683,7 @@ static enum tfm_status_e tfm_return_from_partition_irq_handling(
     const struct spm_partition_runtime_data_t *handler_part_data;
     uint32_t interrupted_partition_idx;
     uint32_t psp = __get_PSP();
-    struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)psp;
+    struct state_context_t *svc_ctx = (struct state_context_t *)psp;
 
     if (handler_partition_idx == SPM_INVALID_PARTITION_IDX) {
         return TFM_SECURE_UNLOCK_FAILED;
@@ -702,7 +702,7 @@ static enum tfm_status_e tfm_return_from_partition_irq_handling(
      * MSP stack.
      */
     *excReturn = svc_ctx->ra;
-    psp += sizeof(struct tfm_state_context_t);
+    psp += sizeof(struct state_context_t);
 
     tfm_spm_partition_pop_handler_ctx(handler_partition_idx);
     tfm_spm_partition_pop_interrupted_ctx(interrupted_partition_idx);
@@ -900,17 +900,17 @@ static void tfm_spm_partition_requests_thread(struct tfm_sfn_req_s *desc_ptr,
                                               uintptr_t msp)
 {
     enum tfm_status_e res;
-    uint32_t exc_ret;
+    uint32_t excret;
 
     if (!is_return) {
         res = tfm_spm_sfn_request_handler(desc_ptr, exc_return);
-        exc_ret = EXC_RETURN_SECURE_FUNCTION;
+        excret = EXC_RETURN_SECURE_FUNCTION;
     } else {
         res = tfm_return_from_partition(&exc_return);
-        exc_ret = exc_return;
+        excret = exc_return;
     }
     /* Reset MSP at top of stack and do TFM_SVC_SFN_COMPLETION */
-    tfm_sfn_completion(res, exc_ret, msp);
+    tfm_sfn_completion(res, excret, msp);
 }
 
 /* This SVC handler is called if veneer is running in thread mode */
@@ -928,7 +928,7 @@ void tfm_spm_partition_request_return_handler(
     }
 
     /* Setup a context on the stack to trigger exception return */
-    struct tfm_state_context_t ctx = {0};
+    struct state_context_t ctx = {0};
 
     ctx.r0 = svc_ctx ? svc_ctx[0] : (uintptr_t) NULL;
     ctx.r1 = exc_return;
@@ -948,7 +948,7 @@ void tfm_spm_partition_completion_handler(enum tfm_status_e res, uint32_t exc_re
         tfm_secure_api_error_handler();
     }
 
-    uint32_t msp_stack_val = (uint32_t)msp + sizeof(struct tfm_state_context_t);
+    uint32_t msp_stack_val = (uint32_t)msp + sizeof(struct state_context_t);
 
     /* Equivalent to a call to __set_MSP() and then tfm_arch_trigger_exc_return
      * with the exc_return value received as parameter in the handler
@@ -965,8 +965,8 @@ void tfm_spm_partition_completion_handler(enum tfm_status_e res, uint32_t exc_re
  */
 uint32_t tfm_spm_depriv_req_handler(uint32_t *svc_args, uint32_t excReturn)
 {
-    struct tfm_state_context_t *svc_ctx =
-                                        (struct tfm_state_context_t *)svc_args;
+    struct state_context_t *svc_ctx =
+                                        (struct state_context_t *)svc_args;
 
     enum tfm_status_e res;
 
@@ -996,12 +996,12 @@ uint32_t tfm_spm_depriv_req_handler(uint32_t *svc_args, uint32_t excReturn)
 uint32_t tfm_spm_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr)
 {
     enum tfm_status_e res;
-    struct tfm_state_context_t *irq_svc_ctx;
+    struct state_context_t *irq_svc_ctx;
 
     /* Take into account the sealed stack*/
     irq_svc_args += 2;
 
-    irq_svc_ctx = (struct tfm_state_context_t *)irq_svc_args;
+    irq_svc_ctx = (struct state_context_t *)irq_svc_args;
 
     if (!(lr & EXC_RETURN_STACK_PROCESS)) {
         /* Partition request SVC called with MSP active.
@@ -1056,8 +1056,8 @@ static int32_t get_irq_line_for_signal(int32_t partition_id,
 
 void tfm_spm_enable_irq_handler(uint32_t *svc_args)
 {
-    struct tfm_state_context_t *svc_ctx =
-                                        (struct tfm_state_context_t *)svc_args;
+    struct state_context_t *svc_ctx =
+                                        (struct state_context_t *)svc_args;
     psa_signal_t irq_signal = svc_ctx->r0;
     uint32_t running_partition_idx =
                       tfm_spm_partition_get_running_partition_idx();
@@ -1077,8 +1077,8 @@ void tfm_spm_enable_irq_handler(uint32_t *svc_args)
 
 void tfm_spm_disable_irq_handler(uint32_t *svc_args)
 {
-    struct tfm_state_context_t *svc_ctx =
-                                        (struct tfm_state_context_t *)svc_args;
+    struct state_context_t *svc_ctx =
+                                        (struct state_context_t *)svc_args;
     psa_signal_t irq_signal = svc_ctx->r0;
     uint32_t running_partition_idx =
                       tfm_spm_partition_get_running_partition_idx();
@@ -1099,8 +1099,8 @@ void tfm_spm_disable_irq_handler(uint32_t *svc_args)
 void tfm_spm_psa_wait(uint32_t *svc_args)
 {
     /* Look for partition that is ready for run */
-    struct tfm_state_context_t *svc_ctx =
-                                        (struct tfm_state_context_t *)svc_args;
+    struct state_context_t *svc_ctx =
+                                        (struct state_context_t *)svc_args;
     uint32_t running_partition_idx;
     const struct spm_partition_runtime_data_t *curr_part_data;
 
@@ -1129,8 +1129,8 @@ void tfm_spm_psa_wait(uint32_t *svc_args)
 
 void tfm_spm_psa_eoi(uint32_t *svc_args)
 {
-    struct tfm_state_context_t *svc_ctx =
-                                        (struct tfm_state_context_t *)svc_args;
+    struct state_context_t *svc_ctx =
+                                        (struct state_context_t *)svc_args;
     psa_signal_t irq_signal = svc_ctx->r0;
     uint32_t signal_mask;
     uint32_t running_partition_idx;
