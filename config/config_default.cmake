@@ -23,7 +23,8 @@ set(TFM_ISOLATION_LEVEL                 1           CACHE STRING    "Isolation l
 set(TFM_PROFILE                         ""          CACHE STRING    "Profile to use")
 set(TFM_FIH_PROFILE                     OFF         CACHE STRING    "Fault injection hardening profile [OFF, LOW, MEDIUM, HIGH]")
 
-set(TFM_NS_CLIENT_IDENTIFICATION        OFF         CACHE BOOL      "Enable NS client identification")
+# An NSPE client_id is provided by the NSPE OS via the SPM or directly by the SPM.
+set(TFM_NS_MANAGE_NSID                  OFF         CACHE BOOL      "NSPE client_id is provided by the NSPE OS")
 
 set(TFM_EXTRA_CONFIG_PATH               ""          CACHE PATH      "Path to extra cmake config file")
 
