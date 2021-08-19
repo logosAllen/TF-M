@@ -1,0 +1,120 @@
+/*
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#include <stdint.h>
+#include "thread.h"
+#include "tfm_arch.h"
+#include "utilities.h"
+
+/* Force ZERO in case ZI(bss) clear is missing. */
+static struct thread_t *p_thrd_head = NULL; /* Point to the first thread. */
+static struct thread_t *p_rnbl_head = NULL; /* Point to the first runnable. */
+
+/* Define Macro to fetch global to support future expansion (PERCPU e.g.) */
+#define LIST_HEAD   p_thrd_head
+#define RNBL_HEAD   p_rnbl_head
+
+/* Get next thread to run for scheduler */
+struct thread_t *thrd_next(void)
+{
+    struct thread_t *p_thrd = RNBL_HEAD;
+    /*
+     * First runnable thread has highest priority since threads are
+     * sorted by priority.
+     */
+    while (p_thrd && p_thrd->state != THRD_STATE_RUNNABLE) {
+        p_thrd = p_thrd->next;
+    }
+
+    return p_thrd;
+}
+
+/* Insert a new thread into list by descending priority (Highest at head) */
+static void insert_by_prior(struct thread_t **head,
+                            struct thread_t *node)
+{
+    if (*head == NULL || (node->priority <= (*head)->priority)) {
+        node->next = *head;
+        *head = node;
+    } else {
+        struct thread_t *iter = *head;
+
+        while (iter->next && (node->priority > iter->next->priority)) {
+            iter = iter->next;
+        }
+        node->next = iter->next;
+        iter->next = node;
+    }
+}
+
+void thrd_start(struct thread_t *p_thrd,
+                thrd_fn_t fn, void *param,
+                uintptr_t sp_limit, uintptr_t sp)
+{
+    TFM_CORE_ASSERT(p_thrd != NULL);
+
+    /* Insert a new thread with priority */
+    insert_by_prior(&LIST_HEAD, p_thrd);
+
+    /* Mark it as RUNNABLE after insertion */
+    thrd_set_state(p_thrd, THRD_STATE_RUNNABLE);
+
+    arch_init_context(p_thrd->p_thrd_data, (uintptr_t)fn, param,
+                      (uintptr_t)fn&~1UL, sp_limit, sp);
+}
+
+void thrd_set_state(struct thread_t *p_thrd, uint32_t new_state)
+{
+    TFM_CORE_ASSERT(p_thrd != NULL);
+
+    p_thrd->state = new_state;
+
+    /*
+     * Set first runnable thread as head to reduce enumerate
+     * depth while searching for a first runnable thread.
+     */
+    if ((p_thrd->state == THRD_STATE_RUNNABLE) &&
+        ((RNBL_HEAD == NULL) || (p_thrd->priority < RNBL_HEAD->priority))) {
+        RNBL_HEAD = p_thrd;
+    } else {
+        RNBL_HEAD = LIST_HEAD;
+    }
+}
+
+uint32_t thrd_start_scheduler(struct thread_t **ppth)
+{
+    struct thread_t *pth = thrd_next();
+
+    arch_trigger_pendsv();
+
+    if (ppth) {
+        *ppth = pth;
+    }
+
+    return arch_refresh_hardware_context(pth->p_thrd_data);
+}
+
+void thrd_wait_on(struct sync_obj_t *p_syncobj, struct thread_t *pth)
+{
+    TFM_CORE_ASSERT(p_syncobj && p_syncobj->magic == THRD_SYNC_MAGIC);
+
+    p_syncobj->owner = pth;
+    thrd_set_state(pth, THRD_STATE_BLOCK);
+    arch_trigger_pendsv();
+}
+
+void thrd_wake_up(struct sync_obj_t *p_syncobj, uint32_t retcode)
+{
+    TFM_CORE_ASSERT(p_syncobj && p_syncobj->magic == THRD_SYNC_MAGIC);
+
+    if (p_syncobj->owner && p_syncobj->owner->state == THRD_STATE_BLOCK) {
+        thrd_set_state(p_syncobj->owner, THRD_STATE_RUNNABLE);
+        arch_set_context_retcode(p_syncobj->owner->p_thrd_data, retcode);
+        p_syncobj->owner = NULL;
+        arch_trigger_pendsv();
+    }
+}
