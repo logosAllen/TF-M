@@ -80,3 +80,7 @@ if (TEST_S OR
     set(TFM_TEST ON)
     include(config/tests/set_config.cmake)
 endif()
+
+# Set secure log configs
+# It also depends on regression test config.
+include(config/tfm_secure_log.cmake)
