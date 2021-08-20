@@ -262,6 +262,30 @@
       },
       "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20485dd9_25841aea",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-20T09:28:47Z",
+      "side": 1,
+      "message": "Hmm, speaking of access control, I\u0027ve just realized there might need to be some code to prevent AROT partitions from access the OTP. I also suspected that there might be some problems with L3 isolation, but I\u0027ve checked it and it seems to work.",
+      "parentUuid": "2e23b53e_defe1ca8",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
