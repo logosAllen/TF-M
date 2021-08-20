@@ -54,3 +54,7 @@ include(config/config_default.cmake)
 if (TFM_NS_REG_TEST OR TFM_S_REG_TEST)
     include(${TFM_TEST_PATH}/config/set_config.cmake)
 endif()
+
+# Set secure log configs
+# It also depends on regression test config.
+include(config/tfm_secure_log.cmake)
