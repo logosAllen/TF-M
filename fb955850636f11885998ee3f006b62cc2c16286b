@@ -190,6 +190,30 @@
       },
       "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39d33a6_584b72a0",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-20T08:46:30Z",
+      "side": 1,
+      "message": "Thanks for the explanation!\n\nIf OTP is expected to be enabled always, it will become much more easier.\n\nImoo, it is not an issue actually in IPC model. It just requires to specify the dependency in PS/Crypto manifest.\nIf Crypto/PS starts at first while OTP secure partition doesn\u0027t yet, the access request will be stored in OTP partition\u0027s message queue and Crypto/PS just wait.\nAfter OTP partition is scheduled, it will handle those messages.\n\nOn the other hand, I\u0027m not sure about Library model implementation details. But we may take a look at how the dependency between Crypto and PS is solved in Library model.\n\nIf it is unlikely to fully guarantee the dependency, is it possible to split OTP functionalities as init function and runtime functions?\ninit function can be inserted into platform init step in TF-M main init routine.\nruntime functions can be put into an OTP secure partition.",
+      "parentUuid": "4a95cc70_340424fe",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
