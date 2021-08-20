@@ -22,6 +22,30 @@
       },
       "revId": "39363f1302c72b90b2d5e795107083bbe309c3b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c7d35c_1f004d1b",
+        "filename": "platform/ext/target/arm/mps2/an521/mbedtls_an521_conf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-08-20T08:25:07Z",
+      "side": 1,
+      "message": "want to enable it as a demo to show how to enable PEM support in a platform.\nWill remove it.",
+      "parentUuid": "66002a8d_9fd556d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "39363f1302c72b90b2d5e795107083bbe309c3b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
