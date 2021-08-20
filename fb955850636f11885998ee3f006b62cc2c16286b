@@ -214,6 +214,30 @@
       },
       "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfa00a7_d518d484",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-08-20T09:17:06Z",
+      "side": 1,
+      "message": "In library model any access to another secure partition during init is a system error, and causes a crash.\n\nIt\u0027s not possible to split into \"init\" and \"runtime\", no. Unless we had two copies of the exact same code, which seems like a bad idea. We could say the provisioning is the \"init\" step, but this doesn\u0027t help up since it means that during init the crypto/ITS partitions need to call into the \"runtime\" functionality, which would be in the secure partition and we again hit the problem mentioned above.",
+      "parentUuid": "f39d33a6_584b72a0",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "fb955850636f11885998ee3f006b62cc2c16286b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
