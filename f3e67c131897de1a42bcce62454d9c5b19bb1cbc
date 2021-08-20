@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74d38118_41843cca",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-20T13:01:54Z",
+      "side": 1,
+      "message": "You can of course always add your copyright notice for any source file you require it.",
+      "parentUuid": "1fb005ab_322cdc91",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "224f996e_9569b2c7",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
         "patchSetId": 1
