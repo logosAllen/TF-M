@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f03aca7_a8bf2acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-20T16:03:50Z",
+      "side": 1,
+      "message": "Thanks Georgios for the patch. Have a few minor comments, mostly on coding style.",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c6a50af_e8e0c3ce",
@@ -54,6 +71,108 @@
         "endLine": 39,
         "endChar": 16
       },
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab689e0_c32db010",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-20T16:03:50Z",
+      "side": 1,
+      "message": "Curly braces should be on the same line as the if/else if tfm coding standards.",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7803fb2_87927ebb",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-20T16:03:50Z",
+      "side": 1,
+      "message": "Like you said, let\u0027s use PSA_BITS_TO_BYTES",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5a673b_b403df12",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-20T16:03:50Z",
+      "side": 1,
+      "message": "Duplicate check?",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ffef6ac_1d0b6e11",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-20T16:03:50Z",
+      "side": 1,
+      "message": "Better to initialize to an error code, also in other places.",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da620db2_986ce5a8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-20T16:03:50Z",
+      "side": 1,
+      "message": "Local variables should be declared at the beginning of the function, or put declaration directly in for loop",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cbdc595_1976b050",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-08-20T16:03:50Z",
+      "side": 1,
+      "message": "Should probably initialize status to an error code",
       "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
