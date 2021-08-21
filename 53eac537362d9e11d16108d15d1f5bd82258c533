@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065c9724_fb16a6a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-21T13:20:14Z",
+      "side": 1,
+      "message": "After rebasing on mbedTLS 3.0 / tf-m mainline, we can use a feature of the tf-m build system where patches are applied automatically on the dependency source code (in this case, mbedTLS/mbedcrypto). For the clarity of the review process, I think we need still to keep a dev branch in a fork (like the one hosted by Abbas), but we can then periodically update the patch file to be applied on the dependency.",
+      "revId": "53eac537362d9e11d16108d15d1f5bd82258c533",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
