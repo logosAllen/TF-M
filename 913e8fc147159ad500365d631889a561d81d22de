@@ -34,6 +34,24 @@
       "parentUuid": "22a246c5_0c25e054",
       "revId": "913e8fc147159ad500365d631889a561d81d22de",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64aa63fb_2a468578",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-08-23T10:57:09Z",
+      "side": 1,
+      "message": "Probably better to keep the change as it is. It might happen that in the future hash_abort changes to return different return values and then we forget to updatethe callers of it. I think this solution is more generic.",
+      "parentUuid": "1fafa0fd_0429a2ee",
+      "revId": "913e8fc147159ad500365d631889a561d81d22de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
