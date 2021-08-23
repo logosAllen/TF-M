@@ -9,6 +9,7 @@
 #ifndef __TFM_PERIPHERALS_DEF_H__
 #define __TFM_PERIPHERALS_DEF_H__
 
+#include <stddef.h>
 #include "platform_irq.h"
 
 #ifdef __cplusplus
@@ -19,6 +20,12 @@ extern "C" {
 #define TFM_TIMER1_IRQ              (tcpwm_0_interrupts_1_IRQn)
 
 struct platform_data_t;
+
+struct plat_numbered_mmio_t {
+    uintptr_t   base;
+    size_t      size;
+    uint32_t    attr;
+};
 
 extern struct platform_data_t tfm_peripheral_std_uart;
 extern struct platform_data_t tfm_peripheral_uart1;
