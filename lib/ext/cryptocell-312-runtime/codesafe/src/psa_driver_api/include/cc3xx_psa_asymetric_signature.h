@@ -1,0 +1,41 @@
+#include "psa/crypto.h"
+
+psa_status_t cc3xx_internal_ecdsa_verify_hash(
+    const psa_key_attributes_t *attributes, const uint8_t *key,
+    size_t key_length, psa_algorithm_t alg, const uint8_t *hash,
+    size_t hash_length, const uint8_t *signature, size_t signature_length);
+
+psa_status_t
+cc3xx_internal_ecdsa_sign_hash(const psa_key_attributes_t *attributes,
+                               const uint8_t *key_buffer, size_t key_length,
+                               psa_algorithm_t alg, const uint8_t *hash,
+                               size_t hash_length, uint8_t *signature,
+                               size_t signature_size, size_t *signature_length);
+
+
+psa_status_t cc3xx_internal_rsa_verify_hash(
+    const psa_key_attributes_t *attributes, const uint8_t *key_buffer,
+    size_t key_length, psa_algorithm_t alg, const uint8_t *hash,
+    size_t hash_length, const uint8_t *signature, size_t signature_length);
+
+
+psa_status_t
+cc3xx_internal_rsa_sign_hash(const psa_key_attributes_t *attributes,
+                             const uint8_t *key_buffer, size_t key_length,
+                             psa_algorithm_t alg, const uint8_t *hash,
+                             size_t hash_length, uint8_t *signature,
+                             size_t signature_size, size_t *signature_length);
+
+
+psa_status_t cc3xx_psa_sign_hash(const psa_key_attributes_t *attributes,
+                                 const uint8_t *key, size_t key_length,
+                                 psa_algorithm_t alg, const uint8_t *input,
+                                 size_t input_length, uint8_t *signature,
+                                 size_t signature_size,
+                                 size_t *signature_length);
+
+psa_status_t cc3xx_psa_verify_hash(const psa_key_attributes_t *attributes,
+                                   const uint8_t *key, size_t key_length,
+                                   psa_algorithm_t alg, const uint8_t *hash,
+                                   size_t hash_length, const uint8_t *signature,
+                                   size_t signature_length);
