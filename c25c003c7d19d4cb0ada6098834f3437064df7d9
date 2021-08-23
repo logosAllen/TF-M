@@ -81,6 +81,24 @@
       },
       "revId": "c25c003c7d19d4cb0ada6098834f3437064df7d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c842872f_dca7f2b0",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-23T13:37:33Z",
+      "side": 1,
+      "message": "The Profile configs are included before the default one. Since those configs are cache variables, the default config only provides those config flags which are not specified in Profile config file.\n\nThe original purpose of Profile config file intends to specify all the critical configs. But it may be difficult to cover all the configs, especially when the number of configs keeps growing.",
+      "parentUuid": "cbd032c0_57d1253c",
+      "revId": "c25c003c7d19d4cb0ada6098834f3437064df7d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
