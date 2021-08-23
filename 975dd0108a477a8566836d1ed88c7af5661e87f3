@@ -34,6 +34,24 @@
       "parentUuid": "c546c2b6_8cea9391",
       "revId": "975dd0108a477a8566836d1ed88c7af5661e87f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939a1d99_3821729f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-23T13:30:53Z",
+      "side": 1,
+      "message": "But it is not decoupled yet, right?\nI\u0027d suggest to keep it as it is. Otherwise, it may mislead developers that SHA384 and SHA512 can be test independently.",
+      "parentUuid": "4584f73f_688ca9d5",
+      "revId": "975dd0108a477a8566836d1ed88c7af5661e87f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
