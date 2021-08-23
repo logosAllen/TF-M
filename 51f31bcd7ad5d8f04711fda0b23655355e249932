@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815c270d_da3ac0d2",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-23T02:51:24Z",
+      "side": 1,
+      "message": "\"U\" should be removed, right?\nBy the way, the FF spec seems does not define 0xFFFFFFFF to be an invalid partition ID. So why this value is chosen?",
+      "range": {
+        "startLine": 17,
+        "startChar": 51,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "51f31bcd7ad5d8f04711fda0b23655355e249932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
