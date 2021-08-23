@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69719a4_6c95c4b9",
+        "filename": "platform/ext/target/arm/mps2/an521/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-08-23T06:43:15Z",
+      "side": 0,
+      "message": "Is this function required by Library mode? please check.",
+      "range": {
+        "startLine": 39,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "1b759b1c01fc2a362e2111c8e47f9c1d2c4b245f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
