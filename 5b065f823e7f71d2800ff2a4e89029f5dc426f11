@@ -16,6 +16,24 @@
       "message": "Adding Abbas mainly FYI, I have verified that this patch builds both the default an521 without the driver and musca_s1 builds with the driver enabled. Once I verify the musca_s1 build on a board, I will just approve and merge it. No need for any particular in depth review.",
       "revId": "5b065f823e7f71d2800ff2a4e89029f5dc426f11",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e038aa61_44f11b3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-08-23T09:22:10Z",
+      "side": 1,
+      "message": "Sounds good. On the Mbed TLS side, did you rebase the commits from the development_2.x-based branch on top of the development branch? Just wondering how you tested it; I need to this later anyway.",
+      "parentUuid": "59e99a64_8a2b99d8",
+      "revId": "5b065f823e7f71d2800ff2a4e89029f5dc426f11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
