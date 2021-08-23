@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c546c2b6_8cea9391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-23T03:35:06Z",
+      "side": 1,
+      "message": "Can SHA-384 be disabled/enabled independently without SHA-512, in Mbed TLS 3.0?\nIf it has to be enabled together with SHA-512, I\u0027m not sure if it is essential to add a dedicated config.",
+      "revId": "975dd0108a477a8566836d1ed88c7af5661e87f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
