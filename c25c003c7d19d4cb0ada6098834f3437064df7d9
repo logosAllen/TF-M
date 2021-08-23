@@ -39,6 +39,24 @@
       },
       "revId": "c25c003c7d19d4cb0ada6098834f3437064df7d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd032c0_57d1253c",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-08-23T08:27:23Z",
+      "side": 1,
+      "message": "Out of interest, are the profiles applied independently or do they override the default config? I noticed that the CCM test is supposed to be enabled in all profiles, but `TFM_CRYPTO_TEST_ALG_CCM` is not set in any of them.",
+      "parentUuid": "7143084a_82131f61",
+      "revId": "c25c003c7d19d4cb0ada6098834f3437064df7d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
