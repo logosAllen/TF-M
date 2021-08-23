@@ -57,6 +57,30 @@
       "parentUuid": "7143084a_82131f61",
       "revId": "c25c003c7d19d4cb0ada6098834f3437064df7d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2051aa4_5e3550ca",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-08-23T08:29:18Z",
+      "side": 1,
+      "message": "Sure. Here\u0027s the patch: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/11135",
+      "parentUuid": "c2b75cf5_2fc6dbc0",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 40
+      },
+      "revId": "c25c003c7d19d4cb0ada6098834f3437064df7d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
