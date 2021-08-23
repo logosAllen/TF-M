@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe04b41_28c9f19f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-08-23T06:41:51Z",
+      "side": 1,
+      "message": "The existing implementation which was created in the very beginning wants to bind thread mode with PSP always because this easies the SVC-based SPM API implementation. Hence there is code that switches the control.SPSEL during booting. But the default symbol, ARM_LIB_STACK is required for both platform code and toolchain automation, hence the symbol has to be there.\nThis requires modification on the default platform booting code (as they default reference ARM_LIB_STACK in VTOR as MSP)  and involves more symbols in the linker script (as we defined ARM_LIB_STACK_MSP, but ARM_LIB_STACK is still needed, hence both are kept), which showcases it is not a neat solution. Especially the IPC model initialization does not mind which stack pointer it is using.\nCreate a patch to assign ARM_LIB_STACK as booting and handler stack, other stacks are all defined by owner global variables. This reduces the modification on the default platform code and the linker script solves the problem from the design level instead of workarounds.",
+      "revId": "97aceb34fcf7b1fbd80b3c535d56df04e5994123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
