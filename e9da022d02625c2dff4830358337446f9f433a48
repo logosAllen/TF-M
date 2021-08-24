@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5359598_16388150",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-24T02:36:02Z",
+      "side": 1,
+      "message": "I think your solution is exactly the same as mine. I used single byte instead of memcpy because this file is not only used by mcuboot but also used by TF-M. memcpy may not supported. For example, in TF-M, it should use the tfm_memcpy. So use the sing byte assignment is simpler.\n\nUnaligned read should anyway be supported. It is not added for the flash_area_write() API. And the program unit on some platform can be as much as 512 bytes. So reading extra data(the entire last program unit) can also bring some drawbacks.",
+      "parentUuid": "d9cd1adb_e1ec85de",
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90840628_912da7eb",
         "filename": "platform/ext/target/arm/mps2/an519/partition/flash_layout.h",
         "patchSetId": 10
@@ -185,6 +203,30 @@
       "side": 1,
       "message": "Hmmm.\nIs there any place to define platform specific macros for MCUboot?",
       "parentUuid": "e7b9e60a_55ea1838",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "e9da022d02625c2dff4830358337446f9f433a48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a04f4e_3eee0257",
+        "filename": "platform/ext/target/arm/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-24T02:36:02Z",
+      "side": 1,
+      "message": "All the macros are defined in the bl2/ folder. Which macro do you like?",
+      "parentUuid": "5fcaea81_112c6d4b",
       "range": {
         "startLine": 170,
         "startChar": 8,
