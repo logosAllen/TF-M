@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15da6a60_847761bb",
+        "filename": "lib/ext/tf-m-tests/repo_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-24T06:28:46Z",
+      "side": 1,
+      "message": "Sorry, missed it.",
+      "parentUuid": "c7c48b7b_c3682004",
+      "revId": "9cc381a049bf8cb8e28864e2549b86bf98ba14a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f478cec1_d62b6351",
         "filename": "lib/ext/tf-m-tests/tf-m-tests.cmake",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-24T02:38:15Z",
       "side": 1,
       "message": "Why NS is needed? Generally TFM_S_REG_TEST and TFM_NS_REG_TEST are enough, and NOT NS will be checked as invalid in the basic patch. So NS is always ON and in this situation, may I think test repo is always included?",
+      "revId": "9cc381a049bf8cb8e28864e2549b86bf98ba14a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d2be70_8ab58fa0",
+        "filename": "lib/ext/tf-m-tests/tf-m-tests.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-24T06:28:46Z",
+      "side": 1,
+      "message": "tf-m-tests consists of both tests and NS app.\nIf TEST\u003dOFF and NS\u003dON, tf-m-tests shall be download still. If NS\u003dON is the default, tf-m-tests is always included, unless NS is set to OFF via build command.",
+      "parentUuid": "f478cec1_d62b6351",
       "revId": "9cc381a049bf8cb8e28864e2549b86bf98ba14a6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
