@@ -16,6 +16,24 @@
       "message": "@sherry zhang, do you require any PEM support in TLS, PKCS#11 or FWU use cases?",
       "revId": "d688b1994e7d804c777e3c09e88e8793f4c4951d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa7d8fa_ad0eb04b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-24T02:21:07Z",
+      "side": 1,
+      "message": "No requirement for PEM in secure side for TLS PKCS#11 or FWU.",
+      "parentUuid": "99146752_6d1d879c",
+      "revId": "d688b1994e7d804c777e3c09e88e8793f4c4951d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
