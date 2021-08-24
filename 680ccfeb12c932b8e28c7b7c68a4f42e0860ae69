@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40612f14_52c21d85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-24T06:17:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8190837_58dcdaa0",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "680ccfeb12c932b8e28c7b7c68a4f42e0860ae69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1d53b6e_de86b1a6",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-08-24T06:14:17Z",
       "side": 1,
       "message": "Why some of the MCUboot configuration are removed while some of them remain here?",
+      "revId": "680ccfeb12c932b8e28c7b7c68a4f42e0860ae69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70292c7_d32d6c8d",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-24T06:17:11Z",
+      "side": 1,
+      "message": "The configurations moved to bl2 folder are MCUBoot specific ones while the other are created in TF-M repo.",
+      "parentUuid": "a1d53b6e_de86b1a6",
       "revId": "680ccfeb12c932b8e28c7b7c68a4f42e0860ae69",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
