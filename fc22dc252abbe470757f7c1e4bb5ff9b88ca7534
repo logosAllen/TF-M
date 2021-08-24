@@ -70,6 +70,29 @@
       },
       "revId": "fc22dc252abbe470757f7c1e4bb5ff9b88ca7534",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2cc2417_f4440242",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-24T05:59:04Z",
+      "side": 1,
+      "message": "1. The value of the ${TFM_MBEDCRYPTO_CONFIG_TYPE} can only be \"PATH\" or \"FILEPATH\" for relative path. So it would be better to add the check against the value.\n2. If the user has already set the value by command line or in a .cmake file before the config_default.cmake is loaded, its value would not be changed anymore at it is a cache entry. So I wonder whether it it necessary to mention the use should set the value with the \"INTERNAL\" type.",
+      "range": {
+        "startLine": 191,
+        "startChar": 137,
+        "endLine": 191,
+        "endChar": 166
+      },
+      "revId": "fc22dc252abbe470757f7c1e4bb5ff9b88ca7534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
