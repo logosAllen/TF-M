@@ -81,6 +81,24 @@
       "parentUuid": "31b37339_4a9fb1ef",
       "revId": "79d421cafc98bbb74cb3ab25daad835f51751a91",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7f5c61_010acf12",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-24T08:07:54Z",
+      "side": 1,
+      "message": "With \"^TEST_NS*\", the _NS_TEST_FOUND would be TEST_NS\nWith \"^TEST_NS.*\", the _NS_TEST_FOUND would be TEST_NS_CRYPTO\nHere you just checked the value against \"true\". So both would be OK.",
+      "parentUuid": "feaeb64a_f80835e1",
+      "revId": "79d421cafc98bbb74cb3ab25daad835f51751a91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
