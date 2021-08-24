@@ -16,6 +16,24 @@
       "message": "For now it is OK as static ps_crypto_iv_buf will always be init as 0 at the very beginning in the first run.\nLater, if init value is generated from HW random generator, then a INIT_VALUE is required to check if iv_l/iv_h overflows.",
       "revId": "8bb1674d65bae15895cd0571f64f2e2011a48d9f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d2310c_6a7c8fcb",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-08-24T08:14:18Z",
+      "side": 1,
+      "message": "The initial value is retrieved from the flash if it exists. If not, then even thought the initial value is not zero, it should still work. And the random number is not suitable for the IV as we discussed.",
+      "parentUuid": "d2e050fa_21390fcc",
+      "revId": "8bb1674d65bae15895cd0571f64f2e2011a48d9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
