@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9908f8_b75351fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-24T02:38:15Z",
+      "side": 1,
+      "message": "Generally it\u0027s good to me.",
+      "revId": "9cc381a049bf8cb8e28864e2549b86bf98ba14a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c48b7b_c3682004",
+        "filename": "lib/ext/tf-m-tests/repo_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-24T02:38:15Z",
+      "side": 1,
+      "message": "Why not delete the same configs in config/config_default.cmake?",
+      "revId": "9cc381a049bf8cb8e28864e2549b86bf98ba14a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f478cec1_d62b6351",
+        "filename": "lib/ext/tf-m-tests/tf-m-tests.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-24T02:38:15Z",
+      "side": 1,
+      "message": "Why NS is needed? Generally TFM_S_REG_TEST and TFM_NS_REG_TEST are enough, and NOT NS will be checked as invalid in the basic patch. So NS is always ON and in this situation, may I think test repo is always included?",
+      "revId": "9cc381a049bf8cb8e28864e2549b86bf98ba14a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
