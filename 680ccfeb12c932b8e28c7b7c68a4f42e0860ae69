@@ -99,6 +99,24 @@
       "parentUuid": "b70292c7_d32d6c8d",
       "revId": "680ccfeb12c932b8e28c7b7c68a4f42e0860ae69",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b979d48_8494b2e1",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-08-25T06:29:07Z",
+      "side": 1,
+      "message": "I divided them into two parts by searching the flag in mcuboot repo, MCUBOOT_UPGRADE_STRATEGY cannot be searched so I think it is created in TF-M not quoted from mcuboot repo.",
+      "parentUuid": "2e58e5e2_2ddd7287",
+      "revId": "680ccfeb12c932b8e28c7b7c68a4f42e0860ae69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
