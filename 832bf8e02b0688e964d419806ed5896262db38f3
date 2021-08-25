@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5fd8f1f_b691837b",
+        "filename": "lib/ext/tf-m-tests/repo_config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-25T13:25:11Z",
+      "side": 1,
+      "message": "I took a look at https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/technical_references/instructions/tfm_build_instruction.rst#n499.\n\nSo \"DOWNLOAD\" in CMSIS_5_PATH doesn\u0027t actually means that it is downloaded from repo. It actually just indicate that it is fetched from tf-m-tests.\nIf it is provided with another source, it will be specified via build command line and therefore \"DOWNLOAD\" doesn\u0027t take effect.\n\n\"DOWNLOAD\" is used here since by default CMSIS_5_PATH is achieved based on tf-m-tests repo. tf-m-tests is not available until tf-m-tests config is included so it is impossible to specify a default valid path of CMSIS_5_PATH in default config.",
+      "parentUuid": "243fe1f1_8addf70e",
+      "range": {
+        "startLine": 12,
+        "startChar": 86,
+        "endLine": 12,
+        "endChar": 121
+      },
+      "revId": "832bf8e02b0688e964d419806ed5896262db38f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc34b842_cdae39d8",
         "filename": "lib/ext/tf-m-tests/tf-m-tests.cmake",
         "patchSetId": 3
