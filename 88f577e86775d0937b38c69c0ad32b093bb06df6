@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3592980d_7ea13fe3",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-25T13:29:24Z",
+      "side": 1,
+      "message": "NS is not a must in Library model.\nIt is mandatory for regression test in Library model.\n\nSo probably it shall be\n\n    tfm_invalid_config(NOT NS AND (TFM_NS_REG_TEST OR TFM_S_REG_TEST) AND NOT TFM_PSA_API)\n\nBesides, please add some comment to explain those two checks.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "88f577e86775d0937b38c69c0ad32b093bb06df6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
