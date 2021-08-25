@@ -88,6 +88,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4264016d_a922b04c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_psa_aead.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Adding this.",
+      "parentUuid": "f791e62a_6078c6e4",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f46c8a8_cff4fb6b",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/internal/cc3xx_psa_aead_ccm.h",
         "patchSetId": 2
@@ -99,6 +117,24 @@
       "writtenOn": "2021-08-20T17:21:25Z",
       "side": 1,
       "message": "Can you please add a comment: /* CC3XX_PSA_DRIVER_AEAD_CCM_H */",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587a3455_92d9ec1b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/internal/cc3xx_psa_aead_ccm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Adding this.",
+      "parentUuid": "4f46c8a8_cff4fb6b",
       "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -122,6 +158,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df227df3_0b7a13bd",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/internal/cc3xx_psa_aead_chacha20_poly1305.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Adding this.",
+      "parentUuid": "136510d3_602da2d6",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaa43851_8ac2660a",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/internal/cc3xx_psa_aead_gcm.h",
         "patchSetId": 2
@@ -139,6 +193,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60eb115a_4315d69f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/internal/cc3xx_psa_aead_gcm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Adding this.",
+      "parentUuid": "eaa43851_8ac2660a",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ff8b905_5109700d",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
         "patchSetId": 2
@@ -150,6 +222,24 @@
       "writtenOn": "2021-08-20T17:21:25Z",
       "side": 1,
       "message": "Personally, I see the appeal of this, but we decided against it in a previous review. Anyway, it\u0027s not used anywhere so can be safely removed.",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0468544e_76ba9d4f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Thanks, removing.",
+      "parentUuid": "8ff8b905_5109700d",
       "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -179,6 +269,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c16518b_63f80c11",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Thanks, removing prefixes.",
+      "parentUuid": "0c6a50af_e8e0c3ce",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab689e0_c32db010",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
         "patchSetId": 2
@@ -190,6 +304,24 @@
       "writtenOn": "2021-08-20T16:03:50Z",
       "side": 1,
       "message": "Curly braces should be on the same line as the if/else if tfm coding standards.",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd87dca0_4b3e9617",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Will do a separate patchset for formatting at the end.",
+      "parentUuid": "5ab689e0_c32db010",
       "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -213,6 +345,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b029534_392fd808",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "I would think so, we might need to get an overview of the arch differences and do a structured search for assignment such as these at some point.",
+      "parentUuid": "d38f4c21_c968fbb9",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7803fb2_87927ebb",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
         "patchSetId": 2
@@ -224,6 +374,24 @@
       "writtenOn": "2021-08-20T16:03:50Z",
       "side": 1,
       "message": "Like you said, let\u0027s use PSA_BITS_TO_BYTES",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37062fd_1211880a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Thanks, didn\u0027t know about this. Adding that.",
+      "parentUuid": "e7803fb2_87927ebb",
       "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -247,6 +415,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c635ecad_c0978c80",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Thanks, changing.",
+      "parentUuid": "17cea3d8_97221d9d",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a368846_ef7ee632",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
         "patchSetId": 2
@@ -258,6 +444,24 @@
       "writtenOn": "2021-08-20T17:21:25Z",
       "side": 1,
       "message": "Let\u0027s not use defines from the mbedtls_api folder as we will be removing it. Besides, there\u0027s a CC define for that: `CHACHA_256_BIT_KEY_SIZE`. Multiple occurrences.",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0026b2_d4711d71",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Thanks, changing.",
+      "parentUuid": "2a368846_ef7ee632",
       "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -281,6 +485,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a53c012_f5cb4273",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Thanks, changing.",
+      "parentUuid": "258a88d1_4ee2ec79",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c10b608_04d5442a",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
         "patchSetId": 2
@@ -292,6 +514,24 @@
       "writtenOn": "2021-08-20T17:21:25Z",
       "side": 1,
       "message": "Please remove the cast and use NONCE_SIZE_96",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95872f5e_da44d720",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Thanks, changing.",
+      "parentUuid": "9c10b608_04d5442a",
       "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -315,6 +555,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cda7f04_d395151b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Thanks, changing.",
+      "parentUuid": "2301f496_a8d3b02b",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c5a673b_b403df12",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
         "patchSetId": 2
@@ -326,6 +584,24 @@
       "writtenOn": "2021-08-20T16:03:50Z",
       "side": 1,
       "message": "Duplicate check?",
+      "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016e696f_14ab28ce",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_chacha20_poly1305.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Thanks, changing.",
+      "parentUuid": "2c5a673b_b403df12",
       "revId": "ca70df4e1e2ee72b73d46eabc6a079cad23213cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },

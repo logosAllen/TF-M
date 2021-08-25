@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "465c89f6_b62fc3d1",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "\u003e Is this the only bit Nordic-specific?\n\nAFAIK yes (grepping for the Nordic added \"marker\").\nRemoved these markers as they were internal comments.\n\n\u003e Does this involve only some additional specific security level specification (in term of parameter sizes?)\n\nI\u0027d need to ask around to be able to answer this.\n\n\u003e You can of course always add your copyright notice for any source file you require it.\n\nYes- will have a quick word internally and add license(s) where needed.",
+      "parentUuid": "74d38118_41843cca",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "224f996e_9569b2c7",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
         "patchSetId": 1
@@ -148,6 +172,30 @@
       "writtenOn": "2021-08-11T12:53:56Z",
       "side": 1,
       "message": "As we force always CCM, is there anyway to support CCM* in the current high level interface?",
+      "range": {
+        "startLine": 722,
+        "startChar": 13,
+        "endLine": 722,
+        "endChar": 47
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ccfaa8_b28973e8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Looking through the PSA spec I don\u0027t see any references to CCM*, so it\u0027s debatable whether we should have it as-is or remove it and add it back if needed later.\n\nAny preference?\n\nEDIT: (No I don\u0027t see any way to support CCM* in the high level interface)",
+      "parentUuid": "0f25b6ea_6c6201ca",
       "range": {
         "startLine": 722,
         "startChar": 13,
@@ -277,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c86d5f8e_06027bf1",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Intending to do a patchset with only formatting changes at the end.",
+      "parentUuid": "8782f889_a3213b11",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 110
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "768d82f4_ebce9cc3",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
         "patchSetId": 1
@@ -288,6 +360,30 @@
       "writtenOn": "2021-08-11T12:53:56Z",
       "side": 1,
       "message": "Can we align opening brackets for if/while/for/do etc. on the opening line of statements?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 9
+      },
+      "revId": "f3e67c131897de1a42bcce62454d9c5b19bb1cbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3168c11f_19a67b0a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-08-25T19:08:34Z",
+      "side": 1,
+      "message": "Intending to do a patchset with only formatting changes at the end.",
+      "parentUuid": "768d82f4_ebce9cc3",
       "range": {
         "startLine": 260,
         "startChar": 0,
