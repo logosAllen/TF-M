@@ -16,6 +16,24 @@
       "message": "Looks like you are assuming numbered_region is only used by memory asset and named_regions for devices. I don\u0027t think that is compliant to FF-M.\nSo I believe the ASSET_DEV_REF_BIT should be kept and different MMIO types are how they are referenced.\nOr add a new ASSET_MEMORY_BIT to distingush with ASSET_MMIO.",
       "revId": "c5e645d537a3a563b2da57ba0e31b2f749f979f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f0f2ed_e473ef5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-08-26T06:13:47Z",
+      "side": 1,
+      "message": "\u003e Looks like you are assuming numbered_region is only used by memory asset and named_regions for devices. I don\u0027t think that is compliant to FF-M.\nnumbered_region and named_region are both used for MMIO.\nmemory asset reuses the numbered_region format, that is, the \"start\" and \"end\" address.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11035/8/secure_fw/spm/include/load/asset_defs.h#27\nMaybe the comment here should update...\n\n\u003e So I believe the ASSET_DEV_REF_BIT should be kept and different MMIO types are how they are referenced.\n\u003e Or add a new ASSET_MEMORY_BIT to distingush with ASSET_MMIO.\n\nthe ASSET_ATTR_MMIO is used for distinguish MMIO and memory asset.",
+      "parentUuid": "dbfbb7d2_c55e696f",
+      "revId": "c5e645d537a3a563b2da57ba0e31b2f749f979f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
