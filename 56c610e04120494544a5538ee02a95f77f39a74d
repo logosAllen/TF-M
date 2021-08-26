@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac33891_93cfb64c",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-26T08:00:22Z",
+      "side": 1,
+      "message": "executable, writable and readable are attributes of memory. So the original MEM_ATTR looks reasonable to me.\nAny special reason to change it?",
+      "range": {
+        "startLine": 258,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 14
+      },
+      "revId": "56c610e04120494544a5538ee02a95f77f39a74d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14358892_31d61a39",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-26T08:00:22Z",
+      "side": 1,
+      "message": ".. note::",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 8
+      },
+      "revId": "56c610e04120494544a5538ee02a95f77f39a74d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
