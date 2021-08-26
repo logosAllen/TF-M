@@ -69,6 +69,29 @@
       "parentUuid": "77da0b9e_47421ecb",
       "revId": "b4673e02f3a3cb35befe018a6b233a39cd89fc34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b975c1_1810baff",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-08-26T13:53:29Z",
+      "side": 1,
+      "message": "Should this be updated when the corresponding  patch in tfm-test repo is merged?",
+      "range": {
+        "startLine": 184,
+        "startChar": 41,
+        "endLine": 184,
+        "endChar": 48
+      },
+      "revId": "b4673e02f3a3cb35befe018a6b233a39cd89fc34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
