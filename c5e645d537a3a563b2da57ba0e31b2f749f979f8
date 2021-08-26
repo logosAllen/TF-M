@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfbb7d2_c55e696f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-26T03:53:22Z",
+      "side": 1,
+      "message": "Looks like you are assuming numbered_region is only used by memory asset and named_regions for devices. I don\u0027t think that is compliant to FF-M.\nSo I believe the ASSET_DEV_REF_BIT should be kept and different MMIO types are how they are referenced.\nOr add a new ASSET_MEMORY_BIT to distingush with ASSET_MMIO.",
+      "revId": "c5e645d537a3a563b2da57ba0e31b2f749f979f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
