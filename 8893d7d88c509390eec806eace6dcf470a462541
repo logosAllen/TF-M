@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8018d769_12396bf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-08-27T07:10:14Z",
+      "side": 1,
+      "message": "Thanks, Sherry. I like you work. few comments:\n1. Are you aware that platform Flash drivers do not follow CMSIS standard and ignores data_width at the moment?\n2. Good to propagate this solution to secure storage flash unified access and remove NOR-NAND flash case.\n\n",
+      "revId": "8893d7d88c509390eec806eace6dcf470a462541",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
