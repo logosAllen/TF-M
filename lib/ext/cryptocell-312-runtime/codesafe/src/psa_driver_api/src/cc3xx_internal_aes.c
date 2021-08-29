@@ -51,7 +51,6 @@ static psa_status_t aes_setkey(
     }
 
     ctx->dir = direction;
-    ctx->cryptoKey = USER_KEY;
 
     switch (key_bits) {
     case 128:

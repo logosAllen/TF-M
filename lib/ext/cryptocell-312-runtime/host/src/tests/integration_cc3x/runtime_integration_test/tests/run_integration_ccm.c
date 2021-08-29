@@ -51,7 +51,7 @@ static RunItError_t runIt_ccmStarEncOnly(void)
     static const size_t TAG_LEN = 0;
 
     uint32_t FrameCounter = 5;
-    unsigned char nonceBuff[MBEDTLS_AESCCM_STAR_NONCE_SIZE_BYTES];
+    unsigned char nonceBuff[AESCCM_STAR_NONCE_SIZE_BYTES];
     uint8_t srcAddr[16] = { 0x39, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e };
 
     uint8_t buf[32];
@@ -73,7 +73,7 @@ static RunItError_t runIt_ccmStarEncOnly(void)
     RUNIT_ASSERT_API(mbedtls_ccm_setkey(pCtx, MBEDTLS_CIPHER_ID_AES, KEY, 8 * sizeof(KEY)) == 0);
 
     /* perform cryptographic operation */
-    RUNIT_ASSERT_API(mbedtls_ccm_star_encrypt_and_tag(pCtx, sizeof(MSG), nonceBuff, MBEDTLS_AESCCM_STAR_NONCE_SIZE_BYTES, AD, sizeof(AD), MSG, buf, buf + sizeof(MSG), TAG_LEN) == 0);
+    RUNIT_ASSERT_API(mbedtls_ccm_star_encrypt_and_tag(pCtx, sizeof(MSG), nonceBuff, AESCCM_STAR_NONCE_SIZE_BYTES, AD, sizeof(AD), MSG, buf, buf + sizeof(MSG), TAG_LEN) == 0);
 
     RUNIT_PRINT_BUF(buf, sizeof(MSG) + TAG_LEN, "signed");
 
@@ -81,7 +81,7 @@ static RunItError_t runIt_ccmStarEncOnly(void)
     RUNIT_ASSERT(memcmp(buf, RES, sizeof(MSG) + TAG_LEN) == 0);
 
     /* perform cryptographic operation */
-    RUNIT_ASSERT_API(mbedtls_ccm_star_auth_decrypt(pCtx, sizeof(MSG), nonceBuff, MBEDTLS_AESCCM_STAR_NONCE_SIZE_BYTES, AD, sizeof(AD), RES, buf, RES + sizeof(MSG), TAG_LEN) == 0);
+    RUNIT_ASSERT_API(mbedtls_ccm_star_auth_decrypt(pCtx, sizeof(MSG), nonceBuff, AESCCM_STAR_NONCE_SIZE_BYTES, AD, sizeof(AD), RES, buf, RES + sizeof(MSG), TAG_LEN) == 0);
 
     RUNIT_PRINT_BUF(buf, sizeof(MSG) + TAG_LEN, "verified");
 
@@ -111,7 +111,7 @@ static RunItError_t runIt_ccmStar(void)
     static const size_t TAG_LEN = 16;
 
     uint32_t FrameCounter = 5;
-    unsigned char nonceBuff[MBEDTLS_AESCCM_STAR_NONCE_SIZE_BYTES];
+    unsigned char nonceBuff[AESCCM_STAR_NONCE_SIZE_BYTES];
     uint8_t srcAddr[16] = { 0x39, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e };
 
     uint8_t buf[40];
@@ -133,7 +133,7 @@ static RunItError_t runIt_ccmStar(void)
     RUNIT_ASSERT_API(mbedtls_ccm_setkey(pCtx, MBEDTLS_CIPHER_ID_AES, KEY, 8 * sizeof(KEY)) == 0);
 
     /* perform cryptographic operation */
-    RUNIT_ASSERT_API(mbedtls_ccm_star_encrypt_and_tag(pCtx, sizeof(MSG), nonceBuff, MBEDTLS_AESCCM_STAR_NONCE_SIZE_BYTES, AD, sizeof(AD), MSG, buf, buf + sizeof(MSG), TAG_LEN) == 0);
+    RUNIT_ASSERT_API(mbedtls_ccm_star_encrypt_and_tag(pCtx, sizeof(MSG), nonceBuff, AESCCM_STAR_NONCE_SIZE_BYTES, AD, sizeof(AD), MSG, buf, buf + sizeof(MSG), TAG_LEN) == 0);
 
     RUNIT_PRINT_BUF(buf, sizeof(MSG) + TAG_LEN, "signed");
 
@@ -141,7 +141,7 @@ static RunItError_t runIt_ccmStar(void)
     RUNIT_ASSERT(memcmp(buf, RES, sizeof(MSG) + TAG_LEN) == 0);
 
     /* perform cryptographic operation */
-    RUNIT_ASSERT_API(mbedtls_ccm_star_auth_decrypt(pCtx, sizeof(MSG), nonceBuff, MBEDTLS_AESCCM_STAR_NONCE_SIZE_BYTES, AD, sizeof(AD), RES, buf, RES + sizeof(MSG), TAG_LEN) == 0);
+    RUNIT_ASSERT_API(mbedtls_ccm_star_auth_decrypt(pCtx, sizeof(MSG), nonceBuff, AESCCM_STAR_NONCE_SIZE_BYTES, AD, sizeof(AD), RES, buf, RES + sizeof(MSG), TAG_LEN) == 0);
 
     RUNIT_PRINT_BUF(buf, sizeof(MSG) + TAG_LEN, "verified");
 
