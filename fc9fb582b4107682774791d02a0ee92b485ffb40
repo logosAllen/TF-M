@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ef2c3a_dd912f82",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2021-08-30T11:23:43Z",
+      "side": 1,
+      "message": "Shouldn\u0027t all the added *_END definitions contain -1 so that they actually specify the last address in the given region, not the first address in the next one (those values are then assigned to the periph_limit field in the platform_data_t structure), similarly to what is done for the UART and TIMER regions?",
+      "revId": "fc9fb582b4107682774791d02a0ee92b485ffb40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e0f3bc_5b84b861",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2021-08-30T11:23:43Z",
+      "side": 1,
+      "message": "Since this partition (and also the driver one) has to be in the secure RAM, I think defining its start as:\n\n #define FF_TEST_SERVER_PARTITION_MMIO_START   (NS_DATA_LIMIT + 1)\n\nwould make this more visible. A comment here regarding such requirement would also not hurt.",
+      "revId": "fc9fb582b4107682774791d02a0ee92b485ffb40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
