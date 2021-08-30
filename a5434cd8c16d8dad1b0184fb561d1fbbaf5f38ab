@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9750b91_09b9c022",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-30T09:04:25Z",
+      "side": 0,
+      "message": "I would still keep this line for understanding even though the nv counter template file assign the default device.",
+      "revId": "a5434cd8c16d8dad1b0184fb561d1fbbaf5f38ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

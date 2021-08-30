@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e83831f_45bca96b",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-30T09:04:25Z",
+      "side": 1,
+      "message": "FLASH_AREA_IMAGE_SECTOR_SIZE and FLASH_SECTOR_SIZE\n\nIs it better to use same macro for the above ?",
+      "range": {
+        "startLine": 175,
+        "startChar": 42,
+        "endLine": 175,
+        "endChar": 59
+      },
+      "revId": "378b1c2b43d58ef86de5e31ab70c526f275d968e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
