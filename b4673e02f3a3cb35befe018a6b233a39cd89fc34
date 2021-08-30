@@ -71,6 +71,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9176e3_b0ed508a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-08-30T03:12:42Z",
+      "side": 1,
+      "message": "Put -1 here as the corresponding test patch shall be rebased.\nThe test commit ID will be changed. Pls update the commit ID in default config.",
+      "revId": "b4673e02f3a3cb35befe018a6b233a39cd89fc34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89b975c1_1810baff",
