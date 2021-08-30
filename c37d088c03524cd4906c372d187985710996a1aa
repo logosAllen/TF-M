@@ -50,6 +50,24 @@
       "message": "The order 2-\u003e1 reflects historical changes in the FFM spec but not natural for a reader. A few people having such background and will be less those in future. \nSuggest to write documents assuming a new reader with no historical or background knowledge. \nWorth to briefly describe changes in interrupt handling between v1.0 and v1.1, mentioning that SLIH was the only available in v1.0.",
       "revId": "c37d088c03524cd4906c372d187985710996a1aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acc80bf_087729aa",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-30T02:54:40Z",
+      "side": 1,
+      "message": "Understood, order has been swapped.",
+      "parentUuid": "5b7479ff_eba8d176",
+      "revId": "c37d088c03524cd4906c372d187985710996a1aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
