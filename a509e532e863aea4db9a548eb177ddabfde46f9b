@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2f5181_5983ab55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "This commit also adds the flash/ram backing implementation of OTP apis. I think, the implementation code should be added as a separate commit for better  understanding.",
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df76d7c_f3e5c955",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "A config check which make sures OTP_NV_COUNTERS_RAM_EMULATION is ON only when PLATFORM_DEFAULT_OTP is ON might help.",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea071a86_b65cad06",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "This should also say that if OFF then FLASH is used.",
+      "range": {
+        "startLine": 95,
+        "startChar": 69,
+        "endLine": 95,
+        "endChar": 109
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576ad74f_d46f9d9e",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "Does it make sense to separate this logic to a different file, plat_default_otp_layout_ram_impl.c? Please see comment on the header file.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b03cfb7_c6bbffd8",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "Why ITS Flash Driver? nv_counter.c uses the default FLASH_DEV_NAME driver.",
+      "range": {
+        "startLine": 75,
+        "startChar": 38,
+        "endLine": 75,
+        "endChar": 62
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba539d3_3980729f",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "Similar code exist in nv_counter.c as well, is there a way to move this check to a common file? Or isn\u0027t the nv_counter.c check enough?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 6
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3c06b4_1c3f531c",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "I think name of this file and content of this file should be generic:\nplat_default_otp_layout.h\n\nThen flash and ram implementation can be separated into two files:\nplat_default_otp_layout_flash_impl.c\nplat_default_otp_layout_ram_impl.c",
+      "range": {
+        "startLine": 2,
+        "startChar": 15,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c882ce_d2e69699",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "Does it make sense to also include below nv counters inside PLATFORM_DEFAULT_OTP macro. I think there is no need of PLATFORM_DEFAULT_OTP macro in this file as this file will only be compiled when PLATFORM_DEFAULT_OTP config is TRUE.",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f1afd0_25820cfc",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "This macro is declared in a letter commit but that should be part of this commit.",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5f4fae_46137b8b",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "I think better name would be \"read_to_output\" otherwise having \"write_output\" inside read function \"tfm_plat_otp_read\" looks confusing.",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc9e47b_4e24754e",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-08-31T04:48:54Z",
+      "side": 1,
+      "message": "On similar logic of above comment, consider \"write_from_input\"",
+      "range": {
+        "startLine": 109,
+        "startChar": 27,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
