@@ -87,6 +87,7 @@ endif()
 target_link_libraries(tfm_spm
     PUBLIC
         tfm_arch
+        tfm_sprt
     PRIVATE
         psa_interface
         platform_s
