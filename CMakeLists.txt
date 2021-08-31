@@ -51,6 +51,17 @@ endif()
 
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
+# Find ccache and when available use it when compiling, preprocessing
+# and linking. Can be disabled with USE_CCACHE="0".
+if(USE_CCACHE STREQUAL "0")
+else()
+  find_program(CCACHE_FOUND ccache)
+  if(CCACHE_FOUND)
+    set_property(GLOBAL PROPERTY RULE_LAUNCH_COMPILE ccache)
+    set_property(GLOBAL PROPERTY RULE_LAUNCH_LINK    ccache)
+  endif()
+endif()
+
 ############################### Compiler configuration #########################
 
 #Legacy compat option - load CMAKE_TOOLCHAIN_FILE as a TFM_TOOLCHAIN_FILE
