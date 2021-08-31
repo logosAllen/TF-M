@@ -83,6 +83,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0da59b_bbc41e9b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-31T05:37:50Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "1fedff56_1c499331",
+      "range": {
+        "startLine": 700,
+        "startChar": 41,
+        "endLine": 700,
+        "endChar": 62
+      },
+      "revId": "c5e645d537a3a563b2da57ba0e31b2f749f979f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8036abc5_516d1639",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "The limitation will be covered in the following mmio asset binding patches.",
       "parentUuid": "8036abc5_516d1639",
+      "range": {
+        "startLine": 801,
+        "startChar": 28,
+        "endLine": 801,
+        "endChar": 49
+      },
+      "revId": "c5e645d537a3a563b2da57ba0e31b2f749f979f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662d0b85_eeb4d2f2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-08-31T05:37:50Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "a8c489e2_08f903d5",
       "range": {
         "startLine": 801,
         "startChar": 28,
