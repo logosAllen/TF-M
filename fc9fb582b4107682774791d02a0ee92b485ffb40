@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a73e10d6_581145e9",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-08-31T13:44:31Z",
+      "side": 1,
+      "message": "I tried looking for usage of the definitions in the code, but I can couldn\u0027t find anything helpful. Anyway, by looking at other platforms, and as you say UART and TIMER, I think *_END - 1 makes more sense, so I updated to that.",
+      "parentUuid": "e7ef2c3a_dd912f82",
+      "revId": "fc9fb582b4107682774791d02a0ee92b485ffb40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74e0f3bc_5b84b861",
         "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-30T11:23:43Z",
       "side": 1,
       "message": "Since this partition (and also the driver one) has to be in the secure RAM, I think defining its start as:\n\n #define FF_TEST_SERVER_PARTITION_MMIO_START   (NS_DATA_LIMIT + 1)\n\nwould make this more visible. A comment here regarding such requirement would also not hurt.",
+      "revId": "fc9fb582b4107682774791d02a0ee92b485ffb40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4fda5d4_b1b0d9fa",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-08-31T13:44:31Z",
+      "side": 1,
+      "message": "I agree that these definitions became pretty confusing. I took your suggestion, moved the NVMEM region to a dummy definition where it is used, and added a comment on the regions. Hopefully it is less confusing now :)",
+      "parentUuid": "74e0f3bc_5b84b861",
       "revId": "fc9fb582b4107682774791d02a0ee92b485ffb40",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
