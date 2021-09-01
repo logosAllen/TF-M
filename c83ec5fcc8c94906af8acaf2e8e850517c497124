@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ee0a67_d98f597d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-01T09:04:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b142125_02aa042b",
+      "range": {
+        "startLine": 690,
+        "startChar": 25,
+        "endLine": 690,
+        "endChar": 37
+      },
+      "revId": "c83ec5fcc8c94906af8acaf2e8e850517c497124",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3536fb17_48fb69d2",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-01T08:20:44Z",
       "side": 1,
       "message": "（ ） is unnecessary.",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "c83ec5fcc8c94906af8acaf2e8e850517c497124",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17057948_cc550fd4",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-01T09:04:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3536fb17_48fb69d2",
       "range": {
         "startLine": 19,
         "startChar": 26,
