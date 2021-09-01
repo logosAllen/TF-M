@@ -16,6 +16,24 @@
       "message": "This cmake code is used in several files. A cmake macro can be defined, for example,\nmacro(set_flags_depends_on_cache_var EXPRESSION TARGET_FLAG)\n    string(REGEX MATCH ${EXPRESSION} _S_TEST_FOUND \"${CACHE_VAR}\")\n    if (_S_TEST_FOUND AND \"${${CACHE_VAR}}\")\n        set(EXPRESSION TARGET_FLAG ON)\n        break()\n    endif()\nendmacro()",
       "revId": "837dd74ce79b6bd1670e59a3ea54d050cac52924",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920225e9_e34c99fa",
+        "filename": "lib/ext/tf-m-tests/tf-m-tests.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T08:34:58Z",
+      "side": 1,
+      "message": "This is a temporary patch. The two blocks here will be moved to tf-m-test repo in next patch: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11167/7.\n\nSo actually the macro function will only cover 2 blocks, in tf-m-tests and TF-M respectively. So I\u0027d keep the code block as it is more straightforward.",
+      "parentUuid": "1c5aca02_1f8a7fa8",
+      "revId": "837dd74ce79b6bd1670e59a3ea54d050cac52924",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
