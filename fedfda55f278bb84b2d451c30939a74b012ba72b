@@ -52,6 +52,63 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6a3994_9780c1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "Nice work. Some comments on description details.",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5984c83_b44f25bb",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "TF-M regression tests",
+      "range": {
+        "startLine": 8,
+        "startChar": 21,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13074033_b96c5c81",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "\"TF-M regression tests test whether changes to TF-M features work as expected.\"\n\nIt is the target of \"regression\" tests: make sure SW with changes still perform well: https://en.wikipedia.org/wiki/Regression_testing",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bca719f_11edd3a0",
@@ -94,6 +151,122 @@
         "startChar": 19,
         "endLine": 31,
         "endChar": 77
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742552f4_485b7c87",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "Probably more specific based on Chris\u0027 comment:\n\n\"Source code for test framework code, managing test suites\"",
+      "parentUuid": "8bca719f_11edd3a0",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa473819_0b7833c3",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "I\u0027d suggest to simplify it a bit as the details will be covered later:\n\n\"A test configuration controls whether one or multiple test suites are enabled.\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 69
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa87181_d185fab2",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "The test suite folder can be organized as the figure below.\n\nImoo, the following structure can be one of options. There might be other alternatives. Besides, it may vary during tf-m-tests restructure. So better to mention it is an example.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a719a30e_a25ee35f",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "Imoo, it can be more straightforward.\n\n\"Developers shall assign corresponding test configure to control the test suite.\"",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc53da4_d8b6845f",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "It is great to use examples in description. While it is unnecessary to insert example in every line.\n(For example, ) this config can be described as ``TEST_NS_\u003cTEST_NAME\u003e``, which is more general.",
+      "range": {
+        "startLine": 93,
+        "startChar": 53,
+        "endLine": 93,
+        "endChar": 64
       },
       "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -148,6 +321,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75900fe6_f34438fb",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "with the prefix ``TEST_S_`` and ``TEST_NS_``, for secure regression test and non-secure regression test respectively.\nOtherwise, tf-m-tests build system may not recognize it.",
+      "range": {
+        "startLine": 97,
+        "startChar": 60,
+        "endLine": 98,
+        "endChar": 32
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8ac026_8fa10779",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "\"The setting is performed in following four steps\"?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 34
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "530e45e3_0fea552f",
         "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
         "patchSetId": 1
@@ -187,6 +406,98 @@
         "startLine": 106,
         "startChar": 50,
         "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18862d4_9b51a736",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "minor suggestion: perhaps you can use # to replace the number. Sphinx will number the list automatically.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 5
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445151b1_5c8a73c1",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "TEST_NS_\u003cTEST_NAME\u003e",
+      "range": {
+        "startLine": 107,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 20
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efcd3e3f_efdcdadc",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "I\u0027m not very sure but it looks like the second-level list may require larger indentation, for example 8 spaces?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b7e6f9_bee9d5fe",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "\"build\" may be more general.\n\n\"compilation\" just compiles, does not link",
+      "range": {
+        "startLine": 147,
+        "startChar": 53,
+        "endLine": 147,
         "endChar": 64
       },
       "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
@@ -242,6 +553,160 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a5e1cb9_9acb0332",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "example",
+      "range": {
+        "startLine": 148,
+        "startChar": 58,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1074b3_a44f87b3",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "add_library(tfm_test_suite_exp_ns) ?",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a1cbdf_4553265d",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "Suggest not add unnecessary blank line",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a79bad4_7d2e110e",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad901a6_7437a8d9",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "perhaps you can also add dummy code block for terget_source() and target_include_directoreis().",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8d9cda_7de5392e",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "Suggest to add \"......\" before line 196 to indicate there are existing test cases in the array.",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab5c5da_9386387e",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "Can you rephrase this line?\n\n\"secure CPU\" is very confusing. Besides, test_service is optional so please add more details.",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 62
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f407191_2dcf9009",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": ". They ...\n\nbreak the sentence.",
+      "range": {
+        "startLine": 233,
+        "startChar": 59,
+        "endLine": 233,
+        "endChar": 60
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bd2e802_908e9600",
         "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
         "patchSetId": 1
@@ -289,6 +754,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "975f9078_2a8e39e3",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "\"scope judgement\" sounds vague. Probably are you trying to say \"developers shall determine the proper test scope\"?",
+      "range": {
+        "startLine": 284,
+        "startChar": 61,
+        "endLine": 285,
+        "endChar": 23
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "445e5df3_e5e7819c",
         "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
         "patchSetId": 1
@@ -329,6 +817,29 @@
         "startChar": 4,
         "endLine": 297,
         "endChar": 8
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13048d2_5478dbc6",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T03:24:02Z",
+      "side": 1,
+      "message": "Test service manifests shall be set in ....",
+      "range": {
+        "startLine": 297,
+        "startChar": 39,
+        "endLine": 298,
+        "endChar": 14
       },
       "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
