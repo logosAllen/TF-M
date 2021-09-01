@@ -79,7 +79,8 @@ if (TEST_NS_ATTESTATION OR
     TEST_NS_IPC OR
     TEST_NS_SLIH_IRQ OR
     TEST_NS_FLIH_IRQ OR
-    TEST_NS_MULTI_CORE)
+    TEST_NS_MULTI_CORE OR
+    EXTRA_NS_TEST_SUITES_PATHS)
     set(TEST_FRAMEWORK_NS       ON        CACHE BOOL      "Whether to build NS regression tests framework")
 endif()
 
@@ -91,7 +92,8 @@ if (TEST_S_ATTESTATION OR
     TEST_S_PS OR
     TEST_S_PLATFORM OR
     TEST_S_FWU OR
-    TEST_S_IPC)
+    TEST_S_IPC OR
+    EXTRA_S_TEST_SUITES_PATHS)
     set(TEST_FRAMEWORK_S        ON        CACHE BOOL      "Whether to build S regression tests framework")
 endif()
 

@@ -74,7 +74,9 @@ if (TEST_S OR
     TEST_S_PS OR
     TEST_S_PLATFORM OR
     TEST_S_FWU OR
-    TEST_S_IPC)
+    TEST_S_IPC OR
+    EXTRA_NS_TEST_SUITES_PATHS OR
+    EXTRA_S_TEST_SUITES_PATHS)
 
     # TFM_TEST is an internal cmake temporary value to manage tf-m-tests source
     set(TFM_TEST ON)
