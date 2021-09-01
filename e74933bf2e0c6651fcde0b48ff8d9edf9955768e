@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f2631f_c063f634",
+        "filename": "config/tfm_secure_log.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T09:28:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6abb9816_486985d0",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "e74933bf2e0c6651fcde0b48ff8d9edf9955768e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bef47c5_df79988f",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-01T09:12:19Z",
       "side": 1,
       "message": "Does the tfm_sp_log_raw.c or the tfm_hal_sp_logdev_periph.c use any definitions in tfm_partition_defs?",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "e74933bf2e0c6651fcde0b48ff8d9edf9955768e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c1fe3d_f676d97b",
+        "filename": "secure_fw/partitions/lib/sprt/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T09:28:37Z",
+      "side": 1,
+      "message": "See line 36.\n\ntfm_partition_defs then is linked by other module to transfer log setting.",
+      "parentUuid": "4bef47c5_df79988f",
       "range": {
         "startLine": 64,
         "startChar": 12,
