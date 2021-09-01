@@ -290,6 +290,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bd0e66d_118310f2",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-01T06:38:15Z",
+      "side": 1,
+      "message": "Is this comment conflict with \"const\" struct?",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "512cf250_ba7e11a8",
         "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
         "patchSetId": 9
