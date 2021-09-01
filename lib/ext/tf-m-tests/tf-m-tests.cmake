@@ -12,7 +12,7 @@ get_cmake_property(CACHE_VARS CACHE_VARIABLES)
 # selected corresponding features to support non-secure regression tests.
 foreach(CACHE_VAR ${CACHE_VARS})
     string(REGEX MATCH "^TEST_NS.*" _NS_TEST_FOUND "${CACHE_VAR}")
-    if (_NS_TEST_FOUND AND "${${CACHE_VAR}}")
+    if (_NS_TEST_FOUND AND "${${CACHE_VAR}}" OR EXTRA_NS_TEST_SUITES_PATHS)
         # TFM_NS_REG_TEST is a TF-M internal cmake flag to manage building
         # tf-m-tests non-secure regression tests related source
         set(TFM_NS_REG_TEST ON)
@@ -25,7 +25,7 @@ endforeach()
 # selected corresponding features to support secure regression tests.
 foreach(CACHE_VAR ${CACHE_VARS})
     string(REGEX MATCH "^TEST_S.*" _S_TEST_FOUND "${CACHE_VAR}")
-    if (_S_TEST_FOUND AND "${${CACHE_VAR}}")
+    if (_S_TEST_FOUND AND "${${CACHE_VAR}}" OR EXTRA_S_TEST_SUITES_PATHS)
         # TFM_S_REG_TEST is a TF-M internal cmake flag to manage building
         # tf-m-tests secure regression tests related source
         set(TFM_S_REG_TEST ON)
