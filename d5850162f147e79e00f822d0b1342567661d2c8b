@@ -997,6 +997,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c587db_e6dac47d",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-01T07:16:30Z",
+      "side": 1,
+      "message": "This change will be deprecated together with FIH changes in next patch-set.",
+      "parentUuid": "a476257c_9447e79d",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 6
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "750741bc_159af0cc",
@@ -1081,6 +1105,24 @@
       "writtenOn": "2021-09-01T03:11:19Z",
       "side": 1,
       "message": "The changes in this file does not seem to relate with this patch?",
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec62d40c_275d7ea6",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-01T07:16:30Z",
+      "side": 1,
+      "message": "will add a new patch for this change.",
+      "parentUuid": "088f01cc_27d838a1",
       "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
