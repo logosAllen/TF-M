@@ -33,6 +33,29 @@
       "message": "Staging CI passed: https://ci.staging.trustedfirmware.org/blue/organizations/jenkins/tf-m-with-test-repo/detail/tf-m-with-test-repo/173/pipeline",
       "revId": "fae61e76c159be7683c310f49ed2192dfacee87f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5b780a_dabf5643",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-01T10:01:49Z",
+      "side": 1,
+      "message": "0326315\nplease double check it",
+      "range": {
+        "startLine": 185,
+        "startChar": 41,
+        "endLine": 185,
+        "endChar": 48
+      },
+      "revId": "fae61e76c159be7683c310f49ed2192dfacee87f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
