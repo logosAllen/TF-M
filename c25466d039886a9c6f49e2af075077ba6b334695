@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e20d0c_b57f5ee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T02:02:01Z",
+      "side": 1,
+      "message": "Thanks for the validation scheme.\nI understand that you are trying to check the test flags against mbed TLS setting and it is a good idea, but I\u0027d like to remind you that TF-M is trying to decoupling tf-m-tests dedicated configs from trustedfirmware-m repo. So I\u0027d suggest to perform those check inside tf-m-tests.\n",
+      "revId": "c25466d039886a9c6f49e2af075077ba6b334695",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b02ae9b_d4d4aaf0",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T02:02:01Z",
+      "side": 1,
+      "message": "It is a good idea to validate test config with mbed TLS setting.\nBut I\u0027m concerned that it may not make much sense to include those test dedicated config flag into Crypto service, just for config check.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "c25466d039886a9c6f49e2af075077ba6b334695",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
