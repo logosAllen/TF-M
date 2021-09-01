@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5aca02_1f8a7fa8",
+        "filename": "lib/ext/tf-m-tests/tf-m-tests.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-01T08:28:02Z",
+      "side": 1,
+      "message": "This cmake code is used in several files. A cmake macro can be defined, for example,\nmacro(set_flags_depends_on_cache_var EXPRESSION TARGET_FLAG)\n    string(REGEX MATCH ${EXPRESSION} _S_TEST_FOUND \"${CACHE_VAR}\")\n    if (_S_TEST_FOUND AND \"${${CACHE_VAR}}\")\n        set(EXPRESSION TARGET_FLAG ON)\n        break()\n    endif()\nendmacro()",
+      "revId": "837dd74ce79b6bd1670e59a3ea54d050cac52924",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
