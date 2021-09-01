@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db8ab01_c13ce7ee",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-01T14:41:42Z",
+      "side": 1,
+      "message": "?\nRemember I defined a macro, which is LOAD_NO_MORE, which looks more proper:\n\n- This fucntion is a assured function, which means it would panic if there are errors, so INVALID value can\u0027t be returned.\n- Hence a NULL is indicating: NO MORE TO LOAD",
+      "range": {
+        "startLine": 690,
+        "startChar": 25,
+        "endLine": 690,
+        "endChar": 46
+      },
+      "revId": "3ddf5a88478ebdbdd359573bb39f188a5d434d0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
