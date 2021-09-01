@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "decba3f9_f81f51c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-01T02:13:11Z",
+      "side": 1,
+      "message": "LGTM as it is a quick fix for an existing build failure.\nBut I\u0027m wondering if tfm_spm shall be linked to tfm_sprt, instead of linking tfm_sprt to tfm_spm. tfm_sprt is used between SPs and SPM shall provide support to it.\nI\u0027d suggest to sort out the dependency later and refine the implementation if necessary.",
+      "revId": "a747963b79bc0c82e89e45a9a9ba85122225b075",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
