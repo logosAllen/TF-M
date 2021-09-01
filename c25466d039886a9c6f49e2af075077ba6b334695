@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49034625_196e7b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-01T09:18:09Z",
+      "side": 1,
+      "message": "Since tfm is decoupling with tfm-tests, I think no need to do the crypto test check in tfm now.",
+      "parentUuid": "49e20d0c_b57f5ee5",
+      "revId": "c25466d039886a9c6f49e2af075077ba6b334695",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b02ae9b_d4d4aaf0",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-01T02:02:01Z",
       "side": 1,
       "message": "It is a good idea to validate test config with mbed TLS setting.\nBut I\u0027m concerned that it may not make much sense to include those test dedicated config flag into Crypto service, just for config check.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "c25466d039886a9c6f49e2af075077ba6b334695",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c0de74_05152f9d",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-01T09:18:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b02ae9b_d4d4aaf0",
       "range": {
         "startLine": 74,
         "startChar": 0,
