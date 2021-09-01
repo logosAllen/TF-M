@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f349d35_1502db65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-01T22:16:26Z",
+      "side": 1,
+      "message": "Just some notes, this patch is implementing a function that gets TRNG data from the CC312. It is more or less the equivalent of the mbedtls_hardware_poll with some changes. The signature of this function is based on the psa-driver-interface.md document in the mbedtls repo. At this stage the flags are not used since they are not defined in mbedtls. In the current stage of the PSA implementation I am not sure where it can be plugged in the driver_wrappers file. It needs some discussion. ",
+      "revId": "25e90043414c47f2699d577ecf9c160720fbe0fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
