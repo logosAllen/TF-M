@@ -55,6 +55,184 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d53d0b3_4b69ce68",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "includes",
+      "range": {
+        "startLine": 348,
+        "startChar": 23,
+        "endLine": 348,
+        "endChar": 29
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c962ea6_6dbbf327",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "\"updates\", to reflect to API naming.",
+      "range": {
+        "startLine": 350,
+        "startChar": 38,
+        "endLine": 350,
+        "endChar": 47
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3a9f14_cb6bf4c2",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "+ \"only\"",
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645c74da_0af549b8",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "\"updates\"",
+      "range": {
+        "startLine": 351,
+        "startChar": 38,
+        "endLine": 351,
+        "endChar": 47
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37174a5_f4fa1e58",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "No mention on MPU, does not have to be MPU to do isolations.",
+      "range": {
+        "startLine": 352,
+        "startChar": 43,
+        "endLine": 352,
+        "endChar": 50
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50f7a4e_2d0433ca",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "Suggest to remove, these could be platform dependent.",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 76
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22f3e9c_c24328b0",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "boundary",
+      "range": {
+        "startLine": 361,
+        "startChar": 30,
+        "endLine": 361,
+        "endChar": 36
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0cb361_41299b47",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "boundary?",
+      "range": {
+        "startLine": 417,
+        "startChar": 49,
+        "endLine": 417,
+        "endChar": 55
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16ea3911_f2ed27a4",
         "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
         "patchSetId": 9
@@ -111,6 +289,99 @@
         "startChar": 8,
         "endLine": 88,
         "endChar": 9
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aeaf121_412b62cf",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "I guess it\u0027s using the same machenism and L3 above.",
+      "parentUuid": "512cf250_ba7e11a8",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684fd96c_4554165c",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "Should return error if ARRAY_SIZE(isolation_regions) \u003e MPU_REGION_NUM",
+      "range": {
+        "startLine": 170,
+        "startChar": 20,
+        "endLine": 170,
+        "endChar": 71
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c0cfa8_4fb1c3b1",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "What\u0027s the justification of introducing a local cfg and make a copy here?\n(I know the isolation regions are chagned to RO.)",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 18
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66532b99_13a812a3",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "Please remove this comment. And put \"This platform has named regions only.\"",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 5
       },
       "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -180,6 +451,29 @@
         "startChar": 38,
         "endLine": 223,
         "endChar": 51
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a66a25_23647da7",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "Isn\u0027t it 16:\n#define MPU_REGION_NUM                  16",
+      "range": {
+        "startLine": 225,
+        "startChar": 45,
+        "endLine": 225,
+        "endChar": 46
       },
       "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -440,6 +734,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a03beecf_e8aee302",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ea66175e_467d2df1",
+      "range": {
+        "startLine": 284,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 55
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b2b9f6_a15fa53e",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "Move declarations together.",
+      "range": {
+        "startLine": 285,
+        "startChar": 11,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0edb55_e875ef06",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "Move declarations together.",
+      "range": {
+        "startLine": 305,
+        "startChar": 16,
+        "endLine": 305,
+        "endChar": 56
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31368a32_5ed049fd",
         "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
         "patchSetId": 9
@@ -591,6 +955,23 @@
         "endLine": 657,
         "endChar": 34
       },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088f01cc_27d838a1",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-01T03:11:19Z",
+      "side": 1,
+      "message": "The changes in this file does not seem to relate with this patch?",
       "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
