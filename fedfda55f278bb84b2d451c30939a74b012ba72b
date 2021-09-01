@@ -92,6 +92,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99440a00_cfb19876",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5984c83_b44f25bb",
+      "range": {
+        "startLine": 8,
+        "startChar": 21,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13074033_b96c5c81",
@@ -105,6 +129,24 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "\"TF-M regression tests test whether changes to TF-M features work as expected.\"\n\nIt is the target of \"regression\" tests: make sure SW with changes still perform well: https://en.wikipedia.org/wiki/Regression_testing",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcb0e3e_7367b085",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13074033_b96c5c81",
       "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -180,6 +222,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc578f5_6599e95c",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "742552f4_485b7c87",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa473819_0b7833c3",
@@ -193,6 +259,30 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "I\u0027d suggest to simplify it a bit as the details will be covered later:\n\n\"A test configuration controls whether one or multiple test suites are enabled.\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 69
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0043f76_8e4c9950",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa473819_0b7833c3",
       "range": {
         "startLine": 41,
         "startChar": 1,
@@ -226,6 +316,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79af1cf8_9e3416b4",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "caa87181_d185fab2",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a719a30e_a25ee35f",
@@ -249,6 +363,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6e0484_061f4ab2",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a719a30e_a25ee35f",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bc53da4_d8b6845f",
@@ -262,6 +400,30 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "It is great to use examples in description. While it is unnecessary to insert example in every line.\n(For example, ) this config can be described as ``TEST_NS_\u003cTEST_NAME\u003e``, which is more general.",
+      "range": {
+        "startLine": 93,
+        "startChar": 53,
+        "endLine": 93,
+        "endChar": 64
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e333ff4e_883380a9",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9bc53da4_d8b6845f",
       "range": {
         "startLine": 93,
         "startChar": 53,
@@ -342,6 +504,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "813c2f66_f42f2414",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75900fe6_f34438fb",
+      "range": {
+        "startLine": 97,
+        "startChar": 60,
+        "endLine": 98,
+        "endChar": 32
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac8ac026_8fa10779",
@@ -355,6 +541,30 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "\"The setting is performed in following four steps\"?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 34
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528d1465_87dcf375",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac8ac026_8fa10779",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -435,6 +645,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0b753f_8d107adf",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c18862d4_9b51a736",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 5
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "445151b1_5c8a73c1",
@@ -448,6 +682,30 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "TEST_NS_\u003cTEST_NAME\u003e",
+      "range": {
+        "startLine": 107,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 20
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f88f54_c8038cd9",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "445151b1_5c8a73c1",
       "range": {
         "startLine": 107,
         "startChar": 17,
@@ -483,6 +741,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05a1a062_8492b012",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "It can work.",
+      "parentUuid": "efcd3e3f_efdcdadc",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87b7e6f9_bee9d5fe",
         "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
         "patchSetId": 1
@@ -494,6 +776,30 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "\"build\" may be more general.\n\n\"compilation\" just compiles, does not link",
+      "range": {
+        "startLine": 147,
+        "startChar": 53,
+        "endLine": 147,
+        "endChar": 64
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407914d3_d238528e",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87b7e6f9_bee9d5fe",
       "range": {
         "startLine": 147,
         "startChar": 53,
@@ -574,6 +880,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81722b5_af35f6e3",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a5e1cb9_9acb0332",
+      "range": {
+        "startLine": 148,
+        "startChar": 58,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b1074b3_a44f87b3",
@@ -587,6 +917,24 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "add_library(tfm_test_suite_exp_ns) ?",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b036ab7_3811330e",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b1074b3_a44f87b3",
       "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -608,6 +956,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e9998b_34d4443a",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16a1cbdf_4553265d",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a79bad4_7d2e110e",
@@ -621,6 +987,24 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "ditto",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a9d7cf_8a5c3dbf",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a79bad4_7d2e110e",
       "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -642,6 +1026,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f047e2e_2eca440a",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ad901a6_7437a8d9",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c8d9cda_7de5392e",
@@ -655,6 +1057,24 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "Suggest to add \"......\" before line 196 to indicate there are existing test cases in the array.",
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53291163_4ae426f5",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9c8d9cda_7de5392e",
       "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -682,6 +1102,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dc43d4_a4d5e2c1",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aab5c5da_9386387e",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 62
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f407191_2dcf9009",
@@ -695,6 +1139,30 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": ". They ...\n\nbreak the sentence.",
+      "range": {
+        "startLine": 233,
+        "startChar": 59,
+        "endLine": 233,
+        "endChar": 60
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c05dbe9_47296ef1",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f407191_2dcf9009",
       "range": {
         "startLine": 233,
         "startChar": 59,
@@ -775,6 +1243,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b67cbd_10efff9a",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "975f9078_2a8e39e3",
+      "range": {
+        "startLine": 284,
+        "startChar": 61,
+        "endLine": 285,
+        "endChar": 23
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "445e5df3_e5e7819c",
@@ -835,6 +1327,30 @@
       "writtenOn": "2021-09-01T03:24:02Z",
       "side": 1,
       "message": "Test service manifests shall be set in ....",
+      "range": {
+        "startLine": 297,
+        "startChar": 39,
+        "endLine": 298,
+        "endChar": 14
+      },
+      "revId": "fedfda55f278bb84b2d451c30939a74b012ba72b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d93fe4b_686c85a5",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-01T07:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e13048d2_5478dbc6",
       "range": {
         "startLine": 297,
         "startChar": 39,
