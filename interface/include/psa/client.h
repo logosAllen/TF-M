@@ -12,6 +12,7 @@
 #include <stdint.h>
 
 #include "psa/error.h"
+#include "psa/config.h"
 
 #ifdef __cplusplus
 extern "C" {

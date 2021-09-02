@@ -4,7 +4,9 @@
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
-
+#ifdef NO_CROSS_BOUNDARY_CALL
+#undef NO_CROSS_BOUNDARY_CALL
+#endif
 #include <inttypes.h>
 #include <stdio.h>
 #include "psa/client.h"

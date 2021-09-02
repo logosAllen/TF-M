@@ -6,6 +6,7 @@
  */
 
 #include <inttypes.h>
+#include "compiler_ext_defs.h"
 #include "spm_ipc.h"
 #include "tfm_hal_device_header.h"
 #include "tfm_arch.h"
@@ -24,13 +25,16 @@
 #pragma required = do_schedule
 #endif
 
+static uint32_t pendsv_lock = EXC_RETURN_SECURE_STACK;
+
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
 #if !defined(__ICCARM__)
         ".syntax unified                    \n"
 #endif
-        "   movs    r0, #0x40               \n"
+        "   ldr     r0, =pendsv_lock        \n"
+        "   ldr     r0, [r0]                \n"
         "   mov     r1, lr                  \n"
         "   tst     r0, r1                  \n" /* Was NS interrupted by S? */
         "   beq     v8b_pendsv_exit         \n" /* Yes, do not schedule */
@@ -195,4 +199,34 @@ void tfm_arch_config_extensions(void)
 /* There is no FPCA in baseline. */
 void tfm_arch_clear_fp_status(void)
 {
+}
+
+__naked void arch_lock_scheduler(void)
+{
+    __ASM volatile(
+#ifndef __ICCARM__
+        ".syntax unified            \n"
+#endif
+        "cpsid  i                   \n"
+        "ldr    r0, =pendsv_lock    \n"
+        "movs   r1, #0x0            \n"
+        "str    r1, [r0, #0]        \n"
+        "cpsie  i                   \n"
+        "bx     lr                  \n"
+    );
+}
+
+__naked void arch_unlock_scheduler(void)
+{
+    __ASM volatile(
+#ifndef __ICCARM__
+        ".syntax unified                            \n"
+#endif
+        "cpsid  i                                   \n"
+        "ldr    r0, =pendsv_lock                    \n"
+        "ldr    r1, ="M2S(EXC_RETURN_SECURE_STACK)" \n"
+        "str    r1, [r0, #0]                        \n"
+        "cpsie  i                                   \n"
+        "bx     lr                                  \n"
+    );
 }

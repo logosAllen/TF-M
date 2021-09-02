@@ -6,6 +6,7 @@
  */
 
 #include <inttypes.h>
+#include "compiler_ext_defs.h"
 #include "tfm_hal_device_header.h"
 #include "region_defs.h"
 #include "tfm_arch.h"
@@ -25,10 +26,17 @@
 #pragma required = do_schedule
 #endif
 
+static uint32_t pendsv_lock = EXC_RETURN_SECURE_STACK;
+
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
-        "   tst     lr, #0x40               \n" /* Was NS interrupted by S? */
+#ifndef __ICCARM__
+        ".syntax unified                    \n"
+#endif
+        "   ldr     r0, =pendsv_lock        \n"
+        "   ldr     r0, [r0]                \n"
+        "   ands    r0, lr                  \n" /* Was NS interrupted by S? */
         "   beq     v8m_pendsv_exit         \n" /* Yes, do not schedule */
         "   push    {r0, lr}                \n" /* Save dummy R0, LR */
         "   bl      do_schedule             \n"
@@ -234,4 +242,34 @@ __attribute__((naked, noinline)) void tfm_arch_clear_fp_status(void)
                    "isb                      \n"
                    "bx   lr                  \n"
                   );
+}
+
+__naked void arch_lock_scheduler(void)
+{
+    __ASM volatile(
+#ifndef __ICCARM__
+        ".syntax unified                \n"
+#endif
+        "cpsid  i                       \n"
+        "ldr    r0, =pendsv_lock        \n"
+        "movs   r1, #0x0                \n"
+        "str    r1, [r0, #0]            \n"
+        "cpsie  i                       \n"
+        "bx     lr                      \n"
+    );
+}
+
+__naked void arch_unlock_scheduler(void)
+{
+    __ASM volatile(
+#ifndef __ICCARM__
+        ".syntax unified                            \n"
+#endif
+        "cpsid  i                                   \n"
+        "ldr    r0, =pendsv_lock                    \n"
+        "ldr    r1, ="M2S(EXC_RETURN_SECURE_STACK)" \n"
+        "str    r1, [r0, #0]                        \n"
+        "cpsie  i                                   \n"
+        "bx     lr                                  \n"
+    );
 }

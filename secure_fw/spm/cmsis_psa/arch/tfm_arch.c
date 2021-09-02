@@ -5,9 +5,23 @@
  *
  */
 
+#include "compiler_ext_defs.h"
 #include "tfm_arch.h"
 #include "tfm_core_utils.h"
 #include "utilities.h"
+
+__naked uint32_t tfm_arch_trigger_pendsv(void)
+{
+    __asm volatile(
+#ifndef __ICCARM__
+        ".syntax unified                            \n"
+#endif
+        "ldr    r0, ="M2S(ICSR_BASE)"               \n"
+        "ldr    r1, ="M2S(SCB_ICSR_PENDSVSET_Msk)"  \n"
+        "str    r1, [r0]                            \n"
+        "bx     lr                                  \n"
+    );
+}
 
 __attribute__((naked)) void tfm_arch_free_msp_and_exc_ret(uint32_t exc_return)
 {
