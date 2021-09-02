@@ -16,6 +16,24 @@
       "message": "When is this functions called? Which gerrit should I review to understand binding function?",
       "revId": "aeee7927730f39ae445da55febf1fe20d1155245",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5917f024_d415be46",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/secure/tfm_hal_isolation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-02T09:03:30Z",
+      "side": 1,
+      "message": "Please review this patch for more detail.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11036",
+      "parentUuid": "bfd09076_6dd83fe2",
+      "revId": "aeee7927730f39ae445da55febf1fe20d1155245",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
