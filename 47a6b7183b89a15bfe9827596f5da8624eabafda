@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887f94a5_7190dc73",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2021-09-02T12:25:19Z",
+      "side": 1,
+      "message": "It would be nice to enclose this definition in parentheses (the SERVER one as well). This will also provide the desired alignment without using those extra spaces.",
+      "revId": "47a6b7183b89a15bfe9827596f5da8624eabafda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
