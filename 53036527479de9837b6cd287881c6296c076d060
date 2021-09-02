@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24317d5_2956b6c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-02T13:58:24Z",
+      "side": 1,
+      "message": "Thanks for the patch Torstein. I left one last comment but Antonio or I will address that on master.",
+      "revId": "53036527479de9837b6cd287881c6296c076d060",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8cfcdb6_711c5595",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/cc3x_sym/driver/aesgcm_driver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-02T13:58:24Z",
+      "side": 1,
+      "message": "We shouldn\u0027t remove this guard, but it is required to build the patch. We need to apply a fix on master and add this back in once that has been applied. Let\u0027s leave this comment unresolved as reminder.",
+      "revId": "53036527479de9837b6cd287881c6296c076d060",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
