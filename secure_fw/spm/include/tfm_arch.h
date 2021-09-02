@@ -64,11 +64,12 @@ struct context_flih_ret_t {
     struct tfm_state_context_t state_ctx; /* ctx on SVC_PREPARE_DEPRIV_FLIH */
 };
 
-__attribute__ ((always_inline))
-__STATIC_INLINE void tfm_arch_trigger_pendsv(void)
-{
-    SCB->ICSR = SCB_ICSR_PENDSVSET_Msk;
-}
+/* Offset to the state context inside a thread context. */
+#define ARCH_CTX_FULL_TO_STATE_OFFSET offsetof(struct full_context_t, statctx)
+
+#define ARCH_SET_FULL_RETCODE(pfctx, retcode) do {                        \
+                ((struct full_context_t *)(pfctx))->statctx.r0 = retcode; \
+            } while (0)
 
 /**
  * \brief Get Link Register
@@ -106,6 +107,9 @@ __STATIC_INLINE void __set_CONTROL_SPSEL(uint32_t SPSEL)
     __ISB();
 }
 
+/* Trigger pendSV */
+uint32_t tfm_arch_trigger_pendsv(void);
+
 /* Set secure exceptions priority. */
 void tfm_arch_set_secure_exception_priorities(void);
 
@@ -135,5 +139,8 @@ void tfm_arch_init_context(void *p_ctx_ctrl,
 
 /* The p_ctx_ctrl must have been initialized by tfm_arch_init_context */
 uint32_t tfm_arch_refresh_hardware_context(void *p_ctx_ctrl);
+
+void arch_lock_scheduler(void);
+void arch_unlock_scheduler(void);
 
 #endif

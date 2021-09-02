@@ -94,6 +94,7 @@ target_link_libraries(tfm_secure_api
 set_source_files_properties(
     ${CMAKE_SOURCE_DIR}/interface/src/psa/psa_client.c
     ${CMAKE_SOURCE_DIR}/interface/src/psa/psa_service.c
+    ${CMAKE_SOURCE_DIR}/interface/src/psa/psa_direct.c
     PROPERTIES
     COMPILE_FLAGS $<$<C_COMPILER_ID:GNU>:-Wno-unused-parameter>
     COMPILE_FLAGS $<$<C_COMPILER_ID:ARMClang>:-Wno-unused-parameter>

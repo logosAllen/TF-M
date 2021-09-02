@@ -662,6 +662,16 @@ uint32_t tfm_spm_init(void)
     return thrd_start_scheduler(&p_curth);
 }
 
+void spm_api_plain_abi(struct abi_frame_t *fp)
+{
+    arch_lock_scheduler();
+    fp->p0 = fp->fn(fp->p0, fp->p1, fp->p2, fp->p3);
+    arch_unlock_scheduler();
+    if (thrd_next() != p_curth) {
+        fp->p0 = tfm_arch_trigger_pendsv();
+    }
+}
+
 union composite_return_t {
     struct {
         uint32_t  val1;

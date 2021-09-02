@@ -7,6 +7,7 @@
 
 #include <inttypes.h>
 #include "tfm_core_utils.h"
+#include "compiler_ext_defs.h"
 #include "tfm_hal_device_header.h"
 #include "tfm_arch.h"
 #include "spm_ipc.h"
@@ -208,3 +209,35 @@ void tfm_arch_clear_fp_status(void)
 {
 }
 #endif
+
+__naked void arch_lock_scheduler(void)
+{
+    __asm volatile(
+#ifndef __ICCARM__
+        ".syntax unified                \n"
+#endif
+        "cpsid  if                      \n"
+        "ldr    r0, =pendsv_lock        \n"
+        "movs   r1, #0x0                \n"
+        "str    r1, [r0, #0]            \n"
+        "cpsie  if                      \n"
+        "bx     lr                      \n"
+        ::"g" (pendsv_lock)
+    );
+}
+
+__naked void arch_unlock_scheduler(void)
+{
+    __asm volatile(
+#ifndef __ICCARM__
+        ".syntax unified                \n"
+#endif
+        "cpsid  if                      \n"
+        "ldr    r0, =pendsv_lock        \n"
+        "movs   r1, #0x40               \n"
+        "str    r1, [r0, #0]            \n"
+        "cpsie  if                      \n"
+        "bx     lr                      \n"
+        ::"g" (pendsv_lock)
+    );
+}
