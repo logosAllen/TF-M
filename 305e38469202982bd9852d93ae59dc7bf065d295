@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea3a2bf1_114c5767",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2021-09-02T11:54:40Z",
+      "side": 1,
+      "message": "should be actually tfm_plat_boot_seed.c (see comments in general section)",
+      "parentUuid": "58261958_7a2c6f1f",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "305e38469202982bd9852d93ae59dc7bf065d295",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "088455fa_19f0e8f0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -60,6 +84,30 @@
       "writtenOn": "2021-06-03T02:15:27Z",
       "side": 1,
       "message": "tfm_attest_hal_device_id\nPlease double check it",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "305e38469202982bd9852d93ae59dc7bf065d295",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eff0920_03801518",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2021-09-02T11:54:40Z",
+      "side": 1,
+      "message": "should be actually tfm_plat_device_id.c (see comments in general section)",
+      "parentUuid": "088455fa_19f0e8f0",
       "range": {
         "startLine": 15,
         "startChar": 7,
@@ -87,6 +135,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58792514_20530700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2021-09-02T11:54:40Z",
+      "side": 1,
+      "message": "The original patch did not rename the header files with APIs.\n\nIt would be better to keep the header filenames in order to match actual function prefix used.\n\ntfm_attest_hal.h:\ntfm_attest_hal_get_verification_service\ntfm_attest_hal_get_profile_definition\n\ntfm_plat_boot_seed.h:\ntfm_plat_get_boot_seed\n\ntfm_plat_device_id.h:\ntfm_plat_get_implementation_id\ntfm_plat_get_hw_version\n\nImplementation files should match the headers:\ntfm_attest_hal.c\ntfm_plat_boot_seed.c\ntfm_plat_device_id.c\n\nSee also inline comment for return code of tfm_plat_get_boot_seed.",
+      "revId": "305e38469202982bd9852d93ae59dc7bf065d295",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94ebbd94_b13007b1",
@@ -100,6 +165,30 @@
       "writtenOn": "2021-06-03T02:15:27Z",
       "side": 1,
       "message": "From your implementation, I see it is TFM_PLAT_ERR_SUCCESS and TFM_PLAT_ERR_SYSTEM_ERR. Please double check it",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "305e38469202982bd9852d93ae59dc7bf065d295",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e16c222_71cc9b87",
+        "filename": "platform/include/tfm_attest_hal_boot_seed.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2021-09-02T11:54:40Z",
+      "side": 1,
+      "message": "It should be TFM_PLAT_ERR_SUCCESS and TFM_PLAT_ERR_SYSTEM_ERR which are defined tfm_plat_err_t. Otherwise more structures would need to be changed.",
+      "parentUuid": "94ebbd94_b13007b1",
       "range": {
         "startLine": 48,
         "startChar": 12,
