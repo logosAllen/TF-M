@@ -129,6 +129,17 @@ enum tfm_memory_access_e {
     TFM_MEMORY_ACCESS_RW = 2,
 };
 
+typedef uint32_t (*api_fn_t)(uint32_t, uint32_t, uint32_t, uint32_t);
+
+struct soft_abi_frame_t {
+    api_fn_t     fn;
+    uint32_t     lr;
+    uint32_t     p0;
+    uint32_t     p1;
+    uint32_t     p2;
+    uint32_t     p3;
+};
+
 /**
  * \brief                   Get the privileged mode of Partition.
  *
@@ -360,6 +371,11 @@ uint32_t tfm_spm_get_caller_privilege_mode(void);
  * \retval              The client ID
  */
 int32_t tfm_spm_get_client_id(bool ns_caller);
+
+/*
+ * Plain ABI function call.
+ */
+void soft_abi_ipc_handler(struct soft_abi_frame_t *fp);
 
 /*
  * PendSV specified function.

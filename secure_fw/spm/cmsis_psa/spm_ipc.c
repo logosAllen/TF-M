@@ -663,6 +663,16 @@ uint32_t tfm_spm_init(void)
     return thrd_start_scheduler(&p_curth);
 }
 
+void soft_abi_ipc_handler(struct soft_abi_frame_t *fp)
+{
+    arch_lock_scheduler();
+    fp->p0 = fp->fn(fp->p0, fp->p1, fp->p2, fp->p3);
+    arch_unlock_scheduler();
+    if (thrd_next() != p_curth) {
+        fp->p0 = tfm_arch_trigger_pendsv();
+    }
+}
+
 /*
  * Return both current and next context to assembly via AAPCS trick:
  *   - Returning a 64 bit integer by 32-bit R0 and R1.

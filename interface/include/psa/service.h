@@ -13,6 +13,7 @@
 
 #include "psa/error.h"
 #include "psa/client.h"
+#include "psa/config.h"
 
 #ifdef __cplusplus
 extern "C" {
