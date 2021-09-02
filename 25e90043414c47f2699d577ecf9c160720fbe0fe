@@ -51,6 +51,24 @@
       "parentUuid": "cf723be6_ab3e1de4",
       "revId": "25e90043414c47f2699d577ecf9c160720fbe0fe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5242d8_2c8b9323",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-09-02T10:59:09Z",
+      "side": 1,
+      "message": "I agree with Georgios comment here, and it\u0027s also my understanding that in this particular context the output_size parameter behaves differently semantically. Other APIs provide a output_size and *output_length pointer for all those cases where the caller (i.e. the core) can handle dynamically the output produced by the driver (for example, when creating hashes that can be of variable length based on the algorithm chosen). In this particular case, the core is explicitly asking the TRNG/entropy source to fill a buffer of output_size. It wouldn\u0027t expect any different length as a result. The driver still has the *estimate_bits has output to report back the effective entropy of the value returned, i.e. even if it fills the full output_size, it can report that the effective entropy associated to the number is less, in the limit case also 1 I think.",
+      "parentUuid": "733f4434_ae600db6",
+      "revId": "25e90043414c47f2699d577ecf9c160720fbe0fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
