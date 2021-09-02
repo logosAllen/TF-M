@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16ba6419_a6f6689d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-09-02T11:47:30Z",
+      "side": 1,
+      "message": "There is ongoing work to  integrate clang-format, you can use the patch here: https://review.trustedfirmware.org/c/TF-M/tf-m-tools/+/10463, I believe Torstein used it on the AEAD patch, it allows you to apply it only on changes staged for commit. It\u0027s a bit of a hassle as it still hasn\u0027t been merged, so this is not a hard requirement on my part",
+      "parentUuid": "0378b96f_b3d64d19",
+      "revId": "25e90043414c47f2699d577ecf9c160720fbe0fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf723be6_ab3e1de4",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
         "patchSetId": 1
