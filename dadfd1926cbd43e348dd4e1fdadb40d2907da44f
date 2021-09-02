@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd64839_8e3d98a5",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-02T09:19:39Z",
+      "side": 1,
+      "message": "Add some comments just likehttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10560/5..8/config/config_default.cmake#b160",
+      "revId": "dadfd1926cbd43e348dd4e1fdadb40d2907da44f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9fc9af_f36bc9dc",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-02T09:19:39Z",
+      "side": 1,
+      "message": "BL2 firstly should be more reasonable.",
+      "range": {
+        "startLine": 55,
+        "startChar": 84,
+        "endLine": 55,
+        "endChar": 87
+      },
+      "revId": "dadfd1926cbd43e348dd4e1fdadb40d2907da44f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
