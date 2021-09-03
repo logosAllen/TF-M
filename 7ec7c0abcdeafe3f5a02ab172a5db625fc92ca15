@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b551ca8_99cde424",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/aead/cc3xx_psa_aead_gcm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-09-03T06:50:22Z",
+      "side": 1,
+      "message": "As an FYI: This looks strange, but I re-ran the psa_driver_api files with clang-format and this is what they came up with.\n\nI will leave it like this, but please let me know if it looks too jarring and I can revert it.",
+      "revId": "7ec7c0abcdeafe3f5a02ab172a5db625fc92ca15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
