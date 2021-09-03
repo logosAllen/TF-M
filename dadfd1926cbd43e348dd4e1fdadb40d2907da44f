@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23914df0_d3cf6218",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-03T03:15:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0bd64839_8e3d98a5",
+      "revId": "dadfd1926cbd43e348dd4e1fdadb40d2907da44f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b9fc9af_f36bc9dc",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-02T09:19:39Z",
       "side": 1,
       "message": "BL2 firstly should be more reasonable.",
+      "range": {
+        "startLine": 55,
+        "startChar": 84,
+        "endLine": 55,
+        "endChar": 87
+      },
+      "revId": "dadfd1926cbd43e348dd4e1fdadb40d2907da44f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd021af_8a54f277",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-03T03:15:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b9fc9af_f36bc9dc",
       "range": {
         "startLine": 55,
         "startChar": 84,
