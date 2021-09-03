@@ -770,6 +770,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5d5af4_7dfd47ea",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-03T06:43:09Z",
+      "side": 1,
+      "message": "To save the image RW space, although it may increase running time a bit.",
+      "parentUuid": "ecfc139d_6fa25490",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 18
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66532b99_13a812a3",
@@ -1701,6 +1725,30 @@
       "side": 1,
       "message": "I know, but if you check line #263...\nUsually variables are declared together, although this is not documented?",
       "parentUuid": "92e72bc9_ea7f692b",
+      "range": {
+        "startLine": 305,
+        "startChar": 16,
+        "endLine": 305,
+        "endChar": 56
+      },
+      "revId": "d5850162f147e79e00f822d0b1342567661d2c8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4e3ff4_5554e8d4",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-03T06:43:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce3883fe_6cc6e2fa",
       "range": {
         "startLine": 305,
         "startChar": 16,
