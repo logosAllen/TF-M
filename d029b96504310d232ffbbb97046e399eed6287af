@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c1bfa43_ad2eff3b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-03T09:01:40Z",
+      "side": 1,
+      "message": "Since these are not globals will this not result to even more code? What did you have in mind? For example a static function with parameters being 3 pointers to the 3 objects?",
+      "parentUuid": "df04d96e_69fdba0d",
+      "revId": "d029b96504310d232ffbbb97046e399eed6287af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3e55ba3_459708a4",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
         "patchSetId": 2
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18bfc94a_c63ab4b6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-03T09:01:40Z",
+      "side": 1,
+      "message": "I was thinking about the same but it\u0027s a bit hard to make a universal one, it will be a huge file. Until now I have these types of functions for the my asymmetric PR. \n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11176/1/lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c\n\nI do propose to have them per functionality like that, it makes them more readable to me. I didn\u0027t do that here because I can only see 2 possible errors I think. I can add it later if we need do to have it.",
+      "parentUuid": "f3e55ba3_459708a4",
+      "revId": "d029b96504310d232ffbbb97046e399eed6287af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7b72c1f_aa9cca06",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
         "patchSetId": 2
@@ -65,6 +101,24 @@
       "writtenOn": "2021-09-03T08:17:22Z",
       "side": 1,
       "message": "Perhaps you could move lines 75 - 78 into an else branch? The cleanup can then be moved into the if branch and you can drop the goto and cleanup label.",
+      "revId": "d029b96504310d232ffbbb97046e399eed6287af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f7076e_bf8c52cb",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-03T09:01:40Z",
+      "side": 1,
+      "message": "Will do yes",
+      "parentUuid": "c7b72c1f_aa9cca06",
       "revId": "d029b96504310d232ffbbb97046e399eed6287af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
