@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1c31ec_350fd66c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_psa_entropy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-03T08:17:22Z",
+      "side": 1,
+      "message": "Can you add header guards?",
+      "revId": "d029b96504310d232ffbbb97046e399eed6287af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df04d96e_69fdba0d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-03T08:17:22Z",
+      "side": 1,
+      "message": "These lines are repeated below so perhaps you could refactor them into a dedicated `free` function?",
+      "revId": "d029b96504310d232ffbbb97046e399eed6287af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e55ba3_459708a4",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-03T08:17:22Z",
+      "side": 1,
+      "message": "Not specific to this patch but I think we need a function that maps CC to PSA errors.",
+      "revId": "d029b96504310d232ffbbb97046e399eed6287af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b72c1f_aa9cca06",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-03T08:17:22Z",
+      "side": 1,
+      "message": "Perhaps you could move lines 75 - 78 into an else branch? The cleanup can then be moved into the if branch and you can drop the goto and cleanup label.",
+      "revId": "d029b96504310d232ffbbb97046e399eed6287af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
