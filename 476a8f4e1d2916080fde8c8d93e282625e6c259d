@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ccb7a4_ba8c05fb",
+        "filename": "platform/ext/target/cypress/psoc64/mmio_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-03T09:23:11Z",
+      "side": 1,
+      "message": "Seems that PSoC64 does not enable the FPGA_IO.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11187/5/platform/ext/target/cypress/psoc64/tfm_peripherals_def.h#b30",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "476a8f4e1d2916080fde8c8d93e282625e6c259d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
