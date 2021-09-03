@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20113dc2_ca4829a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-03T07:35:45Z",
+      "side": 1,
+      "message": "Looks like the assumption is that the GID, TID, and NSID are all statically assigned between SPE and NSPE.\n\nThis fucntionalities is actually:\n\n- Trustzone specific.\n\nHence it may not included into the building under RPC case.\n\nAs we are trying to make spm a micro kernel thing and it manipulate services only, could this functionality be part of one TZ specific service?\n\nThe folder needs to be updated as:\nsecure_fw/\n\n    spm\n    services (renamed from partitions)\n        builtin\n            tz_ctx_mgnt (Here is the place).\n\nAnd the dependency:\n\n\nNS Agent (ARoT) -\u003e tz_ctx_mgnt.init -\u003e allocate contexts, stacks, and assign id, stack and LR address for the current caller (initial agent) -\u003e NS Agetn got NS launch addr, launches ....\n\n\nNSPE:PSA_API -\u003e NS Agent -\u003e SPM -\u003e services ....\n\n\nNSPE:ctx_api -\u003e tz_ctx_mgnt, find next NS CTX by given inputs -\u003e SPM:spm_set_current_component(p_next_nscomp);        ",
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "147fb9b6_509ebea5",
@@ -36,6 +53,121 @@
         "startChar": 38,
         "endLine": 70,
         "endChar": 46
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8dd23e_3103625e",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-03T07:35:45Z",
+      "side": 1,
+      "message": "Here used 24bits and invovles padding into the data structure. The padding sometimes causes unexpected behavious when doing memory copy (unaligned bytes occurred). Please define a reserved uint8_t here to manually padding it into 24bits.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b96161e_169bf4ba",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-03T07:35:45Z",
+      "side": 1,
+      "message": "Using bool as return value, it would be:\n\nbool size is flexible under different env. NSPE can have different width with SPE, then bool would bring risk for NSPE checking return values.\n\n\nUse uint8_t  *idx needs to:\n\n- Extra checking when updating idx.\n\nThis idx can be encoded into part of the uint32_t as return value.",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1164213f_ad91f052",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-03T07:35:45Z",
+      "side": 1,
+      "message": "Compare to above \u0027acquire_ns_ctx\u0027, after calling \u0027acquire_ns_ctx\u0027, caller got gid (caller saved), idx (returned), but where tid comes from? Statically aligned?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2b34a7_cb8b2122",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-03T07:35:45Z",
+      "side": 1,
+      "message": "Too many parameters. Who is the expected caller, NSPE (through veneer) or some intermedia code in the middle of NSPE and SPM?\n\nThis api indicates the gid, tid and nsid are all aligned between NSPE and SPE during integration beginning. Is this the expected scenario?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af802192_942ca762",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-03T07:35:45Z",
+      "side": 1,
+      "message": "This makes the this module just an array management. This sould be an internal function.",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 38
       },
       "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
