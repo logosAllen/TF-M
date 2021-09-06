@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include "bitops.h"
+#include "backend.h"
 #include "psa/lifecycle.h"
 #include "psa/service.h"
 #include "spm_ipc.h"
@@ -27,6 +28,10 @@
 #define GET_STATELESS_SERVICE(index)    (stateless_services_ref_tbl[index])
 extern struct service_t *stateless_services_ref_tbl[];
 
+extern const struct backend_inst_t ipc_instance;
+const static struct backend_inst_t *backends[BACKEND_NUM] = {
+    &ipc_instance,
+};
 
 uint32_t tfm_spm_get_lifecycle_state(void)
 {
@@ -130,13 +135,8 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
     tfm_spm_fill_msg(msg, service, handle, PSA_IPC_CONNECT,
                      client_id, NULL, 0, NULL, 0, NULL);
 
-    /*
-     * Send message and wake up the SP who is waiting on message queue,
-     * and scheduler triggered
-     */
-    tfm_spm_send_event(service, msg);
 
-    return PSA_SUCCESS;
+    return backends[BACKEND_DEFAULT]->messaging(service, msg);
 }
 
 psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
@@ -323,13 +323,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
     tfm_spm_fill_msg(msg, service, handle, type, client_id,
                      invecs, in_num, outvecs, out_num, outptr);
 
-    /*
-     * Send message and wake up the SP who is waiting on message queue,
-     * and scheduler triggered
-     */
-    tfm_spm_send_event(service, msg);
-
-    return PSA_SUCCESS;
+    return backends[BACKEND_DEFAULT]->messaging(service, msg);
 }
 
 void tfm_spm_client_psa_close(psa_handle_t handle)
@@ -385,11 +379,7 @@ void tfm_spm_client_psa_close(psa_handle_t handle)
     tfm_spm_fill_msg(msg, service, handle, PSA_IPC_DISCONNECT, client_id,
                      NULL, 0, NULL, 0, NULL);
 
-    /*
-     * Send message and wake up the SP who is waiting on message queue,
-     * and scheduler triggered
-     */
-    tfm_spm_send_event(service, msg);
+    (void)backends[BACKEND_DEFAULT]->messaging(service, msg);
 }
 
 /* PSA Partition API function body */
