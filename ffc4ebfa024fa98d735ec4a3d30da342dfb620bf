@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d5c7bba_302413cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-06T06:57:18Z",
+      "side": 1,
+      "message": "Thanks Ken.\n\nAny specific design and implementation suggestions?\nAs we\u0027re not fully aware of the \"new TFM/SPM\" design and I understand they\u0027re not merged yet. So, to make this function (which was planned long time ago actually) available, we can just try the best based on the current status and code base of TF-M.\nAlthough this was presented in the TF-M open tech forum earlier this year and discussed serval times internally but still open for operational suggestions.\nOr we can do the adaption with the \"new SPM\" when it\u0027s online if the fundamental of the design is OK?\nOr you suggest holding this function until the \"new SPM\" is done?",
+      "parentUuid": "0d7b540d_725dfe02",
+      "revId": "ffc4ebfa024fa98d735ec4a3d30da342dfb620bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "749f83e8_51ead373",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
