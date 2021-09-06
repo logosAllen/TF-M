@@ -35,6 +35,41 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a331dc92_deb792b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-06T06:19:33Z",
+      "side": 1,
+      "message": "Thanks for the comments. Please check my reply inline.\n\n\u003e Looks like the assumption is that the GID, TID, and NSID are all statically assigned between SPE and NSPE.\n\nThe assignment of GID/TID/NSID is managed by NS side (kernel usually). This is to leave full permitted flexibility to NS to decide who to manage the NSID. For example, two NS threads could share the same NS context in TF-M (same GID); several NS threads could share the same NSID to share a same PS pool.\n\n\n\u003e \n\u003e This fucntionalities is actually:\n\u003e \n\u003e - Trustzone specific.\n\nRight. As presented in the tech forum, it\u0027s v8m TrustZone based. Dual-core is using a different way to manage the NSID.\n\n\u003e \n\u003e Hence it may not included into the building under RPC case.\n\u003e \n\u003e As we are trying to make spm a micro kernel thing and it manipulate services only, could this functionality be part of one TZ specific service?\n\nNot sure if the word \"service\" means similar thing in other OSes (e.g. Linux). But I think we can align it when the \"service\" is online. Do you have a plan when the \"serviced based\" TF-M be merged?\n\n\n\u003e \n\u003e The folder needs to be updated as:\n\u003e secure_fw/\n\u003e \n\u003e     spm\n\u003e     services (renamed from partitions)\n\u003e         builtin\n\u003e             tz_ctx_mgnt (Here is the place).\n\u003e \n\nDon\u0027t have detailed view on the new folder structure. Should be easy to move to another folder from structure point of view. (believe more work to do from other perspectives)\n\n\n\u003e And the dependency:\n\u003e \n\u003e \n\u003e NS Agent (ARoT) -\u003e tz_ctx_mgnt.init -\u003e allocate contexts, stacks, and assign id, stack and LR address for the current caller (initial agent) -\u003e NS Agetn got NS launch addr, launches ....\n\u003e \n\u003e \n\u003e NSPE:PSA_API -\u003e NS Agent -\u003e SPM -\u003e services ....\n\u003e \n\u003e \n\u003e NSPE:ctx_api -\u003e tz_ctx_mgnt, find next NS CTX by given inputs -\u003e SPM:spm_set_current_component(p_next_nscomp);        \n\nDitto. If no problem in fundamental, then this can be done when the \"new SPM\" is online.\nThis is actually taken care by this patch - https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11294",
+      "parentUuid": "20113dc2_ca4829a9",
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ef8865_dc9eda57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-06T06:19:33Z",
+      "side": 1,
+      "message": "Thanks for the review from Ken.\nComments replied!",
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce10dfae_4814f556",
@@ -88,6 +123,30 @@
       "writtenOn": "2021-09-03T06:30:50Z",
       "side": 1,
       "message": "assigned?",
+      "range": {
+        "startLine": 70,
+        "startChar": 38,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c61801a_951ac0d9",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-06T06:19:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "147fb9b6_509ebea5",
       "range": {
         "startLine": 70,
         "startChar": 38,
@@ -169,6 +228,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56721103_a95ae774",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-06T06:19:33Z",
+      "side": 1,
+      "message": "I don\u0027t have problem on defining a reserved bit to make it 32-bit aligned as it anyway need to be expanded when support multi-threads.\nJust curious about the \"unexpected behavior\" if we\u0027re not doing something wrong.",
+      "parentUuid": "aa8dd23e_3103625e",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b1ca43_82bd0b44",
         "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
         "patchSetId": 1
@@ -215,6 +298,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "517000ce_bc9233a4",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-06T06:19:33Z",
+      "side": 1,
+      "message": "Sorry for the confusion.\nThe NS context module is used in TF-M by SPM (before moving to a service in the new design as you commented above) only.\nNeither the return value nor the pointer will be touched by NSPE. It\u0027s in the same security boundary (all in SPM). That\u0027s reason of defining a pointer in the input parameter.",
+      "parentUuid": "3b96161e_169bf4ba",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1164213f_ad91f052",
         "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
         "patchSetId": 1
@@ -226,6 +333,30 @@
       "writtenOn": "2021-09-03T07:35:45Z",
       "side": 1,
       "message": "Compare to above \u0027acquire_ns_ctx\u0027, after calling \u0027acquire_ns_ctx\u0027, caller got gid (caller saved), idx (returned), but where tid comes from? Statically aligned?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c6ed32_80df867e",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-06T06:19:33Z",
+      "side": 1,
+      "message": "It\u0027s managed by the NS kernel and used mainly for checking if it\u0027s releasing the current active thread or other inactive thread in the same group for now.",
+      "parentUuid": "1164213f_ad91f052",
       "range": {
         "startLine": 42,
         "startChar": 5,
@@ -261,6 +392,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61ad66bd_3e28b930",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-06T06:19:33Z",
+      "side": 1,
+      "message": "It\u0027s called by NS client extension interface (in next patch). As it\u0027s TF-M internal interface, so we can change it anyway without changing the interface to NS.",
+      "parentUuid": "4e2b34a7_cb8b2122",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af802192_942ca762",
         "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
         "patchSetId": 1
@@ -272,6 +427,30 @@
       "writtenOn": "2021-09-03T07:35:45Z",
       "side": 1,
       "message": "This makes the this module just an array management. This sould be an internal function.",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "ebaf8c32c9e678816d5541282513c050c21163eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b0c10b_6dc0ba1b",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-06T06:19:33Z",
+      "side": 1,
+      "message": "I think we have talked about this design and aligned the NS Agent could reuse this module by getting the ctx pointer and return the member (e.g. nsid) of the ctx to other module. Then I changed to interface from getting \"current active id\" to \"current active context\".\nDid I misunderstand something?\n\nAbout \"array management\":\nAs we don\u0027t have dynamic allocation in SPM, so yes, as you said, this module is to manage the \"array\" of NS contexts. And, as we have only one context for now, so, it\u0027s \"structure\" management module actually. 😄",
+      "parentUuid": "af802192_942ca762",
       "range": {
         "startLine": 64,
         "startChar": 21,
