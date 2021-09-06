@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdd33cbd_a753dcdf",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-06T05:52:51Z",
+      "side": 1,
+      "message": "I think you can directly add the PS partition check here. Only enable the PS_CRYPTO_AEAD_GCM/CCM flag when PS partition is on. So that the PS partition check can be removed from the secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h.\nThe benefit is that the PS partition flag does not need to pass to crypto partition.",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c681bce9_78b0935b",
         "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
         "patchSetId": 2
@@ -31,6 +48,30 @@
       "writtenOn": "2021-09-06T05:07:11Z",
       "side": 1,
       "message": "I\u0027m wondering where TFM_PARTITION_PROTECTED_STORAGE and PS_ENCRYPTION are injected into Crypto service library.\nCan you double check if this conditional check is actually activated?",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bacb64d_4eac722c",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-06T05:52:51Z",
+      "side": 1,
+      "message": "See my comment at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11235/2/secure_fw/partitions/crypto/CMakeLists.txt#79.\nThe \"#if defined(TFM_PARTITION_PROTECTED_STORAGE) \u0026\u0026 defined(PS_ENCRYPTION)\" check can be removed here.",
+      "parentUuid": "c681bce9_78b0935b",
       "range": {
         "startLine": 19,
         "startChar": 12,
