@@ -88,6 +88,24 @@
       "parentUuid": "21dd1806_dd2efd95",
       "revId": "81f30038b924a56427149801cf51671d9d04aace",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0eaf99_9abce261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-06T11:49:00Z",
+      "side": 1,
+      "message": "This patch is required to activate swap mode for u5xx platform in order to enable TFM FW update service. I have rebased https://github.com/mcu-tools/mcuboot/pull/949 on top of mucboot\u0027s tag TF-Mv1.4-integ-rc2. I am currently testing that swap works fine, then I should push an update of this patch set with the rebased patches from PR#949 and other changes to support the new MCUBOOT configuration flag MCUBOOT_BOOT_MAX_ALIGN introduced by PR#949.",
+      "parentUuid": "1c8d41ec_2c5db4a7",
+      "revId": "81f30038b924a56427149801cf51671d9d04aace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
