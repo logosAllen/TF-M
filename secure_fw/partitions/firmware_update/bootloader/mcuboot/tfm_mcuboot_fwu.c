@@ -289,7 +289,10 @@ static bool is_version_greater_or_equal(const struct image_version *image_ver_1,
     return false;
 }
 #endif
-
+#if (MCUBOOT_IMAGE_NUMBER > 1)
+#define BOOT_MAGIC_ARR_SZ \
+    (BOOT_MAGIC_SZ / sizeof (uint32_t))
+#endif
 psa_status_t fwu_bootloader_install_image(bl_image_id_t bootloader_image_id,
                                           bl_image_id_t *dependency,
                                         psa_image_version_t *dependency_version)
