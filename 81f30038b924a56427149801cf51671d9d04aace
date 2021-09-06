@@ -70,6 +70,24 @@
       "parentUuid": "065c498a_f3f93fb0",
       "revId": "81f30038b924a56427149801cf51671d9d04aace",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8d41ec_2c5db4a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-06T06:01:56Z",
+      "side": 1,
+      "message": "Is this patch blocking you? Or is this patch urgently to be merged? Why not wait the PR be merged in mcuboot directly? If the requirement is not urgent, I do not think applying patch in mcuboot lib make sense.",
+      "parentUuid": "21dd1806_dd2efd95",
+      "revId": "81f30038b924a56427149801cf51671d9d04aace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
