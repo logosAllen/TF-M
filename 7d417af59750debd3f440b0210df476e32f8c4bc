@@ -16,6 +16,24 @@
       "message": "Hi Michel, do you prefer further review from others, or getting them merge quickly after CI pass?.",
       "revId": "7d417af59750debd3f440b0210df476e32f8c4bc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be318f21_b5bf3e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-06T07:03:31Z",
+      "side": 1,
+      "message": "Let\u0027s review the other commits till https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11259. And then we can merge all the series to achieve the   u5xx platform support.",
+      "parentUuid": "5101794f_459ecbbe",
+      "revId": "7d417af59750debd3f440b0210df476e32f8c4bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
