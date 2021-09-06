@@ -123,6 +123,24 @@
       "parentUuid": "ce99d270_4ba2cc71",
       "revId": "0c3433f4a402e8075d85447ad211e5e1754129aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614aeb85_c6fb3938",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-09-06T09:08:49Z",
+      "side": 1,
+      "message": "Hi Martina, sorry for the late response.\nHere are my steps (not sure if all are needed):\ngit fetch\ngit checkout df02b857e311954bd2b0eb50eca0c8825b963cce\ngit fetch https://review.trustedfirmware.org/TF-M/trusted-firmware-m refs/changes/65/11165/5\ngit checkout FETCH_HEAD\nmkdir iar\ncd iar\ncmake -GNinja -S .. -B . -DTFM_PLATFORM\u003dnxp/lpcxpresso55s69 \"-DTFM_TOOLCHAIN_FILE\u003d..\\toolchain_IARARM.cmake\"  -DTEST_NS\u003dON -DTEST_S\u003dON -DCMAKE_BUILD_TYPE\u003dRelWithDebInfo -DMCUBOOT_LOG_LEVEL\u003dDEBUG -DTFM_PSA_API\u003dON -DBL2\u003dOFF\nninja\n\nI then used the flash procedure with jlink.exe\n\nThe same works for GNUARM.",
+      "parentUuid": "3c14a4ef_48377500",
+      "revId": "0c3433f4a402e8075d85447ad211e5e1754129aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
