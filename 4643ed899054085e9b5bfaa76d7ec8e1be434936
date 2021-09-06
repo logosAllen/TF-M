@@ -84,6 +84,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66ac5755_4318758a",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-06T10:36:32Z",
+      "side": 1,
+      "message": "Currently supported versions of Mbed TLS have a separate set of symbols for determining whether an algorithm is available through the PSA API. MBEDTLS_GCM_C is only defined if the software implementation of GCM is present, not if there\u0027s only an accelerator. The correct symbol is PSA_WANT_ALG_GCM, defined in crypto_config.h. Similarly for other algorithms, to support accelerators, you should check PSA_WANT_ symbols instead of MBEDTLS_ symbols.\n\nI notice that on the master branch of TF-M, there\u0027s no crypto_config.h. It looks like TF-M is still using an older version of Mbed TLS. Please note that most releases of Mbed TLS fix security issues, so it\u0027s likely that TF-M includes some vulnerable code! (It is possible that none of the issues are applicable to TF-M, due to features not being included or to the issues only being relevant on platforms with architectural side channels that are not applicable to M-class devices.)",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b8966e_8d634c3b",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-06T10:36:32Z",
+      "side": 1,
+      "message": "Mbed TLS\u0027s check_config.h won\u0027t let you build with MBEDTLS_PSA_CRYPTO_C without a RNG anyway.",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1482e578_a5486a0a",
         "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
         "patchSetId": 2
@@ -130,6 +164,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c1e52d8_ba6ff271",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-06T10:36:32Z",
+      "side": 1,
+      "message": "MBEDTLS_MD_C controls the generic HMAC interface as well as the generic hash interface.",
+      "parentUuid": "99bcdbd3_83027aea",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e4d45a_b97c0f41",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-06T10:36:32Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised that it\u0027s not considered ok to build TF-M without support for “exotic” algorithms such as RIPEMD160 and known flawed algorithms such as MD5 and SHA-1.",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33a29035_8c35234f",
         "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
         "patchSetId": 2
@@ -170,6 +245,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02535cc0_db0b976a",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-06T10:36:32Z",
+      "side": 1,
+      "message": "In Mbed TLS, MBEDTLS_RSA_C enables basic RSA support. You need MBEDTLS_PKCS1_V15 in addition to enable PKCS#1v1.5 signature and PKCS#1v1.5 encryption (there\u0027s no separate configuration option to only enable one of them). Likewise MBEDTLS_PKCS1_V21 provides RSA-PSS signature and RSA-OAEP encryption.",
+      "parentUuid": "a2d474f9_4bb2384c",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f2af0e8_6909966c",
         "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
         "patchSetId": 2
@@ -181,6 +280,30 @@
       "writtenOn": "2021-09-06T05:07:11Z",
       "side": 1,
       "message": "May be redundant with ECDSA?",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985329e5_69776e85",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-06T10:36:32Z",
+      "side": 1,
+      "message": "MBEDTLS_ECDSA_DETERMINISTIC is required in addition to MBEDTLS_ECDSA_C for deterministic ECDSA. Determinstic ECDSA signatures are indistinguishable from classic (randomized) ECDSA signatures, so the choice between them is a matter of security (determinstic ECDSA is resistant to RNG failures; resistance to side channel attacks depends on the exact attack).",
+      "parentUuid": "1f2af0e8_6909966c",
       "range": {
         "startLine": 67,
         "startChar": 15,
