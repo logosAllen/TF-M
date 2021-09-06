@@ -16,6 +16,29 @@
       "message": "Looks good to me.",
       "revId": "cd93cefaffaedac2dcf58a10a93bd8ec8e8867a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce7ddc4_eac73d84",
+        "filename": "config/tests/set_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-06T03:00:19Z",
+      "side": 1,
+      "message": "Note here:\nThis property is \"intended for debugging purpose\" from the CMake documentation:\nhttps://cmake.org/cmake/help/v3.21/prop_dir/CACHE_VARIABLES.html?highlight\u003dcache_variables\nWe should use it only when we don\u0027t have alternatives.",
+      "range": {
+        "startLine": 68,
+        "startChar": 30,
+        "endLine": 68,
+        "endChar": 45
+      },
+      "revId": "cd93cefaffaedac2dcf58a10a93bd8ec8e8867a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
