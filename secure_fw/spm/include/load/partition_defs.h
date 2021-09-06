@@ -39,7 +39,9 @@
 #define PARTITION_PRI_MASK                      (0xFF)
 
 #define SPM_PART_FLAG_PSA_ROT                   (1U << 8)
-#define SPM_PART_FLAG_IPC                       (1U << 9)
+
+#define PARTITION_MODEL_OFFSET                  (0x9)
+#define PARTITION_MODEL_IPC                     (1U << PARTITION_MODEL_OFFSET)
 
 #define PARTITION_PRIORITY(flag)                ((flag) & PARTITION_PRI_MASK)
 #define TO_THREAD_PRIORITY(x)                   (x)
