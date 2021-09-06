@@ -22,6 +22,30 @@
       },
       "revId": "476a8f4e1d2916080fde8c8d93e282625e6c259d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c934c4fe_da790472",
+        "filename": "platform/ext/target/cypress/psoc64/mmio_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-06T05:27:25Z",
+      "side": 1,
+      "message": "Partition TFM_SP_CORE_TEST defined TFM_PERIPHERAL_FPGA_IO as assert, if remove TFM_PERIPHERAL_FPGA_IO from partition named mmio list, the check https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11187/5/platform/ext/target/cypress/psoc64/tfm_hal_isolation.c#101 will return TFM_HAL_ERROR_GENERIC.",
+      "parentUuid": "44ccb7a4_ba8c05fb",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "476a8f4e1d2916080fde8c8d93e282625e6c259d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
