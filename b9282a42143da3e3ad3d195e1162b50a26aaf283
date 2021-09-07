@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a4378d_aec02184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-07T02:58:41Z",
+      "side": 1,
+      "message": "one nitpicking comment : )",
+      "revId": "b9282a42143da3e3ad3d195e1162b50a26aaf283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5d37a4_60c504e4",
+        "filename": "platform/ext/target/stm/common/hal/template/iar/bl2.icf",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-07T02:58:41Z",
+      "side": 1,
+      "message": "remove the space",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "b9282a42143da3e3ad3d195e1162b50a26aaf283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
