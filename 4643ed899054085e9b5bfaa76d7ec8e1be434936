@@ -186,6 +186,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90778db1_03a0bcc6",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-07T02:17:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c1e52d8_ba6ff271",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0e4d45a_b97c0f41",
@@ -199,6 +223,24 @@
       "writtenOn": "2021-09-06T10:36:32Z",
       "side": 1,
       "message": "I\u0027m a bit surprised that it\u0027s not considered ok to build TF-M without support for “exotic” algorithms such as RIPEMD160 and known flawed algorithms such as MD5 and SHA-1.",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5ce95e_66877106",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-07T02:17:50Z",
+      "side": 1,
+      "message": "None of them is selected in TF-M by default: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h#n1513.\n\nI guess Summer is just listing all the available options.\nIt is more reasonable, as you mentioned, to disallow those algorithms here by default.",
+      "parentUuid": "f0e4d45a_b97c0f41",
       "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -269,6 +311,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ab05f95_979c4c0a",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-07T02:17:50Z",
+      "side": 1,
+      "message": "Thanks! Took a look at the mbedtls configs. It looks MBEDTLS_PKCS1_V15/V21 are selected independently from MBEDTLS_RSA_C. Mbed TLS internal config setting will handle the dependencies. Is that correct?",
+      "parentUuid": "02535cc0_db0b976a",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f2af0e8_6909966c",
         "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
         "patchSetId": 2
@@ -304,6 +370,30 @@
       "side": 1,
       "message": "MBEDTLS_ECDSA_DETERMINISTIC is required in addition to MBEDTLS_ECDSA_C for deterministic ECDSA. Determinstic ECDSA signatures are indistinguishable from classic (randomized) ECDSA signatures, so the choice between them is a matter of security (determinstic ECDSA is resistant to RNG failures; resistance to side channel attacks depends on the exact attack).",
       "parentUuid": "1f2af0e8_6909966c",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0509af7_b6224f5c",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-07T02:17:50Z",
+      "side": 1,
+      "message": "So are MBEDTLS_ECDSA_DETERMINISTIC and MBEDTLS_ECDSA_C selected dependently?\ncheck_config.h doesn\u0027t check the dependency between them。",
+      "parentUuid": "985329e5_69776e85",
       "range": {
         "startLine": 67,
         "startChar": 15,
