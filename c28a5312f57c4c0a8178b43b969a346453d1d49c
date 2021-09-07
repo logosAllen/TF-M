@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6e2200_bd70fcbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T22:06:52Z",
+      "side": 1,
+      "message": "tested with TFM_PARTITION_FIRMWARE_UPDATE\u003dON  MCUBOOT_ALIGN_VAL\u003d16 on stm/b_u585i_iot02a\nFor FWU regression test following patch are required\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11343\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11344\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/10946\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/11342\n",
+      "revId": "c28a5312f57c4c0a8178b43b969a346453d1d49c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
