@@ -16,6 +16,23 @@
       "message": "Biju since the mcuboot\u0027s patches  for 16 alignment are signed by kristine.jassmann@renesas.com, can you review the rebased of these patches. I have tested swap mode with 8 and 16 bytes alignment on repectively stm/stm32l562e_dk and stm/b_u585i_iot02a",
       "revId": "a091e42f4f43f1c904b04db2021a063eccc41490",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c5718e_ac9ce361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-07T07:36:35Z",
+      "side": 1,
+      "message": "I share the opinion of Sherry that it should be achieved in MCUboot project to merge PR #949.\n\nMaintainers can be contacted in many ways (GitHub comment, slack, mail, biweekly TSC meeting). The community should push this feature if it is crucial for their products.",
+      "revId": "a091e42f4f43f1c904b04db2021a063eccc41490",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
