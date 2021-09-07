@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "673b4acf_007d7487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ok ,I remove components not needed.",
+      "parentUuid": "e22adc4c_d87baf90",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24738862_5c0b5fcd",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "remove the space",
+      "range": {
+        "startLine": 14,
+        "startChar": 51,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3143f794_b9473f60",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24738862_5c0b5fcd",
       "range": {
         "startLine": 14,
         "startChar": 51,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9671b77d_a6199d81",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/accelerator/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "By using TFM_PLATFORM variable, the files content is very similar for the different stm platform. Only the changes specific to the platform need to be set to add a new platform.",
+      "parentUuid": "5f84e616_67f085d3",
+      "range": {
+        "startLine": 21,
+        "startChar": 39,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98eefdcc_9030deff",
         "filename": "platform/ext/target/stm/b_u585i_iot02a/accelerator/CMakeLists.txt",
         "patchSetId": 4
@@ -94,6 +160,24 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "remove the following blank lines",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c6c6a7_feaceae7",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/accelerator/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98eefdcc_9030deff",
       "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -111,6 +195,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "stm32hal.h ?",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca2448f_2b6a542b",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/include/boot_hal_cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "This files is specific to u5xxx , I reserve the include stm32hal.h for the files that are in common parts",
+      "parentUuid": "61df64c3_ac6b396d",
       "range": {
         "startLine": 27,
         "startChar": 10,
@@ -144,6 +252,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2b1348_09819d51",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/include/stm32hal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c719472_8d96f53b",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d719a0a1_55b2e065",
@@ -157,6 +289,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "please add the license for this file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a627cf5b_6af8e431",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/include/stm32u5xx_hal_conf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d719a0a1_55b2e065",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -190,6 +346,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81744815_25e5bf0e",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f95450da_2081f875",
+      "range": {
+        "startLine": 198,
+        "startChar": 81,
+        "endLine": 198,
+        "endChar": 82
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb2be48f_b7a6a580",
@@ -203,6 +383,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "remove the space",
+      "range": {
+        "startLine": 200,
+        "startChar": 82,
+        "endLine": 200,
+        "endChar": 83
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111b479e_e59dddda",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb2be48f_b7a6a580",
       "range": {
         "startLine": 200,
         "startChar": 82,
@@ -230,6 +434,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47ab12d_5d3cccee",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7941daa0_ea567b02",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c278ae3c_8ca9f072",
@@ -243,6 +465,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "please add the license for this file",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1265d861_09263e16",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Include/stm32u575xx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c278ae3c_8ca9f072",
       "range": {
         "startLine": 13,
         "startChar": 2,
@@ -276,6 +522,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4d579a_0e84b9a9",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Include/stm32u585xx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd67211a_7ceaf02a",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "253778c1_bec5488b",
@@ -289,6 +559,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f907572f_bb0caf4d",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Include/stm32u595xx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "unused, component removed",
+      "parentUuid": "253778c1_bec5488b",
       "range": {
         "startLine": 18,
         "startChar": 2,
@@ -345,6 +639,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "490454d4_ea7d6074",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Include/stm32u5a5xx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "unused, component removed",
+      "parentUuid": "1575346a_57044acf",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aba3296_b245f76f",
@@ -358,6 +676,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "341a4a0b_13ef90c9",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Include/stm32u5a9xx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "unused, component removed",
+      "parentUuid": "3aba3296_b245f76f",
       "range": {
         "startLine": 18,
         "startChar": 2,
@@ -391,6 +733,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32286ea1_3fc7f13b",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Include/stm32u5xx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87761793_c4a62ec4",
+      "range": {
+        "startLine": 61,
+        "startChar": 56,
+        "endLine": 61,
+        "endChar": 58
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba137270_6312c5d1",
@@ -404,6 +770,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "Is this name what you want?",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c55390d_6b138daa",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Include/stm32u5xxxxx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba137270_6312c5d1",
       "range": {
         "startLine": 25,
         "startChar": 8,
@@ -431,6 +821,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95332286_fd7f3885",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Include/system_stm32u5xx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1dbd2bae_d680db07",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "092ba989_c8af0c08",
@@ -444,6 +852,24 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "please remove these extra spaces in this file",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3f204a_21027838",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Source/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "092ba989_c8af0c08",
       "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -465,6 +891,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cbd13c_586ac406",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Source/iar/tfm_common_s.icf",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba15e671_c54cc175",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe9f5f0_a4733681",
@@ -478,6 +922,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "would you align the name with the file name?",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a96cd08_6b7c4914",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/boards/platform_irq.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7fe9f5f0_a4733681",
       "range": {
         "startLine": 17,
         "startChar": 8,
@@ -511,6 +979,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3a8eaf_33fb57d2",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/boards/target_cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81ba5fb2_88ec7f85",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c4bff9_42f509a1",
@@ -524,6 +1016,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "remove the trailing spaces",
+      "range": {
+        "startLine": 82,
+        "startChar": 34,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4254c1_30ce2b2e",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/secure/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c4bff9_42f509a1",
       "range": {
         "startLine": 82,
         "startChar": 34,
@@ -551,6 +1067,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d30956a_0c418d6c",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/secure/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20ad6d9_f9892691",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7029216_1698f488",
@@ -564,6 +1098,24 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "remove",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b3ae21_4efed601",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/secure/tfm_hal_isolation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7029216_1698f488",
       "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -591,6 +1143,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f7f374_11333734",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/secure/tick_device.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5069a0_0c1ad9b1",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14152d6f_24d59efd",
@@ -604,6 +1180,24 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "license",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a710bde_b870614e",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/Legacy/stm32_hal_legacy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14152d6f_24d59efd",
       "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -625,6 +1219,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e4a60f_d26c90b8",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32_assert_template.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec3e9caf_bde465cf",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f7f54ce_abd03684",
@@ -638,6 +1250,24 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "license",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4594d7c_299eec2e",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32u5xx_hal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7f54ce_abd03684",
       "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -661,6 +1291,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "337e440c_b0d904aa",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32u5xx_hal_adc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "unused, component removed",
+      "parentUuid": "e2ff657d_5161979e",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92bb7784_8fd54e8c",
         "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32u5xx_hal_adc_ex.h",
         "patchSetId": 4
@@ -672,6 +1320,24 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "license",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17af98a4_0028fcdc",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32u5xx_hal_adc_ex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "unused, component removed",
+      "parentUuid": "92bb7784_8fd54e8c",
       "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -695,6 +1361,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5de200a3_3de5b52d",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32u5xx_hal_comp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "unused, component removed",
+      "parentUuid": "372a250d_ad6e3867",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34112c63_514a78b7",
         "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32u5xx_hal_conf_template.h",
         "patchSetId": 4
@@ -712,6 +1396,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bda4bf4_5bee65d2",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32u5xx_hal_conf_template.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "unused, file removed",
+      "parentUuid": "34112c63_514a78b7",
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a2fdf47_68c99a94",
         "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32u5xx_hal_dcmi.h",
         "patchSetId": 4
@@ -723,6 +1425,30 @@
       "writtenOn": "2021-09-07T08:28:18Z",
       "side": 1,
       "message": "trailing space",
+      "range": {
+        "startLine": 211,
+        "startChar": 119,
+        "endLine": 211,
+        "endChar": 120
+      },
+      "revId": "a2200bec05e00f5e5bc67a24df7afe8606a4224c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c061d2_69443999",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/stm32u5xx_hal_dcmi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-07T21:05:22Z",
+      "side": 1,
+      "message": "unused, component removed",
+      "parentUuid": "4a2fdf47_68c99a94",
       "range": {
         "startLine": 211,
         "startChar": 119,
