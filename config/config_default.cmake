@@ -46,6 +46,9 @@ set(TFM_PXN_ENABLE                      OFF         CACHE BOOL      "Use Privile
 
 set(TFM_EXCEPTION_INFO_DUMP             OFF         CACHE BOOL      "On fatal errors in the secure firmware, capture info about the exception. Print the info if the SPM log level is sufficient.")
 
+set(TFM_SYSTEM_FP                       0           CACHE STRING    "FP ABI type in SPE: 0-software, 1-hybird, 2-hardware")
+set(TFM_SYSTEM_FP_NS                    0           CACHE STRING    "FP ABI type in NSPE: 0-software, 1-hybird, 2-hardware")
+
 ############################ Platform ##########################################
 
 set(TFM_MULTI_CORE_TOPOLOGY             OFF         CACHE BOOL      "Whether to build for a dual-cpu architecture")

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2009-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2009-2021 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,6 +21,7 @@
 #include <stdint.h>
 #include "system_core_init.h"
 #include "platform_description.h"
+#include "uart_stdout.h"
 
 /*----------------------------------------------------------------------------
   Define clocks
@@ -65,4 +66,35 @@ void SystemInit (void)
 #endif
 
   SystemCoreClock = SYSTEM_CLOCK;
+
+#if (__FPU_USED == 1)
+#if (TFM_SYSTEM_FP >= 1)
+  /* Enable FPU */
+  SCB->CPACR |= 0xFUL << 20u;
+#endif /* TFM_SYSTEM_FP >= 1 */
+#endif /* __FPU_USED == 1 */
+
+}
+
+int32_t tfm_ns_platform_init (void)
+{
+  stdio_init();
+#if (__FPU_USED == 1)
+#if (TFM_SYSTEM_FP_NS >= 1)
+#ifndef __ARMCC_VERSION
+  /* Enable FPU */
+  SCB->CPACR |= 0xFUL << 20u;
+#endif
+
+#ifdef TFM_LAZY_FP_NS
+  /* Enable Lazy FP */
+  FPU->FPCCR |= FPU_FPCCR_LSPEN_Msk;
+#else
+  /* Disable Lazy FP */
+  FPU->FPCCR &= ~FPU_FPCCR_LSPEN_Msk;
+#endif /* TFM_LAZY_FP_NS */
+
+#endif /* TFM_SYSTEM_FP_NS >= 1 */
+#endif /* __FPU_USED == 1 */
+  return 0;
 }

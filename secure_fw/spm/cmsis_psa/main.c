@@ -102,6 +102,24 @@ static fih_int tfm_core_init(void)
 
     SPMLOG_DBGMSGVAL("TF-M isolation level is: ", TFM_LVL);
 
+#if (TFM_SYSTEM_FP == 0)
+    SPMLOG_INFMSG("\033[1;33mTF-M FPU mode: Software\033[0m\r\n");
+#elif (TFM_SYSTEM_FP == 1)
+    SPMLOG_INFMSG("\033[1;33mTF-M FPU mode: Hybird\033[0m\r\n");
+#elif (TFM_SYSTEM_FP == 2)
+    SPMLOG_INFMSG("\033[1;33mTF-M FPU mode: Hardware\033[0m\r\n");
+#endif
+
+#if (TFM_SYSTEM_FP >= 1)
+#ifdef TFM_LAZY_FP
+    SPMLOG_INFMSG("\033[1;33mLazy stacking(S) enabled\033[0m\r\n");
+#elif defined TFM_LAZY_FP_NS
+    SPMLOG_INFMSG("\033[1;33mLazy stacking(NS) enabled\033[0m\r\n");
+#else
+    SPMLOG_INFMSG("\033[1;33mLazy stacking disabled\033[0m\r\n");
+#endif
+#endif
+
     tfm_core_validate_boot_data();
 
     configure_ns_code();
@@ -160,6 +178,10 @@ int c_main(void)
      * secure SVC or SecureFault. Do it before PSA API initialization.
      */
     tfm_arch_set_secure_exception_priorities();
+
+#if (TFM_SYSTEM_FP >= 1)
+    tfm_arch_clear_fp_data();
+#endif
 
     tfm_arch_clear_fp_status();
 

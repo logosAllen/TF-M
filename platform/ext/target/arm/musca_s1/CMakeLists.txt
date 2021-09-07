@@ -40,7 +40,17 @@ if(NS)
     )
     target_link_libraries(CMSIS_5_tfm_ns
         INTERFACE
-            CMSIS_5_RTX_V8MMN
+            $<$<STREQUAL:${TFM_SYSTEM_FP_NS},2>:CMSIS_5_RTX_V8MMFN>
+            $<$<STREQUAL:${TFM_SYSTEM_FP_NS},1>:CMSIS_5_RTX_V8MMN>
+            $<$<STREQUAL:${TFM_SYSTEM_FP_NS},0>:CMSIS_5_RTX_V8MMN>
+    )
+    target_compile_options(tfm_ns
+        PUBLIC
+            ${COMPILER_FPU_NS_FLAG}
+    )
+    target_link_options(tfm_ns
+        PUBLIC
+            ${LINKER_FPU_NS_OPTION}
     )
 endif()
 
@@ -156,5 +166,10 @@ if(BL2)
             Native_Driver
             ${MCUBOOT_PATH}/boot/bootutil/include # for fault_injection_hardening.h only
             ${CMAKE_BINARY_DIR}/bl2/ext/mcuboot # for mcuboot_config.h only
+    )
+
+    target_compile_options(platform_bl2
+        PRIVATE
+            ${BL2_COMPILER_FLAG}
     )
 endif()

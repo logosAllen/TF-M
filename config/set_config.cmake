@@ -68,3 +68,6 @@ endif()
 # Set secure log configs
 # It also depends on regression test config.
 include(config/tfm_secure_log.cmake)
+
+# FP configs
+include(config/fp_config_default.cmake)
