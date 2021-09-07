@@ -26,8 +26,10 @@ else()
     include(platform/ext/target/${TFM_PLATFORM}/preload.cmake)
 endif()
 
-if(TFM_SYSTEM_FP)
-    message(FATAL_ERROR "Hardware FPU is currently not supported in TF-M")
+if(CONFIG_TFM_SPE_FP)
+    if(NOT TFM_SYSTEM_HAS_FPU)
+        message(FATAL_ERROR "FPU is not supported in platform: ${TFM_PLATFORM}")
+    endif()
 endif()
 if(TFM_SYSTEM_MVE)
     message(FATAL_ERROR "Hardware MVE is currently not supported in TF-M")
@@ -67,6 +69,9 @@ endif()
 
 include(${TFM_TOOLCHAIN_FILE})
 set(CMAKE_PROJECT_INCLUDE_BEFORE ${CMAKE_SOURCE_DIR}/cmake/disable_compiler_detection.cmake)
+
+# Include coprocessor configs after toolchain file included
+include(config/cp_config_default.cmake)
 
 project("Trusted Firmware M" VERSION ${TFM_VERSION} LANGUAGES C ASM)
 tfm_toolchain_reload_compiler()

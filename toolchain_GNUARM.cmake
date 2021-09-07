@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -49,7 +49,6 @@ macro(tfm_toolchain_reset_compiler_flags)
         -nostdlib
         -std=c99
         $<$<BOOL:${TFM_DEBUG_SYMBOLS}>:-g>
-        $<$<NOT:$<BOOL:${TFM_SYSTEM_FP}>>:-msoft-float>
     )
 endmacro()
 
@@ -76,6 +75,12 @@ macro(tfm_toolchain_set_processor_arch)
                 string(APPEND CMAKE_SYSTEM_PROCESSOR "+nodsp")
             endif()
         endif()
+
+        if (DEFINED CONFIG_TFM_SPE_FP)
+            if(NOT CONFIG_TFM_SPE_FP)
+                string(APPEND CMAKE_SYSTEM_PROCESSOR "+nofp")
+            endif()
+        endif()
     endif()
 
     # CMAKE_SYSTEM_ARCH variable is not a built-in CMAKE variable. It is used to
@@ -93,6 +98,12 @@ macro(tfm_toolchain_set_processor_arch)
                 NOT TFM_SYSTEM_DSP)
                 string(APPEND CMAKE_SYSTEM_ARCH "+nodsp")
             endif()
+        endif()
+    endif()
+
+    if (DEFINED CONFIG_TFM_SPE_FP)
+        if(CONFIG_TFM_SPE_FP)
+            string(APPEND CMAKE_SYSTEM_ARCH "+fp")
         endif()
     endif()
 endmacro()
