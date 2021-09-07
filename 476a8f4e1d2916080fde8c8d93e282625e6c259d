@@ -46,6 +46,30 @@
       },
       "revId": "476a8f4e1d2916080fde8c8d93e282625e6c259d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f05390_d3e4eeda",
+        "filename": "platform/ext/target/cypress/psoc64/mmio_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-09-07T20:45:03Z",
+      "side": 1,
+      "message": "It looks like only the MPS2 and MPS3 platforms actually use TFM_PERIPHERAL_FPGA_IO, which makes me wonder why it\u0027s required in the core regression tests? Perhaps the appropriate test(s) could be moved into something specific to those platforms and all the other platforms could remove the TFM_PERIPHERAL_FPGA_IO definitions?",
+      "parentUuid": "c934c4fe_da790472",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "476a8f4e1d2916080fde8c8d93e282625e6c259d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
