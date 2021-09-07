@@ -16,6 +16,23 @@
       "message": "Staging CI passed: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/185/",
       "revId": "3d2121f897d6885d97eaa310b432ec99eb0e1caa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a087914_1bbea03c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-07T10:59:51Z",
+      "side": 1,
+      "message": "CR+1s are lost after rebase.\nPut a self CR+2 as nothing changes during rebase.",
+      "revId": "3d2121f897d6885d97eaa310b432ec99eb0e1caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
