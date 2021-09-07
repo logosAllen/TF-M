@@ -16,6 +16,24 @@
       "message": "Perhaps we should add another sentence explaining why we needed to add this option?",
       "revId": "77d633bda5a08ac3eb39156d82582ef42505da61",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19ccacd_61518ebd",
+        "filename": "lib/ext/cryptocell-312-runtime/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-09-07T20:22:31Z",
+      "side": 1,
+      "message": "I will add a note in the platform/ext/accelerator/cc312/CMakelists.txt where they are set.",
+      "parentUuid": "ad19a85c_77a68094",
+      "revId": "77d633bda5a08ac3eb39156d82582ef42505da61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
