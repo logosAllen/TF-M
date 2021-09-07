@@ -49,6 +49,9 @@ else()
     include(config/tfm_ipc_config_default.cmake)
 endif()
 
+# FP configs
+include(config/fp_config_default.cmake)
+
 # Load defaults, setting options not already set
 include(config/config_default.cmake)
 

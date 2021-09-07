@@ -240,7 +240,7 @@ void tfm_arch_config_extensions(void)
     SCB->CPACR |= (3U << 10U*2U)     /* enable CP10 full access */
                   | (3U << 11U*2U);  /* enable CP11 full access */
 
-#ifdef TFM_LAZY_FP
+#ifdef TFM_LAZY_STACK
     /* Enable lazy stacking */
     FPU->FPCCR |= FPU_FPCCR_LSPEN_Msk;
 #else
@@ -274,7 +274,7 @@ void tfm_arch_config_extensions(void)
     SCB->NSACR |= SCB_NSACR_CP10_Msk | SCB_NSACR_CP11_Msk;
 #endif
 
-#if (TFM_SYSTEM_FP == 0) && (TFM_LAZY_FP_NS == 0)
+#if (TFM_SYSTEM_FP == 0) && (TFM_LAZY_STACK_NS == 0)
     /* If secure doesn't use FPU but non-secure uses FPU with lazy stacking
      * disabled, enable FPU on secure side as well.
      * The reason is: if non-secure FP context is active for this scenario,
@@ -302,3 +302,45 @@ __attribute__((naked, noinline)) void tfm_arch_clear_fp_status(void)
                    "bx   lr                  \n"
                   );
 }
+
+#if (TFM_SYSTEM_FP >= 1)
+__attribute__((naked, noinline)) void tfm_arch_clear_fp_data(void)
+{
+    __ASM volatile(
+                    "eor  r0, r0, r0         \n"
+                    "vmov s0, r0             \n"
+                    "vmov s1, r0             \n"
+                    "vmov s2, r0             \n"
+                    "vmov s3, r0             \n"
+                    "vmov s4, r0             \n"
+                    "vmov s5, r0             \n"
+                    "vmov s6, r0             \n"
+                    "vmov s7, r0             \n"
+                    "vmov s8, r0             \n"
+                    "vmov s9, r0             \n"
+                    "vmov s10, r0            \n"
+                    "vmov s11, r0            \n"
+                    "vmov s12, r0            \n"
+                    "vmov s13, r0            \n"
+                    "vmov s14, r0            \n"
+                    "vmov s15, r0            \n"
+                    "vmov s16, r0            \n"
+                    "vmov s17, r0            \n"
+                    "vmov s18, r0            \n"
+                    "vmov s19, r0            \n"
+                    "vmov s20, r0            \n"
+                    "vmov s21, r0            \n"
+                    "vmov s22, r0            \n"
+                    "vmov s23, r0            \n"
+                    "vmov s24, r0            \n"
+                    "vmov s25, r0            \n"
+                    "vmov s26, r0            \n"
+                    "vmov s27, r0            \n"
+                    "vmov s28, r0            \n"
+                    "vmov s29, r0            \n"
+                    "vmov s30, r0            \n"
+                    "vmov s31, r0            \n"
+                    "bx   lr                 \n"
+                  );
+}
+#endif
