@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8e3e9c_c6655cf4",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-07T09:13:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdd33cbd_a753dcdf",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c681bce9_78b0935b",
@@ -82,6 +100,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ab2eb9_d6b005d8",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-07T09:13:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2bacb64d_4eac722c",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ac5755_4318758a",
@@ -118,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ff6e8ae_6e0fe333",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-07T09:13:51Z",
+      "side": 1,
+      "message": "yes, I know mbedtls check_config.h helps to check definition dependencies.\nAnd it happens before tfm_mbedcrypto_check_config.h.\nMy intention is to add a check from tfm view. Although it maybe duplicated, but I think it helps to understand each module components.",
+      "parentUuid": "95b8966e_8d634c3b",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1482e578_a5486a0a",
         "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
         "patchSetId": 2
@@ -129,6 +189,30 @@
       "writtenOn": "2021-09-06T05:07:11Z",
       "side": 1,
       "message": "HKDF is a key derivation algorithm",
+      "range": {
+        "startLine": 42,
+        "startChar": 49,
+        "endLine": 42,
+        "endChar": 53
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4090e6_f95bb05d",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-07T09:13:51Z",
+      "side": 1,
+      "message": "will remove it. MBEDTLS_MD_C is enough.",
+      "parentUuid": "1482e578_a5486a0a",
       "range": {
         "startLine": 42,
         "startChar": 49,
@@ -258,6 +342,24 @@
       "writtenOn": "2021-09-06T05:07:11Z",
       "side": 1,
       "message": "DES, AES, Camellia, Chacha20 are cipher algorithms.\nCBC, CFB, OFB, CBC are modes.\nThe two groups belong to different types.\n\nPerhaps you can focus on only algorithms now.",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b4a6ea_18c2f554",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-07T09:13:51Z",
+      "side": 1,
+      "message": "okay, will remove mode type",
+      "parentUuid": "33a29035_8c35234f",
       "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -440,6 +542,24 @@
       "writtenOn": "2021-09-06T05:07:11Z",
       "side": 1,
       "message": "What about key agreement and key derivation?",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4057b1c3_16c5b851",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-07T09:13:51Z",
+      "side": 1,
+      "message": "For key agreement, no dependency:\npsa_import_key support raw key type.\n\nFor key derivation, will add definition check",
+      "parentUuid": "dde895f5_6d27be21",
       "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
