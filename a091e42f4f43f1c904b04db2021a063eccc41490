@@ -33,6 +33,23 @@
       "message": "I share the opinion of Sherry that it should be achieved in MCUboot project to merge PR #949.\n\nMaintainers can be contacted in many ways (GitHub comment, slack, mail, biweekly TSC meeting). The community should push this feature if it is crucial for their products.",
       "revId": "a091e42f4f43f1c904b04db2021a063eccc41490",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba9e938_1bd4cf4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-07T07:42:13Z",
+      "side": 1,
+      "message": "I think applying patches can be just an intermittent solution to help meet with some deadlines. But these MUST BE upstreamed and removed later from TF-M. Leaving them in TF-M  is not the right long term solution.",
+      "revId": "a091e42f4f43f1c904b04db2021a063eccc41490",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
