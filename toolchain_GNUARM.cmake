@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -49,8 +49,26 @@ macro(tfm_toolchain_reset_compiler_flags)
         -nostdlib
         -std=c99
         $<$<BOOL:${TFM_CODE_COVERAGE}>:-g>
-        $<$<NOT:$<BOOL:${TFM_SYSTEM_FP}>>:-msoft-float>
     )
+
+    set(BL2_COMPILER_FLAG -mfloat-abi=soft)
+
+    if (TFM_SYSTEM_FP STREQUAL "2")
+        set(COMPILER_FPU_FLAG -mfloat-abi=hard -mfpu=${TFM_FP_ARCH})
+    elseif (TFM_SYSTEM_FP STREQUAL "1")
+        set(COMPILER_FPU_FLAG -mfloat-abi=softfp -mfpu=${TFM_FP_ARCH})
+    else()
+        set(COMPILER_FPU_FLAG -mfloat-abi=soft)
+    endif()
+
+    if (TFM_SYSTEM_FP_NS STREQUAL "2")
+        set(COMPILER_FPU_NS_FLAG -mfloat-abi=hard -mfpu=${TFM_FP_ARCH})
+    elseif (TFM_SYSTEM_FP_NS STREQUAL "1")
+        set(COMPILER_FPU_NS_FLAG -mfloat-abi=softfp -mfpu=${TFM_FP_ARCH})
+    else()
+        set(COMPILER_FPU_NS_FLAG -mfloat-abi=soft)
+    endif()
+
 endmacro()
 
 macro(tfm_toolchain_reset_linker_flags)
@@ -65,6 +83,23 @@ macro(tfm_toolchain_reset_linker_flags)
         LINKER:--no-wchar-size-warning
         LINKER:--print-memory-usage
     )
+
+    if (TFM_SYSTEM_FP STREQUAL "2")
+        set(LINKER_FPU_OPTION -mfloat-abi=hard -mfpu=${TFM_FP_ARCH})
+    elseif (TFM_SYSTEM_FP STREQUAL "1")
+        set(LINKER_FPU_OPTION -mfloat-abi=softfp -mfpu=${TFM_FP_ARCH})
+    else()
+        set(LINKER_FPU_OPTION -mfloat-abi=soft)
+    endif()
+
+    if (TFM_SYSTEM_FP_NS STREQUAL "2")
+        set(LINKER_FPU_NS_OPTION -mfloat-abi=hard -mfpu=${TFM_FP_ARCH})
+    elseif (TFM_SYSTEM_FP_NS STREQUAL "1")
+        set(LINKER_FPU_NS_OPTION -mfloat-abi=softfp -mfpu=${TFM_FP_ARCH})
+    else()
+        set(LINKER_FPU_NS_OPTION -mfloat-abi=soft)
+    endif()
+
 endmacro()
 
 macro(tfm_toolchain_set_processor_arch)

@@ -97,6 +97,19 @@ if(BL2)
         INTERFACE
             ${CC312_PATH}/shared/hw/include/${TFM_PLATFORM}
     )
+
+    target_compile_options(bl2_cc312
+        PRIVATE
+            ${BL2_COMPILER_FLAG}
+    )
+    target_compile_options(bl2_crypto_hw
+        PRIVATE
+            ${BL2_COMPILER_FLAG}
+    )
+    target_compile_options(cc312_cdmpu
+        INTERFACE
+            ${BL2_COMPILER_FLAG}
+    )
 endif()
 
 ############################ Crypto Service ####################################

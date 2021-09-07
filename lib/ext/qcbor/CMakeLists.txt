@@ -7,9 +7,11 @@
 
 cmake_minimum_required(VERSION 3.15)
 
-add_library(tfm_qcbor STATIC EXCLUDE_FROM_ALL)
+############################### qcbor s ########################################
 
-target_sources(tfm_qcbor
+add_library(tfm_qcbor_s STATIC EXCLUDE_FROM_ALL)
+
+target_sources(tfm_qcbor_s
     PRIVATE
         src/ieee754.c
         src/qcbor_encode.c
@@ -17,15 +19,48 @@ target_sources(tfm_qcbor
         src/UsefulBuf.c
 )
 
-target_include_directories(tfm_qcbor
+target_include_directories(tfm_qcbor_s
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/inc>
 )
 
-target_link_libraries(tfm_qcbor
+target_link_libraries(tfm_qcbor_s
     PRIVATE
         tfm_attestation_defs
         tfm_t_cose_defs
+)
+
+target_compile_options(tfm_qcbor_s
+    PRIVATE
+        ${COMPILER_FPU_FLAG}
+)
+
+############################### qcbor ns #######################################
+
+add_library(tfm_qcbor_ns STATIC EXCLUDE_FROM_ALL)
+
+target_sources(tfm_qcbor_ns
+    PRIVATE
+        src/ieee754.c
+        src/qcbor_encode.c
+        src/qcbor_decode.c
+        src/UsefulBuf.c
+)
+
+target_include_directories(tfm_qcbor_ns
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/inc>
+)
+
+target_link_libraries(tfm_qcbor_ns
+    PRIVATE
+        tfm_attestation_defs
+        tfm_t_cose_defs
+)
+
+target_compile_options(tfm_qcbor_ns
+    PRIVATE
+        ${COMPILER_FPU_NS_FLAG}
 )
 
 ############################ qcbor test ########################################
@@ -51,5 +86,10 @@ target_include_directories(tfm_qcbor_test
 
 target_link_libraries(tfm_qcbor_test
     PRIVATE
-        tfm_qcbor
+        tfm_qcbor_ns
+)
+
+target_compile_options(tfm_qcbor_test
+    PRIVATE
+        ${COMPILER_FPU_NS_FLAG}
 )
