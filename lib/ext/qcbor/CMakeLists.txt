@@ -28,6 +28,11 @@ target_link_libraries(tfm_qcbor
         tfm_t_cose_defs
 )
 
+target_compile_options(tfm_qcbor
+    PRIVATE
+        ${COMPILER_CP_FLAG}
+)
+
 ############################ qcbor test ########################################
 
 add_library(tfm_qcbor_test STATIC EXCLUDE_FROM_ALL)
