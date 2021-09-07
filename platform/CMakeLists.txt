@@ -80,6 +80,8 @@ target_compile_definitions(platform_s
     PUBLIC
         TFM_SPM_LOG_LEVEL=${TFM_SPM_LOG_LEVEL}
         $<$<BOOL:${OTP_NV_COUNTERS_RAM_EMULATION}>:OTP_NV_COUNTERS_RAM_EMULATION>
+        TFM_SYSTEM_FP=${TFM_SYSTEM_FP}
+        $<$<BOOL:${TFM_LAZY_STACK}>:TFM_LAZY_STACK>
     PRIVATE
         $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:SYMMETRIC_INITIAL_ATTESTATION>
         $<$<OR:$<VERSION_GREATER:${TFM_ISOLATION_LEVEL},1>,$<STREQUAL:"${TEST_PSA_API}","IPC">>:CONFIG_TFM_ENABLE_MEMORY_PROTECT>
@@ -89,6 +91,11 @@ target_compile_definitions(platform_s
         $<$<BOOL:${ATTEST_INCLUDE_COSE_KEY_ID}>:ATTEST_INCLUDE_COSE_KEY_ID>
         $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:PLATFORM_DEFAULT_NV_COUNTERS>
         $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:PLATFORM_DEFAULT_OTP>
+)
+
+target_compile_options(platform_s
+    PUBLIC
+        ${COMPILER_FPU_FLAG}
 )
 
 #========================= Platform Non-Secure ================================#
@@ -107,8 +114,21 @@ target_link_libraries(platform_ns
 )
 
 target_compile_definitions(platform_ns
+    PUBLIC
+        TFM_SYSTEM_FP_NS=${TFM_SYSTEM_FP_NS}
+        $<$<BOOL:${TFM_LAZY_STACK_NS}>:TFM_LAZY_STACK_NS>
     PRIVATE
         $<$<BOOL:${TEST_NS_SLIH_IRQ}>:TEST_NS_SLIH_IRQ>
+)
+
+target_compile_options(platform_ns
+    PUBLIC
+        ${COMPILER_FPU_NS_FLAG}
+)
+
+target_link_options(tfm_ns
+    PUBLIC
+        ${LINKER_FPU_NS_OPTION}
 )
 
 #========================= Platform BL2 =======================================#
