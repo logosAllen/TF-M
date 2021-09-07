@@ -110,6 +110,13 @@ target_compile_definitions(tfm_spm
         $<$<CONFIG:Debug>:TFM_CORE_DEBUG>
         $<$<AND:$<BOOL:${BL2}>,$<BOOL:${MCUBOOT_MEASURED_BOOT}>>:BOOT_DATA_AVAILABLE>
         $<$<BOOL:${TFM_EXCEPTION_INFO_DUMP}>:TFM_EXCEPTION_INFO_DUMP>
+        TFM_SYSTEM_FP=${TFM_SYSTEM_FP}
+        TFM_SYSTEM_FP_NS=${TFM_SYSTEM_FP_NS}
+)
+
+target_compile_options(tfm_spm
+    PUBLIC
+        ${COMPILER_FPU_FLAG}
 )
 
 # With constant optimizations on tfm_nspc_func emits a symbol that the linker

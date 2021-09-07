@@ -54,8 +54,13 @@ target_link_libraries(tfm_t_cose_ns
     PUBLIC
         tfm_t_cose_common
         tfm_t_cose_defs
-        tfm_qcbor
+        tfm_qcbor_ns
         tfm_ns_interface
+)
+
+target_compile_options(tfm_t_cose_ns
+    PUBLIC
+        ${COMPILER_FPU_NS_FLAG}
 )
 
 ############################ t_cose secure #####################################
@@ -66,8 +71,13 @@ target_link_libraries(tfm_t_cose_s
     PUBLIC
         tfm_t_cose_common
         tfm_t_cose_defs
-        tfm_qcbor
+        tfm_qcbor_s
         psa_interface
+)
+
+target_compile_options(tfm_t_cose_s
+    PUBLIC
+        ${COMPILER_FPU_FLAG}
 )
 
 ############################ t_cose test #######################################
@@ -92,4 +102,9 @@ target_include_directories(tfm_t_cose_test
 target_link_libraries(tfm_t_cose_test
     PRIVATE
         tfm_t_cose_ns
+)
+
+target_compile_options(tfm_t_cose_test
+    PRIVATE
+        ${COMPILER_FPU_NS_FLAG}
 )
