@@ -16,6 +16,24 @@
       "message": "how about change the folder name from \"stm32u5xx_hal\" to \"hal\"?\nbecause the parent folder is \"stm32u5xx\" which is same with the prex.",
       "revId": "1ac66e109d5c67308d64ebef101d18854c2de144",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc7a1b9_fb7538e2",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/stm32u5xx_hal/Inc/Legacy/stm32_hal_legacy.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-08T12:43:45Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8eebaddb_8ca35689",
+      "revId": "1ac66e109d5c67308d64ebef101d18854c2de144",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
