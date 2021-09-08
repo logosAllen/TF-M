@@ -127,3 +127,39 @@ void psa_reset_signal(psa_signal_t irq_signal)
                    "BX LR            \n"
                    : : "I" (TFM_SVC_PSA_RESET_SIGNAL));
 }
+
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+
+__attribute__((naked))
+const void *psa_map_invec(psa_handle_t msg_handle, uint32_t invec_idx)
+{
+    __ASM volatile("SVC %0           \n"
+                   "BX LR            \n"
+                   : : "I" (TFM_SVC_PSA_MAP_INVEC));
+}
+
+__attribute__((naked))
+void psa_unmap_invec(psa_handle_t msg_handle, uint32_t invec_idx)
+{
+    __ASM volatile("SVC %0           \n"
+                   "BX LR            \n"
+                   : : "I" (TFM_SVC_PSA_UNMAP_INVEC));
+}
+
+__attribute__((naked))
+void *psa_map_outvec(psa_handle_t msg_handle, uint32_t outvec_idx)
+{
+    __ASM volatile("SVC %0           \n"
+                   "BX LR            \n"
+                   : : "I" (TFM_SVC_PSA_MAP_OUTVEC));
+}
+
+__attribute__((naked))
+void psa_unmap_outvec(psa_handle_t msg_handle, uint32_t outvec_idx, size_t len)
+{
+    __ASM volatile("SVC %0           \n"
+                   "BX LR            \n"
+                   : : "I" (TFM_SVC_PSA_UNMAP_OUTVEC));
+}
+
+#endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */

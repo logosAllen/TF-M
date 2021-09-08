@@ -36,6 +36,12 @@
 #define TFM_SVC_PSA_IRQ_ENABLE          (0x11)
 #define TFM_SVC_PSA_IRQ_DISABLE         (0x12)
 #define TFM_SVC_PSA_RESET_SIGNAL        (0x13)
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+#define TFM_SVC_PSA_MAP_INVEC           (0x14)
+#define TFM_SVC_PSA_UNMAP_INVEC         (0x15)
+#define TFM_SVC_PSA_MAP_OUTVEC          (0x16)
+#define TFM_SVC_PSA_UNMAP_OUTVEC        (0x17)
+#endif
 /* TF-M specific, starts from 0x40 */
 #define TFM_SVC_GET_BOOT_DATA           (0x40)
 #define TFM_SVC_SPM_INIT                (0x41)

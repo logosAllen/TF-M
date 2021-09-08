@@ -68,6 +68,21 @@ static int32_t SVC_Handler_IPC(uint8_t svc_num, uint32_t *ctx,
         tfm_spm_partition_psa_write((psa_handle_t)ctx[0], ctx[1],
                                     (void *)ctx[2], (size_t)ctx[3]);
         break;
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+    case TFM_SVC_PSA_MAP_INVEC:
+        return (uintptr_t)tfm_spm_partition_psa_map_invec((psa_handle_t)ctx[0],
+                                                          ctx[1]);
+    case TFM_SVC_PSA_UNMAP_INVEC:
+        tfm_spm_partition_psa_unmap_invec((psa_handle_t)ctx[0], ctx[1]);
+        break;
+    case TFM_SVC_PSA_MAP_OUTVEC:
+        return (uintptr_t)tfm_spm_partition_psa_map_outvec((psa_handle_t)ctx[0],
+                                                           ctx[1]);
+    case TFM_SVC_PSA_UNMAP_OUTVEC:
+        tfm_spm_partition_psa_unmap_outvec((psa_handle_t)ctx[0], ctx[1],
+                                           (size_t)ctx[2]);
+        break;
+#endif
     case TFM_SVC_PSA_REPLY:
         tfm_spm_partition_psa_reply((psa_handle_t)ctx[0], (psa_status_t)ctx[1]);
         break;

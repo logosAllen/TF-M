@@ -550,6 +550,16 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
         tfm_core_panic();
     }
 
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+    /*
+     * It is a fatal error if the input vector has already been mapped using
+     * psa_map_invec().
+     */
+    if (GET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, invec_idx * 2)) {
+        tfm_core_panic();
+    }
+#endif
+
     /*
      * It is a fatal error if invec_idx is equal to or greater than
      * PSA_MAX_IOVEC
@@ -581,6 +591,10 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
     msg->invec[invec_idx].base = (char *)msg->invec[invec_idx].base + bytes;
     msg->msg.in_size[invec_idx] -= bytes;
 
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+    SET_MM_IOVEC_ACCESS_FLAG(msg->mm_iovec_flag, invec_idx * 2);
+#endif
+
     return bytes;
 }
 
@@ -588,6 +602,16 @@ size_t tfm_spm_partition_psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
                                   size_t num_bytes)
 {
     struct tfm_msg_body_t *msg = NULL;
+
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+    /*
+     * It is a fatal error if the input vector has already been mapped using
+     * psa_map_invec().
+     */
+    if (GET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, invec_idx * 2)) {
+        tfm_core_panic();
+    }
+#endif
 
     /* It is a fatal error if message handle is invalid */
     msg = tfm_spm_get_msg_from_handle(msg_handle);
@@ -629,6 +653,10 @@ size_t tfm_spm_partition_psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
                                  num_bytes;
     msg->msg.in_size[invec_idx] -= num_bytes;
 
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+    SET_MM_IOVEC_ACCESS_FLAG(msg->mm_iovec_flag, invec_idx * 2);
+#endif
+
     return num_bytes;
 }
 
@@ -656,6 +684,16 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
     if (msg->msg.type < PSA_IPC_CALL) {
         tfm_core_panic();
     }
+
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+    /*
+     * It is a fatal error if the output vector has already been mapped using
+     * psa_map_outvec().
+     */
+    if (GET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, (outvec_idx * 2 + 1))) {
+        tfm_core_panic();
+    }
+#endif
 
     /*
      * It is a fatal error if outvec_idx is equal to or greater than
@@ -688,6 +726,11 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
 
     /* Update the write number */
     msg->outvec[outvec_idx].len += num_bytes;
+
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+    SET_MM_IOVEC_ACCESS_FLAG(msg->mm_iovec_flag, (outvec_idx * 2 + 1));
+#endif
+
 }
 
 void tfm_spm_partition_psa_reply(psa_handle_t msg_handle, psa_status_t status)
@@ -919,3 +962,257 @@ void tfm_spm_partition_psa_reset_signal(psa_signal_t irq_signal)
 
     partition->signals_asserted &= ~irq_signal;
 }
+
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+
+const void *tfm_spm_partition_psa_map_invec(psa_handle_t msg_handle,
+                                            uint32_t invec_idx)
+{
+    struct tfm_msg_body_t *msg = NULL;
+    uint32_t privileged;
+    struct partition_t *partition = NULL;
+
+    /*
+     * It is a fatal error if MM-IOVEC has not been enabled for the RoT
+     * Service that received the message.
+     */
+    if (SERVICE_ENABLED_MM_IOVEC(msg->service->p_ldinf->flags)) {
+        tfm_core_panic();
+    }
+
+    /* It is a fatal error if message handle is invalid */
+    msg = tfm_spm_get_msg_from_handle(msg_handle);
+    if (!msg) {
+        tfm_core_panic();
+    }
+
+    partition = msg->service->partition;
+    privileged = tfm_spm_partition_get_privileged_mode(
+        partition->p_ldinf->flags);
+
+    /*
+     * It is a fatal error if message handle does not refer to a request
+     * message
+     */
+    if (msg->msg.type < PSA_IPC_CALL) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if invec_idx is equal to or greater than
+     * PSA_MAX_IOVEC
+     */
+    if (invec_idx >= PSA_MAX_IOVEC) {
+        tfm_core_panic();
+    }
+
+    /* It is a fatal error if the input vector has length zero */
+    if (msg->msg.in_size[invec_idx] == 0) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the input vector has already been mapped using
+     * psa_map_invec().
+     */
+    if (GET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, invec_idx * 2)) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the input vector has already been accessed
+     * using psa_read() or psa_skip()
+     */
+    if (GET_MM_IOVEC_ACCESS_FLAG(msg->mm_iovec_flag, invec_idx * 2)) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the memory reference for the wrap input vector is
+     * invalid or not readable.
+     */
+    if (tfm_memory_check(msg->invec[invec_idx].base, msg->invec[invec_idx].len,
+        false, TFM_MEMORY_ACCESS_RO, privileged) != SPM_SUCCESS) {
+        tfm_core_panic();
+    }
+
+    SET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, invec_idx * 2);
+
+    return msg->invec[invec_idx].base;
+}
+
+void tfm_spm_partition_psa_unmap_invec(psa_handle_t msg_handle,
+                                       uint32_t invec_idx)
+{
+    struct tfm_msg_body_t *msg = NULL;
+
+    /* It is a fatal error if message handle is invalid */
+    msg = tfm_spm_get_msg_from_handle(msg_handle);
+    if (!msg) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if message handle does not refer to a request
+     * message
+     */
+    if (msg->msg.type < PSA_IPC_CALL) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if invec_idx is equal to or greater than
+     * PSA_MAX_IOVEC
+     */
+    if (invec_idx >= PSA_MAX_IOVEC) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if The input vector has not been mapped by a call to
+     * psa_map_invec()
+     */
+    if (!GET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, invec_idx * 2)) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the input vector has already been unmapped by a
+     * call to psa_unmap_invec().
+     */
+    if (GET_MM_IOVEC_UNMAP_FLAG(msg->mm_iovec_flag, invec_idx * 2)) {
+        tfm_core_panic();
+    }
+
+    SET_MM_IOVEC_UNMAP_FLAG(msg->mm_iovec_flag, invec_idx * 2);
+}
+
+void *tfm_spm_partition_psa_map_outvec(psa_handle_t msg_handle,
+                                       uint32_t outvec_idx)
+{
+    struct tfm_msg_body_t *msg = NULL;
+    uint32_t privileged;
+    struct partition_t *partition = NULL;
+
+    /*
+     * It is a fatal error if MM-IOVEC has not been enabled for the RoT
+     * Service that received the message.
+     */
+    if (SERVICE_ENABLED_MM_IOVEC(msg->service->p_ldinf->flags)) {
+        tfm_core_panic();
+    }
+
+    /* It is a fatal error if message handle is invalid */
+    msg = tfm_spm_get_msg_from_handle(msg_handle);
+    if (!msg) {
+        tfm_core_panic();
+    }
+
+    partition = msg->service->partition;
+    privileged = tfm_spm_partition_get_privileged_mode(
+        partition->p_ldinf->flags);
+
+    /*
+     * It is a fatal error if message handle does not refer to a request
+     * message
+     */
+    if (msg->msg.type < PSA_IPC_CALL) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if outvec_idx is equal to or greater than
+     * PSA_MAX_IOVEC
+     */
+    if (outvec_idx >= PSA_MAX_IOVEC) {
+        tfm_core_panic();
+    }
+
+    /* It is a fatal error if the output vector has length zero */
+    if (msg->msg.out_size[outvec_idx] == 0) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the output vector has already been mapped using
+     * psa_map_outvec().
+     */
+    if (GET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, (outvec_idx * 2 + 1))) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the output vector has already been accessed
+     * using psa_write()
+     */
+    if (GET_MM_IOVEC_ACCESS_FLAG(msg->mm_iovec_flag, (outvec_idx * 2 + 1))) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the output vector is invalid or not read-write.
+     */
+    if (tfm_memory_check(msg->outvec[outvec_idx].base,
+                         msg->outvec[outvec_idx].len, false,
+                         TFM_MEMORY_ACCESS_RW, privileged) != SPM_SUCCESS) {
+        tfm_core_panic();
+    }
+    SET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, (outvec_idx * 2 + 1));
+
+    return msg->outvec[outvec_idx].base;
+}
+
+void tfm_spm_partition_psa_unmap_outvec(psa_handle_t msg_handle,
+                                        uint32_t outvec_idx, size_t len)
+{
+    struct tfm_msg_body_t *msg = NULL;
+
+    /* It is a fatal error if message handle is invalid */
+    msg = tfm_spm_get_msg_from_handle(msg_handle);
+    if (!msg) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if message handle does not refer to a request
+     * message
+     */
+    if (msg->msg.type < PSA_IPC_CALL) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if outvec_idx is equal to or greater than
+     * PSA_MAX_IOVEC
+     */
+    if (outvec_idx >= PSA_MAX_IOVEC) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if len is greater than the output vector size.
+     */
+    if (len >= msg->outvec[outvec_idx].len) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if The output vector has not been mapped by a call to
+     * psa_map_outvec()
+     */
+    if (!GET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, (outvec_idx * 2 + 1))) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the output vector has already been unmapped by a
+     * call to psa_unmap_outvec().
+     */
+    if (GET_MM_IOVEC_UNMAP_FLAG(msg->mm_iovec_flag, (outvec_idx * 2 + 1))) {
+        tfm_core_panic();
+    }
+
+    SET_MM_IOVEC_MAP_FLAG(msg->mm_iovec_flag, (outvec_idx * 2 + 1));
+}
+
+#endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */

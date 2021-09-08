@@ -51,6 +51,46 @@
 #define IS_VALID_STATIC_HANDLE_IDX(index) \
     (((index) >= 0) && ((index) < STATIC_HANDLE_NUM_LIMIT))
 
+/*
+ * MM-IOVEC flags
+ * The max number of invec and outvec is 8,
+ * every invec/outvec occupied 4 bit, 1 bit for mapping status,
+ * 1 bit for unmapping status, 1 bit for accessing status and 1 bits reserved.
+ *
+ * bit 0-3 for invec[0], bit 4-7 for outvec[0]
+ * bit 8-11 for invec[1], bit 12-15 for outvec[1]
+ * ......
+ * bit 28-31 for outvec[4]
+ *
+ * bit 0: 1 - whether invec[0] has been mapped
+ * bit 1: 1 - whether invec[0] has been unmapped
+ * bit 2: 1 - whether invec[0] has been accessed using psa_read() or psa_skip().
+ * bit 3: 1 - reserved for invec[0]
+ * ......
+ * bit 28: 1 - whether outvec[4] has been mapped
+ * bit 29: 1 - whether outvec[4] has been unmapped
+ * bit 30: 1 - whether outvec[4] has been accessed using psa_write().
+ * bit 31: 1 - reserved for outvec[4]
+ */
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+#define MM_IOVEC_MAPPED                         (1U << 0)
+#define MM_IOVEC_UNMAPPED                       (1U << 1)
+#define MM_IOVEC_ACCESSED                       (1U << 2)
+
+#define GET_MM_IOVEC_MAP_FLAG(mm_iovec_flag, mm_iovec_idx)      \
+    (mm_iovec_flag & (MM_IOVEC_MAPPED << mm_iovec_idx * 4))
+#define GET_MM_IOVEC_UNMAP_FLAG(mm_iovec_flag, mm_iovec_idx)    \
+    (mm_iovec_flag & (MM_IOVEC_UNMAPPED << mm_iovec_idx * 4))
+#define GET_MM_IOVEC_ACCESS_FLAG(mm_iovec_flag, mm_iovec_idx)   \
+    (mm_iovec_flag & (MM_IOVEC_ACCESSED << mm_iovec_idx * 4))
+#define SET_MM_IOVEC_MAP_FLAG(mm_iovec_flag, mm_iovec_idx)      \
+    (mm_iovec_flag |= (MM_IOVEC_MAPPED << mm_iovec_idx * 4))
+#define SET_MM_IOVEC_UNMAP_FLAG(mm_iovec_flag, mm_iovec_idx)    \
+    (mm_iovec_flag |= (MM_IOVEC_UNMAPPED << mm_iovec_idx * 4))
+#define SET_MM_IOVEC_ACCESS_FLAG(mm_iovec_flag, mm_iovec_idx)   \
+    (mm_iovec_flag |= (MM_IOVEC_ACCESSED << mm_iovec_idx * 4))
+#endif
+
 #define SPM_INVALID_PARTITION_IDX     (~0U)
 
 #define TFM_MSG_MAGIC                   0x15154343
@@ -75,6 +115,9 @@ struct tfm_msg_body_t {
                                         * caller. It identifies the NSPE PSA
                                         * client calls in multi-core topology
                                         */
+#endif
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+    uint32_t mm_iovec_flag;            /* Number to record MM-IOVEC flags  */
 #endif
     struct bi_list_node_t msg_node;    /* For list operators             */
 };
