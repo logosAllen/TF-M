@@ -47,7 +47,6 @@ An example usage of test configuration shows below.
     cmake -S . -B cmake_build -DTFM_PLATFORM=arm/mps2/an521               \
                               -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake \
                               -DCMAKE_BUILD_TYPE=Release                  \
-                              -DTFM_PSA_API=ON                            \
                               -DTEST_NS_ATTESTATION=ON
 
 With this command, only non-secure initial attestation test suite will be built.
