@@ -120,7 +120,7 @@ important options are listed below.
 +---------------------+----------------------------------------+---------------+
 | NS                  | Build NS app. Required for test code.  | ON            |
 +---------------------+----------------------------------------+---------------+
-| TFM_PSA_API         | Use PSA api (IPC mode) instead of      | OFF           |
+| TFM_PSA_API         | Use PSA api (IPC mode) instead of      | ON            |
 |                     | secure library mode.                   |               |
 +---------------------+----------------------------------------+---------------+
 | TFM_ISOLATION_LEVEL | Set TFM isolation level.               | 1             |
@@ -273,7 +273,7 @@ variables, in the format of cmake command line parameters.
 +------------------------------------------+---------------------------------------+
 | File                                     | Cmake command line                    |
 +==========================================+=======================================+
-| ConfigDefault.cmake                      | <No options>                          |
+| ConfigDefault.cmake                      | -DTFM_PSA_API=OFF                     |
 +------------------------------------------+---------------------------------------+
 | ConfigCoreIPC.cmake                      | -DTFM_PSA_API=ON                      |
 +------------------------------------------+---------------------------------------+
@@ -414,7 +414,7 @@ tests for the Crypto service:
 .. code-block:: bash
 
     cd <TF-M base folder>
-    cmake -S . -B cmake_build -DTFM_PLATFORM=arm/mps2/an521 -DTEST_PSA_API=CRYPTO
+    cmake -S . -B cmake_build -DTFM_PLATFORM=arm/mps2/an521 -DTEST_PSA_API=CRYPTO -DTFM_PSA_API=OFF
     cmake --build cmake_build -- install
 
 Alternately using traditional cmake syntax
@@ -424,7 +424,7 @@ Alternately using traditional cmake syntax
     cd <TF-M base folder>
     mkdir cmake_build
     cd cmake_build
-    cmake .. -DTFM_PLATFORM=arm/mps2/an521 -DTEST_PSA_API=CRYPTO
+    cmake .. -DTFM_PLATFORM=arm/mps2/an521 -DTEST_PSA_API=CRYPTO -DTFM_PSA_API=OFF
     make install
 
 Build for PSA FF (IPC) compliance tests
