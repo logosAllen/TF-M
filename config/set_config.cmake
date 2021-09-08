@@ -45,6 +45,8 @@ endif()
 # Load TF-M model specific default config
 if (TFM_PSA_API)
     include(config/tfm_ipc_config_default.cmake)
+else()
+    include(config/tfm_library_config_default.cmake)
 endif()
 
 # Load defaults, setting options not already set
