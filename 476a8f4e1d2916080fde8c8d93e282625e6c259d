@@ -70,6 +70,30 @@
       },
       "revId": "476a8f4e1d2916080fde8c8d93e282625e6c259d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9941f646_aca11a24",
+        "filename": "platform/ext/target/cypress/psoc64/mmio_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-08T00:07:37Z",
+      "side": 1,
+      "message": "It is a historical problem. Some peripheral tests, such as LED and button, are added in TF-M regression tests, whose purpose is unknown now. Obviously, those peripheral tests may be unavailable on other platforms or it may take vendors a lot of time to enable them.\n\nAccording to some partners\u0027 feedback, some of those peripheral tests are already broken. It is difficult to maintain those tests as it requires manual triggering on a actual board.\n\nI\u0027d like to remove those tests which are irrelevant to TF-M major functionalities or secure platform focus. Any concern about removal of those tests?",
+      "parentUuid": "e3f05390_d3e4eeda",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "476a8f4e1d2916080fde8c8d93e282625e6c259d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
