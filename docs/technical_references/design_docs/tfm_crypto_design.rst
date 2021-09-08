@@ -69,7 +69,7 @@ components, which are listed below:
    |                             | multipart operations, and dispatching to the corresponding    | ``./secure_fw/partitions/crypto/crypto_hash.c``                      |
    |                             | library function exposed by Mbed Crypto for the desired       | ``./secure_fw/partitions/crypto/crypto_key.c``                       |
    |                             | functionality.                                                | ``./secure_fw/partitions/crypto/crypto_mac.c``                       |
-   |                             | All the functions in the Service modules are based on the     |                                                                      |
+   |                             | All the functions in the Service modules are based on the     | ''./secure_fw/partitions/crypto/crypto_key_management.c''            |
    |                             | Uniform Signature prototype [2]_ .                            |                                                                      |
    +-----------------------------+---------------------------------------------------------------+----------------------------------------------------------------------+
    | Manifest                    | The manifest file is a description of the service components  | ``./secure_fw/partitions/crypto/manifest.yaml``                      |
@@ -190,9 +190,9 @@ References
 
 .. [1] ``mbed-crypto`` repository which holds the PSA Crypto API specification and the Mbed Crypto reference implementation: \ https://github.com/ARMmbed/mbed-crypto
 
-.. [2] Uniform Signature prototypes: \ https://developer.trustedfirmware.org/w/tf_m/design/uniform_secure_service_signature/
+.. [2] :doc:`Uniform Secure Service Signature </docs/technical_references/design_docs/tfm_uniform_secure_service_signature>`
 
 
 --------------
 
-*Copyright (c) 2019-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2019-2021, Arm Limited. All rights reserved.*
