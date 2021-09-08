@@ -6,16 +6,7 @@
  */
 
 #include "cmsis.h"
-#include "uart_stdout.h"
 #include "tfm_hal_platform.h"
-
-__WEAK enum tfm_hal_status_t tfm_hal_platform_init(void)
-{
-    __enable_irq();
-    stdio_init();
-
-    return TFM_HAL_SUCCESS;
-}
 
 __WEAK void tfm_hal_system_reset(void)
 {

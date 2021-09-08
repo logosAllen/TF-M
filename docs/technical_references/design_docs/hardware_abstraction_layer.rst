@@ -192,20 +192,6 @@ a dedicated API set for the special hardware devices.
 
 APIs
 ----
-tfm_hal_platform_init()
-^^^^^^^^^^^^^^^^^^^^^^^
-**Prototype**
-
-.. code-block:: c
-
-  enum tfm_hal_status_t tfm_hal_platform_init(void)
-
-**Description**
-
-This API performs the platform-specific initialization.
-
-This API is called after architecture and platform common initialization has
-finished during system early startup.
 
 tfm_hal_platform_pre_init()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
