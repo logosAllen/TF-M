@@ -53,6 +53,13 @@
 #define psa_reset_signal         psa_reset_signal_thread
 #define psa_rot_lifecycle_state  psa_rot_lifecycle_state_thread
 
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+#define psa_map_invec            psa_map_invec_thread
+#define psa_unmap_invec          psa_unmap_invec_thread
+#define psa_map_outvec           psa_map_outvec_thread
+#define psa_unmap_outvec         psa_unmap_outvec_thread
+#endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
+
 #endif
 
 #endif /* __PSA_INTERFACE_REDIRECT_H__ */
