@@ -5,6 +5,9 @@
  *
  */
 
+#ifndef CC3XX_PSA_ENTROPY_H
+#define CC3XX_PSA_ENTROPY_H
+
 #include "cc_pal_log.h"
 #include "cc_pal_mem.h"
 #include "cc_rnd_common.h"
@@ -81,3 +84,4 @@ psa_status_t cc3xx_get_entropy(uint32_t flags, size_t *estimate_bits,
 end:
     return status;
 }
+#endif /* CC3XX_PSA_ENTROPY_H */
