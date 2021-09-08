@@ -62,6 +62,7 @@ target_sources(platform_s
         Native_Driver/spi_n25q256a_flash_lib.c
         spm_hal.c
         tfm_hal_isolation.c
+        tfm_hal_platform.c
         $<$<BOOL:TFM_PARTITION_PLATFORM>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
 
