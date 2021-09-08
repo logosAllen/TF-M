@@ -181,6 +181,23 @@ int32_t tfm_spm_free_conn_handle(struct service_t *service,
     /* Remove node from handle list */
     BI_LIST_REMOVE_NODE(&conn_handle->list);
 
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    /*
+     * If the unmapped function is not called for an input/output vector that
+     * has been mapped, the framework will remove the mapping.
+     */
+    int i;
+    struct tfm_msg_body_t *msg;
+
+    msg = &(conn_handle->internal_msg);
+
+    for (i = 0; i < PSA_MAX_IOVEC * 2; i++) {
+        if (IOVEC_IS_MAPPED(msg, i) && (!IOVEC_IS_UNMAPPED(msg, i))) {
+            SET_IOVEC_UNMAPPED(msg, i);
+        }
+    }
+#endif
+
     /* Back handle buffer to pool */
     tfm_pool_free(conn_handle_pool, conn_handle);
     return SPM_SUCCESS;
