@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee479af_96d5e327",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-08T00:10:49Z",
+      "side": 1,
+      "message": "Leave the tech details to Sherry.\n\nI\u0027d just suggest to move this macro above at the beginning of this file and perhaps it can be combined with another `if (MCUBOOT_IMAGE_NUMBER \u003e 1)` directive.",
+      "revId": "12d5de50a420f86bf81889873dcaca041931c7b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
