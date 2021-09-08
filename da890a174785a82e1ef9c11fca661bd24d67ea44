@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb869c22_b37ad592",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-08T14:07:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b05e20df_d75b61dc",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "da890a174785a82e1ef9c11fca661bd24d67ea44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9317ed36_532e80c3",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cccd05aa_c705f76a",
+        "filename": "platform/ext/target/stm/common/hal/Native_Driver/mpu_armv8m_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-08T14:07:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9317ed36_532e80c3",
+      "range": {
+        "startLine": 116,
+        "startChar": 27,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "da890a174785a82e1ef9c11fca661bd24d67ea44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f4dfba8_28a29325",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-08T09:02:51Z",
       "side": 1,
       "message": "May I know what \u0027Ip\u0027 means ?",
+      "range": {
+        "startLine": 206,
+        "startChar": 49,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "da890a174785a82e1ef9c11fca661bd24d67ea44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7297de3_7ed97647",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/bl2/boot_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-08T14:07:30Z",
+      "side": 1,
+      "message": "Ip  means  IP block (IP block \u003d\u003e a reusable unit of logic).",
+      "parentUuid": "2f4dfba8_28a29325",
       "range": {
         "startLine": 206,
         "startChar": 49,
