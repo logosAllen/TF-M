@@ -86,6 +86,24 @@
       "parentUuid": "db1839fa_4c31620c",
       "revId": "a091e42f4f43f1c904b04db2021a063eccc41490",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58cef121_c360dd8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-08T09:00:19Z",
+      "side": 1,
+      "message": "Hi Michel, I noted that your PR is targeting \u0027mcu-tools:v1.7-branch\u0027. TFM is not using that branch anymore. I suggest changing to to \u0027main\u0027 instead.",
+      "parentUuid": "0e31f0d6_c221802f",
+      "revId": "a091e42f4f43f1c904b04db2021a063eccc41490",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
