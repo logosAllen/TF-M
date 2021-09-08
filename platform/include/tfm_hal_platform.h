@@ -8,6 +8,9 @@
 #ifndef __TFM_HAL_PLATFORM_H__
 #define __TFM_HAL_PLATFORM_H__
 
+#include <stddef.h>
+#include <stdint.h>
+
 #include "tfm_hal_defs.h"
 
 /**
@@ -20,6 +23,14 @@
  * \retval TFM_HAL_ERROR_GENERIC    Generic errors.
  */
 enum tfm_hal_status_t tfm_hal_platform_init(void);
+
+/**
+ * \brief This function performs the platform-specific before SPM initialization
+ *
+ * \retval TFM_HAL_SUCCESS          Init success.
+ * \retval TFM_HAL_ERROR_GENERIC    Generic errors.
+ */
+enum tfm_hal_status_t tfm_hal_platform_pre_init(void);
 
 /**
  * \brief System reset

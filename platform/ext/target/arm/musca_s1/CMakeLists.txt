@@ -91,6 +91,7 @@ target_sources(platform_s
         Native_Driver/cache_drv.c
         spm_hal.c
         tfm_hal_isolation.c
+        tfm_hal_platform.c
         target_cfg.c
         Native_Driver/timer_cmsdk_drv.c
         Libraries/mt25ql_flash_lib.c

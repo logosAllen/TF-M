@@ -207,6 +207,25 @@ This API performs the platform-specific initialization.
 This API is called after architecture and platform common initialization has
 finished during system early startup.
 
+tfm_hal_platform_pre_init()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  enum tfm_hal_status_t tfm_hal_platform_pre_init(void)
+
+**Description**
+
+This API performs the platform-specific initializations **before** the
+:term:`SPM` initialization.
+
+The initializations could include but not limited to:
+- Fault handlers
+- Reset configurations
+- Debug init
+- NVIC init
+
 **Parameter**
 
 - ``void`` - None.
