@@ -8,6 +8,7 @@
 #include "tfm_api.h"
 #include "tfm_hal_defs.h"
 #include "tfm_multi_core.h"
+#include "load/partition_defs.h"
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 
