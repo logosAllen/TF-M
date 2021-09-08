@@ -332,6 +332,38 @@ boundaries.
 - ``TFM_HAL_SUCCESS`` - the isolation boundaries have been set up.
 - ``TFM_HAL_ERROR_GENERIC`` - failed to set up the isolation boundaries.
 
+tfm_hal_verify_static_boundaries
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  fih_int tfm_hal_verify_static_boundaries(void);
+
+**Description**
+
+It is intended to be called just before the security state transition and is
+responsible for checking all critical hardware configuration.
+
+The goal is to catch if something is missed and act according to system policy.
+
+The introduction of one more checking point requires one more intervention with
+precise timing.
+
+The system integrator is responsible to implement this API on a particular SoC
+and harden it against physical attacks.
+
+Make sure that all platform dependent security feature is properly configured.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - the verification passed.
+- ``TFM_HAL_ERROR_GENERIC`` - the verification failed.
+
+**Note**
+
+This API is only used when the Fault Inject Hardening is enabled.
+
 tfm_hal_update_boundaries()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **Prototype**

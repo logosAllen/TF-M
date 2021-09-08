@@ -505,16 +505,9 @@ FIH library in TF-M SPM to mitigate physical attacks.
 
     .. code-block:: c
 
-      fih_int tfm_spm_hal_verify_isolation_hw(void);
+      fih_int tfm_hal_verify_static_boundaries(void);
 
-    This function is intended to be called just before the security state
-    transition and is responsible for checking all critical hardware
-    configuration. The goal is to catch if something is missed and act according
-    to system policy. The introduction of one more checking point requires one
-    more intervention with precise timing. The system integrator is responsible
-    to implement this API on a particular SoC and harden it against physical
-    attacks. Make sure that all platform dependent security feature is properly
-    configured.
+    Please check :doc:`TF-M HAL <hardware_abstraction_layer>` for details.
 
   - The most powerful mitigation technique is to add random delay to the code
     execution. This makes the timing of the attack much harder. However it
