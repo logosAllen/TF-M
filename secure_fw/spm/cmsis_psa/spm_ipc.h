@@ -56,6 +56,45 @@
 #define IS_VALID_STATIC_HANDLE_IDX(index) \
     (((index) >= 0) && ((index) < STATIC_HANDLE_NUM_LIMIT))
 
+/*
+ * MM-IOVEC flags
+ * The max number of invec and outvec is 8.
+ * Each invec/outvec takes 4 bit, 1 bit for mapped status,
+ * 1 bit for accessed status and 2 bits reserved.
+ *
+ * The encoding format assignment:
+ *--------------------------------------------------------------
+ *|  Bit   |  31 - 28  |  27 - 24  | ... |  7 - 4   |  3 - 0   |
+ *--------------------------------------------------------------
+ *| Vector | outvec[3] | outvec[2] | ... | invec[1] | invec[0] |
+ *--------------------------------------------------------------
+ *
+ * Take invec[0] as an example:
+ *
+ * bit 0:  whether invec[0] has been mapped.
+ * bit 1:  whether invec[0] has been accessed using psa_read() or psa_skip().
+ * bit 2 - 3:  reserved for invec[0].
+ */
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+#define IOVEC_STATUS_BITS              4   /* Each vector occupies 4 bits */
+#define OUTVEC_IDX_BASE                4   /* There are four invecs in front of
+                                            * outvec
+                                            */
+#define IOVEC_MAPPED_BIT               (1U << 0)
+#define IOVEC_ACCESSED_BIT             (1U << 1)
+
+#define IOVEC_IS_MAPPED(msg, iovec_idx)      \
+(((msg->iovect_status) >> iovec_idx * IOVEC_STATUS_BITS) & IOVEC_MAPPED_BIT)
+#define IOVEC_IS_ACCESSED(msg, iovec_idx)    \
+(((msg->iovect_status) >> iovec_idx * IOVEC_STATUS_BITS) & IOVEC_ACCESSED_BIT)
+#define SET_IOVEC_MAPPED(msg, iovec_idx)     \
+((msg->iovect_status) |= (IOVEC_MAPPED_BIT << iovec_idx * IOVEC_STATUS_BITS))
+#define SET_IOVEC_UNMAPPED(msg, iovec_idx)   \
+((msg->iovect_status) &= (!IOVEC_MAPPED_BIT << iovec_idx * IOVEC_STATUS_BITS))
+#define SET_IOVEC_ACCESSED(msg, iovec_idx)   \
+((msg->iovect_status) |= (IOVEC_ACCESSED_BIT << iovec_idx * IOVEC_STATUS_BITS))
+#endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
+
 #define SPM_INVALID_PARTITION_IDX     (~0U)
 
 #define TFM_MSG_MAGIC                   0x15154343
@@ -82,6 +121,9 @@ struct tfm_msg_body_t {
                                         * caller. It identifies the NSPE PSA
                                         * client calls in multi-core topology
                                         */
+#endif
+#ifdef PSA_FRAMEWORK_HAS_MM_IOVEC
+    uint32_t iovect_status;            /* Number to record MM-IOVEC flags  */
 #endif
     struct bi_list_node_t msg_node;    /* For list operators             */
 };
