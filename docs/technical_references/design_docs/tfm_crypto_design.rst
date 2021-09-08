@@ -69,7 +69,7 @@ components, which are listed below:
    |                             | multipart operations, and dispatching to the corresponding    | ``./secure_fw/partitions/crypto/crypto_hash.c``                      |
    |                             | library function exposed by Mbed Crypto for the desired       | ``./secure_fw/partitions/crypto/crypto_key.c``                       |
    |                             | functionality.                                                | ``./secure_fw/partitions/crypto/crypto_mac.c``                       |
-   |                             | All the functions in the Service modules are based on the     |                                                                      |
+   |                             | All the functions in the Service modules are based on the     | ''./secure_fw/partitions/crypto/crypto_key_management.c''            |
    |                             | Uniform Signature prototype [2]_ .                            |                                                                      |
    +-----------------------------+---------------------------------------------------------------+----------------------------------------------------------------------+
    | Manifest                    | The manifest file is a description of the service components  | ``./secure_fw/partitions/crypto/manifest.yaml``                      |
@@ -195,4 +195,4 @@ References
 
 --------------
 
-*Copyright (c) 2019-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2019-2021, Arm Limited. All rights reserved.*
