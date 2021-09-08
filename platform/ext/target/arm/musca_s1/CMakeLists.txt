@@ -90,6 +90,7 @@ target_sources(platform_s
         Native_Driver/qspi_ip6514e_drv.c
         Native_Driver/cache_drv.c
         spm_hal.c
+        tfm_hal_interrupt.c
         tfm_hal_isolation.c
         tfm_hal_platform.c
         target_cfg.c
