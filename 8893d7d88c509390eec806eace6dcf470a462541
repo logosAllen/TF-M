@@ -34,6 +34,24 @@
       "parentUuid": "8018d769_12396bf1",
       "revId": "8893d7d88c509390eec806eace6dcf470a462541",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6177aa28_c666d09a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-09-08T05:39:09Z",
+      "side": 1,
+      "message": "True, this change has a bootloader scope only. I have the CMSIS Flash driver problem in mind and saw your changes in potential conflict with the planned update of Flash drivers. Now I see there is no direct conflict and sorry for confusion :)",
+      "parentUuid": "a3af0f7d_f96f5ccf",
+      "revId": "8893d7d88c509390eec806eace6dcf470a462541",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
