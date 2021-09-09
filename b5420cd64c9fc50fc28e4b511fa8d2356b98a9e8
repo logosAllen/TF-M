@@ -22,6 +22,30 @@
       },
       "revId": "b5420cd64c9fc50fc28e4b511fa8d2356b98a9e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f05aec_846c7ab5",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-09T21:21:30Z",
+      "side": 1,
+      "message": "That\u0027s correct, I removed them from the c file :)",
+      "parentUuid": "6b39c5b7_2943ced0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "b5420cd64c9fc50fc28e4b511fa8d2356b98a9e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
