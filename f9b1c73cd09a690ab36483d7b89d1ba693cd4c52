@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51f2b49_69e54b98",
+        "filename": "platform/ext/target/stm/common/hal/Native_Driver/low_level_rng.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-09T16:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200b15b8_c2d1ca23",
+      "revId": "f9b1c73cd09a690ab36483d7b89d1ba693cd4c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "991c53eb_292ac8f9",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-09T10:47:59Z",
       "side": 1,
       "message": "nit: newline pls.",
+      "revId": "f9b1c73cd09a690ab36483d7b89d1ba693cd4c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51e9100_eddfe2ea",
+        "filename": "platform/ext/target/stm/common/hal/Native_Driver/low_level_rng.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-09T16:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "991c53eb_292ac8f9",
       "revId": "f9b1c73cd09a690ab36483d7b89d1ba693cd4c52",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
