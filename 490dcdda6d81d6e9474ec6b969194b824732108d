@@ -1,0 +1,435 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ac2ff2_23d86051",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "prefix",
+      "range": {
+        "startLine": 11,
+        "startChar": 20,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e143c7_44c65b6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "It was also in the partition struct before (\"sp_thread\")?",
+      "range": {
+        "startLine": 14,
+        "startChar": 61,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b893991e_63e96185",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "move upward",
+      "range": {
+        "startLine": 969,
+        "startChar": 39,
+        "endLine": 969,
+        "endChar": 74
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7af31d_68c06f70",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1060,
+        "startChar": 40,
+        "endLine": 1060,
+        "endChar": 75
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81eda2e6_d5462b1b",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1081,
+        "startChar": 40,
+        "endLine": 1081,
+        "endChar": 75
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee515b37_46230d95",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1103,
+        "startChar": 40,
+        "endLine": 1103,
+        "endChar": 75
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776107d0_b7e7652e",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1133,
+        "startChar": 40,
+        "endLine": 1133,
+        "endChar": 75
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f860a380_471d6c13",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "Miss the change here like in v8m?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 77
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4336d609_372c97f8",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "is this function related to v6/v7/v8 architecture?\nWhy is it written three times in each source?",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 22
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b48db3_b65c7226",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "Im \"tfm_arch_v6m_v7m.h\", tfm_arch_set_psplim() is provided with NULL operation, why not implementing this function in the common \"tfm_arch.c\"?",
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3157f9_414001b7",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "What\u0027s the change of using r3 for?",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6e1250_6a11da36",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "Is it needed to be volatile?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b91e6f6_7855043c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "ns_partition \u003d partition;\nThen, ns_partition?",
+      "range": {
+        "startLine": 686,
+        "startChar": 12,
+        "endLine": 686,
+        "endChar": 37
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496d4347_a1d95ced",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "over 80 columns.",
+      "range": {
+        "startLine": 911,
+        "startChar": 76,
+        "endLine": 911,
+        "endChar": 81
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b29bfc_fdee295c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "align.",
+      "range": {
+        "startLine": 64,
+        "startChar": 38,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08158cda_5ddba14e",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "checkpatch fails.",
+      "range": {
+        "startLine": 77,
+        "startChar": 23,
+        "endLine": 77,
+        "endChar": 65
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7993a87f_f1a84f8a",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "There is a #ifndef NDEBUG at line #139.",
+      "range": {
+        "startLine": 146,
+        "startChar": 28,
+        "endLine": 146,
+        "endChar": 67
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9758a41f_673893ff",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "Why adding it?",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6acc0ba_2f106e96",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-09T07:38:07Z",
+      "side": 1,
+      "message": "check patch fails.",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
