@@ -24,6 +24,9 @@ target_sources(${CC312_LIB_TARGET}
         src/cc3xx_psa_asymetric_signature.c
         src/cc3xx_psa_key_generation.c
 	src/cc3xx_internal_drbg_util.c
+	src/cc3xx_psa_entropy.c
+	src/cc3xx_psa_ctr_drbg.c
+	src/cc3xx_internal_trng.c
 
         src/cc3xx_internal_aes.c
         src/cc3xx_internal_chacha20.c
