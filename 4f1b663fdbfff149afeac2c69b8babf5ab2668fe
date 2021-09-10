@@ -124,6 +124,24 @@
       "parentUuid": "7b30b846_ae8ba64a",
       "revId": "4f1b663fdbfff149afeac2c69b8babf5ab2668fe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b6f02a_58e2401e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-10T15:03:30Z",
+      "side": 1,
+      "message": "Hi Martina,\nIt\u0027s the very regular command:\n-DTFM_PLATFORM\u003dnxp/lpcxpresso55s69 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_GNUARM.cmake -DCMAKE_BUILD_TYPE\u003dRelease -DTFM_PSA_API\u003dON\nBTW, I\u0027ve figured out the root cause of the failure on L2 (on AN521, it has the same. Didn\u0027t really test on isolation L2). The new patch set should have fixed it.\nCould you have another test?",
+      "parentUuid": "f5454061_c4161d10",
+      "revId": "4f1b663fdbfff149afeac2c69b8babf5ab2668fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
