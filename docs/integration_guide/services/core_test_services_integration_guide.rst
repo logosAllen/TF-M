@@ -18,20 +18,12 @@ The interactive test suite is only available by setting
 ``-DTFM_INTERACTIVE_TEST=ON`` while the non-secure regression testsuite is
 enabled.
 
-In order to enable the peripheral access test module of the positive testsuite,
-the non-secure regression testsuite must be enabled and
-``-DTFM_PERIPH_ACCESS_TEST=ON`` must be set.
-
 **************************
 Platform specific features
 **************************
 For certain test cases the core test services rely on platform functionality.
-The required features are:
+The required feature is:
 
-- Access to LEDs or registers that can be used as scratch registers for
-  read/write access tests
-- Get a button state that can be pressed by the user to simulate a secure
-  service with an arbitrarily long blocking execution.
 - Access to a timer that is able to interrupt the core running TF-M.
 
 The functionality that have to be implemented by the platform is described in
@@ -47,10 +39,7 @@ macros are available in the header file.
 
 It is possible that a platform implementation mocks the implementation of some
 or all of the functions, by returning the values expected by the test cases,
-without actually executing the action expected by the test. A platform can also
-set the corresponding control flag to ``OFF`` to skip a test case. For example,
-A platform can skip peripheral access test case by setting
-``TFM_PERIPH_ACCESS_TEST`` to ``OFF`` in its cmake configuration file.
+without actually executing the action expected by the test.
 
 --------------
 
