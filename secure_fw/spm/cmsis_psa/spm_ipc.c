@@ -8,6 +8,7 @@
 #include <inttypes.h>
 #include <stdbool.h>
 #include "bitops.h"
+#include "current.h"
 #include "fih.h"
 #include "psa/client.h"
 #include "psa/service.h"
@@ -40,7 +41,8 @@ static struct partition_head_t partitions_listhead;
 static struct service_head_t services_listhead;
 struct service_t *stateless_services_ref_tbl[STATIC_HANDLE_NUM_LIMIT];
 
-struct thread_t *pth_curr;
+/* Pointer of current thread */
+struct thread_t *p_curth;
 
 /* Pools */
 TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
@@ -309,7 +311,7 @@ struct partition_t *tfm_spm_get_partition_by_id(int32_t partition_id)
 
 struct partition_t *tfm_spm_get_running_partition(void)
 {
-    return TO_CONTAINER(pth_curr, struct partition_t, thrd);
+    return GET_THRD_OWNER(p_curth);
 }
 
 int32_t tfm_spm_check_client_version(struct service_t *service,
@@ -658,7 +660,7 @@ uint32_t tfm_spm_init(void)
                    LOAD_ALLOCED_STACK_ADDR(p_ldinf) + p_ldinf->stack_size);
     }
 
-    return thrd_start_scheduler(&pth_curr);
+    return thrd_start_scheduler(&p_curth);
 }
 
 /*
@@ -683,8 +685,8 @@ uint64_t do_schedule(void)
     struct partition_t *p_part_curr, *p_part_next;
     struct thread_t *pth_next = thrd_next();
 
-    p_part_curr = TO_CONTAINER(pth_curr, struct partition_t, thrd);
-    p_part_next = TO_CONTAINER(pth_next, struct partition_t, thrd);
+    p_part_curr = GET_THRD_OWNER(p_curth);
+    p_part_next = GET_THRD_OWNER(pth_next);
 
     if (pth_next != NULL && p_part_curr != p_part_next) {
         /* Check if there is enough room on stack to save more context */
@@ -712,10 +714,10 @@ uint64_t do_schedule(void)
      */
     tfm_rpc_client_call_handler();
 
-    ret.ctx.curr = (uint32_t)pth_curr->p_context_ctrl;
+    ret.ctx.curr = (uint32_t)p_curth->p_context_ctrl;
     ret.ctx.next = (uint32_t)pth_next->p_context_ctrl;
 
-    pth_curr = pth_next;
+    p_curth = pth_next;
 
     return ret.curr_next_ctxs;
 }
@@ -795,8 +797,8 @@ void spm_interrupt_handler(struct partition_load_info_t *p_ldinf,
             flih_result = flih_func();
         } else {
             flih_result = tfm_flih_deprivileged_handling(
-                                                      p_pt, flih_func,
-                                                      pth_curr->p_context_ctrl);
+                                                       p_pt, flih_func,
+                                                       p_curth->p_context_ctrl);
         }
     }
 

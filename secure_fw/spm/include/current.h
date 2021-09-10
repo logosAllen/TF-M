@@ -1,0 +1,24 @@
+/*
+ * Copyright (c) 2021, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#ifndef __CURRENT_H__
+#define __CURRENT_H__
+
+#include "thread.h"
+#include "utilities.h"
+
+/* Pointer of current thread */
+extern struct thread_t *p_curth;
+
+/* Get partition by thread or context data */
+#define GET_THRD_OWNER(x)       TO_CONTAINER(x, struct partition_t, thrd)
+#define GET_CTX_OWNER(x)        TO_CONTAINER(x, struct partition_t, ctx_ctrl)
+
+/* Set thread context control data */
+#define SET_THRD_CTX_CTRL(x)    p_curth->p_context_ctrl = (void *)(x)
+
+#endif /* __CURRENT_H__ */
