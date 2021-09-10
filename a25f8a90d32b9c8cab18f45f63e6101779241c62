@@ -22,6 +22,30 @@
       },
       "revId": "a25f8a90d32b9c8cab18f45f63e6101779241c62",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef423c16_100f3c0c",
+        "filename": "config/tfm_ipc_config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-10T14:42:29Z",
+      "side": 1,
+      "message": "Do you mean replace TFM_PSA_API with TFM_LIB_MODEL?\nThat would introduce massive changes.\nAs we plan to replace the library model in the near future and by the time it happened, the TFM_PSA_API would be removed completely.\nSo I prefer to avoid the double efforts.",
+      "parentUuid": "d0efcb7b_659bbe29",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "a25f8a90d32b9c8cab18f45f63e6101779241c62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
