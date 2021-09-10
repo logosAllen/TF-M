@@ -151,8 +151,6 @@ set(TFM_FWU_BOOTLOADER_LIB              "mcuboot"   CACHE STRING    "Bootloader 
 
 ################################## Tests #######################################
 
-set(TFM_INTERACTIVE_TEST                OFF         CACHE BOOL      "Enable interactive tests")
-
 set(PS_TEST_NV_COUNTERS                 ON          CACHE BOOL      "Use the test NV counters to test Protected Storage rollback scenarios")
 
 set(TFM_CRYPTO_TEST_ALG_CBC             ON          CACHE BOOL      "Test CBC cryptography mode")
