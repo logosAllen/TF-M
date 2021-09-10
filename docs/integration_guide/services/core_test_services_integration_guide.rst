@@ -14,10 +14,6 @@ Currently there are two test suites, *interactive* and *positive*. The positive
 test suite can be run by building using non-secure regression tests using
 ``-DTEST_NS``.
 
-The interactive test suite is only available by setting
-``-DTFM_INTERACTIVE_TEST=ON`` while the non-secure regression testsuite is
-enabled.
-
 **************************
 Platform specific features
 **************************

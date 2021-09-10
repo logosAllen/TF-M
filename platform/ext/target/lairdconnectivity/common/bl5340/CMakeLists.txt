@@ -50,7 +50,6 @@ target_sources(platform_s
 target_compile_definitions(platform_s
     PUBLIC
         NRF5340_XXAA_APPLICATION
-        $<$<BOOL:${TFM_INTERACTIVE_TEST}>:CORE_TEST_INTERACTIVE>
         $<$<BOOL:${SECURE_QSPI}>:SECURE_QSPI>
 )
 
