@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7fb85c_792079e3",
+        "filename": "lib/ext/tf-m-tests/tf-m-tests.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-10T02:07:58Z",
+      "side": 1,
+      "message": "As the prefix is \u0027TEST_NS_\u0027, may I change EXTRA_NS_TEST_SUITES_PATHS to TEST_NS_EXTRA_PATHS",
+      "revId": "316607f39e94b7d2b6de931dbe7de772cc5cc2da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3e8e01_d5d5ee35",
+        "filename": "lib/ext/tf-m-tests/tf-m-tests.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-09-10T02:07:58Z",
+      "side": 1,
+      "message": "Do it to, TEST_S_EXTRA_PATHS",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "316607f39e94b7d2b6de931dbe7de772cc5cc2da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
