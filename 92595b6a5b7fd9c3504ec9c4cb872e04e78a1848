@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06c50e07_bada04c8",
+        "filename": "docs/integration_guide/services/tfm_crypto_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-10T02:35:06Z",
+      "side": 1,
+      "message": "will add more detailed descriptions.",
+      "parentUuid": "c6a9968f_383262e7",
+      "range": {
+        "startLine": 40,
+        "startChar": 54,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "92595b6a5b7fd9c3504ec9c4cb872e04e78a1848",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7da26ee4_022e65ad",
         "filename": "docs/technical_references/design_docs/tfm_crypto_design.rst",
         "patchSetId": 1
@@ -112,6 +136,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2217a7be_d883e37f",
+        "filename": "docs/technical_references/design_docs/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-10T02:35:06Z",
+      "side": 1,
+      "message": "I check the content of tfm_uniform_secure_service_signature.rst, it is outdated. I create a task to log this and will refine the document.",
+      "parentUuid": "008fd885_c6f3f782",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 124
+      },
+      "revId": "92595b6a5b7fd9c3504ec9c4cb872e04e78a1848",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd35063c_77c2aea2",
@@ -125,6 +173,24 @@
       "writtenOn": "2021-09-09T10:26:08Z",
       "side": 1,
       "message": "A blank line.",
+      "revId": "92595b6a5b7fd9c3504ec9c4cb872e04e78a1848",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42add2ea_c85435c1",
+        "filename": "secure_fw/partitions/crypto/crypto_key_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-10T02:35:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd35063c_77c2aea2",
       "revId": "92595b6a5b7fd9c3504ec9c4cb872e04e78a1848",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
