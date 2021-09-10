@@ -61,6 +61,23 @@ __attribute__((naked)) void PendSV_Handler(void)
         "bxeq    lr                         \n" /* Yes, do not schedule */
         "mrs     r0, psp                    \n"
         "mrs     r1, psplim                 \n"
+#if (TFM_SYSTEM_FP >= 1)
+        "tst     lr, #0x10                  \n" /* Current thread uses FPU? */
+        "bne     non_fp                     \n"
+        "ldr     r2, =0xE000EF34            \n"
+        "ldr     r3, [r2]                   \n"
+        "tst     r3, #0x40000000            \n" /* Lazy stacking enabled? */
+        "beq     non_fp                     \n"
+        "tst     r3, #0x1                   \n" /* Lazy stacking active? */
+        "beq     non_fp                     \n"
+        "vmov    s0, s0                     \n" /* Trigger lazy stacking */
+#if (TFM_LVL != 1)
+        "ldr     r3, =0xE000EF38            \n"
+        "mov     r1, 0                      \n"
+        "str     r1, [r3]                   \n" /* Clear FP context address */
+#endif /* TFM_LVL != 1 */
+        "non_fp:                            \n"
+#endif /* TFM_SYSTEM_FP >= 1 */
         "push    {r0, r1, r2, lr}           \n"
         "push    {r4-r11}                   \n"
         "mov     r0, sp                     \n"
@@ -233,10 +250,19 @@ void tfm_arch_config_extensions(void)
      * latency when the FPU is not used by the SPE.
      */
 #if defined(__FPU_USED) && (__FPU_USED == 1U)
+/* For secure uses FPU only */
+#if (TFM_SYSTEM_FP >= 1)
     /* Enable Secure privileged and unprivilged access to the FP Extension */
     SCB->CPACR |= (3U << 10U*2U)     /* enable CP10 full access */
                   | (3U << 11U*2U);  /* enable CP11 full access */
 
+#ifdef TFM_LAZY_FP
+    /* Enable lazy stacking */
+    FPU->FPCCR |= FPU_FPCCR_LSPEN_Msk;
+#else
+    /* Disable lazy stacking */
+    FPU->FPCCR &= ~FPU_FPCCR_LSPEN_Msk;
+#endif
     /* If the SPE will ever use the floating-point registers for sensitive data,
      * then FPCCR.TS, FPCCR.CLRONRET and FPCCR.CLRONRETS must be set at
      * initialisation and not changed again afterwards.
@@ -244,18 +270,38 @@ void tfm_arch_config_extensions(void)
     FPU->FPCCR |= FPU_FPCCR_TS_Msk
                   | FPU_FPCCR_CLRONRET_Msk
                   | FPU_FPCCR_CLRONRETS_Msk;
-#endif
 
+#if (TFM_SYSTEM_FP_NS == 0)
+    /* If FPU is used by secure only, prevent non-secure from modifying FPU’s
+     * power setting.
+     */
+    SCnSCB->CPPWR |= SCnSCB_CPPWR_SUS11_Msk | SCnSCB_CPPWR_SUS10_Msk;
+#endif
+#endif /* TFM_SYSTEM_FP >= 1 */
+
+#endif /* __FPU_USED */
+#endif /* __FPU_PRESENT */
+
+#if (TFM_SYSTEM_FP_NS >= 1)
     /* Permit Non-secure access to the Floating-point Extension.
      * Note: It is still necessary to set CPACR_NS to enable the FP Extension in
      * the NSPE. This configuration is left to NS privileged software.
      */
     SCB->NSACR |= SCB_NSACR_CP10_Msk | SCB_NSACR_CP11_Msk;
 
+#if (TFM_SYSTEM_FP == 0) && (TFM_LAZY_FP_NS == 0)
+    /* If only non-secure uses FPU with lazy stacking disabled, enable FPU on
+     * secure side as well.
+     */
+    SCB->CPACR |= (3U << 10U*2U)     /* enable CP10 full access */
+                  | (3U << 11U*2U);  /* enable CP11 full access */
+#endif
+#endif /* TFM_SYSTEM_FP_NS >= 1 */
+
 #if defined(__ARM_ARCH_8_1M_MAIN__)
     SCB->CCR |= SCB_CCR_TRD_Msk;
 #endif
-#endif
+
 }
 
 __attribute__((naked, noinline)) void tfm_arch_clear_fp_status(void)

@@ -161,6 +161,8 @@ int c_main(void)
      */
     tfm_arch_set_secure_exception_priorities();
 
+    tfm_arch_clear_fp_status();
+
     /* Move to handler mode for further SPM initialization. */
     tfm_core_handler_mode();
 
