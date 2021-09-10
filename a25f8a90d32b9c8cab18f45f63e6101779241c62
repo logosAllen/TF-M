@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0efcb7b_659bbe29",
+        "filename": "config/tfm_ipc_config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-10T10:04:22Z",
+      "side": 1,
+      "message": "I\u0027d suggest to remove TFM_PSA_API.\n\nIt can be confusing as CMake top-level config use TFM_LIB_MODEL to select IPC or Library but later CMake and code use TFM_PSA_API instead.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "a25f8a90d32b9c8cab18f45f63e6101779241c62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
