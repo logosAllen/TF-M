@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93eeeeae_07750aa7",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_psa_entropy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-10T08:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1c31ec_350fd66c",
+      "revId": "d029b96504310d232ffbbb97046e399eed6287af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df04d96e_69fdba0d",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I was thinking about the same but it\u0027s a bit hard to make a universal one, it will be a huge file. Until now I have these types of functions for the my asymmetric PR. \n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11176/1/lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c\n\nI do propose to have them per functionality like that, it makes them more readable to me. I didn\u0027t do that here because I can only see 2 possible errors I think. I can add it later if we need do to have it.",
       "parentUuid": "f3e55ba3_459708a4",
+      "revId": "d029b96504310d232ffbbb97046e399eed6287af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02eb7b8_5b29222c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_entropy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-10T08:15:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18bfc94a_c63ab4b6",
       "revId": "d029b96504310d232ffbbb97046e399eed6287af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
