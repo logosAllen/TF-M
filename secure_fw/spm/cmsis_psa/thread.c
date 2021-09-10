@@ -6,6 +6,7 @@
  */
 
 #include <stdint.h>
+#include "current.h"
 #include "thread.h"
 #include "tfm_arch.h"
 #include "utilities.h"
