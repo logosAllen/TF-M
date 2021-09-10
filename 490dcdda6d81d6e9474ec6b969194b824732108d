@@ -47,6 +47,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0db087a_0fec05d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-10T03:54:02Z",
+      "side": 1,
+      "message": "It is a straight patch with various renaming and replacement, the basic idea is good for me. Other reviewers please help to look at the tiny parts and then we can have a direct merge.\n\nThis abstraction is created for upcoming changes, also to avoid the upcoming changes keep using the legacy style which looks redundant - assigning everything with a prefix means that prefix is not assigned. And since sync object is thread related, then it makes no sense to separate them into different sources. And decouple thread, context and partition are for welcoming SFN changes.",
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b893991e_63e96185",
