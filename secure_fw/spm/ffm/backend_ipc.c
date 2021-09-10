@@ -8,12 +8,11 @@
 
 #include <stdint.h>
 #include "backend.h"
+#include "current.h"
 #include "spm_ipc.h"
 #include "tfm_rpc.h"
 #include "load/service_defs.h"
 #include "psa/error.h"
-
-extern struct thread_t *pth_curr;
 
 /*
  * Send message and wake up the SP who is waiting on message queue, block the
@@ -50,7 +49,7 @@ static psa_status_t ipc_messaging(struct service_t *service,
      */
 
     if (!is_tfm_rpc_msg(msg)) {
-        thrd_wait_on(&msg->ack_evnt, pth_curr);
+        thrd_wait_on(&msg->ack_evnt, p_curth);
     }
 
     return PSA_SUCCESS;
