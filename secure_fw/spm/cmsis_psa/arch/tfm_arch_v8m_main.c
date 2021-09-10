@@ -263,25 +263,40 @@ void tfm_arch_config_extensions(void)
      * latency when the FPU is not used by the SPE.
      */
 #if defined(__FPU_USED) && (__FPU_USED == 1U)
+/* For secure uses FPU only */
+#if (CONFIG_TFM_FP >= 1)
     /* Enable Secure privileged and unprivilged access to the FP Extension */
     SCB->CPACR |= (3U << 10U*2U)     /* enable CP10 full access */
                   | (3U << 11U*2U);  /* enable CP11 full access */
 
-    /* If the SPE will ever use the floating-point registers for sensitive data,
-     * then FPCCR.TS, FPCCR.CLRONRET and FPCCR.CLRONRETS must be set at
-     * initialisation and not changed again afterwards.
+#ifdef CONFIG_TFM_LAZY_STACK
+    /* Enable lazy stacking */
+    FPU->FPCCR |= FPU_FPCCR_LSPEN_Msk;
+#else
+    /* Disable lazy stacking */
+    FPU->FPCCR &= ~FPU_FPCCR_LSPEN_Msk;
+#endif
+    /* If the SPE will ever use the floating-point registers for sensitive
+     * data, then FPCCR.ASPEN, FPCCR.TS, FPCCR.CLRONRET and FPCCR.CLRONRETS
+     * must be set at initialisation and not changed again afterwards.
      */
-    FPU->FPCCR |= FPU_FPCCR_TS_Msk
+    FPU->FPCCR |= FPU_FPCCR_ASPEN_Msk
+                  | FPU_FPCCR_TS_Msk
                   | FPU_FPCCR_CLRONRET_Msk
                   | FPU_FPCCR_CLRONRETS_Msk;
-#endif
 
-    /* Permit Non-secure access to the Floating-point Extension.
-     * Note: It is still necessary to set CPACR_NS to enable the FP Extension in
-     * the NSPE. This configuration is left to NS privileged software.
+    /* If FPU is used by secure only, prevent non-secure from modifying FPU’s
+     * power setting.
      */
-    SCB->NSACR |= SCB_NSACR_CP10_Msk | SCB_NSACR_CP11_Msk;
-#endif
+    SCnSCB->CPPWR |= SCnSCB_CPPWR_SUS11_Msk | SCnSCB_CPPWR_SUS10_Msk;
+#endif /* CONFIG_TFM_FP >= 1 */
+
+#endif /* __FPU_USED */
+#endif /* __FPU_PRESENT */
+
+    /* Disable Non-secure access to the Floating-point Extension.
+     */
+    SCB->NSACR &= ~(SCB_NSACR_CP10_Msk | SCB_NSACR_CP11_Msk);
 
 #if defined(__ARM_ARCH_8_1M_MAIN__)
     SCB->CCR |= SCB_CCR_TRD_Msk;
