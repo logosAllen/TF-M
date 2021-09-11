@@ -1,0 +1,64 @@
+/*
+ * Copyright (c) 2021, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#include "cc3xx_internal_ecdh.h"
+#include <cc_ecpki_dh.h>
+#include <cc_ec_mont_api.h>
+#include <cc_pal_log.h>
+
+psa_status_t cc3xx_ecdh_calc_secret_wrst(
+        cc3xx_ecdh_context_t *ctx,
+        uint8_t *secret, size_t secret_size)
+{
+    CCError_t status;
+    CCEcdhTempData_t EcdhTempData;
+
+    if (NULL == ctx || NULL == secret) {
+        CC_PAL_LOG_ERR("Null pointer exception\n");
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    status = CC_EcdhSvdpDh(&ctx->publ_key,
+                           &ctx->priv_key,
+                           secret,
+                           &secret_size,
+                           &EcdhTempData);
+    if (status != CC_OK) {
+        CC_PAL_LOG_ERR("Error calculating shared secret value\n");
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    return PSA_SUCCESS;
+}
+
+psa_status_t cc3xx_ecdh_calc_secret_mont(
+        const uint8_t *priv_key, size_t priv_key_size,
+        const uint8_t *publ_key, size_t publ_key_size,
+        uint8_t *secret, size_t secret_size)
+{
+    CCError_t status;
+    CCEcMontTempBuff_t EcMontTempBuff;
+
+    if (NULL == priv_key || NULL == publ_key || NULL == secret) {
+        CC_PAL_LOG_ERR("Null pointer exception\n");
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    status = CC_EcMontScalarmult(secret,
+                                 &secret_size,
+                                 priv_key,
+                                 priv_key_size,
+                                 publ_key,
+                                 publ_key_size,
+                                 &EcMontTempBuff);
+    if (status != CC_OK) {
+        CC_PAL_LOG_ERR("Error calculating shared secret value\n");
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    return PSA_SUCCESS;
+}
