@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d8b030_5fb2a8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-13T05:52:34Z",
+      "side": 1,
+      "message": "LGTM.\nJust one minor question: Is it intended to maintain multiple HAL header files? Does it make sense to combine all of them into one? Otherwise, developers have to look for the specific HAL header file.",
+      "revId": "b55e084a213fccbc19f43b80c1412408ce0d6a23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
