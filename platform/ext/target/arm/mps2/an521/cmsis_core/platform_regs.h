@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2018 ARM Limited
+ * Copyright (c) 2016-2021 ARM Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -298,7 +298,6 @@ struct nspctrl_def {
 /* ARM APB PPCEXP2 peripherals definition */
 #define CMSDK_FPGA_SCC_PPC_POS    0U
 #define CMSDK_FPGA_AUDIO_PPC_POS  1U
-#define CMSDK_FPGA_IO_PPC_POS     2U
 /* The bits 31:3 are reserved */
 /* End ARM APB PPCEXP2 peripherals definition */
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020 Arm Limited
+ * Copyright (c) 2019-2021 Arm Limited
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -70,22 +70,6 @@ struct gpio_cmsdk_dev_t GPIO3_CMSDK_DEV_S = {&(GPIO3_CMSDK_DEV_CFG_S)};
 static const struct gpio_cmsdk_dev_cfg_t GPIO3_CMSDK_DEV_CFG_NS = {
     .base = GPIO3_CMSDK_BASE_NS};
 struct gpio_cmsdk_dev_t GPIO3_CMSDK_DEV_NS = {&(GPIO3_CMSDK_DEV_CFG_NS)};
-#endif
-
-/* ARM MPS2 IO FPGAIO driver structures */
-#ifdef ARM_MPS2_IO_FPGAIO_S
-static const struct arm_mps2_io_dev_cfg_t ARM_MPS2_IO_FPGAIO_DEV_CFG_S = {
-    .base = MPS2_IO_FPGAIO_BASE_S,
-    .type = ARM_MPS2_IO_TYPE_FPGAIO};
-struct arm_mps2_io_dev_t ARM_MPS2_IO_FPGAIO_DEV_S =
-                                              {&(ARM_MPS2_IO_FPGAIO_DEV_CFG_S)};
-#endif
-#ifdef ARM_MPS2_IO_FPGAIO_NS
-static const struct arm_mps2_io_dev_cfg_t ARM_MPS2_IO_FPGAIO_DEV_CFG_NS = {
-    .base = MPS2_IO_FPGAIO_BASE_NS,
-    .type = ARM_MPS2_IO_TYPE_FPGAIO};
-struct arm_mps2_io_dev_t ARM_MPS2_IO_FPGAIO_DEV_NS =
-                                             {&(ARM_MPS2_IO_FPGAIO_DEV_CFG_NS)};
 #endif
 
 /* ARM MPS2 IO SCC driver structures */

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020 Arm Limited
+ * Copyright (c) 2019-2021 Arm Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -304,7 +304,6 @@ struct sse300_nsacfg_t {
 /* PERIPH PPCEXP2 peripherals definition */
 #define FPGA_SCC_PERIPH_PPCEXP2_POS_MASK      (1UL << 0)
 #define FPGA_AUDIO_PERIPH_PPCEXP2_POS_MASK    (1UL << 1)
-#define FPGA_IO_PERIPH_PPCEXP2_POS_MASK       (1UL << 2)
 /* End PERIPH PPCEXP2 peripherals definition */
 
 /* PERIPH PPCEXP3 peripherals definition */

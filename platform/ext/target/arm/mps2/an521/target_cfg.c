@@ -110,13 +110,6 @@ struct platform_data_t tfm_peripheral_uart1 = {
         CMSDK_UART1_APB_PPC_POS
 };
 
-struct platform_data_t tfm_peripheral_fpga_io = {
-        MPS2_IO_FPGAIO_BASE_S,
-        MPS2_IO_FPGAIO_BASE_S + 0xFFF,
-        PPC_SP_APB_PPC_EXP2,
-        CMSDK_FPGA_IO_PPC_POS
-};
-
 struct platform_data_t tfm_peripheral_timer0 = {
         CMSDK_TIMER0_BASE_S,
         CMSDK_TIMER1_BASE_S - 1,
@@ -556,8 +549,7 @@ fih_int ppc_init_cfg(void)
                             (1U << CMSDK_I2C3_APB_PPC_POS);
     /* Grant non-secure access for APB peripherals on EXP2 */
     spctrl->apbnsppcexp2 |= (1U << CMSDK_FPGA_SCC_PPC_POS) |
-                            (1U << CMSDK_FPGA_AUDIO_PPC_POS) |
-                            (1U << CMSDK_FPGA_IO_PPC_POS);
+                            (1U << CMSDK_FPGA_AUDIO_PPC_POS);
 
     FIH_CFI_STEP_DECREMENT();
 
@@ -582,8 +574,7 @@ fih_int ppc_init_cfg(void)
     nspctrl->apbnspppcexp1 |= (1U << CMSDK_UART0_APB_PPC_POS);
 
     /* in NS, grant un-privileged access for LEDs */
-    nspctrl->apbnspppcexp2 |= (1U << CMSDK_FPGA_SCC_PPC_POS) |
-                              (1U << CMSDK_FPGA_IO_PPC_POS);
+    nspctrl->apbnspppcexp2 |= (1U << CMSDK_FPGA_SCC_PPC_POS);
 
     FIH_CFI_STEP_DECREMENT();
 
