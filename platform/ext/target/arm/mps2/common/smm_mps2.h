@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2018 ARM Limited
+ * Copyright (c) 2016-2021 ARM Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,52 +18,6 @@
 #define __SMM_MPS2_H__
 
 #include "cmsis.h"   /* device specific header file */
-
-/* FPGAIO register map structure */
-struct arm_mps2_fpgaio_t {
-    volatile uint32_t LED;           /* Offset: 0x000 (R/W) LED connections
-                                      *         [31:2] : Reserved
-                                      *         [1:0]  : LEDs */
-    volatile uint32_t RESERVED1[1];
-    volatile uint32_t BUTTON;        /* Offset: 0x008 (R/W) Buttons
-                                      *         [31:2] : Reserved
-                                      *         [1:0]  : Buttons */
-    volatile uint32_t RESERVED2[1];
-    volatile uint32_t CLK1HZ;        /* Offset: 0x010 (R/W) 1Hz up counter */
-    volatile uint32_t CLK100HZ;      /* Offset: 0x014 (R/W) 100Hz up counter */
-    volatile uint32_t COUNTER;       /* Offset: 0x018 (R/W) Cycle Up Counter
-                                      *                     Increments when
-                                      *                     32bit prescale
-                                      *                     counter reach
-                                      *                     zero */
-    volatile uint32_t RESERVED3[1];
-    volatile uint32_t PRESCALE;      /* Offset: 0x020 (R/W) Prescaler
-                                      *                     Bit[31:0] : reload
-                                      *                     value for prescale
-                                      *                     counter */
-    volatile uint32_t PSCNTR;        /* Offset: 0x024 (R/W) 32bit Prescale
-                                      *                     counter. Current
-                                      *                     value of the
-                                      *                     prescaler counter.
-                                      *
-                                      * The Cycle Up Counter increment when the
-                                      * prescale down counter reach 0.
-                                      * The prescaler counter is reloaded with
-                                      * PRESCALE after reaching 0. */
-    volatile uint32_t RESERVED4[9];
-    volatile uint32_t MISC;          /* Offset: 0x04C (R/W) Misc control
-                                      *         [31:10] : Reserved
-                                      *         [9] : SHIELD_1_SPI_nCS
-                                      *         [8] : SHIELD_0_SPI_nCS
-                                      *         [7] : ADC_SPI_nCS
-                                      *         [6] : CLCD_BL_CTRL
-                                      *         [5] : CLCD_RD
-                                      *         [4] : CLCD_RS
-                                      *         [3] : CLCD_RESET
-                                      *         [2] : RESERVED
-                                      *         [1] : SPI_nSS
-                                      *         [0] : CLCD_CS */
-};
 
 /* SCC register map structure */
 struct arm_mps2_scc_t {
@@ -158,11 +112,9 @@ struct arm_mps2_scc_t {
 };
 
 /* Peripheral declaration */
-#define MPS2_FPGAIO      ((struct arm_mps2_fpgaio_t*) MPS2_IO_FPGAIO_BASE_NS)
 #define MPS2_SCC         ((struct arm_mps2_scc_t*) MPS2_IO_SCC_BASE_NS)
 
 /* Secure Peripheral declaration */
-#define SEC_MPS2_FPGAIO  ((struct arm_mps2_fpgaio_t*) MPS2_IO_FPGAIO_BASE_S)
 #define SEC_MPS2_SCC     ((struct arm_mps2_scc_t*) MPS2_IO_SCC_BASE_S)
 
 #endif /* __SMM_MPS2_H__ */

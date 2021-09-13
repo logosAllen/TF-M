@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2018 ARM Limited
+ * Copyright (c) 2016-2021 ARM Limited
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -55,7 +55,6 @@
 #define SSP3_BASE_NS           0x4020A000  /* Shield 0 SPI PL022 Base Address */
 #define SSP4_BASE_NS           0x4020B000  /* Shield 1 SPI PL022 Base Address */
 #define MPS2_IO_SCC_BASE_NS    0x40300000
-#define MPS2_IO_FPGAIO_BASE_NS 0x40302000
 
 /* Secure memory map addresses */
 #define CMSDK_TIMER0_BASE_S    0x50000000
@@ -85,7 +84,6 @@
 #define SSP3_BASE_S            0x5020A000
 #define SSP4_BASE_S            0x5020B000
 #define MPS2_IO_SCC_BASE_S     0x50300000
-#define MPS2_IO_FPGAIO_BASE_S  0x50302000
 #define MPC_ISRAM0_BASE_S      0x50083000
 #define MPC_ISRAM1_BASE_S      0x50084000
 #define MPC_ISRAM2_BASE_S      0x50085000

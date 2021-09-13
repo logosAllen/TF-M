@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020 Arm Limited
+ * Copyright (c) 2019-2021 Arm Limited
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -54,7 +54,6 @@
 #define SPI_2_BASE_NS                    0x40209000 /* Dummy Stub */
 #define MPS2_IO_SCC_BASE_NS              0x40300000 /* MPS2 SCC IO Non-Secure base address */
 #define I2S0_BASE_NS                     0x40301000 /* Dummy Stub */
-#define MPS2_IO_FPGAIO_BASE_NS           0x40302000 /* MPS2 FPGA GPIO (System Ctrl + I/O) Non-Secure base address */
 #define VGA_BASE_NS                      0x41000000 /* VGA Console and Image Non-Secure base address */
 #define SMSC_BASE_NS                     0x42000000 /* SMSC 91C111 Ethernet controller */
 #define SYSTIMER0_ARMV8_M_BASE_NS        0x48000000 /* System Timer 0 Non-Secure base address */
@@ -99,7 +98,6 @@
 #define SPI_2_BASE_S                     0x50209000 /* Dummy Stub */
 #define MPS2_IO_SCC_BASE_S               0x50300000 /* MPS2 SCC IO Secure base address */
 #define I2S_FPGA_BASE_S                  0x50301000 /* Dummy Stub */
-#define MPS2_IO_FPGAIO_BASE_S            0x50302000 /* MPS2 FPGA GPIO (System Ctrl + I/O) Non-Secure base address */
 #define VGA_BASE_S                       0x51000000 /* VGA Console and Image Non-Secure base address */
 #define SMSC_BASE_S                      0x52000000 /* SMSC 91C111 Ethernet controller */
 #define SYSTIMER0_ARMV8_M_BASE_S         0x58000000 /* System Timer 0 Secure base address */

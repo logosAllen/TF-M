@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -46,7 +46,6 @@
 #define I2C4_SBCON_BASE_NS      0x41208000 /* DDR4 EEPROM I2C Base Address */
 #define MPS3_IO_SCC_BASE_NS     0x41300000
 #define I2S_BASE_NS             0x41301000 /* Audio I2S Base Address */
-#define MPS3_IO_FPGAIO_BASE_NS  0x41302000
 #define UART0_BASE_NS           0x41303000
 #define UART1_BASE_NS           0x41304000
 #define UART2_BASE_NS           0x41305000
@@ -81,7 +80,6 @@
 #define I2C4_SBCON_BASE_S       0x51208000
 #define MPS3_IO_SCC_BASE_S      0x51300000
 #define I2S_BASE_S              0x51301000
-#define MPS3_IO_FPGAIO_BASE_S   0x51302000
 #define UART0_BASE_S            0x51303000
 #define UART1_BASE_S            0x51304000
 #define UART2_BASE_S            0x51305000

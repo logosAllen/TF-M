@@ -84,7 +84,6 @@
 #define FPGA_DDR4_EEPROM_BASE_NS         0x49208000 /* FPGA - SBCon I2C (DDR4 EEPROM) Non-Secure base address */
 #define FPGA_SCC_BASE_NS                 0x49300000 /* FPGA - SCC registers Non-Secure base address */
 #define FPGA_I2S_BASE_NS                 0x49301000 /* FPGA - I2S (Audio) Non-Secure base address */
-#define FPGA_IO_BASE_NS                  0x49302000 /* FPGA - IO (System Ctrl + I/O) Non-Secure base address */
 #define UART0_BASE_NS                    0x49303000 /* UART 0 Non-Secure base address */
 #define UART1_BASE_NS                    0x49304000 /* UART 1 Non-Secure base address */
 #define UART2_BASE_NS                    0x49305000 /* UART 2 Non-Secure base address */
@@ -171,7 +170,6 @@
 #define FPGA_DDR4_EEPROM_BASE_S          0x59208000 /* FPGA - SBCon I2C (DDR4 EEPROM) Secure base address */
 #define FPGA_SCC_BASE_S                  0x59300000 /* FPGA - SCC registers Secure base address */
 #define FPGA_I2S_BASE_S                  0x59301000 /* FPGA - I2S (Audio) Secure base address */
-#define FPGA_IO_BASE_S                   0x59302000 /* FPGA - IO (System Ctrl + I/O) Secure base address */
 #define UART0_BASE_S                     0x59303000 /* UART 0 Secure base address */
 #define UART1_BASE_S                     0x59304000 /* UART 1 Secure base address */
 #define UART2_BASE_S                     0x59305000 /* UART 2 Secure base address */
