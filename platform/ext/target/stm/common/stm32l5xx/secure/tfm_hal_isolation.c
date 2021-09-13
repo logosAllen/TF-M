@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,6 +12,7 @@
 #include "target_cfg.h"
 #include "tfm_hal_isolation.h"
 #include "tfm_plat_defs.h"
+#include "low_level_rng.h"
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 #if TFM_LVL == 3
 REGION_DECLARE(Load$$LR$$, LR_VENEER, $$Base);
@@ -155,7 +156,10 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     gtzc_init_cfg();
     sau_and_idau_cfg();
     pinmux_init_cfg();
-
+    /* Start HW randomization */
+    if (RNG_Init()) {
+        return TFM_HAL_ERROR_GENERIC;
+    }
     /* Set up static isolation boundaries inside SPE */
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
     int32_t i;
