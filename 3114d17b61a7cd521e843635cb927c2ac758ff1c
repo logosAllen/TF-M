@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be8921f_4566dcc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-13T06:07:55Z",
+      "side": 1,
+      "message": "They are:\n - tfm_spm_hal_enable_irq\n - tfm_spm_hal_disable_irq\n - tfm_spm_hal_clear_pending_irq\n\nThe implementations are the same.\n\nThe old ones are kept for Library Model.",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "3114d17b61a7cd521e843635cb927c2ac758ff1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
