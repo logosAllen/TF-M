@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a21280c_a0fa1c76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-13T05:53:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5bcf535e_dd9a8083",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "1a71de87fe9a9e9c178db5ff2d0bee0373bea5a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2ecfd98f_507ea551",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2021-09-13T04:05:20Z",
       "side": 1,
       "message": "A dedicated tfm_hal_platform.c looks good to me.\n\nBut what\u0027s the key improvement of tfm_hal_platform_pre_init(), compared to tfm_hal_platform_init()?\ntfm_hal_platform_init() actually sounds more clear to me. It is common to define a \"platform_init\" and everyone knows what it does.\nRegarding tfm_hal_platform_*pre*_init(), I guess it means the platform init \"pre\" to SPM \"init\". But it can be confusing as it can be interpreted as another platform init \"pre\" to the standard platform \"init\", as the pre_init() in Linux kernel.",
+      "revId": "1a71de87fe9a9e9c178db5ff2d0bee0373bea5a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f0935d_884cb1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-13T05:53:08Z",
+      "side": 1,
+      "message": "Well, it is \"pre\" to SPM init.\nThe new platform_pre_init includes several old platform initialization APIs.\nIt is to replace the tfm_hal_platform_init.\nThe \"pre\" is because there might be a \"post_init\" after SPM init as well.\nBut we don\u0027t have any requirements now so I didn\u0027t add the API.\nPerhaps, the post init can be done by individual Secure Partitions?\nIn that case, we need only to expand the scope of tfm_hal_platform_init.\n(Remember, the purpose of the whole change is to get rid of the tfm_spm_hal APIs for IPC model.)",
+      "parentUuid": "2ecfd98f_507ea551",
       "revId": "1a71de87fe9a9e9c178db5ff2d0bee0373bea5a6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2021-09-13T04:05:20Z",
       "side": 1,
       "message": "It is a new function.\nIs it necessary to bring new uncertainty?",
+      "range": {
+        "startLine": 174,
+        "startChar": 20,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "1a71de87fe9a9e9c178db5ff2d0bee0373bea5a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fbb05e_8470f865",
+        "filename": "platform/ext/target/arm/mps3/an524/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-13T05:53:08Z",
+      "side": 1,
+      "message": "It is not new. It is copied from:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/mps3/an524/spm_hal.c#n96\nShould have mentioned about code.\n\nThe purpose of changes in this topic is the decouple the two sets of HAL APIs - Library Model keeps use the old ones. IPC model uses the new ones, for consistency and easier potential removal of the library model.",
+      "parentUuid": "17ada5d6_f7d25757",
       "range": {
         "startLine": 174,
         "startChar": 20,
