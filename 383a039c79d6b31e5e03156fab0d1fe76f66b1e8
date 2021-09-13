@@ -756,6 +756,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23fbd46e_c2597b3d",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-13T03:07:23Z",
+      "side": 1,
+      "message": "It is kept for library model.",
+      "parentUuid": "6adef7b5_8bcb43af",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 1
+      },
+      "revId": "383a039c79d6b31e5e03156fab0d1fe76f66b1e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98013ba5_0e9f5e0d",
         "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
         "patchSetId": 8
@@ -767,6 +791,24 @@
       "writtenOn": "2021-09-13T02:35:38Z",
       "side": 1,
       "message": "how about this function? do we need it now?",
+      "revId": "383a039c79d6b31e5e03156fab0d1fe76f66b1e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd15de4_9ee512fa",
+        "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-13T03:07:23Z",
+      "side": 1,
+      "message": "Yes, for library model.",
+      "parentUuid": "98013ba5_0e9f5e0d",
       "revId": "383a039c79d6b31e5e03156fab0d1fe76f66b1e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
