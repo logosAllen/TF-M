@@ -46,6 +46,29 @@
       },
       "revId": "1114bbacdd98cde524137ea51a3938a70685460b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624fe44c_e8b90ad5",
+        "filename": "platform/ext/target/cypress/psoc64/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-14T09:42:07Z",
+      "side": 1,
+      "message": "These part should be inside for loop:\nfor (i \u003d 0; i \u003c p_ldinf-\u003enassets; i++) { }",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "1114bbacdd98cde524137ea51a3938a70685460b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
