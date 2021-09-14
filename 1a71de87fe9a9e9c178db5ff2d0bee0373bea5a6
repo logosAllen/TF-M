@@ -83,6 +83,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32033267_2775518b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-14T02:54:06Z",
+      "side": 1,
+      "message": "As \"post_init\" is not added yet, tfm_hal_platform_init() is good enough, I guess.",
+      "parentUuid": "d1f0935d_884cb1cb",
+      "revId": "1a71de87fe9a9e9c178db5ff2d0bee0373bea5a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17ada5d6_f7d25757",
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "It is not new. It is copied from:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/mps3/an524/spm_hal.c#n96\nShould have mentioned about code.\n\nThe purpose of changes in this topic is the decouple the two sets of HAL APIs - Library Model keeps use the old ones. IPC model uses the new ones, for consistency and easier potential removal of the library model.",
       "parentUuid": "17ada5d6_f7d25757",
+      "range": {
+        "startLine": 174,
+        "startChar": 20,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "1a71de87fe9a9e9c178db5ff2d0bee0373bea5a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a67825_45cf9d7c",
+        "filename": "platform/ext/target/arm/mps3/an524/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-14T02:54:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75fbb05e_8470f865",
       "range": {
         "startLine": 174,
         "startChar": 20,
