@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1661bda5_327c83c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-09-14T18:28:08Z",
+      "side": 1,
+      "message": "\"incoming\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "03126da1_4d11ac69",
@@ -14,6 +37,29 @@
       "writtenOn": "2021-09-14T08:01:37Z",
       "side": 1,
       "message": "Following build failure are observed for Diphda platform based on arch_v6m Cortex M0+.",
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de90a910_09554719",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-09-14T18:28:08Z",
+      "side": 1,
+      "message": "This should probably be a #include rather than a separate \"extern\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 30
+      },
       "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -59,6 +105,29 @@
         "startChar": 16,
         "endLine": 61,
         "endChar": 27
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcef6ff3_09abe16d",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-09-14T18:28:08Z",
+      "side": 1,
+      "message": "This is removed above but not here - is that intentional?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 24
       },
       "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -224,6 +293,52 @@
         "startChar": 30,
         "endLine": 137,
         "endChar": 42
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b1d95a_e052c1dc",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-09-14T18:28:08Z",
+      "side": 1,
+      "message": "So now we have a tfm_ prefix on half the functions declared here but not the other half - is that intended?",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e0834d_27493518",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-09-14T18:28:08Z",
+      "side": 1,
+      "message": "Why is this an actual function that just calls the one-line macro ARCH_SET_FULL_RETCODE, and that\u0027s the only place that macro is used?\nDoesn\u0027t it make more sense to either make this an inline function like others here or to scrap the macro and move that code into the function body?",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 29
       },
       "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
