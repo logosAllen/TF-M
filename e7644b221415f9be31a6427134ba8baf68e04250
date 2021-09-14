@@ -33,6 +33,24 @@
       "message": "Since the previous patches remove the interactive and peripheral tests, the mmio fpga_io of partition \"core_test\" should also be removed. And AN521/519 require these changes too.\n",
       "revId": "e7644b221415f9be31a6427134ba8baf68e04250",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb8639a_5ebded1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-14T03:44:07Z",
+      "side": 1,
+      "message": "The corresponding service from tf-m-tests have been removed in this two patches:\n\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/11461\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/11460",
+      "parentUuid": "6473d5cf_3145dcec",
+      "revId": "e7644b221415f9be31a6427134ba8baf68e04250",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
