@@ -8,6 +8,7 @@
 #ifndef __TFM_PLAT_TEST_H__
 #define __TFM_PLAT_TEST_H__
 
+#include "cmsis.h"
 #include "tfm_plat_defs.h"
 
 /**
@@ -61,5 +62,19 @@ void tfm_plat_test_non_secure_timer_start(void);
  */
 void tfm_plat_test_non_secure_timer_stop(void);
 
+/**
+ * \brief Set reload value for the non-Secure timer.
+ */
+void tfm_plat_test_non_secure_timer_set_reload_value(uint32_t value);
+
+/**
+ * \brief Get reload value for the non-Secure timer.
+ */
+uint32_t tfm_plat_test_non_secure_timer_get_reload_value(void);
+
+/**
+ * \brief Set NVIC interrupt priority and enablement for the non-Secure timer.
+ */
+void tfm_plat_test_non_secure_timer_nvic_configure(void);
 
 #endif /* __TFM_PLAT_TEST_H__ */
