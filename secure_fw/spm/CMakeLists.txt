@@ -112,6 +112,7 @@ target_compile_definitions(tfm_spm
         $<$<BOOL:${TFM_EXCEPTION_INFO_DUMP}>:TFM_EXCEPTION_INFO_DUMP>
         TFM_SYSTEM_FP=${TFM_SYSTEM_FP}
         TFM_SYSTEM_FP_NS=${TFM_SYSTEM_FP_NS}
+        $<$<BOOL:${TEST_S_FPU}>:TEST_S_FPU>
 )
 
 target_compile_options(tfm_spm
