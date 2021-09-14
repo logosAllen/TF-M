@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e597a1e_b6087c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-09-14T17:49:19Z",
+      "side": 1,
+      "message": "I feel like I\u0027m missing something.\nThe SPM code is changed to no longer core 5 tfm_spm_hal_* functions.\nLooking at Musca S1, for example, I see that its tfm_hal_platform_init() now calls 5 functions with similar names but without the \"tfm_spm_hal_\" prefix directly, but I don\u0027t see those prefixed functions being removed from platform/ext/target/arm/musca_s1/spm_hal.c or from platform/include/tfm_spm_hal.h - did you omit some files from the review?\n\nYou also need to check for those functions in docs. I see that docs/technical_references/design_docs/tfm_physical_attack_mitigation.rst mentions tfm_spm_hal_init_debug(), for example.\n\nI would prefer to see this split into two patches - one to create the new files but otherwise leave the code the same and a second to remove the tfm_spm_hal_* functions. Moving tfm_hal_platform_init() to a new file *and* changing what it does in a single patch makes it much harder for a reviewer to see what has changed within that function.",
+      "revId": "5d144042914c2b18556eb0cdba103bf2cc410940",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
