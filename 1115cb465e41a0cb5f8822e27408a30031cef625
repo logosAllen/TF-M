@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03126da1_4d11ac69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-14T08:01:37Z",
+      "side": 1,
+      "message": "Following build failure are observed for Diphda platform based on arch_v6m Cortex M0+.",
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7d2725_ed03e680",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-14T08:01:37Z",
+      "side": 1,
+      "message": "Build failure:\n\nsecure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c:29: undefined reference to `r3\u0027",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df84de1_a4bca5aa",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-14T08:01:37Z",
+      "side": 1,
+      "message": "In function \u0027PendSV_Handler\u0027:\nsecure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c:61:17: error: \u0027do_schedule\u0027 undeclared (first use in this function)\n   61 |         :: \"g\" (do_schedule)\n\n\nFixed by including the header:\n#include \"spm_ipc.h\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 16,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a5826f9_3dba8b94",
@@ -90,6 +153,29 @@
         "startChar": 5,
         "endLine": 484,
         "endChar": 26
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3e7f45_e2c5d0da",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-14T08:01:37Z",
+      "side": 1,
+      "message": "arch_v6m_7m build failure:\n\nsecure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c:137: undefined reference to `__get_PSPLIM\u0027",
+      "range": {
+        "startLine": 137,
+        "startChar": 30,
+        "endLine": 137,
+        "endChar": 42
       },
       "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
