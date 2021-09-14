@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a5fbdb1_b5aa1a06",
+        "filename": "config/tfm_ipc_config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-14T03:01:10Z",
+      "side": 1,
+      "message": "So can I suggest to add some comments to highlight this?\nTFM_LIB_MODEL is only used in build command.\nTFM_PSA_API shall be used only in cmake internal execution.",
+      "parentUuid": "ef423c16_100f3c0c",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "a25f8a90d32b9c8cab18f45f63e6101779241c62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5200b87a_3c0cb664",
         "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
         "patchSetId": 5
