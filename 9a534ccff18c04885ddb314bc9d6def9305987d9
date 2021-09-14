@@ -16,6 +16,23 @@
       "message": "Interactive tests are irrelevant to TF-M major common functionalities.\nFurthermore, it doesn\u0027t align with TF-M peripheral and HAL update and is likely to be out-of-maintenance.\n\nFully agree to deprecate it.",
       "revId": "9a534ccff18c04885ddb314bc9d6def9305987d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6115900_d7f5eb5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-14T03:15:42Z",
+      "side": 1,
+      "message": "Pls update the tf-m-tests as well.",
+      "revId": "9a534ccff18c04885ddb314bc9d6def9305987d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
