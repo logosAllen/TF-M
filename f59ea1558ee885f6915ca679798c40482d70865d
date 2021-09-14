@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee5fc2e_6c66ad5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-14T10:39:17Z",
+      "side": 1,
+      "message": "Looks good, will take deep review later. Other reviewers please also do detail reviews on:\n\nReviewers, please focus on the logic first:\n\n- If one function exposed unnecessary info to a deprivleged callee? (For example, partition pointer is under SPM scope, do not pass to partition runtime).\n- If there are corner cases missed? Preemting a FLIH, preempting a IRQ Vector, preempting a SPM API...\n",
+      "revId": "f59ea1558ee885f6915ca679798c40482d70865d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
