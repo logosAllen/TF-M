@@ -33,6 +33,24 @@
       "message": "Hi Michel, SPM trying to apply the new binding HAL to platforms, could you refer to this patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11036 and update the related HAL APIs? Thanks.",
       "revId": "f5bf6dbe0febaec6ee161dd6247a2d86d20e458a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab251e69_009b926d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-14T09:35:09Z",
+      "side": 1,
+      "message": "Ok, I prepare the adaptation, and wait for 11036 merged, to add this adaptation to this PR",
+      "parentUuid": "abe0b4ee_427059b9",
+      "revId": "f5bf6dbe0febaec6ee161dd6247a2d86d20e458a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
