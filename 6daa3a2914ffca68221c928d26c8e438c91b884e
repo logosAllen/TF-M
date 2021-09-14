@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27932b7b_713b92ab",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-14T02:47:47Z",
+      "side": 1,
+      "message": "Missed to remove.",
+      "parentUuid": "e1690680_5097ae61",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "6daa3a2914ffca68221c928d26c8e438c91b884e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29986458_63975a2e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-13T09:34:01Z",
       "side": 1,
       "message": "Should be put above #include \"tfm_hal_spm_logdev.h\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "6daa3a2914ffca68221c928d26c8e438c91b884e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562a4829_c968997b",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-14T02:47:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29986458_63975a2e",
       "range": {
         "startLine": 24,
         "startChar": 10,
