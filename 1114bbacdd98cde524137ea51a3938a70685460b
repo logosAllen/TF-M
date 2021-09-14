@@ -22,6 +22,30 @@
       },
       "revId": "1114bbacdd98cde524137ea51a3938a70685460b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba31615d_c9b58dbf",
+        "filename": "platform/ext/target/cypress/psoc64/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-14T09:37:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "237dcbaa_0156c77c",
+      "range": {
+        "startLine": 70,
+        "startChar": 28,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "1114bbacdd98cde524137ea51a3938a70685460b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
