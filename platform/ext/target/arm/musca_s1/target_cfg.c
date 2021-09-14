@@ -127,6 +127,13 @@ struct platform_data_t tfm_peripheral_timer0 = {
         CMSDK_TIMER0_APB_PPC_POS
 };
 
+struct platform_data_t tfm_peripheral_timer1 = {
+        MUSCA_S1_CMSDK_TIMER1_NS_BASE,
+        MUSCA_S1_CMSDK_DUALTIMER_NS_BASE - 1,
+        PPC_SP_DO_NOT_CONFIGURE,
+        -1
+};
+
 #ifdef PSA_API_TEST_IPC
 
 /* Below data structure are only used for PSA FF tests, and this pattern is

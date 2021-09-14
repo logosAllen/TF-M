@@ -18,6 +18,12 @@
 #include "tfm_version.h"
 #include "tfm_plat_otp.h"
 #include "tfm_plat_provisioning.h"
+#if (TFM_SYSTEM_FP >= 1)
+#ifdef TEST_S_FPU
+#include "tfm_plat_test.h"
+#include "device_definition.h"
+#endif
+#endif
 
 /*
  * Avoids the semihosting issue
@@ -154,6 +160,16 @@ static fih_int tfm_core_init(void)
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
     }
+
+#if (TFM_SYSTEM_FP >= 1)
+#ifdef TEST_S_FPU
+    /* Configure non-secure timer */
+    tfm_plat_test_non_secure_timer_nvic_configure();
+    if (!timer_cmsdk_is_initialized(&CMSDK_TIMER1_DEV_NS)) {
+        timer_cmsdk_init(&CMSDK_TIMER1_DEV_NS);
+    }
+#endif
+#endif
 
     FIH_RET(fih_int_encode(TFM_SUCCESS));
 }
