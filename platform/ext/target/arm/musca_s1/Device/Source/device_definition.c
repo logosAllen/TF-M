@@ -26,6 +26,7 @@
 #include "device_cfg.h"
 #include "device_definition.h"
 #include "platform_base_address.h"
+#include "tfm_plat_defs.h"
 
 /* ======= Peripheral configuration structure definitions ======= */
 
@@ -333,12 +334,21 @@ struct timer_cmsdk_dev_t CMSDK_TIMER1_DEV_S = {&(CMSDK_TIMER1_DEV_CFG_S),
                                                &(CMSDK_TIMER1_DEV_DATA_S)};
 #endif
 #ifdef CMSDK_TIMER1_NS
-static const struct timer_cmsdk_dev_cfg_t CMSDK_TIMER1_DEV_CFG_NS = {
-    .base = MUSCA_S1_CMSDK_TIMER1_NS_BASE};
-static struct timer_cmsdk_dev_data_t CMSDK_TIMER1_DEV_DATA_NS = {
-    .is_initialized = 0};
-struct timer_cmsdk_dev_t CMSDK_TIMER1_DEV_NS = {&(CMSDK_TIMER1_DEV_CFG_NS),
-                                                &(CMSDK_TIMER1_DEV_DATA_NS)};
+static const struct timer_cmsdk_dev_cfg_t CMSDK_TIMER1_DEV_CFG_NS
+#ifdef TEST_NS_FPU
+    TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_FPU_CLIENT_TEST", "APP-ROT")
+#endif
+    = {.base = MUSCA_S1_CMSDK_TIMER1_NS_BASE};
+static struct timer_cmsdk_dev_data_t CMSDK_TIMER1_DEV_DATA_NS
+#ifdef TEST_NS_FPU
+    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_FPU_CLIENT_TEST", "APP-ROT")
+#endif
+    = {.is_initialized = 0};
+struct timer_cmsdk_dev_t CMSDK_TIMER1_DEV_NS
+#ifdef TEST_NS_FPU
+    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_FPU_CLIENT_TEST", "APP-ROT")
+#endif
+    = {&(CMSDK_TIMER1_DEV_CFG_NS), &(CMSDK_TIMER1_DEV_DATA_NS)};
 #endif
 
 /* CMSDK Dualtimer driver structures */

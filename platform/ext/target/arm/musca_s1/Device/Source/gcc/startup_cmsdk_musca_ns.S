@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2009-2020 Arm Limited. All rights reserved.
+; * Copyright (c) 2009-2021 Arm Limited. All rights reserved.
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -262,6 +262,11 @@ Reset_Handler:
     .pool
     .size    Reset_Handler, . - Reset_Handler
 
+    .align    1
+    .thumb_func
+TIMER1_Handler:
+    b        TIMER1_IRQHandler_C
+    .size    TIMER1_Handler, . - TIMER1_Handler
 
 /*  Macro to define default handlers. */
     .macro    def_irq_handler    handler_name
@@ -287,7 +292,7 @@ Reset_Handler:
     def_irq_handler     NS_WATCHDOG_IRQHandler          /*  1: Non-Secure Watchdog Interrupt */
     def_irq_handler     S32K_TIMER_IRQHandler           /*  2: S32K Timer Interrupt */
     def_irq_handler     TIMER0_IRQHandler               /*  3: CMSDK Timer 0 Interrupt */
-    def_irq_handler     TIMER1_Handler                  /*  4: CMSDK Timer 1 Interrupt */
+
     def_irq_handler     DUALTIMER_IRQHandler            /*  5: CMSDK Dual Timer Interrupt */
     def_irq_handler     MHU0_IRQHandler                 /*  6: Message Handling Unit 0 Interrupt */
     def_irq_handler     MHU1_IRQHandler                 /*  7: Message Handling Unit 1 Interrupt */
