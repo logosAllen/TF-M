@@ -46,6 +46,53 @@
       },
       "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f04a56_b8c3aa7f",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-14T05:57:04Z",
+      "side": 1,
+      "message": "For an SFN partition, it is a context not in thread, so thrd_data is not accurate.\n\ncontext is more popular for the situation.\n\nCan you list down all the contexts so we can define one by one?\n\nI think:\n\narmarm defined context: \u0027state context\u0027, as it is mentioned in spec.\nstate context plus callee registers: Currently it is named as thread_context, as SFN may need to push callees as well, so name it as:\nfull_context (fullctx).\n\nThe context control in partition_t, actually full context is pushed inside caller\u0027s stack, and this control data contains: sp, splim, exc_return, and a dummy. Hence, this can be named as:   control, or ctxctrl, or runtime context control:\n\nctxctrl?  rtctx ? or... component/context control block, ccb?\n\nLists:\n ctxctrl, ctx_ctrl\n runtime_control, rt_ctx, rtctx,\n ccb is too abstract.\n runtime_control, rtctrl, rt_ctrl.\n control_bloc, ctrl_blk\n component_block: comp_control_block. comp_blk.",
+      "parentUuid": "6ef320aa_94558abd",
+      "range": {
+        "startLine": 90,
+        "startChar": 39,
+        "endLine": 90,
+        "endChar": 48
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76fa9e5_c2f8f77e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-14T05:57:04Z",
+      "side": 1,
+      "message": "Other APIs are verb + guest (psa_connect, assert_signal), but this becomes, noun + noun, shall we align them?",
+      "range": {
+        "startLine": 484,
+        "startChar": 5,
+        "endLine": 484,
+        "endChar": 26
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
