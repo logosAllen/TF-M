@@ -1,19 +1,28 @@
 /*
- * Copyright (c) 2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
+#include "array.h"
 #include "cmsis.h"
 #include "Driver_Common.h"
+#include "mmio_defs.h"
 #include "mpu_armv8m_drv.h"
 #include "region.h"
 #include "target_cfg.h"
 #include "tfm_hal_isolation.h"
 #include "tfm_plat_defs.h"
-#ifdef FLOW_CONTROL
+#include "region_defs.h"
+#include "tfm_peripherals_def.h"
+#include "tfm_core_utils.h"
+#include "load/partition_defs.h"
+#include "load/asset_defs.h"
+#include "load/spm_load_api.h"
+#include "low_level_rng.h"
 
+#ifdef FLOW_CONTROL
 #include "target_flowcontrol.h"
 #else
 /* dummy definitions */
@@ -21,65 +30,15 @@ extern volatile uint32_t uFlowStage;
 #define FLOW_CONTROL_STEP(C,B,A) ((void)0)
 #define FLOW_CONTROL_CHECK(B,A) ((void)0)
 #define FLOW_STAGE_CFG          (0x0)
-#define FLOW_STAGE_CHK          (0x0)
+#define FLOW_STAGE_CHK          (0x1)
 #endif
-#include "region_defs.h"
+
+/* It can be retrieved from the MPU_TYPE register. */
+#define MPU_REGION_NUM                  8
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
-#if TFM_LVL == 3
-REGION_DECLARE(Load$$LR$$, LR_VENEER, $$Base);
-REGION_DECLARE(Load$$LR$$, LR_VENEER, $$Limit);
-REGION_DECLARE(Image$$, PT_RO_START, $$Base);
-REGION_DECLARE(Image$$, PT_RO_END, $$Base);
-REGION_DECLARE(Image$$, PT_PRIV_RWZI_START, $$Base);
-REGION_DECLARE(Image$$, PT_PRIV_RWZI_END, $$Base);
+static uint32_t n_configured_regions = 0;
 
-static uint32_t g_static_region_cnt;
-
-static struct mpu_armv8m_region_cfg_t isolation_regions[] = {
-    {
-        0, /* will be updated before using */
-        (uint32_t)&REGION_NAME(Load$$LR$$, LR_VENEER, $$Base),
-        (uint32_t)&REGION_NAME(Load$$LR$$, LR_VENEER, $$Limit),
-        MPU_ARMV8M_MAIR_ATTR_CODE_IDX,
-        MPU_ARMV8M_XN_EXEC_OK,
-        MPU_ARMV8M_AP_RO_PRIV_UNPRIV,
-        MPU_ARMV8M_SH_NONE,
-    },
-    {
-        0, /* will be updated before using */
-        (uint32_t)&REGION_NAME(Image$$, PT_RO_START, $$Base),
-        (uint32_t)&REGION_NAME(Image$$, PT_RO_END, $$Base),
-        MPU_ARMV8M_MAIR_ATTR_CODE_IDX,
-        MPU_ARMV8M_XN_EXEC_OK,
-        MPU_ARMV8M_AP_RO_PRIV_UNPRIV,
-        MPU_ARMV8M_SH_NONE,
-    },
-    /* For isolation Level 3, set up static isolation for privileged data.
-     * Unprivileged data is dynamically set during Partition sheduling.
-     */
-    {
-        0, /* will be updated before using */
-        (uint32_t)&REGION_NAME(Image$$, PT_PRIV_RWZI_START, $$Base),
-        (uint32_t)&REGION_NAME(Image$$, PT_PRIV_RWZI_END, $$Base),
-        MPU_ARMV8M_MAIR_ATTR_DATA_IDX,
-        MPU_ARMV8M_XN_EXEC_NEVER,
-        MPU_ARMV8M_AP_RW_PRIV_ONLY,
-        MPU_ARMV8M_SH_NONE,
-    },
-};
-#else /* TFM_LVL == 3 */
-
-#define MPU_REGION_TFM_UNPRIV_CODE   0
-#define MPU_REGION_TFM_UNPRIV_DATA   1
-#define MPU_REGION_TFM_PRIV_CODE     2
-#define MPU_REGION_TFM_PRIV_DATA     3
-
-#define PARTITION_REGION_PERIPH      6
-#define PARTITION_REGION_NV_DATA     7
-
-#define MPU_NONSECURE_ALIAS_FLASH    4
-#define MPU_NONSECURE_ALIAS_RAM      5
-
+struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
 REGION_DECLARE(Image$$, TFM_UNPRIV_DATA, $$RW$$Base);
@@ -91,316 +50,368 @@ REGION_DECLARE(Image$$, ER_INITIAL_PSP, $$ZI$$Base);
 
 REGION_DECLARE(Load$$LR$$, LR_VENEER, $$Limit);
 
-const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
-           /* TFM Core unprivileged code region */
-           {
-               MPU_REGION_TFM_UNPRIV_CODE,
-               (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base),
-               FLASH_BASE_S + FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE - 32,
-               MPU_ARMV8M_MAIR_ATTR_CODE_IDX,
-               MPU_ARMV8M_XN_EXEC_OK,
-               MPU_ARMV8M_AP_RO_PRIV_UNPRIV,
-               MPU_ARMV8M_SH_NONE,
+const struct mpu_armv8m_region_cfg_t region_cfg[] = {
+    /* TFM Core unprivileged code region */
+    {
+        0, /* will be updated before using */
+        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base),
+        FLASH_BASE_S + FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE - 32,
+        MPU_ARMV8M_MAIR_ATTR_CODE_IDX,
+        MPU_ARMV8M_XN_EXEC_OK,
+        MPU_ARMV8M_AP_RO_PRIV_UNPRIV,
+        MPU_ARMV8M_SH_NONE,
 #ifdef FLOW_CONTROL
-               FLOW_STEP_MPU_S_EN_R0,
-               FLOW_CTRL_MPU_S_EN_R0,
-               FLOW_STEP_MPU_S_CH_R0,
-               FLOW_CTRL_MPU_S_CH_R0,
+        FLOW_STEP_MPU_S_EN_R0,
+        FLOW_CTRL_MPU_S_EN_R0,
+        FLOW_STEP_MPU_S_CH_R0,
+        FLOW_CTRL_MPU_S_CH_R0,
 #endif /* FLOW_CONTROL */
-           },
-           /* TFM Core unprivileged data region */
-           {
-               MPU_REGION_TFM_UNPRIV_DATA,
-               (uint32_t)&REGION_NAME(Image$$, ER_INITIAL_PSP, $$ZI$$Base),
-               (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_END, $$Base),
-               MPU_ARMV8M_MAIR_ATTR_DATA_IDX,
-               MPU_ARMV8M_XN_EXEC_NEVER,
-               MPU_ARMV8M_AP_RW_PRIV_UNPRIV,
-               MPU_ARMV8M_SH_NONE,
+    },
+    /* TFM Core unprivileged data region */
+    {
+        0, /* will be updated before using */
+        (uint32_t)&REGION_NAME(Image$$, ER_INITIAL_PSP, $$ZI$$Base),
+        (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_END, $$Base),
+        MPU_ARMV8M_MAIR_ATTR_DATA_IDX,
+        MPU_ARMV8M_XN_EXEC_NEVER,
+        MPU_ARMV8M_AP_RW_PRIV_UNPRIV,
+        MPU_ARMV8M_SH_NONE,
 #ifdef FLOW_CONTROL
-               FLOW_STEP_MPU_S_EN_R1,
-               FLOW_CTRL_MPU_S_EN_R1,
-               FLOW_STEP_MPU_S_CH_R1,
-               FLOW_CTRL_MPU_S_CH_R1,
+        FLOW_STEP_MPU_S_EN_R1,
+        FLOW_CTRL_MPU_S_EN_R1,
+        FLOW_STEP_MPU_S_CH_R1,
+        FLOW_CTRL_MPU_S_CH_R1,
 #endif /* FLOW_CONTROL */
-           },
-           /* TFM_Core privileged code region   */
-           {
-               MPU_REGION_TFM_PRIV_CODE,
-               S_CODE_START,
-               (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base),
-               MPU_ARMV8M_MAIR_ATTR_CODE_IDX,
-               MPU_ARMV8M_XN_EXEC_OK,
-               MPU_ARMV8M_AP_RO_PRIV_ONLY,
-               MPU_ARMV8M_SH_NONE,
+    },
+    /* TFM_Core privileged code region   */
+    {
+        0, /* will be updated before using */
+        S_CODE_START,
+        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base),
+        MPU_ARMV8M_MAIR_ATTR_CODE_IDX,
+        MPU_ARMV8M_XN_EXEC_OK,
+        MPU_ARMV8M_AP_RO_PRIV_ONLY,
+        MPU_ARMV8M_SH_NONE,
 #ifdef FLOW_CONTROL
-               FLOW_STEP_MPU_S_EN_R2,
-               FLOW_CTRL_MPU_S_EN_R2,
-               FLOW_STEP_MPU_S_CH_R2,
-               FLOW_CTRL_MPU_S_CH_R2,
+        FLOW_STEP_MPU_S_EN_R2,
+        FLOW_CTRL_MPU_S_EN_R2,
+        FLOW_STEP_MPU_S_CH_R2,
+        FLOW_CTRL_MPU_S_CH_R2,
 #endif /* FLOW_CONTROL */
-           },
-           /* TFM_Core privileged data region   */
-           {
-               MPU_REGION_TFM_PRIV_DATA,
-               (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_END, $$Base),
-               S_DATA_LIMIT + 1,
-               MPU_ARMV8M_MAIR_ATTR_DATA_IDX,
-               MPU_ARMV8M_XN_EXEC_NEVER,
-               MPU_ARMV8M_AP_RW_PRIV_ONLY,
-               MPU_ARMV8M_SH_NONE,
+    },
+    /* TFM_Core privileged data region   */
+    {
+        0, /* will be updated before using */
+        (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_END, $$Base),
+        S_DATA_LIMIT + 1,
+        MPU_ARMV8M_MAIR_ATTR_DATA_IDX,
+        MPU_ARMV8M_XN_EXEC_NEVER,
+        MPU_ARMV8M_AP_RW_PRIV_ONLY,
+        MPU_ARMV8M_SH_NONE,
 #ifdef FLOW_CONTROL
-               FLOW_STEP_MPU_S_EN_R3,
-               FLOW_CTRL_MPU_S_EN_R3,
-               FLOW_STEP_MPU_S_CH_R3,
-               FLOW_CTRL_MPU_S_CH_R3,
+        FLOW_STEP_MPU_S_EN_R3,
+        FLOW_CTRL_MPU_S_EN_R3,
+        FLOW_STEP_MPU_S_CH_R3,
+        FLOW_CTRL_MPU_S_CH_R3,
 #endif /* FLOW_CONTROL */
-           },
-           /* peripheral for AppROT partition */
-           {
-               PARTITION_REGION_PERIPH,
-               PERIPH_BASE_S,
-               PERIPH_BASE_S+0x0fffffff + 1,
-               MPU_ARMV8M_MAIR_ATTR_DATANOCACHE_IDX,
-               MPU_ARMV8M_XN_EXEC_NEVER,
-               MPU_ARMV8M_AP_RW_PRIV_UNPRIV,
-               MPU_ARMV8M_SH_NONE,
+    },
+    /* peripheral for AppROT partition */
+    {
+        0, /* will be updated before using */
+        PERIPH_BASE_S,
+        PERIPH_BASE_S+0x10000000,
+        MPU_ARMV8M_MAIR_ATTR_DATANOCACHE_IDX,
+        MPU_ARMV8M_XN_EXEC_NEVER,
+        MPU_ARMV8M_AP_RW_PRIV_UNPRIV,
+        MPU_ARMV8M_SH_NONE,
 #ifdef FLOW_CONTROL
-               FLOW_STEP_MPU_S_EN_R4,
-               FLOW_CTRL_MPU_S_EN_R4,
-               FLOW_STEP_MPU_S_CH_R4,
-               FLOW_CTRL_MPU_S_CH_R4,
+        FLOW_STEP_MPU_S_EN_R4,
+        FLOW_CTRL_MPU_S_EN_R4,
+        FLOW_STEP_MPU_S_CH_R4,
+        FLOW_CTRL_MPU_S_CH_R4,
 #endif /* FLOW_CONTROL */
-           },
-           /* TFM Non volatile data region (NVCNT/SST/ITS) */
-           {
-               PARTITION_REGION_NV_DATA,
-               TFM_NV_DATA_START,
-               TFM_NV_DATA_LIMIT + 1,
-               MPU_ARMV8M_MAIR_ATTR_DATANOCACHE_IDX,
-               MPU_ARMV8M_XN_EXEC_NEVER,
-               MPU_ARMV8M_AP_RW_PRIV_ONLY,
-               MPU_ARMV8M_SH_NONE,
+    },
+    /* TFM Non volatile data region (NVCNT/SST/ITS) */
+    {
+        0, /* will be updated before using */
+        TFM_NV_DATA_START,
+        TFM_NV_DATA_LIMIT + 1,
+        MPU_ARMV8M_MAIR_ATTR_DATANOCACHE_IDX,
+        MPU_ARMV8M_XN_EXEC_NEVER,
+        MPU_ARMV8M_AP_RW_PRIV_ONLY,
+        MPU_ARMV8M_SH_NONE,
 #ifdef FLOW_CONTROL
-               FLOW_STEP_MPU_S_EN_R5,
-               FLOW_CTRL_MPU_S_EN_R5,
-               FLOW_STEP_MPU_S_CH_R5,
-               FLOW_CTRL_MPU_S_CH_R5,
+        FLOW_STEP_MPU_S_EN_R5,
+        FLOW_CTRL_MPU_S_EN_R5,
+        FLOW_STEP_MPU_S_CH_R5,
+        FLOW_CTRL_MPU_S_CH_R5,
 #endif /* FLOW_CONTROL */
-           },
-           /* RAM Non Secure Alias Not Executable */
-           {
-               MPU_NONSECURE_ALIAS_RAM,
-               SRAM1_BASE_NS,
-               SRAM4_BASE_NS + SRAM4_SIZE,
-               MPU_ARMV8M_MAIR_ATTR_DATA_IDX,
-               MPU_ARMV8M_XN_EXEC_NEVER,
-               MPU_ARMV8M_AP_RW_PRIV_ONLY,
-               MPU_ARMV8M_SH_NONE,
+    },
+    /* RAM Non Secure Alias Not Executable */
+    {
+        0, /* will be updated before using */
+        SRAM1_BASE_NS,
+        SRAM4_BASE_NS + SRAM4_SIZE,
+        MPU_ARMV8M_MAIR_ATTR_DATA_IDX,
+        MPU_ARMV8M_XN_EXEC_NEVER,
+        MPU_ARMV8M_AP_RW_PRIV_ONLY,
+        MPU_ARMV8M_SH_NONE,
 #ifdef FLOW_CONTROL
-               FLOW_STEP_MPU_S_EN_R6,
-               FLOW_CTRL_MPU_S_EN_R6,
-               FLOW_STEP_MPU_S_CH_R6,
-               FLOW_CTRL_MPU_S_CH_R6,
+        FLOW_STEP_MPU_S_EN_R6,
+        FLOW_CTRL_MPU_S_EN_R6,
+        FLOW_STEP_MPU_S_CH_R6,
+        FLOW_CTRL_MPU_S_CH_R6,
 #endif /* FLOW_CONTROL */
-           },
-           /* FLASH Non Secure Alias Not Executable, read only */
-           {
-               MPU_NONSECURE_ALIAS_FLASH,
-               FLASH_BASE_NS,
-               FLASH_BASE_NS + FLASH_AREA_1_OFFSET + FLASH_AREA_1_SIZE - 32,
-               MPU_ARMV8M_MAIR_ATTR_DATANOCACHE_IDX,
-               MPU_ARMV8M_XN_EXEC_NEVER,
-               MPU_ARMV8M_AP_RO_PRIV_ONLY,
-               MPU_ARMV8M_SH_NONE,
+    },
+    /* FLASH Non Secure Alias Not Executable, read only */
+    {
+        0, /* will be updated before using */
+        FLASH_BASE_NS,
+        FLASH_BASE_NS + FLASH_AREA_1_OFFSET + FLASH_AREA_1_SIZE - 32,
+        MPU_ARMV8M_MAIR_ATTR_DATANOCACHE_IDX,
+        MPU_ARMV8M_XN_EXEC_NEVER,
+        MPU_ARMV8M_AP_RO_PRIV_ONLY,
+        MPU_ARMV8M_SH_NONE,
 #ifdef FLOW_CONTROL
-               FLOW_STEP_MPU_S_EN_R7,
-               FLOW_CTRL_MPU_S_EN_R7,
-               FLOW_STEP_MPU_S_CH_R7,
-               FLOW_CTRL_MPU_S_CH_R7,
+        FLOW_STEP_MPU_S_EN_R7,
+        FLOW_CTRL_MPU_S_EN_R7,
+        FLOW_STEP_MPU_S_CH_R7,
+        FLOW_CTRL_MPU_S_CH_R7,
 #endif /* FLOW_CONTROL */
-           },
+    },
 };
 
 static enum tfm_hal_status_t mpu_init(void)
 {
-  struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
-  uint32_t i;
+    uint32_t i;
+    struct mpu_armv8m_region_cfg_t localcfg;
 
-  /* configuration stage */
-  if (uFlowStage == FLOW_STAGE_CFG)
-  {
-    mpu_armv8m_clean(&dev_mpu_s);
-
-    /* configure secure MPU regions */
-    for (i = 0; i < ARRAY_SIZE(region_cfg_init_s); i++)
+    /* configuration stage */
+    if (uFlowStage == FLOW_STAGE_CFG)
     {
-      if (mpu_armv8m_region_enable(&dev_mpu_s,
-        (struct mpu_armv8m_region_cfg_t *)&region_cfg_init_s[i]) != MPU_ARMV8M_OK)
-      {
-        return TFM_HAL_ERROR_GENERIC;
-      }
-      else
-      {
-        /* Execution stopped if flow control failed */
-        FLOW_CONTROL_STEP(uFlowProtectValue, region_cfg_init_s[i].flow_step_enable,
-                                             region_cfg_init_s[i].flow_ctrl_enable);
-      }
-    }
+        mpu_armv8m_clean(&dev_mpu_s);
 
-    /* enable secure MPU */
-    mpu_armv8m_enable(&dev_mpu_s, PRIVILEGED_DEFAULT_ENABLE, HARDFAULT_NMI_ENABLE);
-    FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_MPU_S_EN, FLOW_CTRL_MPU_S_EN);
-  }
-  /* verification stage */
-  else
-  {
-    /* check secure MPU regions */
-    for (i = 0; i < ARRAY_SIZE(region_cfg_init_s); i++)
-    {
-      if (mpu_armv8m_region_enable_check(&dev_mpu_s,
-        (struct mpu_armv8m_region_cfg_t *)&region_cfg_init_s[i]) != MPU_ARMV8M_OK)
-      {
-        Error_Handler();
-      }
-      else
-      {
-        /* Execution stopped if flow control failed */
-        FLOW_CONTROL_STEP(uFlowProtectValue, region_cfg_init_s[i].flow_step_check,
-                                             region_cfg_init_s[i].flow_ctrl_check);
-      }
-    }
+        /* configure secure MPU regions */
+        for (i = 0; i < ARRAY_SIZE(region_cfg); i++)
+        {
+            spm_memcpy(&localcfg, &region_cfg[i], sizeof(localcfg));
+            localcfg.region_nr = i;
 
-    /* check secure MPU */
-    if (mpu_armv8m_check(&dev_mpu_s, PRIVILEGED_DEFAULT_ENABLE,
-                      HARDFAULT_NMI_ENABLE) != MPU_ARMV8M_OK)
-    {
-      Error_Handler();
+            if (mpu_armv8m_region_enable(&dev_mpu_s,
+                        &localcfg) != MPU_ARMV8M_OK)
+            {
+                return TFM_HAL_ERROR_GENERIC;
+            }
+            else
+            {
+                /* Execution stopped if flow control failed */
+                FLOW_CONTROL_STEP(uFlowProtectValue, localcfg.flow_step_enable,
+                        region_cfg[i].flow_ctrl_enable);
+            }
+        }
+        n_configured_regions = i;
+
+        /* enable secure MPU */
+        mpu_armv8m_enable(&dev_mpu_s, PRIVILEGED_DEFAULT_ENABLE, HARDFAULT_NMI_ENABLE);
+        FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_MPU_S_EN, FLOW_CTRL_MPU_S_EN);
     }
+    /* verification stage */
     else
     {
-      /* Execution stopped if flow control failed */
-      FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_MPU_S_CH, FLOW_CTRL_MPU_S_CH);
+        /* check secure MPU regions */
+        for (i = 0; i < ARRAY_SIZE(region_cfg); i++)
+        {
+            spm_memcpy(&localcfg, &region_cfg[i], sizeof(localcfg));
+            localcfg.region_nr = i;
+
+            if (mpu_armv8m_region_enable_check(&dev_mpu_s,
+                        &localcfg) != MPU_ARMV8M_OK)
+            {
+                Error_Handler();
+            }
+            else
+            {
+                /* Execution stopped if flow control failed */
+                FLOW_CONTROL_STEP(uFlowProtectValue, localcfg.flow_step_check,
+                        region_cfg[i].flow_ctrl_check);
+            }
+        }
+
+        /* check secure MPU */
+        if (mpu_armv8m_check(&dev_mpu_s, PRIVILEGED_DEFAULT_ENABLE,
+                    HARDFAULT_NMI_ENABLE) != MPU_ARMV8M_OK)
+        {
+            Error_Handler();
+        }
+        else
+        {
+            /* Execution stopped if flow control failed */
+            FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_MPU_S_CH, FLOW_CTRL_MPU_S_CH);
+        }
+
+        /* Lock MPU config */
+        __HAL_RCC_SYSCFG_CLK_ENABLE();
+        /* in TFM_DEV_MODE MPU is not locked, this allows to see MPU configuration */
+#ifndef TFM_DEV_MODE
+        SYSCFG->CSLCKR |= SYSCFG_CSLCKR_LOCKSMPU;
+#endif
+        FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_MPU_S_LCK, FLOW_CTRL_MPU_S_LCK);
+#ifndef TFM_DEV_MODE
+        if (!(SYSCFG->CSLCKR & SYSCFG_CSLCKR_LOCKSMPU))
+            Error_Handler();
+#endif
+        FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_MPU_S_LCK_CH, FLOW_CTRL_MPU_S_LCK_CH);
     }
 
-    /* Lock MPU config */
-    __HAL_RCC_SYSCFG_CLK_ENABLE();
-/* in TFM_DEV_MODE MPU is not locked, this allows to see MPU configuration */
-#ifndef TFM_DEV_MODE
-    SYSCFG->CSLCKR |= SYSCFG_CSLCKR_LOCKSMPU;
-#endif
-    FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_MPU_S_LCK, FLOW_CTRL_MPU_S_LCK);
-#ifndef TFM_DEV_MODE
-    if (!(SYSCFG->CSLCKR & SYSCFG_CSLCKR_LOCKSMPU))
-        Error_Handler();
-#endif
-    FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_MPU_S_LCK_CH, FLOW_CTRL_MPU_S_LCK_CH);
-  }
-
-  return TFM_HAL_SUCCESS;
+    return TFM_HAL_SUCCESS;
 }
-#endif
-#endif
-#if defined(FLOW_CONTROL)
-/* Global variable for Flow Control state */
-volatile uint32_t uFlowProtectValue = FLOW_CTRL_INIT_VALUE;
-#endif /* FLOW_CONTROL */
-volatile uint32_t uFlowStage = FLOW_STAGE_CFG;
-
+#endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
 enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
 {
+    /* Set up isolation boundaries between SPE and NSPE */
+    /* Configures non-secure memory spaces in the target */
+    uFlowStage = FLOW_STAGE_CFG;
+    gtzc_init_cfg();
+    sau_and_idau_cfg();
+    pinmux_init_cfg();
 
-  /* STM32U5xx HAL library initialization:
-       - Systick timer is configured by default as source of time base, but user
-             can eventually implement his proper time base source (a general purpose
-             timer for example or other time source), keeping in mind that Time base
-             duration should be kept 1ms since PPP_TIMEOUT_VALUEs are defined and
-             handled in milliseconds basis.
-       - Set NVIC Group Priority to 3
-       - Low Level Initialization
-     */
-  HAL_Init();
+    /* Check configurations with Flow control to resist to basic HW attacks */
+    uFlowStage = FLOW_STAGE_CHK;
+    gtzc_init_cfg();
+    sau_and_idau_cfg();
 
-  /* Configures non-secure memory spaces in the target */
-  uFlowStage = FLOW_STAGE_CFG;
-  gtzc_init_cfg();
-  sau_and_idau_cfg();
-  pinmux_init_cfg();
+    /* Start HW randomization */
+    if (RNG_Init()){
+        Error_Handler();
+    };
 
-  /* Check configurations with Flow control to resist to basic HW attacks */
-  uFlowStage = FLOW_STAGE_CHK;
-  gtzc_init_cfg();
-  sau_and_idau_cfg();
-
-  /* Start HW randomization */
-  if (RNG_Init()){
-      Error_Handler();
-  };
-
-
-    /* Set up static isolation boundaries inside SPE */
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
-
-#if TFM_LVL == 3
-    uint32_t cnt;
-    int32_t i;
-    struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
-
-    mpu_armv8m_clean(&dev_mpu_s);
-
-    /* Update MPU region numbers. The numbers start from 0 and are continuous */
-    cnt = sizeof(isolation_regions) / sizeof(isolation_regions[0]);
-    g_static_region_cnt = cnt;
-    for (i = 0; i < cnt; i++) {
-        /* Update region number */
-        isolation_regions[i].region_nr = i;
-        /* Enable regions */
-        if (mpu_armv8m_region_enable(&dev_mpu_s, &isolation_regions[i])
-                                                             != MPU_ARMV8M_OK) {
-            return TFM_HAL_ERROR_GENERIC;
-        }
-    }
-        /* Enable MPU */
-    if (mpu_armv8m_enable(&dev_mpu_s,
-                          PRIVILEGED_DEFAULT_ENABLE,
-                          HARDFAULT_NMI_ENABLE) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
-    }
-
-#else /* TFM_LVL == 3 */
     uFlowStage = FLOW_STAGE_CFG;
     mpu_init();
     uFlowStage = FLOW_STAGE_CHK;
     mpu_init();
-
-#endif /* TFM_LVL == 3 */
-
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
     return TFM_HAL_SUCCESS;
 }
 
-#if TFM_LVL == 3
-enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(uintptr_t start,
-                                                            uintptr_t end)
-{
-    struct mpu_armv8m_region_cfg_t cfg;
-    enum mpu_armv8m_error_t mpu_err;
-    struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
+/*
+ * Implementation of tfm_hal_bind_boundaries() on STM:
+ *
+ * The API encodes some attributes into a handle and returns it to SPM.
+ * The attributes include isolation boundaries, privilege, and MMIO information.
+ * When scheduler switches running partitions, SPM compares the handle between
+ * partitions to know if boundary update is necessary. If update is required,
+ * SPM passes the handle to platform to do platform settings and update
+ * isolation boundaries.
+ *
+ * The handle should be unique under isolation level 3. The implementation
+ * encodes an index at the highest 8 bits to assure handle uniqueness. While
+ * under isolation level 1/2, handles may not be unique.
+ *
+ * The encoding format assignment:
+ * - For isolation level 3
+ *      BIT | 31        24 | 23         20 | ... | 7           4 | 3        0 |
+ *          | Unique Index | Region Attr 5 | ... | Region Attr 1 | Privileged |
+ *
+ *      In which the "Region Attr i" is:
+ *      BIT |       3      | 2        0 |
+ *          | 1: RW, 0: RO | MMIO Index |
+ *
+ * - For isolation level 1/2
+ *      BIT | 31                           0 |
+ *          | 1: privileged, 0: unprivileged |
+ *
+ * This is a reference implementation on STM, and may have some limitations.
+ * 1. The maximum number of allowed MMIO regions is 5.
+ * 2. Highest 8 bits are for index. It supports 256 unique handles at most.
+ */
 
-    /* Partition boundary regions is right after static regions */
-    cfg.region_nr = g_static_region_cnt;
-    cfg.region_base = start;
-    cfg.region_limit = end;
-    cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
-    cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
-    cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
-    cfg.attr_sh = MPU_ARMV8M_SH_NONE;
-    mpu_err = mpu_armv8m_region_enable(&dev_mpu_s, &cfg);
-    if (mpu_err != MPU_ARMV8M_OK) {
+enum tfm_hal_status_t tfm_hal_bind_boundaries(
+
+                                    const struct partition_load_info_t *p_ldinf,
+                                    void **pp_boundaries)
+{
+    uint32_t i, j;
+    bool privileged;
+    const struct asset_desc_t *p_asset;
+    struct platform_data_t *plat_data_ptr;
+#if TFM_LVL == 2
+    struct mpu_armv8m_region_cfg_t localcfg;
+#endif
+
+    if (!p_ldinf || !pp_boundaries) {
         return TFM_HAL_ERROR_GENERIC;
     }
+
+#if TFM_LVL == 1
+    privileged = true;
+#else
+    privileged = !!(p_ldinf->flags & SPM_PART_FLAG_PSA_ROT);
+#endif
+
+    p_asset = (const struct asset_desc_t *)LOAD_INFO_ASSET(p_ldinf);
+
+    /*
+     * Validate if the named MMIO of partition is allowed by the platform.
+     * Otherwise, skip validation.
+     *
+     * NOTE: Need to add validation of numbered MMIO if platform requires.
+     */
+    for (i = 0; i < p_ldinf->nassets; i++) {
+        if (!(p_asset[i].attr & ASSET_ATTR_NAMED_MMIO)) {
+            continue;
+        }
+        for (j = 0; j < ARRAY_SIZE(partition_named_mmio_list); j++) {
+            if (p_asset[i].dev.dev_ref == partition_named_mmio_list[j]) {
+                break;
+            }
+        }
+
+        if (j == ARRAY_SIZE(partition_named_mmio_list)) {
+            /* The MMIO asset is not in the allowed list of platform. */
+            return TFM_HAL_ERROR_GENERIC;
+        }
+#if TFM_LVL == 2
+        plat_data_ptr = REFERENCE_TO_PTR(p_asset[i].dev.dev_ref,
+                                         struct platform_data_t *);
+        /*
+         * Static boundaries are set. Set up MPU region for MMIO.
+         * Setup regions for unprivileged assets only.
+         */
+        if (!privileged) {
+            localcfg.region_base = plat_data_ptr->periph_start;
+            localcfg.region_limit = plat_data_ptr->periph_limit;
+            localcfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX;
+            localcfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+            localcfg.attr_sh = MPU_ARMV8M_SH_NONE;
+            localcfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+            localcfg.region_nr = n_configured_regions++;
+
+            if (mpu_armv8m_region_enable(&dev_mpu_s, &localcfg)
+                != MPU_ARMV8M_OK) {
+                return TFM_HAL_ERROR_GENERIC;
+            }
+        }
+#endif
+    }
+    *pp_boundaries = (void *)(((uint32_t)privileged) & HANDLE_ATTR_PRIV_MASK);
     return TFM_HAL_SUCCESS;
 }
-#endif /* TFM_LVL == 3 */
+
+enum tfm_hal_status_t tfm_hal_update_boundaries(
+                             const struct partition_load_info_t *p_ldinf,
+                             void *p_boundaries)
+{
+    CONTROL_Type ctrl;
+    uint32_t local_handle = (uint32_t)p_boundaries;
+    bool privileged = !!(local_handle & HANDLE_ATTR_PRIV_MASK);
+
+    /* Privileged level is required to be set always */
+    ctrl.w = __get_CONTROL();
+    ctrl.b.nPRIV = privileged ? 0 : 1;
+    __set_CONTROL(ctrl.w);
+
+    return TFM_HAL_SUCCESS;
+}

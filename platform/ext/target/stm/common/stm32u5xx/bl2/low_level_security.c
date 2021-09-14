@@ -33,7 +33,7 @@ extern volatile uint32_t uFlowStage;
 #define FLOW_CONTROL_STEP(C,B,A) ((void)0)
 #define FLOW_CONTROL_CHECK(B,A) ((void)0)
 #define FLOW_STAGE_CFG          (0x0)
-#define FLOW_STAGE_CHK          (0x0)
+#define FLOW_STAGE_CHK          (0x1)
 #endif
 #ifdef TFM_DEV_MODE
 #define BOOT_LOG_LEVEL BOOT_LOG_LEVEL_INFO
@@ -45,6 +45,8 @@ extern volatile uint32_t uFlowStage;
 #include "low_level_rng.h"
 #endif /*  (TFM_TAMPER_ENABLE != NO_TAMPER)*/
 #include "target_cfg.h"
+
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
 
 
 /** @defgroup TFM_SECURITY_Private_Defines  Private Defines
@@ -149,7 +151,7 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
            {
                5,
                PERIPH_BASE_S,
-               PERIPH_BASE_S + 0x100000000,
+               PERIPH_BASE_S + 0x10000000,
                MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX,
                MPU_ARMV8M_XN_EXEC_NEVER,
                MPU_ARMV8M_AP_RW_PRIV_ONLY,
@@ -239,7 +241,7 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_ns[] = {
            {
                3,
                PERIPH_BASE_NS,
-               PERIPH_BASE_NS + 0xFFFFFFF,
+               PERIPH_BASE_NS + 0x10000000,
                MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX,
                MPU_ARMV8M_XN_EXEC_NEVER,
                MPU_ARMV8M_AP_RW_PRIV_ONLY,
@@ -451,8 +453,6 @@ const struct sau_cfg_t sau_load_cfg[] __attribute__((section(".BL2_NoHdp_Data"))
 #ifdef TFM_OB_RDP_LEVEL_VALUE
 static void rdp_level(uint32_t rdplevel, uint32_t current_rdplevel);
 #endif /* TFM_OB_RDP_LEVEL_VALUE */
-static void gtzc_init_cfg(void);
-static void sau_and_idau_cfg(void);
 static void mpu_init_cfg(void);
 static void mpu_appli_cfg(void);
 static void flash_priv_cfg(void);
@@ -1065,7 +1065,7 @@ static void secure_internal_flash(uint32_t offset_start, uint32_t offset_end)
   * @param  None
   * @retval None
   */
-static void  gtzc_init_cfg(void)
+void  gtzc_init_cfg(void)
 {
    __HAL_RCC_GTZC1_CLK_ENABLE();
 #ifdef TFM_ERROR_HANDLER_NON_SECURE
@@ -1080,7 +1080,7 @@ static void  gtzc_init_cfg(void)
   * @param  None
   * @retval None
   */
-static void sau_and_idau_cfg(void)
+void sau_and_idau_cfg(void)
 {
   uint32_t i;
   uint32_t rnr;

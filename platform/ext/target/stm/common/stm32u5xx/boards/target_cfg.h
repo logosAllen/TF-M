@@ -55,9 +55,6 @@
 */
 #define FPU_FPCCR_CLRONRET_VAL      1
 
-
-#define ARRAY_SIZE(array) (sizeof(array) / sizeof((array)[0]))
-
 typedef enum
 {
   TFM_FALSE = 0U,
@@ -94,4 +91,43 @@ struct memory_region_limits
   uint32_t veneer_base;
   uint32_t veneer_limit;
 };
+
+/**
+ * \brief Holds the data necessary to do isolation for a specific peripheral.
+ */
+struct platform_data_t
+{
+    uint32_t periph_start;
+    uint32_t periph_limit;
+    int16_t periph_ppc_bank;
+    int16_t periph_ppc_loc;
+};
+
+/**
+ * \brief Configures the Memory Protection Controller.
+ */
+void gtzc_init_cfg(void);
+
+
+/**
+ * \brief pin mux configuration for non secure access
+ * */
+void pinmux_init_cfg(void);
+
+
+/**
+ * \brief Configures SAU and IDAU.
+ */
+void sau_and_idau_cfg(void);
+
+/**
+ * \brief Enable Fault handling.
+ */
+enum tfm_plat_err_t enable_fault_handlers(void);
+
+/**
+ * \brief Set NVIC interrupt target state to NS.
+ */
+enum tfm_plat_err_t nvic_interrupt_target_state_cfg(void);
+
 #endif /* __TARGET_CFG_H__ */

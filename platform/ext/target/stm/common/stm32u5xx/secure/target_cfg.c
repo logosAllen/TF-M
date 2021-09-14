@@ -24,7 +24,7 @@ extern volatile uint32_t uFlowStage;
 #define FLOW_CONTROL_STEP(C,B,A) ((void)0)
 #define FLOW_CONTROL_CHECK(B,A) ((void)0)
 #define FLOW_STAGE_CFG          (0x0)
-#define FLOW_STAGE_CHK          (0x0)
+#define FLOW_STAGE_CHK          (0x1)
 #endif /* FLOW_CONTROL */
 #include "Driver_MPC.h"
 #include "region_defs.h"
@@ -35,7 +35,9 @@ extern volatile uint32_t uFlowStage;
 #include <stdio.h>
 #include "region.h"
 
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
 
+volatile uint32_t uFlowStage;
 /* The section names come from the scatter file */
 REGION_DECLARE(Load$$LR$$, LR_NS_PARTITION, $$Base);
 REGION_DECLARE(Load$$LR$$, LR_VENEER, $$Base);
@@ -362,8 +364,7 @@ static void  gtzc_config_sram(uint32_t base, uint32_t max_size, uint32_t off_sta
   uint32_t privilege_regwrite = 0xffffffff;
   uint32_t index;
   uint32_t block_start = (off_start) / (MPCBB_BLOCK_SIZE);
-  uint32_t block_end = block_start + ((off_end) + 1) / (MPCBB_BLOCK_SIZE);
-
+  uint32_t block_end =   ((off_end) + 1) / (MPCBB_BLOCK_SIZE);
   /*  Check alignment to avoid further problem  */
   if ((off_start & (MPCBB_BLOCK_SIZE - 1)) ||
      ((off_end & (MPCBB_BLOCK_SIZE - 1))!=(MPCBB_BLOCK_SIZE - 1)))
