@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ae57fa_f76cf1e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-15T14:37:10Z",
+      "side": 1,
+      "message": "This patch depends on patches https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11259 and https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11036. it will not build correctly without these 2 patches. ",
+      "revId": "8ddf2a6b5c1b2cabe21c1298ccb7a3a3ffbf2fe6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
