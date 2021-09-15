@@ -33,6 +33,29 @@
       "message": "The TFM_LIB_MODEL is used instead of TFM_PSA_API in \"config type\" CMake files.\nBecause TFM_LIB_MODEL has the correct default value now:\n - If user does not set, it is OFF - IPC model is used.\n - If the user set it, it is the user\u0027s config of which model to use.\nSo it can be used and valid before the config_default.cmake is included.\nBut TFM_PSA_API is not, as it is expected to be ON by default. And if user does not set, it is OFF.\n\nCMake files after configurations are not changed to use TFM_PSA_API as it is valid at that time.",
       "revId": "b27b54efd4cbbb95ca92fe377e90745f29d7ff49",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6326b1_68ffb444",
+        "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-09-15T18:32:23Z",
+      "side": 1,
+      "message": "ON?",
+      "range": {
+        "startLine": 374,
+        "startChar": 52,
+        "endLine": 374,
+        "endChar": 56
+      },
+      "revId": "b27b54efd4cbbb95ca92fe377e90745f29d7ff49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
