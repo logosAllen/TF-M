@@ -34,6 +34,23 @@
       "parentUuid": "f5caafe1_238bb19d",
       "revId": "a7cd97e1ee7d7ccfa3f3eb68ae72a707e0053a3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5d006b_fe29dfe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-15T14:33:44Z",
+      "side": 1,
+      "message": "I have pushed https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11496 to perform adaptation for stm/b_u585i_iot02a regarding the platform binding HAL. When the series for stm/b_u585i_iot02a is merged , I can add these changes https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11186",
+      "revId": "a7cd97e1ee7d7ccfa3f3eb68ae72a707e0053a3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
