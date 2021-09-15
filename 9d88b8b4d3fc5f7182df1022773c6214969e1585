@@ -46,6 +46,30 @@
       },
       "revId": "9d88b8b4d3fc5f7182df1022773c6214969e1585",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8fc2c8_4683b6e8",
+        "filename": "interface/include/tfm_ns_client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-15T14:34:56Z",
+      "side": 1,
+      "message": "As David explained, the index is part of the taken, quick indexing is supported in this implementation.\nI think the key problem here is who should maintain the group ID. Is it the secure or the nonsecure side?\nIf you leave the nonsecure to maintain the group ID and thread ID, then it is hard to keep the mapping of index:group_id, tid secure even though make it accessible only in privileged mode. Comparing storing the map in nonsecure side, it is more hard to broken than storing in the secure side.\nSo I prefer keep the map in secure side just as it is now in the implementation.",
+      "parentUuid": "4cc1bfe2_d354bc34",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "9d88b8b4d3fc5f7182df1022773c6214969e1585",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
