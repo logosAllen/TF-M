@@ -208,42 +208,6 @@ enum irq_target_state_t tfm_spm_hal_set_irq_target_state(
     }
 }
 
-enum tfm_plat_err_t tfm_spm_hal_enable_fault_handlers(void)
-{
-    return enable_fault_handlers();
-}
-
-enum tfm_plat_err_t tfm_spm_hal_system_reset_cfg(void)
-{
-    return system_reset_cfg();
-}
-
-#ifdef TFM_FIH_PROFILE_ON
-fih_int tfm_spm_hal_init_debug(void)
-{
-    fih_int fih_rc = FIH_FAILURE;
-
-    FIH_CALL(init_debug, fih_rc);
-
-    FIH_RET(fih_rc);
-}
-#else /* TFM_FIH_PROFILE_ON */
-enum tfm_plat_err_t tfm_spm_hal_init_debug(void)
-{
-    return init_debug();
-}
-#endif /* TFM_FIH_PROFILE_ON */
-
-enum tfm_plat_err_t tfm_spm_hal_nvic_interrupt_target_state_cfg(void)
-{
-    return nvic_interrupt_target_state_cfg();
-}
-
-enum tfm_plat_err_t tfm_spm_hal_nvic_interrupt_enable(void)
-{
-    return nvic_interrupt_enable();
-}
-
 #ifdef TFM_FIH_PROFILE_ON
 fih_int tfm_spm_hal_verify_isolation_hw(void)
 {

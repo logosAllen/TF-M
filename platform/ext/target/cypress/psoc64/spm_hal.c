@@ -200,11 +200,6 @@ void tfm_spm_hal_get_ns_access_attr(const void *p, size_t s,
     tfm_get_ns_mem_region_attr(p, s, p_attr);
 }
 
-enum tfm_plat_err_t tfm_spm_hal_nvic_interrupt_enable(void)
-{
-    return nvic_interrupt_enable();
-}
-
 void tfm_spm_hal_clear_pending_irq(IRQn_Type irq_line)
 {
     NVIC_ClearPendingIRQ(irq_line);
@@ -228,24 +223,4 @@ enum irq_target_state_t tfm_spm_hal_set_irq_target_state(
     (void)target_state;
 
     return TFM_IRQ_TARGET_STATE_SECURE;
-}
-
-enum tfm_plat_err_t tfm_spm_hal_nvic_interrupt_target_state_cfg(void)
-{
-    return nvic_interrupt_target_state_cfg();
-}
-
-enum tfm_plat_err_t tfm_spm_hal_enable_fault_handlers(void)
-{
-    return TFM_PLAT_ERR_SUCCESS;
-}
-
-enum tfm_plat_err_t tfm_spm_hal_system_reset_cfg(void)
-{
-    return TFM_PLAT_ERR_SUCCESS;
-}
-
-enum tfm_plat_err_t tfm_spm_hal_init_debug(void)
-{
-    return TFM_PLAT_ERR_SUCCESS;
 }

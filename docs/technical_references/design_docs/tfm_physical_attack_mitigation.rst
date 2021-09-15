@@ -374,15 +374,16 @@ implementations to bypass the countermeasures in TF-M common code.
 
 Debug access setting
 ^^^^^^^^^^^^^^^^^^^^
-TF-M configures debug access according to device lifecycle and accessible debug
-certificates. In general, TF-M locks down the debug port if the device is in
-secure production state. TF-M exposed a HAL API for this purpose.
-The system integrator is responsible to implement this API on a particular SoC
-and harden it against physical attacks:
+Debug access should be configured according to device lifecycle and accessible
+debug certificates. In general, the debug port should be locked down if the
+device is in secure production state.
+TF-M only exposes a generic HAL API for all platform initializations.
+The system integrator is responsible to configure the debug access on a
+particular SoC and harden it against physical attacks within the API:
 
 .. code-block:: c
 
-  enum tfm_plat_err_t tfm_spm_hal_init_debug(void);
+  enum tfm_hal_status_t tfm_hal_platform_init(void);
 
 Platform specific isolation configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -480,10 +481,6 @@ FIH library in TF-M SPM to mitigate physical attacks.
       main()
         |
         |--> tfm_core_init()
-        |           |
-        |           |--> tfm_spm_hal_init_debug()
-        |           |                  |
-        |           |                  |--> platform specific debug init
         |           |
         |           |--> tfm_hal_set_up_static_boundaries()
         |                              |
@@ -587,8 +584,6 @@ of the program counter. The following steps are done on AN521 target, but this
 can be different on another target:
 
   - Bypass the configuration of isolation HW: SAU, MPC.
-  - Bypass tfm_spm_hal_nvic_interrupt_enable: The state of the MPC is checked
-    here whether is it initialized or not.
   - Bypass the setting of the PSP limit register. Otherwise, a stack overflow
     exception will happen. Because the secure PSP will be overwritten by the
     address of the non-secure stack and on this particular target the non-secure
