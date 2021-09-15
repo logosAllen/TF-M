@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65d4e8a_ba7bc026",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-15T14:35:04Z",
+      "side": 1,
+      "message": "Here, the ns_ctx_data[empty_ctx_idx].ref_cnt should be 0 before ++ operation, right? If so I wonder whether it would be better to add the check:\nns_ctx_data[empty_ctx_idx].ref_cnt \u003d\u003d 0",
+      "revId": "64d42ba1bd67f4a21d21fbdda439d9d9f181bcda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
