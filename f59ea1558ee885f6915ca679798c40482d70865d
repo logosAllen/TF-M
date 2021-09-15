@@ -16,6 +16,69 @@
       "message": "Looks good, will take deep review later. Other reviewers please also do detail reviews on:\n\nReviewers, please focus on the logic first:\n\n- If one function exposed unnecessary info to a deprivleged callee? (For example, partition pointer is under SPM scope, do not pass to partition runtime).\n- If there are corner cases missed? Preemting a FLIH, preempting a IRQ Vector, preempting a SPM API...\n",
       "revId": "f59ea1558ee885f6915ca679798c40482d70865d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9f5e42_e4ee1bbd",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-15T10:18:31Z",
+      "side": 1,
+      "message": "How to make sure the interrupt handler correctly calls spm_interrupt_handler()?",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "f59ea1558ee885f6915ca679798c40482d70865d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f3f73b_f31e9480",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-15T10:18:31Z",
+      "side": 1,
+      "message": "If it is a common function, better to add function description",
+      "revId": "f59ea1558ee885f6915ca679798c40482d70865d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2c7383_c40a8db3",
+        "filename": "secure_fw/spm/include/load/interrupt_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-15T10:18:31Z",
+      "side": 1,
+      "message": "It is only my personal reference: it can be more readable to use function pointer directly.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "f59ea1558ee885f6915ca679798c40482d70865d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
