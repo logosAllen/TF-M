@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4af46ed8_3d29bddc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-15T02:31:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1661bda5_327c83c2",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "03126da1_4d11ac69",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e2df90_11b08b46",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-15T02:31:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de90a910_09554719",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a7d2725_ed03e680",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-09-14T08:01:37Z",
       "side": 1,
       "message": "Build failure:\n\nsecure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c:29: undefined reference to `r3\u0027",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865bdfd1_3d5e8f5d",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-15T02:31:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a7d2725_ed03e680",
       "range": {
         "startLine": 33,
         "startChar": 24,
@@ -110,6 +182,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6a38c8_19210e40",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-15T02:31:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0df84de1_a4bca5aa",
+      "range": {
+        "startLine": 61,
+        "startChar": 16,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcef6ff3_09abe16d",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-09-14T18:28:08Z",
       "side": 1,
       "message": "This is removed above but not here - is that intentional?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04365cab_e4cb0dce",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-15T02:31:13Z",
+      "side": 1,
+      "message": "I believe the above code (PenDSV) should add back this.",
+      "parentUuid": "dcef6ff3_09abe16d",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -298,6 +418,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71652454_2128be7e",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-15T02:31:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec3e7f45_e2c5d0da",
+      "range": {
+        "startLine": 137,
+        "startChar": 30,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7b1d95a_e052c1dc",
@@ -323,6 +467,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12c97539_6b118be3",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-15T02:31:13Z",
+      "side": 1,
+      "message": "Sorry, only focused on the APIs that are changed by this patch.\nMissing the reset.\nI\u0027ll try to split the renaming changes.",
+      "parentUuid": "b7b1d95a_e052c1dc",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3e0834d_27493518",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 2
@@ -334,6 +502,30 @@
       "writtenOn": "2021-09-14T18:28:08Z",
       "side": 1,
       "message": "Why is this an actual function that just calls the one-line macro ARCH_SET_FULL_RETCODE, and that\u0027s the only place that macro is used?\nDoesn\u0027t it make more sense to either make this an inline function like others here or to scrap the macro and move that code into the function body?",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 29
+      },
+      "revId": "1115cb465e41a0cb5f8822e27408a30031cef625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf369c1_f5390d1a",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-15T02:31:13Z",
+      "side": 1,
+      "message": "Let me check.",
+      "parentUuid": "a3e0834d_27493518",
       "range": {
         "startLine": 136,
         "startChar": 5,
