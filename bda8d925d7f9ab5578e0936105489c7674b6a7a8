@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1296e4_d0f89979",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000657
+      },
+      "writtenOn": "2021-09-15T11:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "990d119c_51964029",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "bda8d925d7f9ab5578e0936105489c7674b6a7a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86209974_6173db1e",
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad8ec98_eb49ef38",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000657
+      },
+      "writtenOn": "2021-09-15T11:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c838a7_56bb1767",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 7
+      },
+      "revId": "bda8d925d7f9ab5578e0936105489c7674b6a7a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a2cfc7_c6959000",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-05T06:44:24Z",
       "side": 1,
       "message": "I don\u0027t see where it is used.\nIf not, please revert the change.",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "bda8d925d7f9ab5578e0936105489c7674b6a7a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9d1e12_e0107372",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000657
+      },
+      "writtenOn": "2021-09-15T11:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a2cfc7_c6959000",
       "range": {
         "startLine": 121,
         "startChar": 8,
@@ -124,6 +196,30 @@
       "side": 1,
       "message": "Could you also move the codes to manifest_validation?\nYou might need a global sid_list.",
       "parentUuid": "3ec37e8c_a4ced8d1",
+      "range": {
+        "startLine": 133,
+        "startChar": 145,
+        "endLine": 133,
+        "endChar": 311
+      },
+      "revId": "bda8d925d7f9ab5578e0936105489c7674b6a7a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff5c864_36662db0",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000657
+      },
+      "writtenOn": "2021-09-15T11:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b693d468_3ca42a90",
       "range": {
         "startLine": 133,
         "startChar": 145,
