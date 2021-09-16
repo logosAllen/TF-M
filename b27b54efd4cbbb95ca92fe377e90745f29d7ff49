@@ -73,6 +73,30 @@
       },
       "revId": "b27b54efd4cbbb95ca92fe377e90745f29d7ff49",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becca0fc_74670d1f",
+        "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T02:52:25Z",
+      "side": 1,
+      "message": "They have the same effect.\nGiven that the TFM_PSA_API used FALSE, I guess using \"TRUE\" here makes sense.",
+      "parentUuid": "8d6326b1_68ffb444",
+      "range": {
+        "startLine": 374,
+        "startChar": 52,
+        "endLine": 374,
+        "endChar": 56
+      },
+      "revId": "b27b54efd4cbbb95ca92fe377e90745f29d7ff49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
