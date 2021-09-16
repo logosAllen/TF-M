@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d152a976_630f9d4c",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-16T08:50:59Z",
+      "side": 1,
+      "message": "Unnecessary \u0027_\u0027",
+      "range": {
+        "startLine": 446,
+        "startChar": 19,
+        "endLine": 446,
+        "endChar": 20
+      },
+      "revId": "8c5f098798782e4c69c4a6f319a5a1b91e418c5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6aa14673_108911b4",
         "filename": "docs/technical_references/design_docs/tfm_physical_attack_mitigation.rst",
         "patchSetId": 1
@@ -14,6 +37,24 @@
       "writtenOn": "2021-09-16T03:42:59Z",
       "side": 1,
       "message": "@David Hu,\nPreviously the tfm_spm_hal_init_debug is FIH-ed.\nBut with this series of patches, what it does is moved into tfm_hal_platform_init.\nSo my suggestion is that platforms can choose to FIH it within the tfm_hal_platform_init, or even more platform initializations.\nIt\u0027s up to platforms, we don\u0027t FIH the tfm_hal_platform_init.\nComments please?",
+      "revId": "8c5f098798782e4c69c4a6f319a5a1b91e418c5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9c9029_a42ba1c9",
+        "filename": "docs/technical_references/design_docs/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-16T08:50:59Z",
+      "side": 1,
+      "message": "This change of description can be confusing.\nThis section only discuss about Debug access setting alone. If this section take tfm_hal_platform_init() as an example, instead of debug specific API, it may mislead partners that only debug access requires FIH protection in tfm_hal_platform_init().\n\nA more general description is to list platform initialization as a protection scenario and take debug access as an example.\nThen it is more natural to mention tfm_hal_platform_init(), instead of a debug specific API.\n\nFurthermore, as I comment in the previous patch, tfm_hal_platform_init() actually doesn\u0027t require FIH return code, when debug access API does.\nIt leaves flexibilities to platform init.\n\nThe problem, imoo, is that previously other HAL API has been changed to support FIH. When they are combined into tfm_hal_platform_init(), they become platform specific internal function and the FIH return codes are naturally lost, such as debug_init().\n\nThis section here just discuss about the protection scenarios. The following sections talks about how TF-M mitigate FI.\nSo if you remove all the FIH related code from common routine and descriptions from this docs, it is difficult for vendor to find out a reference, especially when tfm_hal_platform_init() is not marked in the sequence starting from line 479.\n\nSo I\u0027d suggest to add a FIH version declaration for tfm_hal_platform_init() later.",
+      "parentUuid": "6aa14673_108911b4",
       "revId": "8c5f098798782e4c69c4a6f319a5a1b91e418c5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
