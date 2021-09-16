@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76d28bb4_44384926",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T03:26:52Z",
+      "side": 1,
+      "message": "Right, forgot about the comments part.",
+      "parentUuid": "26d713b8_f650b672",
+      "revId": "b27b54efd4cbbb95ca92fe377e90745f29d7ff49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ddadc0a_b26e39f1",
         "filename": "config/tfm_ipc_config_default.cmake",
         "patchSetId": 7
@@ -82,6 +100,30 @@
       "writtenOn": "2021-09-16T02:58:44Z",
       "side": 1,
       "message": "If TFM_PSA_API is used internally inside TF-M, it shall be set without CACHE property.\nFirstly it can ignore and override the configure from build command. Secondly, it can force this config to be reconfigured in each build, based on the TFM_LIB_MODEL.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 99
+      },
+      "revId": "b27b54efd4cbbb95ca92fe377e90745f29d7ff49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb4f6ac_4a72a70b",
+        "filename": "config/tfm_ipc_config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T03:26:52Z",
+      "side": 1,
+      "message": "Yeah, of course.\nBut this one is different. It is changed from user config to internal config.\nKeep it as CACHE can handle the following case:\nSome user still use TFM_PSA_API\u003dOFF to build library model, then the config check catches the error that both TFM_PSA_API and TFM_LIB_MODEL is OFF.\nI think we can keep this mechanism for the transition period before Library model is removed completly?",
+      "parentUuid": "9ddadc0a_b26e39f1",
       "range": {
         "startLine": 10,
         "startChar": 0,
