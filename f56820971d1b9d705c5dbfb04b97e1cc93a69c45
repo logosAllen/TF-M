@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcc5bba_207f9a38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-16T05:46:35Z",
+      "side": 1,
+      "message": "Ok, will update the tf-m-tests patches and then create a patch to update the tf-m-tests commit ID.",
+      "parentUuid": "24a08eb7_b89857c0",
+      "revId": "f56820971d1b9d705c5dbfb04b97e1cc93a69c45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b980fdb_2fdad925",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-16T03:53:29Z",
       "side": 1,
       "message": "Pls update the version year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "f56820971d1b9d705c5dbfb04b97e1cc93a69c45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "432cfa7f_1b3534a8",
+        "filename": "platform/ext/target/nuvoton/m2354/plat_test.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-16T05:46:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b980fdb_2fdad925",
       "range": {
         "startLine": 2,
         "startChar": 22,
