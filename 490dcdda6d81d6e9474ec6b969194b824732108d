@@ -380,6 +380,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c195749_9c544d23",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-16T08:55:07Z",
+      "side": 1,
+      "message": "It\u0027s a \"POP\" at line #121 ...",
+      "parentUuid": "2003db53_40246227",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f6e1250_6a11da36",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
@@ -791,6 +815,30 @@
       "side": 1,
       "message": "What\u0027s the error?",
       "parentUuid": "e6acc0ba_2f106e96",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f5d001_15b95c92",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-16T08:55:07Z",
+      "side": 1,
+      "message": "Check patch reports when using one line expression in a do...while(0) loop.",
+      "parentUuid": "436f2331_c66aa7eb",
       "range": {
         "startLine": 71,
         "startChar": 15,
