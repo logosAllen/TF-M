@@ -8,8 +8,8 @@
 #ifndef __M_THREAD_H__ /* Add an extra M as thread.h is common. */
 #define __M_THREAD_H__
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 /* State codes */
 #define THRD_STATE_CREATING       0
@@ -70,6 +70,17 @@ struct thread_t {
                                           p_thrd->priority = (uint8_t)(priority)
 
 /*
+ * Check if a schedule is under expectation by measuring on a given thread.
+ *
+ * Parameters :
+ *  p_thrd         -     Pointer to a given thread.
+ *
+ * Return :
+ *  `true` if schedule is under expectation. `false` if not.
+ */
+#define THRD_EXPECTING_SCHEDULE(p_thrd) (!(thrd_next() == (p_thrd)))
+
+/*
  * Set thread state, and updates the runnable head.
  *
  * Parameters :
@@ -114,7 +125,6 @@ struct thread_t *thrd_next(void);
  *  The EXC_RETURN payload of the first runnable thread for caller usage.
  */
 uint32_t thrd_start_scheduler(struct thread_t **ppth);
-
 
 /* Sync object */
 
