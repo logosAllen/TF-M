@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0592e456_e6f4f7f2",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T02:42:43Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure about the question.\nThe Partition(p_timer0_pt) and p_tfm_timer0_irq_ldinf are passed from SPM.\nThe init function below records them.\nThe SPM makes sure the information is correct and the HAL API should be the trustworthy component.\n\nPerhaps, we should add some validation on the match of the p_timer0_pt and p_tfm_timer0_irq_ldinf?",
+      "parentUuid": "3f9f5e42_e4ee1bbd",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "f59ea1558ee885f6915ca679798c40482d70865d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4f3f73b_f31e9480",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 1
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c3eb1dc_8bff8bc9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T02:42:43Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "c4f3f73b_f31e9480",
+      "revId": "f59ea1558ee885f6915ca679798c40482d70865d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce2c7383_c40a8db3",
         "filename": "secure_fw/spm/include/load/interrupt_defs.h",
         "patchSetId": 1
@@ -71,6 +113,30 @@
       "writtenOn": "2021-09-15T10:18:31Z",
       "side": 1,
       "message": "It is only my personal reference: it can be more readable to use function pointer directly.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "f59ea1558ee885f6915ca679798c40482d70865d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb503ed_664be097",
+        "filename": "secure_fw/spm/include/load/interrupt_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T02:42:43Z",
+      "side": 1,
+      "message": "Hmmm, what is \"function pointer\"?",
+      "parentUuid": "ce2c7383_c40a8db3",
       "range": {
         "startLine": 26,
         "startChar": 4,
