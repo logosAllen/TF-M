@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e698fbd3_91b8635c",
+        "filename": "platform/ext/target/arm/mps2/an519/retarget/platform_retarget.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-16T06:20:37Z",
+      "side": 0,
+      "message": "I do not think these definitions are necessary to remove.",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "d4d06bd417fb8ed0acbb418740584f28845049c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc4c697_5b7dc003",
+        "filename": "platform/ext/target/arm/mps2/an519/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-16T06:20:37Z",
+      "side": 0,
+      "message": "Besides this one, other changes are unnecessary. (I think 😐)",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 2
+      },
+      "revId": "d4d06bd417fb8ed0acbb418740584f28845049c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51189cef_c5460d6a",
+        "filename": "platform/ext/target/arm/mps2/common/smm_mps2.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-16T06:20:37Z",
+      "side": 0,
+      "message": "ditto",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "d4d06bd417fb8ed0acbb418740584f28845049c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
