@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa14673_108911b4",
+        "filename": "docs/technical_references/design_docs/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T03:42:59Z",
+      "side": 1,
+      "message": "@David Hu,\nPreviously the tfm_spm_hal_init_debug is FIH-ed.\nBut with this series of patches, what it does is moved into tfm_hal_platform_init.\nSo my suggestion is that platforms can choose to FIH it within the tfm_hal_platform_init, or even more platform initializations.\nIt\u0027s up to platforms, we don\u0027t FIH the tfm_hal_platform_init.\nComments please?",
+      "revId": "8c5f098798782e4c69c4a6f319a5a1b91e418c5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
