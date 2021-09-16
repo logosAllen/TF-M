@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2728bbb_351249ae",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:33:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand exactly what you\u0027re proposing, would you mind expanding on it a bit please?\n\nWhat this is doing currently is conditionally including the flash_opt_nv_layout.c file if either the default nv counters or the default otp implementation is enabled, since both of those require it. The only way to avoid this check, as I see it, would be to always include this file and ifdef, which would be confusing if both of those options were disabled since then the file would be built but completely usused",
+      "parentUuid": "133f0b0b_ea48739a",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "c1883d5dfff77bd9ea4d1fb7a431862407019c8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49ec675c_33b8c86c",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 4
