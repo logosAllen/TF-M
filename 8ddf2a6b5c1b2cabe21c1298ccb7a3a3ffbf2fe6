@@ -16,6 +16,23 @@
       "message": "This patch depends on patches https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11259 and https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11036. it will not build correctly without these 2 patches. ",
       "revId": "8ddf2a6b5c1b2cabe21c1298ccb7a3a3ffbf2fe6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e197c55_25723b5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-16T02:45:24Z",
+      "side": 1,
+      "message": "Thanks for making this patch, please hold on until this series of patches get merged. https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11480/2",
+      "revId": "8ddf2a6b5c1b2cabe21c1298ccb7a3a3ffbf2fe6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
