@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10af9301_b8864624",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "Since this patchset is already 11 commits, I\u0027m hesitant to split it any more, since it increases the complexity of managing the reviews and changes.",
+      "parentUuid": "cc2f5181_5983ab55",
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7df76d7c_f3e5c955",
         "filename": "config/config_default.cmake",
         "patchSetId": 4
@@ -66,6 +84,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c95ed068_9ba6ae42",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "It\u0027s not quite that clear-cut, since the OTP_NV_COUNTERS system is used to store the NV counters in flash. It\u0027s entirely reasonable (and actually done on CC312 platforms) to have PLATFORM_DEFAULT_OTP off and the flash NV counters still implemented using the OTP_NV_COUNTERS system, in which case it still makes sense to have that able to be ram emulated.\n\nI\u0027ll add a check",
+      "parentUuid": "7df76d7c_f3e5c955",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c35ae8_6a684f80",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "If it\u0027s off then it\u0027s not necessarily true that flash is used. If PLATFORM_DEFAULT_OTP is also off then it might be backed by real OTP etc.",
+      "parentUuid": "ea071a86_b65cad06",
+      "range": {
+        "startLine": 95,
+        "startChar": 69,
+        "endLine": 95,
+        "endChar": 109
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "576ad74f_d46f9d9e",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
         "patchSetId": 4
@@ -77,6 +143,30 @@
       "writtenOn": "2021-08-31T04:48:54Z",
       "side": 1,
       "message": "Does it make sense to separate this logic to a different file, plat_default_otp_layout_ram_impl.c? Please see comment on the header file.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d70f954_20db6a18",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "Replied on the header",
+      "parentUuid": "576ad74f_d46f9d9e",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baaa3886_38a4850e",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "It\u0027s a sane default, because the ITS flash driver is required to be an internal (on-chip) flash, which provides the same security required by the OTP/NV_COUNTERS.",
+      "parentUuid": "5b03cfb7_c6bbffd8",
+      "range": {
+        "startLine": 75,
+        "startChar": 38,
+        "endLine": 75,
+        "endChar": 62
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cba539d3_3980729f",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
         "patchSetId": 4
@@ -123,6 +237,30 @@
       "writtenOn": "2021-08-31T04:48:54Z",
       "side": 1,
       "message": "Similar code exist in nv_counter.c as well, is there a way to move this check to a common file? Or isn\u0027t the nv_counter.c check enough?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 6
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a542501_8fcad1b1",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "That check is replaced when the NV counter implementation is updated in a later patchset. See a previous comment on why I\u0027m hesitant to spend too much time making sure these commits are completely independent.",
+      "parentUuid": "cba539d3_3980729f",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -158,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec3c058e_59fe1115",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "The problem with making it generic, is that this specifies the layout of the OTP, and that makes it seem like this the required way to have the OTP represented in memory. On platforms with hardware OTP, the layout might change considerably (as is the case with the CC312).\n\nA second issue with this is that we\u0027ve been asked by people who are trying to use TF-M with IDEs to minimize using cmake to conditionally include files, since this causes issues with the IDEs. The feature to allow ram emulation was a specific ask by STM, who are one of the major IDE users, so I\u0027m hesitant to split the files for that reason.\n\nI do agree that normally I\u0027d avoid having both implementations in one file though.\n\nThoughts?",
+      "parentUuid": "ab3c06b4_1c3f531c",
+      "range": {
+        "startLine": 2,
+        "startChar": 15,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12c882ce_d2e69699",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
         "patchSetId": 4
@@ -169,6 +331,30 @@
       "writtenOn": "2021-08-31T04:48:54Z",
       "side": 1,
       "message": "Does it make sense to also include below nv counters inside PLATFORM_DEFAULT_OTP macro. I think there is no need of PLATFORM_DEFAULT_OTP macro in this file as this file will only be compiled when PLATFORM_DEFAULT_OTP config is TRUE.",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b85e5d0_b229acd9",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "It\u0027s a problem with the patchset I think - in a later commit this is changed when the NV counters system is switched, and then it makes sense because there\u0027s a scenario where the OTP is provided by a real implementation but this file is still used to implement the NV_COUNTERS.\n\nHow to split up a patchset like this is quite a thorny problem. Ideally of course each commit would work on its own, but it uses quite a lot of effort on writing code which is then overwritten in a later commit. I\u0027ve done a split here on a roughly per-file basis, which allows the commits to more easily reviewed, but also requires very little extra effort.",
+      "parentUuid": "12c882ce_d2e69699",
       "range": {
         "startLine": 48,
         "startChar": 10,
@@ -204,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89a1c369_c6b929c7",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "Ack, this is one of the tricky bits of keeping the changes consistent when two commits touch the same file.",
+      "parentUuid": "e1f1afd0_25820cfc",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae5f4fae_46137b8b",
         "filename": "platform/ext/common/template/otp_flash.c",
         "patchSetId": 4
@@ -227,6 +437,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f80390d0_c36b2007",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "Agreed, the names of these functions are confusing. I\u0027ll change them.",
+      "parentUuid": "ae5f4fae_46137b8b",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dc9e47b_4e24754e",
         "filename": "platform/ext/common/template/otp_flash.c",
         "patchSetId": 4
@@ -238,6 +472,30 @@
       "writtenOn": "2021-08-31T04:48:54Z",
       "side": 1,
       "message": "On similar logic of above comment, consider \"write_from_input\"",
+      "range": {
+        "startLine": 109,
+        "startChar": 27,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483bb463_48b305bf",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:27:19Z",
+      "side": 1,
+      "message": "Ack, as above",
+      "parentUuid": "1dc9e47b_4e24754e",
       "range": {
         "startLine": 109,
         "startChar": 27,
