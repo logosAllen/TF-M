@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b390bab2_1eca84a9",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T14:59:02Z",
+      "side": 1,
+      "message": "This is fixed (I assume) by replacing the NV counters implementation in a later patch. I\u0027ve made comments elsewhere about the tradeoff between atomic commits and not doing and then undoing work, maybe in this case it\u0027d have been better to not perform the rename operation at all.",
+      "parentUuid": "28e914b1_654232cc",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "378b1c2b43d58ef86de5e31ab70c526f275d968e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f50772f2_8033a57b",
         "filename": "platform/ext/common/template/nv_counters.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-31T04:05:05Z",
       "side": 1,
       "message": "Isn\u0027t this should be sector size? We read two sectors, erase one sector, and then program two sectors, does not look correct.",
+      "range": {
+        "startLine": 87,
+        "startChar": 45,
+        "endLine": 87,
+        "endChar": 74
+      },
+      "revId": "378b1c2b43d58ef86de5e31ab70c526f275d968e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbf266c_adadbca8",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T14:59:02Z",
+      "side": 1,
+      "message": "The changes to use multiple sectors are in a later commit",
+      "parentUuid": "f50772f2_8033a57b",
       "range": {
         "startLine": 87,
         "startChar": 45,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f72fcc53_7ae81665",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T14:59:02Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "085b9bb4_a871f627",
+      "range": {
+        "startLine": 174,
+        "startChar": 74,
+        "endLine": 174,
+        "endChar": 75
+      },
+      "revId": "378b1c2b43d58ef86de5e31ab70c526f275d968e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e83831f_45bca96b",
         "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
         "patchSetId": 4
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae201b3a_feccfd9c",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T14:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e83831f_45bca96b",
+      "range": {
+        "startLine": 175,
+        "startChar": 42,
+        "endLine": 175,
+        "endChar": 59
+      },
+      "revId": "378b1c2b43d58ef86de5e31ab70c526f275d968e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99c36550_6c7840a9",
         "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2021-08-31T04:05:05Z",
       "side": 1,
       "message": "If the second sector is backup region, then this macro should be sector macro.",
+      "range": {
+        "startLine": 218,
+        "startChar": 46,
+        "endLine": 218,
+        "endChar": 75
+      },
+      "revId": "378b1c2b43d58ef86de5e31ab70c526f275d968e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3d465a_6b1a4288",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T14:59:02Z",
+      "side": 1,
+      "message": "Note that this is TFM_OTP_NV_COUNTERS_AREA_SIZE (equal to one sector[1]), not FLASH_OTP_NV_COUNTERS_AREA_SIZE (two sectors in size).\n\n[1] Unless the sectors are too small to contain the otp/nv counters data, in which case it might be multiple sectors, and the backup will be twice the size.",
+      "parentUuid": "99c36550_6c7840a9",
       "range": {
         "startLine": 218,
         "startChar": 46,
