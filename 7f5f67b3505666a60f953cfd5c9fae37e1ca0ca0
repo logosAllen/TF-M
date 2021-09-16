@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c20db8c_ef072dfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-16T09:05:35Z",
+      "side": 1,
+      "message": "Hey Abbas, here are my comments, nothing major I think. ",
+      "revId": "7f5f67b3505666a60f953cfd5c9fae37e1ca0ca0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e3aefd_b30c5e28",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecdh.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-16T09:05:35Z",
+      "side": 1,
+      "message": "Maybe it\u0027s a good idea to Zero the TempData buffer before we exit in both the successful and in the not successful scenario .",
+      "revId": "7f5f67b3505666a60f953cfd5c9fae37e1ca0ca0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385c4243_1b9e20d7",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-16T09:05:35Z",
+      "side": 1,
+      "message": "This seems very similar to the function here: \nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11176/4/lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c#295\n\nI would propose to use one util file for this and and not duplicate code. We can adapt one with the required changes.\n\nApart from the representation of the public keys which seem to be different I think everything else is the same.",
+      "revId": "7f5f67b3505666a60f953cfd5c9fae37e1ca0ca0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c94eb6a_44c5a163",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_raw_key_agreement.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-16T09:05:35Z",
+      "side": 1,
+      "message": "Maybe it\u0027s better to set the *output_lenght to 0 before we return in all the error cases.",
+      "revId": "7f5f67b3505666a60f953cfd5c9fae37e1ca0ca0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
