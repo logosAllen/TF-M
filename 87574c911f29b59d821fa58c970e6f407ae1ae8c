@@ -22,6 +22,30 @@
       },
       "revId": "87574c911f29b59d821fa58c970e6f407ae1ae8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec736358_f358836b",
+        "filename": "platform/ext/accelerator/cc312/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-16T12:57:22Z",
+      "side": 1,
+      "message": "It\u0027s required because diphda is currently doing some slightly strange things in order to reuse a lot of the bl2 platform code for bl1, which causes some real problems with the cmake dependency graph. I\u0027ve just about managed to get it untangled with the changes in this patch. This in particular is required because the change on line 73 means that the CC312 code no longer causes everything that links to bl2_cc312 to link to platform_bl2 (which fixes some issues with diphda bl1), so it needs to be manually linked in some cases.",
+      "parentUuid": "9627ee71_7cea07af",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "87574c911f29b59d821fa58c970e6f407ae1ae8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
