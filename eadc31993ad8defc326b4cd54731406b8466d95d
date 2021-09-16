@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b406e963_745a39c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-16T03:36:57Z",
+      "side": 1,
+      "message": "Thanks for updating patch. Sorry for the inconvenience and cost.",
+      "revId": "eadc31993ad8defc326b4cd54731406b8466d95d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc631af_22539a30",
+        "filename": "docs/integration_guide/services/core_test_services_integration_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-16T03:36:57Z",
+      "side": 1,
+      "message": "Do you know the purpose of the remaining timer bullet?\nIs it used for deprecated interrupt tests? Can you please double check with Kevin about this timer?\n\nIf it actually doesn\u0027t take any affect in current test suites, do you mind removing this section at all?",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 45
+      },
+      "revId": "eadc31993ad8defc326b4cd54731406b8466d95d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
