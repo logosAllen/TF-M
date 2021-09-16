@@ -47,6 +47,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b8fedc_c20197f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "It was.\nBut here I\u0027m referring to when scheduling specificlly.",
+      "parentUuid": "43e143c7_44c65b6f",
+      "range": {
+        "startLine": 14,
+        "startChar": 61,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c0db087a_0fec05d9",
@@ -250,6 +274,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d11a560_67d8a4d3",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "Well, I believe this can be common.",
+      "parentUuid": "4336d609_372c97f8",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 22
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40b48db3_b65c7226",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
         "patchSetId": 1
@@ -267,6 +315,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c4ffdcc_62643be2",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "I think we can do that.",
+      "parentUuid": "40b48db3_b65c7226",
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab3157f9_414001b7",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
         "patchSetId": 1
@@ -278,6 +344,30 @@
       "writtenOn": "2021-09-09T07:38:07Z",
       "side": 1,
       "message": "What\u0027s the change of using r3 for?",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2003db53_40246227",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "r1 will be pushed at line #121, so we don\u0027t want to change it by ANDS rx, r2 at line #117",
+      "parentUuid": "ab3157f9_414001b7",
       "range": {
         "startLine": 116,
         "startChar": 4,
@@ -313,6 +403,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a58b6de_537193b6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "I think volatile is only necessary for registers?",
+      "parentUuid": "4f6e1250_6a11da36",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b91e6f6_7855043c",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
@@ -324,6 +438,30 @@
       "writtenOn": "2021-09-09T07:38:07Z",
       "side": 1,
       "message": "ns_partition \u003d partition;\nThen, ns_partition?",
+      "range": {
+        "startLine": 686,
+        "startChar": 12,
+        "endLine": 686,
+        "endChar": 37
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7b32ad_83e72059",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "Looks like it\u0027s not used.",
+      "parentUuid": "1b91e6f6_7855043c",
       "range": {
         "startLine": 686,
         "startChar": 12,
@@ -357,6 +495,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff697eea_a5a2d57c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "496d4347_a1d95ced",
+      "range": {
+        "startLine": 911,
+        "startChar": 76,
+        "endLine": 911,
+        "endChar": 81
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58b29bfc_fdee295c",
@@ -380,6 +542,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "778a4537_66469f63",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58b29bfc_fdee295c",
+      "range": {
+        "startLine": 64,
+        "startChar": 38,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bb73422_f6c2e8c2",
@@ -393,6 +579,30 @@
       "writtenOn": "2021-09-14T09:38:01Z",
       "side": 1,
       "message": "This does not work for v6m/v7m",
+      "range": {
+        "startLine": 137,
+        "startChar": 30,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4efe7e_05575982",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6bb73422_f6c2e8c2",
       "range": {
         "startLine": 137,
         "startChar": 30,
@@ -428,6 +638,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "795b5d82_dc089d7e",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "What\u0027s the error.",
+      "parentUuid": "08158cda_5ddba14e",
+      "range": {
+        "startLine": 77,
+        "startChar": 23,
+        "endLine": 77,
+        "endChar": 65
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7993a87f_f1a84f8a",
         "filename": "secure_fw/spm/cmsis_psa/thread.h",
         "patchSetId": 1
@@ -439,6 +673,30 @@
       "writtenOn": "2021-09-09T07:38:07Z",
       "side": 1,
       "message": "There is a #ifndef NDEBUG at line #139.",
+      "range": {
+        "startLine": 146,
+        "startChar": 28,
+        "endLine": 146,
+        "endChar": 67
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68173240_38c884e9",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7993a87f_f1a84f8a",
       "range": {
         "startLine": 146,
         "startChar": 28,
@@ -474,6 +732,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "926345ac_7614492d",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "Unnecessary.",
+      "parentUuid": "9758a41f_673893ff",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6acc0ba_2f106e96",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 1
@@ -485,6 +767,30 @@
       "writtenOn": "2021-09-09T07:38:07Z",
       "side": 1,
       "message": "check patch fails.",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "436f2331_c66aa7eb",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-16T08:40:55Z",
+      "side": 1,
+      "message": "What\u0027s the error?",
+      "parentUuid": "e6acc0ba_2f106e96",
       "range": {
         "startLine": 71,
         "startChar": 15,
