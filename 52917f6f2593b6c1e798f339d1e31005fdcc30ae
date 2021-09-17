@@ -70,6 +70,29 @@
       },
       "revId": "52917f6f2593b6c1e798f339d1e31005fdcc30ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c1b313_dc797f35",
+        "filename": "platform/ext/common/template/tfm_rotpk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-17T08:58:36Z",
+      "side": 1,
+      "message": "Compilation error here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "52917f6f2593b6c1e798f339d1e31005fdcc30ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
