@@ -37,6 +37,10 @@ if(NS)
             $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/gcc/startup_cmsdk_musca_ns.S>
             $<$<C_COMPILER_ID:IAR>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/iar/startup_cmsdk_musca_ns.s>
     )
+    target_compile_options(tfm_ns
+        PUBLIC
+            $<$<C_COMPILER_ID:ARMClang>:${COMPILER_CP_FLAG_NSPE}>
+    )
     target_add_scatter_file(tfm_ns
         $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/armclang/musca_ns.sct>
         $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/gcc/musca_ns.ld>
@@ -134,6 +138,11 @@ target_include_directories(platform_ns
         Native_Driver
         services/include
         Libraries
+)
+
+target_compile_options(platform_ns
+    PUBLIC
+        $<$<C_COMPILER_ID:ARMClang>:${COMPILER_CP_FLAG_NSPE}>
 )
 
 #========================= Platform BL2 =======================================#

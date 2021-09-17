@@ -65,4 +65,13 @@ void SystemInit (void)
 #endif
 
   SystemCoreClock = SYSTEM_CLOCK;
+
+#if defined(__ARMCC_VERSION)
+#if (__FPU_USED == 1)
+#if (CONFIG_TFM_SPE_FP >= 1)
+  /* Enable FPU */
+  SCB->CPACR |= 0xFUL << 20u;
+#endif
+#endif
+#endif
 }
