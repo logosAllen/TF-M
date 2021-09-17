@@ -16,6 +16,24 @@
       "message": "I think we need to remove the mmio_regions of \"TFM_PERIPHERAL_FPGA_IO\" in tfm_ss_core_test.yaml too.",
       "revId": "2089b2dc58aa9e590080d45f43c3cf1c1b42d8bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca29bc3a_ed5d1e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-09-17T06:29:49Z",
+      "side": 1,
+      "message": "Removed in this patch.\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/11460/4/test/test_services/tfm_core_test/tfm_ss_core_test.yaml#b15",
+      "parentUuid": "33f98a65_02277d19",
+      "revId": "2089b2dc58aa9e590080d45f43c3cf1c1b42d8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
