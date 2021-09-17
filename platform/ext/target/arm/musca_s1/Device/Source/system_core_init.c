@@ -76,6 +76,19 @@ void SystemInit (void)
 
 }
 
+#if defined(__ARMCC_VERSION)
+/* Enable FPU before _fp_init() called in __main of NS startup library */
+void FpuEnable (void)
+{
+#if (__FPU_USED == 1)
+#if (TFM_SYSTEM_FP_NS >= 1)
+  /* Enable FPU */
+  SCB->CPACR |= 0xFUL << 20u;
+#endif
+#endif
+}
+#endif
+
 int32_t tfm_ns_platform_init (void)
 {
   stdio_init();

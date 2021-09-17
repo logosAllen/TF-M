@@ -46,10 +46,29 @@ macro(tfm_toolchain_reset_compiler_flags)
         $<$<COMPILE_LANGUAGE:C>:-masm=auto>
         $<$<COMPILE_LANGUAGE:C>:-nostdlib>
         $<$<COMPILE_LANGUAGE:C>:-std=c99>
-        $<$<AND:$<COMPILE_LANGUAGE:C>,$<NOT:$<BOOL:${TFM_SYSTEM_FP}>>>:-mfpu=none>
-        $<$<AND:$<COMPILE_LANGUAGE:ASM>,$<NOT:$<BOOL:${TFM_SYSTEM_FP}>>>:--fpu=none>
         $<$<COMPILE_LANGUAGE:ASM>:--cpu=${CMAKE_ASM_CPU_FLAG}>
     )
+
+    set(BL2_COMPILER_FLAG $<IF:$<COMPILE_LANGUAGE:C>,-mfloat-abi=soft,$<IF:$<COMPILE_LANGUAGE:ASM>,--fpu=none,--fpu=none>>)
+
+    set(TFM_FP_ARCH_CLANG fpv5-sp)
+
+    if (TFM_SYSTEM_FP STREQUAL "2")
+        set(COMPILER_FPU_FLAG $<IF:$<COMPILE_LANGUAGE:C>,-mfloat-abi=hard,$<IF:$<COMPILE_LANGUAGE:ASM>,--apcs=/hardfp,--apcs=/hardfp>> $<IF:$<COMPILE_LANGUAGE:C>,-mfpu=${TFM_FP_ARCH},$<IF:$<COMPILE_LANGUAGE:ASM>,--fpu=${TFM_FP_ARCH_CLANG},--fpu=${TFM_FP_ARCH_CLANG}>>)
+    elseif (TFM_SYSTEM_FP STREQUAL "1")
+        set(COMPILER_FPU_FLAG $<IF:$<COMPILE_LANGUAGE:C>,-mfloat-abi=softfp,$<IF:$<COMPILE_LANGUAGE:ASM>,--apcs=/softfp,--apcs=/softfp>> $<IF:$<COMPILE_LANGUAGE:C>,-mfpu=${TFM_FP_ARCH},$<IF:$<COMPILE_LANGUAGE:ASM>,--fpu=${TFM_FP_ARCH_CLANG},--fpu=${TFM_FP_ARCH_CLANG}>>)
+    else()
+        set(COMPILER_FPU_FLAG $<IF:$<COMPILE_LANGUAGE:C>,-mfloat-abi=soft,$<IF:$<COMPILE_LANGUAGE:ASM>,--fpu=none,--fpu=none>>)
+    endif()
+
+    if (TFM_SYSTEM_FP_NS STREQUAL "2")
+        set(COMPILER_FPU_NS_FLAG $<IF:$<COMPILE_LANGUAGE:C>,-mfloat-abi=hard,$<IF:$<COMPILE_LANGUAGE:ASM>,--apcs=/hardfp,--apcs=/hardfp>> $<IF:$<COMPILE_LANGUAGE:C>,-mfpu=${TFM_FP_ARCH},$<IF:$<COMPILE_LANGUAGE:ASM>,--fpu=${TFM_FP_ARCH_CLANG},--fpu=${TFM_FP_ARCH_CLANG}>>)
+    elseif (TFM_SYSTEM_FP_NS STREQUAL "1")
+        set(COMPILER_FPU_NS_FLAG $<IF:$<COMPILE_LANGUAGE:C>,-mfloat-abi=softfp,$<IF:$<COMPILE_LANGUAGE:ASM>,--apcs=/softfp,--apcs=/softfp>> $<IF:$<COMPILE_LANGUAGE:C>,-mfpu=${TFM_FP_ARCH},$<IF:$<COMPILE_LANGUAGE:ASM>,--fpu=${TFM_FP_ARCH_CLANG},--fpu=${TFM_FP_ARCH_CLANG}>>)
+    else()
+        set(COMPILER_FPU_NS_FLAG $<IF:$<COMPILE_LANGUAGE:C>,-mfloat-abi=soft,$<IF:$<COMPILE_LANGUAGE:ASM>,--fpu=none,--fpu=none>>)
+    endif()
+
 endmacro()
 
 macro(tfm_toolchain_reset_linker_flags)
@@ -72,8 +91,24 @@ macro(tfm_toolchain_reset_linker_flags)
         --diag_suppress=6304
         # Pattern only matches removed unused sections.
         --diag_suppress=6329
-        $<$<NOT:$<BOOL:${TFM_SYSTEM_FP}>>:--fpu=softvfp>
     )
+
+    if (TFM_SYSTEM_FP STREQUAL "2")
+        set(LINKER_FPU_OPTION --fpu=${TFM_FP_ARCH_CLANG})
+    elseif (TFM_SYSTEM_FP STREQUAL "1")
+        set(LINKER_FPU_OPTION --fpu=${TFM_FP_ARCH_CLANG})
+    else()
+        set(LINKER_FPU_OPTION --fpu=softvfp)
+    endif()
+
+    if (TFM_SYSTEM_FP_NS STREQUAL "2")
+        set(LINKER_FPU_NS_OPTION --fpu=${TFM_FP_ARCH_CLANG})
+    elseif (TFM_SYSTEM_FP_NS STREQUAL "1")
+        set(LINKER_FPU_NS_OPTION --fpu=${TFM_FP_ARCH_CLANG})
+    else()
+        set(LINKER_FPU_NS_OPTION --fpu=softvfp)
+    endif()
+
 endmacro()
 
 macro(tfm_toolchain_set_processor_arch)
@@ -91,7 +126,7 @@ macro(tfm_toolchain_set_processor_arch)
 
     if (DEFINED TFM_SYSTEM_FP)
         if(NOT TFM_SYSTEM_FP)
-            string(APPEND CMAKE_SYSTEM_PROCESSOR "+nofp")
+            string(APPEND CMAKE_SYSTEM_PROCESSOR ".no_fp")
         endif()
     endif()
 
