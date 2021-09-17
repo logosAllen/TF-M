@@ -445,6 +445,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67e8597d_a3dc2b88",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-17T08:00:32Z",
+      "side": 1,
+      "message": "Do you mean \"stmdb   r2!, {r4-r11}\".\nWell, I think we do need to worry about? Let me check.",
+      "parentUuid": "297986bc_5d37002e",
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eccbee7_b9d27384",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
         "patchSetId": 1
@@ -456,6 +474,30 @@
       "writtenOn": "2021-09-17T07:32:35Z",
       "side": 1,
       "message": "Is there any special benefit to add do_schedule as parameter, instead of directly bl do_schedule?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15fe89c_ad3cf70d",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-17T08:00:32Z",
+      "side": 1,
+      "message": "The intention is to remove the line #25.\nWell, haven\u0027t tested yet, will do.",
+      "parentUuid": "4eccbee7_b9d27384",
       "range": {
         "startLine": 48,
         "startChar": 8,
@@ -667,6 +709,30 @@
       "writtenOn": "2021-09-17T07:32:35Z",
       "side": 1,
       "message": "What does the return code mean?",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 9
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acf4ab0_98bf6f86",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-17T08:00:32Z",
+      "side": 1,
+      "message": "The control_context(sp, splimit, dummy, lr) of the current and next thread.\nPendSV_Handler use them to do context switch.",
+      "parentUuid": "42691de6_ec5f334e",
       "range": {
         "startLine": 387,
         "startChar": 0,
