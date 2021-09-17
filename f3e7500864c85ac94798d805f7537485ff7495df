@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e1b793_30152f4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-17T09:02:06Z",
+      "side": 1,
+      "message": "Usually, Library model and IPC model.",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2f4ad4e3_2dadbd1e",
@@ -31,6 +54,46 @@
       "writtenOn": "2021-09-17T05:43:25Z",
       "side": 1,
       "message": "Verified on Staging CI in per-patch job together with tf-m-tests patch 11293. All builds and tests with NSID enabled/disabled could pass. \nNSID enabled: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-nightly/163/\nNSID disabled: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-nightly/164/",
+      "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954b2fbd_5a6db217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-17T09:02:06Z",
+      "side": 1,
+      "message": "I don\u0027t think it is a good idea to mix NSPM functions and NS Client ID ext into tfm_nspm.c\n\nNSPM functions: tfm_nspm_thread_entry() and configure_ns_code() are irrelevant from NS client ID ext. It is unnecessary to mix NSPM functions and client ID ext into tfm_nspm.c.\n\nIt is quite confusing and misleading to put tfm_nspm.c under ns_client_ext.\n\nAll the other NS client ext are controlled by TFM_NS_MANAGE_ID while tfm_nspm.c cannot as NSPM is always required. This control logic doesn\u0027t make much sense.\n\nI\u0027d suggest to keep splitting NSPM and NS Client ID ext.",
+      "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ffe3cd_d5f51466",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-17T09:02:06Z",
+      "side": 1,
+      "message": "What does \"MANAGE\" and \"maintains\" mean here?\n\nIt is not explicitly put in the TF-M rules but those configs here shall manage TF-M itself configs.\nThe config name shall represent the corresponding feature in TF-M.\n\nImoo, TFM_NS_MANAGE_NSID sounds like a config related to NS. It doesn\u0027t indicate which TF-M feature is controlled.\n\nI\u0027d suggest TFM_NSID_EXT_ENABLE, which can more explicitly tell what TF-M does to support NS Client ID.",
+      "range": {
+        "startLine": 24,
+        "startChar": 74,
+        "endLine": 24,
+        "endChar": 84
+      },
       "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
