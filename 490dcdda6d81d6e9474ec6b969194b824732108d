@@ -404,6 +404,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c803b629_e609e585",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-17T02:07:09Z",
+      "side": 1,
+      "message": "Oh, that is the routine of main line.\nBase is different. This can be removed.",
+      "parentUuid": "3c195749_9c544d23",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f6e1250_6a11da36",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
@@ -839,6 +863,30 @@
       "side": 1,
       "message": "Check patch reports when using one line expression in a do...while(0) loop.",
       "parentUuid": "436f2331_c66aa7eb",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f2ce08_a42e2972",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-17T02:07:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62f5d001_15b95c92",
       "range": {
         "startLine": 71,
         "startChar": 15,
