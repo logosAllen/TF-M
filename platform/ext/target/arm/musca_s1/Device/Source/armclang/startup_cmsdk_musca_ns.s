@@ -141,6 +141,9 @@ __Vectors_Size  EQU     __Vectors_End - __Vectors
 Reset_Handler   PROC
                 EXPORT  Reset_Handler             [WEAK]
                 IMPORT  __main
+                IMPORT  FpuEnable
+                LDR     R0, =FpuEnable ; Enable FPU before _fp_init in __main
+                BLX     R0
                 MRS     R0, control    ; Get control value
                 ORR     R0, R0, #2     ; Select switch to PSP
                 MSR     control, R0
@@ -150,6 +153,10 @@ Reset_Handler   PROC
 End_Of_Main
                 B       .
 
+TIMER1_Handler  PROC
+                IMPORT  TIMER1_IRQHandler_C
+                B       TIMER1_IRQHandler_C
+                ENDP
 
 ; Dummy Exception Handlers (infinite loops which can be modified)
                 MACRO
@@ -174,7 +181,7 @@ $handler_name   PROC
                 Default_Handler NS_WATCHDOG_IRQHandler
                 Default_Handler S32K_TIMER_IRQHandler
                 Default_Handler TIMER0_IRQHandler
-                Default_Handler TIMER1_Handler
+
                 Default_Handler DUALTIMER_IRQHandler
                 Default_Handler MHU0_IRQHandler
                 Default_Handler MHU1_IRQHandler
