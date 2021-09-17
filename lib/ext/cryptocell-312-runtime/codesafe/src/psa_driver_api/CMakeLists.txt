@@ -17,14 +17,16 @@ target_sources(${CC312_LIB_TARGET}
         src/cc3xx_psa_hash.c
         src/cc3xx_psa_cipher.c
         src/cc3xx_psa_mac.c
-        src/cc3xx_psa_entropy.c
 
+        src/cc3xx_psa_asymmetric_signature.c
+        src/cc3xx_psa_key_generation.c
         src/cc3xx_internal_asn1_util.c
         src/cc3xx_internal_ecc_util.c
         src/cc3xx_internal_rsa_util.c
-        src/cc3xx_psa_asymmetric_signature.c
-        src/cc3xx_psa_key_generation.c
+        src/cc3xx_internal_trng.c
 	src/cc3xx_internal_drbg_util.c
+	src/cc3xx_internal_hmac_util.c
+        src/cc3xx_psa_entropy.c
 
         src/cc3xx_internal_aes.c
         src/cc3xx_internal_chacha20.c
