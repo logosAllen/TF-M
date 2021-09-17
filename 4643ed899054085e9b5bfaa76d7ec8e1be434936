@@ -143,6 +143,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b4114d6_27c43ab3",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-17T15:34:45Z",
+      "side": 1,
+      "message": "Correction: I had misread the source code. TF-M is using Mbed TLS 3.0.0 and that\u0027s the latest version.\n\nWhen I wrote this comment, I was assuming that TF-M was using the new-style configuration mechanism for PSA features, with MBEDTLS_PSA_CRYPTO_CONFIG. The main advantage of this new mechanism is that you can compile Mbed TLS with accelerator drivers (using the PSA driver interface, not the more limited Mbed TLS ALT interfaces) without including the software implementation. But in fact TF-M is using the old mechanism, so the first paragraph of my comment here doesn\u0027t apply either.",
+      "parentUuid": "66ac5755_4318758a",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44717e44_6ee11e60",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-17T15:34:45Z",
+      "side": 1,
+      "message": "My bad, TF-M appears to use Mbed TLS 3.0.0, which is the latest version. So what I don\u0027t understand is why `interface/include/psa` has a copy of some platform-independent PSA crypto headers such as `crypto_types.h` and `crypto_values.h`, but not all of them.\n\nI forgot to mention that using `PSA_WANT_xxx` symbols for configuration requires enabling `MBEDTLS_PSA_CRYPTO_CONFIG`. This is still documented as experimental, although the feature has stabilitized. Its only remaining limitation is that it\u0027s incompatible with `MBEDTLS_USE_PSA_CRYPTO` (this will be resolved eventually but it\u0027ll take a few months), i.e. with using PSA in TLS, but as far as I can tell that\u0027s not relevant for TF-M.",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95b8966e_8d634c3b",
         "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
         "patchSetId": 2
@@ -172,6 +207,24 @@
       "side": 1,
       "message": "yes, I know mbedtls check_config.h helps to check definition dependencies.\nAnd it happens before tfm_mbedcrypto_check_config.h.\nMy intention is to add a check from tfm view. Although it maybe duplicated, but I think it helps to understand each module components.",
       "parentUuid": "95b8966e_8d634c3b",
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c70e16_3a4dd98b",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-17T15:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ff6e8ae_6e0fe333",
       "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -437,6 +490,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15b5d3f8_ba3847c1",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-17T15:34:45Z",
+      "side": 1,
+      "message": "`MBEDTLS_PKCS1_Vxx` have no effect if `MBEDTLS_RSA_C` is not defined. I\u0027m not sure if that\u0027s desirable — we seem to be somewhat inconsistent in allowing options that have no effect.\n\nThe Mbed TLS configuration mechanism (`#define MBEDTLS_xxx`) does not handle dependencies in the sense that it never enables anything implicitly: enabling A just enables A itself. If A needs B, the library will not automatically enable B, it will complain that A without B is not possible. (The new mechanism `PSA_WANT_xxx` works the other way round: enabling `PSA_WANT_xxx` means “I want to use xxx, so enable whatever makes it possible”.)",
+      "parentUuid": "8ab05f95_979c4c0a",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f2af0e8_6909966c",
         "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
         "patchSetId": 2
@@ -496,6 +573,30 @@
       "side": 1,
       "message": "So are MBEDTLS_ECDSA_DETERMINISTIC and MBEDTLS_ECDSA_C selected dependently?\ncheck_config.h doesn\u0027t check the dependency between them。",
       "parentUuid": "985329e5_69776e85",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "4643ed899054085e9b5bfaa76d7ec8e1be434936",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0e17a9_a09c791f",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2021-09-17T15:34:45Z",
+      "side": 1,
+      "message": "`MBEDTLS_ECDSA_DETERMINISTIC` has no effect unless `MBEDTLS_ECDSA_C` is defined.",
+      "parentUuid": "c0509af7_b6224f5c",
       "range": {
         "startLine": 67,
         "startChar": 15,
