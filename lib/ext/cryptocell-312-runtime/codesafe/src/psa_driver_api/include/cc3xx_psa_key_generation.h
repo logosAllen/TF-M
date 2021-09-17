@@ -23,4 +23,5 @@ psa_status_t cc3xx_import_key(const psa_key_attributes_t *attributes,
                                   const uint8_t *key_buffer,
                                   size_t key_buffer_size, uint8_t *data,
                                   size_t data_size, size_t *data_length);
+
 #endif /* CC3XX_PSA_DRIVER_KEY_GENERATION_H */
