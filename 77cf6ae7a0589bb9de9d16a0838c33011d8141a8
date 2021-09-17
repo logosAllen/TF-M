@@ -16,6 +16,23 @@
       "message": "tested on stm platform, with IARARM and ARMCLANG",
       "revId": "77cf6ae7a0589bb9de9d16a0838c33011d8141a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "658d3c9e_070f5c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-09-17T14:32:47Z",
+      "side": 1,
+      "message": "Let me instead suggest the following fix for this problem:\n\nPS C:\\Users\\thomasto\\Projects\\tf-m10\\trusted-firmware-m\\secure_fw\\spm\\cmsis_func\u003e git diff .\ndiff --git a/secure_fw/spm/cmsis_func/main.c b/secure_fw/spm/cmsis_func/main.c\nindex 4cbecd85..36f2926d 100644\n--- a/secure_fw/spm/cmsis_func/main.c\n+++ b/secure_fw/spm/cmsis_func/main.c\n@@ -33,6 +33,8 @@ __asm(\"  .global __ARM_use_no_argv\\n\");\n #error Only TFM_LVL 1 is supported for library model!\n #endif\n\n+REGION_DECLARE(Image$$, ER_INITIAL_PSP, $$ZI$$Limit)[];\n+REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Limit)[];\n REGION_DECLARE(Image$$, ARM_LIB_STACK,  $$ZI$$Base);\n\n static fih_int tfm_core_init(void)\n@@ -141,15 +143,17 @@ int main(void)\n #if !defined(__ICCARM__)\n         \".syntax unified                               \\n\"\n #endif\n-        \"ldr     r0, \u003dImage$$ARM_LIB_STACK$$ZI$$Limit  \\n\"\n-        \"msr     msp, r0                               \\n\"\n-        \"ldr     r0, \u003dImage$$ER_INITIAL_PSP$$ZI$$Limit \\n\"\n-        \"msr     psp, r0                               \\n\"\n+        \"msr     msp, %0                               \\n\"\n+        \"msr     psp, %1                               \\n\"\n         \"mrs     r0, control                           \\n\"\n         \"movs    r1, #2                                \\n\"\n         \"orrs    r0, r0, r1                            \\n\" /* Switch to PSP */\n         \"msr     control, r0                           \\n\"\n         \"bl      c_main                                \\n\"\n+        :\n+        : \"r\" (REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Limit)),\n+          \"r\" (REGION_NAME(Image$$, ER_INITIAL_PSP, $$ZI$$Limit))\n+        : \"r0\", \"memory\"\n     );\n }\n\nThis follows the similar fixes for boot_hal.c for several targets and eliminates the conditionals.",
+      "revId": "77cf6ae7a0589bb9de9d16a0838c33011d8141a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
