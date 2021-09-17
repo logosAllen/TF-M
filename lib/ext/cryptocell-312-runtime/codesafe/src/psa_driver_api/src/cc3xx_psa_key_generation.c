@@ -58,7 +58,6 @@ cc3xx_internal_gen_ecc_wstr_keypair(const psa_key_attributes_t *attributes,
     CCEcpkiUserPublKey_t *pUserPublKey;
     CCEcpkiPrivKey_t *pPrivKey;
     CCEcpkiKgTempData_t *pTempBuff = NULL;
-    CCRndContext_t rndContext;
     CCRndContext_t *pRndContext;
     uint32_t pTempBuffsize =
         sizeof(CCEcpkiKgTempData_t) + sizeof(CCRndContext_t) +
@@ -120,10 +119,8 @@ cc3xx_internal_gen_rsa_keypair(const psa_key_attributes_t *attributes,
 {
     CCError_t cc_err = CC_FAIL;
     psa_status_t status;
-    psa_key_type_t key_type = psa_get_key_type(attributes);
     psa_key_type_t key_bits = psa_get_key_bits(attributes);
     uint32_t pubExpSizeBits, mask;
-    uint32_t keySizeWords; /* size of RSA modulus */
     CCRndContext_t rndContext;
     CCRsaPubKey_t *pCcPubKey = NULL;
     CCRsaPrivKey_t *pCcPrivKey = NULL;
@@ -325,7 +322,6 @@ psa_status_t cc3xx_psa_export_public_key(const psa_key_attributes_t *attributes,
     CCEcpkiUserPrivKey_t pUserPrivKey;
     CCEcpkiUserPublKey_t pUserPublKey;
     psa_status_t err;
-    CCError_t cc_err;
 
     if (PSA_KEY_TYPE_IS_ECC(key_type) && PSA_KEY_TYPE_IS_PUBLIC_KEY(key_type)) {
         err = cc3xx_ecc_psa_priv_to_cc_priv(key_type, key_bits, key_buffer,

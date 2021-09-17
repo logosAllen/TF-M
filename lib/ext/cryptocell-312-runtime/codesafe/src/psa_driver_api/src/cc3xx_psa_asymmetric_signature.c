@@ -299,7 +299,6 @@ psa_status_t cc3xx_internal_rsa_verify(const psa_key_attributes_t *attributes,
 
 {
     psa_key_type_t key_type = psa_get_key_type(attributes);
-    psa_key_type_t key_bits = psa_get_key_bits(attributes);
     size_t  hash_bytes = PSA_HASH_LENGTH(PSA_ALG_SIGN_GET_HASH(alg));
     psa_status_t err = PSA_ERROR_CORRUPTION_DETECTED;
     CCError_t cc_err;
@@ -362,10 +361,9 @@ psa_status_t cc3xx_internal_rsa_sign(const psa_key_attributes_t *attributes,
                                      size_t *signature_length, bool do_hashing)
 
 {
-    psa_key_type_t key_type = psa_get_key_type(attributes);
-    psa_key_type_t key_bits = psa_get_key_bits(attributes);
     psa_status_t err = PSA_ERROR_CORRUPTION_DETECTED;
     CCError_t cc_err = CC_FATAL_ERROR;
+    psa_key_type_t key_bits = psa_get_key_bits(attributes);
 
     CCRndContext_t rnd_ctx;
     CCRsaPrivUserContext_t *user_context_ptr;

@@ -277,9 +277,6 @@ psa_status_t cc3xx_ecc_cc_pub_to_psa_publ(CCEcpkiUserPublKey_t *pUserPublKey,
                                           size_t psa_pub_key_len)
 {
     psa_status_t err = PSA_ERROR_CORRUPTION_DETECTED;
-    CCEcpkiPublKey_t *pPublKey;
-    size_t expected_pub_key_length;
-    uint32_t orderSizeInWords;
     CCError_t cc_err;
 
     if (psa_pub_key_buffer == NULL) {
