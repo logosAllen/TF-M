@@ -33,6 +33,24 @@
       "message": "The common version of that function was declared as WEAK, and two platforms (PSoC64 and Musca S1) had their own implementations. I think for those two platforms you should be moving the existing implementation into the new file instead.\nIt would be nice to see the cmake changes here, too to actually build and use the new file, but I don\u0027t consider that a show-stopper.",
       "revId": "9d8087b0acea9580d8a3637c60565530a7f05995",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cbc469_b3c7e39d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-17T01:58:31Z",
+      "side": 1,
+      "message": "Change platforms that CI covers for now.\nThere are lots of other HAI API changes such as the boundary binding does the same.\nWe are expecting platform owners to follow on.",
+      "parentUuid": "ec2398a4_9c4ddc8c",
+      "revId": "9d8087b0acea9580d8a3637c60565530a7f05995",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
