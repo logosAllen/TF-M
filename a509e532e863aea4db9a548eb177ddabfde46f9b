@@ -313,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a67a6cae_411e1ddb",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-17T09:45:01Z",
+      "side": 1,
+      "message": "We\u0027d need a global copy for each function, since they might differ in each function call, which gets quite messy. Stack space usage here is a problem though - I\u0027ll take a look again to see if it can be improved.",
+      "parentUuid": "3310d241_aa14b8b9",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a95cd94f_2b406a7a",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
         "patchSetId": 4
@@ -324,6 +348,30 @@
       "writtenOn": "2021-09-17T08:54:17Z",
       "side": 1,
       "message": "This is a bug. I think it should not be OR? Below memcmp fails due to miss match.",
+      "range": {
+        "startLine": 150,
+        "startChar": 47,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f32b684_34f9b587",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-17T09:45:01Z",
+      "side": 1,
+      "message": "No, this is correct.\n\nThe way that OTP memory works in hardware is that bits have a 1 value cannot be changed to a 0 value (as there\u0027s a physical fuse connection that is broken and cannot be remade), this is represented here as an or-equals set.\n\nIf the memcmp is failing, then the issue is that the set is trying to change a 1 bit to a 0 bit, which means that the otp_write call is incorrect. When were you finding this was happening?\n\nI\u0027ve added a comment to the function definition in the header in a new patchset (that I\u0027ll upload soon) that makes this clear, and notes that the implementation is required to gracefully fail writes that would cause a transition from a 1 to a 0 bit.",
+      "parentUuid": "a95cd94f_2b406a7a",
       "range": {
         "startLine": 150,
         "startChar": 47,
@@ -394,6 +442,30 @@
       "writtenOn": "2021-09-17T08:54:17Z",
       "side": 1,
       "message": "I think its better to remove BL1 and BL2 conditions and make the layout rigid. Even with the condition its not a big space saver. For this structure to work at current state, each piece of code Bl1/bl2/tf-m has to have this macros defined. Which most of the time forgettable if it is not required by other part of the code.\n\nI would even consider removing use of PLATFORM_DEFAULT_NV_COUNTERS macro if possible.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4afbeb_e9eafde8",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-17T09:45:01Z",
+      "side": 1,
+      "message": "the BL2 macro (and now BL1) are required to be globally defined when that feature is in use - the way that diphda builds BL1 by conditionally selecting based on which is defined is not correct, and I believe has been updated in the later commit to not happen.",
+      "parentUuid": "167f58f2_9e07bc79",
       "range": {
         "startLine": 30,
         "startChar": 0,
