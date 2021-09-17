@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cffbd81_5c1e47b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000603
+      },
+      "writtenOn": "2021-09-17T11:16:24Z",
+      "side": 1,
+      "message": "Hi Sherry, \n\nthis patch causes a build error for our NXP LPC platform with the BL2\u003dOFF configuration. \nIt is because of a condition #if (MCUBOOT_IMAGE_NUMBER \u003d\u003d 1). When the BL2 is not defined, it raises an error Operator \u0027\u003d\u003d\u0027 has no left operand. \n\nI think, it is needed to move this section under the #ifdef BL2 macro to avoid this issue. \n\nWould you please look at it? \n\nThank you,\nMartina \n",
+      "revId": "1ba05f544bf071409f76d8f8f983b2bb089af5ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
