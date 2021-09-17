@@ -510,6 +510,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0bc3350_e435e346",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-17T09:00:39Z",
+      "side": 1,
+      "message": "Well, decided to make this change in a separate patch",
+      "parentUuid": "a15fe89c_ad3cf70d",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "490dcdda6d81d6e9474ec6b969194b824732108d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f6e1250_6a11da36",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
