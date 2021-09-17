@@ -36,6 +36,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea253a1a_c0392ab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-17T08:54:17Z",
+      "side": 1,
+      "message": "Few more comments below. I tried applying these patches one by one to Diphda and found reported problems below. Most of the patch splits looks good but I think each patch should work independently.",
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df76d7c_f3e5c955",
@@ -273,6 +290,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3310d241_aa14b8b9",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-17T08:54:17Z",
+      "side": 1,
+      "message": "Is it possible to move the declaration global? The size of the structure in Diphda\u0027s case is more than 700B. Allocation on stack demands more stack size or can cause overflow in future.\n\nSame comments for other functions aswell.",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95cd94f_2b406a7a",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-17T08:54:17Z",
+      "side": 1,
+      "message": "This is a bug. I think it should not be OR? Below memcmp fails due to miss match.",
+      "range": {
+        "startLine": 150,
+        "startChar": 47,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab3c06b4_1c3f531c",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
         "patchSetId": 4
@@ -312,6 +375,29 @@
         "startLine": 2,
         "startChar": 15,
         "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167f58f2_9e07bc79",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-17T08:54:17Z",
+      "side": 1,
+      "message": "I think its better to remove BL1 and BL2 conditions and make the layout rigid. Even with the condition its not a big space saver. For this structure to work at current state, each piece of code Bl1/bl2/tf-m has to have this macros defined. Which most of the time forgettable if it is not required by other part of the code.\n\nI would even consider removing use of PLATFORM_DEFAULT_NV_COUNTERS macro if possible.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 44,
         "endChar": 16
       },
       "revId": "a509e532e863aea4db9a548eb177ddabfde46f9b",
