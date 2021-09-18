@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b5f8e13_aa1b7c41",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-18T06:25:10Z",
+      "side": 1,
+      "message": "NS could have the knowledge of how many context slots are supported in TF-M.\nI think the API header file might not be a good place for passing this info. It\u0027s because the API header file includes the API definition, error code, macros that are constant across platforms and/or configurations.\nBut it\u0027s a good question. For now, we don\u0027t have this issue as only single context is supported. Suggest leaving this question to the multi-thread stage because some points need to be considered.\nFor example, if NS get this info from a header file, then if only TF-M is updated to support more context slots, shall we also update NS because of this? (As the design of NS may be based on the assumption of the context number) Or we should let NS support a flexible slot number to make it generic.",
+      "parentUuid": "995a1fdc_be500e09",
+      "revId": "64d42ba1bd67f4a21d21fbdda439d9d9f181bcda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a65d4e8a_ba7bc026",
         "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
         "patchSetId": 3
