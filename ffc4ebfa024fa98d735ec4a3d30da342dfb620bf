@@ -104,6 +104,30 @@
       },
       "revId": "ffc4ebfa024fa98d735ec4a3d30da342dfb620bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13885e4a_e047e7af",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-18T00:06:45Z",
+      "side": 1,
+      "message": "Is this ctx_init() located in while (1) loop? It indicates that ctx_init() will be executed multiple times.\nIs it necessary to initialize it once in each SP init?",
+      "parentUuid": "749f83e8_51ead373",
+      "range": {
+        "startLine": 778,
+        "startChar": 12,
+        "endLine": 778,
+        "endChar": 29
+      },
+      "revId": "ffc4ebfa024fa98d735ec4a3d30da342dfb620bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
