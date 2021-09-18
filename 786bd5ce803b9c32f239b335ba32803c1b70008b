@@ -16,6 +16,29 @@
       "message": "Any feedback on this one?",
       "revId": "786bd5ce803b9c32f239b335ba32803c1b70008b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6733fd35_0328df7c",
+        "filename": "docs/integration_guide/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-18T04:25:12Z",
+      "side": 1,
+      "message": "Sorry for delayed reply. I didn\u0027t comment as I was even more confused after some initial search.\n\nAfter re-reading the code of TF-M and MCUBoot, I\u0027m still unaware of the reason to set TLV type and header size, even when boot data is unavailable.\n\nMCUBoot code doesn\u0027t write any boot data if the corresponding flag is OFF. Imoo, it doesn\u0027t matter to return no-data-found error to attestation when the boot data is empty.\n\nThanks for the rephrase. It makes the description much more clear. But I\u0027m still wondering if we can just say that the TLV header data is faked.\nFurthermore, I\u0027d suggest to entirely remove the \"TLV header is present and blala\" as this implementation of fake TLV header is totally transparent to attestation service user.",
+      "range": {
+        "startLine": 546,
+        "startChar": 2,
+        "endLine": 547,
+        "endChar": 44
+      },
+      "revId": "786bd5ce803b9c32f239b335ba32803c1b70008b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
