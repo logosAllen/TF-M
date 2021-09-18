@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd2f9fa_6fca2634",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_key_generation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-09-18T11:21:28Z",
+      "side": 1,
+      "message": "I noticed the spec states this API may generate a \"key or key pair\".\nI see only key pair generation here, so I checked the current software builtin implementation.\n\nIt seems to support keys which are just bytes: https://github.com/ARMmbed/mbedtls/blob/78e84e860d8430fe57ac606e357309d92b144f44/library/psa_crypto.c#L5131-L5133\n\nShould this be added here?",
+      "revId": "45b3d33098b72ccac553e2fe49729a83436802d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
