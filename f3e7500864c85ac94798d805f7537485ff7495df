@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f1b7b78f_45462750",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-18T06:56:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c9e1b793_30152f4f",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2f4ad4e3_2dadbd1e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -110,6 +134,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61cf823_e3bcb3eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-18T06:56:27Z",
+      "side": 1,
+      "message": "The functions in tfm_nspm.c: \nint32_t tfm_nspm_get_current_client_id(void)\nvoid tfm_nspm_thread_entry(void)\nvoid configure_ns_code(void)\nvoid tfm_nspm_ctx_init(void)\nare all the nspm related function.\n\nIt is not for the ns client ID ext.\nI agree to move this file out of the ns_client_ext.\nHow about putting it under `spm` folder directly?",
+      "parentUuid": "954b2fbd_5a6db217",
+      "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5dd80df_c2b2391c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-18T06:56:27Z",
+      "side": 1,
+      "message": "Another patch will be uploaded to dedicately update the document in the next following days. The document introducing the new nonsecure client ID management is here https://www.trustedfirmware.org/docs/Non_Secure_Client_ID_management_update.pdf.",
+      "parentUuid": "c4d255c8_c087e2aa",
+      "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ffe3cd_d5f51466",
@@ -135,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47c97e81_6f97d4d3",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-18T06:56:27Z",
+      "side": 1,
+      "message": "Well, actually when the flag is enabled, TF-M does not manage the client ID. The nonsecure tells TFM the client ID and TFM just switches the context(in which the client id is included) when the nonsecure tells it to do. So it is exactly the nonsecure managing the client ID.",
+      "parentUuid": "00ffe3cd_d5f51466",
+      "range": {
+        "startLine": 24,
+        "startChar": 74,
+        "endLine": 24,
+        "endChar": 84
+      },
+      "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88a75bcf_1633dd29",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 3
@@ -146,6 +230,30 @@
       "writtenOn": "2021-09-18T00:11:01Z",
       "side": 1,
       "message": "Repeat the comment in latest version:\n\nIt doesn\u0027t make sense to put ctx_init() in while (1) loop. Otherwise, it will executed multiple times. It seems unnecessary to me that it has to be executed once when each SP is initialized.",
+      "range": {
+        "startLine": 778,
+        "startChar": 12,
+        "endLine": 778,
+        "endChar": 32
+      },
+      "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c6bb98_791890c6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-18T06:56:27Z",
+      "side": 1,
+      "message": "Again, it only enter once for the TFM_SP_NON_SECURE_ID.",
+      "parentUuid": "88a75bcf_1633dd29",
       "range": {
         "startLine": 778,
         "startChar": 12,
