@@ -16,6 +16,23 @@
       "message": "I noticed the spec states this API may generate a \"key or key pair\".\nI see only key pair generation here, so I checked the current software builtin implementation.\n\nIt seems to support keys which are just bytes: https://github.com/ARMmbed/mbedtls/blob/78e84e860d8430fe57ac606e357309d92b144f44/library/psa_crypto.c#L5131-L5133\n\nShould this be added here?",
       "revId": "45b3d33098b72ccac553e2fe49729a83436802d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88630f2_4719070d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_key_generation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000669
+      },
+      "writtenOn": "2021-09-18T11:54:32Z",
+      "side": 1,
+      "message": "I see in the spec:\n\nhttps://armmbed.github.io/mbed-crypto/html/api/keys/management.html?highlight\u003dpsa_import#c.psa_import_key\n\nOne thing I see missing is:\n\n\"Implementations must reject an attempt to import a key of size 0.\"\n\nAbout formats:\n\n\"This function supports any output from psa_export_key(). Refer to the documentation of psa_export_public_key() for the format of public keys and to the documentation of psa_export_key() for the format for other key types.\"\n\nAnd `psa_export_key` has a relatively long list of requirements based on attributes.\nE.g. DER encoding for RSA etc.\n\nShould all this be handled here?",
+      "revId": "45b3d33098b72ccac553e2fe49729a83436802d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
