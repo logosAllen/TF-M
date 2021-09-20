@@ -16,6 +16,24 @@
       "message": "Probably I have missed it. But where are these template boot_seed, implementation_id and other test constants placed after this patch?  Will it work without BL2?",
       "revId": "5f399daad864f8f0578d51c5fa2cd55f4ddd0b0a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ce7d51_5e89e863",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-20T13:13:00Z",
+      "side": 0,
+      "message": "They are moved to tfm_provisioning.c, which now collects all of the dummy data / keys as well as code for provisioning real data to the device. There\u0027s also a new config option ``TFM_DUMMY_PROVISIONING`` which can be used to enable/disable the dummy keys/data (defaults to ON to keep current behaviour). In future, we might split this so that the data is in a separate file and only the provisioning code is left in tfm_provisioning.c\n\nProvisioning is run in BL2 by default, but if it is disabled then it will be run early in the TF-M init (before any of the provisioned data is used), so works fine without BL2.",
+      "parentUuid": "479cc51e_0e8e51d6",
+      "revId": "5f399daad864f8f0578d51c5fa2cd55f4ddd0b0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
