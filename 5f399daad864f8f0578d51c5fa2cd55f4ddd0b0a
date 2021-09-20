@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479cc51e_0e8e51d6",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-09-20T13:06:08Z",
+      "side": 0,
+      "message": "Probably I have missed it. But where are these template boot_seed, implementation_id and other test constants placed after this patch?  Will it work without BL2?",
+      "revId": "5f399daad864f8f0578d51c5fa2cd55f4ddd0b0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
