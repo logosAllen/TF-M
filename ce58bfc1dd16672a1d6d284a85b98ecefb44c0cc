@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bcea01c_024e1ad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000603
+      },
+      "writtenOn": "2021-09-20T09:05:45Z",
+      "side": 1,
+      "message": "Hi,\nThis patch causes a build error for our NXP LPCXpresso55s69 platform, because of undefined references from the newly added libraries. \n\nI saw that you have already uploaded patches for some other boards, which fixed the platform specific code to be compatible with common API. Do you plan to also fix our platform? If not, I will fix it, but most probably not until next week as we have our SDK release code freeze this week.\n\nThanks,\nMartina\n",
+      "revId": "ce58bfc1dd16672a1d6d284a85b98ecefb44c0cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbd17977_56c2c357",
         "filename": "platform/ext/target/arm/mps2/an521/native_drivers/mpu_armv8m_drv.c",
         "patchSetId": 20
