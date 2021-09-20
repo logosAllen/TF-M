@@ -51,6 +51,24 @@
       "parentUuid": "ec2398a4_9c4ddc8c",
       "revId": "9d8087b0acea9580d8a3637c60565530a7f05995",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f76b76_1369e358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-09-20T16:20:05Z",
+      "side": 1,
+      "message": "Personally, I\u0027m inclined to say that patches shouldn\u0027t break platforms that are listed as \"supported platforms\". Of course, we rely on platform owners to validate the result if they\u0027re not covered by the CI.",
+      "parentUuid": "29cbc469_b3c7e39d",
+      "revId": "9d8087b0acea9580d8a3637c60565530a7f05995",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
