@@ -34,6 +34,24 @@
       "parentUuid": "479cc51e_0e8e51d6",
       "revId": "5f399daad864f8f0578d51c5fa2cd55f4ddd0b0a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af798ee_252741e4",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-20T13:14:37Z",
+      "side": 0,
+      "message": "See https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/10588/5/platform/ext/common/tfm_provisioning.c",
+      "parentUuid": "01ce7d51_5e89e863",
+      "revId": "5f399daad864f8f0578d51c5fa2cd55f4ddd0b0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
