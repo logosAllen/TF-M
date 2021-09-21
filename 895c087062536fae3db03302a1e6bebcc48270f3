@@ -34,6 +34,24 @@
       "parentUuid": "ab393107_294dbf56",
       "revId": "895c087062536fae3db03302a1e6bebcc48270f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca383d8_bf4760d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-09-21T08:25:35Z",
+      "side": 1,
+      "message": "I am not familiar with TF-M, but if it is standard among platforms for an UART to be enabled then it would be a shame if we deviated.\n\nThe intention is for the external build system to optionally set SECURE_UART1\u003dON. Could it not also optionally set SECURE_UART1\u003dOFF ?\n\nThen we would be aligned with the other platforms.",
+      "parentUuid": "a75f3d92_004b206f",
+      "revId": "895c087062536fae3db03302a1e6bebcc48270f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
