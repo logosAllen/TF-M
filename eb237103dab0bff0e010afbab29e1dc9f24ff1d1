@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1c1ddb_b20784ed",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-09-21T12:53:40Z",
+      "side": 1,
+      "message": "80 lines below we are already passing SECURE_UART1 as a define.\n\nSo I don\u0027t think we need CONFIG_SECURE_UART1 in addition.",
+      "revId": "eb237103dab0bff0e010afbab29e1dc9f24ff1d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
