@@ -52,6 +52,24 @@
       "parentUuid": "a75f3d92_004b206f",
       "revId": "895c087062536fae3db03302a1e6bebcc48270f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ca279a_cb3fd1da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-09-21T08:40:45Z",
+      "side": 1,
+      "message": "I found some docs for preload.cmake.\n\n# preload.cmake is used to set things that related to the platform that are both\n# immutable and global, which is to say they should apply to any kind of project\n# that uses this platform. In practise this is normally compiler definitions and\n# variables related to hardware.\n\nSo we should definitely not be setting SECURE_UART1\u003dON in preload.cmake.\n\nBut I still think we should keep config.cmake as-is unless I have misunderstood something.",
+      "parentUuid": "fca383d8_bf4760d7",
+      "revId": "895c087062536fae3db03302a1e6bebcc48270f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
