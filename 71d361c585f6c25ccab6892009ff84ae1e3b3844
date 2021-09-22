@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f470e889_6590e3ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-22T03:28:40Z",
+      "side": 1,
+      "message": "Even if this patch has been merged, there are still something to address.",
+      "revId": "71d361c585f6c25ccab6892009ff84ae1e3b3844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0965c63e_07e28a01",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-22T03:28:40Z",
+      "side": 1,
+      "message": "This was to handle for the proxy partition exception.\nSince the proxy partition and the original wouldn\u0027t be processed together, this check should be removed.\nIn fact, adding this fails to identify the case when both SID and name are identical.",
+      "range": {
+        "startLine": 79,
+        "startChar": 45,
+        "endLine": 79,
+        "endChar": 84
+      },
+      "revId": "71d361c585f6c25ccab6892009ff84ae1e3b3844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd5fae6_7ccb2c19",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-22T03:28:40Z",
+      "side": 1,
+      "message": "As I mentioned before, I still think it\u0027s not that necessary to maintain 6 lists for SID duplication check.\nOnce you detect a SID duplication, you can raise the exception immediately. Then you only need a sid_list.\n\nEven if you want to go through all the services, you need only one service_list and one duplicated_list as well.\nThe services_list is a dictionary list that contains the details of the service such as Partition and SID.\nYOu can reference line #202",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 62
+      },
+      "revId": "71d361c585f6c25ccab6892009ff84ae1e3b3844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3f9c23_034cf523",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-22T03:28:40Z",
+      "side": 1,
+      "message": "Need a white space here.",
+      "range": {
+        "startLine": 209,
+        "startChar": 58,
+        "endLine": 209,
+        "endChar": 59
+      },
+      "revId": "71d361c585f6c25ccab6892009ff84ae1e3b3844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
