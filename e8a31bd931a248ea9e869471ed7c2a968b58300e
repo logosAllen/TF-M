@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56de6bfb_5b930e0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-22T02:58:00Z",
+      "side": 1,
+      "message": "This patch makes sense -- the reverted missed the case that NS could reach priority 0x80, which may preempt PendSV execution, because when S and NS execeptions are occured at the same time, it is not guranteed that S exeception can go first.",
+      "revId": "e8a31bd931a248ea9e869471ed7c2a968b58300e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
