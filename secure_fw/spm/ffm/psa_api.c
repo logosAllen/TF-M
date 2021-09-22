@@ -11,6 +11,7 @@
 #include "psa/lifecycle.h"
 #include "psa/service.h"
 #include "spm_ipc.h"
+#include "sync.h"
 #include "tfm_arch.h"
 #include "tfm_core_utils.h"
 #include "load/partition_defs.h"
@@ -414,12 +415,14 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
      * runtime context. After new signal(s) are available, the return value
      * is updated with the available signal(s) and blocked thread gets to run.
      */
+    cs_lock();
     if (timeout == PSA_BLOCK &&
         (partition->signals_asserted & signal_mask) == 0) {
         partition->signals_waiting = signal_mask;
         thrd_wait_on(&partition->waitobj,
                      &(tfm_spm_get_running_partition()->thrd));
     }
+    cs_unlock();
 
     return partition->signals_asserted & signal_mask;
 }
@@ -474,8 +477,10 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
      * Get message by signal from partition. It is a fatal error if getting
      * failed, which means the input signal is not correspond to an RoT service.
      */
+    cs_lock();
     tmp_msg = tfm_spm_get_msg_by_signal(partition, signal);
     if (!tmp_msg) {
+        cs_unlock();
         return PSA_ERROR_DOES_NOT_EXIST;
     }
 
@@ -484,6 +489,7 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
                   internal_msg))->status = TFM_HANDLE_STATUS_ACTIVE;
 
     spm_memcpy(msg, &tmp_msg->msg, sizeof(psa_msg_t));
+    cs_unlock();
 
     return PSA_SUCCESS;
 }
@@ -825,7 +831,9 @@ void tfm_spm_partition_psa_eoi(psa_signal_t irq_signal)
         tfm_core_panic();
     }
 
+    cs_lock();
     partition->signals_asserted &= ~irq_signal;
+    cs_unlock();
 
     tfm_spm_hal_clear_pending_irq((IRQn_Type)(irq_info->source));
     tfm_spm_hal_enable_irq((IRQn_Type)(irq_info->source));
@@ -903,5 +911,7 @@ void tfm_spm_partition_psa_reset_signal(psa_signal_t irq_signal)
         tfm_core_panic();
     }
 
+    cs_lock();
     partition->signals_asserted &= ~irq_signal;
+    cs_unlock();
 }

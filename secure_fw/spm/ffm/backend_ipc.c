@@ -10,6 +10,7 @@
 #include "backend.h"
 #include "current.h"
 #include "spm_ipc.h"
+#include "sync.h"
 #include "tfm_rpc.h"
 #include "load/service_defs.h"
 #include "psa/error.h"
@@ -31,6 +32,8 @@ static psa_status_t ipc_messaging(struct service_t *service,
     p_owner = service->partition;
     signal = service->p_ldinf->signal;
 
+    cs_lock();
+
     /* Add message to partition message list tail */
     BI_LIST_INSERT_BEFORE(&p_owner->msg_list, &msg->msg_node);
 
@@ -51,6 +54,8 @@ static psa_status_t ipc_messaging(struct service_t *service,
     if (!is_tfm_rpc_msg(msg)) {
         thrd_wait_on(&msg->ack_evnt, p_curth);
     }
+
+    cs_unlock();
 
     return PSA_SUCCESS;
 }

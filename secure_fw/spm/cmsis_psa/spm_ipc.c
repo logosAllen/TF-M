@@ -27,6 +27,7 @@
 #include "tfm_rpc.h"
 #include "tfm_core_trustzone.h"
 #include "lists.h"
+#include "sync.h"
 #include "tfm_pools.h"
 #include "region.h"
 #include "psa_manifest/pid.h"
@@ -234,9 +235,12 @@ struct tfm_msg_body_t *tfm_spm_get_msg_by_signal(struct partition_t *partition,
 
     TFM_CORE_ASSERT(partition);
 
+    cs_lock();
+
     head = &partition->msg_list;
 
     if (BI_LIST_IS_EMPTY(head)) {
+        cs_unlock();
         return NULL;
     }
 
@@ -247,6 +251,7 @@ struct tfm_msg_body_t *tfm_spm_get_msg_by_signal(struct partition_t *partition,
     BI_LIST_FOR_EACH(node, head) {
         tmp_msg = TO_CONTAINER(node, struct tfm_msg_body_t, msg_node);
         if (tmp_msg->service->p_ldinf->signal == signal && msg) {
+            cs_unlock();
             return msg;
         } else if (tmp_msg->service->p_ldinf->signal == signal) {
             msg = tmp_msg;
@@ -255,6 +260,8 @@ struct tfm_msg_body_t *tfm_spm_get_msg_by_signal(struct partition_t *partition,
     }
 
     partition->signals_asserted &= ~signal;
+
+    cs_unlock();
 
     return msg;
 }
@@ -751,6 +758,8 @@ void spm_assert_signal(void *p_pt, psa_signal_t signal)
         tfm_core_panic();
     }
 
+    cs_lock();
+
     partition->signals_asserted |= signal;
 
     if (partition->signals_waiting & signal) {
@@ -758,6 +767,8 @@ void spm_assert_signal(void *p_pt, psa_signal_t signal)
                      partition->signals_asserted & partition->signals_waiting);
         partition->signals_waiting &= ~signal;
     }
+
+    cs_unlock();
 }
 
 __attribute__((naked))
