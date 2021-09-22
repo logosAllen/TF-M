@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a50ff66f_093dacae",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-22T14:42:16Z",
+      "side": 1,
+      "message": "Should be fixed now.",
+      "parentUuid": "fa1c1ddb_b20784ed",
+      "revId": "eb237103dab0bff0e010afbab29e1dc9f24ff1d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b21d7eaf_c063e1b6",
         "filename": "platform/ext/common/tfm_platform.c",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-22T02:08:52Z",
       "side": 1,
       "message": "Usually no indentation before #ifdef",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "eb237103dab0bff0e010afbab29e1dc9f24ff1d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f883c6a_f5e36848",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-22T14:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21d7eaf_c063e1b6",
       "range": {
         "startLine": 18,
         "startChar": 0,
