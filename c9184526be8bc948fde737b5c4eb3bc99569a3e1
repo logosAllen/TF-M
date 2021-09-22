@@ -33,6 +33,23 @@
       "message": "Hi Sherry,\nthank you a lot, the error is fixed now for our LPC board. \n\nBut I guess it was not only LPC problem, other platforms should have this error as well (when BL2\u003dOFF) as the BL2 specific code section is beyond the #ifdef BL2 macro. Would you please also check it?\n\nThank you,\nMartina",
       "revId": "c9184526be8bc948fde737b5c4eb3bc99569a3e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6641db0b_20d1f336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-22T02:12:28Z",
+      "side": 1,
+      "message": "Quickly merge this hotfix as it is verified.\nLeave remaining issues on other platforms to other patches if necessary.",
+      "revId": "c9184526be8bc948fde737b5c4eb3bc99569a3e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
