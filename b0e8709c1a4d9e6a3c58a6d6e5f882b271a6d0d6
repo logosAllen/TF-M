@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0995f14f_1ad0b5cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T02:33:57Z",
+      "side": 1,
+      "message": "Create IPC backend.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec3313c_6599eaa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T02:33:57Z",
+      "side": 1,
+      "message": "Create the first backend instance - IPC, and move the messaging functionalities into it as the first member. Backend is the ending operations of an API, perform partition runtime model specific operations. The known backends are IPC and SFN.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf82fee_8129c2c7",
+        "filename": "secure_fw/spm/ffm/backend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T02:33:57Z",
+      "side": 1,
+      "message": "or just messaging?",
+      "range": {
+        "startLine": 23,
+        "startChar": 28,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f4b88c_c739c0c6",
+        "filename": "secure_fw/spm/ffm/backend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T02:33:57Z",
+      "side": 1,
+      "message": "Message",
+      "range": {
+        "startLine": 23,
+        "startChar": 51,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4536f275_97ee8c11",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T02:33:57Z",
+      "side": 1,
+      "message": "We got one empty line here?",
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93dcdfb_32584836",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T02:33:57Z",
+      "side": 1,
+      "message": "The name looks not nice. Better suggestions?\n\nOr just ipc?",
+      "range": {
+        "startLine": 59,
+        "startChar": 28,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17928dd6_e234dcf0",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T02:33:57Z",
+      "side": 1,
+      "message": "This one is not used, remove it at current.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
