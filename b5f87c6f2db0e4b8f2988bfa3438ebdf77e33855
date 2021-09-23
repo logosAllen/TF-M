@@ -33,6 +33,24 @@
       "message": "It seems that all platform defaults to `SECURE_UART1\u003dOFF`:\nhttps://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/master/config/config_default.cmake#58\n\nOnly the nRF9160, nRF5340, and bl5340 has a `SECURE_UART1\u003dON` per default.\n\nThis means that all other platform seems to be fine executing `stdio_init();` even when `SECURE_UART1\u003dOFF`.\nHow will those platforms behave now, when `stdio_init()` is no longer called because it is safeguarded by `#ifdef SECURE_UART1` ?",
       "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a0c4b5_683b9d0c",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-09-23T08:26:55Z",
+      "side": 1,
+      "message": "Note that if we call stdio_init here then we will pull in around 2kB of UART code. Looking at the definition of stdio_init it does not look like the solution is to adapt that to not calling any UART code.\n\nI suspect that the other platforms are including all of their UART code even when SECURE_UART is disabled.",
+      "parentUuid": "b6f6a262_c7a2bde6",
+      "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
