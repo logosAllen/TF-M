@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ce01b78_87df54d8",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000657
+      },
+      "writtenOn": "2021-09-23T10:21:22Z",
+      "side": 1,
+      "message": "In such cases, if we have to service in two different partitions sharing the same sid, we will not be able to detect them.",
+      "parentUuid": "a668e221_fb158a99",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "05f947a3346f712cb408555ea036d13696b77a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6c4b584_ddf68145",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2021-09-23T10:07:09Z",
       "side": 1,
       "message": "Suggest use \"{part} {srv} {sid}\".",
+      "range": {
+        "startLine": 72,
+        "startChar": 58,
+        "endLine": 72,
+        "endChar": 98
+      },
+      "revId": "05f947a3346f712cb408555ea036d13696b77a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab479bbe_709548f6",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000657
+      },
+      "writtenOn": "2021-09-23T10:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c4b584_ddf68145",
       "range": {
         "startLine": 72,
         "startChar": 58,
