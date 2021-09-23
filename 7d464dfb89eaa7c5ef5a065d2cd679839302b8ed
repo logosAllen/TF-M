@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d6bf20_97788ca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T08:46:30Z",
+      "side": 1,
+      "message": "Please update if you got another round; or can be patched up with following up patches.",
+      "revId": "7d464dfb89eaa7c5ef5a065d2cd679839302b8ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef758ec8_6d0dac4a",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T08:46:30Z",
+      "side": 1,
+      "message": "union return_contexts_t {\n    struct {\n        uint32_t  curr;\n        uint32_t  next;\n    } ctx;\n    uint64_t ctxs;\n};",
+      "range": {
+        "startLine": 698,
+        "startChar": 6,
+        "endLine": 698,
+        "endChar": 25
+      },
+      "revId": "7d464dfb89eaa7c5ef5a065d2cd679839302b8ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76b1846_1074ffe6",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T08:46:30Z",
+      "side": 1,
+      "message": "80",
+      "range": {
+        "startLine": 134,
+        "startChar": 73,
+        "endLine": 134,
+        "endChar": 77
+      },
+      "revId": "7d464dfb89eaa7c5ef5a065d2cd679839302b8ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93b3339_b87aeb0b",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T08:46:30Z",
+      "side": 1,
+      "message": "80",
+      "range": {
+        "startLine": 147,
+        "startChar": 64,
+        "endLine": 147,
+        "endChar": 81
+      },
+      "revId": "7d464dfb89eaa7c5ef5a065d2cd679839302b8ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
