@@ -16,6 +16,23 @@
       "message": "Hello @Georgios and @Torstein, this fix is being reviewed on the mainline as this affects all TF-M releases. I am in parallel cherry-picking this on the feature branch as this will fix the ECDH issue observed recently. It\u0027s worth noting that the capability enabled through this define here, depends on the hardware, hence CC-310 might require it not to be defined (I don\u0027t know as I don\u0027t have docs available for that platform, so it\u0027s FYI to verify on your platforms).",
       "revId": "c90dcfbe06f430898d09080cab8efc1df7b6574a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61244bbc_7e979ccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-09-23T13:13:56Z",
+      "side": 1,
+      "message": "Approved directly as this is a cherry-pick from master.",
+      "revId": "c90dcfbe06f430898d09080cab8efc1df7b6574a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
