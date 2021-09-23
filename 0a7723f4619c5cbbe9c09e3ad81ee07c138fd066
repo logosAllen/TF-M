@@ -16,6 +16,24 @@
       "message": "Do you know which platform is referencing this symbol? I want to see the test result.",
       "revId": "0a7723f4619c5cbbe9c09e3ad81ee07c138fd066",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17cd2fae_e25a0302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-09-23T13:55:39Z",
+      "side": 1,
+      "message": "stm/stm32l562e_dk on CI uses this linker file, but no problem was observed without the fix because MSP stack limit is set to ARM_LIB_STACK Base, and ER_INITIAL_PSP  is placed in memory above the ARM_LIB_STACK. So an error is detected if ER_INITIAL_PSP is placed below ARM_LIB_STACK. When GNUARM init initial sp ,if  msplim has been set in start-up before calling GNUARM init, an exception is trigger. (an error was detected on stm/b_u585i_iot02a, because PSP is below MSP)\n\nOn CI following target cypress/psoc64, arm/musca_b1, arm/musca_s1,arm/msp2/an521,arm/msp2/an519  also use modified linker files. The stack memory placement is similar as stm32l562e_dk. Some of these targets do not rely on GNUARM init, and do not set mpslim before calling GNUARM init.",
+      "parentUuid": "313bb1e0_b5026849",
+      "revId": "0a7723f4619c5cbbe9c09e3ad81ee07c138fd066",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
