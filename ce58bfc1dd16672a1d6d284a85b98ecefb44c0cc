@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "160f0f7a_a9d47d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-09-23T09:10:22Z",
+      "side": 1,
+      "message": "I would like to ask that instead of denoting breaking change emails as [Request platform support] that we use stronger language, such as [Require platform support].\n\nOr [Breaking platform change].\n\nIt is not a request if it breaks.",
+      "parentUuid": "091a5372_170ebef0",
+      "revId": "ce58bfc1dd16672a1d6d284a85b98ecefb44c0cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbd17977_56c2c357",
         "filename": "platform/ext/target/arm/mps2/an521/native_drivers/mpu_armv8m_drv.c",
         "patchSetId": 20
