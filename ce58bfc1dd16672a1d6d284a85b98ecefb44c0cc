@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65a41e05_2d8eb84a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-09-23T09:23:43Z",
+      "side": 1,
+      "message": "I don\u0027t really have anything to say.\n\nIf this is following TF-M procedure then it is what it is.\n\nI was not aware of the existence of \"default platforms\".\n\nI saw the e-mail about platform support, but thought it was a request. Not a requirement.",
+      "parentUuid": "1595718e_caccc525",
+      "revId": "ce58bfc1dd16672a1d6d284a85b98ecefb44c0cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbd17977_56c2c357",
         "filename": "platform/ext/target/arm/mps2/an521/native_drivers/mpu_armv8m_drv.c",
         "patchSetId": 20
