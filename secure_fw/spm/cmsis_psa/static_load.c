@@ -66,14 +66,10 @@ static struct service_t *tfm_allocate_service_assuredly(uint32_t service_count)
     return p_serv_allocated;
 }
 
-struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
+struct partition_t *load_a_partition_assuredly()
 {
     struct partition_load_info_t *p_ptldinf;
     struct partition_t           *partition;
-
-    if (!head) {
-        tfm_core_panic();
-    }
 
     if ((UINTPTR_MAX - ldinf_sa < sizeof(struct partition_load_info_t)) ||
         (ldinf_sa + sizeof(struct partition_load_info_t) >= ldinf_ea)) {
@@ -98,10 +94,6 @@ struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
         tfm_core_panic();
     }
 
-    if (!(p_ptldinf->flags & PARTITION_MODEL_IPC)) {
-        tfm_core_panic();
-    }
-
     if (p_ptldinf->pid < 0) {
         /* 0 is the internal NS Agent, besides the normal positive PIDs */
         tfm_core_panic();
@@ -111,8 +103,6 @@ struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
     partition->p_ldinf = p_ptldinf;
 
     ldinf_sa += LOAD_INFSZ_BYTES(p_ptldinf);
-
-    UNI_LIST_INSERT_AFTER(head, partition);
 
     return partition;
 }

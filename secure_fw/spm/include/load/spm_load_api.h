@@ -60,7 +60,7 @@ struct service_head_t {
  * return a valid pointer if succeed. Other errors simply panic the system and
  * never return.
  */
-struct partition_t *load_a_partition_assuredly(struct partition_head_t *head);
+struct partition_t *load_a_partition_assuredly();
 
 /*
  * Load numbers of service objects to linked list based on given partition.

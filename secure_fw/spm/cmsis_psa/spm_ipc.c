@@ -37,7 +37,8 @@
 #include "load/spm_load_api.h"
 
 /* Partition and service runtime data list head/runtime data table */
-static struct partition_head_t partitions_listhead;
+static struct partition_head_t ipc_partitions_listhead;
+static struct partition_head_t sfn_partitions_listhead;
 static struct service_head_t services_listhead;
 struct service_t *stateless_services_ref_tbl[STATIC_HANDLE_NUM_LIMIT];
 
@@ -298,7 +299,13 @@ struct partition_t *tfm_spm_get_partition_by_id(int32_t partition_id)
 {
     struct partition_t *p_part;
 
-    UNI_LIST_FOR_EACH(p_part, &partitions_listhead) {
+    UNI_LIST_FOR_EACH(p_part, &ipc_partitions_listhead) {
+        if (p_part->p_ldinf->pid == partition_id) {
+            return p_part;
+        }
+    }
+
+    UNI_LIST_FOR_EACH(p_part, &sfn_partitions_listhead) {
         if (p_part->p_ldinf->pid == partition_id) {
             return p_part;
         }
@@ -603,11 +610,12 @@ uint32_t tfm_spm_init(void)
                   sizeof(struct tfm_conn_handle_t),
                   TFM_CONN_HANDLE_MAX_NUM);
 
-    UNI_LISI_INIT_HEAD(&partitions_listhead);
+    UNI_LISI_INIT_HEAD(&ipc_partitions_listhead);
+    UNI_LISI_INIT_HEAD(&sfn_partitions_listhead);
     UNI_LISI_INIT_HEAD(&services_listhead);
 
     while (1) {
-        partition = load_a_partition_assuredly(&partitions_listhead);
+        partition = load_a_partition_assuredly();
         if (partition == NO_MORE_PARTITION) {
             break;
         }
@@ -641,21 +649,27 @@ uint32_t tfm_spm_init(void)
         partition->p_boundaries = p_boundaries;
         partition->signals_allowed |= PSA_DOORBELL;
 
-        THRD_SYNC_INIT(&partition->waitobj);
         BI_LIST_INIT_NODE(&partition->msg_list);
 
-        THRD_INIT(&partition->thrd, &partition->ctx_ctrl,
-                  TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_ldinf->flags)));
+        if (p_ldinf->flags & PARTITION_MODEL_IPC) {
+            UNI_LIST_INSERT_AFTER(&ipc_partitions_listhead, partition);
+            THRD_SYNC_INIT(&partition->waitobj);
 
-        p_param = NULL;
-        if (p_ldinf->pid == TFM_SP_NON_SECURE_ID) {
-            p_param = (void *)tfm_spm_hal_get_ns_entry_point();
+            THRD_INIT(&partition->thrd, &partition->ctx_ctrl,
+                        TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_ldinf->flags)));
+
+            p_param = NULL;
+            if (p_ldinf->pid == TFM_SP_NON_SECURE_ID) {
+                p_param = (void *)tfm_spm_hal_get_ns_entry_point();
+            }
+
+            thrd_start(&partition->thrd,
+                       POSITION_TO_ENTRY(p_ldinf->entry, thrd_fn_t), p_param,
+                       LOAD_ALLOCED_STACK_ADDR(p_ldinf),
+                       LOAD_ALLOCED_STACK_ADDR(p_ldinf) + p_ldinf->stack_size);
+        } else {
+            UNI_LIST_INSERT_AFTER(&sfn_partitions_listhead, partition);
         }
-
-        thrd_start(&partition->thrd,
-                   POSITION_TO_ENTRY(p_ldinf->entry, thrd_fn_t), p_param,
-                   LOAD_ALLOCED_STACK_ADDR(p_ldinf),
-                   LOAD_ALLOCED_STACK_ADDR(p_ldinf) + p_ldinf->stack_size);
     }
 
     return thrd_start_scheduler(&p_curth);

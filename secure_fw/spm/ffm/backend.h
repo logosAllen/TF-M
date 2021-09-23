@@ -16,11 +16,13 @@
 #define BACKEND_DEFAULT             BACKEND_IPC
 #define BACKEND_NUM                 (BACKEND_IPC + 1)
 
+typedef void (*partition_runtime_init_fn_t)(struct partition_t *p_part);
 typedef psa_status_t (*messaging_fn_t)(struct service_t *p_serv,
                                        struct tfm_msg_body_t *p_msg);
 
 struct backend_inst_t {
-    messaging_fn_t          messaging;       /* Message processing  */
+    partition_runtime_init_fn_t pt_runtime_init;    /* Partition runtime init */
+    messaging_fn_t              messaging;          /* Messagen processing    */
 };
 
 #endif /* __BACKEND_H__ */
