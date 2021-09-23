@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d21427_e5526003",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-09-23T10:02:24Z",
+      "side": 1,
+      "message": "If a token containing right idx \u0026 gid and wrong tid, which has not been acquired, it is also likely to cause ref_cnt - -. Is it supposed to return false in this case?",
+      "revId": "cd4dd0a9381ec341b516d42f055832fa3d93540b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fedd18c_63a9dc6d",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-09-23T10:02:24Z",
+      "side": 1,
+      "message": "Does it need to check whether the token is actually acquired? \nFor example, if a token 0x00000001 has been acquired and not released, then 0x000000FF could also be successfully loaded even if this token has not been acquired.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 31
+      },
+      "revId": "cd4dd0a9381ec341b516d42f055832fa3d93540b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
