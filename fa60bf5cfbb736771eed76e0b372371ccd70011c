@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c676e32_d2a09d35",
+        "filename": "platform/ext/target/arm/diphda/tfm_interrupts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T08:57:54Z",
+      "side": 1,
+      "message": "In the document you are mentioning void * void *\nSuggest the prototype to be:\nvoid *p_pt, struct irq_load_info_t *p_ildi",
+      "range": {
+        "startLine": 23,
+        "startChar": 43,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "fa60bf5cfbb736771eed76e0b372371ccd70011c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad1c0f2_4538e199",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T08:57:54Z",
+      "side": 1,
+      "message": "This API is going to depricated. The privileged/unprivgled thing is going to be decided by platform. Suggest to add one more runtime member in interrupt runtime data pointing to correct depriviling API and just perform a callback here.",
+      "range": {
+        "startLine": 818,
+        "startChar": 12,
+        "endLine": 818,
+        "endChar": 49
+      },
+      "revId": "fa60bf5cfbb736771eed76e0b372371ccd70011c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e61995d_f0655aed",
+        "filename": "secure_fw/spm/include/load/interrupt_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-23T08:57:54Z",
+      "side": 1,
+      "message": "Why this is needed?",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "fa60bf5cfbb736771eed76e0b372371ccd70011c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
