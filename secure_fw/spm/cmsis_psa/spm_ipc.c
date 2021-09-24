@@ -14,6 +14,7 @@
 #include "psa/service.h"
 #include "thread.h"
 #include "internal_errors.h"
+#include "spm_thread.h"
 #include "tfm_spm_hal.h"
 #include "tfm_api.h"
 #include "tfm_secure_api.h"
@@ -316,7 +317,7 @@ struct partition_t *tfm_spm_get_partition_by_id(int32_t partition_id)
 
 struct partition_t *tfm_spm_get_running_partition(void)
 {
-    return GET_THRD_OWNER(p_curth);
+    return GET_CTX_OWNER(p_curth->p_context_ctrl);
 }
 
 int32_t tfm_spm_check_client_version(struct service_t *service,
@@ -671,6 +672,8 @@ uint32_t tfm_spm_init(void)
             UNI_LIST_INSERT_AFTER(&sfn_partitions_listhead, partition);
         }
     }
+
+    spm_thread_init(&sfn_partitions_listhead);
 
     return thrd_start_scheduler(&p_curth);
 }
