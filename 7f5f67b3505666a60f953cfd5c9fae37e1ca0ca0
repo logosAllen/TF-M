@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28851ad8_e4bfd3bc",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecdh.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-24T09:22:15Z",
+      "side": 1,
+      "message": "Actually, I agree. Applied ;)",
+      "parentUuid": "146ab67e_1af80c07",
+      "revId": "7f5f67b3505666a60f953cfd5c9fae37e1ca0ca0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "385c4243_1b9e20d7",
@@ -70,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7ac2f9_9e8e85ca",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-24T09:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "385c4243_1b9e20d7",
+      "revId": "7f5f67b3505666a60f953cfd5c9fae37e1ca0ca0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c94eb6a_44c5a163",
@@ -83,6 +119,24 @@
       "writtenOn": "2021-09-16T09:05:35Z",
       "side": 1,
       "message": "Maybe it\u0027s better to set the *output_lenght to 0 before we return in all the error cases.",
+      "revId": "7f5f67b3505666a60f953cfd5c9fae37e1ca0ca0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ada2538_72db1e8e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_raw_key_agreement.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-24T09:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c94eb6a_44c5a163",
       "revId": "7f5f67b3505666a60f953cfd5c9fae37e1ca0ca0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
