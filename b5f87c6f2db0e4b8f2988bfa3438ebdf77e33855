@@ -105,6 +105,24 @@
       "parentUuid": "46584ab8_766c43ba",
       "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f404c6_0450a71b",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-24T06:01:44Z",
+      "side": 1,
+      "message": "It is reasonable to me to skip STDIO init if output is not required.\nBesides, the UART is usually not configured as secured if SECURE_UART1 is OFF on platforms. It will become a issue if this UART is always kept as ON: secure logs can be dumped to non-secure world and non-secure may fake secure logs.",
+      "parentUuid": "46584ab8_766c43ba",
+      "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
