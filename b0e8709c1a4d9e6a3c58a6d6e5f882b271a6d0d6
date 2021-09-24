@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54c8349_0009a4c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-24T02:42:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0995f14f_1ad0b5cc",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ec3313c_6599eaa6",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-23T02:33:57Z",
       "side": 1,
       "message": "Create the first backend instance - IPC, and move the messaging functionalities into it as the first member. Backend is the ending operations of an API, perform partition runtime model specific operations. The known backends are IPC and SFN.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "facb2a82_18b3a992",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-24T02:42:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ec3313c_6599eaa6",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -93,6 +141,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb1a3a2_5f110832",
+        "filename": "secure_fw/spm/ffm/backend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-24T02:42:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fdf82fee_8129c2c7",
+      "range": {
+        "startLine": 23,
+        "startChar": 28,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7325bc_a5c17099",
+        "filename": "secure_fw/spm/ffm/backend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-24T02:42:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0f4b88c_c739c0c6",
+      "range": {
+        "startLine": 23,
+        "startChar": 51,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4536f275_97ee8c11",
@@ -106,6 +202,24 @@
       "writtenOn": "2021-09-23T02:33:57Z",
       "side": 1,
       "message": "We got one empty line here?",
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17caed04_15f5c134",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-24T02:42:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4536f275_97ee8c11",
       "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -133,6 +247,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a27fd5_c56cecd5",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-24T02:42:25Z",
+      "side": 1,
+      "message": "ipc_instance?\n\"ipc\" can not reflect what the variable means.",
+      "parentUuid": "d93dcdfb_32584836",
+      "range": {
+        "startLine": 59,
+        "startChar": 28,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17928dd6_e234dcf0",
@@ -146,6 +284,30 @@
       "writtenOn": "2021-09-23T02:33:57Z",
       "side": 1,
       "message": "This one is not used, remove it at current.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "b0e8709c1a4d9e6a3c58a6d6e5f882b271a6d0d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476d42d9_af10a7db",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-24T02:42:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17928dd6_e234dcf0",
       "range": {
         "startLine": 45,
         "startChar": 8,
