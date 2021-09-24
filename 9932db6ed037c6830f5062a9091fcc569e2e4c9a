@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8937db43_3d8ed7f9",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-09-24T13:11:03Z",
+      "side": 1,
+      "message": "You use this pattern a few times. Would suggest moving it to a round_down macro or inline function.",
+      "range": {
+        "startLine": 175,
+        "startChar": 12,
+        "endLine": 175,
+        "endChar": 64
+      },
+      "revId": "9932db6ed037c6830f5062a9091fcc569e2e4c9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
