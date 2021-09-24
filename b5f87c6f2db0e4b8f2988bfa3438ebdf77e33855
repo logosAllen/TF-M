@@ -87,6 +87,24 @@
       "parentUuid": "0cc41223_598e4541",
       "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fbc544_e94b50f8",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-24T05:58:05Z",
+      "side": 1,
+      "message": "Hi guys,\nPlease be noted that this function is \"WEAK\" and platforms are encouraged to have their own implementations.\nAnd, I\u0027m forcing this with https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11516.",
+      "parentUuid": "46584ab8_766c43ba",
+      "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
