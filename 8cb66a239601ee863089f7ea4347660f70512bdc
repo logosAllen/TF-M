@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a8c241_1fc28ac7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-24T11:21:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1cb2775c_1bcec67b",
+      "revId": "8cb66a239601ee863089f7ea4347660f70512bdc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6e97a39_80572e9b",
@@ -83,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12b78b6d_fcb70986",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-24T11:21:13Z",
+      "side": 1,
+      "message": "I think it\u0027s not needed in single thread mode as the current implementation. (we don\u0027t use TZ API by default)",
+      "parentUuid": "00c37bfc_0f03b940",
+      "range": {
+        "startLine": 17,
+        "startChar": 74,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "8cb66a239601ee863089f7ea4347660f70512bdc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f23bb44_7b28c5dd",
         "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
         "patchSetId": 1
@@ -94,6 +136,30 @@
       "writtenOn": "2021-09-23T09:03:18Z",
       "side": 1,
       "message": "`gid` to distinguish it?",
+      "range": {
+        "startLine": 83,
+        "startChar": 68,
+        "endLine": 83,
+        "endChar": 72
+      },
+      "revId": "8cb66a239601ee863089f7ea4347660f70512bdc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055f86e4_e6f668eb",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-24T11:21:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f23bb44_7b28c5dd",
       "range": {
         "startLine": 83,
         "startChar": 68,
@@ -129,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05ff3276_f2782b25",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-24T11:21:13Z",
+      "side": 1,
+      "message": "The example is given in the description of `ns_client_load_ctx`. I can add a hint on that.",
+      "parentUuid": "aae75132_4b79800d",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 7
+      },
+      "revId": "8cb66a239601ee863089f7ea4347660f70512bdc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f5661cb_8313cd25",
         "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
         "patchSetId": 1
@@ -140,6 +230,24 @@
       "writtenOn": "2021-09-23T09:39:48Z",
       "side": 1,
       "message": "Add some example, like FreeRTOS Kernel?",
+      "revId": "8cb66a239601ee863089f7ea4347660f70512bdc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3892e21_a54e285b",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-24T11:21:13Z",
+      "side": 1,
+      "message": "Actually, I ever thought adding the reference to the RTX reference design but as it\u0027s not merged, so I think we can add it by another patch.\nFor FreeRTOS, the same reason.",
+      "parentUuid": "6f5661cb_8313cd25",
       "revId": "8cb66a239601ee863089f7ea4347660f70512bdc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
