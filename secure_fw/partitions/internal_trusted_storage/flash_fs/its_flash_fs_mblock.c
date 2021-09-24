@@ -1008,6 +1008,10 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
                                   i + its_init_dblock_start(fs_ctx));
     }
 
+    /* Erase the initial scratch data block. */
+    err |= fs_ctx->ops->erase(fs_ctx->cfg,
+                              its_init_scratch_dblock(fs_ctx));
+
     /* If an error is detected while erasing the flash, then return a
      * system error to abort core wipe process.
      */
