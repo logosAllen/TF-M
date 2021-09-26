@@ -22,6 +22,30 @@
       },
       "revId": "0e5e5458a5a27b6708c2666d6f73f39412d64c8a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb57c1f1_ff817aa2",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-26T07:25:29Z",
+      "side": 1,
+      "message": "Yes, this is the very initial status, but next, the new metadata is written into the scratch block which is ITS_METADATA_BLOCK1. After all the metadata block is flushed, the active metadata block is swapped, see https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11655/1/secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c#1051",
+      "parentUuid": "ec00aac0_56081da9",
+      "range": {
+        "startLine": 982,
+        "startChar": 56,
+        "endLine": 983,
+        "endChar": 38
+      },
+      "revId": "0e5e5458a5a27b6708c2666d6f73f39412d64c8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
