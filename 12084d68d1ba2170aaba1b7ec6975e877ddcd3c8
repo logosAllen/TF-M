@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "917df75f_0eb01368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T13:10:49Z",
+      "side": 1,
+      "message": "I didn\u0027t go throw all the details.\nThe structures become more complex and functions seem to be more. But neither adds enough comments. It can become another difficulties in later maintenance.",
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8306da3_4f76c4af",
@@ -53,6 +70,75 @@
         "startChar": 74,
         "endLine": 35,
         "endChar": 81
+      },
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7ead96_8de44f76",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T13:10:49Z",
+      "side": 1,
+      "message": "I\u0027d prefer the original indentation.",
+      "range": {
+        "startLine": 682,
+        "startChar": 18,
+        "endLine": 682,
+        "endChar": 24
+      },
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bab3d3a_93d13512",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T13:10:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether the new name is better.\n\"Context control\" is quiet confusing to me.",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442b9800_748cccfb",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T13:10:49Z",
+      "side": 1,
+      "message": "It is quite unclear to me.\nHow to represent 3 registers in 32-bit?",
+      "range": {
+        "startLine": 384,
+        "startChar": 8,
+        "endLine": 384,
+        "endChar": 48
       },
       "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
