@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5faee81_ed835264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-26T08:42:05Z",
+      "side": 1,
+      "message": "Do not merge it until manually tested on LPC55s69 platform which is the only platform supporting NAND flash.",
+      "revId": "dae49d8efc416495f006f12908445f9fdac4efaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
