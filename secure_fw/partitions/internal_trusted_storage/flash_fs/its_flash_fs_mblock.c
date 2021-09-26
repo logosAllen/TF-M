@@ -986,7 +986,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
     block_meta.data_start =
         its_mblock_file_meta_offset(fs_ctx, fs_ctx->cfg->max_num_files);
     block_meta.free_size = fs_ctx->cfg->block_size - block_meta.data_start;
-    block_meta.phy_id = ITS_METADATA_BLOCK0;
+    block_meta.phy_id = ITS_METADATA_BLOCK1;
     err = its_mblock_update_scratch_block_meta(fs_ctx, ITS_LOGICAL_DBLOCK0,
                                                &block_meta);
     if (err != PSA_SUCCESS) {
