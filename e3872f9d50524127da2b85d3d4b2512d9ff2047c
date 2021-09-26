@@ -22,6 +22,30 @@
       },
       "revId": "e3872f9d50524127da2b85d3d4b2512d9ff2047c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44689c91_5ed81851",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-26T07:22:34Z",
+      "side": 1,
+      "message": "Using \u0027|\u0027 is a summary of all the errors. err\u003dpsa_success only when there is no error at all in each operation in the erase step.",
+      "parentUuid": "44c76634_5a3f288a",
+      "range": {
+        "startLine": 1012,
+        "startChar": 8,
+        "endLine": 1012,
+        "endChar": 10
+      },
+      "revId": "e3872f9d50524127da2b85d3d4b2512d9ff2047c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
