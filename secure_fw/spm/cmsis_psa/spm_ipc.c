@@ -20,6 +20,7 @@
 #include "tfm_memory_utils.h"
 #include "tfm_hal_defs.h"
 #include "tfm_hal_isolation.h"
+#include "tfm_hal_platform.h"
 #include "spm_ipc.h"
 #include "tfm_peripherals_def.h"
 #include "tfm_core_utils.h"
@@ -703,7 +704,7 @@ uint32_t tfm_spm_init(void)
 
         if (p_ldinf->pid == TFM_SP_NON_SECURE_ID) {
             p_ns_entry_thread = pth;
-            pth->param = (void *)tfm_spm_hal_get_ns_entry_point();
+            pth->param = (void *)tfm_hal_get_ns_entry_point();
         }
 
         /* Kick off */
