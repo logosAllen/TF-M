@@ -16,6 +16,276 @@
       "message": "Block merge.",
       "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed1924a_e989f5d0",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "Multiple",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40409199_04f1802b",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "The \" can be replaced by ``. ``load_context()``",
+      "range": {
+        "startLine": 74,
+        "startChar": 58,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cac8251_e2c74077",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "non-secure Handler mode",
+      "range": {
+        "startLine": 76,
+        "startChar": 69,
+        "endLine": 77,
+        "endChar": 4
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3543a078_966a2ec8",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "nit: the parameters are actually group_id and thread_id.",
+      "range": {
+        "startLine": 83,
+        "startChar": 68,
+        "endLine": 83,
+        "endChar": 79
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0283057_17ed3aae",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "nit: ns_client_acquire_ctx()",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7213bf2_875cef9f",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "release",
+      "range": {
+        "startLine": 95,
+        "startChar": 36,
+        "endLine": 95,
+        "endChar": 45
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9824b1_ddb64ccd",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "The level of heading shall use \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022b3b91_dd075f17",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "I\u0027m wondering if this config can be renamed to specify more details about TF-M functionalities.\nThis is a TF-M SPE side config. It would be better to indicate TF-M corresponding configuration to support NSID.\n\"TFM_NS_MANAGE_NSID\" just mean NS side shall manage NSID. It sounds like a NS side flag.\n\nCan I suggest to change it as \"TFM_NSCE_ENABLED\"? It can explicitly show that TF-M enables Non-secure Client ID Extension feature. Whether NS side supports the NSID doesn\u0027t NS side build configuration.",
+      "range": {
+        "startLine": 127,
+        "startChar": 44,
+        "endLine": 127,
+        "endChar": 62
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f011dc66_babd8e33",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "Perhaps this important information can be put into a dedicate note.",
+      "range": {
+        "startLine": 138,
+        "startChar": 49,
+        "endLine": 139,
+        "endChar": 20
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a0570e_6e93ade5",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "\"current\" task.\n\nThe current task may not be \"running\".",
+      "range": {
+        "startLine": 156,
+        "startChar": 47,
+        "endLine": 156,
+        "endChar": 54
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d367c614_5fd7e6b1",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "\"being switched out\"?",
+      "range": {
+        "startLine": 157,
+        "startChar": 9,
+        "endLine": 157,
+        "endChar": 34
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "974cbc74_d3c21f5d",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:37:17Z",
+      "side": 1,
+      "message": "It can be worth adding a dedicated section for this details.\nIt may be also necessary to put an example for converting TZ API to this NCSE API.",
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
