@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109df777_3788fb40",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-26T08:55:45Z",
+      "side": 1,
+      "message": "missing a \":\" like in line #568?",
+      "range": {
+        "startLine": 578,
+        "startChar": 24,
+        "endLine": 578,
+        "endChar": 25
+      },
+      "revId": "3a17a25343ce5fe21e9995ab215066b2a8e709d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9333b57b_10823a27",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-26T08:55:45Z",
+      "side": 1,
+      "message": "controlling.",
+      "range": {
+        "startLine": 507,
+        "startChar": 9,
+        "endLine": 507,
+        "endChar": 17
+      },
+      "revId": "3a17a25343ce5fe21e9995ab215066b2a8e709d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ccb1eb5_a6577c38",
+        "filename": "platform/ext/common/tfm_hal_nvic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-09-26T08:55:45Z",
+      "side": 1,
+      "message": "Platforms that use NVIC as the interrupt controller can use it(these implementation?) directly",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "3a17a25343ce5fe21e9995ab215066b2a8e709d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
