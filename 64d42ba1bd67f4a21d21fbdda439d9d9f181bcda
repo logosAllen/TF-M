@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2ab14ea_aa4e572c",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-26T06:47:56Z",
+      "side": 1,
+      "message": "OK, seems it\u0027s used to decide the number of mb slots at the NS side (static allocation).\nOriginally, the NS ctx magr is designed to make the number of ctx slots agnostic to the NS side - when it\u0027s out-of-resource, an NS thread can get the resource after another NS thread released the ctx. But, be aware of the supported NS ctx might be useful to the NS side. If so, another thing is by which approach (header file, API call like return value of ctx init function, document, ...).\nCurrently, the supported thread number can\u0027t be another value than \"1\". Suggest leaving the decision to when we support multiple contexts.",
+      "parentUuid": "c5cc022b_5f353a3c",
+      "revId": "64d42ba1bd67f4a21d21fbdda439d9d9f181bcda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a65d4e8a_ba7bc026",
         "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
         "patchSetId": 3
