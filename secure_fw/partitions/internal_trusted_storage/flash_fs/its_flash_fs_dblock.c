@@ -82,6 +82,18 @@ psa_status_t its_flash_fs_dblock_compact_block(
         }
     }
 
+    /* Commit data block modifications to flash, unless the data is in logical
+     * data block 0, in which case it will be flushed at the end of the metadata
+     * block update.
+     */
+    if (lblock != ITS_LOGICAL_DBLOCK0) {
+        err = fs_ctx->ops->flush(fs_ctx->cfg);
+    }
+
+    if (err != PSA_SUCCESS) {
+        return err;
+    }
+
     /* Swap the scratch and current data blocks. Must swap even with nothing
      * to compact so that deleted file is left in scratch and erased as part
      * of finalization.
@@ -100,13 +112,6 @@ psa_status_t its_flash_fs_dblock_compact_block(
         return err;
     }
 
-    /* Commit data block modifications to flash, unless the data is in logical
-     * data block 0, in which case it will be flushed at the end of the metadata
-     * block update.
-     */
-    if (lblock != ITS_LOGICAL_DBLOCK0) {
-        err = fs_ctx->ops->flush(fs_ctx->cfg);
-    }
 
     return err;
 }
