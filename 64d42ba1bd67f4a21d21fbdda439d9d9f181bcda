@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "580cd83c_69c8daac",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T02:26:00Z",
+      "side": 1,
+      "message": "I implemented the similar export requirement in multi-core in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/interface/include/multi_core/tfm_mailbox_config.h.in#n16.\n\nNon-secure and secure side shall define the same number of mailbox slots. So I require secure side to export the definition of mailbox slots number and let non-secure to refer to.\n\nIt actually implies that non-secure SW shall make sure to include the right secure build.",
+      "parentUuid": "1b5f8e13_aa1b7c41",
+      "revId": "64d42ba1bd67f4a21d21fbdda439d9d9f181bcda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a65d4e8a_ba7bc026",
         "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.c",
         "patchSetId": 3
