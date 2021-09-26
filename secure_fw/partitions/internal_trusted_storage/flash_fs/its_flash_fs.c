@@ -464,17 +464,9 @@ static psa_status_t its_flash_fs_delete_idx(struct its_flash_fs_ctx_t *fs_ctx,
     del_file_data_idx = file_meta.data_idx;
     del_file_max_size = file_meta.max_size;
 
-    /* Remove file metadata */
-    file_meta = (struct its_file_meta_t){0};
-
-    /* Update file metadata in to the scratch block */
-    err = its_flash_fs_mblock_update_scratch_file_meta(fs_ctx, del_file_idx,
-                                                       &file_meta);
-    if (err != PSA_SUCCESS) {
-        return err;
-    }
-
-    /* Read all file metadata */
+    /* Read all file metadata and calculate the bytes that need to be moved in
+     * the data block.
+     */
     for (idx = 0; idx < fs_ctx->cfg->max_num_files; idx++) {
         if (idx == del_file_idx) {
             /* Skip deleted file */
@@ -503,13 +495,60 @@ static psa_status_t its_flash_fs_delete_idx(struct its_flash_fs_ctx_t *fs_ctx,
                     src_offset = file_meta.data_idx;
                 }
 
+                /* Increase number of bytes to move */
+                nbr_bytes_to_move += file_meta.max_size;
+            }
+        }
+    }
+
+    /* Compact data block. The compacted block data is flushed into scracth
+     * data block and the meta data of all the blocks are written(not yet
+     * flushed) into the scratch meta data block.
+     */
+    err = its_flash_fs_dblock_compact_block(fs_ctx, del_file_lblock,
+                                            del_file_max_size,
+                                            src_offset, del_file_data_idx,
+                                            nbr_bytes_to_move);
+    if (err != PSA_SUCCESS) {
+        return err;
+    }
+
+    /* Remove file metadata */
+    file_meta = (struct its_file_meta_t){0};
+
+    /* Update file metadata in to the scratch block */
+    err = its_flash_fs_mblock_update_scratch_file_meta(fs_ctx, del_file_idx,
+                                                       &file_meta);
+    if (err != PSA_SUCCESS) {
+        return err;
+    }
+
+    /* Read file metadata again and update the file_meta into scatch block. */
+    for (idx = 0; idx < fs_ctx->cfg->max_num_files; idx++) {
+        if (idx == del_file_idx) {
+            /* Skip deleted file */
+            continue;
+        }
+
+        /* Read file meta for the given file index */
+        err = its_flash_fs_mblock_read_file_meta(fs_ctx, idx, &file_meta);
+        if (err != PSA_SUCCESS) {
+            return err;
+        }
+
+        /* Check if the file is located in the same logical block and has a
+         * valid FID.
+         */
+        if ((file_meta.lblock == del_file_lblock) &&
+            (its_utils_validate_fid(file_meta.id) == PSA_SUCCESS)) {
+            /* If a file is located after the data to delete, this
+             * needs to be moved.
+             */
+            if (file_meta.data_idx > del_file_data_idx) {
                 /* Set the new file data index location in the
                  * data block.
                  */
                 file_meta.data_idx -= del_file_max_size;
-
-                /* Increase number of bytes to move */
-                nbr_bytes_to_move += file_meta.max_size;
             }
         }
         /* Update file metadata in to the scratch block */
@@ -518,15 +557,6 @@ static psa_status_t its_flash_fs_delete_idx(struct its_flash_fs_ctx_t *fs_ctx,
         if (err != PSA_SUCCESS) {
             return err;
         }
-    }
-
-    /* Compact data block */
-    err = its_flash_fs_dblock_compact_block(fs_ctx, del_file_lblock,
-                                            del_file_max_size,
-                                            src_offset, del_file_data_idx,
-                                            nbr_bytes_to_move);
-    if (err != PSA_SUCCESS) {
-        return err;
     }
 
     /* The file data in the logical block 0 is stored in same physical block
