@@ -20,6 +20,7 @@
 #include "tfm_hal_defs.h"
 #include "tfm_hal_interrupt.h"
 #include "tfm_hal_isolation.h"
+#include "tfm_hal_platform.h"
 #include "spm_ipc.h"
 #include "tfm_peripherals_def.h"
 #include "tfm_core_utils.h"
@@ -666,8 +667,15 @@ uint64_t do_schedule(void)
     struct partition_t *p_part_curr, *p_part_next;
     struct thread_t *pth_next = thrd_next();
 
+<<<<<<< HEAD
     p_part_curr = GET_THRD_OWNER(CURRENT_THREAD);
     p_part_next = GET_THRD_OWNER(pth_next);
+=======
+        if (p_ldinf->pid == TFM_SP_NON_SECURE_ID) {
+            p_ns_entry_thread = pth;
+            pth->param = (void *)tfm_hal_get_ns_entry_point();
+        }
+>>>>>>> HAL: Rename three legacy tfm_spm_hal_* APIs for IPC Model
 
     if (pth_next != NULL && p_part_curr != p_part_next) {
         /* Check if there is enough room on stack to save more context */
