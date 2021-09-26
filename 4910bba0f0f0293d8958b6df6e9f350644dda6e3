@@ -16,6 +16,29 @@
       "message": "Imoo, it is not a good idea to mix NSPM and NSCE modules. Those are entirely independent functionalities.\n\nIt doesn\u0027t make sense to mix them also because:\n- NSPM is always required. But NSCE doesn\u0027t.\n- NSPM stays in NS agent partition, which is in ARoT. But NSCE belongs to Handler mode. This patch mixes two different RoTs into a single file. It may bring troubles.\n- Library model and IPC model requires different NSPM. They were specially separated in SPM optimization. But this patch mixes them again.",
       "revId": "4910bba0f0f0293d8958b6df6e9f350644dda6e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25584ff_55b0f4d0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-26T12:57:37Z",
+      "side": 1,
+      "message": "NSCE is irrelevant to NSPM. It doesn\u0027t make sense to bind NSCE to NS agent partition.",
+      "range": {
+        "startLine": 711,
+        "startChar": 12,
+        "endLine": 711,
+        "endChar": 29
+      },
+      "revId": "4910bba0f0f0293d8958b6df6e9f350644dda6e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
