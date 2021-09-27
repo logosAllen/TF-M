@@ -16,6 +16,24 @@
       "message": "Can tfm_hal_get_ns_VTOR() and the peer functions be put in platform common .c? Most of them look the same.",
       "revId": "2fa3751921f14dc0df7a3782c03e9247ac3ef776",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b75458_64b7cdc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-27T06:40:46Z",
+      "side": 1,
+      "message": "Well, Diphda has the exception.\nBesides, these APIs are not like some other APIs that base a common HW. For example the interrupt control APIs base on NVIC, a common NVIC version is provided.",
+      "parentUuid": "55958de3_9be025b7",
+      "revId": "2fa3751921f14dc0df7a3782c03e9247ac3ef776",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
