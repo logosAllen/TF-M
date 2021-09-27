@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "930b7306_0c288660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-09-27T09:16:26Z",
+      "side": 1,
+      "message": "Just one minor comment related to coding style in one function, otherwise LGTM.",
+      "revId": "1c4836b9ff30aa46de484bd3baca402b9a5aae1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d775f2ed_e01a16d2",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-09-27T09:16:26Z",
+      "side": 1,
+      "message": "Align cases to the switch() as per TF-M coding style.",
+      "range": {
+        "startLine": 778,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 29
+      },
+      "revId": "1c4836b9ff30aa46de484bd3baca402b9a5aae1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
