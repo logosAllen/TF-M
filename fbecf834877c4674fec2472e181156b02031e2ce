@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9815a4e_3de28cd9",
+        "filename": "platform/ext/target/arm/diphda/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-27T16:01:32Z",
+      "side": 1,
+      "message": "2 is the default option, but it can work with isolation level 1 as well. So I think I will remain the macro as it is.",
+      "parentUuid": "b65e1668_b8f10468",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 39
+      },
+      "revId": "fbecf834877c4674fec2472e181156b02031e2ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d9d87bb_530567dc",
         "filename": "platform/ext/target/arm/diphda/tfm_hal_isolation.c",
         "patchSetId": 1
@@ -61,6 +85,30 @@
       "writtenOn": "2021-09-26T09:58:01Z",
       "side": 1,
       "message": "Does diphda has its own linker scripts?\nIn the common ones, ARM_LIB_STACK has been changed to be used as MSP.\nAnd ER_INITIAL_PSP is used as PSP now:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11165",
+      "range": {
+        "startLine": 75,
+        "startChar": 43,
+        "endLine": 75,
+        "endChar": 56
+      },
+      "revId": "fbecf834877c4674fec2472e181156b02031e2ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655bb082_19aacc0f",
+        "filename": "platform/ext/target/arm/diphda/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-27T16:01:32Z",
+      "side": 1,
+      "message": "TF-M also uses the common linker file, I will rebase patches upto this commit and will do the changes. Thanks for pointing out.",
+      "parentUuid": "1d9d87bb_530567dc",
       "range": {
         "startLine": 75,
         "startChar": 43,
