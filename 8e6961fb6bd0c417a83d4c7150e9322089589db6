@@ -34,6 +34,24 @@
       "parentUuid": "6de272b1_cf9eb9dc",
       "revId": "8e6961fb6bd0c417a83d4c7150e9322089589db6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097c4905_6b07c6a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-27T08:31:49Z",
+      "side": 1,
+      "message": "Hey,\n\nYeah we\u0027ve spotted this, but as far as we can tell it\u0027s a problem in the master branch, not the changes here. There\u0027s an email on the mailing list about it, but the summary is that there were new functions added to the TF-M hal (related to isolation boundaries) in an unrelated commit, and those weren\u0027t implemented on a couple of platforms (if I remember correctly it was Nordic and NXP)",
+      "parentUuid": "6de272b1_cf9eb9dc",
+      "revId": "8e6961fb6bd0c417a83d4c7150e9322089589db6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
