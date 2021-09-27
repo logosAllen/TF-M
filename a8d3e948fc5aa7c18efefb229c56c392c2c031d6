@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1989b97e_c45fd641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000548
+      },
+      "writtenOn": "2021-09-27T06:38:23Z",
+      "side": 1,
+      "message": "if disabling secure uart1 on those platforms, then you must provide a default platform init to ensure that a default use of TF-M doesn\u0027t result in bus faults.",
+      "revId": "a8d3e948fc5aa7c18efefb229c56c392c2c031d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

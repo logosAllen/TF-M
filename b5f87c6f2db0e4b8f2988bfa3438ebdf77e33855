@@ -141,6 +141,24 @@
       "parentUuid": "57f404c6_0450a71b",
       "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e2245f_6ee3f344",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000548
+      },
+      "writtenOn": "2021-09-27T06:38:23Z",
+      "side": 1,
+      "message": "According to you statement in this downstream PR you write:\n\u003e This removes the stdio_init call when the SECURE_UART1\n\u003e is disabled in TF-M. This call will cause a bus fault\n\u003e when the SECURE_UART1 is disabled.\n\nhttps://github.com/nrfconnect/sdk-nrf/pull/5574/commits/79310654a9ee555d61efbbd87ab1c5622943cfc9\n\nso I assume that anyone trying to use TF-M with nRF9160 or nRF5340 will now experiences bus faults because this PR disables secure uart1 on those two platforms and does not provide a custom platform_init as substitute.\n\nSo each downstream project using TF-M, such as the Zephyr project will now have to implement a platform init.\n\nI believe this PR should still work for a clean checkout.\nThat is, either keep  secure uart1 to on, or provide a platform init file for those two platforms to ensure they are still working in a default setup.",
+      "parentUuid": "1623e030_a811b4dd",
+      "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
