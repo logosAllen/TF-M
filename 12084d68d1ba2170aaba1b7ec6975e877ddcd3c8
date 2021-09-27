@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65b56d9_8fa0b258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-27T02:16:02Z",
+      "side": 1,
+      "message": "I think 80% of the patch is abstraction and the rest are updates, will try to add more comments.",
+      "parentUuid": "917df75f_0eb01368",
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8306da3_4f76c4af",
@@ -75,6 +93,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d220b1_61e1fdb8",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-27T02:16:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8306da3_4f76c4af",
+      "range": {
+        "startLine": 35,
+        "startChar": 74,
+        "endLine": 35,
+        "endChar": 81
+      },
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e7ead96_8de44f76",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-09-26T13:10:49Z",
       "side": 1,
       "message": "I\u0027d prefer the original indentation.",
+      "range": {
+        "startLine": 682,
+        "startChar": 18,
+        "endLine": 682,
+        "endChar": 24
+      },
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee797b1d_d6817be2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-27T02:16:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e7ead96_8de44f76",
       "range": {
         "startLine": 682,
         "startChar": 18,
@@ -123,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65f6d8d0_5cf933d0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-27T02:16:02Z",
+      "side": 1,
+      "message": "Well, naming is always a headache.\nIf you check the comments for patch set 2 on the same place, I think this name is \"OK\".",
+      "parentUuid": "4bab3d3a_93d13512",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "442b9800_748cccfb",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 10
@@ -134,6 +224,30 @@
       "writtenOn": "2021-09-26T13:10:49Z",
       "side": 1,
       "message": "It is quite unclear to me.\nHow to represent 3 registers in 32-bit?",
+      "range": {
+        "startLine": 384,
+        "startChar": 8,
+        "endLine": 384,
+        "endChar": 48
+      },
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c694900_b769af80",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-27T02:16:02Z",
+      "side": 1,
+      "message": "Oops, should be a pointer to the struct.",
+      "parentUuid": "442b9800_748cccfb",
       "range": {
         "startLine": 384,
         "startChar": 8,
@@ -167,6 +281,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8821ae7_7b696953",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-27T02:16:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6dfba2bb_96a4723b",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 6
+      },
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79c2063f_f3595ba6",
@@ -180,6 +318,24 @@
       "writtenOn": "2021-09-26T08:39:02Z",
       "side": 1,
       "message": "May add some comments for them.",
+      "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8f7695_9d1f2ee3",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-27T02:16:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "79c2063f_f3595ba6",
       "revId": "12084d68d1ba2170aaba1b7ec6975e877ddcd3c8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
