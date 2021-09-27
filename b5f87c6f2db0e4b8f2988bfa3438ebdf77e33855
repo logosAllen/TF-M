@@ -177,6 +177,24 @@
       "parentUuid": "81e2245f_6ee3f344",
       "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245f9193_261cecdb",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-27T08:01:46Z",
+      "side": 1,
+      "message": "I can confirm that the default configuration is not changed.",
+      "parentUuid": "0eedf713_a58855f1",
+      "revId": "b5f87c6f2db0e4b8f2988bfa3438ebdf77e33855",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
