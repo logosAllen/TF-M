@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b142b1_eed85bcc",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-27T08:10:11Z",
+      "side": 1,
+      "message": "Unnecessary blank line",
+      "revId": "793c31fa1943a52d21442a2b49e1749d781d7ee7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4738d21_c2087c14",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-27T08:10:11Z",
+      "side": 1,
+      "message": "Why not putting it in spm/cmsis_psa?",
+      "revId": "793c31fa1943a52d21442a2b49e1749d781d7ee7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
