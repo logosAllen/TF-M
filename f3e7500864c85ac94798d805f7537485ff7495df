@@ -303,6 +303,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc0f066f_56508ab5",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-27T02:39:52Z",
+      "side": 1,
+      "message": "Can we use \"TFM_NSCE_ENABLED\" to select TF-M feature?\nWhen NSCE is enabled, NS can still decide whether it should assign NS Client ID or not. In other words, whether TF-M support NSCE and whether NS adopts NSCE can be separated.",
+      "parentUuid": "4c7cbaab_ccef9109",
+      "range": {
+        "startLine": 24,
+        "startChar": 74,
+        "endLine": 24,
+        "endChar": 84
+      },
+      "revId": "f3e7500864c85ac94798d805f7537485ff7495df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88a75bcf_1633dd29",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 3
