@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c59218_3882b4e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-27T02:04:15Z",
+      "side": 1,
+      "message": "After a second thought, I\u0027d suggest to fix \"err |\u003d\" operations.\nOR operations with psa_status_t error codes can generate an invalid/non-existing error code. It will become another more serious issue.\n\nEither the loop shall be terminate when error occurs and the error code is returned immediately.\nOr return a fixed error code instead of error value.",
+      "revId": "a941b43c129217e1591d7146c44c916cfe285e28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
