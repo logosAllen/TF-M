@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01753fee_dbdb5cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000548
+      },
+      "writtenOn": "2021-09-27T07:13:44Z",
+      "side": 1,
+      "message": "Seems the `condif.cmake` defaults this to `ON` for those platforms.\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/nordic_nrf/common/nrf9160/config.cmake#n9\n\nthus no concerns from me.",
+      "revId": "a8d3e948fc5aa7c18efefb229c56c392c2c031d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98830aaf_5332c93d",
