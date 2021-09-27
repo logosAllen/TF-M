@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de272b1_cf9eb9dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-09-27T08:28:32Z",
+      "side": 1,
+      "message": "Not building on BL5340 platform:\n\n```\ngit fetch https://review.trustedfirmware.org/TF-M/trusted-firmware-m refs/changes/89/10589/9 \u0026\u0026 git checkout -b change-10589 FETCH_HEAD\n\n/opt/gcc/10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: secure_fw/spm/libtfm_spm.a(spm_ipc.o): in function `tfm_spm_init\u0027:\n/tmp/trusted-firmware-m/secure_fw/spm/cmsis_psa/spm_ipc.c:680: undefined reference to `tfm_hal_bind_boundaries\u0027\n/opt/gcc/10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: secure_fw/spm/libtfm_spm.a(spm_ipc.o): in function `tfm_pendsv_do_schedule\u0027:\n/tmp/trusted-firmware-m/secure_fw/spm/cmsis_psa/spm_ipc.c:746: undefined reference to `tfm_hal_update_boundaries\u0027\n/opt/gcc/10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: secure_fw/spm/libtfm_spm.a(tfm_core_svcalls_ipc.o): in function `tfm_flih_prepare_depriv_flih\u0027:\n/tmp/trusted-firmware-m/secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c:155: undefined reference to `tfm_hal_update_boundaries\u0027\n/opt/gcc/10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: secure_fw/spm/libtfm_spm.a(tfm_core_svcalls_ipc.o): in function `tfm_flih_return_to_isr\u0027:\n/tmp/trusted-firmware-m/secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c:202: undefined reference to `tfm_hal_update_boundaries\u0027\n```",
+      "revId": "8e6961fb6bd0c417a83d4c7150e9322089589db6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
