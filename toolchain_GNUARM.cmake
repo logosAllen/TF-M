@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -51,6 +51,9 @@ macro(tfm_toolchain_reset_compiler_flags)
         $<$<BOOL:${TFM_CODE_COVERAGE}>:-g>
         $<$<NOT:$<BOOL:${TFM_SYSTEM_FP}>>:-msoft-float>
     )
+    if(TFM_SYSTEM_MVE)
+        set(COMPILER_MVE_FLAG -mfloat-abi=softfp -mfpu=${TFM_FP_ARCH})
+    endif()
 endmacro()
 
 macro(tfm_toolchain_reset_linker_flags)
@@ -75,6 +78,10 @@ macro(tfm_toolchain_set_processor_arch)
         if(NOT TFM_SYSTEM_DSP)
             string(APPEND CMAKE_SYSTEM_PROCESSOR "+nodsp")
         endif()
+    endif()
+    if (TFM_SYSTEM_MVE)
+        string(APPEND TFM_SYSTEM_ARCHITECTURE "+mve")
+        message(STATUS "TFM_SYSTEM_ARCHITECTURE = ${TFM_SYSTEM_ARCHITECTURE}")
     endif()
 endmacro()
 

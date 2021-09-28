@@ -72,6 +72,11 @@ target_compile_definitions(platform_s
         $<$<AND:$<BOOL:${TFM_PXN_ENABLE}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv8.1-m.main>>:TFM_PXN_ENABLE>
 )
 
+target_compile_options(platform_s
+    PUBLIC
+        ${COMPILER_MVE_FLAG}
+)
+
 #========================= Platform Non-Secure ================================#
 
 target_include_directories(platform_ns

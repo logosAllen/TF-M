@@ -100,6 +100,24 @@ static fih_int tfm_core_init(void)
 
     SPMLOG_INFMSG("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\r\n");
 
+#if defined (__ARMCC_VERSION)
+    SPMLOG_INFMSG("[ARMCLANG]");
+#elif defined (__GNUC__)
+    SPMLOG_INFMSG("[GNUARM]");
+#elif defined (__ICCARM__)
+    SPMLOG_INFMSG("[ICCARM]");
+#else
+    SPMLOG_INFMSG("Unkown Compiler")
+#endif  /* (__ARMCC_VERSION) */
+    SPMLOG_INFMSG("[Build Time] ");
+    SPMLOG_INFMSG(__DATE__);
+    SPMLOG_INFMSG(", ");
+    SPMLOG_INFMSG(__TIME__);
+    SPMLOG_INFMSG("\r\n");
+#ifdef TFM_SYSTEM_MVE
+    SPMLOG_INFMSG("\033[1;33mTF-M MVE enabled\033[0m\r\n");
+#endif
+
     SPMLOG_DBGMSGVAL("TF-M isolation level is: ", TFM_LVL);
 
     tfm_core_validate_boot_data();
