@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818cfd2a_4205a0dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-28T06:28:17Z",
+      "side": 1,
+      "message": "Might not work because the current \"common\" implementation involves an extern memory_regions (and the struct is defined by platforms).\nIf a platform does not use the common impl., it cannot build it anyway.\nSo common implementations does not have to be \"weak\".\nStill, I\u0027d prefer to keep them as platform specific.",
+      "parentUuid": "2db12a24_5d0f1c32",
+      "revId": "2fa3751921f14dc0df7a3782c03e9247ac3ef776",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4548b0cc_8ce9d618",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-09-27T06:54:14Z",
       "side": 1,
       "message": "space",
+      "revId": "2fa3751921f14dc0df7a3782c03e9247ac3ef776",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58baf346_dfbf22f2",
+        "filename": "platform/ext/target/cypress/psoc64/tfm_hal_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-09-28T06:28:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4548b0cc_8ce9d618",
       "revId": "2fa3751921f14dc0df7a3782c03e9247ac3ef776",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
