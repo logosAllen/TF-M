@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1431c002_31a14db3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-28T09:52:43Z",
+      "side": 1,
+      "message": "You create timer0 interrupt handler for multiple platforms. But if I understand correctly, only Musca-B1 and AN521 supports SLIH/FLIH tests. Is it necessary to add timer0 interrupt handler on other platforms. Is this handler really called on other platforms?",
+      "revId": "c240e1ca37a806fa1b245f850d010bc5b7bbe459",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
