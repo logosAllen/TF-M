@@ -46,6 +46,30 @@
       },
       "revId": "df2c4b21d92a223a536133fbe0372ca530e4983b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa36e6a2_fd30b2ab",
+        "filename": "platform/ext/target/nxp/common/plat_attest_hal.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-09-28T15:52:39Z",
+      "side": 1,
+      "message": "Hmm okay, but in that case at least do strnlen(buf, *size) to avoid walking off the end of buf until it bumps into a random 0.",
+      "parentUuid": "78c162dc_ee2f05a0",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "df2c4b21d92a223a536133fbe0372ca530e4983b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
