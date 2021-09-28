@@ -22,6 +22,30 @@
       },
       "revId": "df2c4b21d92a223a536133fbe0372ca530e4983b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c162dc_ee2f05a0",
+        "filename": "platform/ext/target/nxp/common/plat_attest_hal.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-28T15:42:45Z",
+      "side": 1,
+      "message": "Check the ternary operator - what this does (or at least I designed it to do) is to return either the length of the string if it\u0027s null terminated, or the amount of OTP that was read if there isn\u0027t a null terminator in the buffer. I did think that the strlen might set off some alarm bells, but I think this usecase is reasonable.\n\nThis is to preserve the previous behavior where since the verification service was a string literal, we did a `sizeof` on it to return the exact size, so this function returned with the exact string length.",
+      "parentUuid": "2c440b78_d027c0b3",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "df2c4b21d92a223a536133fbe0372ca530e4983b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
