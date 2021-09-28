@@ -52,6 +52,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9da348_cd313148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-28T10:38:19Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "0daf0343_39333c03",
+      "revId": "a4875958f4224ab737a327c2366c33dd54676d73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f927c6e8_18e0468b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-28T10:38:19Z",
+      "side": 1,
+      "message": "Yes, there is compiling error if build with\ncmake -S . -B cmake_build -DTFM_PLATFORM\u003dlairdconnectivity/bl5340_dvk_cpuapp",
+      "parentUuid": "e9b86fd6_f1682814",
+      "revId": "a4875958f4224ab737a327c2366c33dd54676d73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa78e6d8_eb68f52c",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-09-28T07:39:42Z",
       "side": 1,
       "message": "Why does this differ with the nordic one?",
+      "revId": "a4875958f4224ab737a327c2366c33dd54676d73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b328c1_6df0d39b",
+        "filename": "platform/ext/target/lairdconnectivity/common/bl5340/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-28T10:38:19Z",
+      "side": 1,
+      "message": "I do not know. I did not change this value. The original code is at line 85 of the original file https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11602/2/platform/ext/target/lairdconnectivity/common/bl5340/partition/region_defs.h#b85\n\nThe comment at line 92 should explain why.",
+      "parentUuid": "fa78e6d8_eb68f52c",
       "revId": "a4875958f4224ab737a327c2366c33dd54676d73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -100,6 +154,24 @@
       "side": 1,
       "message": "Good catch",
       "parentUuid": "f4c0993f_33c6dcf2",
+      "revId": "a4875958f4224ab737a327c2366c33dd54676d73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea599ce7_0b90fc36",
+        "filename": "platform/ext/target/lairdconnectivity/common/bl5340/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-28T10:38:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40628775_58ea2ab4",
       "revId": "a4875958f4224ab737a327c2366c33dd54676d73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
