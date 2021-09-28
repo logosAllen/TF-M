@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "750148ec_5e65a85c",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-28T03:31:08Z",
+      "side": 1,
+      "message": "My purpose was to suggest to use API name directly.",
+      "parentUuid": "523c8a9e_c90ccf8b",
+      "range": {
+        "startLine": 74,
+        "startChar": 58,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cac8251_e2c74077",
         "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
         "patchSetId": 2
@@ -384,6 +408,30 @@
       "side": 1,
       "message": "Good question.\nSome background - even if the NSCE is enabled for NS context management, the NSID could still be managed by SPM (all -1).\nSo, the initial thought was:\n* \"TFM_NS_MANAGE_NSID\" (or another name) to control if SPM or RTOS manages the NSID\n* A new build flag (e.g. \"TFM_NSCE_ENABLED\" as you suggested) to indicate if supports ns context management.\n* If \"TFM_NS_MANAGE_NSID\" is enabled, then \"TFM_NSCE_ENABLED\" must be enabled also.\n* If \"TFM_NSCE_ENABLED\" is enabled, \"TFM_NS_MANAGE_NSID\" can be enabled or disabled.\n* Considering the NSCE is only used for NSID management as lack of multiple context support, so  was decided to use \"TFM_NS_MANAGE_NSID\" only and omit \"TFM_NSCE_ENABLED\" to reduce the complexity.\n\nThe flag name \"TFM_NS_MANAGE_NSID\" was from my draft idea in the meeting. I think we can figure out another name to better reflect the meaning.",
       "parentUuid": "022b3b91_dd075f17",
+      "range": {
+        "startLine": 127,
+        "startChar": 44,
+        "endLine": 127,
+        "endChar": 62
+      },
+      "revId": "6ca25e9e08f0a4bc60adbc745935be1cfc2b8b0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d3c01a_74c63499",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-28T03:31:08Z",
+      "side": 1,
+      "message": "I\u0027d prefer a single unified control flag in TF-M SPE.\n\nAfter offline discussion with Sherry, I\u0027d suggest to refine the description of TFM_NS_MANAGE_NSID in config_default.cmake, instead of renaming it.\nThe current description is like: \"NS side manages NS Client ID\".\nI\u0027d suggest to specify it more as: \"If ON, TF-M NSCE supports NS side to manage NS Client ID\". It may be more clear about the behaviors of both TF-M and NS.\n\nRegarding NS side, NS can decide the control flag by itself. It can share the TFM_NS_MANAGE_NSID control or it can add another NS specific flag to implement more accurate control.",
+      "parentUuid": "e3143d83_b77c1f6f",
       "range": {
         "startLine": 127,
         "startChar": 44,
