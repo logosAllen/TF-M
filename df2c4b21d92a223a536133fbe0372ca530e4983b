@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c440b78_d027c0b3",
+        "filename": "platform/ext/target/nxp/common/plat_attest_hal.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-09-28T15:20:09Z",
+      "side": 1,
+      "message": "This isn\u0027t ideal from secure coding point of view, since a malformed output that\u0027s not null terminated leads to undefined behaviour. Can it be avoided if tfm_plat_otp_read() returns the size that it did actually copy into the buf?",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "df2c4b21d92a223a536133fbe0372ca530e4983b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
