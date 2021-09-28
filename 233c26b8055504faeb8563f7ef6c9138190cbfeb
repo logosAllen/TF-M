@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a53b78_0ef6122f",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-28T09:55:39Z",
+      "side": 1,
+      "message": "Sorry for nitpicking:\n\nPerhaps you can put the detailed description in FIH design document and put a simple reference here.\ntfm_hal_verify_static_boundaries() probably is not so popular and it may be changed with FIH changes.",
+      "revId": "233c26b8055504faeb8563f7ef6c9138190cbfeb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
