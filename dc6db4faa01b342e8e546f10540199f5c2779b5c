@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c220481_0092b860",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T09:29:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it is a good idea to refer to TF-M specific definitions in MCUboot code.\nEventually, or probably, BL2 may be decoupled from TF-M main repo. It will become a problem then.\n\nI\u0027d prefer a MCUboot specific API. Its implementation can share same code with TF-M\u0027s function.",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5195acd_f4da22cf",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 12
@@ -42,6 +65,126 @@
         "startChar": 0,
         "endLine": 114,
         "endChar": 0
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec02a9e_51a1c415",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T09:29:03Z",
+      "side": 1,
+      "message": "I\u0027m wondering the changes to current asset setting if this config is set to ON.\nWill it conflict some platform specific implementation?\nIf this change just \"write\" assets into flash in runtime instead of hard-coded, it looks good to me.\n\nBesides, what does \"DEFAULT\" mean here? I suppose provisioning can be platform specific implementation.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e786dc_39c2a1fb",
+        "filename": "docs/integration_guide/tfm_provisioning.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T09:29:03Z",
+      "side": 1,
+      "message": "Can I suggest to mention that \"TFM_SLC_ASSEMBLY_AND_TEST\" indicates Device Assembly and Test state defined in PSA Security Model",
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa38ef8_e816b468",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T09:29:03Z",
+      "side": 1,
+      "message": "unnecessary blank line.",
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed35fc73_8dcce0cc",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T09:29:03Z",
+      "side": 1,
+      "message": "Which log system supports this LOG?\nSPMLOG_INFMSGVAL is used for SPM and LOG_INFFMT is used for SP.\n\nBesides, will WARNING be more suitable here?",
+      "range": {
+        "startLine": 245,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 7
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2349de15_bf7776b7",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T09:29:03Z",
+      "side": 1,
+      "message": "Can we separate the BL2 write operation and TF-M write operation?\nLet BL2 write its own and let TF-M write its own. Maybe it can get rid of BL2 condition check and enable BL2 and TF-M to decouple their OTP provisioning implementation.",
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c979b82f_e2281cd2",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T09:29:03Z",
+      "side": 1,
+      "message": "I\u0027m not if it is a corner case: some platforms may not enable BL2 but uses their own BL2 implementation.\nIf BL2 \u003d OFF but platform\u0027s bootloader already implement provisioning emulation, will this step conflict platform\u0027s provisioning?",
+      "range": {
+        "startLine": 22,
+        "startChar": 55,
+        "endLine": 22,
+        "endChar": 58
       },
       "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
