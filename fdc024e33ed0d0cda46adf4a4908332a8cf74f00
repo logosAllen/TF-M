@@ -39,6 +39,75 @@
       "message": "There is a need to set for BL1 to work correctly, otherwise Bl1 counter update errors out.\n\nset(MCUBOOT_SECURITY_COUNTER_S          \"1\"      CACHE STRING    \"Security counter for S image. auto sets it to IMAGE_VERSION_S\")",
       "revId": "fdc024e33ed0d0cda46adf4a4908332a8cf74f00",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f35462_bdf6ce36",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-29T06:51:26Z",
+      "side": 1,
+      "message": "FLASH_AREA_8_ID",
+      "range": {
+        "startLine": 88,
+        "startChar": 41,
+        "endLine": 88,
+        "endChar": 56
+      },
+      "revId": "fdc024e33ed0d0cda46adf4a4908332a8cf74f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72db7df_d7248c20",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-29T06:51:26Z",
+      "side": 1,
+      "message": "FLASH_AREA_8_OFFSET",
+      "range": {
+        "startLine": 89,
+        "startChar": 41,
+        "endLine": 89,
+        "endChar": 60
+      },
+      "revId": "fdc024e33ed0d0cda46adf4a4908332a8cf74f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b5f841_62257aac",
+        "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-29T06:51:26Z",
+      "side": 1,
+      "message": "FLASH_AREA_8_SIZE",
+      "range": {
+        "startLine": 89,
+        "startChar": 63,
+        "endLine": 89,
+        "endChar": 80
+      },
+      "revId": "fdc024e33ed0d0cda46adf4a4908332a8cf74f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
