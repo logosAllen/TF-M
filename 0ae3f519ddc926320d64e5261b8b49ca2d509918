@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de608dd7_f983f54b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T09:50:55Z",
+      "side": 1,
+      "message": "Platforms may use their own mbed TLS config. If their config files don\u0027t include NV seed config file, will the build fail?",
+      "revId": "0ae3f519ddc926320d64e5261b8b49ca2d509918",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39e4bc50_f1fc4984",
