@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f802af66_1e7cb0c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T09:59:42Z",
+      "side": 1,
+      "message": "It shouldn\u0027t actually, if they don\u0027t have the defines set all that will happen is mbedtls won\u0027t try to use the TF-M NV seed code",
+      "parentUuid": "de608dd7_f983f54b",
+      "revId": "0ae3f519ddc926320d64e5261b8b49ca2d509918",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39e4bc50_f1fc4984",
