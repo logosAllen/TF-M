@@ -10,7 +10,7 @@
 #include "cc3xx_internal_ecc_util.h"
 #include "cc3xx_internal_rsa_util.h"
 #include "cc3xx_psa_hash.h"
-#include "mbedtls/hmac_drbg.h"
+#include "cc3xx_psa_hmac_drbg.h"
 #include "psa/crypto.h"
 
 #include "cc_common.h"
@@ -223,7 +223,7 @@ psa_status_t cc3xx_internal_ecdsa_sign(
     CCEcpkiUserPrivKey_t pUserPrivKey;
     CCRndContext_t rnd_ctx;
     CCEcpkiHashOpMode_t hash_mode;
-    mbedtls_hmac_drbg_context hmac_drbg_ctx;
+    cc3xx_hmac_drbg_context hmac_drbg_ctx;
 
     pWorkingContext = (EcdsaSignContext_t *)&pSignUserContext.context_buff;
     CC_PalMemSetZero(pWorkingContext, sizeof(EcdsaSignContext_t));
