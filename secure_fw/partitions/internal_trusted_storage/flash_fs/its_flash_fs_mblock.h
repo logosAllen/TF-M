@@ -60,6 +60,9 @@ extern "C" {
     uint8_t fs_version;         /*!< Filesystem version */ \
     uint8_t active_swap_count;  /*!< Number of times the metadata blocks have \
                                  *   been swapped \
+                                 */ \
+    uint8_t metadata_xor;       /*!< XOR value based on the whole metadata(not \
+                                 *   including the metadata block header) \
                                  */
 
 struct its_metadata_block_header_t {
