@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a27efc6b_77a67318",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-29T14:02:42Z",
+      "side": 1,
+      "message": "For the BL1 it seems the bl2 cmake config is not used and it takes value of MCUBOOT_SECURITY_COUNTER_S from config/config_default.cmake, as \u0027auto\u0027. Not sure exactly what auto means but mcuboot reads the value of counter as 65xxx something from the image. Mcuboot then tries to set this counter and current code errors out at set_nv_counter_otp:line:147 because (value \u003e (8 * counter_size)) is true.",
+      "parentUuid": "1ec08965_ddf17126",
+      "revId": "fdc024e33ed0d0cda46adf4a4908332a8cf74f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1f35462_bdf6ce36",
         "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
         "patchSetId": 11
