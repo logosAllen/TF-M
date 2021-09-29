@@ -121,6 +121,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd53ca00_4c728b1f",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T14:31:47Z",
+      "side": 1,
+      "message": "FYI \"auto\" encodes the mcuboot version number as the NV counter value, the problem is that because of the encoding it produces very high numbers, which are incompatible with OTP NV counters",
+      "parentUuid": "b175f20a_20a00963",
+      "revId": "fdc024e33ed0d0cda46adf4a4908332a8cf74f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1f35462_bdf6ce36",
         "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
         "patchSetId": 11
