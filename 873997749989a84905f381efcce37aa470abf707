@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0200efe_e80c2355",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_ecc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-29T20:11:42Z",
+      "side": 1,
+      "message": "This should be ECC_H",
+      "revId": "873997749989a84905f381efcce37aa470abf707",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c479b0c_8be6c545",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_psa_key_agreement.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-29T20:11:42Z",
+      "side": 1,
+      "message": "Remove the RAW from here.",
+      "revId": "873997749989a84905f381efcce37aa470abf707",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00cf8b9f_9961e240",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-29T20:11:42Z",
+      "side": 1,
+      "message": "Overall I would say to try to migrate this file with the ecc_util.c file from the signing verification change.",
+      "revId": "873997749989a84905f381efcce37aa470abf707",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d466358_3b9a76d3",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-29T20:11:42Z",
+      "side": 1,
+      "message": "It should have a goto exit.",
+      "revId": "873997749989a84905f381efcce37aa470abf707",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfef10e_0cd44369",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecdh.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-29T20:11:42Z",
+      "side": 1,
+      "message": "I think this should have a goto end, otherwise it will return success.",
+      "revId": "873997749989a84905f381efcce37aa470abf707",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7b9de7_f2fdf40e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecdh.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-09-29T20:11:42Z",
+      "side": 1,
+      "message": "It should have a goto end here as well.",
+      "revId": "873997749989a84905f381efcce37aa470abf707",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
