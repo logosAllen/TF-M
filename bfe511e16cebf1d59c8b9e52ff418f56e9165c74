@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c0f9b7_afcf6133",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-29T02:12:03Z",
+      "side": 1,
+      "message": "over 80 columns",
+      "revId": "bfe511e16cebf1d59c8b9e52ff418f56e9165c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb65ba6c_d5fda3a9",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-29T02:12:03Z",
+      "side": 1,
+      "message": "do we need to check if (key_buf \u003d\u003d NULL) here?",
+      "range": {
+        "startLine": 139,
+        "startChar": 51,
+        "endLine": 139,
+        "endChar": 58
+      },
+      "revId": "bfe511e16cebf1d59c8b9e52ff418f56e9165c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90aa8d76_221a2ab2",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-29T02:12:03Z",
+      "side": 1,
+      "message": "same for curve_type",
+      "range": {
+        "startLine": 152,
+        "startChar": 54,
+        "endLine": 152,
+        "endChar": 64
+      },
+      "revId": "bfe511e16cebf1d59c8b9e52ff418f56e9165c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
