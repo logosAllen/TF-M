@@ -58,6 +58,7 @@ target_link_libraries(tfm_psa_rot_partition_its
         tfm_secure_api
         platform_s
         psa_interface
+        tfm_sprt
 )
 
 target_compile_definitions(tfm_psa_rot_partition_its
