@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29043f3c_c3c83613",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_asn1_util.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-29T09:26:50Z",
+      "side": 1,
+      "message": "Why not use an enum for these constants?",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db92f6ab_c0de960b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_asn1_util.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-29T09:26:50Z",
+      "side": 1,
+      "message": "Is it used?",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a8d10c_4e2d4fd2",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_asn1_util.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-29T09:26:50Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371e437c_4bb9f86b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_asn1_util.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-29T09:26:50Z",
+      "side": 1,
+      "message": "Can you please document the return value for these functions?",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec2d469_f5a9445b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_asn1_util.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-29T09:26:50Z",
+      "side": 1,
+      "message": "`start` can be const",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a20099f_9ab23769",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_asn1_util.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-29T09:26:50Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b85473_c0e1f2e5",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_asn1_util.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-29T09:26:50Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d88cac_00e6cbfa",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_drbg_util.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-29T09:26:50Z",
+      "side": 1,
+      "message": "Can you make this a `CCError_t` to avoid the narrowing conversion on line 51?",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f018b6_03ae6022",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_drbg_util.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-09-29T09:26:50Z",
+      "side": 1,
+      "message": "This could also be a `CCError_t`.",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
