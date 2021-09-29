@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06e3b89e_51c4476b",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T12:12:05Z",
+      "side": 1,
+      "message": "Duplicating the OTP API would be a considerable amount of code to keep in sync, and I think that is likely to cause more issues.\n\nLet\u0027s think about decoupling when decoupling is happening, I think this isn\u0027t too much coupling so is okay for now.",
+      "parentUuid": "2c220481_0092b860",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5195acd_f4da22cf",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 12
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-29T05:46:13Z",
       "side": 1,
       "message": "Is it better to call this function inside tfm_plat_provisioning_is_required or boot_platform_init ?\n\nThat way otp api is not directly exposed.",
+      "range": {
+        "startLine": 109,
+        "startChar": 15,
+        "endLine": 109,
+        "endChar": 32
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47d9411_4798a9ed",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T12:12:05Z",
+      "side": 1,
+      "message": "Both of those are implementation defined - a platform can have it\u0027s own version of it. It\u0027d be reasonable for a platform to have a version of each that didn\u0027t initialise the OTP (unless we rewrite the spec of that function to require it running an OTP init, which would be a weird addition in both cases).\n\nIn general, we want the OTP to be initialised, so an explicit call is reasonable in case the platform functions do something different, since we need to be able to read the OTP in the upcoming mcuboot code.",
+      "parentUuid": "f5195acd_f4da22cf",
       "range": {
         "startLine": 109,
         "startChar": 15,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e1f296c_fd7c9af3",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T12:12:05Z",
+      "side": 1,
+      "message": "Not really - it depends on the UART being initialised in order to signal to the user about dummy keys, and that initialisation is done in the platform init. It may also rely on the flash driver, which is initialised by the platform init.\n\nI don\u0027t really like splitting the functions like that, since this seems to be fairly diphda-specific (we\u0027ve not seen the need for it from any other platforms currently)\n\nThere\u0027s an option to use non-standard provisioning code (using PLATFORM_DEFAULT_PROVISIONING), which might work. We may have to update things if a lot of platforms end up needing to use this, but for now I\u0027d make a copy of tfm_provisioning.c inside diphda, set that config option, and update it to do the extra provisioning you need.",
+      "parentUuid": "4c4c3462_323a2e36",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ec02a9e_51a1c415",
         "filename": "config/config_default.cmake",
         "patchSetId": 12
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-29T09:29:03Z",
       "side": 1,
       "message": "I\u0027m wondering the changes to current asset setting if this config is set to ON.\nWill it conflict some platform specific implementation?\nIf this change just \"write\" assets into flash in runtime instead of hard-coded, it looks good to me.\n\nBesides, what does \"DEFAULT\" mean here? I suppose provisioning can be platform specific implementation.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001b7f30_a7c469c6",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T12:12:05Z",
+      "side": 1,
+      "message": "Yeah, this change effectively just does a write of some data into flash. It makes a bit more difference if the platform has real OTP, where it does a write into there instead\n\nCurrently there\u0027s no platform-specific implementations of provisioning in our repo - someone in the tech forum mentioned that they had one, but as they described it they should be compatible\n\nyes, the DEFAULT just means platforms can use their own implementation if they need some other provisioning code",
+      "parentUuid": "5ec02a9e_51a1c415",
       "range": {
         "startLine": 73,
         "startChar": 4,
@@ -112,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "077e1c75_2eb42ef6",
+        "filename": "docs/integration_guide/tfm_provisioning.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T12:12:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3e786dc_39c2a1fb",
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3aa38ef8_e816b468",
         "filename": "platform/ext/common/tfm_provisioning.c",
         "patchSetId": 12
@@ -123,6 +237,24 @@
       "writtenOn": "2021-09-29T09:29:03Z",
       "side": 1,
       "message": "unnecessary blank line.",
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902e13c7_107409c4",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T12:12:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3aa38ef8_e816b468",
       "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -152,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43cc40cb_97bab611",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T12:12:05Z",
+      "side": 1,
+      "message": "Again, we can\u0027t use either an SPM, or BL2 specific log since this code might be run by either.\n\nThey all call `stdio_output_string` under the hood, so this `LOG` is just a wrapper around that (so it\u0027s easier to write)",
+      "parentUuid": "ed35fc73_8dcce0cc",
+      "range": {
+        "startLine": 245,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 7
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2349de15_bf7776b7",
         "filename": "platform/ext/common/tfm_provisioning.c",
         "patchSetId": 12
@@ -169,6 +325,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20044a3e_46df0f38",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T12:12:05Z",
+      "side": 1,
+      "message": "Hmm, that\u0027s an interesting suggestion. I don\u0027t think you\u0027d be able to decouple things too much, since most of the complexity is from providing the underlying OTP write and you\u0027d need it for both, but it might make the code a little neater.\n\n* You\u0027d need to be very careful to keep the layouts in sync - for example while the TF-M is only writing TF-M data it needs to know if BL2 has written some so it doesn\u0027t overlap.\n\n* You\u0027d need to have the provisioning data be input in two places, which could make provisioning more difficult\n\n* It means that you need to duplicate the provisioning code in more places, which would increase overall image size slightly\n\n* There might be problems with splitting provisioning with some OTP implementations, depending on how they handle lifecycle states (in case doing BL2 provisioning causes an early transition). This doesn\u0027t cause problems now, but might do in future.\n\nI think it\u0027s an interesting idea for future, but I don\u0027t think it\u0027s worth the rearchitecting right now - I\u0027d prefer to get this merged first",
+      "parentUuid": "2349de15_bf7776b7",
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c979b82f_e2281cd2",
         "filename": "secure_fw/spm/cmsis_func/main.c",
         "patchSetId": 12
@@ -180,6 +354,30 @@
       "writtenOn": "2021-09-29T09:29:03Z",
       "side": 1,
       "message": "I\u0027m not if it is a corner case: some platforms may not enable BL2 but uses their own BL2 implementation.\nIf BL2 \u003d OFF but platform\u0027s bootloader already implement provisioning emulation, will this step conflict platform\u0027s provisioning?",
+      "range": {
+        "startLine": 22,
+        "startChar": 55,
+        "endLine": 22,
+        "endChar": 58
+      },
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36835c5b_8f8bedea",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-29T12:12:05Z",
+      "side": 1,
+      "message": "I think we need to have a better think about the support for other bootloaders (as per the email from Cypress in the mailing list recently). We really need some way to indicate that there _is_ a BL2, separately from our current `BL2` variable that make it so we use the TF-M BL2.\n\nCurrently, if there\u0027s a separate BL2 I don\u0027t think it\u0027s unreasonable that it manages its own ROT keys. So there would be no conflict here (TF-M does provisioning and provisions only the assets it needs). If the bootloader implements provisioning, then it probably uses it\u0027s own flash area / functions.\n\nThe cases where I see issues are:\n* Where both are provisioning to the same area (likely because there is a real OTP region). This can be controlled in the flash layout / OTP implementation\n\n* Where the custom BL2 is attempting to use the TF-M provisioning / OTP code, and trying to use the standard layout by defining `BL2` manually when it builds it for the custom BL2. I don\u0027t think there\u0027s a solution to this currently (though they could use a platform-specific OTP implementation to fix it), but it\u0027d be easily fixed by adding a `BL2_EXISTS` (or similar) flag as I mentioned at the start.",
+      "parentUuid": "c979b82f_e2281cd2",
       "range": {
         "startLine": 22,
         "startChar": 55,
