@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b08a066f_f687441d",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T10:25:51Z",
+      "side": 1,
+      "message": "All the TF-M regression test config check have been moved to tf-m-tests repo.\nSo only PSA Arch test config is left here. Probably unnecessary to add Tests heading here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 80
+      },
+      "revId": "df2c4b21d92a223a536133fbe0372ca530e4983b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f5b59d_5c58b97e",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T10:25:51Z",
+      "side": 1,
+      "message": "Can you move this check to tf-m-tests config check?\n\nDoes it mean that if TFM_DUMMY_PROVISIONING \u003d\u003d OFF， attestation IAK is still generated in runtime?",
+      "range": {
+        "startLine": 53,
+        "startChar": 54,
+        "endLine": 53,
+        "endChar": 80
+      },
+      "revId": "df2c4b21d92a223a536133fbe0372ca530e4983b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c440b78_d027c0b3",
         "filename": "platform/ext/target/nxp/common/plat_attest_hal.c",
         "patchSetId": 12
