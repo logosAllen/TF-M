@@ -550,6 +550,107 @@ static inline psa_status_t its_mblock_validate_fs_version(uint8_t fs_version)
 }
 
 /**
+ * \brief Calculates the XOR on the whole metadata(not including including the
+ *        metadata block header) in the scratch metadata block.
+ *
+ * \param[in,out] fs_ctx      Filesystem context
+ * \param[in] block_id        Metadata block ID
+ *
+ * \param[out] xor_value      XOR value based on all the medata in the block
+ *
+ * \return Returns error code as specified in \ref psa_status_t
+ */
+static psa_status_t its_mblock_calculate_metadata_xor(
+                                              struct its_flash_fs_ctx_t *fs_ctx,
+                                              uint32_t block_id,
+                                              uint8_t *xor_value)
+{
+    uint32_t i, j;
+    psa_status_t err;
+    uint8_t block_meta[ITS_BLOCK_METADATA_SIZE];
+    uint8_t file_meta[ITS_FILE_METADATA_SIZE];
+    uint8_t xor_value_temp = 0;
+    bool initalized = false;
+
+    if ((block_id != ITS_METADATA_BLOCK0 && block_id != ITS_METADATA_BLOCK1) ||
+       (xor_value == NULL)) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    /* Calculate the XOR value based on the block metadata. */
+    for (i = 0; i < its_num_active_dblocks(fs_ctx); i++) {
+        err = fs_ctx->ops->read(fs_ctx->cfg, block_id,
+                                block_meta,
+                                its_mblock_block_meta_offset(i),
+                                ITS_BLOCK_METADATA_SIZE);
+        if (err != PSA_SUCCESS) {
+            return err;
+        }
+
+        if (!initalized) {
+            /* Calculate the initial XOR value. */
+            xor_value_temp = block_meta[0] ^ block_meta[1];
+            initalized = true;
+        }
+
+        /* Update the XOR value. */
+        for (j = 2; j < ITS_BLOCK_METADATA_SIZE; j++) {
+            xor_value_temp ^= block_meta[j];
+        }
+    }
+
+    /* Calculate the XOR value based on the file metadata. */
+    for (i = 0; i < fs_ctx->cfg->max_num_files; i++) {
+        err = fs_ctx->ops->read(fs_ctx->cfg, block_id,
+                                file_meta,
+                                its_mblock_file_meta_offset(fs_ctx, i),
+                                ITS_FILE_METADATA_SIZE);
+        if (err != PSA_SUCCESS) {
+            return err;
+        }
+
+        /* Update the XOR value. */
+        for (j = 0; j < ITS_FILE_METADATA_SIZE; j++) {
+            xor_value_temp ^= file_meta[j];
+        }
+    }
+    *xor_value = xor_value_temp;
+    return PSA_SUCCESS;
+}
+
+/**
+ * \brief Checks the validity of metadata XOR.
+ *
+ * \param[in,out] fs_ctx      Filesystem context
+ * \param[in]     h_meta      Pointer to metadata block header
+ *
+ * \param[in] block_id        Metadata block ID
+ *
+ * \return Returns error code as specified in \ref psa_status_t
+ */
+__attribute__((always_inline))
+static inline psa_status_t its_mblock_validate_metadata_xor(
+                               struct its_flash_fs_ctx_t *fs_ctx,
+                               const struct its_metadata_block_header_t *h_meta,
+                               uint32_t block_id)
+{
+    psa_status_t err;
+    uint8_t xor_value;
+
+    if (h_meta == NULL) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+    err = its_mblock_calculate_metadata_xor(fs_ctx, block_id, &xor_value);
+    if (err != PSA_SUCCESS) {
+        return err;
+    }
+    if (xor_value != h_meta->metadata_xor) {
+        return PSA_ERROR_GENERIC_ERROR;
+    }
+    return PSA_SUCCESS;
+}
+
+/**
  * \brief Validates header metadata in order to guarantee that a corruption or
  *        malicious change in stored metadata doesn't result in an invalid
  *        access and the header version is correct.
@@ -557,19 +658,26 @@ static inline psa_status_t its_mblock_validate_fs_version(uint8_t fs_version)
  * \param[in,out] fs_ctx  Filesystem context
  * \param[in]     h_meta  Pointer to metadata block header
  *
+ * \param[in] block_id    Metadata block ID
+ *
  * \return Returns error code as specified in \ref psa_status_t
  */
 static psa_status_t its_mblock_validate_header_meta(
                                struct its_flash_fs_ctx_t *fs_ctx,
-                               const struct its_metadata_block_header_t *h_meta)
+                               const struct its_metadata_block_header_t *h_meta,
+                               uint32_t block_id)
 {
     psa_status_t err;
 
     err = its_mblock_validate_fs_version(h_meta->fs_version);
-    if (err == PSA_SUCCESS) {
-        err = its_mblock_validate_swap_count(fs_ctx, h_meta->active_swap_count);
+    if (err != PSA_SUCCESS) {
+        return err;
     }
-
+    err = its_mblock_validate_swap_count(fs_ctx, h_meta->active_swap_count);
+    if (err != PSA_SUCCESS) {
+        return err;
+    }
+    err = its_mblock_validate_metadata_xor(fs_ctx, h_meta, block_id);
     return err;
 }
 
@@ -584,6 +692,7 @@ static psa_status_t its_mblock_write_scratch_meta_header(
                                               struct its_flash_fs_ctx_t *fs_ctx)
 {
     psa_status_t err;
+    uint8_t metadata_xor;
 
     /* Increment the swap count */
     fs_ctx->meta_block_header.active_swap_count++;
@@ -594,6 +703,15 @@ static psa_status_t its_mblock_write_scratch_meta_header(
         /* Increment again to avoid using the erase val as the swap count */
         fs_ctx->meta_block_header.active_swap_count++;
     }
+
+    /* Calculate metadata XOR value. */
+    err = its_mblock_calculate_metadata_xor(fs_ctx,
+                                            fs_ctx->scratch_metablock,
+                                            &metadata_xor);
+    if (err != PSA_SUCCESS) {
+        return err;
+    }
+    fs_ctx->meta_block_header.metadata_xor = metadata_xor;
 
     /* Write the metadata block header */
     return fs_ctx->ops->write(fs_ctx->cfg, fs_ctx->scratch_metablock,
@@ -620,7 +738,8 @@ static psa_status_t its_mblock_read_meta_header(
         return err;
     }
 
-    return its_mblock_validate_header_meta(fs_ctx, &fs_ctx->meta_block_header);
+    return its_mblock_validate_header_meta(fs_ctx, &fs_ctx->meta_block_header,
+                                           fs_ctx->active_metablock);
 }
 
 /**
@@ -695,7 +814,8 @@ static psa_status_t its_init_get_active_metablock(
     err = fs_ctx->ops->read(fs_ctx->cfg, ITS_METADATA_BLOCK0,
                             (uint8_t *)&h_meta0, 0, ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
-        if (its_mblock_validate_header_meta(fs_ctx, &h_meta0) == PSA_SUCCESS) {
+        if (its_mblock_validate_header_meta(fs_ctx, &h_meta0,
+                                        ITS_METADATA_BLOCK0) == PSA_SUCCESS) {
             num_valid_meta_blocks++;
             cur_meta_block = ITS_METADATA_BLOCK0;
         }
@@ -704,7 +824,8 @@ static psa_status_t its_init_get_active_metablock(
     err = fs_ctx->ops->read(fs_ctx->cfg, ITS_METADATA_BLOCK1,
                             (uint8_t *)&h_meta1, 0, ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
-        if (its_mblock_validate_header_meta(fs_ctx, &h_meta1) == PSA_SUCCESS) {
+        if (its_mblock_validate_header_meta(fs_ctx, &h_meta1,
+                                        ITS_METADATA_BLOCK1) == PSA_SUCCESS) {
             num_valid_meta_blocks++;
             cur_meta_block = ITS_METADATA_BLOCK1;
         }

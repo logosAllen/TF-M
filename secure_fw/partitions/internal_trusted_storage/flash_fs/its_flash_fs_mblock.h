@@ -26,7 +26,7 @@ extern "C" {
  *
  * \brief Defines the supported version.
  */
-#define ITS_SUPPORTED_VERSION  0x01
+#define ITS_SUPPORTED_VERSION  0x02
 
 /*!
  * \def ITS_METADATA_INVALID_INDEX
@@ -54,6 +54,9 @@ extern "C" {
  *       to a multiple of the maximum required flash program unit.
  */
 #define _T1 \
+    uint8_t metadata_xor;       /*!< XOR value based on the whole metadata(not \
+                                 *   including the metadata block header) \
+                                 */ \
     uint32_t scratch_dblock;    /*!< Physical block ID of the data \
                                  *   section's scratch block \
                                  */ \
