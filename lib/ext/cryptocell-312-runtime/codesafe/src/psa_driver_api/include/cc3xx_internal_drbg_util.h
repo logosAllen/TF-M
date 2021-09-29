@@ -10,9 +10,6 @@
 
 #include "cc_ecpki_types.h"
 #include "cc_rnd_common.h"
-#include "mbedtls/ctr_drbg.h"
-#include "mbedtls/entropy.h"
-#include "mbedtls/hmac_drbg.h"
 #include "psa/crypto.h"
 
 #define CC3XX_CTR_DRBG_INITIALIZED 0x5A44A5A8
