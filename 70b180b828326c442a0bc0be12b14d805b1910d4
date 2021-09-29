@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e8527d_569d9b41",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T08:32:09Z",
+      "side": 1,
+      "message": "an internal?\n\nI\u0027m hesitating to point out grammar errors for native speaker. :)",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0facfa09_7ef5953a",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T08:32:09Z",
+      "side": 1,
+      "message": "It is recommended to use tfm_hal_status_t to fit the latest platform HAL API, if I understand it correctly.\nYou can have a chat with Kevin Peng to confirm it.",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb42c629_59f4ae8e",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T08:32:09Z",
+      "side": 1,
+      "message": "Is this set of API called by Secure Partition or SPM?\n\nIf I understand correctly, SP shall call tfm_memcpy() and SPM shall call spm_memcpy().\nIt is not recommended to use standard C library memcpy() as it may break higher level isolation.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9dcbe0_1e11f51d",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T08:32:09Z",
+      "side": 1,
+      "message": "Probably # else /* OTP_NV_COUNTERS_RAM_EMULATION */ ？\n\nThe block above is a bit long.",
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcffdbc9_42092463",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T08:32:09Z",
+      "side": 1,
+      "message": "I\u0027d prefer to wrap it in 80 chars.",
+      "range": {
+        "startLine": 55,
+        "startChar": 41,
+        "endLine": 55,
+        "endChar": 110
+      },
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ca5727_d7b18fee",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T08:32:09Z",
+      "side": 1,
+      "message": "Why this header file is named with \"_layout\" ?",
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3691082_42f83af1",
+        "filename": "platform/include/tfm_plat_otp.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T08:32:09Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of PLAT_OTP_ID_BOUNDARY, when PLAT_OTP_ID_MAX exists?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
