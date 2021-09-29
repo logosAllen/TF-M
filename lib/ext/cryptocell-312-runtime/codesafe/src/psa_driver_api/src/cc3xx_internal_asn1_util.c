@@ -16,7 +16,7 @@
             (g) += ret;                                                        \
     } while (0)
 
-int cc3xx_asn1_write_len(unsigned char **p, unsigned char *start, size_t len)
+int cc3xx_asn1_write_len(unsigned char **p, const unsigned char *start, size_t len)
 {
     if (len < 0x80) {
         if (*p - start < 1){
@@ -60,10 +60,10 @@ int cc3xx_asn1_write_len(unsigned char **p, unsigned char *start, size_t len)
         return (4);
     }
 
-    return PSA_ERROR_NOT_SUPPORTED;
+    return PSA_ERROR_GENERIC_ERROR;
 }
 
-int cc3xx_asn1_write_tag(unsigned char **p, unsigned char *start,
+int cc3xx_asn1_write_tag(unsigned char **p, const unsigned char *start,
                          unsigned char tag)
 {
     if (*p - start < 1){
@@ -75,26 +75,10 @@ int cc3xx_asn1_write_tag(unsigned char **p, unsigned char *start,
     return (1);
 }
 
-int cc3xx_asn1_write_raw_buffer(unsigned char **p, unsigned char *start,
-                                const unsigned char *buf, size_t size)
-{
-    size_t len = 0;
-
-    if (*p < start || (size_t)(*p - start) < size){
-        return (PSA_ERROR_BUFFER_TOO_SMALL);
-    }
-
-    len = size;
-    (*p) -= len;
-    CC_PalMemCopy(*p, buf, len);
-
-    return ((int)len);
-}
-
-int cc3xx_asn1_write_big_integer(unsigned char **p, unsigned char *start,
+int cc3xx_asn1_write_big_integer(unsigned char **p, const unsigned char *start,
                                  uint8_t *data, size_t data_size)
 {
-    int ret = PSA_ERROR_CORRUPTION_DETECTED;
+    int ret = PSA_ERROR_GENERIC_ERROR;
     size_t len = data_size;
 
     if (*p < start || (size_t)(*p - start) < len){
@@ -131,7 +115,7 @@ int cc3xx_asn1_write_big_integer(unsigned char **p, unsigned char *start,
 static int asn1_write_tagged_int(unsigned char **p, unsigned char *start,
                                  int val, int tag)
 {
-    int ret = PSA_ERROR_CORRUPTION_DETECTED;
+    int ret = PSA_ERROR_GENERIC_ERROR;
     size_t len = 0;
 
     do {
@@ -154,7 +138,7 @@ static int asn1_write_tagged_int(unsigned char **p, unsigned char *start,
     CC3XX_ASN1_CHK_ADD(len, cc3xx_asn1_write_len(p, start, len));
     CC3XX_ASN1_CHK_ADD(len, cc3xx_asn1_write_tag(p, start, tag));
 
-    return ((int)len);
+    return (len);
 }
 
 static int asn1_get_tagged_int(unsigned char **p, const unsigned char *end,
@@ -200,10 +184,10 @@ static int asn1_get_tagged_int(unsigned char **p, const unsigned char *end,
         (*p)++;
     }
 
-    return (0);
+    return (PSA_SUCCESS);
 }
 
-int cc3xx_asn1_get_tag(unsigned char **p, const unsigned char *end, size_t *len,
+psa_status_t cc3xx_asn1_get_tag(unsigned char **p, const unsigned char *end, size_t *len,
                        int tag)
 {
     if ((end - *p) < 1){
@@ -219,7 +203,7 @@ int cc3xx_asn1_get_tag(unsigned char **p, const unsigned char *end, size_t *len,
     return (cc3xx_asn1_get_len(p, end, len));
 }
 
-int cc3xx_asn1_get_len(unsigned char **p, const unsigned char *end, size_t *len)
+psa_status_t cc3xx_asn1_get_len(unsigned char **p, const unsigned char *end, size_t *len)
 {
     if ((end - *p) < 1){
         return (PSA_ERROR_BUFFER_TOO_SMALL);
@@ -276,10 +260,10 @@ int cc3xx_asn1_get_len(unsigned char **p, const unsigned char *end, size_t *len)
         return (PSA_ERROR_BUFFER_TOO_SMALL);
     }
 
-    return (0);
+    return (PSA_SUCCESS);
 }
 
-int cc3xx_asn1_get_int(unsigned char **p, const unsigned char *end, int *val)
+psa_status_t cc3xx_asn1_get_int(unsigned char **p, const unsigned char *end, int *val)
 {
     return (asn1_get_tagged_int(p, end, CC3XX_TAG_ASN1_INTEGER, val));
 }
@@ -287,38 +271,4 @@ int cc3xx_asn1_get_int(unsigned char **p, const unsigned char *end, int *val)
 int cc3xx_asn1_write_int(unsigned char **p, unsigned char *start, int val)
 {
     return (asn1_write_tagged_int(p, start, val, CC3XX_TAG_ASN1_INTEGER));
-}
-
-int cc3xx_asn1_write_bitstring(unsigned char **p, unsigned char *start,
-                               const unsigned char *buf, size_t bits)
-{
-    int ret = PSA_ERROR_CORRUPTION_DETECTED;
-    size_t len = 0;
-    size_t unused_bits, byte_len;
-
-    byte_len = PSA_BITS_TO_BYTES(bits);
-    unused_bits = (byte_len * 8) - bits;
-
-    if (*p < start || (size_t)(*p - start) < byte_len + 1){
-        return (PSA_ERROR_BUFFER_TOO_SMALL);
-    }
-
-    len = byte_len + 1;
-
-    /* Write the bitstring. Ensure the unused bits are zeroed */
-    if (byte_len > 0) {
-        byte_len--;
-        *--(*p) = buf[byte_len] & ~((0x1 << unused_bits) - 1);
-        (*p) -= byte_len;
-        CC_PalMemCopy(*p, buf, byte_len);
-    }
-
-    /* Write unused bits */
-    *--(*p) = (unsigned char)unused_bits;
-
-    CC3XX_ASN1_CHK_ADD(len, cc3xx_asn1_write_len(p, start, len));
-    CC3XX_ASN1_CHK_ADD(
-        len, cc3xx_asn1_write_tag(p, start, CC3XX_TAG_ASN1_BIT_STRING));
-
-    return ((int)len);
 }

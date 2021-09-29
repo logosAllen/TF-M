@@ -10,6 +10,7 @@
 #include "cc3xx_internal_ecc_util.h"
 #include "cc3xx_internal_rsa_util.h"
 #include "cc3xx_psa_hash.h"
+#include "cc3xx_psa_hmac_drbg.h"
 #include "psa/crypto.h"
 
 #include "cc_common.h"
@@ -137,6 +138,7 @@ psa_status_t cc3xx_internal_ecdsa_verify(const psa_key_attributes_t *attributes,
     CCEcpkiHashOpMode_t hash_mode;
     CCEcdsaVerifyUserContext_t pVerifyUserContext;
     CCEcpkiUserPublKey_t pUserPublKey;
+    CCEcpkiUserPrivKey_t pUserPrivKey;
     psa_key_type_t key_type = psa_get_key_type(attributes);
     psa_key_type_t key_bits = psa_get_key_bits(attributes);
     CCEcpkiDomainID_t domainId;
@@ -160,10 +162,20 @@ psa_status_t cc3xx_internal_ecdsa_verify(const psa_key_attributes_t *attributes,
     /* FIXME: From here the code is only applicable to weistrass keys, add
      * conditional when other curves are ready
      */
-    cc_err = CC_EcpkiPublKeyBuildAndCheck(pDomain, (uint8_t *)key, key_length,
-                                          ECpublKeyFullCheck, &pUserPublKey,
-                                          &temp_data);
-    err = cc3xx_ecc_cc_error_to_psa_error(cc_err);
+    if (PSA_KEY_TYPE_IS_KEY_PAIR(key_type)) {
+        cc_err = cc3xx_ecc_psa_priv_to_cc_priv(key_type, key_bits, key, key_length, &pUserPrivKey);
+        err = cc3xx_ecc_cc_error_to_psa_error(cc_err);
+        if (err == PSA_SUCCESS) {
+            cc_err = cc3xx_ecc_cc_priv_to_cc_publ(&pUserPrivKey, &pUserPublKey);
+            err = cc3xx_ecc_cc_error_to_psa_error(cc_err);
+        }
+    }
+    else {
+        cc_err = CC_EcpkiPublKeyBuildAndCheck(pDomain, (uint8_t *)key, key_length,
+                                              ECpublKeyFullCheck, &pUserPublKey,
+                                              &temp_data);
+        err = cc3xx_ecc_cc_error_to_psa_error(cc_err);
+    }
 
     if (err != PSA_SUCCESS) {
         CC_PAL_LOG_ERR(
@@ -209,9 +221,15 @@ psa_status_t cc3xx_internal_ecdsa_sign(
     CCEcpkiUserPrivKey_t pUserPrivKey;
     CCRndContext_t rnd_ctx;
     CCEcpkiHashOpMode_t hash_mode;
+    cc3xx_hmac_drbg_context hmac_drbg_ctx;
 
     pWorkingContext = (EcdsaSignContext_t *)&pSignUserContext.context_buff;
     CC_PalMemSetZero(pWorkingContext, sizeof(EcdsaSignContext_t));
+
+    /* FixMe: 521 bits keys are not producing the correct result with CC3XX */
+    if(key_bits == 521){
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
 
     err = cc3xx_ecc_psa_domain_to_cc_domain(key_type, key_bits, &domainId);
     if (err != PSA_SUCCESS) {
@@ -227,7 +245,7 @@ psa_status_t cc3xx_internal_ecdsa_sign(
 
     /* The signature consists of two numbers with each having the length of the
      * private key */
-    if (signature_size != (2 * PSA_BITS_TO_BYTES(pDomain->ordSizeInBits))) {
+    if (signature_size < (2 * PSA_BITS_TO_BYTES(pDomain->ordSizeInBits))) {
         return PSA_ERROR_BUFFER_TOO_SMALL;
     }
 
@@ -253,13 +271,13 @@ psa_status_t cc3xx_internal_ecdsa_sign(
             return PSA_ERROR_INVALID_ARGUMENT;
         }
 
-        err = cc3xx_hmac_drbg_init_with_params(input, input_len, key_buffer,
+        err = cc3xx_hmac_drbg_init_with_params(&hmac_drbg_ctx, input, input_len, key_buffer,
                                                key_length, pDomain);
         if (err != PSA_SUCCESS) {
             goto cleanup;
         }
 
-        err = cc3xx_hmac_drbg_get_ctx(&rnd_ctx);
+        err = cc3xx_hmac_drbg_get_ctx(&rnd_ctx, &hmac_drbg_ctx);
     } else {
         err = cc3xx_ctr_drbg_get_ctx(&rnd_ctx);
     }
@@ -316,10 +334,10 @@ psa_status_t cc3xx_internal_rsa_verify(const psa_key_attributes_t *attributes,
         return PSA_ERROR_INSUFFICIENT_MEMORY;
     }
 
-    if(PSA_KEY_TYPE_IS_KEY_PAIR(key_type)){
+    if (PSA_KEY_TYPE_IS_KEY_PAIR(key_type)) {
         cc_err = cc3xx_rsa_psa_priv_to_cc_pub(key_buffer, key_length, pUserPubKey);
     }
-    else{
+    else {
         cc_err = cc3xx_rsa_psa_pub_to_cc_pub(key_buffer, key_length, pUserPubKey);
     }
     if (cc_err != CC_SUCCESS) {
@@ -487,11 +505,7 @@ psa_status_t cc3xx_sign_message(const psa_key_attributes_t *attributes,
     uint8_t hash[HASH_SHA512_BLOCK_SIZE_IN_BYTES];
     size_t hash_len;
 
-    if (PSA_ALG_IS_ECDSA(alg)) {
-        return cc3xx_internal_ecdsa_sign(
-            attributes, key, key_length, alg, input, input_length, signature,
-            signature_size, signature_length, true);
-    } else if (PSA_ALG_IS_DETERMINISTIC_ECDSA(alg)) {
+    if (PSA_ALG_ECDSA_IS_DETERMINISTIC(alg)) {
         ret = cc3xx_hash_compute(PSA_ALG_SIGN_GET_HASH(alg), input,
                                  input_length, hash, sizeof(hash), &hash_len);
         if (ret != PSA_SUCCESS) {
@@ -501,7 +515,10 @@ psa_status_t cc3xx_sign_message(const psa_key_attributes_t *attributes,
         return cc3xx_internal_ecdsa_sign(attributes, key, key_length, alg, hash,
                                          hash_len, signature, signature_size,
                                          signature_length, false);
-
+    } else if (PSA_ALG_IS_ECDSA(alg)) {
+        return cc3xx_internal_ecdsa_sign(
+            attributes, key, key_length, alg, input, input_length, signature,
+            signature_size, signature_length, true);
     } else if (PSA_ALG_IS_RSA_PKCS1V15_SIGN(alg) || PSA_ALG_IS_RSA_PSS(alg)) {
         return cc3xx_internal_rsa_sign(attributes, key, key_length, alg, input,
                                        input_length, signature, signature_size,

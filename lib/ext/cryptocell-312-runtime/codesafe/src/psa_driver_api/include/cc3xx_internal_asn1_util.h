@@ -35,49 +35,129 @@
  * - 0x05 -- value
  * Such sequences are typically read into \c ::mbedtls_x509_buf.
  */
-#define CC3XX_TAG_ASN1_PRIMITIVE 0x0
-#define CC3XX_TAG_ASN1_BOOLEAN 0x01
 #define CC3XX_TAG_ASN1_INTEGER 0x02
-#define CC3XX_TAG_ASN1_BIT_STRING 0x03
-#define CC3XX_TAG_ASN1_OCTET_STRING 0x04
-#define CC3XX_TAG_ASN1_NULL 0x05
-#define CC3XX_TAG_ASN1_OID 0x06
-#define CC3XX_TAG_ASN1_ENUMERATED 0x0A
-#define CC3XX_TAG_ASN1_UTF8_STRING 0x0C
 #define CC3XX_TAG_ASN1_SEQUENCE 0x10
-#define CC3XX_TAG_ASN1_SET 0x11
-#define CC3XX_TAG_ASN1_PRINTABLE_STRING 0x13
-#define CC3XX_TAG_ASN1_T61_STRING 0x14
-#define CC3XX_TAG_ASN1_IA5_STRING 0x16
-#define CC3XX_TAG_ASN1_UTC_TIME 0x17
-#define CC3XX_TAG_ASN1_GENERALIZED_TIME 0x18
-#define CC3XX_TAG_ASN1_UNIVERSAL_STRING 0x1C
-#define CC3XX_TAG_ASN1_BMP_STRING 0x1E
 #define CC3XX_TAG_ASN1_CONSTRUCTED 0x20
-#define CC3XX_TAG_ASN1_CONTEXT_SPECIFIC 0x80
 
-int cc3xx_asn1_write_len(unsigned char **p, unsigned char *start, size_t len);
+/**
+ * \brief           Write a length field in ASN.1 format.
+ *
+ * \note            This function works backwards in data buffer.
+ *
+ * \param p         The reference to the current position pointer.
+ * \param start     The start of the buffer, for bounds-checking.
+ * \param len       The length value to write.
+ *
+ * \return          The number of bytes written to \p p on success.
+ * \return          PSA_ERROR_BUFFER_TOO_SMALL if the buffer is too small.
+ * \return          PSA_ERROR_GENERIC_ERROR if any other error occured.
+ */
+int cc3xx_asn1_write_len(unsigned char **p, const unsigned char *start, size_t len);
 
-int cc3xx_asn1_write_tag(unsigned char **p, unsigned char *start,
+/**
+ * \brief           Write an ASN.1 tag in ASN.1 format.
+ *
+ * \note            This function works backwards in data buffer.
+ *
+ * \param p         The reference to the current position pointer.
+ * \param start     The start of the buffer, for bounds-checking.
+ * \param tag       The tag to write.
+ *
+ * \return          The number of bytes written to \p p on success.
+ * \return          PSA_ERROR_BUFFER_TOO_SMALL if the buffer is too small.
+ */
+int cc3xx_asn1_write_tag(unsigned char **p, const unsigned char *start,
                          unsigned char tag);
 
-int cc3xx_asn1_write_raw_buffer(unsigned char **p, unsigned char *start,
-                                const unsigned char *buf, size_t size);
-
-int cc3xx_asn1_write_big_integer(unsigned char **p, unsigned char *start,
+/**
+ * \brief           Write an int tag and value in ASN.1 format represented as a uint8_t array.
+ *
+ * \note            This function works backwards in data buffer.
+ *
+ * \param p         The reference to the current position pointer.
+ * \param start     The start of the buffer, for bounds-checking.
+ * \param val       The integer value to write.
+ *                  It must be non-negative.
+ *
+ * \return          The number of bytes written to \p p on success.
+ * \return          PSA_ERROR_BUFFER_TOO_SMALL if the buffer is too small.
+ * \return          PSA_ERROR_GENERIC_ERROR if any other error occured.
+ */
+int cc3xx_asn1_write_big_integer(unsigned char **p, const unsigned char *start,
                                  uint8_t *data, size_t data_size);
 
+/**
+ * \brief           Write an int tag and value in ASN.1 format.
+ *
+ * \note            This function works backwards in data buffer.
+ *
+ * \param p         The reference to the current position pointer.
+ * \param start     The start of the buffer, for bounds-checking.
+ * \param val       The integer value to write.
+ *                  It must be non-negative.
+ *
+ * \return          The number of bytes written to \p p on success.
+ * \return          PSA_ERROR_BUFFER_TOO_SMALL if the buffer is too small.
+ * \return          PSA_ERROR_GENERIC_ERROR if any other error occured.
+ */
 int cc3xx_asn1_write_int(unsigned char **p, unsigned char *start, int val);
 
-int cc3xx_asn1_write_bitstring(unsigned char **p, unsigned char *start,
-                               const unsigned char *buf, size_t bits);
-
-int cc3xx_asn1_get_tag(unsigned char **p, const unsigned char *end, size_t *len,
+/**
+ * \brief       Get the tag and length of the element.
+ *              Check for the requested tag.
+ *              Updates the pointer to immediately behind the tag and length.
+ *
+ * \param p     On entry, \c *p points to the start of the ASN.1 element.
+ *              On successful completion, \c *p points to the first byte
+ *              after the length, i.e. the first byte of the content.
+ *              On error, the value of \c *p is undefined.
+ * \param end   End of data.
+ * \param len   On successful completion, \c *len contains the length
+ *              read from the ASN.1 input.
+ * \param tag   The expected tag.
+ *
+ * \return      PSA_SUCCESS if successful.
+ * \return      PSA_ERROR_BUFFER_TOO_SMALL if the buffer is too small.
+ * \return      PSA_ERROR_GENERIC_ERROR if any other error occured.
+ */
+psa_status_t cc3xx_asn1_get_tag(unsigned char **p, const unsigned char *end, size_t *len,
                        int tag);
 
-int cc3xx_asn1_get_len(unsigned char **p, const unsigned char *end,
+/**
+ * \brief       Get the length of an ASN.1 element.
+ *              Updates the pointer to immediately behind the length.
+ *
+ * \param p     On entry, \c *p points to the first byte of the length,
+ *              i.e. immediately after the tag.
+ *              On successful completion, \c *p points to the first byte
+ *              after the length, i.e. the first byte of the content.
+ *              On error, the value of \c *p is undefined.
+ * \param end   End of data.
+ * \param len   On successful completion, \c *len contains the length
+ *              read from the ASN.1 input.
+ *
+ * \return      PSA_SUCCESS if successful.
+ * \return      PSA_ERROR_BUFFER_TOO_SMALL if the buffer is too small.
+ * \return      PSA_ERROR_GENERIC_ERROR if any other error occured.
+ */
+psa_status_t cc3xx_asn1_get_len(unsigned char **p, const unsigned char *end,
                        size_t *len);
 
-int cc3xx_asn1_get_int(unsigned char **p, const unsigned char *end, int *val);
+/**
+ * \brief       Retrieve an integer ASN.1 tag and its value.
+ *              Updates the pointer to immediately behind the full tag.
+ *
+ * \param p     On entry, \c *p points to the start of the ASN.1 element.
+ *              On successful completion, \c *p points to the first byte
+ *              beyond the ASN.1 element.
+ *              On error, the value of \c *p is undefined.
+ * \param end   End of data.
+ * \param val   On success, the parsed value.
+ *
+ * \return      PSA_SUCCESS if successful.
+ * \return      PSA_ERROR_BUFFER_TOO_SMALL if the buffer is too small.
+ * \return      PSA_ERROR_GENERIC_ERROR if any other error occured.
+ */
+psa_status_t cc3xx_asn1_get_int(unsigned char **p, const unsigned char *end, int *val);
 
 #endif /* CC3XX_INTERNAL_ASN1_UTIL_H */
