@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c967a301_bcd85860",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-09-29T17:49:10Z",
+      "side": 1,
+      "message": "don\u0027t think this is supposed to be inlined?",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 13
+      },
+      "revId": "b6ff02e841c888a7fc26b7d5029244a9920c1119",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d4a4d1_6d1bea00",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-09-29T17:49:10Z",
+      "side": 1,
+      "message": "Need to take account of this. Could put the xor value first instead.",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 25
+      },
+      "revId": "b6ff02e841c888a7fc26b7d5029244a9920c1119",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1bb228_10ae79a5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-09-29T17:49:10Z",
+      "side": 1,
+      "message": "We\u0027ll need to increase the FS version from 1 to 2 as the metadata structure has changed. Also need to consider if we provide some script to upgrade existing filesystems, there\u0027s a fixme about this somewhere in the code.",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "b6ff02e841c888a7fc26b7d5029244a9920c1119",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
