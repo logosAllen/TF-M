@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9179b13d_643606bb",
+        "filename": "platform/ext/target/arm/mps2/an521/partition/flash_layout.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T07:28:38Z",
+      "side": 1,
+      "message": "Does it mean that OTP area is always located starting from 0x0030_9000?\nThe original address is 0x003*8*_9000",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "39092f75bf4587f4c9c67b51ca3423d16598fe5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450372f2_8371dd5f",
+        "filename": "platform/ext/target/arm/mps2/an521/partition/flash_layout.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T07:28:38Z",
+      "side": 1,
+      "message": "It looks like the definitions of TFM_OTP_NV_COUNTERS_AREA_SIZE and TFM_OTP_NV_COUNTERS_SECTOR_SIZE are changed a bit.\nIs it necessary to clarify the change in the commit message?",
+      "range": {
+        "startLine": 216,
+        "startChar": 8,
+        "endLine": 216,
+        "endChar": 40
+      },
+      "revId": "39092f75bf4587f4c9c67b51ca3423d16598fe5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
