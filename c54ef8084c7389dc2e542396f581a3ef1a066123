@@ -16,6 +16,29 @@
       "message": "Add a new section for the RTOS integration example (based on RTX).",
       "revId": "c54ef8084c7389dc2e542396f581a3ef1a066123",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688befe7_1de940d6",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-29T04:02:01Z",
+      "side": 1,
+      "message": "*define* the NS task context in the secure side *as* \"secure context\"?\n\ncall may sound like function call.",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 213,
+        "endChar": 16
+      },
+      "revId": "c54ef8084c7389dc2e542396f581a3ef1a066123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
