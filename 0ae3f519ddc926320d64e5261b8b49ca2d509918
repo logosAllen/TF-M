@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e4bc50_f1fc4984",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-09-29T02:23:56Z",
+      "side": 1,
+      "message": "How about refine it like this:\n#ifdef CRYPTO_NV_SEED\n\n#if !defined(TFM_PSA_API)\n    xxx\n#else\n    xxx\n#endif\n\n#endif",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 11
+      },
+      "revId": "0ae3f519ddc926320d64e5261b8b49ca2d509918",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
