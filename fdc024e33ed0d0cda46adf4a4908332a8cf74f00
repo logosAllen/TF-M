@@ -139,6 +139,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d31aa26_ed8e665d",
+        "filename": "platform/ext/target/arm/diphda/config.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-09-30T09:09:03Z",
+      "side": 1,
+      "message": "I think the \u0027mcuboot_default_config.cmake\u0027 is not used in BL1 build of Diphda. Because without setting MCUBOOT_SECURITY_COUNTER_S explicitly here, the BL1 errors out with the same issue. I just now verified this issue again with this patchset.",
+      "parentUuid": "cd53ca00_4c728b1f",
+      "revId": "fdc024e33ed0d0cda46adf4a4908332a8cf74f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1f35462_bdf6ce36",
         "filename": "platform/ext/target/arm/diphda/partition/flash_layout.h",
         "patchSetId": 11
