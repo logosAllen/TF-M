@@ -361,6 +361,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e95fcdc_bdf0e4fb",
+        "filename": "platform/ext/common/tfm_provisioning.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T11:04:01Z",
+      "side": 1,
+      "message": "I\u0027ll go backwards\n\n\u003e Let other vendors decide if their platform shall also call this API.\n\nThere\u0027s two ways to interpret this - the first is that we should provide an option for platforms to run their own provisioning code, and we provide this with `PLATFORM_DEFAULT_PROVISIONING`\n\nThe second is that platforms should have the option whether to call the provisioning API or not, and this isn\u0027t possible. If you consider, if the platform hasn\u0027t provisioned things like the IAK, attestation will fail. Like with other parts of the HAL, implementing it is non-optional. If we were to only add this to some platforms, it becomes fairly useless, since we can\u0027t rely on data actually existing in OTP. There\u0027s a sensible default implementation, which works for all platforms, and we allow platforms to change it if they need to (I believe diphda is considering this to do some extra provisioning for some hardware they have)\n\n\u003e  imoo, it can be feasible to split BL2 and TF-M provisioning steps\n\nThe only thing that can really be split is which assets are being written - the other code is required for any kind of provisioning operation. We could split it so that BL2 provisions the BL2 ROT keys, and then boots to TF-M, which provisions the remaining keys / data. I\u0027m not quite sure what the gain here is though\n\nIf we\u0027re talking about decoupling so that TF-M works without BL2, this is already the case\n\nIf we\u0027re talking about decoupling so that BL2 works without TF-M, there are still a lot of issues. BL2 still needs to know the TF-M config, since it needs to know which bits of OTP it can write into. It needs to have the platform code for the OTP still, which is in the TF-M repo, the same as it needs it for the flash drivers etc. Plus I don\u0027t think we support this usecase at the moment, since it\u0027s quite strange.\n\n\u003e Even BL2 and TF-M share the same FIH ideas, they are implemented separated in BL2 and TF-M.\n\nThis is a _very_ different scenario. The reason that they\u0027re split is that otherwise the TF-M core would be relying on code from MCUBoot, which is clearly a bad dependency to have. This is the TF-M BL2 code relying on some TF-M platform code, which is already the case for things like flash/UART drivers etc. The dependency is in entirely the other direction.",
+      "parentUuid": "0a9ceebb_cdb2b997",
+      "revId": "dc6db4faa01b342e8e546f10540199f5c2779b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c979b82f_e2281cd2",
         "filename": "secure_fw/spm/cmsis_func/main.c",
         "patchSetId": 12

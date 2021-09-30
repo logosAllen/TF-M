@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "394d5d02_e942e69a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T11:04:01Z",
+      "side": 1,
+      "message": "You\u0027re right, this isn\u0027t a standard implementation. I\u0027ll rename it.",
+      "parentUuid": "8afd27e4_5ba0ce76",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "ab703d03e2fe4a7d5929645a6f1c4dd2c8ce3fd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffc0338d_6bf0175e",
         "filename": "docs/integration_guide/tfm_provisioning.rst",
         "patchSetId": 14
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-30T08:51:22Z",
       "side": 1,
       "message": "As the original OTP provisioning doc is under platform folder and the major functions are also in platform folder. So, may I suggest keeping this in platform folder? And the name might be \"Platform provisioning\"?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "ab703d03e2fe4a7d5929645a6f1c4dd2c8ce3fd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2ef463_bb398d03",
+        "filename": "docs/integration_guide/tfm_provisioning.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T11:04:01Z",
+      "side": 1,
+      "message": "There\u0027s been some differing views on this one, I believe David Hu asked for it to be moved out of the platform directory. I think I slightly prefer your option, though again I\u0027ll rename it to remove the tfm_.",
+      "parentUuid": "ffc0338d_6bf0175e",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "173f1947_89566ab7",
+        "filename": "docs/integration_guide/tfm_provisioning.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T11:04:01Z",
+      "side": 1,
+      "message": "I think I don\u0027t quite understand this one. Can you elaborate? We provision the assets regardless of if it\u0027s real OTP or emulated in flash",
+      "parentUuid": "048a1de3_f54bf863",
+      "range": {
+        "startLine": 5,
+        "startChar": 66,
+        "endLine": 5,
+        "endChar": 76
+      },
+      "revId": "ab703d03e2fe4a7d5929645a6f1c4dd2c8ce3fd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "630fb8f9_a7feed73",
         "filename": "secure_fw/spm/cmsis_psa/main.c",
         "patchSetId": 14
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-30T08:51:22Z",
       "side": 1,
       "message": "Couldn\u0027t this be done in `tfm_hal_platform_init`? Or any other existing \"platform initialization\" function?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 65
+      },
+      "revId": "ab703d03e2fe4a7d5929645a6f1c4dd2c8ce3fd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bff90d0_9a716a60",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T11:04:01Z",
+      "side": 1,
+      "message": "The problem is that we need this code to be run, and putting it into the hal_platform_init, which is inherantly platform specific, gives the platform the option to just not run the provisioning / OTP init, without which pretty much all TF-M functionality will fail.\n\nLooking at it another way, we haven\u0027t put things like `tfm_hal_set_up_static_boundaries` into the platform initialisation, despite the fact that it\u0027s platform specific, I\u0027m assuming for roughly the reason above.",
+      "parentUuid": "630fb8f9_a7feed73",
       "range": {
         "startLine": 102,
         "startChar": 0,
