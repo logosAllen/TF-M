@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3148dc_d432c3ea",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T10:16:13Z",
+      "side": 1,
+      "message": "Nope, you\u0027re completely right :)",
+      "parentUuid": "e5e8527d_569d9b41",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0facfa09_7ef5953a",
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "399a6208_f0364250",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T10:16:13Z",
+      "side": 1,
+      "message": "I believe this has already been discussed at length between me and Antonio (possibly in the CC312 patch in this PS) - this code is run in both BL2 and the SPM, and possibly in the secure partitions, depending on whether BL2 is enabled, and so can\u0027t call spm_memcpy().\n\nCurrently we have no solution to writing portable code in the platform layer other that just not using these functions.\n\nA solution to this needs to happen, but also requires some extra design, so is out of scope of this patchset. For what it\u0027s worth, this has been tested under level 3 isolation and seems to work - is the issue a data leak?",
+      "parentUuid": "eb42c629_59f4ae8e",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df9dcbe0_1e11f51d",
         "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
         "patchSetId": 12
@@ -83,6 +131,24 @@
       "writtenOn": "2021-09-29T08:32:09Z",
       "side": 1,
       "message": "Probably # else /* OTP_NV_COUNTERS_RAM_EMULATION */ ？\n\nThe block above is a bit long.",
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0efa73a_05875bf5",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T10:16:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df9dcbe0_1e11f51d",
       "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -100,6 +166,30 @@
       "writtenOn": "2021-09-29T08:32:09Z",
       "side": 1,
       "message": "I\u0027d prefer to wrap it in 80 chars.",
+      "range": {
+        "startLine": 55,
+        "startChar": 41,
+        "endLine": 55,
+        "endChar": 110
+      },
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28805c2a_4eb122b5",
+        "filename": "platform/ext/common/template/flash_otp_nv_layout.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T10:16:13Z",
+      "side": 1,
+      "message": "There\u0027s not really a great place to split this one, but I\u0027ll have a go",
+      "parentUuid": "dcffdbc9_42092463",
       "range": {
         "startLine": 55,
         "startChar": 41,
@@ -140,6 +230,30 @@
       "writtenOn": "2021-09-29T08:32:09Z",
       "side": 1,
       "message": "What\u0027s the purpose of PLAT_OTP_ID_BOUNDARY, when PLAT_OTP_ID_MAX exists?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "70b180b828326c442a0bc0be12b14d805b1910d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02422618_b4a428c4",
+        "filename": "platform/include/tfm_plat_otp.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-09-30T10:16:13Z",
+      "side": 1,
+      "message": "PLAT_OTP_ID_MAX gives the max value of the OTP IDs that are in use (useful for checking that input is valid), which PLAT_OTP_ID_BOUNDARY is a way of forcing -fshort-enums to actually make the size of this enum 32 bits, where it would otherwise be 8 bits, which generally prevents errors.\n\nHowever, seems that PLAT_OTP_ID_MAX isn\u0027t ever actually used for bounds checking, so they can be merged.",
+      "parentUuid": "f3691082_42f83af1",
       "range": {
         "startLine": 48,
         "startChar": 4,
