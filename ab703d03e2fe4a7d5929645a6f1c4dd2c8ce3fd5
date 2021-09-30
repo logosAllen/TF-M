@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afd27e4_5ba0ce76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-30T08:51:22Z",
+      "side": 1,
+      "message": "Seems it\u0027s a common code shared within the platforms to do some provisioning stuff.\nInstead of saying it\u0027s \"TF-M provisioning\", shall we state it\u0027s a support to the platform to provision their assets?\nAsk this question because the title seems that it\u0027s a PSA/TF-M provisioning spec/standard/API implementation. But I think the spec and API are not published? (might be wrong)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "ab703d03e2fe4a7d5929645a6f1c4dd2c8ce3fd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc0338d_6bf0175e",
+        "filename": "docs/integration_guide/tfm_provisioning.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-30T08:51:22Z",
+      "side": 1,
+      "message": "As the original OTP provisioning doc is under platform folder and the major functions are also in platform folder. So, may I suggest keeping this in platform folder? And the name might be \"Platform provisioning\"?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "ab703d03e2fe4a7d5929645a6f1c4dd2c8ce3fd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048a1de3_f54bf863",
+        "filename": "docs/integration_guide/tfm_provisioning.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-30T08:51:22Z",
+      "side": 1,
+      "message": "I think even if the HW has physical OTP memory, there\u0027re still something might need to be provisioned into a device.\nFor example, the assets (credentials, data, etc.) from chip vender, ODM and OEM.",
+      "range": {
+        "startLine": 5,
+        "startChar": 66,
+        "endLine": 5,
+        "endChar": 76
+      },
+      "revId": "ab703d03e2fe4a7d5929645a6f1c4dd2c8ce3fd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630fb8f9_a7feed73",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-09-30T08:51:22Z",
+      "side": 1,
+      "message": "Couldn\u0027t this be done in `tfm_hal_platform_init`? Or any other existing \"platform initialization\" function?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 65
+      },
+      "revId": "ab703d03e2fe4a7d5929645a6f1c4dd2c8ce3fd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
