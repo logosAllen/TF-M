@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aef1e20_029c7809",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-30T13:09:21Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of such a naming convention.\n\nIf you prefer to skip the _ between words, you probably shall follow Hungarian notation.\nOtherwise, better to use _ between key words: such as p_cur_thread.\n\nI\u0027m joking because \"curth\" does exist in English vocabulary.",
+      "range": {
+        "startLine": 312,
+        "startChar": 26,
+        "endLine": 312,
+        "endChar": 33
+      },
+      "revId": "f148ddc74ac6c7dc2f6cddb960ab8968941569a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
