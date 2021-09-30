@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b562f523_8008d0bf",
+        "filename": "interface/include/psa/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-30T13:05:32Z",
+      "side": 1,
+      "message": "Imoo, psa folder shall only contain PSA standard defintions.\nTF-M specific PSA implementation shall be put under other folder",
+      "range": {
+        "startLine": 15,
+        "startChar": 14,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "f3368c9ea31d93bec58634f17a3e534b0e472c63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916d22f8_f2226e62",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-30T13:05:32Z",
+      "side": 1,
+      "message": "pendsv_lock is not used in Armv6/v7 scheduler. Still necessary to implement it here?",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 43
+      },
+      "revId": "f3368c9ea31d93bec58634f17a3e534b0e472c63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266c533e_34686c02",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-30T13:05:32Z",
+      "side": 1,
+      "message": "TBH, I expect a better solution than this trick.\nIs there any corner case if pendsv is masked during scheduler lock, instead of triggering it but executing it?\n\nFor example, can we implement pendsv_lock as a flag?\n- Set this flag in arch_lock_scheduler() and clear it in arch_unlock_scheduler()\n- Skip triggering pendsv if that flag is set in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11604/3/secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c#252.",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 44
+      },
+      "revId": "f3368c9ea31d93bec58634f17a3e534b0e472c63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4c3348_6dbff762",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-30T13:05:32Z",
+      "side": 1,
+      "message": "what does soft_abi mean?",
+      "range": {
+        "startLine": 132,
+        "startChar": 7,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "f3368c9ea31d93bec58634f17a3e534b0e472c63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3640c47_07a78938",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-30T13:05:32Z",
+      "side": 1,
+      "message": "Actually you can directly define function pointer in structure:\n\n    struct soft_abi_frame_t {\n        uint32_t (*api_fn_t)(uint32_t, uint32_t, uint32_t, uint32_t);\n    }",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 20
+      },
+      "revId": "f3368c9ea31d93bec58634f17a3e534b0e472c63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
