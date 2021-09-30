@@ -9,6 +9,7 @@
 #define __BACKEND_H__
 
 #include <stdint.h>
+#include "config_spm.h"
 #include "psa/error.h"
 #include "spm_ipc.h"
 
@@ -38,9 +39,13 @@ struct backend_instance_t {
 };
 
 /* RUNTIME MODEL BACKENDS DELCARATION */
-#define BACKEND_IPC                 0
-#define BACKEND_DEFAULT             BACKEND_IPC
-#define BACKEND_NUM                 (BACKEND_IPC + 1)
+
+/*
+ * Backend definations come from config_spm.h:
+ * BACKEND_IPC, BACKEND_SFN
+ * BACKEND_DEFAULT indicates default backend if not specified.
+ * BACKEND_NUM indicates total numbers of supported backends.
+ */
 
 /* IPC backend */
 extern const struct backend_instance_t backend_ipc;
