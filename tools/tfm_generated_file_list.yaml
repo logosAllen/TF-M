@@ -50,6 +50,12 @@
         "short_name": "pid.h",
         "template": "interface/include/psa_manifest/pid.h.template",
         "output": "interface/include/psa_manifest/pid.h"
+    },
+    {
+        "name": "SPM config header",
+        "short_name": "config_spm.h",
+        "template": "secure_fw/spm/include/config_spm.h.template",
+        "output": "secure_fw/spm/include/config_spm.h"
     }
   ]
 }
