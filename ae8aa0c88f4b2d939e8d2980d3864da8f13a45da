@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eef3a7a_293d5887",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-09-30T12:31:02Z",
+      "side": 1,
+      "message": "The similar check is also executed in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c#n36.\nIs it necessary to check it twice?",
+      "range": {
+        "startLine": 252,
+        "startChar": 12,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "ae8aa0c88f4b2d939e8d2980d3864da8f13a45da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
