@@ -145,6 +145,8 @@ psa_status_t cc3xx_cipher_set_iv(
         const uint8_t *iv, size_t iv_length)
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
+    uint8_t *iv_pnt = (uint8_t *)iv;
+    uint32_t counter = 0;
 
     if (iv_length > AES_IV_SIZE) {
         return PSA_ERROR_NOT_SUPPORTED;
@@ -158,11 +160,22 @@ psa_status_t cc3xx_cipher_set_iv(
     ret = PSA_SUCCESS;
 
     if (operation->key_type == PSA_KEY_TYPE_CHACHA20) {
-        if (( ret = cc3xx_chacha20_starts(
-                &operation->chacha_ctx,
-                iv,
-                0U) )
-            != PSA_SUCCESS) {
+        if(iv_length == 16){
+            /* The first four bytes contain the counter in little endian */
+            CC_PalMemCopy((uint8_t *)&counter, iv_pnt, 4);
+            iv_pnt+=4;
+            ret = cc3xx_chacha20_starts(
+                    &operation->chacha_ctx,
+                    iv_pnt,
+                    counter);
+        }else if(iv_length == 12){
+            ret = cc3xx_chacha20_starts(
+                    &operation->chacha_ctx,
+                    iv_pnt,
+                    counter);
+        }
+
+        if( ret != PSA_SUCCESS ){
             return ret;
         }
     }
