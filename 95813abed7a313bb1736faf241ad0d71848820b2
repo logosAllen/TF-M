@@ -50,6 +50,23 @@
       "message": "A patch may be useful for this one to fix the missing interrupt symbols. Please rebase to it if you are expecting problems after rebase to latest:\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11741\n",
       "revId": "95813abed7a313bb1736faf241ad0d71848820b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488bf0e2_396b9a51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-01T06:56:09Z",
+      "side": 1,
+      "message": "Please rebase and tell me the local verification result (by +1 e.g.) and I can merge this item when pass.",
+      "revId": "95813abed7a313bb1736faf241ad0d71848820b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
