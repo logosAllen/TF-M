@@ -34,6 +34,24 @@
       "parentUuid": "4fb1e647_9bf28e94",
       "revId": "2d9b5380c906cc33900e9c54a05753f2c26cc175",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7899a3_58678f69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-03T05:52:40Z",
+      "side": 1,
+      "message": "Sorry, my bad, a very quick response in cellphone so lost a \u0027not\u0027. The comment should be:\nIt should NOT set to unprivileged mode so early.\n\nAs here is the runtime start of a system, and the kernel is not setup yet in common cases, it should not switch to unprivileged mode. Unless a system is initialized by an SVC.\n\nI think we need to debug this to know why but just lost my IAR env. Let me contact IT to bring it back and then do a deeper dig. Or if there are some IAR images I still could look into.",
+      "parentUuid": "970c9445_be73371b",
+      "revId": "2d9b5380c906cc33900e9c54a05753f2c26cc175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
