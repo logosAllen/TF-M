@@ -46,6 +46,30 @@
       },
       "revId": "a163689900cca1bbb3840ab8816002ee3597e4ce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabb4fb4_49f295dc",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-10-03T14:54:29Z",
+      "side": 1,
+      "message": "Should be all fixed by now, so feel free to merge this.",
+      "parentUuid": "97b3b164_c0d13ad5",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "a163689900cca1bbb3840ab8816002ee3597e4ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
