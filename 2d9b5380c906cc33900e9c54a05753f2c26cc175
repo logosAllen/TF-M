@@ -70,6 +70,24 @@
       "parentUuid": "ac7899a3_58678f69",
       "revId": "2d9b5380c906cc33900e9c54a05753f2c26cc175",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d53082_bbcbfe29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-10-04T06:49:40Z",
+      "side": 1,
+      "message": "GNUARM and ARMCLANG are NOT setting this in Reset_Handler, which were done for many IARARM builds, and it caused issues for Musca S1 (and probably Musca B1) as the UART was not accessible from NS with that set.\nMy patch aligns IARARM with GNUARM and ARMCLANG.",
+      "parentUuid": "6ec05bbd_f839c0a6",
+      "revId": "2d9b5380c906cc33900e9c54a05753f2c26cc175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
