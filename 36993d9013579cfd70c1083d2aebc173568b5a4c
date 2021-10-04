@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be7f2dd_7b7aace6",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-10-04T11:21:43Z",
+      "side": 1,
+      "message": "A question on this. How the CI is supposed to get pass this point? Is there a way for CI to detect that the warm reset is requested on the LAVA FARM FPGA Boards?",
+      "revId": "36993d9013579cfd70c1083d2aebc173568b5a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
