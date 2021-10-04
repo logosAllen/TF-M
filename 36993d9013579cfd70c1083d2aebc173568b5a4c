@@ -16,6 +16,24 @@
       "message": "A question on this. How the CI is supposed to get pass this point? Is there a way for CI to detect that the warm reset is requested on the LAVA FARM FPGA Boards?",
       "revId": "36993d9013579cfd70c1083d2aebc173568b5a4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8777a49_f140a3b9",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-10-04T11:52:28Z",
+      "side": 1,
+      "message": "I believe LAVA operates by pattern matching on the UART output, so it might well be the case that it could do the reset based on that, though I\u0027m far from an expert on the subject.\n\nIn the general case, it\u0027d be really nice if you could do a reset automatically here, at least when TFM_DUMMY_PROVISIONING is enabled, but I could never get the NVIC reset to actually work unfortunately. I\u0027m also not sure if that\u0027d be enough to reset the CC312",
+      "parentUuid": "6be7f2dd_7b7aace6",
+      "revId": "36993d9013579cfd70c1083d2aebc173568b5a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
