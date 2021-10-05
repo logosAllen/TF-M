@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a879f3dc_b3a2b74c",
+        "filename": "lib/ext/mbedcrypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-05T12:02:09Z",
+      "side": 1,
+      "message": "is this needed when you remove the .patch file for hardcoded CC3XX entry points as part of this same patch set?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "b2e690fedfd41f83e413a746c49c71add82653c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
