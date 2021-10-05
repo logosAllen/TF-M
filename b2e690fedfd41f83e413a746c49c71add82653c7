@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c649128c_a4d06541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-05T13:06:11Z",
+      "side": 1,
+      "message": "Let\u0027s keep the workaround as is for now. This will have to be reverted anyway when final merge back to main is done.",
+      "revId": "b2e690fedfd41f83e413a746c49c71add82653c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a879f3dc_b3a2b74c",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Yes, because 0003 will be reapplied. I could possibly remove that commit from the fork though. How essential are the other patches (0001 \u0026 0002)?",
       "parentUuid": "a879f3dc_b3a2b74c",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "b2e690fedfd41f83e413a746c49c71add82653c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0adc1e8_77c65555",
+        "filename": "lib/ext/mbedcrypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-05T13:06:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df67fae8_152bee72",
       "range": {
         "startLine": 18,
         "startChar": 0,
