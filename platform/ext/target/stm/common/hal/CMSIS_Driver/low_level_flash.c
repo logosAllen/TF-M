@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2018 Arm Limited
+ * Copyright (c) 2013-2021 Arm Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,6 +22,16 @@
 #include "stm32hal.h"
 #include <stdio.h>
 #include "board.h"
+
+typedef struct
+{
+  uint32_t OperationType;    /*!< Flash operation Type.
+                                  This parameter must be a value of @ref FLASH_Operation_Type */
+  uint32_t FlashArea;        /*!< Flash operation memory area.
+                                  This parameter must be a value of @ref FLASH_Operation_Area */
+  uint32_t Address;          /*!< Flash operation Address offset.
+                                  This parameter is given by bank, and must be a value between 0x0 and 0xFFFF0 */
+} FLASH_OperationTypeDef;
 
 #ifndef ARG_UNUSED
 #define ARG_UNUSED(arg)  ((void)arg)
@@ -357,6 +367,7 @@ static int32_t Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
     if (ARM_FLASH0_DEV.dev->read_error)
     {
       ARM_FLASH0_STATUS.error = DRIVER_STATUS_ERROR;
+    printf("Returning err at %s:%d\r\n", __FILE__, __LINE__);
       return ARM_DRIVER_ERROR_PARAMETER;
     }
     memset(data, 0xff, cnt);
@@ -364,9 +375,7 @@ static int32_t Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
   }
   /*  ECC to implement with NMI */
   /*  do a memcpy */
-#ifdef DEBUG_FLASH_ACCESS
   printf("read %lx n=%x \r\n", (addr + FLASH_BASE), cnt);
-#endif /*  DEBUG_FLASH_ACCESS */
   DoubleECC_Error_Counter = 0U;
 
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
@@ -389,9 +398,7 @@ static int32_t Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
   else
   {
     /* Return OK with data = 0, when double ECC error */
-#ifdef DEBUG_FLASH_ACCESS
     printf("Double ECC error detected: FLASH_ECCR=0x%x", FLASH->ECCR);
-#endif
     memset(data, 0x00, cnt);
     ret = ARM_DRIVER_OK;
   }
@@ -413,9 +420,7 @@ static int32_t Flash_ProgramData(uint32_t addr,
 #error "flash configuration must be defined here"
 #endif /* FLASH0_PROG_UNIT */
   HAL_StatusTypeDef err;
-#if defined(CHECK_WRITE) || defined(DEBUG_FLASH_ACCESS)
   void *dest;
-#endif
   ARM_FLASH0_STATUS.error = DRIVER_STATUS_NO_ERROR;
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   if (is_range_secure(&ARM_FLASH0_DEV, addr, cnt))
@@ -441,12 +446,8 @@ static int32_t Flash_ProgramData(uint32_t addr,
 #endif
   }
 #endif
-#if defined(CHECK_WRITE) || defined(DEBUG_FLASH_ACCESS)
   dest = (void *)(flash_base + addr);
-#endif
-#ifdef DEBUG_FLASH_ACCESS
   printf("write %x n=%x \r\n", (uint32_t) dest, cnt);
-#endif /* DEBUG_FLASH_ACCESS */
   /* Check Flash memory boundaries and alignment with minimum write size
     * (program_unit), data size also needs to be a multiple of program_unit.
   */
@@ -457,6 +458,7 @@ static int32_t Flash_ProgramData(uint32_t addr,
      )
   {
     ARM_FLASH0_STATUS.error = DRIVER_STATUS_ERROR;
+    printf("Returning err at %s:%d\r\n", __FILE__, __LINE__);
     return ARM_DRIVER_ERROR_PARAMETER;
   }
 
@@ -490,21 +492,15 @@ static int32_t Flash_ProgramData(uint32_t addr,
   ARM_FLASH0_STATUS.busy = DRIVER_STATUS_IDLE;
   HAL_FLASH_Lock();
   /* compare data written */
-#ifdef CHECK_WRITE
   if ((err == HAL_OK) && memcmp(dest, data, cnt))
   {
     err = HAL_ERROR;
-#ifdef DEBUG_FLASH_ACCESS
     printf("write %x n=%x (cmp failed)\r\n", (uint32_t)(dest), cnt);
-#endif /* DEBUG_FLASH_ACCESS */
   }
-#endif /* CHECK_WRITE */
-#ifdef DEBUG_FLASH_ACCESS
   if (err != HAL_OK)
   {
     printf("failed write %x n=%x \r\n", (uint32_t)(dest), cnt);
   }
-#endif /* DEBUG_FLASH_ACCESS */
   return (err == HAL_OK) ? ARM_DRIVER_OK : ARM_DRIVER_ERROR;
 }
 
@@ -517,9 +513,7 @@ static int32_t Flash_EraseSector(uint32_t addr)
   uint32_t i;
   uint32_t *pt;
 #endif /* CHECK_ERASE */
-#ifdef DEBUG_FLASH_ACCESS
   printf("erase %x\r\n", addr);
-#endif /* DEBUG_FLASH_ACCESS */
   if (!(is_range_valid(&ARM_FLASH0_DEV, addr)) ||
       !(is_erase_aligned(&ARM_FLASH0_DEV, addr)) ||
       !(is_erase_allow(&ARM_FLASH0_DEV, addr)))
@@ -532,6 +526,7 @@ static int32_t Flash_EraseSector(uint32_t addr)
     printf("failed erase %lx\r\n", addr);
 #endif /* __ARMCC_VERSION */
 #endif /* DEBUG_FLASH_ACCESS */
+    printf("Returning err at %s:%d\r\n", __FILE__, __LINE__);
     return ARM_DRIVER_ERROR_PARAMETER;
   }
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
@@ -558,12 +553,10 @@ static int32_t Flash_EraseSector(uint32_t addr)
   err = HAL_FLASHEx_Erase(&EraseInit, &pageError);
   ARM_FLASH0_STATUS.busy = DRIVER_STATUS_IDLE;
   HAL_FLASH_Lock();
-#ifdef DEBUG_FLASH_ACCESS
   if (err != HAL_OK)
   {
     printf("erase failed \r\n");
   }
-#endif /* DEBUG_FLASH_ACCESS */
 #ifdef CHECK_ERASE
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   if (is_range_secure(&ARM_FLASH0_DEV, addr, 4))
@@ -581,9 +574,7 @@ static int32_t Flash_EraseSector(uint32_t addr)
   {
     if (pt[i] != 0xffffffff)
     {
-#ifdef DEBUG_FLASH_ACCESS
       printf("erase failed off %x %x %x\r\n", addr, &pt[i], pt[i]);
-#endif /* DEBUG_FLASH_ACCESS */
       err = HAL_ERROR;
       break;
     }
