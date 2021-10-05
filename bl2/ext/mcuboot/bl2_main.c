@@ -108,7 +108,7 @@ int main(void)
 
     plat_err = tfm_plat_otp_init();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-            BOOT_LOG_ERR("OTP system initialization failed");
+            BOOT_LOG_ERR("OTP system initialization failed: %08X\r\n", plat_err);
             FIH_PANIC;
     }
 

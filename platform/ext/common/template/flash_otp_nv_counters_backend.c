@@ -112,10 +112,12 @@ static enum tfm_plat_err_t erase_flash_region(size_t start, size_t size)
          idx += TFM_OTP_NV_COUNTERS_SECTOR_SIZE) {
         err = OTP_NV_COUNTERS_FLASH_DEV.EraseSector(idx);
         if (err != ARM_DRIVER_OK) {
+            printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
             return TFM_PLAT_ERR_SYSTEM_ERR;
         }
     }
 
+    printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
     return err;
 }
 
@@ -133,15 +135,18 @@ static enum tfm_plat_err_t copy_flash_region(size_t from, size_t to, size_t size
 
         err = OTP_NV_COUNTERS_FLASH_DEV.ReadData(from + idx, block, copy_size);
         if (err != ARM_DRIVER_OK) {
+            printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
             return TFM_PLAT_ERR_SYSTEM_ERR;
         }
 
         err = OTP_NV_COUNTERS_FLASH_DEV.ProgramData(to + idx, block, copy_size);
         if (err != ARM_DRIVER_OK) {
+            printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
             return TFM_PLAT_ERR_SYSTEM_ERR;
         }
     }
 
+    printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
     return err;
 }
 
@@ -152,6 +157,7 @@ static enum tfm_plat_err_t make_backup(void)
     err = erase_flash_region(TFM_OTP_NV_COUNTERS_BACKUP_AREA_ADDR,
                              TFM_OTP_NV_COUNTERS_AREA_SIZE);
     if (err != TFM_PLAT_ERR_SUCCESS) {
+        printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
         return err;
     }
 
@@ -159,6 +165,7 @@ static enum tfm_plat_err_t make_backup(void)
                             TFM_OTP_NV_COUNTERS_BACKUP_AREA_ADDR,
                             TFM_OTP_NV_COUNTERS_AREA_SIZE);
 
+    printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
     return err;
 }
 
@@ -252,23 +259,27 @@ enum tfm_plat_err_t init_otp_nv_counters_flash(void)
     uint8_t block[OTP_NV_COUNTERS_WRITE_BLOCK_SIZE];
 
     if ((TFM_OTP_NV_COUNTERS_AREA_SIZE) < sizeof(struct flash_otp_nv_counters_region_t)) {
+        printf("Returning err at %s:%d\r\n", __FILE__, __LINE__);
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 
     err = OTP_NV_COUNTERS_FLASH_DEV.Initialize(NULL);
     if (err != ARM_DRIVER_OK) {
+        printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 
     err = read_otp_nv_counters_flash(offsetof(struct flash_otp_nv_counters_region_t, init_value),
                                      &init_value, sizeof(init_value));
     if (err != TFM_PLAT_ERR_SUCCESS) {
+        printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
         return err;
     }
 
     err = read_otp_nv_counters_flash(offsetof(struct flash_otp_nv_counters_region_t, is_valid),
                                      &is_valid, sizeof(is_valid));
     if (err != TFM_PLAT_ERR_SUCCESS) {
+        printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
         return err;
     }
 
@@ -277,18 +288,21 @@ enum tfm_plat_err_t init_otp_nv_counters_flash(void)
                                          + TFM_OTP_NV_COUNTERS_AREA_SIZE,
                                          &init_value, sizeof(init_value));
         if (err != TFM_PLAT_ERR_SUCCESS) {
+            printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
             return err;
         }
 
         if (init_value == OTP_NV_COUNTERS_INITIALIZED) {
             err = restore_backup();
             if (err != TFM_PLAT_ERR_SUCCESS) {
+                printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
                 return err;
             }
         } else {
             err = erase_flash_region(TFM_OTP_NV_COUNTERS_AREA_ADDR,
                                      TFM_OTP_NV_COUNTERS_AREA_SIZE);
             if (err != TFM_PLAT_ERR_SUCCESS) {
+                printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
                 return err;
             }
 
@@ -300,12 +314,14 @@ enum tfm_plat_err_t init_otp_nv_counters_flash(void)
                 err = OTP_NV_COUNTERS_FLASH_DEV.ProgramData(TFM_OTP_NV_COUNTERS_AREA_ADDR + idx,
                                                             block, copy_size);
                 if (err != ARM_DRIVER_OK) {
+                    printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
                     return TFM_PLAT_ERR_SYSTEM_ERR;
                 }
             }
 
             err = make_backup();
             if (err != TFM_PLAT_ERR_SUCCESS) {
+                printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
                 return err;
             }
 
@@ -313,6 +329,7 @@ enum tfm_plat_err_t init_otp_nv_counters_flash(void)
             err = write_otp_nv_counters_flash(offsetof(struct flash_otp_nv_counters_region_t, init_value),
                                                        &init_value, sizeof(init_value));
             if (err != ARM_DRIVER_OK) {
+                printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
                 return TFM_PLAT_ERR_SYSTEM_ERR;
             }
 
@@ -320,11 +337,13 @@ enum tfm_plat_err_t init_otp_nv_counters_flash(void)
             err = write_otp_nv_counters_flash(offsetof(struct flash_otp_nv_counters_region_t, is_valid),
                                                        &is_valid, sizeof(is_valid));
             if (err != ARM_DRIVER_OK) {
+                printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
                 return TFM_PLAT_ERR_SYSTEM_ERR;
             }
         }
     }
 
+    printf("Returning err %08X at %s:%d\r\n", err, __FILE__, __LINE__);
     return err;
 }
 
