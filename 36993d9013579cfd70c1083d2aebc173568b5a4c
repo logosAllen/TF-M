@@ -52,6 +52,24 @@
       "parentUuid": "d8777a49_f140a3b9",
       "revId": "36993d9013579cfd70c1083d2aebc173568b5a4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3bc995_9a7e691e",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-05T13:11:06Z",
+      "side": 1,
+      "message": "should we keep at least a print that sends a message on the output to confirm that provisioning completed successfully before reset? I wonder how just leaving it rebooting without messages might confuse the user.",
+      "parentUuid": "7cb0d6ab_2bae08e5",
+      "revId": "36993d9013579cfd70c1083d2aebc173568b5a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
