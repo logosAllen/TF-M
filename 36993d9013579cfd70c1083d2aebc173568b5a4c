@@ -106,6 +106,24 @@
       "parentUuid": "0cf11e4c_28bd04ec",
       "revId": "36993d9013579cfd70c1083d2aebc173568b5a4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9465eef7_387f28b4",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-10-05T14:55:17Z",
+      "side": 1,
+      "message": "Yeah that\u0027s correct - I _really_ don\u0027t want to get into the world of building code twice with different compile-time defines because it\u0027s a pain and very easy to get wrong (especially with how cmake propagates defines between linked targets and how complex our linker graph is).\n\nI think the solution ends up being similar to the idea for the memcpy - provide a shared header and let BL2 and TF-M provide different implementations. It\u0027s probably even the same shared header. It\u0027s harder for the logging since they\u0027re all macro-functions, but it should be doable. Not in this patchset though, it\u0027s complex enough already.",
+      "parentUuid": "bb3032d0_2b90d6f7",
+      "revId": "36993d9013579cfd70c1083d2aebc173568b5a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
