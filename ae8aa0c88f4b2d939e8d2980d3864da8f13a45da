@@ -22,6 +22,30 @@
       },
       "revId": "ae8aa0c88f4b2d939e8d2980d3864da8f13a45da",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d2f915_5c54c5af",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-06T04:15:44Z",
+      "side": 1,
+      "message": "In design rationale these two checkings have different purposes:\n\n- One to decide if scheduling is needed, by checking if the current THREAD has changed.\n- Another is to check if a context is really needed by checking the scheduling policy returned CONTEXT.\n\nThe checking would be duplicated if the thread and context have a fixed 1:1 mapping relationship, in this case, if THREAD changed, context must be changed, verse visa.\n\nThe only case I can imagine now is: under the new IPC model (Was called the Hybrid model before), a THREAD can bind to different contexts, if an SFN partition calls an IPC partition service, and this IPC partition service is pointing to this SFN partition, the scheduler would be triggered but context switching is not happening -- but, this is a fault case as SFN partition does not support multiple call contexts now.\n\nBut suggest not to remove the asm checking simply as in theory they are not based on the same root, unless we want to collect bugs from practical usages.",
+      "parentUuid": "8eef3a7a_293d5887",
+      "range": {
+        "startLine": 252,
+        "startChar": 12,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "ae8aa0c88f4b2d939e8d2980d3864da8f13a45da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
