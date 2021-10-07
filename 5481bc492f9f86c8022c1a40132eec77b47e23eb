@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9adcec_1334852d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-07T07:58:58Z",
+      "side": 1,
+      "message": "The functional code looks good to me. But the cmake changes may bring some troubles to development later. \n\nCan I ask for some details about FPU build?\n- Is it a must to require NS FP control flag? In many actual usage scenarios, secure side is built separately and prior to non-secure build. So non-secure FP setting may be uncertain yet. It can be difficult for vendors to specify non-secure FP settings.\n  Is there a common default FP setting as non-secure FP configuration in TF-M secure side? When this configuration is enabled, all actual non-secure scenarios can be supported later.\n- All the libraries, no matter whether they require FPU or not, have to specify the FPU build flags. It can be confusing and inconvenient for developers to add/change cmake libraries.\n  What is the build error if any library doesn\u0027t specify the FPU build flag?\n  I haven\u0027t found any simple alternative yet but it probably requires to clean up non-secure libraries and figure out the non-secure FP setting at first.",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5ab85d_2d736fd2",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-07T07:58:58Z",
+      "side": 1,
+      "message": "Probably it can be named as \"TFM_SYSTEM_HAS_FPU\". Otherwise, it can be confused with TFM_SYSTEM_FP.",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b727d6_8ce94e73",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-07T07:58:58Z",
+      "side": 1,
+      "message": "It may be better to put a heading to split the FPU specific checks from others.\n\n#################### FPU #####################",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5fa4107_480f6aa3",
+        "filename": "config/fp_config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-07T07:58:58Z",
+      "side": 1,
+      "message": "Unnecessary space",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67397f79_8673c267",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-07T07:58:58Z",
+      "side": 1,
+      "message": "Better to put after line 52 as it is TF-M specific config.",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b89b54_99c96032",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-07T07:58:58Z",
+      "side": 1,
+      "message": "You can move tfm_qcbor_ns to tf-m-tests repo.\nOr you can create a tfm_qcbor_common library instead. Let tfm_qcbor_ns/s both link to tfm_qcbor_common but add different compiling flags.",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638c4e4b_f2e07fe6",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-07T07:58:58Z",
+      "side": 1,
+      "message": "ifndef __ARMCC_VERSION means either GNU or IAR.\nProbably ifdef _GNUC_ is more accurate.",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
