@@ -12,16 +12,11 @@
 #include "target_cfg.h"
 #include "tfm_hal_isolation.h"
 #include "tfm_spm_hal.h"
+#include "mmio_defs.h"
+#include "load/spm_load_api.h"
+#include "array.h"
 
-#ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
-#define MPU_REGION_VENEERS              0
-#define MPU_REGION_TFM_UNPRIV_CODE      1
-#define MPU_REGION_NS_STACK             2
-#define PARTITION_REGION_RO             3
-#define PARTITION_REGION_RW_STACK       4
-#ifdef TFM_SP_META_PTR_ENABLE
-#define MPU_REGION_SP_META_PTR          7
-#endif /* TFM_SP_META_PTR_ENABLE*/
+#if TFM_LVL == 2
 
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
@@ -31,6 +26,7 @@ REGION_DECLARE(Image$$, TFM_APP_RW_STACK_START, $$Base);
 REGION_DECLARE(Image$$, TFM_APP_RW_STACK_END, $$Base);
 REGION_DECLARE(Image$$, ER_INITIAL_PSP, $$ZI$$Base);
 REGION_DECLARE(Image$$, ER_INITIAL_PSP, $$ZI$$Limit);
+
 #ifdef TFM_SP_META_PTR_ENABLE
 REGION_DECLARE(Image$$, TFM_SP_META_PTR, $$RW$$Base);
 REGION_DECLARE(Image$$, TFM_SP_META_PTR, $$RW$$Limit);
@@ -38,7 +34,15 @@ REGION_DECLARE(Image$$, TFM_SP_META_PTR, $$RW$$Limit);
 
 /* Get address of memory regions to configure MPU */
 extern const struct memory_region_limits memory_regions;
-#endif
+
+struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
+
+// We assume we are the only consumer of MPU regions when TFM_LEVEL is
+// greater than 1 and we use this variable to keep track of what the
+// next available region is.
+static uint32_t n_configured_regions = 0;
+
+#endif /* TFM_LVL == 2 */
 
 enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
 {
@@ -54,99 +58,106 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     }
 
     /* Set up static isolation boundaries inside SPE */
-#ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
-    struct mpu_armv8m_region_cfg_t region_cfg;
-    struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
+#if TFM_LVL == 2
+    if (mpu_init_cfg() != TFM_PLAT_ERR_SUCCESS) {
+        return TFM_HAL_ERROR_GENERIC;
+    }
+#endif /* TFM_LVL == 2 */
 
-    mpu_armv8m_clean(&dev_mpu_s);
-#if TFM_LVL != 3
-    /* Veneer region */
-    region_cfg.region_nr = MPU_REGION_VENEERS;
-    region_cfg.region_base = memory_regions.veneer_base;
-    region_cfg.region_limit = memory_regions.veneer_limit;
-    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_CODE_IDX;
-    region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
-    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
-    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
+    return TFM_HAL_SUCCESS;
+}
+
+enum tfm_hal_status_t tfm_hal_bind_boundaries(const struct partition_load_info_t *p_ldinf,
+                          void **pp_boundaries)
+{
+    if (!p_ldinf || !pp_boundaries) {
         return TFM_HAL_ERROR_GENERIC;
     }
 
-    /* TFM Core unprivileged code region */
-    region_cfg.region_nr = MPU_REGION_TFM_UNPRIV_CODE;
-    region_cfg.region_base =
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
-    region_cfg.region_limit =
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
-    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_CODE_IDX;
-    region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
-    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
-    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
-    }
+    bool privileged;
 
-    /* NSPM PSP */
-    region_cfg.region_nr = MPU_REGION_NS_STACK;
-    region_cfg.region_base =
-        (uint32_t)&REGION_NAME(Image$$, ER_INITIAL_PSP, $$ZI$$Base);
-    region_cfg.region_limit =
-        (uint32_t)&REGION_NAME(Image$$, ER_INITIAL_PSP, $$ZI$$Limit);
-    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
-    region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
-    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
-    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
-    }
-
-    /* RO region */
-    region_cfg.region_nr = PARTITION_REGION_RO;
-    region_cfg.region_base =
-        (uint32_t)&REGION_NAME(Image$$, TFM_APP_CODE_START, $$Base);
-    region_cfg.region_limit =
-        (uint32_t)&REGION_NAME(Image$$, TFM_APP_CODE_END, $$Base);
-    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_CODE_IDX;
-    region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
-    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
-    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
-    }
-
-    /* RW, ZI and stack as one region */
-    region_cfg.region_nr = PARTITION_REGION_RW_STACK;
-    region_cfg.region_base =
-        (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_START, $$Base);
-    region_cfg.region_limit =
-        (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_END, $$Base);
-    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
-    region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
-    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
-    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
-    }
-
-#ifdef TFM_SP_META_PTR_ENABLE
-    /* TFM partition metadata poniter region */
-    region_cfg.region_nr = MPU_REGION_SP_META_PTR;
-    region_cfg.region_base =
-     (uint32_t)&REGION_NAME(Image$$, TFM_SP_META_PTR, $$RW$$Base);
-    region_cfg.region_limit =
-     (uint32_t)&REGION_NAME(Image$$, TFM_SP_META_PTR, $$RW$$Limit);
-    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
-    region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
-    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
-    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
-    }
-#endif /* TFM_SP_META_PTR_ENABLE */
+#if TFM_LVL == 1
+    privileged = true;
+#else
+    privileged = !!(p_ldinf->flags & SPM_PART_FLAG_PSA_ROT);
 #endif
-    mpu_armv8m_enable(&dev_mpu_s, PRIVILEGED_DEFAULT_ENABLE,
-                      HARDFAULT_NMI_ENABLE);
-#endif
+
+    *pp_boundaries = (void *)(((uint32_t)privileged) & HANDLE_ATTR_PRIV_MASK);
+
+    for (uint32_t i = 0; i < p_ldinf->nassets; i++) {
+        const struct asset_desc_t *p_asset = (const struct asset_desc_t *)LOAD_INFO_ASSET(p_ldinf);
+
+        if (!(p_asset[i].attr & ASSET_ATTR_NAMED_MMIO)) {
+            // Skip numbered MMIO. NB: Need to add validation if it
+            // becomes supported. Should we return an error instead?
+            continue;
+        }
+
+        bool found = false;
+        for (uint32_t j = 0; j < ARRAY_SIZE(partition_named_mmio_list); j++) {
+            if (partition_named_mmio_list[j] == p_asset[i].dev.dev_ref) {
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            /* The MMIO asset is not in the allowed list of platform. */
+            return TFM_HAL_ERROR_GENERIC;
+        }
+
+        /* Assume PPC & MPC settings are required even under level 1 */
+        struct platform_data_t *plat_data_ptr = (struct platform_data_t *)p_asset[i].dev.dev_ref;
+
+        if(plat_data_ptr->periph_start == 0) {
+            // Should we return an error instead?
+            continue;
+        }
+
+        spu_periph_configure_to_secure(plat_data_ptr->periph_start);
+
+#if TFM_LVL == 2
+        /*
+         * Static boundaries are set. Set up MPU region for MMIO.
+         * Setup regions for unprivileged assets only.
+         */
+        if (!privileged) {
+            struct mpu_armv8m_region_cfg_t localcfg;
+
+            localcfg.region_nr = n_configured_regions++;
+
+            localcfg.region_base = plat_data_ptr->periph_start;
+            localcfg.region_limit = plat_data_ptr->periph_limit;
+            localcfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX;
+            localcfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+            localcfg.attr_sh = MPU_ARMV8M_SH_NONE;
+            localcfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+
+            enum mpu_armv8m_error_t err = mpu_armv8m_region_enable(&dev_mpu_s, &localcfg);
+
+            if (err != MPU_ARMV8M_OK) {
+                return TFM_HAL_ERROR_GENERIC;
+            }
+        }
+#endif /* TFM_LVL == 2 */
+
+    }
+
+    return TFM_HAL_SUCCESS;
+}
+
+enum tfm_hal_status_t tfm_hal_update_boundaries(
+                                                const struct partition_load_info_t *p_ldinf,
+                                                void *p_boundaries)
+{
+    /* Privileged level is required to be set always */
+    CONTROL_Type ctrl;
+    ctrl.w = __get_CONTROL();
+
+    ctrl.b.nPRIV = ((uint32_t)p_boundaries & HANDLE_ATTR_PRIV_MASK) ? 0 : 1;
+
+    __set_CONTROL(ctrl.w);
+
     return TFM_HAL_SUCCESS;
 }
 
@@ -211,3 +222,127 @@ enum tfm_hal_status_t tfm_hal_memory_has_access(uintptr_t base,
         return TFM_HAL_ERROR_MEM_FAULT;
     }
 }
+
+
+#if TFM_LVL == 2
+enum tfm_hal_status_t mpu_init_cfg(void)
+{
+    struct mpu_armv8m_region_cfg_t region_cfg;
+    enum mpu_armv8m_error_t err;
+
+    mpu_armv8m_clean(&dev_mpu_s);
+
+    /* Veneer region */
+    region_cfg.region_nr = n_configured_regions++;
+
+    region_cfg.region_base = memory_regions.veneer_base;
+    region_cfg.region_limit = memory_regions.veneer_limit;
+    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_CODE_IDX;
+    region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
+    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
+    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
+
+    err = mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg);
+
+    if (err != MPU_ARMV8M_OK) {
+        return TFM_HAL_ERROR_GENERIC;
+    }
+
+    /* TFM Core unprivileged code region */
+    region_cfg.region_nr = n_configured_regions++;
+
+    region_cfg.region_base =
+        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
+    region_cfg.region_limit =
+        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
+    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_CODE_IDX;
+    region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
+    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
+    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
+
+    err = mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg);
+
+    if (err != MPU_ARMV8M_OK) {
+        return TFM_HAL_ERROR_GENERIC;
+    }
+
+    /* NSPM PSP */
+    region_cfg.region_nr = n_configured_regions++;
+
+    region_cfg.region_base =
+        (uint32_t)&REGION_NAME(Image$$, ER_INITIAL_PSP, $$ZI$$Base);
+    region_cfg.region_limit =
+        (uint32_t)&REGION_NAME(Image$$, ER_INITIAL_PSP, $$ZI$$Limit);
+    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+    region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
+    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+
+    err = mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg);
+    if (err != MPU_ARMV8M_OK) {
+        return TFM_HAL_ERROR_GENERIC;
+    }
+
+    /* RO region */
+    region_cfg.region_nr = n_configured_regions++;
+
+    region_cfg.region_base =
+        (uint32_t)&REGION_NAME(Image$$, TFM_APP_CODE_START, $$Base);
+    region_cfg.region_limit =
+        (uint32_t)&REGION_NAME(Image$$, TFM_APP_CODE_END, $$Base);
+    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_CODE_IDX;
+    region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
+    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
+    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
+
+    err = mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg);
+
+    if (err != MPU_ARMV8M_OK) {
+        return TFM_HAL_ERROR_GENERIC;
+    }
+
+    /* RW, ZI and stack as one region */
+    region_cfg.region_nr = n_configured_regions++;
+
+    region_cfg.region_base =
+        (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_START, $$Base);
+    region_cfg.region_limit =
+        (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_END, $$Base);
+    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+    region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
+    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+
+    err = mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg);
+
+    if (err != MPU_ARMV8M_OK) {
+        return TFM_HAL_ERROR_GENERIC;
+    }
+
+#ifdef TFM_SP_META_PTR_ENABLE
+    /* TFM partition metadata poniter region */
+    region_cfg.region_nr = n_configured_regions++;
+
+    region_cfg.region_base =
+     (uint32_t)&REGION_NAME(Image$$, TFM_SP_META_PTR, $$RW$$Base);
+    region_cfg.region_limit =
+     (uint32_t)&REGION_NAME(Image$$, TFM_SP_META_PTR, $$RW$$Limit);
+    region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+    region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+    region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
+    region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+
+    err = mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg);
+
+    if (err != MPU_ARMV8M_OK) {
+        return TFM_HAL_ERROR_GENERIC;
+    }
+#endif /* TFM_SP_META_PTR_ENABLE */
+
+
+    mpu_armv8m_enable(&dev_mpu_s, PRIVILEGED_DEFAULT_ENABLE,
+                      HARDFAULT_NMI_ENABLE);
+
+    return TFM_HAL_SUCCESS;
+}
+#endif /* TFM_LVL == 2 */
