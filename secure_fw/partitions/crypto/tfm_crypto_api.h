@@ -41,6 +41,7 @@ enum tfm_crypto_operation_type {
     TFM_CRYPTO_MAC_OPERATION = 2,
     TFM_CRYPTO_HASH_OPERATION = 3,
     TFM_CRYPTO_KEY_DERIVATION_OPERATION = 4,
+    TFM_CRYPTO_AEAD_OPERATION = 5,
 
     /* Used to force the enum size */
     TFM_CRYPTO_OPERATION_TYPE_MAX = INT_MAX
@@ -177,6 +178,16 @@ psa_status_t tfm_crypto_encode_id_and_owner(psa_key_id_t key_id,
     X(tfm_crypto_cipher_abort)                \
     X(tfm_crypto_aead_encrypt)                \
     X(tfm_crypto_aead_decrypt)                \
+    X(tfm_crypto_aead_encrypt_setup)          \
+    X(tfm_crypto_aead_decrypt_setup)          \
+    X(tfm_crypto_aead_generate_nonce)         \
+    X(tfm_crypto_aead_set_nonce)              \
+    X(tfm_crypto_aead_set_lengths)            \
+    X(tfm_crypto_aead_update_ad)              \
+    X(tfm_crypto_aead_update)                 \
+    X(tfm_crypto_aead_finish)                 \
+    X(tfm_crypto_aead_verify)                 \
+    X(tfm_crypto_aead_abort)                  \
     X(tfm_crypto_aead_encrypt_setup)          \
     X(tfm_crypto_aead_decrypt_setup)          \
     X(tfm_crypto_aead_generate_nonce)         \
