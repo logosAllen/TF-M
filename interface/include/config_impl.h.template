@@ -34,13 +34,7 @@
 {% elif sfn_partition_num > 0 and ipc_partition_num == 0 %}
 /* Pure SFN model */
 #define {{"%-56s"|format("CONFIG_TFM_SPM_BACKEND_SFN")}} 1
-#define {{"%-56s"|format("CONFIG_TFM_PSA_API_THREAD_CALL")}} 1
-
-/*
- * In pure SFN model, trustzone NS agent is not available in the system,
- * a SPM private stack is allocated with this preprocessor defined size.
- */
-#define {{"%-56s"|format("CONFIG_TFM_SPM_THREAD_STACK_SIZE")}} 4096
+#define {{"%-56s"|format("CONFIG_TFM_PSA_API_SFN_CALL")}} 1
 
 #if TFM_LVL > 1
 #error "High isolation level SFN model is not supported."
@@ -58,7 +52,12 @@
  * In SFN model, all subsequent components work on NS agent stack, this
  * value is the sum of all partition stacks size in the system plus a
  * ratio (1/2). The sum is aligned to 8 bytes.
+ * The minimum value is 0x400 to satisfy the SPM functional requirement.
+ * Manifest tool will assure this.
  */
+    {% if total_stk.size|int < 2048 %}
+        {% set total_stk.size = 2048 %}
+    {% endif %}
 #define {{"%-36s"|format("CONFIG_TFM_TZ_NS_AGENT_STACK_SIZE")}} ((({{"0x%x"|format(total_stk.size)}} >> 1) + 0x7) & (~0x7))
 
 {% elif sfn_partition_num > 0 and ipc_partition_num > 0 %}
