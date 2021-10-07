@@ -39,31 +39,36 @@ uint32_t tfm_psa_framework_version_veneer(void)
 
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "   push   {r0-r4, lr}                     \n"
-            "   ldr    r0, =%a0                        \n"
+            "   ldr    r0, =%a1                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
             "   bl     %a2                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "   push   {r4, lr}                        \n"
+            "   bl     %a1                             \n"
+            "   pop    {r4, lr}                        \n"
 #else
-            "   svc    %0                              \n"
+            "   svc    %1                              \n"
 #endif
 
             "   bxns   lr                              \n"
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "reent_panic1:                             \n"
-            "   svc    %1                              \n"
+            "   svc    %0                              \n"
             "   b      .                               \n"
 #endif
             : :
-#ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
-            "i" (tfm_spm_client_psa_framework_version),
             "I" (TFM_SVC_PSA_PANIC),
+#if defined(CONFIG_TFM_PSA_API_STACK_SWITCH_CALL)
+            "i" (tfm_spm_client_psa_framework_version),
             "i" (spm_interface_spcall_dispatcher)
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "i" (tfm_spm_client_psa_framework_version)
 #else
-            "I" (TFM_SVC_PSA_FRAMEWORK_VERSION),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_FRAMEWORK_VERSION)
 #endif
     );
 }
@@ -81,31 +86,36 @@ uint32_t tfm_psa_version_veneer(uint32_t sid)
 
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "   push   {r0-r4, lr}                     \n"
-            "   ldr    r0, =%a0                        \n"
+            "   ldr    r0, =%a1                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
             "   bl     %a2                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "   push   {r4, lr}                        \n"
+            "   bl     %a1                             \n"
+            "   pop    {r4, lr}                        \n"
 #else
-            "   svc    %0                              \n"
+            "   svc    %1                              \n"
 #endif
 
             "   bxns   lr                              \n"
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "reent_panic2:                             \n"
-            "   svc    %1                              \n"
+            "   svc    %0                              \n"
             "   b      .                               \n"
 #endif
             : :
+            "I" (TFM_SVC_PSA_PANIC),
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "i" (tfm_spm_client_psa_version),
-            "I" (TFM_SVC_PSA_PANIC),
             "i" (spm_interface_spcall_dispatcher)
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "i" (tfm_spm_client_psa_version)
 #else
-            "I" (TFM_SVC_PSA_VERSION),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_VERSION)
 #endif
     );
 }
@@ -123,31 +133,36 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
 
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "   push   {r0-r4, lr}                     \n"
-            "   ldr    r0, =%a0                        \n"
+            "   ldr    r0, =%a1                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
             "   bl     %a2                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "   push   {r4, lr}                        \n"
+            "   bl     %a1                             \n"
+            "   pop    {r4, lr}                        \n"
 #else
-            "   svc    %0                              \n"
+            "   svc    %1                              \n"
 #endif
 
             "   bxns   lr                              \n"
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "reent_panic3:                             \n"
-            "   svc    %1                              \n"
+            "   svc    %0                              \n"
             "   b      .                               \n"
 #endif
             : :
+            "I" (TFM_SVC_PSA_PANIC),
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "i" (tfm_spm_client_psa_connect),
-            "I" (TFM_SVC_PSA_PANIC),
             "i" (spm_interface_spcall_dispatcher)
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "i" (psa_connect_direct)
 #else
-            "I" (TFM_SVC_PSA_CONNECT),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_CONNECT)
 #endif
     );
 }
@@ -170,31 +185,36 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
 
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "   push   {r0-r4, lr}                     \n"
-            "   ldr    r0, =%a0                        \n"
+            "   ldr    r0, =%a1                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
             "   bl     %a2                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "   push   {r4, lr}                        \n"
+            "   bl     %a1                             \n"
+            "   pop    {r4, lr}                        \n"
 #else
-            "   svc    %0                              \n"
+            "   svc    %1                              \n"
 #endif
 
             "   bxns   lr                              \n"
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "reent_panic4:                             \n"
-            "   svc    %1                              \n"
+            "   svc    %0                              \n"
             "   b      .                               \n"
 #endif
             : :
+            "I" (TFM_SVC_PSA_PANIC),
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "i" (tfm_spm_client_psa_call),
-            "I" (TFM_SVC_PSA_PANIC),
             "i" (spm_interface_spcall_dispatcher)
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "i" (tfm_psa_call_pack_direct)
 #else
-            "I" (TFM_SVC_PSA_CALL),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_CALL)
 #endif
     );
 }
@@ -212,31 +232,36 @@ void tfm_psa_close_veneer(psa_handle_t handle)
 
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "   push   {r0-r4, lr}                     \n"
-            "   ldr    r0, =%a0                        \n"
+            "   ldr    r0, =%a1                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
             "   bl     %a2                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "   push   {r4, lr}                        \n"
+            "   bl     %a1                             \n"
+            "   pop    {r4, lr}                        \n"
 #else
-            "   svc    %0                              \n"
+            "   svc    %1                              \n"
 #endif
 
             "   bxns   lr                              \n"
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "reent_panic5:                             \n"
-            "   svc    %1                              \n"
+            "   svc    %0                              \n"
             "   b      .                               \n"
 #endif
             : :
+            "I" (TFM_SVC_PSA_PANIC),
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "i" (tfm_spm_client_psa_close),
-            "I" (TFM_SVC_PSA_PANIC),
             "i" (spm_interface_spcall_dispatcher)
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+            "i" (psa_close_direct)
 #else
-            "I" (TFM_SVC_PSA_CLOSE),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_CLOSE)
 #endif
     );
 }

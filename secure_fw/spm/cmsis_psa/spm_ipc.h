@@ -67,7 +67,8 @@
 /* Message struct to collect parameter from client */
 struct tfm_msg_body_t {
     int32_t magic;
-    struct service_t *service;         /* RoT service pointer            */
+    struct partition_t *p_client;      /* Caller partition               */
+    struct service_t *service;         /* RoT service pointer           */
     struct sync_obj_t ack_evnt;        /* Event for ack response         */
     psa_msg_t msg;                     /* PSA message body               */
     psa_invec invec[PSA_MAX_IOVEC];    /* Put in/out vectors in msg body */
@@ -92,10 +93,16 @@ struct partition_t {
     void                               *p_boundaries;
     void                               *p_interrupts;
     void                               *p_metadata;
-    struct thread_t                    thrd;
+    union {
+        struct thread_t                    thrd;
+        uint32_t                           state;
+    };
     struct sync_obj_t                  waitobj;
     struct context_ctrl_t              ctx_ctrl;
-    struct bi_list_node_t              msg_list;
+    union {
+        struct bi_list_node_t              msg_list;
+        struct tfm_msg_body_t              *p_msg;
+    };
     uint32_t                           signals_allowed;
     uint32_t                           signals_waiting;
     uint32_t                           signals_asserted;
@@ -127,7 +134,6 @@ struct tfm_conn_handle_t {
                                          *  - non secure client endpoint id.
                                          */
     struct tfm_msg_body_t internal_msg; /* Internal message for message queue */
-    struct service_t *service;          /* RoT service pointer                */
     struct bi_list_node_t list;         /* list node                          */
 };
 

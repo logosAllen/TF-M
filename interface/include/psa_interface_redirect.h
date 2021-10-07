@@ -53,6 +53,22 @@
 #define psa_reset_signal         psa_reset_signal_spcall
 #define psa_rot_lifecycle_state  psa_rot_lifecycle_state_spcall
 
+#elif defined(CONFIG_TFM_PSA_API_DIRECT_CALL)
+
+#define psa_framework_version    tfm_spm_client_psa_framework_version
+#define psa_version              tfm_spm_client_psa_version
+#define psa_connect              psa_connect_direct
+#define tfm_psa_call_pack        tfm_psa_call_pack_direct
+#define psa_close                psa_close_direct
+#define psa_wait                 tfm_spm_partition_psa_wait
+#define psa_read                 tfm_spm_partition_psa_read
+#define psa_skip                 tfm_spm_partition_psa_skip
+#define psa_write                tfm_spm_partition_psa_write
+
+#else
+
+#error "NO ABI is chosen, check configurations."
+
 #endif
 
 #endif /* __PSA_INTERFACE_REDIRECT_H__ */
