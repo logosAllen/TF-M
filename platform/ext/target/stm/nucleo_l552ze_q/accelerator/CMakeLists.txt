@@ -46,6 +46,7 @@ if(BL2)
             ${PLATFORM_DIR}/ext/target/stm/common/stm32l5xx/hal/Inc/
             ${PLATFORM_DIR}/ext/target/stm/common/stm32l5xx/Device/Include/
             ${PLATFORM_DIR}/ext/cmsis
+            ${PLATFORM_DIR}/include
     )
 
 endif()
