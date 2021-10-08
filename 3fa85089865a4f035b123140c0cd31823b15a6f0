@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa465ea_85da7271",
+        "filename": "secure_fw/spm/cmsis_psa/thread_compact.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T06:09:55Z",
+      "side": 1,
+      "message": "What does \"compact\" mean here?",
+      "revId": "3fa85089865a4f035b123140c0cd31823b15a6f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9421e9b1_b48d256c",
+        "filename": "secure_fw/spm/cmsis_psa/thread_single.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T06:09:55Z",
+      "side": 1,
+      "message": "Can \"thread_shared.c\" fit SFN use case more?",
+      "revId": "3fa85089865a4f035b123140c0cd31823b15a6f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d615d46e_cbb78775",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T06:09:55Z",
+      "side": 1,
+      "message": "If SFN and IPC cannot be enabled both, is this directive necessary?\nCan backend_sfn.c and backend_ipc.c be selected in cmake?",
+      "revId": "3fa85089865a4f035b123140c0cd31823b15a6f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef34d044_e349e01a",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T06:09:55Z",
+      "side": 1,
+      "message": "static void?",
+      "revId": "3fa85089865a4f035b123140c0cd31823b15a6f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724f7649_30ac07c3",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T06:09:55Z",
+      "side": 1,
+      "message": "cared about",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "3fa85089865a4f035b123140c0cd31823b15a6f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb19bb5_ca068dc7",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T06:09:55Z",
+      "side": 1,
+      "message": "can be aligned with \u0026p_pt-\u003ethrd.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "3fa85089865a4f035b123140c0cd31823b15a6f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c93807_b516dfd4",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T06:09:55Z",
+      "side": 1,
+      "message": "It can be aligned with \u0026p_pt-\u003ethrd.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "3fa85089865a4f035b123140c0cd31823b15a6f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
