@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -62,6 +62,7 @@ struct tfm_plat_rotpk_t {
     const uint8_t  hash_len;
 };
 
+#ifdef TFM_PARTITION_CRYPTO
 /**
  * \brief Gets key material derived from the hardware unique key.
  *
@@ -81,6 +82,7 @@ enum tfm_plat_err_t tfm_plat_get_huk_derived_key(const uint8_t *label,
                                                  size_t context_size,
                                                  uint8_t *key,
                                                  size_t key_size);
+#endif /* TFM_PARTITION_CRYPTO */
 
 #ifdef SYMMETRIC_INITIAL_ATTESTATION
 /**

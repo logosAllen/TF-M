@@ -20,8 +20,11 @@
 #include "psa/crypto_types.h"
 #include "tfm_plat_crypto_keys.h"
 #include "tfm_plat_otp.h"
+#ifdef TFM_PARTITION_CRYPTO
 #include "mbedtls/hkdf.h"
+#endif /* TFM_PARTITION_CRYPTO */
 
+#ifdef TFM_PARTITION_CRYPTO
 enum tfm_plat_err_t tfm_plat_get_huk_derived_key(const uint8_t *label,
                                                  size_t label_size,
                                                  const uint8_t *context,
@@ -68,6 +71,7 @@ out:
     return err;
 #endif /* CRYPTO_HW_ACCLERATOR */
 }
+#endif /* TFM_PARTITION_CRYPTO */
 
 #ifdef SYMMETRIC_INITIAL_ATTESTATION
 enum tfm_plat_err_t tfm_plat_get_symmetric_iak(uint8_t *key_buf,

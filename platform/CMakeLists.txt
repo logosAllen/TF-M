@@ -73,7 +73,7 @@ target_link_libraries(platform_s
         tfm_secure_api
         tfm_arch
         tfm_partition_defs
-        crypto_service_mbedtls
+        $<$<BOOL:${TFM_PARTITION_CRYPTO}>:crypto_service_mbedtls>
 )
 
 target_compile_definitions(platform_s
