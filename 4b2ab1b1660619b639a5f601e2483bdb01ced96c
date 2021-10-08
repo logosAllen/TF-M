@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "870605c2_397eac05",
+        "filename": "secure_fw/spm/include/current.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-08T09:52:07Z",
+      "side": 1,
+      "message": "thread.h is a pure thread management logic, while current.h is for set/get current CALLER and involves partition members, also work for SFN model. Hence the scope is a bit different, even though they looks surrounding threads.",
+      "parentUuid": "5f8588f9_7456815f",
+      "revId": "4b2ab1b1660619b639a5f601e2483bdb01ced96c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc88786c_ad8906ab",
         "filename": "secure_fw/spm/include/current.h",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-08T05:50:49Z",
       "side": 1,
       "message": "It can be more safe if wrapping it with do while.\n\ndo {\n   CURRENT_THREAD-\u003ep_context_ctrl \u003d (void *)(x);\n} while (0)",
+      "range": {
+        "startLine": 25,
+        "startChar": 32,
+        "endLine": 25,
+        "endChar": 76
+      },
+      "revId": "4b2ab1b1660619b639a5f601e2483bdb01ced96c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704d5d92_1bc81193",
+        "filename": "secure_fw/spm/include/current.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-08T09:52:07Z",
+      "side": 1,
+      "message": "There will one checkpatch warning saying that one line statement is not worthy of being do-while(0).",
+      "parentUuid": "dc88786c_ad8906ab",
       "range": {
         "startLine": 25,
         "startChar": 32,
