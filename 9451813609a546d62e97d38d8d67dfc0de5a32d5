@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed4f207_0006ca17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T05:33:16Z",
+      "side": 1,
+      "message": "differences",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c83e65f_42b83711",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T05:33:16Z",
+      "side": 1,
+      "message": "As it is already implemented as a MACRO, why not further define it as a pointer?\nSuch as PARTITION_LIST_ADDR and you can skip \"\u0026\".",
+      "range": {
+        "startLine": 298,
+        "startChar": 31,
+        "endLine": 298,
+        "endChar": 45
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33a6dbd_59699a84",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T05:33:16Z",
+      "side": 1,
+      "message": "what does pldi mean?",
+      "range": {
+        "startLine": 591,
+        "startChar": 42,
+        "endLine": 591,
+        "endChar": 46
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f2cac0_e9cec947",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T05:33:16Z",
+      "side": 1,
+      "message": "It sounds more like signals_set, instead of services_set.",
+      "range": {
+        "startLine": 592,
+        "startChar": 13,
+        "endLine": 592,
+        "endChar": 26
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9cbcc4_259c4116",
+        "filename": "secure_fw/spm/ffm/backend.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T05:33:16Z",
+      "side": 1,
+      "message": "You can instead directly defines function pointers in the structure:\n\n    struct backend_instance_t {\n        /*\n         * Runtime model-specific component initialization routine. This is\n         * an `assuredly` function, would panic if any error occurred.\n         */\n        void (*comp_init_fn_t)(struct partition_t *p_pt,\n                               uint32_t services_set);\n\n        /*\n         * Runtime model-specific kick-off method for the whole system.\n         * Returns a hardware-specific control value, which is transparent\n         * to SPM common logic.\n         */\n        uint32_t (*system_run_fn_t)(void);\n\n        /* Runtime model-specific message handling mechanism. */\n        psa_status_t (*messaging_fn_t)(struct service_t *p_serv,\n                                       struct tfm_msg_body_t *p_msg);\n};\n\nThe definitions above can be more clear.\n\nBesides, I\u0027d suggest to name the structure as\n    struct backend_ops_t;\nand embed it into struct abckend_instance_t if it is necessary.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424f1a1d_cafedd63",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T05:33:16Z",
+      "side": 1,
+      "message": "Can this be removed?\n\nWill backend_ipc.c and backend_sfn.c both exist?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10228f7_0ff56485",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T05:33:16Z",
+      "side": 1,
+      "message": "static void",
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186dd67a_84a5d78c",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T05:33:16Z",
+      "side": 1,
+      "message": "Those variable namings: pldi, ldinf, don\u0027t follow any naming convention well.\nIf you skip the \u0027_\u0027 between keywords, you shall use Hungarian notation instead.\nIf you are following unix style, please add necessary \u0027_\u0027 between keywords. I don\u0027t see any benefit to removing those \u0027_\u0027.\n\nImoo, p_load_info is much more clear then p_ldinf.",
+      "range": {
+        "startLine": 74,
+        "startChar": 42,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
