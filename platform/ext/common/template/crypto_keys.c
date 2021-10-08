@@ -22,6 +22,7 @@
 #include "tfm_plat_otp.h"
 #include "mbedtls/hkdf.h"
 
+#ifdef TFM_PARTITION_CRYPTO
 enum tfm_plat_err_t tfm_plat_get_huk_derived_key(const uint8_t *label,
                                                  size_t label_size,
                                                  const uint8_t *context,
@@ -68,6 +69,7 @@ out:
     return err;
 #endif /* CRYPTO_HW_ACCLERATOR */
 }
+#endif /* TFM_PARTITION_CRYPTO */
 
 #ifdef SYMMETRIC_INITIAL_ATTESTATION
 enum tfm_plat_err_t tfm_plat_get_symmetric_iak(uint8_t *key_buf,

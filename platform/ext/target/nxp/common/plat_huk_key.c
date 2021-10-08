@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2021 Arm Limited. All rights reserved.
  * Copyright 2020 NXP. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -64,6 +64,7 @@ static inline void copy_key(uint8_t *p_dst, const uint8_t *p_src, size_t size)
 }
 #endif
 
+#ifdef TFM_PARTITION_CRYPTO
 enum tfm_plat_err_t tfm_plat_get_huk_derived_key(const uint8_t *label,
                                                  size_t label_size,
                                                  const uint8_t *context,
@@ -158,3 +159,4 @@ enum tfm_plat_err_t tfm_plat_get_huk_derived_key(const uint8_t *label,
 #endif    
     
 }
+#endif /* TFM_PARTITION_CRYPTO */
