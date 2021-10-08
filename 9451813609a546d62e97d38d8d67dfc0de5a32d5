@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1832668_70b6abda",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-08T09:57:01Z",
+      "side": 1,
+      "message": "partition load info",
+      "parentUuid": "b33a6dbd_59699a84",
+      "range": {
+        "startLine": 591,
+        "startChar": 42,
+        "endLine": 591,
+        "endChar": 46
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6f2cac0_e9cec947",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 6
@@ -95,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "695e5434_f9a47007",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-08T09:57:01Z",
+      "side": 1,
+      "message": "signal is IPC specific hence I want to make it transparent in common logic.",
+      "parentUuid": "e6f2cac0_e9cec947",
+      "range": {
+        "startLine": 592,
+        "startChar": 13,
+        "endLine": 592,
+        "endChar": 26
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c9cbcc4_259c4116",
         "filename": "secure_fw/spm/ffm/backend.h",
         "patchSetId": 6
@@ -106,6 +154,30 @@
       "writtenOn": "2021-10-08T05:33:16Z",
       "side": 1,
       "message": "You can instead directly defines function pointers in the structure:\n\n    struct backend_instance_t {\n        /*\n         * Runtime model-specific component initialization routine. This is\n         * an `assuredly` function, would panic if any error occurred.\n         */\n        void (*comp_init_fn_t)(struct partition_t *p_pt,\n                               uint32_t services_set);\n\n        /*\n         * Runtime model-specific kick-off method for the whole system.\n         * Returns a hardware-specific control value, which is transparent\n         * to SPM common logic.\n         */\n        uint32_t (*system_run_fn_t)(void);\n\n        /* Runtime model-specific message handling mechanism. */\n        psa_status_t (*messaging_fn_t)(struct service_t *p_serv,\n                                       struct tfm_msg_body_t *p_msg);\n};\n\nThe definitions above can be more clear.\n\nBesides, I\u0027d suggest to name the structure as\n    struct backend_ops_t;\nand embed it into struct abckend_instance_t if it is necessary.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e528676e_6c9d3233",
+        "filename": "secure_fw/spm/ffm/backend.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-08T09:57:01Z",
+      "side": 1,
+      "message": "ops sounds good.\n\nembed may not be possible, lets see. The idea is:\n\nSFN:\n\nbackends[0] \u003d SFN;\n\nIPC ONLY:\n\nbackends[0] \u003d IPC;\n\nIPC FULL\n\nbackends[0] \u003d SFN;\nbackends[1] \u003d IPC;",
+      "parentUuid": "6c9cbcc4_259c4116",
       "range": {
         "startLine": 37,
         "startChar": 4,
@@ -169,6 +241,30 @@
       "writtenOn": "2021-10-08T05:33:16Z",
       "side": 1,
       "message": "Those variable namings: pldi, ldinf, don\u0027t follow any naming convention well.\nIf you skip the \u0027_\u0027 between keywords, you shall use Hungarian notation instead.\nIf you are following unix style, please add necessary \u0027_\u0027 between keywords. I don\u0027t see any benefit to removing those \u0027_\u0027.\n\nImoo, p_load_info is much more clear then p_ldinf.",
+      "range": {
+        "startLine": 74,
+        "startChar": 42,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed8fc13_27dbfaee",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-08T09:57:01Z",
+      "side": 1,
+      "message": "TODO item. Will create another rename patch for this but avoid it in this one.",
+      "parentUuid": "186dd67a_84a5d78c",
       "range": {
         "startLine": 74,
         "startChar": 42,
