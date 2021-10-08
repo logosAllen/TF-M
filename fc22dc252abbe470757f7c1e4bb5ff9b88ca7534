@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02b70ed4_d10b66f9",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T06:32:19Z",
+      "side": 1,
+      "message": "Thanks for the explanation, Hakon.\nInstead of playing with config file path type, do you think whether it makes sense,\n  - to add a new mbedtls config export path cmake variable.\n  - and TF-M build exports mbedtls config file to that export path if it is specified via external build or command line.",
+      "parentUuid": "deff8157_66bbeca7",
+      "range": {
+        "startLine": 190,
+        "startChar": 114,
+        "endLine": 190,
+        "endChar": 124
+      },
+      "revId": "fc22dc252abbe470757f7c1e4bb5ff9b88ca7534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2cc2417_f4440242",
         "filename": "config/config_default.cmake",
         "patchSetId": 3
