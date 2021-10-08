@@ -16,6 +16,41 @@
       "message": "It looks one STM build failed:\nError: L6218E: Undefined symbol mbedtls_hkdf (referred from stm.o).",
       "revId": "4658a73a525be3abc88156c43a1eade04719ee01",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7e856d_d6eb35ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-10-08T08:30:03Z",
+      "side": 1,
+      "message": "Ah that\u0027s an embarrasing typo, whoops. Thanks for the patch Michel.\n\nIt turns out there\u0027s also a bug in the layout for the nucleo_l552ze_q, would you mind giving a quick check to the patch to fix it sometime https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11806",
+      "revId": "4658a73a525be3abc88156c43a1eade04719ee01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a14e56c_809a7648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-10-08T08:30:03Z",
+      "side": 1,
+      "message": "I think because it\u0027s not in the bl2 copy of mbedtls",
+      "parentUuid": "184df513_ad8039e9",
+      "revId": "4658a73a525be3abc88156c43a1eade04719ee01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
