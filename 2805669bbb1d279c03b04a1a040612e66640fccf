@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ebb1aa_1fcbf20a",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-08T09:30:03Z",
+      "side": 1,
+      "message": "Could you add a comment explaining why we reset the time in a function that clears the interrupt.",
+      "revId": "2805669bbb1d279c03b04a1a040612e66640fccf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
