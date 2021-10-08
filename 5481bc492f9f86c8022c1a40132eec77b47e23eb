@@ -83,6 +83,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2c59155_41cd1393",
+        "filename": "config/fp_config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-10-08T12:45:59Z",
+      "side": 1,
+      "message": "I think as armv8.1-m uses the same lazy stacking solution for MVE this macro should not contain the word FP. If someone in the future only wants to use MVE without FP than setting this config value could be confusing.",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67397f79_8673c267",
         "filename": "config/set_config.cmake",
         "patchSetId": 2
