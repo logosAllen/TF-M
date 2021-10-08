@@ -16,6 +16,24 @@
       "message": "It can be overkilling: can this crypto_key.c be not built at all if TFM_PARTITION_CRYPTO is deselected?\nThe remaining code in crypto_key.c is attestation key fetch. Those code is actually dead as attestation is unavailable if crypto is disabled.\ncrypto_key.c also include some crypto related header files. Those include can be useless if Crypto is disabled.",
       "revId": "4dd91e0a16a38407e419f239e824591ca056a555",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d4db35_336f8156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-10-08T10:19:56Z",
+      "side": 1,
+      "message": "It\u0027s a good point - there\u0027s attestation-related things in there as well, but attestation has a dependency on crypto so it\u0027s fine",
+      "parentUuid": "d1cf9f2b_f0a3a5ba",
+      "revId": "4dd91e0a16a38407e419f239e824591ca056a555",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
