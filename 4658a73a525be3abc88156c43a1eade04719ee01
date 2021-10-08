@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184df513_ad8039e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T06:15:09Z",
+      "side": 1,
+      "message": "It looks one STM build failed:\nError: L6218E: Undefined symbol mbedtls_hkdf (referred from stm.o).",
+      "revId": "4658a73a525be3abc88156c43a1eade04719ee01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
