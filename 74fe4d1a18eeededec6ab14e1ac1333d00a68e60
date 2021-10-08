@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa0d2fa_fbce6ecb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T08:28:58Z",
+      "side": 1,
+      "message": "parsing xxx in xx.h?\nor passing xxx to xx.h?",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0025e83_9ede9860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-08T08:28:58Z",
+      "side": 1,
+      "message": "I notice that there are a lot of directives in code: #if (MCUBOOT_IMAGE_NUMBER \u003d x). If MCUBOOT_IMAGE_NUMBER is passed to c code only if MCUBOOT_IMAGE_NUMBER \u003e\u003d 1, actually we are assuming MCUBOOT_IMAGE_NUMBER is 0 in c code if not defined in cmake. It can be a default C build behavior but I‘m wondering if it can be implemented further.\n\nDo you think if the following alternative can be more comprehensive?\n- Instead of $\u003c$\u003cBOOL:${MCUBOOT_IMAGE_NUMBER}\u003e:MCUBOOT_IMAGE_NUMBER\u003d${MCUBOOT_IMAGE_NUMBER}\u003e, check BL2 instead:\n  $\u003c$\u003cBOOL:${BL2}\u003e:MCUBOOT_IMAGE_NUMBER\u003d${MCUBOOT_IMAGE_NUMBER}\u003e\n- Change \"if !defined(MCUBOOT_IMAGE_NUMBER)\" to \"if !defined(BL2)\" in c source code.\n\nOr\n- Force MCUBOOT_IMAGE_NUMBER \u003d 1 if BL2 \u003d OFF\n  $\u003c$\u003cBOOL:${BL2}\u003e:MCUBOOT_IMAGE_NUMBER\u003d${MCUBOOT_IMAGE_NUMBER}\u003e\n  $\u003c$\u003cNOT:$\u003cBOOL:${BL2}\u003e\u003e:MCUBOOT_IMAGE_NUMBER\u003d1\u003e\n\nBesides, a further improvement can remove MCUBOOT prefix from MCUBOOT_IMAGE_NUMBER. In another word, making a TF-M specific BL_IMAGE_NUMBER config. It is set by BL2 config, such as MCUBOOT_IMAGE_NUMBER.\nIt can help TF-M to assign flash resource and also decouple TF-M from a special BL2.\n ",
+      "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
