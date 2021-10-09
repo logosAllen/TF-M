@@ -19,7 +19,7 @@ target_include_directories(platform_region_defs
         ../common/bl5340/partition
 )
 
-target_sources(platform_s
+target_sources(platform_sp_platform
     PRIVATE
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )

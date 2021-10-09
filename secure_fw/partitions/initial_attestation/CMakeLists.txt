@@ -59,6 +59,7 @@ target_link_libraries(tfm_psa_rot_partition_attestation
     PRIVATE
         tfm_secure_api
         platform_s
+        platform_attest
         tfm_qcbor
         tfm_t_cose_s
         secure_fw
