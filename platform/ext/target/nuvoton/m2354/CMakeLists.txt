@@ -93,7 +93,6 @@ target_sources(platform_s
         ../common/native_drivers/timer_cmsdk_drv.c
         bsp/Library/StdDriver/src/timer.c
         bsp/Library/StdDriver/src/fmc.c
-        ../common/services/src/tfm_platform_system.c
         target_cfg.c
         ../common/spm_hal.c
         ../common/tfm_hal_isolation.c
@@ -103,6 +102,11 @@ target_sources(platform_s
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+)
+
+target_sources(platform_sp_platform
+    INTERFACE
+        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/../common/services/src/tfm_platform_system.c>
 )
 
 target_compile_options(platform_s

@@ -16,8 +16,8 @@ target_include_directories(platform_region_defs
         ../common/nrf9160/partition
 )
 
-target_sources(platform_s
-    PRIVATE
+target_sources(platform_sp_platform
+    INTERFACE
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
 
