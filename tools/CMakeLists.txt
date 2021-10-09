@@ -10,10 +10,12 @@ find_package(Python3)
 
 ############################### Manifest declaration ###########################
 
-get_filename_component(list_name ${TFM_MANIFEST_LIST} NAME)
-configure_file(${TFM_MANIFEST_LIST} ${CMAKE_CURRENT_BINARY_DIR}/${list_name})
+if (TFM_MANIFEST_LIST)
+    get_filename_component(list_name ${TFM_MANIFEST_LIST} NAME)
+    configure_file(${TFM_MANIFEST_LIST} ${CMAKE_CURRENT_BINARY_DIR}/${list_name})
 
-set(MANIFEST_LISTS ${CMAKE_CURRENT_BINARY_DIR}/${list_name})
+    set(MANIFEST_LISTS ${CMAKE_CURRENT_BINARY_DIR}/${list_name})
+endif()
 
 if (TFM_NS_REG_TEST OR TFM_S_REG_TEST)
     list(APPEND TEMP_EXTRA_MANIFEST_LISTS ${TFM_TEST_PATH}/test_services/tfm_test_manifest_list.yaml)
@@ -21,6 +23,10 @@ endif()
 
 if (TFM_EXTRA_MANIFEST_LIST_FILES)
     list(APPEND TEMP_EXTRA_MANIFEST_LISTS ${TFM_EXTRA_MANIFEST_LIST_FILES})
+endif()
+
+if (NOT TEMP_EXTRA_MANIFEST_LISTS)
+    message(FATAL_ERROR "Manifest list is EMPTY.")
 endif()
 
 # Build up out-of-tree manifest list array
