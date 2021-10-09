@@ -11,6 +11,10 @@ cmake_policy(SET CMP0079 NEW)
 add_library(platform_s STATIC)
 add_library(platform_region_defs INTERFACE)
 add_library(platform_common_interface INTERFACE)
+add_library(platform_its INTERFACE) # Platform dependent for ITS Partition
+add_library(platform_ps INTERFACE) # Platform dependent for PS Partition
+add_library(platform_attest INTERFACE) # Platform dependent for Attestation Partition
+add_library(platform_sp_platform INTERFACE) # Platform dependent for Platform Partition
 
 # under the multicore topology, NS is declared in the same place as the PSA
 # interface so that it picks up the compiler definitions for the NS CPU
@@ -46,13 +50,10 @@ target_include_directories(platform_s
 
 target_sources(platform_s
     PRIVATE
-        $<$<BOOL:${TFM_PARTITION_PROTECTED_STORAGE}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/tfm_hal_ps.c>
-        $<$<BOOL:${TFM_PARTITION_INTERNAL_TRUSTED_STORAGE}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/tfm_hal_its.c>
         ext/common/tfm_platform.c
         $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/uart_stdout.c>
         $<$<BOOL:${TFM_SPM_LOG_RAW_ENABLED}>:ext/common/tfm_hal_spm_logdev_peripheral.c>
         ext/common/tfm_hal_memory_symbols.c
-        $<$<BOOL:${PLATFORM_DEFAULT_ATTEST_HAL}>:ext/common/template/attest_hal.c>
         $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:ext/common/template/nv_counters.c>
         $<$<AND:$<BOOL:${TFM_PARTITION_CRYPTO}>,$<BOOL:${PLATFORM_DEFAULT_CRYPTO_KEYS}>>:ext/common/template/crypto_keys.c>
         $<$<BOOL:${PLATFORM_DEFAULT_ROTPK}>:ext/common/template/tfm_rotpk.c>
@@ -171,4 +172,22 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${TEST_PSA_API}>:PSA_API_TEST_${TEST_PSA_API}>
         $<$<BOOL:${FORWARD_PROT_MSG}>:FORWARD_PROT_MSG=${FORWARD_PROT_MSG}>
         $<$<BOOL:${TFM_CODE_SHARING}>:CODE_SHARING>
+)
+
+#============================ Platform ITS ====================================#
+target_sources(platform_its
+    INTERFACE
+        $<$<BOOL:${TFM_PARTITION_INTERNAL_TRUSTED_STORAGE}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/tfm_hal_its.c>
+)
+
+#============================ Platform PS  ====================================#
+target_sources(platform_ps
+    INTERFACE
+        $<$<BOOL:${TFM_PARTITION_PROTECTED_STORAGE}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/tfm_hal_ps.c>
+)
+
+#========================= Platform Attestation ===============================#
+target_sources(platform_attest
+    INTERFACE
+        $<$<BOOL:${PLATFORM_DEFAULT_ATTEST_HAL}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/template/attest_hal.c>
 )

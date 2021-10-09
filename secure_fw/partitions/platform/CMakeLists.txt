@@ -42,6 +42,7 @@ target_include_directories(tfm_partitions
 target_link_libraries(tfm_psa_rot_partition_platform
     PRIVATE
         platform_s
+        platform_sp_platform
         psa_interface
         tfm_secure_api
         tfm_arch
