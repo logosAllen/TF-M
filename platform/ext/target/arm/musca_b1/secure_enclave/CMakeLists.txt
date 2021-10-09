@@ -79,6 +79,10 @@ target_sources(platform_s
         target_cfg.c
         tfm_hal_isolation.c
         uart_stdout.c
+)
+
+target_sources(platform_sp_platform
+    INTERFACE
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
 
