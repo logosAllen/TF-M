@@ -47,6 +47,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24681712_2eee03dc",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-09T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c83e65f_42b83711",
+      "range": {
+        "startLine": 298,
+        "startChar": 31,
+        "endLine": 298,
+        "endChar": 45
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33a6dbd_59699a84",
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "partition load info",
       "parentUuid": "b33a6dbd_59699a84",
+      "range": {
+        "startLine": 591,
+        "startChar": 42,
+        "endLine": 591,
+        "endChar": 46
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93be5ec1_960e228d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-09T06:08:20Z",
+      "side": 1,
+      "message": "Will refine all the names in a separate patch.",
+      "parentUuid": "f1832668_70b6abda",
       "range": {
         "startLine": 591,
         "startChar": 42,
@@ -273,6 +321,30 @@
       "writtenOn": "2021-10-08T05:33:16Z",
       "side": 1,
       "message": "Can this be removed?\n\nWill backend_ipc.c and backend_sfn.c both exist?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ae1e25_635e6d36",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-09T06:08:20Z",
+      "side": 1,
+      "message": "Can be removed at present as only one backend can be selected. Later when mix mode is supported this needs to be put (or in some other way?).",
+      "parentUuid": "424f1a1d_cafedd63",
       "range": {
         "startLine": 20,
         "startChar": 0,
