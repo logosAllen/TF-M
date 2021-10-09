@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "550c9c7b_ab5c1364",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-09T05:35:56Z",
+      "side": 1,
+      "message": "Well, let\u0027s use service_setting.",
+      "parentUuid": "7629eac8_884ddacc",
+      "range": {
+        "startLine": 592,
+        "startChar": 13,
+        "endLine": 592,
+        "endChar": 26
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c9cbcc4_259c4116",
         "filename": "secure_fw/spm/ffm/backend.h",
         "patchSetId": 6
