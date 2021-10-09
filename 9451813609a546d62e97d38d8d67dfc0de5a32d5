@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7629eac8_884ddacc",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-09T01:11:17Z",
+      "side": 1,
+      "message": "OK. Well, service_set is a bit vague. service_config or service_setting maybe?",
+      "parentUuid": "695e5434_f9a47007",
+      "range": {
+        "startLine": 592,
+        "startChar": 13,
+        "endLine": 592,
+        "endChar": 26
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c9cbcc4_259c4116",
         "filename": "secure_fw/spm/ffm/backend.h",
         "patchSetId": 6
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "ops sounds good.\n\nembed may not be possible, lets see. The idea is:\n\nSFN:\n\nbackends[0] \u003d SFN;\n\nIPC ONLY:\n\nbackends[0] \u003d IPC;\n\nIPC FULL\n\nbackends[0] \u003d SFN;\nbackends[1] \u003d IPC;",
       "parentUuid": "6c9cbcc4_259c4116",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "9451813609a546d62e97d38d8d67dfc0de5a32d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637efb7a_59414e23",
+        "filename": "secure_fw/spm/ffm/backend.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-09T01:11:17Z",
+      "side": 1,
+      "message": "I mean, currently there is no other member in this structure, so probably it can be named as backend_ops_t.\nSo backend[0] \u003d SFN_BACKEND; or backend_ops[1] \u003d IPC_BACKEND;\n\nLater, if more members are required in backends:\n    struct backend_instance_t {\n        member_1;\n        member_2;\n\n        backend_ops_t ops;\n    }\n\nUsually it is recommend to separate ops and other members as ops can be a bit messy.\nSo backend[0] \u003d SFN_BACKEND; and backend[0]-\u003eops.messaging, etc.",
+      "parentUuid": "e528676e_6c9d3233",
       "range": {
         "startLine": 37,
         "startChar": 4,
