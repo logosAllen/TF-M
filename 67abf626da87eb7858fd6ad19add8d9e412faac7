@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28356c71_e74d18ab",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-09T08:05:13Z",
+      "side": 1,
+      "message": "Sorry for nit.\nI\u0027m wondering if the both can be moved to tf-m-test config file. Those two belong to regression test scope and all the other regression test configs have been moved tf-m-tests. So it looks a bit weird to keep those two here.\n\nIf those two are moved to tf-m-tests default config file, line 36 ~ 45 in next file can be also implemented as other NS_TEST flags.\n\n    foreach(CACHE_VAR ${CACHE_VARS})\n        string(REGEX MATCH \"^EXTRA_NS_TEST_SUITES_PATHS\" _FOUND \"${CACHE_VAR}\")\n        if (_FOUND AND \"${${CACHE_VAR}}\")\n            set(TFM_NS_REG_TEST ON)\n            break()\n        endif()\n    endforeach()\n\n    foreach(CACHE_VAR ${CACHE_VARS})\n        string(REGEX MATCH \"^EXTRA_S_TEST_SUITES_PATHS\" _FOUND \"${CACHE_VAR}\")\n        if (_FOUND AND \"${${CACHE_VAR}}\")\n            set(TFM_S_REG_TEST ON)\n            break()\n        endif()\n    endforeach()",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 209
+      },
+      "revId": "67abf626da87eb7858fd6ad19add8d9e412faac7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
