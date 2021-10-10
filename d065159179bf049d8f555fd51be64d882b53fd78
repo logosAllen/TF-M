@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccff1019_2b74617d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-10T12:18:01Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2:\n\u003e \n\u003e Might it be better to instead add \"TEST_PSA_API\u003dCRYPTO AND TFM_LEVEL\u003c2\" as an invalid config? Since in this case the memory protect flag is now being added for level 1, which might not make sense\n\nHi, should platform code protect memory when TFM_LEVEL\u003d1 and CONFIG_TFM_ENABLE_MEMORY_PROTECT, or should it disregard CONFIG_TFM_ENABLE_MEMORY_PROTECT and just adhere to the TFM_LEVEL ?",
+      "revId": "d065159179bf049d8f555fd51be64d882b53fd78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
