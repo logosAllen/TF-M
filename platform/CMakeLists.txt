@@ -42,6 +42,7 @@ target_include_directories(platform_common_interface
 target_include_directories(platform_s
     PUBLIC
         $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/accelerator/interface>
+        ${CMAKE_CURRENT_SOURCE_DIR}/../secure_fw/partitions/lib/sprt/include
 )
 
 target_sources(platform_s
