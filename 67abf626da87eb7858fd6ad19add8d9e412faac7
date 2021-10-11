@@ -22,6 +22,30 @@
       },
       "revId": "67abf626da87eb7858fd6ad19add8d9e412faac7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c500fcea_8eaf7634",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-10-11T02:31:41Z",
+      "side": 1,
+      "message": "As I test, the STRING variable EXTRA_S_TEST_SUITES_PATHS cannot be checked by if(\"${${CACHE_VAR}}\"), so I will just move the declaration to tf-m-tests repo.",
+      "parentUuid": "28356c71_e74d18ab",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 209
+      },
+      "revId": "67abf626da87eb7858fd6ad19add8d9e412faac7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
