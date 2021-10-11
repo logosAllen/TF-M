@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157e12f2_fb322691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-10-11T13:32:52Z",
+      "side": 1,
+      "message": "Following config \n-DTFM_PLATFORM\u003dstm/nucleo_l552ze_q -DTEST_NS\u003dON -DTEST_S\u003dON -DTFM_PROFILE\u003dprofile_medium\n -DCMAKE_BUILD_TYPE\u003dRelWithDebInfo\ntest ok , with GNUARM build",
+      "revId": "9fee2b9f9476e78e39a618fd030f59df89fa4193",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
