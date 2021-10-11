@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da765504_1a699b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-11T13:09:15Z",
+      "side": 1,
+      "message": "After ECDH patch merge, this patch needs to refactor the utility functions for ECC to be able to build correctly (currently, there are duplicated symbols)",
+      "revId": "14e069666743a70b2f23eecb9144ac72ce9f5ec5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
