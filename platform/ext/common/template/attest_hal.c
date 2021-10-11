@@ -29,6 +29,19 @@ static enum tfm_security_lifecycle_t map_otp_lcs_to_tfm_slc(enum plat_otp_lcs_t 
     }
 }
 
+static size_t local_strnlen(const char *s, size_t maxlen)
+{
+    size_t idx;
+
+    for (idx = 0; idx < maxlen; idx++) {
+        if (s[idx] == '\0') {
+            return idx;
+        }
+    }
+
+    return idx;
+}
+
 enum tfm_security_lifecycle_t tfm_attest_hal_get_security_lifecycle(void)
 {
     enum plat_otp_lcs_t otp_lcs;
@@ -58,7 +71,7 @@ tfm_attest_hal_get_verification_service(uint32_t *size, uint8_t *buf)
         return err;
     }
 
-    *size = strnlen((char*)buf, otp_size);
+    *size = local_strnlen((char*)buf, otp_size);
 
     return TFM_PLAT_ERR_SUCCESS;
 }
@@ -79,7 +92,7 @@ tfm_attest_hal_get_profile_definition(uint32_t *size, uint8_t *buf)
         return err;
     }
 
-    *size = strnlen((char*)buf, otp_size);
+    *size = local_strnlen((char*)buf, otp_size);
 
     return TFM_PLAT_ERR_SUCCESS;
 }
@@ -132,7 +145,7 @@ enum tfm_plat_err_t tfm_plat_get_hw_version(uint32_t *size, uint8_t *buf)
         return err;
     }
 
-    *size = strnlen((char*)buf, otp_size);
+    *size = local_strnlen((char*)buf, otp_size);
 
     return TFM_PLAT_ERR_SUCCESS;
 }
