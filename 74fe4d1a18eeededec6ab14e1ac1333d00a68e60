@@ -81,6 +81,24 @@
       "parentUuid": "a0025e83_9ede9860",
       "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2757af5c_cf143edb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-11T07:45:21Z",
+      "side": 1,
+      "message": "OK.\n\nI also find out that sometimes MCUBOOT_IMAGE_NUMBER is checked without checking if it is defined: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/musca_s1/partition/region_defs.h#n82\n\nSo if MCUBOOT_IMAGE_NUMBER is not defined and its value is not passed into region_defs.h, it will goes to # else branch (https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/musca_s1/partition/region_defs.h#n91), right? Is it expected?",
+      "parentUuid": "5603650e_2382090c",
+      "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
