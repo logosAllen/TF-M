@@ -13,6 +13,8 @@
 #include "tfm_plat_device_id.h"
 #include "tfm_plat_otp.h"
 
+size_t strnlen(const char *s, size_t maxlen);
+
 static enum tfm_security_lifecycle_t map_otp_lcs_to_tfm_slc(enum plat_otp_lcs_t lcs) {
     switch (lcs) {
         case PLAT_OTP_LCS_ASSEMBLY_AND_TEST:
