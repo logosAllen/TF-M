@@ -99,6 +99,24 @@
       "parentUuid": "5603650e_2382090c",
       "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd235419_9fdc685e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T08:02:50Z",
+      "side": 1,
+      "message": "Good point. When MCUBOOT_IMAGE_NUMBER is not defined, it should goes to the # if branch. I will fix it.",
+      "parentUuid": "2757af5c_cf143edb",
+      "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
