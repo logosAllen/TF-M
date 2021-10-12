@@ -135,6 +135,24 @@
       "parentUuid": "bd235419_9fdc685e",
       "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84839735_5b5e0b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T11:09:55Z",
+      "side": 1,
+      "message": "I agree when no BL2, the build system should tell whether the nonsecure image and secure image should be combined or not. The problem is when BL2 is not enabled, the current flash layout may do not work for the new bootloader. For example, the current image format is:\nBL2_HEADER_SIZE + image + BL2_TRAILER_SIZE. The new bootloader may use a completely different format.\nSo more details should be taken into consideration to decouple TF-M from MCUboot. Let\u0027s talk it offline.",
+      "parentUuid": "25ad338c_9d693cf5",
+      "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
