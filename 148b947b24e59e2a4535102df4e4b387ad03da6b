@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3db1873_36ea4a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T06:53:35Z",
+      "side": 1,
+      "message": "Sorry for the late comments.",
+      "revId": "148b947b24e59e2a4535102df4e4b387ad03da6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862f5565_5b3e3442",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T06:53:35Z",
+      "side": 1,
+      "message": "Why 128 is chosen here? How about program unit \u003e 128?\nAlso, TFM_HAL_ITS_PROGRAM_UNIT should be used instead of TFM_HAL_FLASH_PROGRAM_UNIT.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 75
+      },
+      "revId": "148b947b24e59e2a4535102df4e4b387ad03da6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32abe48c_9ea804a3",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T06:53:35Z",
+      "side": 1,
+      "message": "The size of \u0027block\u0027 is not always program unit aligned. Also the copy_size in the last time may not be the size of \u0027block\u0027. So the \u0027address\u0027 and \u0027size\u0027 parameter cannot be guaranteed to be program unit aligned.",
+      "range": {
+        "startLine": 139,
+        "startChar": 40,
+        "endLine": 139,
+        "endChar": 51
+      },
+      "revId": "148b947b24e59e2a4535102df4e4b387ad03da6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7d4c4f_9c89379c",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T06:53:35Z",
+      "side": 1,
+      "message": "I think the backup area is for protecting power failure, right?\nI this function,\nThe target field in the TFM_OTP_NV_COUNTERS_AREA_ADDR area is erased.\nThen read the value from the backup area and update the field value.\nProgram back to TFM_OTP_NV_COUNTERS_AREA_ADDR area.\nUpdate the backup area with the new main area.\n\nThe question is what if power failure happens in step 1? The  initial_value and the is_valid field are both good. So when next ime booting up, the main area will be used. But this field has been erased.\nSo I think the is_valid field should be updated to invalid before updating the main area.",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "148b947b24e59e2a4535102df4e4b387ad03da6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a4006b_b03504c3",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T06:53:35Z",
+      "side": 1,
+      "message": "+ TFM_OTP_NV_COUNTERS_SECTOR_SIZE is not always necessary. If round_down(offset + cnt, TFM_OTP_NV_COUNTERS_SECTOR_SIZE) equal to offset + cnt, then it is not necessary to add another TFM_OTP_NV_COUNTERS_SECTOR_SIZE",
+      "range": {
+        "startLine": 183,
+        "startChar": 10,
+        "endLine": 183,
+        "endChar": 43
+      },
+      "revId": "148b947b24e59e2a4535102df4e4b387ad03da6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2705497_254e8e53",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T06:53:35Z",
+      "side": 1,
+      "message": "black before (",
+      "revId": "148b947b24e59e2a4535102df4e4b387ad03da6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70941b97_eb92c527",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T06:53:35Z",
+      "side": 1,
+      "message": "Is program unit alignment considered here?",
+      "range": {
+        "startLine": 207,
+        "startChar": 40,
+        "endLine": 207,
+        "endChar": 51
+      },
+      "revId": "148b947b24e59e2a4535102df4e4b387ad03da6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6ce717_647c7c2d",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T06:53:35Z",
+      "side": 1,
+      "message": "Why the is_valid in the backup area is not checked and only init_value is checked here?",
+      "range": {
+        "startLine": 283,
+        "startChar": 11,
+        "endLine": 283,
+        "endChar": 56
+      },
+      "revId": "148b947b24e59e2a4535102df4e4b387ad03da6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4546fa07_7348856c",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-12T06:53:35Z",
+      "side": 1,
+      "message": "Is program unit alignment of the address and size considered here?",
+      "range": {
+        "startLine": 300,
+        "startChar": 48,
+        "endLine": 300,
+        "endChar": 59
+      },
+      "revId": "148b947b24e59e2a4535102df4e4b387ad03da6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
