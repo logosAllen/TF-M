@@ -117,6 +117,24 @@
       "parentUuid": "2757af5c_cf143edb",
       "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ad338c_9d693cf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-12T08:57:30Z",
+      "side": 1,
+      "message": "OK. That\u0027s one of the reason why I suggested to replace MCUBOOT_IMAGE_NUMBER in C code with TFM_IMAGE_NUMBER. But it is off topic. Just a minor idea about potential change later. Please ignore the following if it doesn\u0027t make sense. :)\n\nWhen BL2 is OFF, it is a bit weird to define MCUBOOT_IMAGE_NUMBER. But TFM_IMAGE_NUMBER is an independent variable as TF-M image number is a valid value even if BL2 is OFF.\n\nSo the logic is:\n    set TFM_IMAGE_NUMBER as 1 by default\n\n    if (BL2)\n        set(TFM_IMAGE_NUMBER MCUBOOT_IMAGE_NUMBER)\n\n    add_compile_flag(...\n          TFM_IMAGE_NUMBER\u003d${TFM_IMAGE_NUMBER}\n    )",
+      "parentUuid": "bd235419_9fdc685e",
+      "revId": "74fe4d1a18eeededec6ab14e1ac1333d00a68e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
