@@ -256,6 +256,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74211012_98c3a5e4",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-13T10:23:27Z",
+      "side": 1,
+      "message": "Just to clarify: CMAKE_SYSTEM_ARCH is an internal CMake variable used in Armclang only. It is only documented at this policy: https://cmake.org/cmake/help/latest/policy/CMP0123.html\nFor GCC there is no such automatic mechanism in place, we are adding the necessary flags at #102-112.\nMaybe TFM_SYSTEM_ARCH or TFM_SYSTEM_ARC_W_MODIFIERS would suit better.\nOr go with adding the modifiers to CMAKE_SYSTEM_ARCHITECTURE and do the conditionals in other CMakeLists.txt based on TFM_SYSTEM_ARCHITECTURE.",
+      "parentUuid": "d244be60_a191703f",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed5f0f40_f0a0b1a3",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 1
