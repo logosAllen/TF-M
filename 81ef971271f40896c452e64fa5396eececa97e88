@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4c3d45b_85b8c51b",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T07:15:08Z",
+      "side": 1,
+      "message": "But after the first meta block is calculated, the flag initialized is set.\nSo during the following meta blocks, only the loop in line 596 is executed. As j *always* starts from 2, so I guess the first two bytes are ignored in the following meta blocks.",
+      "parentUuid": "212821cb_57368274",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 9
+      },
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2812849e_83d637af",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
         "patchSetId": 2
