@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f8bd639_7b06a471",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T06:01:57Z",
+      "side": 1,
+      "message": "Hmmm, I\u0027m sorry but I didn\u0027t heard of \"standard\" XOR calculation. AFAIK, there are multiple XOR \"based\" checksum algorithm, such as LRC and CRC. So imoo, it is unnecessary to stick to a certain algorithm. As long as the checksum works for ITS, it is fine.\n\nRegarding the implementation here, I\u0027m out of curiosity why the first two bytes of each block_meta are ignored, except the first block_meta?",
+      "parentUuid": "e3d0044f_a6475884",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 9
+      },
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2812849e_83d637af",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
         "patchSetId": 2
@@ -331,6 +355,30 @@
       "side": 1,
       "message": "The empty FS can be created in two cases:\n1. The very initial bootup. There are no PS assets.\n2. There are PS assets. But for some reason, the metadata is broken.\nThis log helps users get the information that the initial file system is not valid and an empty one is created, ie, all the PS assets are removed.\nWithout this log, the PS assets are removed silently when the medata is not valid, for example, there is something wrong when calculating the XOR value.",
       "parentUuid": "4be7399b_f4c41db3",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 98
+      },
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c190c18_f3842375",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T06:01:57Z",
+      "side": 1,
+      "message": "I guess the first case always occur during FVP platform tests.\nCan case 2 be distinguished alone and print the warning log?",
+      "parentUuid": "c406564d_9f708394",
       "range": {
         "startLine": 176,
         "startChar": 8,
