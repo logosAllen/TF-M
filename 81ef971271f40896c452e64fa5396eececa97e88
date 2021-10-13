@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21b6058c_fc31cec3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T07:20:56Z",
+      "side": 1,
+      "message": "Ah, yes you are right. The first two bytes in the following dblock are missed. I will fix it.",
+      "parentUuid": "d4c3d45b_85b8c51b",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 9
+      },
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2812849e_83d637af",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
         "patchSetId": 2
