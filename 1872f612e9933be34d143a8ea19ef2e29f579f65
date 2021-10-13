@@ -16,6 +16,24 @@
       "message": "Can you please give some more information about the actual error? Because those typecasts don\u0027t look like they should be necessary...",
       "revId": "1872f612e9933be34d143a8ea19ef2e29f579f65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c59b6b_3511b958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-10-13T06:29:25Z",
+      "side": 1,
+      "message": "data + input_idx,\n                     ^\n\"C:\\Users\\thomasto\\Projects\\tf-m12\\trusted-firmware-m\\platform\\ext\\common\\template\\flash_otp_nv_counters_backend.c\",201  Error[Pe852]:\n          expression must be a pointer to a complete object type\n\nThe problem is that data is a \"const void *\" and void pointer arithmetic is illegal.\n\nCasting \"data\" to a (uint8_t *) appears to be sufficient to eliminate this error.\n\nAnd the standard defines void as:\n\n    6.2.5-19: The void type comprises an empty set of values; it is an incomplete type that cannot be completed.\n\nSince void is an incomplete type, it is not an object type. Therefore it is not a valid operand to an addition operation.\n\nTherefore you cannot perform pointer arithmetic on a void pointer.",
+      "parentUuid": "b5df6d9b_6ff3d271",
+      "revId": "1872f612e9933be34d143a8ea19ef2e29f579f65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
