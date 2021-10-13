@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12141fa_6fae43cc",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T02:43:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0cfbeec_b1f25fc8",
+      "range": {
+        "startLine": 553,
+        "startChar": 55,
+        "endLine": 553,
+        "endChar": 74
+      },
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47c4f3ea_ea984856",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-30T09:19:53Z",
       "side": 1,
       "message": "Can I suggest to define xor_value_temp initial value as a fixed magic number?\n\n#define XOR_INIT_VAL   0x7C\n\nxor_value_temp \u003d XOR_INIT_VAL;\n\nSo the loop logic can be simplified and we can get rid of initialized:\n\nfor (i \u003d 0; i \u003c ITS_BLOCK_METADATA_SIZE; i++) {\n    xor_value_temp ^\u003d block_meta[i];\n}",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 9
+      },
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d0044f_a6475884",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T02:43:48Z",
+      "side": 1,
+      "message": "Well, the XOR checksum is something like the image hash. It is a math rule. When calculating the image hash, you cannot set any particular rules when calculating the hash.\nIf we do not follow the standard XOR calculation and use the special one, then if the initial value is changed the file system version has to be updated. Also, I see no benefit of using the non-standard XOR calculation.",
+      "parentUuid": "47c4f3ea_ea984856",
       "range": {
         "startLine": 590,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cd3c1e_abeac5ac",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T02:43:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2812849e_83d637af",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 632,
+        "endChar": 13
+      },
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bccb0c5_9b4c5b00",
@@ -83,6 +155,24 @@
       "writtenOn": "2021-09-30T09:19:53Z",
       "side": 1,
       "message": "It is interesting that you validate h_meta here but ignore fs_ctx.\nSince it is a static function, it is optional to validate the input arguments, as long as they are validated in the caller functions.",
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1a00e2_5cbdc08c",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T02:43:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7bccb0c5_9b4c5b00",
       "revId": "81ef971271f40896c452e64fa5396eececa97e88",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -104,6 +194,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9331e38_037dc056",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T02:43:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8840c3b7_db83294c",
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec336b5b_61b3f7ec",
@@ -117,6 +225,24 @@
       "writtenOn": "2021-09-30T09:19:53Z",
       "side": 1,
       "message": "better to add blank lines between logic blocks.",
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c5f96d_c32cf12a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T02:43:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec336b5b_61b3f7ec",
       "revId": "81ef971271f40896c452e64fa5396eececa97e88",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -146,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac977d78_48e0680b",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T02:43:48Z",
+      "side": 1,
+      "message": "Good point. See comments at line 50, the active_swap_count must be the last member to allow it to be programmed last. Moved it to the position after fs_version.",
+      "parentUuid": "176b7ce7_4fa915b3",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4be7399b_f4c41db3",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 2
@@ -157,6 +307,30 @@
       "writtenOn": "2021-09-30T09:19:53Z",
       "side": 1,
       "message": "It looks irrelevant to XOR calculation.\n\nBesides, it is very normal to create an empty FS. Is it necessary to specially put a log here?",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 98
+      },
+      "revId": "81ef971271f40896c452e64fa5396eececa97e88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c406564d_9f708394",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T02:43:48Z",
+      "side": 1,
+      "message": "The empty FS can be created in two cases:\n1. The very initial bootup. There are no PS assets.\n2. There are PS assets. But for some reason, the metadata is broken.\nThis log helps users get the information that the initial file system is not valid and an empty one is created, ie, all the PS assets are removed.\nWithout this log, the PS assets are removed silently when the medata is not valid, for example, there is something wrong when calculating the XOR value.",
+      "parentUuid": "4be7399b_f4c41db3",
       "range": {
         "startLine": 176,
         "startChar": 8,
