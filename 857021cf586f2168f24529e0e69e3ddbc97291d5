@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a57f35_5621d6f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T10:03:33Z",
+      "side": 1,
+      "message": "The CI failure can be ignored.\nThe CI failure is caused by \n\u0027\u0027\u0027\n16:18:24  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h:63: WARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations\n\u0027\u0027\u0027\nBut the line continuation is necessary. So let\u0027s ignore the CI failure.",
+      "revId": "857021cf586f2168f24529e0e69e3ddbc97291d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
