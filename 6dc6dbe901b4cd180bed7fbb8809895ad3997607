@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679cc7da_df3822cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T02:40:01Z",
+      "side": 1,
+      "message": "Shall CI be updated accordingly?",
+      "revId": "6dc6dbe901b4cd180bed7fbb8809895ad3997607",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e446a974_eea3165d",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T02:40:01Z",
+      "side": 1,
+      "message": "Can the version be moved to a dedicated small cmake file?\nI don\u0027t have a very strong opinion but just have a feeling that config_default.cmake might not be a best place for TF-M project version.\n\nIt may be more \"safe\" and clean to keep the version alone in a dedicated file. Probably it might be more convenient to manage the version value for a auto release tool/script later.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 22
+      },
+      "revId": "6dc6dbe901b4cd180bed7fbb8809895ad3997607",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475ddc9f_08f628fb",
+        "filename": "docs/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T02:40:01Z",
+      "side": 1,
+      "message": "Is this essential if this CMakeLists.txt becomes the root one?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "6dc6dbe901b4cd180bed7fbb8809895ad3997607",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd43508_25e70b30",
+        "filename": "docs/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T02:40:01Z",
+      "side": 1,
+      "message": "Feel like it is a bit heavyweight.\nWhat about\n\n    include(../version.cmake)\n\nand in version.cmake\n\n    set(TFM_VERSION 1.4.0)",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "6dc6dbe901b4cd180bed7fbb8809895ad3997607",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
