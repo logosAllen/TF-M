@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6543cf5e_9fe6cb3a",
+        "filename": "secure_fw/spm/include/current.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-13T02:11:21Z",
+      "side": 1,
+      "message": "Well, let\u0027s move the current thread into thread.h. Keep all others in the current.h.\n\nThe MACRO for setting thread control may be updated due to SFN updates, hence put it in this current.h still until we found the finalized shape.",
+      "parentUuid": "56950591_bd12a4dd",
+      "revId": "4b2ab1b1660619b639a5f601e2483bdb01ced96c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc88786c_ad8906ab",
         "filename": "secure_fw/spm/include/current.h",
         "patchSetId": 6
