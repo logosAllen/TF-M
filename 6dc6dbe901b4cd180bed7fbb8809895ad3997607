@@ -164,6 +164,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24ae40e_8f5b550b",
+        "filename": "docs/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T09:31:31Z",
+      "side": 1,
+      "message": "What about also moving FindPlantUML stuff under docs?\nThose PlantUML stuff are only for doc build.\nIt is unnecessary to check if PlantUML is installed in TF-M code build after code and docs build are separated.",
+      "parentUuid": "f1b12cc6_df76f2b3",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "6dc6dbe901b4cd180bed7fbb8809895ad3997607",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd43508_25e70b30",
@@ -201,6 +225,30 @@
       "side": 1,
       "message": "I am in doubt. The version.cmake is cleaner but pollutes root folder and documentation might need some config options from config_default in future. Have no strong preference.",
       "parentUuid": "3bd43508_25e70b30",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "6dc6dbe901b4cd180bed7fbb8809895ad3997607",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086d6fa9_1ed6c616",
+        "filename": "docs/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T09:31:31Z",
+      "side": 1,
+      "message": "What about take a try to skip including the default config?\nIt can be added back if it is required.",
+      "parentUuid": "dd1bda22_8ce68d21",
       "range": {
         "startLine": 27,
         "startChar": 0,
