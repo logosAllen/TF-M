@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ea0ca14_45f68101",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-10-13T01:25:28Z",
+      "side": 1,
+      "message": "How about \"tfm_nsce_xxx\" (i.e. \"tfm_nsce_int\" vs \"tfm_ns_client_ext_int\")?",
+      "parentUuid": "d6180c1a_42fa9b2e",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "0405fb8480b5f52447fec4db67cf4e6361b68a4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "817bdd5e_f08c20c2",
         "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
         "patchSetId": 7
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-09T01:56:46Z",
       "side": 1,
       "message": "Can it be more clear if add an arrow between RTOS scheduler and NS NSID manager?",
+      "revId": "0405fb8480b5f52447fec4db67cf4e6361b68a4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92103b9_39fb2e6e",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-10-13T01:25:28Z",
+      "side": 1,
+      "message": "For \"switching\" the context (i.e. save/load context), it\u0027s called by NS scheduler. For \"init\" and even \"acquire\" functions, it might be not the case.",
+      "parentUuid": "817bdd5e_f08c20c2",
       "revId": "0405fb8480b5f52447fec4db67cf4e6361b68a4e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
