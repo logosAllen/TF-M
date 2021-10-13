@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b36b25e0_670d36d3",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-13T06:58:36Z",
+      "side": 1,
+      "message": "Good catch, thanks",
+      "parentUuid": "5330de2a_7b40066d",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2002891_b0bdaed2",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2021-10-09T07:32:47Z",
       "side": 1,
       "message": "Is it necessary to care about this policy? https://cmake.org/cmake/help/latest/policy/CMP0123.html",
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce63ff6_9fa56441",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-13T06:58:36Z",
+      "side": 1,
+      "message": "If I understand correctly, the \"old\" version of the policy is overwritten by #158-162, and it is the same way it is needed for the \"new\" version of the policy to work.",
+      "parentUuid": "d2002891_b0bdaed2",
       "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -71,6 +113,30 @@
       "writtenOn": "2021-10-09T07:32:47Z",
       "side": 1,
       "message": "Those two lines can be combined into if I understand cmake correctly\n\n    if(NOT TFM_SYSTEM_DSP)",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ee7e20_9a071914",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-13T06:58:36Z",
+      "side": 1,
+      "message": "I moved the lines from original #74-78. But I can combine them.",
+      "parentUuid": "3bffbeab_d636068f",
       "range": {
         "startLine": 74,
         "startChar": 8,
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e92441ae_6c76355d",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-13T06:58:36Z",
+      "side": 1,
+      "message": "Yes, it is used to set the target system architecture, but it is set anyhow in the ARMCLANG toolchain file. I reused the same variable name here too. On that note: As far as I understood CMAKE_SYSTEM_ARCHITECTURE is not CMAKE specific either, used only by TF-M.\n\nSo instead of CMAKE_SYSTEM_ARCH, I could use CMAKE_SYSTEM_ARCHITECTURE, but then I have to change the references of CMAKE_SYSTEM_ARCHITECTURE to TFM_SYSTEM_ARCHITECTURE in other files as  I might need to set modifiers depending on the config.\n\nWhich way do you suggest? Or maybe to using a third name?",
+      "parentUuid": "2ce22029_87798b09",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed5f0f40_f0a0b1a3",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 1
@@ -117,6 +207,24 @@
       "writtenOn": "2021-10-09T07:32:47Z",
       "side": 1,
       "message": "Probably the checks can be combined together:\n\n    if ((NOT TFM_SYSTEM_ARCHITECTURE STREQUAL \"armv8.1-m.main\") AND\n        NOT TFM_SYSTEM_DSP)\n        string(APPEND CMAKE_SYSTEM_ARCH \"+nodsp\")\n    endif()",
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93675c8_ee46003a",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-13T06:58:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ed5f0f40_f0a0b1a3",
       "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
