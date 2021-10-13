@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0615546b_386e529f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T06:03:03Z",
+      "side": 1,
+      "message": "Please also take care of the following cppcheck errors:\n\n    10:49:03  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c:213: ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n    10:49:03  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c:573: WARNING:TYPO_SPELLING: \u0027initalized\u0027 may be misspelled - perhaps \u0027initialized\u0027?\n    10:49:03  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c:590: WARNING:TYPO_SPELLING: \u0027initalized\u0027 may be misspelled - perhaps \u0027initialized\u0027?\n    10:49:03  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c:593: WARNING:TYPO_SPELLING: \u0027initalized\u0027 may be misspelled - perhaps \u0027initialized\u0027?\n    10:49:03  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h:829: ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n    10:49:03  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h:63: WARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations",
+      "revId": "53ee7f216b8e663182448ab84a1ff0077e24ee91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
