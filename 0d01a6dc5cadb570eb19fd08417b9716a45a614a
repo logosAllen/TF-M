@@ -283,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c85c33be_963a4221",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_drbg_util.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-13T10:00:55Z",
+      "side": 1,
+      "message": "CCError_t is the type returned by CC functions below and it\u0027s unsigned, while here by using a signed type we might get an unwanted side-effect as the type conversion is narrowing. Good idea to amend it to CCError_t",
+      "parentUuid": "035bdc41_0fac0c49",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41f018b6_03ae6022",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_drbg_util.c",
         "patchSetId": 13
