@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "512015a9_a528b1e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T09:57:48Z",
+      "side": 1,
+      "message": "Thanks. I guess it is OK as both are different from the toolchain versions in CI.\nSo at least both older and new versions are tested.",
+      "parentUuid": "9aa3564f_f6fb8a6d",
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5330de2a_7b40066d",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 1
@@ -202,6 +220,30 @@
       "side": 1,
       "message": "Yes, it is used to set the target system architecture, but it is set anyhow in the ARMCLANG toolchain file. I reused the same variable name here too. On that note: As far as I understood CMAKE_SYSTEM_ARCHITECTURE is not CMAKE specific either, used only by TF-M.\n\nSo instead of CMAKE_SYSTEM_ARCH, I could use CMAKE_SYSTEM_ARCHITECTURE, but then I have to change the references of CMAKE_SYSTEM_ARCHITECTURE to TFM_SYSTEM_ARCHITECTURE in other files as  I might need to set modifiers depending on the config.\n\nWhich way do you suggest? Or maybe to using a third name?",
       "parentUuid": "2ce22029_87798b09",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d244be60_a191703f",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-13T09:57:48Z",
+      "side": 1,
+      "message": "I don\u0027t have strong opinion. Let\u0027s keep it as it is if both variables are not CMake built-in ones.",
+      "parentUuid": "e92441ae_6c76355d",
       "range": {
         "startLine": 82,
         "startChar": 8,
