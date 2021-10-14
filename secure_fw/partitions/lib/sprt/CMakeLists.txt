@@ -15,6 +15,27 @@ target_include_directories(tfm_sprt
         ${CMAKE_SOURCE_DIR}/secure_fw/include
 )
 
+# Secure component relies on 'tfm_secure_api', append SPRTL headers/sources
+# into this target, also the SPE build indicator.
+# TODO: summarize all targets and check availability.
+target_include_directories(tfm_secure_api
+    INTERFACE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_compile_definitions(tfm_secure_api
+    INTERFACE
+        BUILD_TFM_SPE=1
+)
+
+
+target_sources(tfm_secure_api
+    INTERFACE
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/psa_client_svc.c>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/psa_service_svc.c>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/psa_lifecycle_svc.c>
+)
+
 target_sources(tfm_sprt
     PRIVATE
         ./crt_memcmp.c
