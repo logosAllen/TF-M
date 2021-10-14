@@ -88,6 +88,24 @@
       "parentUuid": "28381aaa_7f842c3e",
       "revId": "12d0fa474710567155e2747695594ffd67869f60",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fcb6ca_6ca16eba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-14T09:31:59Z",
+      "side": 1,
+      "message": "In hindsight nrf is not run by CI so there was no reason to Allow-CI for this patch.",
+      "parentUuid": "170a8046_aea47b26",
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
