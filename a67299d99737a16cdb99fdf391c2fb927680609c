@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71860259_9dbefa03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-10-14T19:13:44Z",
+      "side": 1,
+      "message": "I think dependencies are incorrect. CI changes (ready) shall follow this merge, not the other way around. CI is using code to check correctness so code shall be consistent first before changing CI. Will add CI PSes dependence on this change.",
+      "revId": "a67299d99737a16cdb99fdf391c2fb927680609c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
