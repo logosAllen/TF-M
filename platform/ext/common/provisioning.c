@@ -16,6 +16,7 @@
 
 #include <string.h>
 
+#if !defined(OTP_READ_ONLY)
 #define ASSEMBLY_AND_TEST_PROV_DATA_MAGIC 0xC0DEFEED
 #define PSA_ROT_PROV_DATA_MAGIC           0xBEEFFEED
 
@@ -108,6 +109,7 @@ static const struct tfm_psa_rot_provisioning_data_t psa_rot_prov_data = {
 static struct tfm_assembly_and_test_provisioning_data_t assembly_and_test_prov_data;
 static struct tfm_psa_rot_provisioning_data_t psa_rot_prov_data;
 #endif /* TFM_DUMMY_PROVISIONING */
+#endif /* READONLY */
 
 void tfm_plat_provisioning_check_for_dummy_keys(void)
 {
@@ -127,6 +129,10 @@ void tfm_plat_provisioning_check_for_dummy_keys(void)
 
 int tfm_plat_provisioning_is_required(void)
 {
+#if defined(OTP_READ_ONLY)
+    /* no provisionning possible */
+    return 0;
+#else
     enum tfm_plat_err_t err;
     enum plat_otp_lcs_t lcs;
 
@@ -137,8 +143,10 @@ int tfm_plat_provisioning_is_required(void)
 
     return lcs == PLAT_OTP_LCS_ASSEMBLY_AND_TEST
         || lcs == PLAT_OTP_LCS_PSA_ROT_PROVISIONING;
+#endif
 }
 
+#if !defined(OTP_READ_ONLY)
 enum tfm_plat_err_t provision_assembly_and_test(void)
 {
     enum tfm_plat_err_t err;
@@ -241,9 +249,13 @@ enum tfm_plat_err_t provision_psa_rot(void)
 
     return err;
 }
+#endif
 
 enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
 {
+#if defined(OTP_READ_ONLY)
+    return TFM_PLAT_ERR_SUCCESS;
+#else
     enum tfm_plat_err_t err;
     enum plat_otp_lcs_t lcs;
 
@@ -290,4 +302,5 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
     }
 
     return TFM_PLAT_ERR_SUCCESS;
+#endif
 }
