@@ -26,19 +26,19 @@
 {% set counter.service_counter = manifest.services|count %}
 #define {{"%-55s"|format(manifest.name|upper + "_NSERVS")}} ({{"%d"|format(counter.service_counter)}})
 {% set counter.asset_counter = manifest.mmio_regions|count %}
-#if TFM_LVL == 3
+{% if isolation_level|int == 3 %}
 #define {{"%-55s"|format(manifest.name|upper + "_NASSETS")}} ({{"%d"|format(counter.asset_counter)}} + 1)
-#else
+{% else %}
 #define {{"%-55s"|format(manifest.name|upper + "_NASSETS")}} ({{"%d"|format(counter.asset_counter)}})
-#endif
+{% endif %}
 {% set counter.irq_counter = manifest.irqs|count %}
 #define {{"%-55s"|format(manifest.name|upper + "_NIRQS")}} ({{"%d"|format(counter.irq_counter)}})
 
 /* Memory region declaration */
-#if TFM_LVL == 3
+{% if isolation_level|int == 3 %}
 REGION_DECLARE(Image$$, PT_{{manifest.name}}_PRIVATE, _DATA_START$$Base);
 REGION_DECLARE(Image$$, PT_{{manifest.name}}_PRIVATE, _DATA_END$$Base);
-#endif
+{% endif %}
 extern uint8_t {{manifest.name|lower}}_stack[];
 
 {% if manifest.entry_init and manifest.entry_point %}
@@ -81,13 +81,9 @@ struct partition_{{manifest.name|lower}}_load_info_t {
 {% if counter.service_counter > 0 %}
     struct service_load_info_t      services[{{(manifest.name|upper + "_NSERVS")}}];
 {% endif %}
-#if TFM_LVL == 3
-    struct asset_desc_t             assets[{{(manifest.name|upper + "_NASSETS")}}];
-#else
-{% if counter.asset_counter > 0 %}
+{% if isolation_level|int == 3 or counter.asset_counter > 0 %}
     struct asset_desc_t             assets[{{(manifest.name|upper + "_NASSETS")}}];
 {% endif %}
-#endif
 {% if counter.irq_counter > 0 %}
     struct irq_load_info_t          irqs[{{(manifest.name|upper + "_NIRQS")}}];
 {% endif %}
@@ -174,43 +170,15 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
     {% endfor %}
     },
 {% endif %}
-#if TFM_LVL == 3
+{% if isolation_level|int == 3 or counter.asset_counter > 0 %}
     .assets                         = {
+    {% if isolation_level|int == 3 %}
         {
             .mem.start              = PART_REGION_ADDR(PT_{{manifest.name}}_PRIVATE, _DATA_START$$Base),
             .mem.limit              = PART_REGION_ADDR(PT_{{manifest.name}}_PRIVATE, _DATA_END$$Base),
             .attr                   = ASSET_ATTR_READ_WRITE,
         },
-{% if counter.asset_counter > 0 %}
-    {% for region in manifest.mmio_regions %}
-        {% if region.conditional %}
-#ifdef {{region.conditional}}
-        {% endif %}
-        {% if region.base and region.size %}
-        {
-            .mem.start              = {{region.base}},
-            .mem.limit              = {{region.base}} + {{region.size}},
-            .attr                   = ASSET_ATTR_NUMBERED_MMIO
-        {% elif region.name %}
-        {
-            .dev.dev_ref            = PTR_TO_REFERENCE({{region.name}}),
-            .attr                   = ASSET_ATTR_NAMED_MMIO
-        {% endif %}
-        {% if region.permission == "READ-WRITE" %}
-                                    | ASSET_ATTR_READ_WRITE,
-        {% else %}
-                                    | ASSET_ATTR_READ_ONLY,
-        {% endif %}
-        },
-        {% if region.conditional %}
-#endif
-        {% endif %}
-    {% endfor %}
-{% endif %}
-    },
-#else
-{% if counter.asset_counter > 0 %}
-    .assets                         = {
+    {% endif %}
     {% for region in manifest.mmio_regions %}
         {% if region.conditional %}
 #ifdef {{region.conditional}}
@@ -237,7 +205,6 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
     {% endfor %}
     },
 {% endif %}
-#endif
 {% if counter.irq_counter > 0 %}
     .irqs = {
     {% for irq in manifest.irqs %}

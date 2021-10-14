@@ -112,6 +112,7 @@ add_custom_command(OUTPUT ${OUTPUT_FILES}
                                   -f ${GENERATED_FILE_LISTS}
                                   -o ${CMAKE_BINARY_DIR}/generated
                                   -e ${OUT_OF_TREE_MANIFEST_LIST}
+                                  -l ${TFM_ISOLATION_LEVEL}
     DEPENDS ${TEMPLATE_FILES} ${MANIFEST_FILES}
     DEPENDS ${MANIFEST_LISTS}
 )
@@ -125,6 +126,7 @@ execute_process(
                                   -f ${GENERATED_FILE_LISTS}
                                   -o ${CMAKE_BINARY_DIR}/generated
                                   -e ${OUT_OF_TREE_MANIFEST_LIST}
+                                  -l ${TFM_ISOLATION_LEVEL}
     RESULT_VARIABLE RET
 )
 

@@ -245,6 +245,7 @@ def gen_per_partition_files(context):
         subcontext['manifest'] = one_partition['manifest']
         subcontext['attr'] = one_partition['attr']
         subcontext['manifest_out_basename'] = one_partition['manifest_out_basename']
+        subcontext['isolation_level'] = context['isolation_level']
 
         print ("Generating Header: " + one_partition['header_file'])
         outfile_path = os.path.dirname(one_partition['header_file'])
@@ -434,6 +435,13 @@ def parse_args():
                         , metavar='out-of-tree-manifest-list'
                         , help='Optional. Manifest lists and original paths for out-of-tree secure partitions.')
 
+    parser.add_argument('-l', '--level'
+                        , dest='isolation_level'
+                        , required=False
+                        , default=1
+                        , metavar='tfm-isolation-level'
+                        , help='The TF-M isolation level.')
+
     args = parser.parse_args()
     manifest_args = args.manifest_args
     gen_file_args = args.gen_file_args
@@ -462,6 +470,7 @@ def main():
     manifest_args = args.manifest_args
     gen_file_args = args.gen_file_args
     extra_manifests_args = args.extra_manifests_args
+    isolation_level = args.isolation_level
     OUT_DIR = args.outdir
 
     manifest_list = [os.path.abspath(x) for x in args.manifest_args]
@@ -489,6 +498,7 @@ def main():
     context = {}
     context['partitions'] = partition_list
     context['utilities'] = utilities
+    context['isolation_level'] = isolation_level
     context['stateless_services'] = process_stateless_services(partition_list, 32)
 
     gen_per_partition_files(context)
