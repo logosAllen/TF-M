@@ -65,6 +65,9 @@ tfm_invalid_config(TFM_CODE_SHARING STREQUAL "OFF" AND TFM_CODE_SHARING_PATH)
 ########################## Platform ############################################
 
 tfm_invalid_config(OTP_NV_COUNTERS_RAM_EMULATION AND NOT (PLATFORM_DEFAULT_OTP OR PLATFORM_DEFAULT_NV_COUNTERS))
+tfm_invalid_config(NOT PLATFORM_DEFAULT_OTP  AND PLATFORM_DEFAULT_OTP_READ_ONLY)
+tfm_invalid_config(PLATFORM_DEFAULT_OTP  AND PLATFORM_DEFAULT_OTP_READ_ONLY AND PLATFORM_DEFAULT_NV_COUNTERS)
+tfm_invalid_config(OTP_NV_COUNTERS_RAM_EMULATION AND PLATFORM_DEFAULT_OTP_READ_ONLY)
 
 ####################### SP META Pointer ########################################
 
