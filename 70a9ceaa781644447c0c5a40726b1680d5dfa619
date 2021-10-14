@@ -33,6 +33,24 @@
       "message": "Kevin, can you please broadcast this change in mailing list. Just in case of any surprise.",
       "revId": "70a9ceaa781644447c0c5a40726b1680d5dfa619",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0960c2e8_1ae34aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-14T02:59:37Z",
+      "side": 1,
+      "message": "Hmmm, I had a double check, actually all the platforms are using NVIC.\nThe implementations of the old APIs are the same.\nI think there wouldn\u0027t be any surprises.",
+      "parentUuid": "c2322fbb_7c82e39f",
+      "revId": "70a9ceaa781644447c0c5a40726b1680d5dfa619",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
