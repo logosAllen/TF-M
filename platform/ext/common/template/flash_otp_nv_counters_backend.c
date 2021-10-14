@@ -19,8 +19,6 @@
 
 #include <string.h>
 
-#define OTP_NV_COUNTERS_INITIALIZED 0xC0DE8112U
-#define OTP_NV_COUNTERS_IS_VALID    0x3072C0DEU
 
 #ifdef OTP_NV_COUNTERS_RAM_EMULATION
 
@@ -60,16 +58,20 @@ enum tfm_plat_err_t init_otp_nv_counters_flash(void)
 #error "TFM_OTP_NV_COUNTERS_AREA_ADDR must be defined in flash_layout.h"
 #endif
 
-#ifndef TFM_OTP_NV_COUNTERS_BACKUP_AREA_ADDR
-#error "TFM_OTP_NV_COUNTERS_BACKUP_AREA_ADDR must be defined in flash_layout.h"
+#if defined(OTP_WRITEABLE)
+    #ifndef TFM_OTP_NV_COUNTERS_BACKUP_AREA_ADDR
+    #error "TFM_OTP_NV_COUNTERS_BACKUP_AREA_ADDR must be defined in flash_layout.h"
+    #endif
 #endif
 
 #ifndef TFM_OTP_NV_COUNTERS_AREA_SIZE
 #error "TFM_OTP_NV_COUNTERS_AREA_SIZE must be defined in flash_layout.h"
 #endif
 
-#ifndef TFM_OTP_NV_COUNTERS_SECTOR_SIZE
-#error "TFM_OTP_NV_COUNTERS_SECTOR_SIZE must be defined in flash_layout.h"
+#if defined(OTP_WRITEABLE)
+    #ifndef TFM_OTP_NV_COUNTERS_SECTOR_SIZE
+    #error "TFM_OTP_NV_COUNTERS_SECTOR_SIZE must be defined in flash_layout.h"
+    #endif
 #endif
 #ifndef OTP_NV_COUNTERS_FLASH_DEV
     #ifndef TFM_HAL_ITS_FLASH_DRIVER
@@ -83,10 +85,12 @@ enum tfm_plat_err_t init_otp_nv_counters_flash(void)
 /* Import the CMSIS flash device driver */
 extern ARM_DRIVER_FLASH OTP_NV_COUNTERS_FLASH_DEV;
 
+#if defined(OTP_WRITEABLE)
 static inline uint32_t round_down(uint32_t num, uint32_t boundary)
 {
     return num - (num % boundary);
 }
+#endif
 
 enum tfm_plat_err_t read_otp_nv_counters_flash(uint32_t offset, void *data, uint32_t cnt)
 {
@@ -102,6 +106,7 @@ enum tfm_plat_err_t read_otp_nv_counters_flash(uint32_t offset, void *data, uint
     return err;
 }
 
+#if defined(OTP_WRITEABLE)
 static enum tfm_plat_err_t erase_flash_region(size_t start, size_t size)
 {
     enum tfm_plat_err_t err = TFM_PLAT_ERR_SUCCESS;
@@ -240,16 +245,19 @@ static enum tfm_plat_err_t restore_backup(void)
 
     return err;
 }
+#endif
 
 enum tfm_plat_err_t init_otp_nv_counters_flash(void)
 {
     enum tfm_plat_err_t err = TFM_PLAT_ERR_SUCCESS;
     uint32_t init_value;
     uint32_t is_valid;
+#if defined(OTP_WRITEABLE)
     size_t idx;
     size_t end;
     size_t copy_size;
     uint8_t block[OTP_NV_COUNTERS_WRITE_BLOCK_SIZE];
+#endif
 
     if ((TFM_OTP_NV_COUNTERS_AREA_SIZE) < sizeof(struct flash_otp_nv_counters_region_t)) {
         return TFM_PLAT_ERR_SYSTEM_ERR;
@@ -273,6 +281,7 @@ enum tfm_plat_err_t init_otp_nv_counters_flash(void)
     }
 
     if (init_value != OTP_NV_COUNTERS_INITIALIZED || is_valid != OTP_NV_COUNTERS_IS_VALID) {
+#if defined(OTP_WRITEABLE)
         err = read_otp_nv_counters_flash(offsetof(struct flash_otp_nv_counters_region_t, init_value)
                                          + TFM_OTP_NV_COUNTERS_AREA_SIZE,
                                          &init_value, sizeof(init_value));
@@ -323,6 +332,9 @@ enum tfm_plat_err_t init_otp_nv_counters_flash(void)
                 return TFM_PLAT_ERR_SYSTEM_ERR;
             }
         }
+#else
+    err = TFM_PLAT_ERR_SYSTEM_ERR;
+#endif
     }
 
     return err;
