@@ -15,6 +15,11 @@ target_include_directories(tfm_sprt
         ${CMAKE_SOURCE_DIR}/secure_fw/include
 )
 
+target_include_directories(tfm_secure_api
+    INTERFACE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
 target_sources(tfm_sprt
     PRIVATE
         ./crt_memcmp.c
@@ -24,6 +29,9 @@ target_sources(tfm_sprt
         ./crt_strnlen.c
         ./service_api.c
         $<$<BOOL:${TFM_SP_META_PTR_ENABLE}>:./sprt_partition_metadata_indicator.c>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/psa_client_svc.c>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/psa_service_svc.c>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/psa_lifecycle_svc.c>
 )
 
 target_link_libraries(tfm_sprt
