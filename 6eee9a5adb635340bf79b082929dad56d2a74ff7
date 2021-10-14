@@ -16,6 +16,29 @@
       "message": "Before we get to merge this, please include cc3xx_psa_key_generation.h and cc3xx_psa_asymmetric_signature.h in the main cc3xx.h header without an additional patch.",
       "revId": "6eee9a5adb635340bf79b082929dad56d2a74ff7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2401b61_dde51c0d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-14T14:29:33Z",
+      "side": 1,
+      "message": "Please do either:\n\n1. Put it under CC_PAL_LOG_DEBUG\n2. keep it as an info, but print only in case err !\u003d PSA_SUCCESS",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 78
+      },
+      "revId": "6eee9a5adb635340bf79b082929dad56d2a74ff7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
