@@ -188,6 +188,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5028a7b6_662172ea",
+        "filename": "docs/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-10-14T15:02:13Z",
+      "side": 1,
+      "message": "There are no checks for Docs tools (PlantUML, etc) in TF-M code anymore. Like the idea to move docs related cmakes under /docs/cmake folder but prefer in a separate patch and clean conf.py.in, tfm_env.py.in too.",
+      "parentUuid": "a24ae40e_8f5b550b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "6dc6dbe901b4cd180bed7fbb8809895ad3997607",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd43508_25e70b30",
