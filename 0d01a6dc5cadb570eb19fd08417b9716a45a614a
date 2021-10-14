@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38068417_eec861a0",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_asn1_util.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-10-14T10:25:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c80ebec9_3bb8b12a",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db92f6ab_c0de960b",
@@ -71,6 +89,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d88b5b_befd0f61",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_asn1_util.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-10-14T10:25:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee84a6e0_0dea5fc9",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1a8d10c_4e2d4fd2",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Removed",
       "parentUuid": "e1a8d10c_4e2d4fd2",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73e574f_30d2d8c1",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_asn1_util.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-10-14T10:25:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d68ad416_d7aca18b",
       "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -295,6 +349,24 @@
       "side": 1,
       "message": "CCError_t is the type returned by CC functions below and it\u0027s unsigned, while here by using a signed type we might get an unwanted side-effect as the type conversion is narrowing. Good idea to amend it to CCError_t",
       "parentUuid": "035bdc41_0fac0c49",
+      "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b03992b_47997bbe",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_drbg_util.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-10-14T10:25:16Z",
+      "side": 1,
+      "message": "The line number reference is indeed outdated but the point still applies. I\u0027m happy to +1 this patch once this changes is applied as everything else LGTM.",
+      "parentUuid": "c85c33be_963a4221",
       "revId": "0d01a6dc5cadb570eb19fd08417b9716a45a614a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
