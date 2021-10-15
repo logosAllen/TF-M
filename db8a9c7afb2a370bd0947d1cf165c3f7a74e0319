@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298a2372_a77b97f2",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-15T09:51:42Z",
+      "side": 1,
+      "message": "The functions in this file should be compiled by the ITS partition instead of the PS partition. The PS partition does not handle flash access. It calls the ITS partition to operate flash.",
+      "range": {
+        "startLine": 186,
+        "startChar": 92,
+        "endLine": 186,
+        "endChar": 104
+      },
+      "revId": "db8a9c7afb2a370bd0947d1cf165c3f7a74e0319",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
