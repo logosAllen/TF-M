@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30779ad7_f2a6045d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-15T03:39:27Z",
+      "side": 1,
+      "message": "Minor comment otherwise LGTM",
+      "revId": "7ae2873729476521ff37a4a0e5dea250e1ff1feb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5418f4c1_cbce7cba",
+        "filename": "docs/technical_references/design_docs/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-15T03:39:27Z",
+      "side": 1,
+      "message": "perform HW initialization before SPM initialization starts.",
+      "range": {
+        "startLine": 377,
+        "startChar": 40,
+        "endLine": 378,
+        "endChar": 21
+      },
+      "revId": "7ae2873729476521ff37a4a0e5dea250e1ff1feb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
