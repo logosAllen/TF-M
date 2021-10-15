@@ -22,6 +22,8 @@
 #include "tfm_memory_utils.h"
 #include "tfm_plat_crypto_keys.h"
 
+#include "tfm_sp_log.h"
+
 #define MAX_BOOT_STATUS 512
 
 /* Indicates how to encode SW components' measurements in the CBOR map */
@@ -80,6 +82,7 @@ error_mapping_to_psa_status_t(enum psa_attest_err_t attest_err)
         return PSA_ERROR_SERVICE_FAILURE;
         break;
     case PSA_ATTEST_ERR_BUFFER_OVERFLOW:
+LOG_INFFMT("Mapping PSA_ATTEST_ERR_BUFFER_OVERFLOW to PSA_ERROR_BUFFER_TOO_SMALL");
         return PSA_ERROR_BUFFER_TOO_SMALL;
         break;
     case PSA_ATTEST_ERR_CLAIM_UNAVAILABLE:
@@ -104,6 +107,7 @@ psa_status_t attest_init(void)
                                (struct tfm_boot_data *)&boot_data,
                                MAX_BOOT_STATUS);
 
+LOG_INFFMT("In attest_init()");
     return error_mapping_to_psa_status_t(res);
 }
 
@@ -545,7 +549,7 @@ attest_add_verification_service(struct attest_token_encode_ctx *token_ctx)
 {
     struct q_useful_buf_c service;
     uint32_t size;
-    uint8_t buf[VERIFCATION_URL_MAX_SIZE];
+    uint8_t buf[VERIFICATION_URL_MAX_SIZE];
     enum tfm_plat_err_t err;
 
     err = tfm_attest_hal_get_verification_service(&size, buf);
@@ -853,16 +857,19 @@ initial_attest_get_token(const psa_invec  *in_vec,  uint32_t num_invec,
 
     attest_err = attest_verify_challenge_size(challenge.len);
     if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
+LOG_INFFMT("Got error from attest_verify_challenge_size");
         goto error;
     }
 
     if (token.len == 0) {
         attest_err = PSA_ATTEST_ERR_INVALID_INPUT;
+LOG_INFFMT("token.len == 0");
         goto error;
     }
 
     attest_err = attest_create_token(&challenge, &token, &completed_token);
     if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
+LOG_INFFMT("Got error from attest_create_token");
         goto error;
     }
 
@@ -870,6 +877,7 @@ initial_attest_get_token(const psa_invec  *in_vec,  uint32_t num_invec,
     out_vec[0].len  = completed_token.len;
 
 error:
+LOG_INFFMT("In initial_attest_get_token()");
     return error_mapping_to_psa_status_t(attest_err);
 }
 
@@ -894,21 +902,25 @@ initial_attest_get_token_size(const psa_invec  *in_vec,  uint32_t num_invec,
 
     if (out_vec[0].len < sizeof(uint32_t)) {
         attest_err = PSA_ATTEST_ERR_INVALID_INPUT;
+LOG_INFFMT("Failed out_vec[0].len test");
         goto error;
     }
 
     attest_err = attest_verify_challenge_size(challenge_size);
     if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
+LOG_INFFMT("Got error from attest_verify_challenge_size");
         goto error;
     }
 
     attest_err = attest_create_token(&challenge, &token, &completed_token);
     if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
+LOG_INFFMT("Got error from attest_create_token");
         goto error;
     }
 
     *token_buf_size = completed_token.len;
 
 error:
+LOG_INFFMT("In initial_attest_get_token_size()");
     return error_mapping_to_psa_status_t(attest_err);
 }
