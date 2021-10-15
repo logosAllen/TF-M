@@ -68,6 +68,24 @@
       "message": "Reviewers please take a look at this one.",
       "revId": "3aaee8ecf5559e5a4d042d18c37cfd1cd39ac646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00258b98_c694a9ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-15T01:55:57Z",
+      "side": 1,
+      "message": "MCUboot patches which impact all the platforms should be reviewed in the MCUboot project. So applying patches is not the most suitable way.",
+      "parentUuid": "aca94fbf_740ec575",
+      "revId": "3aaee8ecf5559e5a4d042d18c37cfd1cd39ac646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
