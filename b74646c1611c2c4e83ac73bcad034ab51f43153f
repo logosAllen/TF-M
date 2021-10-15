@@ -33,6 +33,42 @@
       "message": "Imoo, you probably shall enable attest_hal.c to use the strnlen defined in crt_strnlen.c under sprt, instead of creating a new one.",
       "revId": "b74646c1611c2c4e83ac73bcad034ab51f43153f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685a0fa1_c3eeb1d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-15T06:03:59Z",
+      "side": 1,
+      "message": "Will change to use the function implemented in sprt.",
+      "parentUuid": "ed047547_beb76764",
+      "revId": "b74646c1611c2c4e83ac73bcad034ab51f43153f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5201820b_49102845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-15T06:03:59Z",
+      "side": 1,
+      "message": "Sure",
+      "parentUuid": "29351480_9c33849c",
+      "revId": "b74646c1611c2c4e83ac73bcad034ab51f43153f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
