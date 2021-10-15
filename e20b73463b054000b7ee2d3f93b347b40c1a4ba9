@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336c0ae6_c5b1578b",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-15T06:22:06Z",
+      "side": 1,
+      "message": "Why memmove/memset doesn\u0027t need extern declaration?",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "e20b73463b054000b7ee2d3f93b347b40c1a4ba9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
