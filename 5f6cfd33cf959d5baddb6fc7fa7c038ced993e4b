@@ -16,6 +16,24 @@
       "message": "warning introduced by the following fix: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11816",
       "revId": "5f6cfd33cf959d5baddb6fc7fa7c038ced993e4b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b23f138_823d9e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-10-15T15:56:05Z",
+      "side": 1,
+      "message": "Can you please put this info into the commit message. Ideally also what the warning messages being fixed here are, too.",
+      "parentUuid": "b298c504_55991695",
+      "revId": "5f6cfd33cf959d5baddb6fc7fa7c038ced993e4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
