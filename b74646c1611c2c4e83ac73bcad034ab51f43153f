@@ -16,6 +16,23 @@
       "message": "For me I think it is good enough. Is it possible to avoid platform calling such strnlen?",
       "revId": "b74646c1611c2c4e83ac73bcad034ab51f43153f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29351480_9c33849c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-15T03:12:18Z",
+      "side": 1,
+      "message": "Imoo, you probably shall enable attest_hal.c to use the strnlen defined in crt_strnlen.c under sprt, instead of creating a new one.",
+      "revId": "b74646c1611c2c4e83ac73bcad034ab51f43153f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
