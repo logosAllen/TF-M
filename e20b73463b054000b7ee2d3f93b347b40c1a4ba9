@@ -22,6 +22,30 @@
       },
       "revId": "e20b73463b054000b7ee2d3f93b347b40c1a4ba9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e9bef7_97c240fb",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-15T06:32:15Z",
+      "side": 1,
+      "message": "I think they use the functions in the standard library string.h.",
+      "parentUuid": "336c0ae6_c5b1578b",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "e20b73463b054000b7ee2d3f93b347b40c1a4ba9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
