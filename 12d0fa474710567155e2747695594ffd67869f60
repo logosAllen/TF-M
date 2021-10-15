@@ -106,6 +106,167 @@
       "parentUuid": "170a8046_aea47b26",
       "revId": "12d0fa474710567155e2747695594ffd67869f60",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c0a6ff_8024f3bb",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-15T03:42:07Z",
+      "side": 1,
+      "message": "Use \"#ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT\".\nIf TF-M is building with psa-arch-tests, memory protection is required even in isolation level1. Use the macro can cover this case.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e41a38b_fdaed745",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-15T03:42:07Z",
+      "side": 1,
+      "message": "CONFIG_TFM_ENABLE_MEMORY_PROTECT",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6244697_1059e69d",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-15T03:42:07Z",
+      "side": 1,
+      "message": "CONFIG_TFM_ENABLE_MEMORY_PROTECT",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6f4d20_ff5b16a0",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-15T03:42:07Z",
+      "side": 1,
+      "message": "CONFIG_TFM_ENABLE_MEMORY_PROTECT",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a47d214_5fd4f7ec",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-15T03:42:07Z",
+      "side": 1,
+      "message": "It\u0027s a bit long, over 80 columns, could you check this file and limit the code to 80 columns?",
+      "range": {
+        "startLine": 110,
+        "startChar": 77,
+        "endLine": 110,
+        "endChar": 97
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03103a03_3f2dc84d",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-15T03:42:07Z",
+      "side": 1,
+      "message": "CONFIG_TFM_ENABLE_MEMORY_PROTECT",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 12
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4662cf29_40e7d3de",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-15T03:42:07Z",
+      "side": 1,
+      "message": "CONFIG_TFM_ENABLE_MEMORY_PROTECT",
+      "range": {
+        "startLine": 348,
+        "startChar": 10,
+        "endLine": 348,
+        "endChar": 18
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
