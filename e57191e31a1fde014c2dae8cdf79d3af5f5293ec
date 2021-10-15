@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb90f15b_6dc56a75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-15T09:28:07Z",
+      "side": 1,
+      "message": "SPRT C API uses toolchain provided headers for prototypes.\n\nstrnlen is special, it may not be provided in some toolchain libc \u0027string.h\u0027(especially the embedded toolchain), hence the situation is:\n- It may exist in string.h, in that case, this warning goes naturally (linked to SPRT implemented version in this case).\n- In its absence case, this warning appears. But if we define a prototype in SPRT, there may be warnings about two declarations if libc has an usable string.h.\n\nThis is the reason why we proposed a local_strnlen() in the previous patchset.\n\nAs we won\u0027t define our own string.h, the simplest way is to define a local_strnlen. If SPRT strnlen is unnecessary (as some toolchain libc does not provide it already), we can remove that, and that is another task to summarize the SPRT C usage to check if we need self-implemented C runtime or not.",
+      "parentUuid": "ff4df229_e3682f10",
+      "revId": "e57191e31a1fde014c2dae8cdf79d3af5f5293ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42337487_17b454ec",
