@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b85624_9014f17a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-15T10:29:42Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11923",
+      "parentUuid": "45b6bb82_ce27351e",
+      "revId": "5acb929b0edbf4c04c2deb55eaa50ae45b39dc63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57108930_c47bb586",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-10-15T03:00:47Z",
       "side": 1,
       "message": "over 80 columns",
+      "range": {
+        "startLine": 70,
+        "startChar": 80,
+        "endLine": 70,
+        "endChar": 90
+      },
+      "revId": "5acb929b0edbf4c04c2deb55eaa50ae45b39dc63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee303083_b6f7cd0b",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-15T10:29:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57108930_c47bb586",
       "range": {
         "startLine": 70,
         "startChar": 80,
@@ -81,6 +123,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d46e81_4a11f3b2",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-15T10:29:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26a537f2_ce8a9de3",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "5acb929b0edbf4c04c2deb55eaa50ae45b39dc63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8236d246_0c1567fb",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-10-15T03:00:47Z",
       "side": 1,
       "message": "over 80 columns",
+      "range": {
+        "startLine": 88,
+        "startChar": 74,
+        "endLine": 88,
+        "endChar": 99
+      },
+      "revId": "5acb929b0edbf4c04c2deb55eaa50ae45b39dc63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca707ac_7de805bc",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-15T10:29:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8236d246_0c1567fb",
       "range": {
         "startLine": 88,
         "startChar": 74,
@@ -127,6 +217,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd0eb09_f167b4c0",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-15T10:29:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09fe5756_cd832a44",
+      "range": {
+        "startLine": 110,
+        "startChar": 74,
+        "endLine": 110,
+        "endChar": 97
+      },
+      "revId": "5acb929b0edbf4c04c2deb55eaa50ae45b39dc63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "691154f3_1517c2d7",
@@ -150,6 +264,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd159c27_fc999338",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-15T10:29:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "691154f3_1517c2d7",
+      "range": {
+        "startLine": 136,
+        "startChar": 79,
+        "endLine": 136,
+        "endChar": 90
+      },
+      "revId": "5acb929b0edbf4c04c2deb55eaa50ae45b39dc63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68b65746_6a64fb5d",
@@ -163,6 +301,30 @@
       "writtenOn": "2021-10-15T03:00:47Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 150,
+        "startChar": 61,
+        "endLine": 150,
+        "endChar": 92
+      },
+      "revId": "5acb929b0edbf4c04c2deb55eaa50ae45b39dc63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363855ad_6ceb5393",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-15T10:29:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68b65746_6a64fb5d",
       "range": {
         "startLine": 150,
         "startChar": 61,

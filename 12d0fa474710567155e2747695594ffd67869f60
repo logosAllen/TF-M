@@ -133,6 +133,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "082a1b66_90a883a9",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-15T10:29:42Z",
+      "side": 1,
+      "message": "Why is memory protection required in isolation level 1 when building with psa-arch-tests ?\n\nIf psa-arch-tests requires memory protection, perhaps it should always be built with isolation level 2-3 ?",
+      "parentUuid": "a3c0a6ff_8024f3bb",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e41a38b_fdaed745",
         "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
         "patchSetId": 1
@@ -213,6 +237,30 @@
       "writtenOn": "2021-10-15T03:42:07Z",
       "side": 1,
       "message": "It\u0027s a bit long, over 80 columns, could you check this file and limit the code to 80 columns?",
+      "range": {
+        "startLine": 110,
+        "startChar": 77,
+        "endLine": 110,
+        "endChar": 97
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4765f7_142f9f80",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-15T10:29:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a47d214_5fd4f7ec",
       "range": {
         "startLine": 110,
         "startChar": 77,
