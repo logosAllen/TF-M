@@ -16,6 +16,24 @@
       "message": "Does it make sense to provide a common tfm_hal_platform_init()? It looks unnecessary to duplicated the same one, at least on Arm platforms.",
       "revId": "6e1c4ae4c83bc0a2a80b250c7cef2d3693c6b5c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de37822b_bb2b1d49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-15T06:59:15Z",
+      "side": 1,
+      "message": "I don\u0027t think so.\nThe platform_init does have many differences between platforms.\nSo it\u0027s not that possible to have a common one. Otherwise, platforms might have to implement some empty APIs.",
+      "parentUuid": "9b7dd364_5feaf77e",
+      "revId": "6e1c4ae4c83bc0a2a80b250c7cef2d3693c6b5c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
