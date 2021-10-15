@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4bb1255_d4e6e44f",
+        "filename": "secure_fw/spm/cmsis_psa/sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-15T09:34:30Z",
+      "side": 1,
+      "message": "SVC mode can not be preempted.",
+      "parentUuid": "600f464b_5ea75b4c",
+      "revId": "d6522ffd07bee203197b591c6c17aa12450ddddd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab7b99a4_212238e2",
         "filename": "secure_fw/spm/cmsis_psa/sync.c",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2021-10-13T05:57:11Z",
       "side": 1,
       "message": "Is cs_lock_irqsave() required in current usage scenarios?",
+      "revId": "d6522ffd07bee203197b591c6c17aa12450ddddd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e6b643_051b99e9",
+        "filename": "secure_fw/spm/cmsis_psa/sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-15T09:34:30Z",
+      "side": 1,
+      "message": "Not yet. M IRQ is not complex.",
+      "parentUuid": "490a44ae_45532e14",
       "revId": "d6522ffd07bee203197b591c6c17aa12450ddddd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
