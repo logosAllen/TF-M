@@ -16,6 +16,46 @@
       "message": "Hi Sherry, please help take a look",
       "revId": "713718d16c0e941f0b079c6f46f1e5316a9b1f1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc9402a_3dd81039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-15T03:47:47Z",
+      "side": 1,
+      "message": "Goods good to  me",
+      "revId": "713718d16c0e941f0b079c6f46f1e5316a9b1f1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aaefa1b_8b70a8ed",
+        "filename": "platform/ext/target/arm/mps3/an547/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-15T03:47:47Z",
+      "side": 1,
+      "message": "This should also be removed. Would like to remove it in this patch or create another one?",
+      "range": {
+        "startLine": 314,
+        "startChar": 4,
+        "endLine": 314,
+        "endChar": 35
+      },
+      "revId": "713718d16c0e941f0b079c6f46f1e5316a9b1f1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
