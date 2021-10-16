@@ -16,6 +16,24 @@
       "message": "Maybe slightly cleaner to use a nested if:\nif (fw version 1.1)\n if (IPC)\n elif SFN\nelse\n\nwhich makes me wonder about fw version 1.1 and neither IPC nor SFN - I guess that\u0027s an error?",
       "revId": "7ff4f6c2a958851482bd2d1ef0f3babde7b7acd0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac195d24_c085ed1d",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-16T03:27:22Z",
+      "side": 1,
+      "message": "Yeah, neither IPC and SFN is an error. Let me try to add it.",
+      "parentUuid": "b8358816_d80b6c3d",
+      "revId": "7ff4f6c2a958851482bd2d1ef0f3babde7b7acd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
