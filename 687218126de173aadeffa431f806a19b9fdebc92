@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94167011_0e01a7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-10-16T09:23:28Z",
+      "side": 1,
+      "message": "OTP is expected to be read only. Would it be more logical to use OTP_READ_WRITE or just OTP_WRITE as an exception to normal? This way all negation (!defined OTP_READ_ONLY) will be avoided.",
+      "revId": "687218126de173aadeffa431f806a19b9fdebc92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
