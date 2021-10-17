@@ -8,11 +8,12 @@
 #include <stdint.h>
 #include "compiler_ext_defs.h"
 #include "svc_num.h"
+#include "tfm_psa_call_pack.h"
 #include "psa/client.h"
 #include "psa/lifecycle.h"
 #include "psa/service.h"
 
-#ifdef CONFIG_TFM_PSA_API_SUPERVISOR_CALL
+#if defined (CONFIG_TFM_PSA_API_SUPERVISOR_CALL)
 
 __naked uint32_t psa_framework_version_svc(void)
 {

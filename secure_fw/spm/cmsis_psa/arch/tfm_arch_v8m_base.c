@@ -6,6 +6,7 @@
  */
 
 #include <inttypes.h>
+#include "compiler_ext_defs.h"
 #include "spm_ipc.h"
 #include "tfm_hal_device_header.h"
 #include "tfm_arch.h"
@@ -20,6 +21,58 @@
 #error "Unsupported ARM Architecture."
 #endif
 
+/* Delcaraction flag to control the scheduling logic in PendSV. */
+static uint32_t pendsv_idling = EXC_RETURN_SECURE_STACK;
+
+#ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
+
+__naked uint32_t arch_stacked_non_schedulable_call(uintptr_t fn_addr,
+                                                   uintptr_t frame_addr,
+                                                   uint32_t stk_haddr,
+                                                   uint32_t skt_laddr)
+{
+    __asm volatile(
+        "   push   {r4, lr}                             \n"
+        "   cpsid  i                                    \n"
+        "   cmp    r2, #0                               \n"
+        "   beq    v8b_lock_sched                       \n"
+        "   mrs    r4, psplim                           \n"
+        "   push   {r4, r5}                             \n"
+        "   movs   r4, #0                               \n"
+        "   msr    psplim, r4                           \n"
+        "   mov    r4, sp                               \n"
+        "   mov    sp, r2                               \n"
+        "   mov    r2, r4                               \n"
+        "   msr    psplim, r3                           \n"
+        "v8b_lock_sched:                                \n"/* lock pendsv    */
+        "   ldr    r3, =%a1                             \n"/* R2 = caller SP */
+        "   movs   r4, #0x0                             \n"/* Do not touch   */
+        "   str    r4, [r3, #0]                         \n"
+        "   cpsie  i                                    \n"
+        "   push   {r2, r3}                             \n"
+        "   blx    %a0                                  \n"
+        "   pop    {r2, r3}                             \n"
+        "   cpsid  i                                    \n"
+        "   cmp    r2, #0                               \n"
+        "   beq    v8b_release_sched                    \n"
+        "   movs   r4, #0                               \n"
+        "   msr    psplim, r4                           \n"
+        "   mov    sp, r2                               \n"
+        "   pop    {r3, r4}                             \n"
+        "   msr    psplim, r3                           \n"
+        "v8b_release_sched:                             \n"
+        "   ldr    r2, =%a1                             \n" /* release pensv */
+        "   ldr    r3, ="M2S(EXC_RETURN_SECURE_STACK)"  \n"
+        "   str    r3, [r2, #0]                         \n"
+        "   cpsie  i                                    \n"
+        "   pop    {r4, pc}                             \n"
+        : : "i" (spcall_execute_c),
+            "i" (&pendsv_idling)
+    );
+}
+
+#endif /* CONFIG_TFM_PSA_API_STACK_SWITCH_CALL */
+
 #if defined(__ICCARM__)
 #pragma required = do_schedule
 #endif
@@ -30,7 +83,8 @@ __attribute__((naked)) void PendSV_Handler(void)
 #if !defined(__ICCARM__)
         ".syntax unified                    \n"
 #endif
-        "   movs    r0, #0x40               \n"
+        "   ldr     r0, =pendsv_idling      \n"
+        "   ldr     r0, [r0]                \n"
         "   mov     r1, lr                  \n"
         "   tst     r0, r1                  \n" /* Was NS interrupted by S? */
         "   beq     v8b_pendsv_exit         \n" /* Yes, do not schedule */
