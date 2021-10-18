@@ -52,6 +52,24 @@
       "parentUuid": "8e310cde_59e8a84e",
       "revId": "b2b0d218dfd0e5a1f09e1b8d3c3ffda06939d6db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c713a9_2bae45de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-18T10:27:07Z",
+      "side": 1,
+      "message": "I have put it forward now as it\u0027s basically a no cost change, it has no effect on the current codebase, but will save a build failure when mbedTLS gets updated, and will have to be picked up anyway at that point. Anyway, I don\u0027t have a strong opinion on that, if you don\u0027t want to pick it up right now, I will consider it on hold ;). Also, please note that this change is in the PSA Crypto driver branch as that branch is being tested against a development version of mbedTLS: If the PSA Crypto drivers branch gets merged into mainline, those changes will end up in main as well.",
+      "parentUuid": "246e3203_6a1b1f14",
+      "revId": "b2b0d218dfd0e5a1f09e1b8d3c3ffda06939d6db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
