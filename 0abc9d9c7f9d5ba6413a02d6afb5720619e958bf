@@ -46,6 +46,30 @@
       },
       "revId": "0abc9d9c7f9d5ba6413a02d6afb5720619e958bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045724ef_e2788888",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-18T12:24:42Z",
+      "side": 1,
+      "message": "Hmmm, I guess the same issue also exists even if PS service is enabled.\nIf other partitions also require NV counters, how to set the array length?\n\nProbably you can define NR_PS_NV_COUNTER in another PS file.\nIf PS is enabled, include that header file.\n\nThen\n    #ifndef NR_PS_NV_COUNTER\n    #define NR_PS_NV_COUNTER    0\n    #endif\n\n    #define NV_COUNTER_MAP_SIZE  1 + NR_PS_NV_COUNTER\n\nIf another partition requires NV counter as well, append the definition after NR_PS_NV_COUNTER\n\n    #ifdef NR_XXX_NV_COUNTER\n    #define NR_XXX_NV_COUNTER    0\n    #endif\n\n    #define NV_COUNTER_MAP_SIZE  1 + NR_PS_NV_COUNTER + NR_XXX_NV_COUNTER",
+      "parentUuid": "ad9b2468_540f3745",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "0abc9d9c7f9d5ba6413a02d6afb5720619e958bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
