@@ -101,6 +101,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cca4b5_0b0a6a68",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-18T16:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b36b25e0_670d36d3",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2002891_b0bdaed2",
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "I moved the lines from original #74-78. But I can combine them.",
       "parentUuid": "3bffbeab_d636068f",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06db7dd8_72466267",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-18T16:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84ee7e20_9a071914",
       "range": {
         "startLine": 74,
         "startChar": 8,
@@ -278,6 +326,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f6b700_8f3c71f4",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-18T16:03:00Z",
+      "side": 1,
+      "message": "Did some refactoring to resolve confusing naming.",
+      "parentUuid": "74211012_98c3a5e4",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed5f0f40_f0a0b1a3",
@@ -309,6 +381,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "ed5f0f40_f0a0b1a3",
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd5b9c6_c6f935e4",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-18T16:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93675c8_ee46003a",
       "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
