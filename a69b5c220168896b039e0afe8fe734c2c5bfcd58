@@ -116,6 +116,30 @@
       },
       "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdacb921_b5d6e9dc",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-18T08:01:54Z",
+      "side": 1,
+      "message": "Or I can do this:\nif (TARGET some_sp_library)\n    target_source(some_sp_library ...)\nendif\n\nAny other options?\nBetween these two, I prefer the current one.",
+      "parentUuid": "ee0a6456_d6fcc545",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
