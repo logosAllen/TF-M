@@ -16,6 +16,24 @@
       "message": "Has TF-M Crypto service support multi-step AEAD API already?",
       "revId": "b2b0d218dfd0e5a1f09e1b8d3c3ffda06939d6db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e310cde_59e8a84e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-18T09:06:42Z",
+      "side": 1,
+      "message": "The interfaces are available both in NS and S, but they will return PSA_ERROR_NOT_SUPPORTED because the backend does not have the symbols yet (that\u0027s likely to happen with mbedTLS 3.1). Anyway, this patch fixes an issue due to all the PSA crypto functions that are exposed by TF-M in its interface need to be pre-processed with mbedcrypto__ prefix when building the backend; this is currently, by chance, not causing problems because these specific functions are not present in the backend, but TF-M has them in the interface nevertheless, so they should be in this list, in my view - it\u0027s kind of optional until mbedTLS 3.1 is picked up.",
+      "parentUuid": "9358e22b_08a9feac",
+      "revId": "b2b0d218dfd0e5a1f09e1b8d3c3ffda06939d6db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
