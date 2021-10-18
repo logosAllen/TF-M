@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec20824f_68b01432",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-10-18T10:29:39Z",
+      "side": 1,
+      "message": "I think nonce is missed here.",
+      "range": {
+        "startLine": 1114,
+        "startChar": 15,
+        "endLine": 1114,
+        "endChar": 22
+      },
+      "revId": "38bc1223b84e1a904f60a89646496edaa0431cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
