@@ -16,6 +16,69 @@
       "message": "OTP is expected to be read only. Would it be more logical to use OTP_READ_WRITE or just OTP_WRITE as an exception to normal? This way all negation (!defined OTP_READ_ONLY) will be avoided.",
       "revId": "687218126de173aadeffa431f806a19b9fdebc92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d0ba52_3676ccda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-18T03:01:30Z",
+      "side": 1,
+      "message": "I have a similar opinion with Anton.\n\nRead only is a nature attribute of OTP. So writable/\"provisionable\" is an exception configuration which shall be explicitly set. But probably writebale/\"provisionable\" shall depends on other OTP provisioning flag, such as TFM_DUMMY_PROVISIONING, instead of as an independent flag.\n\nBesides, I\u0027d prefer to keep current implementation: perform OTP function according to dynamic check result of platform secure lifecycle state. If platform secure lifecycle can be determined during build, than those OTP function can be selected according static check result. ",
+      "revId": "687218126de173aadeffa431f806a19b9fdebc92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec8769b_3fe32680",
+        "filename": "platform/ext/common/provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-18T03:01:30Z",
+      "side": 1,
+      "message": "Imoo, it is unnecessary to add OTP_READ_ONLY directive here.\nThe existing logic makes more sense to me: whether OTP shall be performed depends on platform secure lifecycle state.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 5
+      },
+      "revId": "687218126de173aadeffa431f806a19b9fdebc92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2780003_b44cf037",
+        "filename": "platform/ext/common/provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-18T03:01:30Z",
+      "side": 1,
+      "message": "provision_assembly_and_test and tfm_plat_provisioning_perform probably shall dynamically depend on platform secure lifecycle state, instead of static OTP setting.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "687218126de173aadeffa431f806a19b9fdebc92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
