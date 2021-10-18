@@ -48,6 +48,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34c5441_f91752a6",
+        "filename": "interface/include/tfm_ns_client_ext.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-10-18T06:32:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a66f2ba_50ddbe65",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "e085945f22cc2d627afa7871db8ffac7185190e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2a4612_56e8e695",
+        "filename": "interface/include/tfm_ns_client_ext.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-10-18T06:32:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a66f2ba_50ddbe65",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "e085945f22cc2d627afa7871db8ffac7185190e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "199f3f57_f25e92c7",
@@ -79,6 +127,24 @@
       "side": 1,
       "message": "From my understanding, if the type of output depends on the target who is using it.\nI think the problem of the case you showed in the link is that the \"target\" (unsigned long vern) is 32bit and you want to shift a value by 32 ((CORE_ID \u003c\u003c 32)). The compiler of course knows it must be an overflow.\nTo this case, the toke is uint32, so the expansion to this macro will be similar to this:\n\nuint8_t a, b, c;\nuint32_t x;\n\nx \u003d (a \u003c\u003c 8) | (b \u003c\u003c 16) | (c \u003c\u003c 24);\n\nQuestion is that will this overflow?",
       "parentUuid": "199f3f57_f25e92c7",
+      "revId": "e085945f22cc2d627afa7871db8ffac7185190e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b6de4d_cc2fe30d",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_client_ext.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-10-18T06:32:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6709a294_5ab409ba",
       "revId": "e085945f22cc2d627afa7871db8ffac7185190e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
