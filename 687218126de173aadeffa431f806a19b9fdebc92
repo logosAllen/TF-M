@@ -35,6 +35,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e05536_3222800e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-10-18T15:24:48Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "94167011_0e01a7d1",
+      "revId": "687218126de173aadeffa431f806a19b9fdebc92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fb7e24_43f01d6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-10-18T15:24:48Z",
+      "side": 1,
+      "message": "Let \u0027s define a flag OTP_WRITEABLE , that allows the use of TFM_DUMMY_PROVISIONNING.  So Config check is defined to forbid DUMMY_PROVISONNING without OTP_WRITEABLE",
+      "parentUuid": "e8d0ba52_3676ccda",
+      "revId": "687218126de173aadeffa431f806a19b9fdebc92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eec8769b_3fe32680",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-10-18T03:01:30Z",
       "side": 1,
       "message": "Imoo, it is unnecessary to add OTP_READ_ONLY directive here.\nThe existing logic makes more sense to me: whether OTP shall be performed depends on platform secure lifecycle state.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 5
+      },
+      "revId": "687218126de173aadeffa431f806a19b9fdebc92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba81dec_a6829218",
+        "filename": "platform/ext/common/provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-10-18T15:24:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eec8769b_3fe32680",
       "range": {
         "startLine": 132,
         "startChar": 0,
