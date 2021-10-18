@@ -127,6 +127,18 @@ def process_partition_manifests(manifest_lists):
             manifest_list_yaml_file.close()
 
     for i, manifest_item in enumerate(all_manifests):
+        is_enabled = ''
+        if 'conditional' in manifest_item.keys():
+            is_enabled = manifest_item['conditional'].lower()
+        else:
+            # Partitions without 'conditional' is alwasy on
+            is_enabled = 'on'
+
+        if is_enabled == 'off' or is_enabled == 'false':
+            # Only treat ['off', 'false'] as disable configuration.
+            # Otherwise, the Partition is enabled.
+            continue
+
         # Check if partition ID is manually set
         if 'pid' not in manifest_item.keys():
             no_pid_manifest_idx.append(i)
