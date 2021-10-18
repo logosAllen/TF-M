@@ -164,6 +164,30 @@
       },
       "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30af7196_7fc2b6f9",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-18T10:11:33Z",
+      "side": 1,
+      "message": "\"But as those partitions are all PSA RoT\", well, I think this makes perfect sense.\nFor PRoT HAL implementations, they don\u0027t need to be separated.\nThe original story of this patch is that I found the platform_ns target is building tfm_platform_system.c. And then I found that it\u0027s for the Platform Secure Partition. Then I made this patch.\n\nI plan to abandon this patch and create another one to fix that issue.",
+      "parentUuid": "51d34523_c2690a9f",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
