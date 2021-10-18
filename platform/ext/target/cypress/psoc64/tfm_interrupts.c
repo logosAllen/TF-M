@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "cmsis.h"
+#include "interrupt.h"
 #include "spm_ipc.h"
 #include "tfm_hal_interrupt.h"
 #include "tfm_peripherals_def.h"
