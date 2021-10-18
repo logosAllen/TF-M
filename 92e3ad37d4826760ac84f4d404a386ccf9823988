@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "154a4b92_bd247a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2021-10-18T03:23:02Z",
+      "side": 1,
+      "message": "With https://review.trustedfirmware.org/c/TF-M/tf-m-extras/+/11323, local test command is:\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ncmake -S . -B cmake_build -DTFM_PLATFORM\u003darm/mps2/an521                         \\\n\n                -DTFM_TOOLCHAIN_FILE\u003dtoolchain_GNUARM.cmake                     \\\n                -DCMAKE_BUILD_TYPE\u003dRelease                                      \\\n                -DTFM_TEST_REPO_PATH\u003d/home/sjl/work/tf-m-tests                  \\\n                -DMCUBOOT_PATH\u003d/home/sjl/work/mcuboot                           \\\n                -DMBEDCRYPTO_PATH\u003d/home/sjl/work/mbedtls                        \\\n                -DEXTRA_S_TEST_SUITES_PATHS\u003d\"/home/sjl/work/tf-m-extras/examples/extra_test_suites/extra_s\" \\\n                -DEXTRA_NS_TEST_SUITES_PATHS\u003d\"/home/sjl/work/tf-m-extras/examples/extra_test_suites/extra_ns\" \\\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nThe result shows:\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n#### Execute test suites for the Secure area ####\nRunning Test Suite Extra Secure interface tests(TFM_S_EXTRA_TEST_1XXX)...\nExecuting \u0027TFM_EXTRA_TEST_1001\u0027\n\n  Description: \u0027Extra Secure test\u0027\n  TEST: TFM_EXTRA_TEST_1001 - PASSED!\nTESTSUITE PASSED!\n*** Secure test suites summary ***\nTest suite \u0027Extra Secure interface tests(TFM_S_EXTRA_TEST_1XXX)\u0027 has PASSED\n\n*** End of Secure test suites ***\nNon-Secure system starting...\n\n#### Execute test suites for the Non-secure area ####\nRunning Test Suite Extra Non-Secure interface tests(TFM_NS_EXTRA_TEST_1XXX)...\n\nExecuting \u0027TFM_EXTRA_TEST_1001\u0027\n\n  Description: \u0027Extra Non-Secure test\u0027\n  TEST: TFM_EXTRA_TEST_1001 - PASSED!\nTESTSUITE PASSED!\n*** Non-secure test suites summary ***\nTest suite \u0027Extra Non-Secure interface tests(TFM_NS_EXTRA_TEST_1XXX)\u0027 has PASSED\n\n*** End of Non-secure test suites ***\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d",
+      "revId": "92e3ad37d4826760ac84f4d404a386ccf9823988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
