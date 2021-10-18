@@ -16,6 +16,24 @@
       "message": "Quite innovative (and a bit confusing) way to use INTERFACE libraries with sources. Wouldn\u0027t it be clearly to make the libs PRIVATE or PUBLIC but each platform will link them on demand?",
       "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ccf19e_204bd0b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-18T02:32:40Z",
+      "side": 1,
+      "message": "add_library does not have PRIVATE or PUBLIC types.\nI wanted to add_sources(sp_library platform_sp.c) directly. And then I realized that the sp_library might not always added as Secure Partitions can be disabled.\nSo I added some INTERFACE libraries to collect source files only and Secure Partitions partitions link them. Any better library type for this purpose?\nAnother solutions might be:\nif (sp_library)\n    target_source(...)\nendif()\n\nI personally prefer the currently",
+      "parentUuid": "d638b092_fa38b3ab",
+      "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
