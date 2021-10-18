@@ -203,6 +203,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9bfe639_04ef3adc",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-18T09:04:59Z",
+      "side": 1,
+      "message": "I see, so in isolation level 1 I should be protecting the data to be executed.\n\nWhat if I re-write the platform code so that this happens at isolation level 1?\n\nThen the psa arch test would also pass wouldn\u0027t it?\n\nAnd I would also be following the specification at isolation level 1, which currently I am not doing.",
+      "parentUuid": "78cdd349_34b84cc3",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "12d0fa474710567155e2747695594ffd67869f60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e41a38b_fdaed745",
