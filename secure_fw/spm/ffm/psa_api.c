@@ -19,6 +19,7 @@
 #include "ffm/psa_api.h"
 #include "utilities.h"
 #include "ffm/backend.h"
+#include "ffm/interrupt.h"
 #include "ffm/psa_api.h"
 #include "ffm/spm_error_base.h"
 #include "tfm_rpc.h"
