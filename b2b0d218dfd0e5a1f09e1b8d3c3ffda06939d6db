@@ -34,6 +34,24 @@
       "parentUuid": "9358e22b_08a9feac",
       "revId": "b2b0d218dfd0e5a1f09e1b8d3c3ffda06939d6db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246e3203_6a1b1f14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-18T10:14:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this change shall be merged immediately now.\nIf mbedtls currently in use doesn\u0027t implement multi-step AEAD, it looks unnecessary to define those.\nI\u0027d prefer to implement those when mbed TLS implements those APIs.",
+      "parentUuid": "8e310cde_59e8a84e",
+      "revId": "b2b0d218dfd0e5a1f09e1b8d3c3ffda06939d6db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
