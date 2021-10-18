@@ -13,13 +13,19 @@
 #include "psa_manifest/pid.h"
 
 #define NV_COUNTER_ID_SIZE  sizeof(enum tfm_nv_counter_t)
+#if TFM_PARTITION_PROTECTED_STORAGE
 #define NV_COUNTER_MAP_SIZE   3
+#else
+#define NV_COUNTER_MAP_SIZE   0
+#endif
 
 /* Access map using NVCOUNTER_IDX -> tfm_partition-id key-value pairs */
 static const int32_t nv_counter_access_map[NV_COUNTER_MAP_SIZE] = {
+#if TFM_PARTITION_PROTECTED_STORAGE
                                           [PLAT_NV_COUNTER_PS_0] = TFM_SP_PS,
                                           [PLAT_NV_COUNTER_PS_1] = TFM_SP_PS,
                                           [PLAT_NV_COUNTER_PS_2] = TFM_SP_PS
+#endif
               };
 
 #ifdef TFM_PSA_API
