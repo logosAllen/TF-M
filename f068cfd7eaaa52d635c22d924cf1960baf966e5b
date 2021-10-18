@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd8efeb_33b71221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-18T04:11:53Z",
+      "side": 1,
+      "message": "Can we decoupling the previous patch from this chain? Therefore probably we can merge this soon.\n\nOnly a minor comment is about the function naming: thrd_expecting_schedule().\nI\u0027m not sure if \"expecting\" is a common term.\nProbably thrd_yield() or thrd_yield_schedule() can be more clear, indicating the current thread yields and trigger schedule().",
+      "revId": "f068cfd7eaaa52d635c22d924cf1960baf966e5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bcd8d17_0521e96c",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-18T04:11:53Z",
+      "side": 1,
+      "message": "What is the meaning of \"under expectation\"?",
+      "range": {
+        "startLine": 89,
+        "startChar": 26,
+        "endLine": 89,
+        "endChar": 43
+      },
+      "revId": "f068cfd7eaaa52d635c22d924cf1960baf966e5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
