@@ -16,6 +16,23 @@
       "message": "It is a bit weird. It is surprising that none of CI builds trigger this issue. I didn\u0027t reproduce it locally either.\n\nProbably it can be more comprehensive to improve tfm_attest_hal_get_verification_service() definition: adding a dedicated indicator length.\n\n    enum tfm_plat_err_t tfm_attest_hal_get_verification_service(uint8_t *buf, size_t buf_size, size_t *len);\n\nThen it can avoid misusing those parameters.",
       "revId": "9364eba6a04ec61d64d1a7bcae9d07b14df2dc73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a670c2c6_de9bf32d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-10-18T15:23:44Z",
+      "side": 1,
+      "message": "This fixes the issue I saw. Thanks!",
+      "revId": "9364eba6a04ec61d64d1a7bcae9d07b14df2dc73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
