@@ -140,6 +140,30 @@
       },
       "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d34523_c2690a9f",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-18T09:56:48Z",
+      "side": 1,
+      "message": "From a point of view of platform developers, this change makes port more complex.\nCurrently, developers only need to deal with a single interface: platform_s.\nWith this change, developers have to check the build of each partition, especially regarding template files.\n\nI guess your purpose is to make better isolation for each partition, when accessing their assigned resource. But as those partitions are all PSA RoT, it is not so essential to combine the HAL implementation into partitions, as they are in the same security domain.",
+      "parentUuid": "fdacb921_b5d6e9dc",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
