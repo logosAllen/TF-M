@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3ce7de_7266b220",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-18T09:38:26Z",
+      "side": 1,
+      "message": "Probably\n\n    #if TFM_PARTITION_PROTECTED_STORAGE\n    #define NV_COUNTER_MAP_SIZE   3\n    #else\n    #define NV_COUNTER_MAP_SIZE   1\n    #endif\n\n    static const int32_t nv_counter_access_map[NV_COUNTER_MAP_SIZE] \u003d {\n    #if TFM_PARTITION_PROTECTED_STORAGE\n        [PLAT_NV_COUNTER_PS_0] \u003d TFM_SP_PS,\n        [PLAT_NV_COUNTER_PS_1] \u003d TFM_SP_PS,\n        [PLAT_NV_COUNTER_PS_2] \u003d TFM_SP_PS\n    #else\n        [0] \u003d INVALID_PARTITION_ID,\n    #endif\n    }",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "0abc9d9c7f9d5ba6413a02d6afb5720619e958bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
