@@ -70,6 +70,30 @@
       },
       "revId": "0abc9d9c7f9d5ba6413a02d6afb5720619e958bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff99c57_280cc7c6",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-19T01:49:17Z",
+      "side": 1,
+      "message": "Well, that\u0027s something that can be applied.\nSince there is only one Partition here currently, let\u0027s worry about it in the future.\nI\u0027d like to take your suggestion for this change.",
+      "parentUuid": "045724ef_e2788888",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "0abc9d9c7f9d5ba6413a02d6afb5720619e958bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
