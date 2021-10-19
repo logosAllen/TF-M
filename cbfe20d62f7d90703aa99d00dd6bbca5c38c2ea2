@@ -231,6 +231,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95adc229_8a05c45a",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-19T07:26:45Z",
+      "side": 1,
+      "message": "Turns out it does make a difference:\nNot defined -\u003e will not be set.\nDefined false -\u003e will be set.\nDefined true -\u003e will not be set.",
+      "parentUuid": "06db7dd8_72466267",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "cbfe20d62f7d90703aa99d00dd6bbca5c38c2ea2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ce22029_87798b09",
