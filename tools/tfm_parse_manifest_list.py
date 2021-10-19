@@ -25,13 +25,7 @@ donotedit_warning = \
 
 OUT_DIR = None # The root directory that files are generated to
 
-# variable for checking for duplicated sid
-sid_list = []
-partition_list_sid = []
-service_list = []
-sid_duplicated_partition = []
-sid_duplicated_sid = []
-sid_duplicated_service = []
+context = {}
 
 class TemplateLoader(BaseLoader):
     """
@@ -64,6 +58,10 @@ def manifest_validation(partition_manifest):
     default values for optional attributes.
     More validation items will be added.
     """
+
+    # variable for checking for duplicated sid
+    sid_list = []
+
     # Service FF-M manifest validation
     if 'services' not in partition_manifest.keys():
         return partition_manifest
@@ -74,19 +72,11 @@ def manifest_validation(partition_manifest):
         if 'version_policy' not in service.keys():
             service['version_policy'] = "STRICT"
 
-        for k in range (len(sid_list)):
-            sid_item = sid_list[k]
-            if ((service['sid'] == sid_item) & (service['name'] != service_list[k])):
-                sid_duplicated_partition.append(partition_list_sid[k])
-                sid_duplicated_partition.append(partition_manifest['name'])
-                sid_duplicated_sid.append(sid_item)
-                sid_duplicated_sid.append(service['sid'])
-                sid_duplicated_service.append(service_list[k])
-                sid_duplicated_service.append(service['name'])
-
-        sid_list.append(service['sid'])
-        partition_list_sid.append(partition_manifest['name'])
-        service_list.append(service['name'])
+        # SID duplication check
+        if service['sid'] in sid_list:
+            raise Exception("Servide ID: {} has duplications!".format(service['sid']))
+        else:
+            sid_list.append(service['sid'])
 
     return partition_manifest
 
@@ -106,6 +96,8 @@ def process_partition_manifests(manifest_list_files, extra_manifests_list):
     -------
     The partition data base.
     """
+
+    global context
 
     partition_list = []
     manifest_list = []
@@ -158,9 +150,8 @@ def process_partition_manifests(manifest_list_files, extra_manifests_list):
                 # manifest list path
                 manifest_path = os.path.join(manifest_item['extra_path'], manifest_path).replace('\\', '/')
 
-        file = open(manifest_path)
-        manifest = manifest_validation(yaml.safe_load(file))
-        file.close()
+        with open(manifest_path) as manifest_file:
+            manifest = manifest_validation(yaml.safe_load(manifest_file))
 
         # Count the number of IPC partitions
         if manifest["psa_framework_version"] == 1.1 and manifest["model"] == 'IPC':
@@ -215,19 +206,11 @@ def process_partition_manifests(manifest_list_files, extra_manifests_list):
         manifest_list[idx]['pid'] = pid
         pid_list.append(pid)
 
-    if len(sid_duplicated_sid) != 0:
-        print("The following signals have duplicated sids."
-              "A Service requires a unique sid")
-        for i in range(len(sid_duplicated_sid)):
-            print("Partition: {parti} , Service: {servi} , SID: {sidn}".format(
-                  parti = sid_duplicated_partition[i],
-                  servi = sid_duplicated_service[i],
-                  sidn = sid_duplicated_sid[i])
-                 )
+    context['partitions'] = partition_list
+    context['ipc_partition_num'] = ipc_partition_num
+    context['sfn_partition_num'] = sfn_partition_num
 
-        raise Exception("Duplicated SID found, check above for details")
-
-    return partition_list, ipc_partition_num, sfn_partition_num
+    context['stateless_services'] = process_stateless_services(partition_list, 32)
 
 def gen_per_partition_files(context):
     """
@@ -239,11 +222,11 @@ def gen_per_partition_files(context):
         context contains partition infos
     """
 
-    subutilities = {}
-    subutilities['donotedit_warning'] = donotedit_warning
+    utilities = {}
+    utilities['donotedit_warning'] = donotedit_warning
 
-    subcontext = {}
-    subcontext['utilities'] = subutilities
+    partition_context = {}
+    partition_context['utilities'] = utilities
 
     manifesttemplate = ENV.get_template(os.path.join(os.path.relpath(os.path.dirname(__file__)), 'templates/manifestfilename.template'))
     memorytemplate = ENV.get_template(os.path.join(os.path.relpath(os.path.dirname(__file__)), 'templates/partition_intermedia.template'))
@@ -252,9 +235,9 @@ def gen_per_partition_files(context):
     print ("Start to generate partition files:")
 
     for one_partition in context['partitions']:
-        subcontext['manifest'] = one_partition['manifest']
-        subcontext['attr'] = one_partition['attr']
-        subcontext['manifest_out_basename'] = one_partition['manifest_out_basename']
+        partition_context['manifest'] = one_partition['manifest']
+        partition_context['attr'] = one_partition['attr']
+        partition_context['manifest_out_basename'] = one_partition['manifest_out_basename']
 
         print ("Generating Header: " + one_partition['header_file'])
         outfile_path = os.path.dirname(one_partition['header_file'])
@@ -262,7 +245,7 @@ def gen_per_partition_files(context):
             os.makedirs(outfile_path)
 
         headerfile = io.open(one_partition['header_file'], "w", newline=None)
-        headerfile.write(manifesttemplate.render(subcontext))
+        headerfile.write(manifesttemplate.render(partition_context))
         headerfile.close()
 
         print ("Generating Intermedia: " + one_partition['intermedia_file'])
@@ -270,7 +253,7 @@ def gen_per_partition_files(context):
         if not os.path.exists(intermediafile_path):
             os.makedirs(intermediafile_path)
         intermediafile = io.open(one_partition['intermedia_file'], "w", newline=None)
-        intermediafile.write(memorytemplate.render(subcontext))
+        intermediafile.write(memorytemplate.render(partition_context))
         intermediafile.close()
 
         print ("Generating Loadinfo: " + one_partition['loadinfo_file'])
@@ -278,7 +261,7 @@ def gen_per_partition_files(context):
         if not os.path.exists(infofile_path):
             os.makedirs(infofile_path)
         infooutfile = io.open(one_partition['loadinfo_file'], "w", newline=None)
-        infooutfile.write(infotemplate.render(subcontext))
+        infooutfile.write(infotemplate.render(partition_context))
         infooutfile.close()
 
     print ("Per-partition files done:")
@@ -466,6 +449,7 @@ def main():
     """
 
     global OUT_DIR
+    global context
 
     args = parse_args()
 
@@ -491,18 +475,12 @@ def main():
     """
     os.chdir(os.path.join(sys.path[0], ".."))
 
-    partition_list, ipc_partition_num, sfn_partition_num = process_partition_manifests(manifest_list, extra_manifests_list)
+    process_partition_manifests(manifest_list, extra_manifests_list)
 
     utilities = {}
     utilities['donotedit_warning'] = donotedit_warning
 
-    context = {}
-    context['partitions'] = partition_list
     context['utilities'] = utilities
-    context['stateless_services'] = process_stateless_services(partition_list, 32)
-
-    context['ipc_partition_num'] = ipc_partition_num
-    context['sfn_partition_num'] = sfn_partition_num
 
     gen_per_partition_files(context)
     gen_summary_files(context, gen_file_list)
