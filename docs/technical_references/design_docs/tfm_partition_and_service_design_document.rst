@@ -5,7 +5,6 @@ Partition and Service Design Document
 :Authors: Summer Qin
 :Organization: Arm Limited
 :Contact: summer.qin@arm.com
-:Status: Accepted
 
 ***********
 Terminology

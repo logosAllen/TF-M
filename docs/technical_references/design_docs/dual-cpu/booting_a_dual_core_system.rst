@@ -5,7 +5,6 @@ Booting a Dual-Core System
 :Authors: Chris Brand
 :Organization: Cypress Semiconductor Corporation
 :Contact: chris.brand@cypress.com
-:Status: Accepted
 
 *******************
 System Architecture
