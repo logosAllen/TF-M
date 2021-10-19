@@ -33,6 +33,24 @@
       "message": "Put a CR-1 to block merging until CI is updated for test.",
       "revId": "8a27e885340b39143ef885e2f362e7da093a9631",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f697e57_b8dd6aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-10-19T11:11:56Z",
+      "side": 1,
+      "message": "CI is upgraded and successfully built this PS so will remove CR-1 to merge PS",
+      "parentUuid": "88c0807d_a39f0278",
+      "revId": "8a27e885340b39143ef885e2f362e7da093a9631",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
