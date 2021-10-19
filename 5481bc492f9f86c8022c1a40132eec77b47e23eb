@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42c259e_77d935b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-10-19T09:20:34Z",
+      "side": 1,
+      "message": "1.\na. The compiler or linker flag is separated between S and NS, to provide flexible control for user. And now all the flag support different modes for selection, if user has not decided FP usage in NS, they can leave those flags as the default value of software FP ABI option. This should be easy for users.\nb. Yes, all those compiler and linker flags in S and NS has the default value of software FP ABI option. If user doesn\u0027t specify TFM_SYSTEM_FP for S or TFM_SYSTEM_FP_NS for NS, then system will use default value software FP ABI option.\n2.\nThe compiler or linker flag provides three options for selection. If user doesn\u0027t specify FP usage, it will use the default value and all compilation is same as before when FPU is not enabled. If there is mismatch of FPU options for any of the library linked, the error looks like this:\n\n[ 82%] Linking C executable ../bin/tfm_ns.axf\n/home/feder/repo/soft/gcc-arm-none-eabi-10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: error: ../bin/tfm_ns.axf uses VFP register arguments, ../lib/ext/qcbor/libtfm_qcbor_ns.a(qcbor_encode.o) does not\n/home/feder/repo/soft/gcc-arm-none-eabi-10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: failed to merge target specific data of file ../lib/ext/qcbor/libtfm_qcbor_ns.a(qcbor_encode.o)\n/home/feder/repo/soft/gcc-arm-none-eabi-10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: error: ../bin/tfm_ns.axf uses VFP register arguments, ../lib/ext/qcbor/libtfm_qcbor_ns.a(qcbor_decode.o) does not\n/home/feder/repo/soft/gcc-arm-none-eabi-10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: failed to merge target specific data of file ../lib/ext/qcbor/libtfm_qcbor_ns.a(qcbor_decode.o)\n/home/feder/repo/soft/gcc-arm-none-eabi-10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: error: ../bin/tfm_ns.axf uses VFP register arguments, ../lib/ext/qcbor/libtfm_qcbor_ns.a(UsefulBuf.o) does not\n/home/feder/repo/soft/gcc-arm-none-eabi-10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: failed to merge target specific data of file ../lib/ext/qcbor/libtfm_qcbor_ns.a(UsefulBuf.o)\n/home/feder/repo/soft/gcc-arm-none-eabi-10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: error: ../bin/tfm_ns.axf uses VFP register arguments, ../lib/ext/qcbor/libtfm_qcbor_ns.a(ieee754.o) does not\n/home/feder/repo/soft/gcc-arm-none-eabi-10.3-2021.07/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: failed to merge target specific data of file ../lib/ext/qcbor/libtfm_qcbor_ns.a(ieee754.o)",
+      "parentUuid": "8f9adcec_1334852d",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf5ab85d_2d736fd2",
@@ -60,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe9ff9ef_6bdefad4",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-10-19T09:20:34Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "45b727d6_8ce94e73",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5fa4107_480f6aa3",
         "filename": "config/fp_config_default.cmake",
         "patchSetId": 2
@@ -71,6 +107,30 @@
       "writtenOn": "2021-10-07T07:58:58Z",
       "side": 1,
       "message": "Unnecessary space",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4b4845_3c61405b",
+        "filename": "config/fp_config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-10-19T09:20:34Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "d5fa4107_480f6aa3",
       "range": {
         "startLine": 13,
         "startChar": 7,
@@ -106,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b23c1a3c_a2c647fa",
+        "filename": "config/fp_config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-10-19T09:20:34Z",
+      "side": 1,
+      "message": "Rename TFM_LAZY_FP as TFM_LAZY_STACK",
+      "parentUuid": "c2c59155_41cd1393",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67397f79_8673c267",
         "filename": "config/set_config.cmake",
         "patchSetId": 2
@@ -117,6 +201,24 @@
       "writtenOn": "2021-10-07T07:58:58Z",
       "side": 1,
       "message": "Better to put after line 52 as it is TF-M specific config.",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b1885c_b5d41ba5",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-10-19T09:20:34Z",
+      "side": 1,
+      "message": "Move after line 52",
+      "parentUuid": "67397f79_8673c267",
       "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -151,6 +253,30 @@
       "writtenOn": "2021-10-07T07:58:58Z",
       "side": 1,
       "message": "ifndef __ARMCC_VERSION means either GNU or IAR.\nProbably ifdef _GNUC_ is more accurate.",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183ab936_730499e5",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-10-19T09:20:34Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "638c4e4b_f2e07fe6",
       "range": {
         "startLine": 84,
         "startChar": 8,
