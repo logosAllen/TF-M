@@ -39,6 +39,30 @@
       },
       "revId": "857021cf586f2168f24529e0e69e3ddbc97291d5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b531c01c_5c60251e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-19T09:00:21Z",
+      "side": 1,
+      "message": "Make sense to me. The user\u0027s assets can not be lost even if after a file system upgrade.\nI created\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11974 to fix the backward compatible issue.",
+      "parentUuid": "03adfec6_31e36494",
+      "range": {
+        "startLine": 546,
+        "startChar": 7,
+        "endLine": 546,
+        "endChar": 77
+      },
+      "revId": "857021cf586f2168f24529e0e69e3ddbc97291d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
