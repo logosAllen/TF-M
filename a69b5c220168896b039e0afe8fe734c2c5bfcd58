@@ -188,6 +188,30 @@
       },
       "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c837b9_20d9c370",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-19T02:15:16Z",
+      "side": 1,
+      "message": "Fix patch:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11970",
+      "parentUuid": "30af7196_7fc2b6f9",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "a69b5c220168896b039e0afe8fe734c2c5bfcd58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
