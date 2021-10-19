@@ -9,6 +9,7 @@
 
 #include "psa/storage_common.h"
 #include "tfm_memory_utils.h"
+#include "tfm_sp_log.h"
 
 #ifndef ITS_MAX_BLOCK_DATA_COPY
 #define ITS_MAX_BLOCK_DATA_COPY 256
@@ -223,8 +224,7 @@ static uint8_t its_mblock_latest_meta_block(
  *
  * \return Returns error code as specified in \ref psa_status_t
  */
-__attribute__((always_inline))
-static inline psa_status_t its_mblock_validate_file_meta(
+static psa_status_t its_mblock_validate_file_meta(
                                         struct its_flash_fs_ctx_t *fs_ctx,
                                         const struct its_file_meta_t *file_meta)
 {
@@ -275,6 +275,67 @@ static inline psa_status_t its_mblock_validate_file_meta(
 }
 
 /**
+ * \brief Validates file metadata based on the backward compatible file system.
+ *
+ * \param[in,out] fs_ctx     Filesystem context
+ * \param[in]     file_meta  Pointer to file meta structure
+ *
+ * \return Returns error code as specified in \ref psa_status_t
+ */
+static psa_status_t its_mblock_validate_file_meta_comp(
+                                        struct its_flash_fs_ctx_t *fs_ctx,
+                                        const struct its_file_meta_t *file_meta)
+{
+    psa_status_t err;
+    size_t off;
+
+    /* Logical block ID can not be bigger or equal than number of
+     * active blocks.
+     */
+    if (file_meta->lblock >= its_num_active_dblocks(fs_ctx)) {
+        return PSA_ERROR_DATA_CORRUPT;
+    }
+
+    /* meta->id can be 0 if the file is not in use. If it is in
+     * use, check the metadata.
+     */
+    if (its_utils_validate_fid(file_meta->id) == PSA_SUCCESS) {
+        /* validate files values if file is in use */
+        if (file_meta->max_size > fs_ctx->cfg->max_file_size) {
+            return PSA_ERROR_DATA_CORRUPT;
+        }
+
+        /* The current file data size must be smaller or equal than
+         * file data max size.
+         */
+        if (file_meta->cur_size > file_meta->max_size) {
+            return PSA_ERROR_DATA_CORRUPT;
+        }
+
+        if (file_meta->lblock == ITS_LOGICAL_DBLOCK0) {
+            /* In block 0, data index must be located after the metadata */
+            off = sizeof(struct its_metadata_block_header_comp_t)
+                  + (its_num_active_dblocks(fs_ctx) * ITS_BLOCK_METADATA_SIZE)
+                  + (fs_ctx->cfg->max_num_files * ITS_FILE_METADATA_SIZE);
+
+            if (file_meta->data_idx < off) {
+                return PSA_ERROR_DATA_CORRUPT;
+            }
+        }
+
+        /* Boundary check the incoming request */
+        err = its_utils_check_contained_in(fs_ctx->cfg->block_size,
+                                           file_meta->data_idx,
+                                           file_meta->max_size);
+        if (err != PSA_SUCCESS) {
+            return PSA_ERROR_DATA_CORRUPT;
+        }
+    }
+
+    return PSA_SUCCESS;
+}
+
+/**
  * \brief Validates block metadata in order to guarantee that a corruption or
  *        malicious change in stored metadata doesn't result in an invalid
  *        access.
@@ -284,8 +345,7 @@ static inline psa_status_t its_mblock_validate_file_meta(
  *
  * \return Returns error code as specified in \ref psa_status_t
  */
-__attribute__((always_inline))
-static inline psa_status_t its_mblock_validate_block_meta(
+static psa_status_t its_mblock_validate_block_meta(
                                       struct its_flash_fs_ctx_t *fs_ctx,
                                       const struct its_block_meta_t *block_meta)
 {
@@ -315,6 +375,55 @@ static inline psa_status_t its_mblock_validate_block_meta(
          */
         valid_data_start_value =
             its_mblock_file_meta_offset(fs_ctx, fs_ctx->cfg->max_num_files);
+    }
+
+    if (block_meta->data_start != valid_data_start_value) {
+        return PSA_ERROR_DATA_CORRUPT;
+    }
+
+    return PSA_SUCCESS;
+}
+
+/*
+ * \brief Validates block metadata based on the backward compatible file system.
+ *
+ * \param[in,out] fs_ctx      Filesystem context
+ * \param[in]     block_meta  Pointer to block meta structure
+ *
+ * \return Returns error code as specified in \ref psa_status_t
+ */
+static psa_status_t its_mblock_validate_block_meta_comp(
+                                      struct its_flash_fs_ctx_t *fs_ctx,
+                                      const struct its_block_meta_t *block_meta)
+{
+    psa_status_t err;
+    /* Data block's data start at position 0 */
+    size_t valid_data_start_value = 0;
+
+    if (block_meta->phy_id >= fs_ctx->cfg->num_blocks) {
+        return PSA_ERROR_DATA_CORRUPT;
+    }
+
+    /* Boundary check: block data start + free size can not be bigger
+     * than max block size.
+     */
+    err = its_utils_check_contained_in(fs_ctx->cfg->block_size,
+                                       block_meta->data_start,
+                                       block_meta->free_size);
+    if (err != PSA_SUCCESS) {
+        return PSA_ERROR_DATA_CORRUPT;
+    }
+
+    if (block_meta->phy_id == ITS_METADATA_BLOCK0 ||
+        block_meta->phy_id == ITS_METADATA_BLOCK1) {
+
+        /* For metadata + data block, data index must start after the
+         * metadata area.
+         */
+        valid_data_start_value =
+            sizeof(struct its_metadata_block_header_comp_t)
+            + (its_num_active_dblocks(fs_ctx) * ITS_BLOCK_METADATA_SIZE)
+            + (fs_ctx->cfg->max_num_files * ITS_FILE_METADATA_SIZE);
     }
 
     if (block_meta->data_start != valid_data_start_value) {
@@ -628,16 +737,24 @@ static inline psa_status_t its_mblock_validate_swap_count(
  *
  * \param[in] fs_version  File system version.
  *
+ * \param[in out] backward_comp compatible with a backward version.
+ *
  * \return Returns error code as specified in \ref psa_status_t
  */
 __attribute__((always_inline))
-static inline psa_status_t its_mblock_validate_fs_version(uint8_t fs_version)
+static inline psa_status_t its_mblock_validate_fs_version(uint8_t fs_version,
+                                                          bool *backward_comp)
 {
-    /* Looks for exact version number.
-     * FIXME: backward compatibility could be considered in future revisions.
-     */
-    return (fs_version != ITS_SUPPORTED_VERSION) ? PSA_ERROR_GENERIC_ERROR
-                                                 : PSA_SUCCESS;
+    /* Looks for exact version number and the backward compatible version. */
+    if (fs_version == ITS_BACKWARD_SUPPORTED_VERSION) {
+        *backward_comp = true;
+        return PSA_SUCCESS;
+    } else if (fs_version == ITS_SUPPORTED_VERSION) {
+        *backward_comp = false;
+        return PSA_SUCCESS;
+    } else {
+        return PSA_ERROR_GENERIC_ERROR;
+    }
 }
 
 /**
@@ -658,19 +775,26 @@ static psa_status_t its_mblock_validate_header_meta(
                                uint32_t block_id)
 {
     psa_status_t err;
+    bool backward_compatible = false;
 
-    err = its_mblock_validate_fs_version(h_meta->fs_version);
+    err = its_mblock_validate_fs_version(h_meta->fs_version,
+                                         &backward_compatible);
     if (err != PSA_SUCCESS) {
         return err;
     }
 
-    err = its_mblock_validate_swap_count(fs_ctx, h_meta->active_swap_count);
-    if (err != PSA_SUCCESS) {
-        return err;
-    }
+    if (backward_compatible) {
+        err = its_mblock_validate_swap_count(fs_ctx,
+        ((struct its_metadata_block_header_comp_t *)h_meta)->active_swap_count);
+    } else {
+        err = its_mblock_validate_swap_count(fs_ctx, h_meta->active_swap_count);
+        if (err != PSA_SUCCESS) {
+            return err;
+        }
 #ifdef ITS_VALIDATE_METADATA_FROM_FLASH
-    err = its_mblock_validate_metadata_xor(fs_ctx, h_meta, block_id);
+        err = its_mblock_validate_metadata_xor(fs_ctx, h_meta, block_id);
 #endif
+    }
     return err;
 }
 
@@ -723,7 +847,11 @@ static psa_status_t its_mblock_write_scratch_meta_header(
 static psa_status_t its_mblock_read_meta_header(
                                               struct its_flash_fs_ctx_t *fs_ctx)
 {
+    bool backward_compatible = false;
     psa_status_t err;
+    size_t number;
+    struct its_metadata_block_header_comp_t *meta_block_header_comp;
+    struct its_block_meta_t block_meta_0;
 
     err = fs_ctx->ops->read(fs_ctx->cfg, fs_ctx->active_metablock,
                             (uint8_t *)&fs_ctx->meta_block_header, 0,
@@ -731,6 +859,48 @@ static psa_status_t its_mblock_read_meta_header(
     if (err != PSA_SUCCESS) {
         return err;
     }
+
+    err = its_mblock_validate_fs_version(fs_ctx->meta_block_header.fs_version,
+                                         &backward_compatible);
+    if (err != PSA_SUCCESS) {
+        return err;
+    }
+
+    if (!backward_compatible) {
+        return its_mblock_validate_header_meta(fs_ctx,
+                                               &fs_ctx->meta_block_header,
+                                               fs_ctx->active_metablock);
+    }
+
+    err = its_flash_fs_mblock_read_block_metadata_comp(fs_ctx,
+                                                    ITS_LOGICAL_DBLOCK0,
+                                                    &block_meta_0);
+    if (err != PSA_SUCCESS) {
+        return err;
+    }
+
+    /* Copy the entire metadata and the file data in active_metablock to
+     * scratch_metablock. Only the meta_block_header needs to be updated.
+     */
+    number = fs_ctx->cfg->block_size - block_meta_0.free_size -
+                            sizeof(struct its_metadata_block_header_comp_t);
+    err = its_flash_fs_block_to_block_move(fs_ctx,
+                    fs_ctx->scratch_metablock,
+                    its_mblock_block_meta_offset(ITS_LOGICAL_DBLOCK0),
+                    fs_ctx->active_metablock,
+                    sizeof(struct its_metadata_block_header_comp_t),
+                    number);
+
+    /* Update metadata block header.
+     * scratch_dblock field share the same position as in the
+     * ITS_BACKWARD_SUPPORTED_VERSION. So, no need to update it.
+     */
+    meta_block_header_comp =
+        (struct its_metadata_block_header_comp_t *)&fs_ctx->meta_block_header;
+    fs_ctx->meta_block_header.active_swap_count =
+             meta_block_header_comp->active_swap_count;
+    fs_ctx->meta_block_header.fs_version = ITS_SUPPORTED_VERSION;
+    err = its_flash_fs_mblock_meta_update_finalize(fs_ctx);
 
     return its_mblock_validate_header_meta(fs_ctx, &fs_ctx->meta_block_header,
                                            fs_ctx->active_metablock);
@@ -1029,6 +1199,30 @@ psa_status_t its_flash_fs_mblock_read_block_metadata(
 #ifdef ITS_VALIDATE_METADATA_FROM_FLASH
     if (err == PSA_SUCCESS) {
         err = its_mblock_validate_block_meta(fs_ctx, block_meta);
+    }
+#endif
+
+    return err;
+}
+
+psa_status_t its_flash_fs_mblock_read_block_metadata_comp(
+                                            struct its_flash_fs_ctx_t *fs_ctx,
+                                            uint32_t lblock,
+                                            struct its_block_meta_t *block_meta)
+{
+    psa_status_t err;
+    size_t pos;
+
+    pos = sizeof(struct its_metadata_block_header_comp_t) +
+                                             (lblock * ITS_BLOCK_METADATA_SIZE);
+
+    err = fs_ctx->ops->read(fs_ctx->cfg, fs_ctx->active_metablock,
+                            (uint8_t *)block_meta, pos,
+                            ITS_BLOCK_METADATA_SIZE);
+
+#ifdef ITS_VALIDATE_METADATA_FROM_FLASH
+    if (err == PSA_SUCCESS) {
+        err = its_mblock_validate_block_meta_comp(fs_ctx, block_meta);
     }
 #endif
 
