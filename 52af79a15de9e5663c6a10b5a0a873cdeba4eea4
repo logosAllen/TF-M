@@ -16,6 +16,69 @@
       "message": "Most of the comment should be addressed.",
       "revId": "52af79a15de9e5663c6a10b5a0a873cdeba4eea4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8406b351_6b471307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-19T06:38:18Z",
+      "side": 1,
+      "message": "LGTM except some minor comments.",
+      "revId": "52af79a15de9e5663c6a10b5a0a873cdeba4eea4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0082b6f_646f557f",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-19T06:38:18Z",
+      "side": 1,
+      "message": "I guess you intended to put this comment at line #100?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 49
+      },
+      "revId": "52af79a15de9e5663c6a10b5a0a873cdeba4eea4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe8a34c_d6339d79",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-19T06:38:18Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 52
+      },
+      "revId": "52af79a15de9e5663c6a10b5a0a873cdeba4eea4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
