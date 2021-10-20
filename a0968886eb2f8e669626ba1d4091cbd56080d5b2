@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4411b2_fad28952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-20T10:50:58Z",
+      "side": 1,
+      "message": "The general design looks good to me. Just some comment on detailed implementation.",
+      "revId": "a0968886eb2f8e669626ba1d4091cbd56080d5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6855e6cd_729d5c67",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-20T10:50:58Z",
+      "side": 1,
+      "message": "Can it be too strict?\nImoo, it is the same to use RAM or Flash to emulate OTP.\nSo can we just put a directive of write operation in RAM emulation code, as you do in backend.c?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 88
+      },
+      "revId": "a0968886eb2f8e669626ba1d4091cbd56080d5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9535139c_d0f6b734",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-20T10:50:58Z",
+      "side": 1,
+      "message": "*OTP memory* with write support?",
+      "range": {
+        "startLine": 72,
+        "startChar": 69,
+        "endLine": 72,
+        "endChar": 105
+      },
+      "revId": "a0968886eb2f8e669626ba1d4091cbd56080d5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f89b27_0ea9a454",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-20T10:50:58Z",
+      "side": 1,
+      "message": "It looks like round_down() is only used by write operation.\nCan it be moved into the write operation block starting from line 109? So we can use fewer OTP_WRITEABLE directives.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "a0968886eb2f8e669626ba1d4091cbd56080d5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d925ba5b_089ce466",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-20T10:50:58Z",
+      "side": 1,
+      "message": "It may make the OTP_WRITEABLE directive easier (or may not): can this block of code starting from line 284 be wrapped into a static otp_nv_counter_init()?\n\nPut otp_nv_counter_init() in the write operation block starting from line 109:\n\n    static enum tfm_plat_err_t otp_nv_counter_init(void);\n\nHere\n\n    if (init_value !\u003d OTP_NV_COUNTERS_INITIALIZED || is_valid !\u003d OTP_NV_COUNTERS_IS_VALID) {\n#ifdef OTP_WRITEABLE\n        err \u003d otp_nv_counter_init();\n#else\n        err \u003d TFM_PLAT_ERR_SYSTEM_ERR;\n#endif\n\nIt will increase a lot of effort but may make code more readable.",
+      "revId": "a0968886eb2f8e669626ba1d4091cbd56080d5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ab02f4_f98aa36d",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-20T10:50:58Z",
+      "side": 1,
+      "message": "Additional indentation?",
+      "revId": "a0968886eb2f8e669626ba1d4091cbd56080d5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0701731a_a404f7d3",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-20T10:50:58Z",
+      "side": 1,
+      "message": "Some toolchain requires to explicitly deal with unused paramters:\n\n    (void)id;\n    (void)in_len;\n    (void)in;",
+      "revId": "a0968886eb2f8e669626ba1d4091cbd56080d5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
