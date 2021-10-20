@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1544cd13_fa24390b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-10-20T15:40:20Z",
+      "side": 1,
+      "message": "I tried this out on PSoC, and it could do with a bit of cleanup:\nSMPU config:\nmemory_regions.non_secure_code_start \u003d 0x10050400\nmemory_regions.non_secure_partition_base \u003d 0x10050000\nmemory_regions.non_secure_partition_limit \u003d 0x1016FFFF\nSMPU - address \u003d0x10000000\n, size \u003d 0x00080000\n bytes, some subregions enabled\n        subregion size \u003d 0x00010000\n bytes\n        subregion 0x00000000\n ena\n        subregion 0x00000001\n ena\n        subregion 0x00000002\n ena\n        subregion 0x00000003\n ena\n        subregion 0x00000004\n ena\n        subregion 0x00000005\n dis\n        subregion 0x00000006\n dis\n        subregion 0x00000007\n dis\nSMPU - configured algorithmically.\n base \u003d 0x101C0000\n, size \u003d 0x00004000\n\n        Address \u003d 0x101C0000\n, size \u003d 0x00004000\n bytes,  all subregions enabled\nSMPU - configured algorithmically.\n base \u003d 0x101CF800\n, size \u003d 0x00000800\n\n        Address \u003d 0x101CF800\n, size \u003d 0x00000800\n bytes,  all subregions enabled\nSMPU - configured algorithmically.\n base \u003d 0x101C4000\n, size \u003d 0x00006000\n\n        Address \u003d 0x101C0000\n, size \u003d 0x00010000\n bytes,  som subregions enabled\n        subregion size \u003d 0x00002000\n bytes\n        subregion 0x00000000\n dis    subregion 0x00000001\n dis    subregion 0x00000002\n ena    subregion 0x00000003\n ena    subregion 0x00000004\n ena    subregion 0x00000005\n dis    subregion 0x00000006\n dis    subregion 0x00000007\n disSMPU - address \u003d0x08000000\n, size \u003d 0x00008000\n bytes, all subregions enabled\nSMPU - address \u003d0x08000000\n, size \u003d 0x00020000\n bytes, some subregions enabled\n        subregion size \u003d 0x00004000\n bytes\n        subregion 0x00000000\n dis\n        subregion 0x00000001\n dis\n        subregion 0x00000002\n ena\n        subregion 0x00000003\n ena\n        subregion 0x00000004\n ena\n        subregion 0x00000005\n ena\n        subregion 0x00000006\n ena\n        subregion 0x00000007\n ena\nSMPU - address \u003d0x08020000\n, size \u003d 0x00010000\n bytes, all subregions enabled\nSMPU - address \u003d0x0802F800\n, size \u003d 0x00000800\n bytes, all subregions enabled\nChecking boot watchdog\nEnabled CM4_AP DAP control\nStarting Cortex-M4 at 0x10050400\n\nFor reference, here\u0027s what\u0027s written without this patch:\nSMPU config:\nmemory_regions.non_secure_code_start \u003d 0x10050400\nmemory_regions.non_secure_partition_base \u003d 0x10050000\nmemory_regions.non_secure_partition_limit \u003d 0x1016FFFF\nSMPU 0 - address \u003d 0x10000000, size \u003d 0x80000 bytes, some subregions enabled\n        subregion size \u003d 0x10000 bytes\n        subregion 0 enabled\n        subregion 1 enabled\n        subregion 2 enabled\n        subregion 3 enabled\n        subregion 4 enabled\n        subregion 5 disabled\n        subregion 6 disabled\n        subregion 7 disabled\nSMPU 1 - configured algorithmically. base \u003d 0x101c0000, size \u003d 0x4000\n        Address \u003d 0x101c0000, size \u003d 0x4000 bytes, all subregions enabled\nSMPU 2 - configured algorithmically. base \u003d 0x101cf800, size \u003d 0x800\n        Address \u003d 0x101cf800, size \u003d 0x800 bytes, all subregions enabled\nSMPU 3 - configured algorithmically. base \u003d 0x101c4000, size \u003d 0x6000\n        Address \u003d 0x101c0000, size \u003d 0x10000 bytes, some subregions enabled\n        subregion size \u003d 0x2000 bytes\n        subregion 0 disabled\n        subregion 1 disabled\n        subregion 2 enabled\n        subregion 3 enabled\n        subregion 4 enabled\n        subregion 5 disabled\n        subregion 6 disabled\n        subregion 7 disabled\nSMPU 6 - address \u003d 0x8000000, size \u003d 0x8000 bytes, all subregions enabled\nSMPU 7 - address \u003d 0x8000000, size \u003d 0x20000 bytes, some subregions enabled\n        subregion size \u003d 0x4000 bytes\n        subregion 0 disabled\n        subregion 1 disabled\n        subregion 2 enabled\n        subregion 3 enabled\n        subregion 4 enabled\n        subregion 5 enabled\n        subregion 6 enabled\n        subregion 7 enabled\nSMPU 8 - address \u003d 0x8020000, size \u003d 0x10000 bytes, all subregions enabled\nSMPU 9 - address \u003d 0x802f800, size \u003d 0x800 bytes, all subregions enabled\nChecking boot watchdog\nEnabled CM4_AP DAP control\nStarting Cortex-M4 at 0x10050400\n",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6da90671_f3c900b4",
@@ -129,6 +146,40 @@
         "endLine": 224,
         "endChar": 24
       },
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86dc1b72_7af29098",
+        "filename": "platform/ext/target/lairdconnectivity/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-10-20T15:40:20Z",
+      "side": 1,
+      "message": "SPMLOG_ERRMSGVAL() ?",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36134c08_265e6e22",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-10-20T15:40:20Z",
+      "side": 1,
+      "message": "SPMLOG_ERRMSGVAL() ?",
       "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
