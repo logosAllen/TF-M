@@ -62,13 +62,13 @@ __naked uint32_t arch_stacked_non_schedulable_call(uintptr_t fn_addr,
         "   msr    psplim, r3                           \n"
         "v8b_release_sched:                             \n"
         "   ldr    r2, =%a1                             \n" /* release pensv */
-        "   ldr    r3, =%a2  \n"
+        "   movs   r3, %2                               \n"
         "   str    r3, [r2, #0]                         \n"
         "   cpsie  i                                    \n"
         "   pop    {r4, pc}                             \n"
         : : "i" (spcall_execute_c),
             "i" (&pendsv_idling),
-            "i" (M2S(EXC_RETURN_SECURE_STACK))
+            "I" (EXC_RETURN_SECURE_STACK)
     );
 }
 
