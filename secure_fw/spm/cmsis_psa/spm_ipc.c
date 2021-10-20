@@ -8,6 +8,7 @@
 #include <inttypes.h>
 #include <stdbool.h>
 #include "bitops.h"
+#include "critical_section.h"
 #include "fih.h"
 #include "psa/client.h"
 #include "psa/service.h"
@@ -39,6 +40,8 @@
 /* Partition and service runtime data list head/runtime data table */
 static struct service_head_t services_listhead;
 struct service_t *stateless_services_ref_tbl[STATIC_HANDLE_NUM_LIMIT];
+
+struct critical_section_t cs_signal;
 
 /* Pools */
 TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
@@ -249,7 +252,9 @@ struct tfm_msg_body_t *tfm_spm_get_msg_by_signal(struct partition_t *partition,
         }
     }
 
+    CRITICAL_SECTION_ENTER(cs_signal);
     partition->signals_asserted &= ~signal;
+    CRITICAL_SECTION_LEAVE(cs_signal);
 
     return msg;
 }
@@ -599,6 +604,8 @@ uint32_t tfm_spm_init(void)
                   sizeof(struct tfm_conn_handle_t),
                   TFM_CONN_HANDLE_MAX_NUM);
 
+    CRITICAL_SECTION_INIT(cs_signal);
+
     UNI_LISI_INIT_HEAD(PARTITION_LIST_ADDR);
     UNI_LISI_INIT_HEAD(&services_listhead);
 
@@ -735,6 +742,8 @@ void spm_assert_signal(void *p_pt, psa_signal_t signal)
         tfm_core_panic();
     }
 
+    CRITICAL_SECTION_ENTER(cs_signal);
+
     partition->signals_asserted |= signal;
 
     if (partition->signals_waiting & signal) {
@@ -742,6 +751,8 @@ void spm_assert_signal(void *p_pt, psa_signal_t signal)
                      partition->signals_asserted & partition->signals_waiting);
         partition->signals_waiting &= ~signal;
     }
+
+    CRITICAL_SECTION_LEAVE(cs_signal);
 }
 
 __attribute__((naked))
@@ -787,9 +798,7 @@ void spm_handle_interrupt(void *p_pt, struct irq_load_info_t *p_ildi)
     }
 
     if (flih_result == PSA_FLIH_SIGNAL) {
-        __disable_irq();
         spm_assert_signal(p_pt, p_ildi->signal);
-        __enable_irq();
     }
 }
 

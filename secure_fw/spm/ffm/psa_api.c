@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include "bitops.h"
+#include "critical_section.h"
 #include "psa/lifecycle.h"
 #include "psa/service.h"
 #include "spm_ipc.h"
@@ -27,6 +28,7 @@
 
 #define GET_STATELESS_SERVICE(index)    (stateless_services_ref_tbl[index])
 extern struct service_t *stateless_services_ref_tbl[];
+extern struct critical_section_t cs_signal;
 
 uint32_t tfm_spm_get_lifecycle_state(void)
 {
@@ -792,7 +794,10 @@ void tfm_spm_partition_psa_clear(void)
     if ((partition->signals_asserted & PSA_DOORBELL) == 0) {
         tfm_core_panic();
     }
+
+    CRITICAL_SECTION_ENTER(cs_signal);
     partition->signals_asserted &= ~PSA_DOORBELL;
+    CRITICAL_SECTION_LEAVE(cs_signal);
 }
 
 void tfm_spm_partition_psa_eoi(psa_signal_t irq_signal)
@@ -821,7 +826,9 @@ void tfm_spm_partition_psa_eoi(psa_signal_t irq_signal)
         tfm_core_panic();
     }
 
+    CRITICAL_SECTION_ENTER(cs_signal);
     partition->signals_asserted &= ~irq_signal;
+    CRITICAL_SECTION_LEAVE(cs_signal);
 
     tfm_hal_irq_clear_pending(irq_info->source);
     tfm_hal_irq_enable(irq_info->source);
@@ -899,5 +906,7 @@ void tfm_spm_partition_psa_reset_signal(psa_signal_t irq_signal)
         tfm_core_panic();
     }
 
+    CRITICAL_SECTION_ENTER(cs_signal);
     partition->signals_asserted &= ~irq_signal;
+    CRITICAL_SECTION_LEAVE(cs_signal);
 }
