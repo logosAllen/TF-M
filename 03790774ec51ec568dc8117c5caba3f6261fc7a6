@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee75ebc_08bd9873",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-20T07:26:59Z",
+      "side": 1,
+      "message": "I noticed that OTP_NV_COUNTERS_WRITE_BLOCK_SIZE is not a cmake variable. Where else do you expect this macro to be defined ?",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "03790774ec51ec568dc8117c5caba3f6261fc7a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1076317_1ed427ac",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-20T07:26:59Z",
+      "side": 1,
+      "message": "Can you explain why the block size is calculated in this way? Also, I think some comments in the code is necessary to help understand the code.",
+      "range": {
+        "startLine": 80,
+        "startChar": 41,
+        "endLine": 82,
+        "endChar": 102
+      },
+      "revId": "03790774ec51ec568dc8117c5caba3f6261fc7a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb465bc_967282e2",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-20T07:26:59Z",
+      "side": 1,
+      "message": "This check will always fail in the case of TFM_HAL_ITS_PROGRAM_UNIT \u003e 128, right? Because in this case, OTP_NV_COUNTERS_WRITE_BLOCK_SIZE \u003d 128 while TFM_HAL_ITS_PROGRAM_UNIT \u003e 128.",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 64
+      },
+      "revId": "03790774ec51ec568dc8117c5caba3f6261fc7a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01775976_86b67859",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-20T07:26:59Z",
+      "side": 1,
+      "message": "is_valid is the last field. So it should be a normal case that end \u003c offsetof(is_valid).\nWhy in this case, the flash area in the backup area(from is_valid to is_valid + cnt) is erased? TFM_OTP_NV_COUNTERS_AREA_ADDR + offset(is_valid) + cnt should beyond the NV area.",
+      "range": {
+        "startLine": 191,
+        "startChar": 8,
+        "endLine": 191,
+        "endChar": 71
+      },
+      "revId": "03790774ec51ec568dc8117c5caba3f6261fc7a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
