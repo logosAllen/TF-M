@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b2e055_77fcd6b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-20T08:46:36Z",
+      "side": 1,
+      "message": "It looks nice to me to separate dual core API header file.\nBut is it necessary to move dual core API functions of each dual core platforms to dedicated files? It bring in some complexity without obvious benefit (from my point of view). Can we keep those platform .c file as them as.",
+      "revId": "b893ede5221e5630e8bc7189646c96cda20db8f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "accfe399_18c6df47",
+        "filename": "docs/technical_references/design_docs/dual-cpu/booting_a_dual_core_system.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-20T08:46:36Z",
+      "side": 1,
+      "message": "Better to add Arm copyright instead of changing Cypress\u0027s",
+      "revId": "b893ede5221e5630e8bc7189646c96cda20db8f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de38f9d5_00914739",
