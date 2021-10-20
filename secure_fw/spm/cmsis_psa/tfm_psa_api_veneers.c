@@ -33,7 +33,7 @@ uint32_t tfm_psa_framework_version_veneer(void)
     __ASM volatile(
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "   ldr    r2, [sp]                        \n"
-            "   ldr    r3, ="M2S(STACK_SEAL_PATTERN)"  \n"
+            "   ldr    r3, =%a2                        \n"
             "   cmp    r2, r3                          \n"
             "   bne    reent_panic1                    \n"
 #endif
@@ -43,7 +43,7 @@ uint32_t tfm_psa_framework_version_veneer(void)
             "   ldr    r0, =%a0                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
-            "   bl     %a2                             \n"
+            "   bl     %a3                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
@@ -61,10 +61,12 @@ uint32_t tfm_psa_framework_version_veneer(void)
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "i" (tfm_spm_client_psa_framework_version),
             "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN)),
             "i" (spm_interface_spcall_dispatcher)
 #else
             "I" (TFM_SVC_PSA_FRAMEWORK_VERSION),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN))
 #endif
     );
 }
@@ -75,7 +77,7 @@ uint32_t tfm_psa_version_veneer(uint32_t sid)
     __ASM volatile(
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "   ldr    r2, [sp]                        \n"
-            "   ldr    r3, ="M2S(STACK_SEAL_PATTERN)"  \n"
+            "   ldr    r3, =%a2                        \n"
             "   cmp    r2, r3                          \n"
             "   bne    reent_panic2                    \n"
 #endif
@@ -85,7 +87,7 @@ uint32_t tfm_psa_version_veneer(uint32_t sid)
             "   ldr    r0, =%a0                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
-            "   bl     %a2                             \n"
+            "   bl     %a3                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
@@ -103,10 +105,12 @@ uint32_t tfm_psa_version_veneer(uint32_t sid)
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "i" (tfm_spm_client_psa_version),
             "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN)),
             "i" (spm_interface_spcall_dispatcher)
 #else
             "I" (TFM_SVC_PSA_VERSION),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN))
 #endif
     );
 }
@@ -117,7 +121,7 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
     __ASM volatile(
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "   ldr    r2, [sp]                        \n"
-            "   ldr    r3, ="M2S(STACK_SEAL_PATTERN)"  \n"
+            "   ldr    r3, =%a2                        \n"
             "   cmp    r2, r3                          \n"
             "   bne    reent_panic3                    \n"
 #endif
@@ -127,7 +131,7 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
             "   ldr    r0, =%a0                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
-            "   bl     %a2                             \n"
+            "   bl     %a3                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
@@ -145,10 +149,12 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "i" (tfm_spm_client_psa_connect),
             "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN)),
             "i" (spm_interface_spcall_dispatcher)
 #else
             "I" (TFM_SVC_PSA_CONNECT),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN))
 #endif
     );
 }
@@ -163,7 +169,7 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "   push   {r2, r3}                        \n"
             "   ldr    r2, [sp, #8]                    \n"
-            "   ldr    r3, ="M2S(STACK_SEAL_PATTERN)"  \n"
+            "   ldr    r3, =%a2                        \n"
             "   cmp    r2, r3                          \n"
             "   bne    reent_panic4                    \n"
             "   pop    {r2, r3}                        \n"
@@ -174,7 +180,7 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
             "   ldr    r0, =%a0                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
-            "   bl     %a2                             \n"
+            "   bl     %a3                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
@@ -192,10 +198,12 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "i" (tfm_spm_client_psa_call),
             "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN)),
             "i" (spm_interface_spcall_dispatcher)
 #else
             "I" (TFM_SVC_PSA_CALL),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN))
 #endif
     );
 }
@@ -206,7 +214,7 @@ void tfm_psa_close_veneer(psa_handle_t handle)
     __ASM volatile(
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
             "   ldr    r2, [sp]                        \n"
-            "   ldr    r3, ="M2S(STACK_SEAL_PATTERN)"  \n"
+            "   ldr    r3, =%a2                        \n"
             "   cmp    r2, r3                          \n"
             "   bne    reent_panic5                    \n"
 #endif
@@ -216,7 +224,7 @@ void tfm_psa_close_veneer(psa_handle_t handle)
             "   ldr    r0, =%a0                        \n"
             "   mov    r1, sp                          \n"
             "   movs   r2, #0                          \n"
-            "   bl     %a2                             \n"
+            "   bl     %a3                             \n"
             "   pop    {r0-r3}                         \n"
             "   pop    {r2, r3}                        \n"
             "   mov    lr, r3                          \n"
@@ -234,10 +242,12 @@ void tfm_psa_close_veneer(psa_handle_t handle)
 #ifdef CONFIG_TFM_PSA_API_STACK_SWITCH_CALL
             "i" (tfm_spm_client_psa_close),
             "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN)),
             "i" (spm_interface_spcall_dispatcher)
 #else
             "I" (TFM_SVC_PSA_CLOSE),
-            "I" (TFM_SVC_PSA_PANIC)
+            "I" (TFM_SVC_PSA_PANIC),
+            "i" (M2S(STACK_SEAL_PATTERN)),
 #endif
     );
 }

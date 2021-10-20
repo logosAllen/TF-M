@@ -16,12 +16,13 @@ __attribute__((naked)) void tfm_arch_free_msp_and_exc_ret(uint32_t exc_return)
         ".syntax unified                  \n"
 #endif
         "MOV     lr, r0                   \n"
-        "LDR     r0, ="M2S(VTOR_BASE)"    \n" /* VTOR */
+        "LDR     r0, =%a0                 \n" /* VTOR */
         "LDR     r0, [r0]                 \n" /* MSP address */
         "LDR     r0, [r0]                 \n" /* MSP */
         "SUBS    r0, #8                   \n" /* Exclude stack seal */
         "MSR     msp, r0                  \n" /* Free Main Stack space */
         "BX      lr                       \n"
+        :: "i" (M2S(VTOR_BASE))
     );
 }
 
@@ -39,10 +40,11 @@ __attribute__((naked)) uint32_t tfm_arch_trigger_pendsv(void)
         ".syntax unified                                 \n"
 #endif
         "ldr     r0, =%a0                                \n"
-        "ldr     r1, ="M2S(SCB_ICSR_PENDSVSET_Msk)"      \n"
+        "ldr     r1, =%a1                                \n"
         "str     r1, [r0, #0]                            \n"
         "bx      lr                                      \n"
-        :: "i" (&(SCB->ICSR))
+        :: "i" (&(SCB->ICSR),
+           "i" (M2S(SCB_ICSR_PENDSVSET_Msk))
     );
 }
 

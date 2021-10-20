@@ -57,12 +57,13 @@ __naked uint32_t arch_stacked_non_schedulable_call(uintptr_t fn_addr,
         "   movne  sp, r4                               \n"
         "   msrne  psplim, r5                           \n"
         "   ldr    r4, =%a1                             \n"
-        "   ldr    r5, ="M2S(EXC_RETURN_SECURE_STACK)"  \n"
+        "   ldr    r5, =%a2                             \n"
         "   str    r5, [r4, #0]                         \n"
         "   cpsie  i                                    \n"
         "   pop    {r4-r6, pc}                          \n"
         : : "i" (spcall_execute_c),
-            "i" (&pendsv_idling)
+            "i" (&pendsv_idling),
+            "i" (M2S(EXC_RETURN_SECURE_STACK)
     );
 }
 
