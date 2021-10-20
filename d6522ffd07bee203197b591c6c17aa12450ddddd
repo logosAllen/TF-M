@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fde96606_9c919d2a",
+        "filename": "secure_fw/spm/cmsis_psa/sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-20T13:01:50Z",
+      "side": 1,
+      "message": "No. I have created antoher implementation, which is simpler and protects the key parts only:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12001",
+      "parentUuid": "ce687c29_b9a2056b",
+      "revId": "d6522ffd07bee203197b591c6c17aa12450ddddd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab7b99a4_212238e2",
         "filename": "secure_fw/spm/cmsis_psa/sync.c",
         "patchSetId": 1
