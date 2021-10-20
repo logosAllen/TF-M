@@ -242,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "486d5f95_822c2f9c",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-10-20T02:09:54Z",
+      "side": 1,
+      "message": "Moved tfm_qcbor_ns to tf-m-tests repo",
+      "parentUuid": "61b89b54_99c96032",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "638c4e4b_f2e07fe6",
         "filename": "platform/ext/target/arm/musca_s1/Device/Source/system_core_init.c",
         "patchSetId": 2
