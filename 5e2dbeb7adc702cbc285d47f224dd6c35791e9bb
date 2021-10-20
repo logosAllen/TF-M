@@ -16,6 +16,23 @@
       "message": "This patch needs to be tested together with patches for tests repo. I\u0027m doing the verification on Staging CI. ",
       "revId": "5e2dbeb7adc702cbc285d47f224dd6c35791e9bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b783c1d1_9802b5e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-10-20T10:22:00Z",
+      "side": 1,
+      "message": "Verified on Staging CI. Building docs failed because this patch needs to be rebased to the latest HEAD of master. Other builds and tests could pass in per-patch job. \nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-nightly/183/",
+      "revId": "5e2dbeb7adc702cbc285d47f224dd6c35791e9bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
