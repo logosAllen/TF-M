@@ -55,6 +55,12 @@ if(BL2)
             platform_bl2
     )
 
+    # boot_hal depends on crypto_hw_accelerator abstractions
+    target_link_libraries(platform_bl2
+        PRIVATE
+            bl2_crypto_hw
+    )
+
     set(CC312_LIB_TARGET bl2_cc312)
     set(SAVED_BUILD_TYPE ${CMAKE_BUILD_TYPE})
     set(CMAKE_BUILD_TYPE ${MBEDCRYPTO_BUILD_TYPE})
