@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9695ad60_d3f1c195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-20T02:20:20Z",
+      "side": 1,
+      "message": "The CI failure is caused by the following code style issue\n\n17:47:35  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h:97: WARNING:TRAILING_SEMICOLON: macros should not use a trailing semicolon\n17:47:35  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h:100: WARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations\n17:47:35  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h:109: WARNING:LONG_LINE: line length of 103 exceeds 100 columns",
+      "revId": "b145b124cec2a20ab2420e086d04dbbcc00f78b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
