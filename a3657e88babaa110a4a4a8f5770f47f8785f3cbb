@@ -16,6 +16,24 @@
       "message": "IAR looks different from Armclang and GNUARM?",
       "revId": "a3657e88babaa110a4a4a8f5770f47f8785f3cbb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d124555_6ded48d4",
+        "filename": "toolchain_IARARM.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-20T14:01:36Z",
+      "side": 0,
+      "message": "IAR is only updated because I removed the use of CMAKE_SYSTEM_ARCHITECTURE. I did not found any reference in CMAKE_SYSTEM_ARCHITECTURE in IAR and as I removed it from the other files I removed from here too. TFM_SYSTEM_ARCHITECTURE is used instead.",
+      "parentUuid": "6ec07d8b_0d7b9deb",
+      "revId": "a3657e88babaa110a4a4a8f5770f47f8785f3cbb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
