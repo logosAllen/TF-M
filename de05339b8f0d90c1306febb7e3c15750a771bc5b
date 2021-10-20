@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6671741_c28cabed",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-20T07:52:56Z",
+      "side": 1,
+      "message": "I think you can do this in the parent patch.",
+      "parentUuid": "c890e977_5a1c6878",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "de05339b8f0d90c1306febb7e3c15750a771bc5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "352039d2_58ada7a7",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 1
