@@ -49,6 +49,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2407147c_23ad8d92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-21T10:03:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5830b813_783b26c7",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d2f716_e07a5e78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-21T10:03:16Z",
+      "side": 1,
+      "message": "The LOG_MSG is some legacy log api, now we implement the SPM/SP secure log APIs, and the platform code belong to SPM, so change to the SPM secure log.",
+      "parentUuid": "b60de61f_94937f75",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0bc73c63_51370b1f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -113,6 +161,24 @@
       "side": 1,
       "message": "Thanks for pointing this out.",
       "parentUuid": "0bc73c63_51370b1f",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ce43fb_8546ff25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-21T10:03:16Z",
+      "side": 1,
+      "message": "As \"\\r\\n\" at the end of SPMLOG_XXXMSGVAL functions https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/ffm/spm_log.c#n27 , doing some tweaks for the log information.",
+      "parentUuid": "31b18159_653b4743",
       "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -322,6 +388,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "314d9f8a_44fffd8d",
+        "filename": "platform/ext/target/cypress/psoc64/driver_ppu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-21T10:03:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d0f798fa_72b3a77f",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0fc1e9d_64cbe1ab",
@@ -386,6 +470,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7024526b_9d43263a",
+        "filename": "platform/ext/target/lairdconnectivity/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-21T10:03:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b0cebf3_5ffe3df6",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f91c131_a8826b62",
@@ -399,6 +501,24 @@
       "writtenOn": "2021-10-21T02:22:11Z",
       "side": 1,
       "message": "include \"xxx.h\"",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b03662c_6653d463",
+        "filename": "platform/ext/target/lairdconnectivity/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-21T10:03:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f91c131_a8826b62",
       "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -455,6 +575,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff558f24_626f9195",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-21T10:03:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3db3730a_cfe8bb3f",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63839644_e2d1c5ea",
@@ -468,6 +606,24 @@
       "writtenOn": "2021-10-21T02:22:11Z",
       "side": 1,
       "message": "include \"xxx.h\"",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6542d131_34aba4ec",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-21T10:03:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63839644_e2d1c5ea",
       "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -520,6 +676,24 @@
       "writtenOn": "2021-10-21T02:22:11Z",
       "side": 1,
       "message": "please put it in the header include position.",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf298ab0_cf35e369",
+        "filename": "platform/ext/target/nxp/common/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-21T10:03:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af2d1afb_88dd5fe1",
       "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
