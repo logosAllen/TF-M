@@ -12,6 +12,18 @@
 extern "C" {
 #endif /* __cplusplus */
 
+#ifndef BUILD_PSA_DRIVER_API
+#error "The value of BUILD_PSA_DRIVER_API must be defined"
+#else
+#if BUILD_PSA_DRIVER_API == True
+#define DISABLE_ALT_IMPLEMENTATIONS
+#elif BUILD_PSA_DRIVER_API == False
+/* Not doing anything, but make sure the define has an expected value */
+#else
+#error "The value of BUILD_PSA_DRIVER_API is unexpected"
+#endif
+#endif
+
 /* RNG Config */
 #undef MBEDTLS_ENTROPY_NV_SEED
 #undef MBEDTLS_NO_DEFAULT_ENTROPY_SOURCES
