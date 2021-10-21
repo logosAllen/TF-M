@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab159de1_bc00d7f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-21T07:20:03Z",
+      "side": 1,
+      "message": "After the image updates ITS file system version from ITS_BACKWARD_SUPPORTED_VERSION to ITS_SUPPORTED_VERSION,",
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2edfe320_84309a2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-21T07:20:03Z",
+      "side": 1,
+      "message": "I\u0027d suggest to briefly describe how to support the compatibility.\nThose validation code looks a bit complex.",
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c4ecf7_6d21469d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-21T07:20:03Z",
+      "side": 1,
+      "message": "Suggest to get rid of inline attribute.\nToolchain will put the entire inline function code into caller function, instead of a single BL. It only makes sense when inline function is extremely simple that BL instruction is unnecessary.\nOtherwise, it will increase code size if inline function is called in multiple places. Even though this function is only called once, it is unnecessary to claim it as inline.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 13
+      },
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0907e643_9707e15d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-21T07:20:03Z",
+      "side": 1,
+      "message": "What about\n\n    static bool its_mblock_is_backward_version(uint8_t fs_version);",
+      "range": {
+        "startLine": 659,
+        "startChar": 14,
+        "endLine": 659,
+        "endChar": 27
+      },
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768337fa_a1c0301f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-21T07:20:03Z",
+      "side": 1,
+      "message": "backward version",
+      "range": {
+        "startLine": 89,
+        "startChar": 51,
+        "endLine": 89,
+        "endChar": 74
+      },
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
