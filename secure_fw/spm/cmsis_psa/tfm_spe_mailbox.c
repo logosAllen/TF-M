@@ -10,6 +10,7 @@
 #include "psa/error.h"
 #include "tfm_core_utils.h"
 #include "utilities.h"
+#include "tfm_arch.h"
 #include "tfm_spe_mailbox.h"
 #include "tfm_rpc.h"
 #include "tfm_multi_core.h"
@@ -243,6 +244,8 @@ int32_t tfm_mailbox_handle_msg(void)
             mailbox_clean_queue_slot(idx);
             continue;
         }
+
+        tfm_arch_trigger_pendsv();
 
         /* Clean up the current slot index under processing */
         spe_mailbox_queue.cur_proc_slot_idx = NUM_MAILBOX_QUEUE_SLOT;
