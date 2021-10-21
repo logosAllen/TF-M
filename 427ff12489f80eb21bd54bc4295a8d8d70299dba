@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9072f33_b2d71588",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-21T07:43:27Z",
+      "side": 1,
+      "message": "What about this trick?\n\n    /* Initialize xor_value_temp as 0x0 */\n    uint8_t xor_value_temp \u003d 0;\n\n    ...\n\n    /* Inside the loop */\n    for (i \u003d 0; i \u003c ......) {\n\n        ...\n\n        /* Update the XOR value. */\n        for (j \u003d 0; j \u003c ITS_BLOCK_METADATA_SIZE; j++) {\n            xor_value_temp ^\u003d block_meta[j];\n        }\n    }\n\nAs xor_value_temp \u003d 0,\n   - i \u003d 0: xor_value_temp ^ block_meta[0] \u003d block_meta[0];\n   - i \u003d 1: xor_value_temp ^ block_meta[1] \u003d block_meta[0] ^ block_meta[1];\n\nSo it actually equals to this first especial case: xor_value_temp \u003d block_meta[0] ^ block_meta[1];\nSo you can get rid of checking initialized and special handling of j.",
+      "range": {
+        "startLine": 590,
+        "startChar": 13,
+        "endLine": 590,
+        "endChar": 24
+      },
+      "revId": "427ff12489f80eb21bd54bc4295a8d8d70299dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
