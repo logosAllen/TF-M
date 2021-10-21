@@ -185,6 +185,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "758ced8c_573ae211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-10-21T19:38:50Z",
+      "side": 1,
+      "message": "Patchset 2 is definitely an improvement over patchset 1, but could still use some work:\nSMPU config:\nmemory_regions.non_secure_code_start \u003d 0x10050400\nmemory_regions.non_secure_partition_base \u003d 0x10050000\nmemory_regions.non_secure_partition_limit \u003d 0x1016FFFF\nSMPU - address \u003d 0x10000000                             \u003c- SMPU # is missing\n         -size (bytes) \u003d 0x00080000\nsome subregions enabled\n        subregion size (bytes) \u003d 0x00010000\n        Ena     Enabled subregion 0x00000000            \u003c- \"Ena\" + \"Enabled\"\n        Ena     Enabled subregion 0x00000001\n        Ena     Enabled subregion 0x00000002\n        Ena     Enabled subregion 0x00000003\n        Ena     Enabled subregion 0x00000004\n        Dis     Disabled        subregion 0x00000005\n        Dis     Disabled        subregion 0x00000006\n        Dis     Disabled        subregion 0x00000007\nSMPU - configured algorithmically.\n base \u003d 0x101C0000\n size \u003d 0x00004000\n        Address \u003d 0x101C0000\n        Size (bytes) \u003d 0x00004000\n all subregions enabled\nSMPU - configured algorithmically.\n base \u003d 0x101CF800\n size \u003d 0x00000800\n        Address \u003d 0x101CF800\n        Size (bytes) \u003d 0x00000800\n all subregions enabled\nSMPU - configured algorithmically.\n base \u003d 0x101C4000\n size \u003d 0x00006000\n        Address \u003d 0x101C0000\n        Size (bytes) \u003d 0x00010000\n som subregions enabled\n        subregion size (bytes) \u003d 0x00002000\n        Disabled subregion 0x00000000\n        Disabled subregion 0x00000001\n        Enabled subregion 0x00000002\n        Enabled subregion 0x00000003\n        Enabled subregion 0x00000004\n        Disabled subregion 0x00000005\n        Disabled subregion 0x00000006\n        Disabled subregion 0x00000007\nSMPU - address \u003d 0x08000000\n         -size (bytes) \u003d 0x00008000\nall subregions enabled\nSMPU - address \u003d 0x08000000\n         -size (bytes) \u003d 0x00020000\nsome subregions enabled\n        subregion size (bytes) \u003d 0x00004000\n        Dis     Disabled        subregion 0x00000000\n        Dis     Disabled        subregion 0x00000001\n        Ena     Enabled subregion 0x00000002\n        Ena     Enabled subregion 0x00000003\n        Ena     Enabled subregion 0x00000004\n        Ena     Enabled subregion 0x00000005\n        Ena     Enabled subregion 0x00000006\n        Ena     Enabled subregion 0x00000007\nSMPU - address \u003d 0x08020000\n         -size (bytes) \u003d 0x00010000\nall subregions enabled\nSMPU - address \u003d 0x0802F800\n         -size (bytes) \u003d 0x00000800\nall subregions enabled\nChecking boot watchdog\nEnabled CM4_AP DAP control\nStarting Cortex-M4 at 0x10050400\n\nI think it makes sense to print either \"configured algorithmically\" or something like \"configured at build time\" for clarity with this new layout.\nWe need the SMPU numbers, so perhaps something like:\n\"Algorithmically configured SMPU 3\"\n\"Build time configured SMPU 0\"\nThen for the algorithmic ones, we need to distinguish between what we want them to cover and what they actually cover. So maybe:\nAlgorithmically configured SMPU 3\n    Wanted address \u003d 0x101c4000\n    Wanted size (bytes) \u003d 0x6000\n    Configured address \u003d 0x101c0000\n    Configured size (bytes) \u003d 0x10000\n    Subregion size (bytes) \u003d 0x2000\n    Some subregions enabled:\n        Disabled subregion 0x00000000\n        Disabled subregion 0x00000001\n        Enabled subregion 0x00000002\n        Enabled subregion 0x00000003\n        Enabled subregion 0x00000004\n        Disabled subregion 0x00000005\n        Disabled subregion 0x00000006\n        Disabled subregion 0x00000007",
+      "parentUuid": "00ce43fb_8546ff25",
+      "revId": "a53b38827875cffe024ffb625ee64d67785655c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6da90671_f3c900b4",
         "filename": "platform/ext/target/arm/diphda/openamp/platform_spe_dual_core_hal.c",
         "patchSetId": 1
