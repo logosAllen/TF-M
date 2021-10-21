@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f40bc31_101e2f72",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-21T11:37:01Z",
+      "side": 1,
+      "message": "It seems the platform I tested with did not have ASM files. CMAKE_SYSTEM_PROCESSOR automatically causes --cpu to be set, so that is the reason. However if this broke, it means it is also broken from cmake version 3.21 as this flag addition is no longer present there. I\u0027ll dig deeper and come up with a fix. Thanks for catching it!",
+      "parentUuid": "3821c44f_c91a69e8",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 23
+      },
+      "revId": "68741a5acd03d55e36b84d4bb49ebb8b8b2b92fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b00d5def_74200b29",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-21T10:53:55Z",
       "side": 1,
       "message": "I tested this, and it seems like `-march\u003darmv8-m.main+nodsp` isn\u0027t actually valid, but only on certain arm-none-eabi-gcc versions, which is a giant pain. Seems that it fails in v7, but is okay in v9. If you could test v8, then it\u0027s possible this could be made conditional on the compiler version using CMAKE_C_COMPILER_VERSION",
+      "range": {
+        "startLine": 90,
+        "startChar": 46,
+        "endLine": 90,
+        "endChar": 51
+      },
+      "revId": "68741a5acd03d55e36b84d4bb49ebb8b8b2b92fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a857552f_16a852eb",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-21T11:37:01Z",
+      "side": 1,
+      "message": "Thanks for catching it, I\u0027ll try to come up with an appropriate solution.",
+      "parentUuid": "b00d5def_74200b29",
       "range": {
         "startLine": 90,
         "startChar": 46,
