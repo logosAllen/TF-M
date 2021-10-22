@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226bc38b_34c42e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-22T12:41:38Z",
+      "side": 1,
+      "message": "This patch currently fails tests so it needs additional rework before being able to start reviewing. It needs to pick up PR#15 in the mbedTLS fork to be able to test with the corresponding entry point plugged in.",
+      "revId": "4d01d07783916127cc8c10ac32eaaf9ac637f7e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
