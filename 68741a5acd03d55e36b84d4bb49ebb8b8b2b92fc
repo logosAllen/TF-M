@@ -65,6 +65,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f3747a_32bd4648",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-10-22T06:48:50Z",
+      "side": 1,
+      "message": "--cpu was set on line #51, based on CMAKE_SYSTEM_PROCESSOR. Now I added the logic to have it set to the proper cpu or architecture.",
+      "parentUuid": "0f40bc31_101e2f72",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 23
+      },
+      "revId": "68741a5acd03d55e36b84d4bb49ebb8b8b2b92fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b00d5def_74200b29",
