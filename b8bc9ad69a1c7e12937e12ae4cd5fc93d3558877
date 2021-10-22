@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad1910e_aa3ccd4c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/mbedtls_api/ecp_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-10-22T13:12:13Z",
+      "side": 1,
+      "message": "I wonder should this be CC_PAL_LOG_DEBUG?",
+      "revId": "b8bc9ad69a1c7e12937e12ae4cd5fc93d3558877",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee459dc_af943f93",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/mbedtls_api/rsa_alt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-10-22T13:12:13Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "b8bc9ad69a1c7e12937e12ae4cd5fc93d3558877",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
