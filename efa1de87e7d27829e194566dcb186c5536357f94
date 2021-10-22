@@ -16,6 +16,23 @@
       "message": "Wait for nightly build result.",
       "revId": "efa1de87e7d27829e194566dcb186c5536357f94",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcd890e_f26df542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-22T18:59:07Z",
+      "side": 1,
+      "message": "This pach should fixed the nightly already, but a new issue is caused by diphda renaming. Will test again after it has been fixed.",
+      "revId": "efa1de87e7d27829e194566dcb186c5536357f94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
