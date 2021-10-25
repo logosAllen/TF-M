@@ -22,6 +22,30 @@
       },
       "revId": "427ff12489f80eb21bd54bc4295a8d8d70299dba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db55c93_c3873303",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-25T09:12:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c9072f33_b2d71588",
+      "range": {
+        "startLine": 590,
+        "startChar": 13,
+        "endLine": 590,
+        "endChar": 24
+      },
+      "revId": "427ff12489f80eb21bd54bc4295a8d8d70299dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
