@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a3d892_c6e1ec3b",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T13:05:00Z",
+      "side": 1,
+      "message": "tfm_sprt is required only when PLATFORM_DEFAULT_ATTEST_HAL is set",
+      "revId": "aeda1f0cf2ce280cf1747bcd735a94168e1e8b5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
