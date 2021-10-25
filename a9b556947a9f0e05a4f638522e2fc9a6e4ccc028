@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ab9be0_27738ecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-10-25T06:41:22Z",
+      "side": 1,
+      "message": "Verified on Staging CI with both NSID enabled/disabled. Per-patch jobs for both conifgs could pass. \nNSID disabed: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-nightly/190/\nNSID enabled: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-nightly/192/",
+      "revId": "a9b556947a9f0e05a4f638522e2fc9a6e4ccc028",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
