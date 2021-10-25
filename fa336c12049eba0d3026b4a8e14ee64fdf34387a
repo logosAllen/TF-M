@@ -56,6 +56,30 @@
       "message": "A bit concern here: if THRD_EXPECTING_SCHEDULE() \u003d\u003d false, pendsv won\u0027t be triggered even when messages are pending.\nWhat will happen if there is no other event, besides those messages from mailbox? Will TF-M then ignore those messages and goes to idle partition?",
       "revId": "fa336c12049eba0d3026b4a8e14ee64fdf34387a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36aaa7c7_070fbd37",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spe_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:48:31Z",
+      "side": 1,
+      "message": "This couples arch code and thread code.",
+      "parentUuid": "f4e2920e_3cc1e682",
+      "range": {
+        "startLine": 278,
+        "startChar": 29,
+        "endLine": 278,
+        "endChar": 52
+      },
+      "revId": "fa336c12049eba0d3026b4a8e14ee64fdf34387a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
