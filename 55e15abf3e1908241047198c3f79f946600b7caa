@@ -63,6 +63,30 @@
       },
       "revId": "55e15abf3e1908241047198c3f79f946600b7caa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b44a916_2ce2f969",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T10:05:49Z",
+      "side": 1,
+      "message": "If so, why it still has to explicitly list sprt include? The include shall also be  passed from that partition.\nSo it can be more comprehensive to link sprt library if OTP requires.",
+      "parentUuid": "508e2fc6_507c1f28",
+      "range": {
+        "startLine": 45,
+        "startChar": 69,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "55e15abf3e1908241047198c3f79f946600b7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
