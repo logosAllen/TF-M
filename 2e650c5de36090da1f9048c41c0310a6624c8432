@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffbff3c_9f1cac4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-25T09:34:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab159de1_bc00d7f5",
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2edfe320_84309a2c",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5222a89c_5d4da26b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-25T09:34:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2edfe320_84309a2c",
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6c4ecf7_6d21469d",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-10-21T07:20:03Z",
       "side": 1,
       "message": "Suggest to get rid of inline attribute.\nToolchain will put the entire inline function code into caller function, instead of a single BL. It only makes sense when inline function is extremely simple that BL instruction is unnecessary.\nOtherwise, it will increase code size if inline function is called in multiple places. Even though this function is only called once, it is unnecessary to claim it as inline.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 13
+      },
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac554d3_f7ccc6d0",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-25T09:34:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6c4ecf7_6d21469d",
       "range": {
         "startLine": 286,
         "startChar": 0,
@@ -83,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0121544_832d2dcb",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-25T09:34:37Z",
+      "side": 1,
+      "message": "It can happen that it is neither ITS_BACKWARD_SUPPORTED_VERSION nor ITS_SUPPORTED_VERSION. It cannot be distinguished without a return error code.;",
+      "parentUuid": "0907e643_9707e15d",
+      "range": {
+        "startLine": 659,
+        "startChar": 14,
+        "endLine": 659,
+        "endChar": 27
+      },
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "768337fa_a1c0301f",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
         "patchSetId": 7
@@ -94,6 +178,30 @@
       "writtenOn": "2021-10-21T07:20:03Z",
       "side": 1,
       "message": "backward version",
+      "range": {
+        "startLine": 89,
+        "startChar": 51,
+        "endLine": 89,
+        "endChar": 74
+      },
+      "revId": "2e650c5de36090da1f9048c41c0310a6624c8432",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6eb72b1_e3a12986",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-25T09:34:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "768337fa_a1c0301f",
       "range": {
         "startLine": 89,
         "startChar": 51,
