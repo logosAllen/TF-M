@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d482a08c_d3c37e2b",
+        "filename": "secure_fw/spm/include/critical_section.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T05:23:18Z",
+      "side": 1,
+      "message": "This API is going to be expanded to support multiple CS, hence no need to put the only instance into this header file.\n\nWe can apply atomic_t in specific archs later, such as v8.0m strex/ldrex. Then it is possible to let user define their own CS. (FLIH data sharing with main thread).",
+      "parentUuid": "4fd33145_543de12c",
+      "revId": "846c036fd95458c9b70bbab79aae8c4ef97a51c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04c24130_ffd0a424",
         "filename": "secure_fw/spm/include/critical_section.h",
         "patchSetId": 1
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18420fec_7c96ad51",
+        "filename": "secure_fw/spm/include/critical_section.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T05:23:18Z",
+      "side": 1,
+      "message": "The only scenario we now trying to protect is:\n\nProtect \u0027asserted\u0027 when updating the asserted signal (an OR oeperation):\n\nR \u003d LDR(asserted);\nR |\u003d signal;\nSTR(R, asserted);\n\nGenerally, critical section opeartions relies on atomic operations on flags, such as:\n\nwhile (atomic_set(flag, lock) !\u003d SUCCEED);\n\nR \u003d LDR(asserted);\nR |\u003d signal;\nSTR(R, asserted);\n\nwhile (atomic_set(flag, unlock) !\u003d SUCCEED);\n\nWhile in our current situation, we just use flags to record the status of interrupt, which no need to be protected by atomic - if one interrupt is activated just disabling, asserted value is not fetched yet, hence asserted can be updated correctly.\n\nstatus \u003d interrupt_disable(); // if status setting is preempted, asserted is not fetched yet hence it is still safe. \n\nR \u003d LDR(asserted);\nR |\u003d signal;\nSTR(R, asserted);\n\ninterrupt_restore(status);",
+      "parentUuid": "04c24130_ffd0a424",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "846c036fd95458c9b70bbab79aae8c4ef97a51c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "654d3060_da691ed0",
         "filename": "secure_fw/spm/include/critical_section.h",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2021-10-25T03:18:24Z",
       "side": 1,
       "message": "CRTIICAL_SECTION_EXIT\n\nENTER \u003c-\u003e EXIT",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "846c036fd95458c9b70bbab79aae8c4ef97a51c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9ccde4_aeffc52d",
+        "filename": "secure_fw/spm/include/critical_section.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T05:23:18Z",
+      "side": 1,
+      "message": "ENTER/LEAVE is a common pair on other OSes, such as windows.",
+      "parentUuid": "654d3060_da691ed0",
       "range": {
         "startLine": 20,
         "startChar": 8,
