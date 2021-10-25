@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa615169_028c1686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-25T02:49:58Z",
+      "side": 1,
+      "message": "I think you are referring to the spm_hal.c?\nWell, this file contains tfm_spm_hal_* the APIs originally created for Library Model.\nI\u0027ve been duplicating or moving codes in this file in this all topic.\nThe final goal is to make the spm_hal.c Library Model only.\nFor dual-core platforms, this file should be finally cleaned up.",
+      "parentUuid": "27b2e055_77fcd6b8",
+      "revId": "b893ede5221e5630e8bc7189646c96cda20db8f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "accfe399_18c6df47",
