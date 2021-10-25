@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1786c423_33f5bf94",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "As there is \u0027direct call\u0027 ABI for SFN model, hence NOSVC is not proper.\n\nTHREAD sounds more M specific, what about:\n\nFLAT_CALL?",
+      "parentUuid": "2d7c4cd0_6224af97",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86d26eaa_72de3538",
         "filename": "interface/include/psa_interface_redirect.h",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-25T09:21:59Z",
       "side": 1,
       "message": "thread?",
+      "range": {
+        "startLine": 35,
+        "startChar": 55,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0017e28_1a8fe939",
+        "filename": "interface/include/psa_interface_redirect.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "If we choose thread then it can be - let decide the ABI name first.",
+      "parentUuid": "86d26eaa_72de3538",
       "range": {
         "startLine": 35,
         "startChar": 55,
@@ -95,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db9aae9e_b3141ec2",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "Under AN519 the C compiled code execution occupies more stack, and when preemption took place, the size would exceed the limitation.\n\nThe IDLE thread is going to be merged to NS Agent thread eventually hence put this as workaround temporary.",
+      "parentUuid": "eac2b468_5f47317b",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71250d90_8e075507",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 11
@@ -106,6 +178,30 @@
       "writtenOn": "2021-10-25T09:21:59Z",
       "side": 1,
       "message": "It might be a bit overkilling to add *abi* in filename.\nProbably spm_thread_call.c?",
+      "range": {
+        "startLine": 53,
+        "startChar": 43,
+        "endLine": 53,
+        "endChar": 57
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a4145f_883558b6",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "ABI means it is really a binary interface and arch-specific assembler is involved.\n\nAnd using \u0027call\u0027 is acceptable.",
+      "parentUuid": "71250d90_8e075507",
       "range": {
         "startLine": 53,
         "startChar": 43,
@@ -135,6 +231,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6690ef7d_d88f2567",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "Let\u0027s try - fancy optimization introduction is usually boring.",
+      "parentUuid": "1dde7352_7afeb662",
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83e6c487_3d730bcc",
         "filename": "secure_fw/spm/cmsis_psa/psa_interface_spcall.c",
         "patchSetId": 11
@@ -146,6 +260,30 @@
       "writtenOn": "2021-10-25T09:21:59Z",
       "side": 1,
       "message": "So IAR directives are not necessary here?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba7fd50_c3a5a065",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_spcall.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "It is needed - the current versioned IAR does not support this syntax yet.",
+      "parentUuid": "83e6c487_3d730bcc",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -181,6 +319,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3d1ee96_55b3d41d",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_spcall.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "In the last version R4 is used locally (to save LR in frame_t) hence it is stacked and poped out, and after refining the push is kept, but pop is unnecessary as R4 is not used (being saved by subsequent callee).\n\nAnyway, this looks not a proper code, lets refine it.",
+      "parentUuid": "f16e5e32_0bc83a3e",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a0d0e2b_d02ec72d",
         "filename": "secure_fw/spm/cmsis_psa/psa_interface_svc.c",
         "patchSetId": 11
@@ -192,6 +354,30 @@
       "writtenOn": "2021-10-25T09:21:59Z",
       "side": 1,
       "message": "Any advantage to use if defined instead?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca33ae1_34a44ae8",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_svc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "to keep align with elif defined",
+      "parentUuid": "2a0d0e2b_d02ec72d",
       "range": {
         "startLine": 16,
         "startChar": 4,
@@ -227,6 +413,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3c7cc98_81658550",
+        "filename": "secure_fw/spm/cmsis_psa/spm_spcall_abi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "This switch is defined in header file (config_impl.h) at current not in build system, hence  applying a quick impl at current.",
+      "parentUuid": "915bb46e_830c9bb5",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9610e90c_1ee02ac8",
         "filename": "secure_fw/spm/cmsis_psa/spm_spcall_abi.c",
         "patchSetId": 11
@@ -238,6 +448,30 @@
       "writtenOn": "2021-10-25T09:21:59Z",
       "side": 1,
       "message": "unused1?\nunused2?",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0189a7b7_10a1a0f6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_spcall_abi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "Anyway here.",
+      "parentUuid": "9610e90c_1ee02ac8",
       "range": {
         "startLine": 27,
         "startChar": 18,
@@ -319,6 +553,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f26b076_ccc7b8d7",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "It not blocking, the scheduler is locked here, if this API is preempted, the scheduler would just return to this code block always.\n\nThere are words like: CRITCIAL_CALL or something, non_preemptible is also one choice but here it can be preempted by hardware events. Or:\n\nexeclusive call?",
+      "parentUuid": "ad6aeed8_1ede4b67",
+      "range": {
+        "startLine": 155,
+        "startChar": 22,
+        "endLine": 155,
+        "endChar": 37
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0b6f8e4_78df9986",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 11
@@ -330,6 +588,30 @@
       "writtenOn": "2021-10-25T09:21:59Z",
       "side": 1,
       "message": "why stack address require two uint32_t? stack base and limit?\nBetter to name them as stk_base and stk_limit, which is more obvious.",
+      "range": {
+        "startLine": 157,
+        "startChar": 43,
+        "endLine": 158,
+        "endChar": 62
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4144cd1f_3bc4edbf",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "Yes, that is for base and limit.\nSomeone keeps confusing what is base and limit, hence using haddr, and laddr which make it more straight. But if it is a common sense that base is the higher address we can rename into that.",
+      "parentUuid": "e0b6f8e4_78df9986",
       "range": {
         "startLine": 157,
         "startChar": 43,

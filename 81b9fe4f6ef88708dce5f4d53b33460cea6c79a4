@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2baec0d2_5abdb168",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "Affect by some other styles that they dont need to assign ZERO to ZI data -- would update this part and assign ZERO.",
+      "parentUuid": "4f0bc854_3c3c45a1",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "81b9fe4f6ef88708dce5f4d53b33460cea6c79a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62264006_8dd81bc3",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-25T09:21:59Z",
       "side": 1,
       "message": "stk or skt?",
+      "range": {
+        "startLine": 31,
+        "startChar": 51,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "81b9fe4f6ef88708dce5f4d53b33460cea6c79a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae7b614_9f4c9aef",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:36:36Z",
+      "side": 1,
+      "message": "stack",
+      "parentUuid": "62264006_8dd81bc3",
       "range": {
         "startLine": 31,
         "startChar": 51,
