@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7c4cd0_6224af97",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "Imoo, it is unnecessary to highlight \"STACK_SWITCH\" to developers. Besides, stack is not always switched, such as from NS side. It is probably better to highlight difference from CONFIG_TFM_PSA_API_SUPERVISOR_CALL.\nProbably CONFIG_TFM_PSA_API_NOSVC_CALL or CONFIG_TFM_PSA_API_THREAD_CALL?",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d26eaa_72de3538",
+        "filename": "interface/include/psa_interface_redirect.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "thread?",
+      "range": {
+        "startLine": 35,
+        "startChar": 55,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381d457c_2ba86e41",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "psa_interface_thread.c?",
+      "range": {
+        "startLine": 96,
+        "startChar": 48,
+        "endLine": 96,
+        "endChar": 68
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac2b468_5f47317b",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "Why does idle thread also require a larger stack?",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71250d90_8e075507",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "It might be a bit overkilling to add *abi* in filename.\nProbably spm_thread_call.c?",
+      "range": {
+        "startLine": 53,
+        "startChar": 43,
+        "endLine": 53,
+        "endChar": 57
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dde7352_7afeb662",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "Better to add some description.",
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e6c487_3d730bcc",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_spcall.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "So IAR directives are not necessary here?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16e5e32_0bc83a3e",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_spcall.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "Any special reason to pop r3 twice?\nWhat about r4?",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0d0e2b_d02ec72d",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_svc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "Any advantage to use if defined instead?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915bb46e_830c9bb5",
+        "filename": "secure_fw/spm/cmsis_psa/spm_spcall_abi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "Why not skip building spm_spcall_abi.c in cmake by checking CONFIG_TFM_PSA_API_STACK_SWITCH_CALL?\nThen it is unnecessary to add CONFIG_TFM_PSA_API_STACK_SWITCH_CALL directive here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9610e90c_1ee02ac8",
+        "filename": "secure_fw/spm/cmsis_psa/spm_spcall_abi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "unused1?\nunused2?",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f09dd5_327cc89a",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_psa_api_veneers.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "Why pop r2 and r3 twice? What about r4?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b458bb_288860a4",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "Why does dual-core require the special stack definition?\nBesides, this array is defined as a stack one. However, it looks like it is not used in this file.",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6aeed8_1ede4b67",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "arch_stacked_blocking_call()?",
+      "range": {
+        "startLine": 155,
+        "startChar": 22,
+        "endLine": 155,
+        "endChar": 37
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b6f8e4_78df9986",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T09:21:59Z",
+      "side": 1,
+      "message": "why stack address require two uint32_t? stack base and limit?\nBetter to name them as stk_base and stk_limit, which is more obvious.",
+      "range": {
+        "startLine": 157,
+        "startChar": 43,
+        "endLine": 158,
+        "endChar": 62
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
