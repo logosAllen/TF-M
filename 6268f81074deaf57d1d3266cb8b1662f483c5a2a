@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca407075_e1d267fd",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spe_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-25T05:47:10Z",
+      "side": 1,
+      "message": "Probably pendsv() can be triggered here, to avoid duplicated trigger if there are multiple messages.\npend_slots can be checked if pendsv is required.",
+      "revId": "6268f81074deaf57d1d3266cb8b1662f483c5a2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
