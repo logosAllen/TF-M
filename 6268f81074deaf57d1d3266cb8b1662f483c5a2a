@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da3a737_8c892189",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-25T07:19:59Z",
+      "side": 1,
+      "message": "Seems it belongs to SPM.",
+      "parentUuid": "55229f78_92a591e1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "6268f81074deaf57d1d3266cb8b1662f483c5a2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca407075_e1d267fd",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-25T05:47:10Z",
       "side": 1,
       "message": "Probably pendsv() can be triggered here, to avoid duplicated trigger if there are multiple messages.\npend_slots can be checked if pendsv is required.",
+      "revId": "6268f81074deaf57d1d3266cb8b1662f483c5a2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf7e64f_f06be47e",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spe_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-25T07:19:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca407075_e1d267fd",
       "revId": "6268f81074deaf57d1d3266cb8b1662f483c5a2a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
