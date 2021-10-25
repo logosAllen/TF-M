@@ -138,7 +138,13 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% if counter.dep_counter > 0 %}
     .deps = {
     {% for dep in manifest.dependencies %}
+        {% if dep.startswith('@') %}
+#ifdef {{dep[1:]}}_SID
+        {{dep[1:]}}_SID,
+#endif
+        {% else %}
         {{dep}}_SID,
+        {% endif %}
     {% endfor %}
     },
 {% endif %}
