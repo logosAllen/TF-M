@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3d7cf9a_0d6c42fd",
+        "filename": "secure_fw/spm/include/critical_section.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-25T13:01:28Z",
+      "side": 1,
+      "message": "Sounds reasonable - I planned to add CS into per partition_t and then I realized that as we are disabling interrupts for a quick implementation and there is only one place need that hence I used a global, but it brings global sharability problem. Would move it into local variable first.",
+      "parentUuid": "912ad572_c4e7ba17",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "846c036fd95458c9b70bbab79aae8c4ef97a51c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "654d3060_da691ed0",
         "filename": "secure_fw/spm/include/critical_section.h",
         "patchSetId": 1
