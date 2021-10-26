@@ -44,22 +44,6 @@ static inline void clear_queue_slot_woken(uint8_t idx)
     }
 }
 
-static inline void clear_queue_slot_replied(uint8_t idx)
-{
-    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
-        mailbox_queue_ptr->replied_slots &= ~(1UL << idx);
-    }
-}
-
-static inline bool is_queue_slot_replied(uint8_t idx)
-{
-    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
-        return mailbox_queue_ptr->replied_slots & (1UL << idx);
-    }
-
-    return false;
-}
-
 static uint8_t acquire_empty_slot(struct ns_mailbox_queue_t *queue)
 {
     uint8_t idx;
@@ -260,6 +244,22 @@ static inline bool mailbox_wait_reply_signal(uint8_t idx)
     return is_set;
 }
 #else /* TFM_MULTI_CORE_NS_OS */
+static inline void clear_queue_slot_replied(uint8_t idx)
+{
+    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
+        mailbox_queue_ptr->replied_slots &= ~(1UL << idx);
+    }
+}
+
+static inline bool is_queue_slot_replied(uint8_t idx)
+{
+    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
+        return mailbox_queue_ptr->replied_slots & (1UL << idx);
+    }
+
+    return false;
+}
+
 static inline bool mailbox_wait_reply_signal(uint8_t idx)
 {
     bool is_set = false;
