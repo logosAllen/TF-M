@@ -749,6 +749,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "015a63ca_18bd5c99",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-26T06:37:35Z",
+      "side": 1,
+      "message": "Dual core does not have NS Agent \u0027partition\u0027, hence SPM lost its working stack.",
+      "parentUuid": "94b458bb_288860a4",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a25643a9_648f661a",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 11
@@ -760,6 +784,30 @@
       "writtenOn": "2021-10-26T06:06:03Z",
       "side": 1,
       "message": "What is this code for?\nI mean is SPM_THREAD_CONTEXT used in following codes?",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5470c8_ad2bcf58",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-26T06:37:35Z",
+      "side": 1,
+      "message": "Yes - SPM uses NS agent stack.",
+      "parentUuid": "a25643a9_648f661a",
       "range": {
         "startLine": 102,
         "startChar": 8,
