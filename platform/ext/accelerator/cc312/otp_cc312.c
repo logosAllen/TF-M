@@ -220,6 +220,8 @@ __PACKED_STRUCT plat_otp_layout_t {
 
         uint8_t bl1_rotpk[32];
         uint8_t bl1_nv_counter[16];
+
+        uint8_t secure_debug_pk[32];
     };
 };
 
@@ -652,6 +654,10 @@ enum tfm_plat_err_t tfm_plat_otp_read(enum tfm_otp_element_id_t id,
     case PLAT_OTP_ID_ENTROPY_SEED:
         return TFM_PLAT_ERR_UNSUPPORTED;
 
+    case PLAT_OTP_ID_SECURE_DEBUG_PK:
+        return otp_read(otp->secure_debug_pk,
+                        sizeof(otp->secure_debug_pk), out_len, out);
+
     default:
         return TFM_PLAT_ERR_UNSUPPORTED;
     }
@@ -842,6 +848,10 @@ enum tfm_plat_err_t tfm_plat_otp_write(enum tfm_otp_element_id_t id,
     case PLAT_OTP_ID_ENTROPY_SEED:
         return TFM_PLAT_ERR_UNSUPPORTED;
 
+    case PLAT_OTP_ID_SECURE_DEBUG_PK:
+        return otp_write(otp->secure_debug_pk,
+                         sizeof(otp->secure_debug_pk), in_len, in, NULL);
+
     default:
         return TFM_PLAT_ERR_UNSUPPORTED;
     }
@@ -920,6 +930,10 @@ enum tfm_plat_err_t tfm_plat_otp_get_size(enum tfm_otp_element_id_t id,
 
     case PLAT_OTP_ID_ENTROPY_SEED:
         return TFM_PLAT_ERR_UNSUPPORTED;
+
+    case PLAT_OTP_ID_SECURE_DEBUG_PK:
+        *size = sizeof(otp->secure_debug_pk);
+        break;
 
     default:
         return TFM_PLAT_ERR_UNSUPPORTED;
