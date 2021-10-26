@@ -72,6 +72,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc40c978_07ab3c34",
+        "filename": "interface/include/psa_interface_redirect.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-26T06:27:11Z",
+      "side": 1,
+      "message": "Will SFN call be more specific?",
+      "range": {
+        "startLine": 56,
+        "startChar": 33,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e9f12a_b0730372",
+        "filename": "interface/include/psa_interface_redirect.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-26T06:27:11Z",
+      "side": 1,
+      "message": "Can I suggest to define all those psa_xxx_direct() and wrap corresponding tfm_spm_client_xxx().\nIt can make code more readable and manatainence more easier.",
+      "range": {
+        "startLine": 58,
+        "startChar": 33,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4e2006f_3380b3c7",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 3
@@ -89,6 +135,23 @@
         "endLine": 724,
         "endChar": 9
       },
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6c3b3c_14e2db68",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-26T06:27:11Z",
+      "side": 1,
+      "message": "Better to add a comment to clarify which member is used in IPC model and SFN model respectively.",
       "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
