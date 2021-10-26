@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a042ba93_d83d582b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T02:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a32e77a9_698ecdf5",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "6d6be5c49131f3754d85ca0589f16c23014c8b17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "410f050a_e770c8ec",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-25T19:06:02Z",
       "side": 1,
       "message": "no longer needed?",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "6d6be5c49131f3754d85ca0589f16c23014c8b17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d4aab1_759fa736",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T02:37:03Z",
+      "side": 1,
+      "message": "Well, did a clean-up.",
+      "parentUuid": "410f050a_e770c8ec",
       "range": {
         "startLine": 9,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6ede84_a1e4ca56",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T02:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b880cb75_813a63d5",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "6d6be5c49131f3754d85ca0589f16c23014c8b17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "073d2282_c6358ef0",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-25T19:06:02Z",
       "side": 1,
       "message": "no longer needed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "6d6be5c49131f3754d85ca0589f16c23014c8b17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0280e452_e2154fe0",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T02:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "073d2282_c6358ef0",
       "range": {
         "startLine": 20,
         "startChar": 10,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d5cfd9_8b530c06",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T02:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307e9eb1_e30263d3",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "6d6be5c49131f3754d85ca0589f16c23014c8b17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf056027_5c0f0da0",
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c283b52b_e07684fe",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T02:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf056027_5c0f0da0",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "6d6be5c49131f3754d85ca0589f16c23014c8b17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd46f79e_3ebbc3e7",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-10-25T19:06:02Z",
       "side": 1,
       "message": "no longer needed?",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "6d6be5c49131f3754d85ca0589f16c23014c8b17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640e06a1_4b00c656",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T02:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd46f79e_3ebbc3e7",
       "range": {
         "startLine": 26,
         "startChar": 10,
