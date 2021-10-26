@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a506d83_a6f1faff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-26T03:40:51Z",
+      "side": 1,
+      "message": "The spec of the Secure storage describes\n\"\"\"\nThe PSA Protected Storage API (PS API) is the general-purpose API that most developers should use. It is intended to be used to protect storage media that are external to the MCU package.\n\"\"\"\nSo PS is intended to external flash in my understanding.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b67d5da1_d3294e6d",
         "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
         "patchSetId": 1
