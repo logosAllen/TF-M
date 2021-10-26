@@ -820,6 +820,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0de0ffa_1f22f941",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-26T06:53:33Z",
+      "side": 1,
+      "message": "It looks like dual-core also relies on ns agent:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/ns_agent/load_info_ns_agent.c#n55\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/cmsis_psa/tfm_multi_core.c#n20",
+      "parentUuid": "015a63ca_18bd5c99",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a25643a9_648f661a",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 11
