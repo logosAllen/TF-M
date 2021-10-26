@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2688228b_d4814cc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-26T11:15:35Z",
+      "side": 1,
+      "message": "Sure",
+      "parentUuid": "a26cbcdc_c0f96622",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "fa336c12049eba0d3026b4a8e14ee64fdf34387a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d07bd706_00b69b9d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -153,6 +177,24 @@
       "side": 1,
       "message": "Yes, I agree with David - I\u0027d like to understand why this second condition is safe here.",
       "parentUuid": "c7d12850_d1356d9a",
+      "revId": "fa336c12049eba0d3026b4a8e14ee64fdf34387a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a913afd_c82afd9c",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spe_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-26T11:15:35Z",
+      "side": 1,
+      "message": "While processing the psa request, target partition thread state is changed to runnable if scheduling is required. THRD_EXPECTING_SCHEDULE() returns true if scheduling is needed, then trigger pendsv.\nThis check is to save unnecessary trigger of pendsv. For example, when processing the \"psa_framework_version()\" and \"psa_version()\", pendsv trigger is not required.",
+      "parentUuid": "8cedbbf6_c763ea2b",
       "revId": "fa336c12049eba0d3026b4a8e14ee64fdf34387a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
