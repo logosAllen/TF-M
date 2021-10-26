@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c181c75_e12c2f28",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-26T03:49:29Z",
+      "side": 1,
+      "message": "static ?",
+      "revId": "f433e90eaaeff80e985488f0348e3d0db8c3b611",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937a07b9_2568d961",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-26T03:49:29Z",
+      "side": 1,
+      "message": "Is it necessary to return status?\nThe return status just \u003d\u003d input status.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "f433e90eaaeff80e985488f0348e3d0db8c3b611",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff022bf2_9c65643d",
+        "filename": "secure_fw/spm/include/ffm/backend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-26T03:49:29Z",
+      "side": 1,
+      "message": "Any special reason to return the status input?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "f433e90eaaeff80e985488f0348e3d0db8c3b611",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
