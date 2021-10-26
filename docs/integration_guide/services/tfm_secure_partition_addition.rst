@@ -22,6 +22,7 @@ This document uses the following terms and abbreviations.
    MMIO               Memory Mapped I/O
    PSA                Platform Security Architecture
    RoT                Root of Trust
+   SFN                Secure Function
    SID                RoT Service ID
    SP                 Secure Partition
    SPM                Secure Partition Manager
@@ -48,8 +49,9 @@ source-level implementation is not included in this document.
    If not otherwise specified, the steps are identical for library and IPC
    model.
 
-   The IPC model conforms the *PSA Firmware Framework (FF) v 1.0.0*. Refer to
-   `PSA Firmware Framework specification`_ for details.
+   The IPC model conforms the *PSA Firmware Framework (FF) for M v 1.1* changes.
+   Refer to `PSA Firmware Framework specification`_ and
+   `Firmware Framework for M 1.1 Extensions`_ for details.
 
 *******
 Process
@@ -64,13 +66,26 @@ The main steps to add a secure partition are as follows:
 Add source folder
 =================
 Add a source folder under ``<TF-M base folder>/secure_fw/partitions`` for the new
-secure partition (Let's take EXAMPLE as the folder name):
+secure partition (Let's take ``example`` as the folder name):
 
 This folder should include those parts:
 
-- Manifest file: EXAMPLE.yaml
+- Manifest file
 - CMake configuration files
 - Source code files
+
+An example partition folder can be organized as the figure below.
+
+.. code-block:: bash
+
+    .
+    └── secure_fw
+        └── partitions
+            └── example
+                ├── CMakeLists.txt
+                ├── tfm_example_partition.c
+                ├── tfm_example_partition.yaml
+                └── tfm_example_partition_secure_api.c
 
 Add manifest
 ============
@@ -90,24 +105,27 @@ allocate resources within the SPE. The manifest includes the following:
    requirement of PSA FF.
 
 Here is a manifest reference example for the IPC model, please refer to
-`Library model support`_ for the library extend:
+`SFN model support`_ for the library extend:
 
 .. code-block:: yaml
 
   {
-    "psa_framework_version": 1.0,
+    "psa_framework_version": 1.1,
     "name": "TFM_SP_EXAMPLE",
     "type": "PSA-ROT",
     "priority": "HIGH",
-    "entry_point": "example_main",
+    "model": "IPC",
+    "entry_point": "tfm_example_main",
     "stack_size": "0x0200",
     "services" : [
       {
         "name": "ROT_A",
-        "sid": "0x0000F000",
+        "sid": "0x000000E0",
         "non_secure_clients": true,
+        "connection_based": true,
         "version": 1,
         "version_policy": "STRICT"
+        "mm_iovec": "disable"
       }
     ],
     "mmio_regions": [
@@ -120,22 +138,19 @@ Here is a manifest reference example for the IPC model, please refer to
       {
         "source": "TFM_A_IRQ",
         "signal": "SPM_CORE_A_IRQ",
+        "name": "A_IRQ",
+        "handling": "SLIH"
       }
-    ],
-    "linker_pattern": {
-      "object_list": [
-        "*EXAMPLE.*"
-      ]
-    }
+    ]
   }
 
 Secure Partition ID Distribution
 --------------------------------
 Every Secure Partition has an identifier (ID). TF-M will generate a header file
 that includes definitions of the Secure Partition IDs. The header file is
-``<TF-M base folder>/interface/include/psa_manifest/pid.h``. Each definition
-uses the ``name`` attribute in the manifest as its name and the value is
-allocated by SPM.
+``<TF-M build folder>generated/interface/include/psa_manifest/pid.h``. Each
+definition uses the ``name`` attribute in the manifest as its name and the value
+is allocated by SPM.
 
 The Partition ID can be set to a fixed value or omitted to be auto allocated.
 
@@ -185,8 +200,9 @@ RoT Service Stateless Handle Distribution
 -----------------------------------------
 A RoT Service may include stateless services. They are distinguished and
 referenced by stateless handles. In manifest, a ``stateless_handle`` attribute
-is set for indexing stateless services. The valid range is [1, 32] in current
-implementation and may extend.
+is set for indexing stateless services. It must be either ``"auto"`` or a number
+in the range [1, 32] in current implementation and may extend. Also, change the
+``"connection-based"`` attribute in the service specification to ``false``.
 
 Here is the stateless handle allocation for partitions in TF-M. Partitions not
 listed are not applied to stateless mechanism yet.
@@ -226,38 +242,25 @@ TF-M uses the below structure to indicate a peripheral memory.
    implementations are using. Other peripherals that need different information
    to create isolation need to define a different structure with the same name.
 
-Here is a example for it:
+Here is an example for it:
 
 .. code-block:: c
 
    struct platform_data_t tfm_peripheral_A;
    #define TFM_PERIPHERAL_A                 (&tfm_peripheral_A)
 
-linker_pattern
---------------
-``linker_pattern`` is a legacy region which contains the minimum information
-required to link a Secure Partition’s compiled static objects. Now, it is
-required as 'IMPLEMENTATION DEFINED' in PSA FF 1.0.0.
+SFN model support
+-----------------
+To use SFN (Secure Function as in FF 1.0), the user needs to replace
+``"model": "IPC"`` to ``"model": "SFN"``. The user also needs to remove the
+attribute ``"entry_point"``, and optionally replacing with ``"entry_init"``
 
-Library model support
----------------------
-For the library model, the user needs to add a ``secure_functions`` item. The
-main difference between ``secure_function`` and ``services`` is the extra
-``signal`` key for secure function entry.
+To add a secure funtion(SFN) to process messages for each Rot Service, each
+SFN will have following prototype.
 
-The ``signal`` must be the upper case of the secure function name.
+.. code-block:: c
 
-.. code-block:: yaml
-
-  "secure_functions": [
-    {
-      "name": "TFM_EXAMPLE_A",
-      "signal": "EXAMPLE_A_FUNC",
-      "sid": "0x00000000",
-      "non_secure_clients": true,
-      "version": 1,
-      "version_policy": "STRICT"
-    },
+   psa_status_t tfm_example_sfn(const psa_msg_t* msg);
 
 Add configuration
 =================
@@ -266,7 +269,14 @@ partition:
 
 Add CMake configure files
 -------------------------
-- CMakeLists.txt, which is the compilation configuration for this module.
+- ``<TF-M base folder>/secure_fw/partitions/example/CMakeLists.txt``, which is
+  the compilation configuration for this module. Add library
+  ``tfm_psa_rot_partition_example`` and associated source files.
+
+Here is a reference example for `CMakeLists.txt`_
+
+.. _CMakeLists.txt: https://git.trustedfirmware.org/TF-M/tf-m-tools.git/tree/
+  example_partition/CMakeLists.txt
 
 .. Note::
    The secure partition must be built as a standalone static library, and the
@@ -276,8 +286,11 @@ Add CMake configure files
    - ``tfm_app_rot_partition*`` in case of an Application RoT partition
 
 The current CMake configuration should also be updated, by updating
-config_default.cmake to include the definition of the newly introduced partition
-and adding the relevant subdirectoy in ``secure_fw/CMakeLists.txt``.
+``<TF-M base folder>/config/config_default.cmake``
+to include the definition of the newly introduced partition, e.g,
+``TFM_PARTITION_EXAMPLE`` control macro and adding the relevant
+subdirectoy in ``<TF-M base folder>/secure_fw/CMakeLists.txt``, e.g.
+``add_subdirectory(partitions/example)``.
 Please refer to the source code of TF-M for more detail.
 
 Update manifest list
@@ -306,13 +319,18 @@ Reference configuration example:
 .. code-block:: yaml
 
     {
-      "name": "Example Service",
+      "name": "TFM Example Service",
       "short_name": "TFM_SP_EXAMPLE",
-      "manifest": "secure_fw/partitions/EXAMPLE/tfm_example.yaml",
+      "manifest": "secure_fw/partitions/example/tfm_example_partition.yaml",
       "conditional": "TFM_PARTITION_EXAMPLE",
       "version_major": 0,
       "version_minor": 1,
-      "pid": 256
+      "pid": 290,
+      "linker_pattern": {
+        "library_list": [
+          "*tfm_*partition_example*"
+         ]
+      }
     }
 
 Implement the RoT services
@@ -320,8 +338,8 @@ Implement the RoT services
 To implement RoT services, the partition needs a source file which contains the
 implementations of the services, as well as the partition entry point. The user
 can create this source file under
-``<TF-M base folder>/secure_fw/partitions/EXAMPLE/EXAMPLE.c``. The linker
-detects source files according to the pattern matching defined by the
+``<TF-M base folder>/secure_fw/partitions/example/tfm_example_partition.c``.
+The linker detects source files according to the pattern matching defined by the
 "linker_pattern" attribute in the ``tfm_manifest_list.yaml`` file.
 
 As an example, the RoT service with SID **ROT_A** will be implemented.
@@ -335,7 +353,10 @@ An example entry point is given
 
 .. code-block:: c
 
-    void example_main(void)
+    #include "psa_manifest/tfm_example.h"
+    #include "psa/service.h"
+
+    void tfm_example_main(void)
     {
         psa_signal_t signals = 0;
 
@@ -358,6 +379,11 @@ service has been included for reference. The following example sends a message
 "Hello World" when called.
 
 .. code-block:: c
+
+    #include "psa_manifest/tfm_example.h"
+    #include "psa/service.h"
+
+    static uint32_t service_in_use = 0;
 
     static void rot_A(void)
     {
@@ -408,7 +434,16 @@ To test that the service has been implemented correctly, the user needs to call
 it from somewhere. One option is to create a new testsuite, such as
 ``<TF-M-test base folder>/test/suites/example/non_secure/example_ns_interface_testsuite.c``.
 
+The process of adding test connection is explained in the specification
+:doc:`Adding TF-M Regression Test Suite </docs/integration_guide/tfm_test_suites_addition>`
+
 .. code-block:: c
+
+    #include "psa_manifest/sid.h"
+    #include "psa/client.h"
+
+    #include "test_framework.h"
+    #include "test_log.h"
 
     static void tfm_example_test_1001(struct test_result_t *ret)
     {
@@ -564,9 +599,13 @@ Reference
 *********
 
 | `PSA Firmware Framework specification`_
+| `Firmware Framework for M 1.1 Extensions`_
 
 .. _PSA Firmware Framework specification: https://pages.arm.com/psa-
   resources-ff.html?_ga=2.156169596.61580709.1542617040-1290528876.1541647333
+
+.. _Firmware Framework for M 1.1 Extensions: https://developer.arm.com/
+  documentation/aes0039/latest
 
 --------------
 
