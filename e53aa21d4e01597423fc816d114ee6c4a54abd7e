@@ -703,6 +703,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb67ba5a_d1aeacb9",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_psa_api_veneers.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-26T06:44:49Z",
+      "side": 1,
+      "message": "Add syntax unified.",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95f09dd5_327cc89a",
         "filename": "secure_fw/spm/cmsis_psa/tfm_psa_api_veneers.c",
         "patchSetId": 11
