@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4780fd_cd516c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-10-26T01:47:31Z",
+      "side": 1,
+      "message": "Just to check my understanding.\nThis patch will be moved to tf-m-extras repository with the code for the secure partition, right?",
+      "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "e3797059_9844331f",
         "filename": "docs/design_documents/add_secureFlash_support_in_tfm_design_proposal.rst",
@@ -14,10 +32,10 @@
       "side": 1,
       "message": "May I ask for more details about the physical attacks?\nCan you specify which kind of physical attacks cannot be resisted with TF-M PS service?\nI\u0027m interested because I\u0027m working on the physical attack mitigation design document (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/7476). I really appreciate it if you can provide more details.",
       "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "924d6b79_b91786f5",
         "filename": "docs/design_documents/add_secureFlash_support_in_tfm_design_proposal.rst",
@@ -32,10 +50,10 @@
       "message": "In my opinion,as the normal Flash doesn\u0027t have the ability of authentication,anyone could modify/erase the code/data stored in this Flash via physical access. TF-M PS service(software) can detect malicious modifications,but it cannot prevent the malicious modifications. The secure Flash itself can resist malicious modifications, the combination of TF-M(software) and secure Flash(hardware) will offer a better protection on external Flash.",
       "parentUuid": "e3797059_9844331f",
       "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "06a31d0e_e2ed59e4",
         "filename": "docs/design_documents/add_secureFlash_support_in_tfm_design_proposal.rst",
@@ -50,10 +68,10 @@
       "message": "Thanks for the details! May I know if there is any public document about preventing the physical attack on the secure flash?",
       "parentUuid": "924d6b79_b91786f5",
       "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "30cfcc33_ac461114",
         "filename": "docs/design_documents/add_secureFlash_support_in_tfm_design_proposal.rst",
@@ -68,10 +86,10 @@
       "message": "I would like to add some explanation. Currently PS service enable encryption and\nauthentication to detect tampering with the content in external storage device,PS service encrypts the asset\u0027s data then stores this ciphertext in external Flash.Then each read of a certain asset stored in external Flash,the same ciphertext is transferred via the bus.\nWhen using secure Flash, the data is stored in secure Flash array(which cannot be accessed physically)in plaintext, each read of a certain asset, secure Flash will encrypt data with new random number,so the ciphertext conveyed over bus each time varies,this will make it harder for attacker to decipher.",
       "parentUuid": "06a31d0e_e2ed59e4",
       "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "53d9261e_0b97fdfa",
         "filename": "docs/design_documents/add_secureFlash_support_in_tfm_design_proposal.rst",
@@ -86,10 +104,10 @@
       "message": "Thx! As the comment says, each transfer through the peripheral is encrypted with a new random number. May I know how this number is updated and how device sync up the new number with CPU?",
       "parentUuid": "30cfcc33_ac461114",
       "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "54df663d_9afa2d4d",
         "filename": "docs/design_documents/add_secureFlash_support_in_tfm_design_proposal.rst",
@@ -104,10 +122,10 @@
       "message": "There are some specific commands of secure Flash to support random number sync between secure Flash and MCU.\n\nBesides,some secure Flash may support generating dynamic session key using key agreement mechanism,which means each session between MCU and secure Flash is encrypted with different session key.",
       "parentUuid": "53d9261e_0b97fdfa",
       "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "d8e40f68_af614be4",
         "filename": "docs/design_documents/add_secureFlash_support_in_tfm_design_proposal.rst",
@@ -122,8 +140,7 @@
       "message": "Ack",
       "parentUuid": "54df663d_9afa2d4d",
       "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
