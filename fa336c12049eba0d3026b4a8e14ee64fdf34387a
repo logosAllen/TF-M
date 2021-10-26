@@ -197,6 +197,24 @@
       "parentUuid": "8cedbbf6_c763ea2b",
       "revId": "fa336c12049eba0d3026b4a8e14ee64fdf34387a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16670dbf_5b27a0a9",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spe_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-10-26T22:01:07Z",
+      "side": 1,
+      "message": "Got it. That makes sense to me. Can you please add a comment to the code? Maybe something like \"Some requests are serviced immediately, so only trigger pendsv if the thread state has been changed to runnable\"",
+      "parentUuid": "4a913afd_c82afd9c",
+      "revId": "fa336c12049eba0d3026b4a8e14ee64fdf34387a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
