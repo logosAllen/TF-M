@@ -26,6 +26,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1035d1d2_a9619057",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:43:06Z",
+      "side": 1,
+      "message": "For SFN backend?",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "6609d095eb8885fc34dc7d9f37e45d2babad6e9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611e80f6_847e2a7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:43:06Z",
+      "side": 1,
+      "message": "SFN backend / SFN SPM\nAnd isolation L1",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "6609d095eb8885fc34dc7d9f37e45d2babad6e9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e8e675_1d59655a",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:43:06Z",
+      "side": 1,
+      "message": "I don\u0027t like the naming.\nSuggest something like: total_stack.size\n\nAnd how about move the calculation to the script?",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "6609d095eb8885fc34dc7d9f37e45d2babad6e9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ceee4671_bce2fe2e",
         "filename": "interface/include/config_impl.h.template",
         "patchSetId": 1
