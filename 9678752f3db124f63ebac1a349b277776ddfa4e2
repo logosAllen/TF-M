@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a7f092_f24cfe62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-10-26T09:53:52Z",
+      "side": 1,
+      "message": "Thanks for review!\nFixed here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12121",
+      "parentUuid": "7b10b1ec_5d465b56",
+      "revId": "9678752f3db124f63ebac1a349b277776ddfa4e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d5043f8_4556c0ed",
@@ -59,6 +77,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ec86a5_c988dc90",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-10-26T09:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d5043f8_4556c0ed",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "9678752f3db124f63ebac1a349b277776ddfa4e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc342c68_1afa4d0c",
@@ -72,6 +114,30 @@
       "writtenOn": "2021-10-26T08:24:42Z",
       "side": 1,
       "message": "typo: requested",
+      "range": {
+        "startLine": 86,
+        "startChar": 65,
+        "endLine": 86,
+        "endChar": 73
+      },
+      "revId": "9678752f3db124f63ebac1a349b277776ddfa4e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b98e49_c61a9e02",
+        "filename": "docs/integration_guide/non-secure_client_extension_integration_guide.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2021-10-26T09:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc342c68_1afa4d0c",
       "range": {
         "startLine": 86,
         "startChar": 65,
