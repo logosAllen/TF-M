@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55fc2a0d_89e10d64",
+        "filename": "secure_fw/partitions/ns_agent/load_info_ns_agent.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:50:02Z",
+      "side": 0,
+      "message": "Can this be removed from TFM_PSA_API model?\nStill, linker scripts are declaring this and isolation set up is using this.",
+      "range": {
+        "startLine": 68,
+        "startChar": 55,
+        "endLine": 68,
+        "endChar": 69
+      },
+      "revId": "6609d095eb8885fc34dc7d9f37e45d2babad6e9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
