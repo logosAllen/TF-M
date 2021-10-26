@@ -726,6 +726,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21b828a7_2e4220c3",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_psa_api_veneers.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-26T06:44:14Z",
+      "side": 1,
+      "message": "It is intentional here.\n\nunified pop can not pop to \u0027lr\u0027, hence need to pop to an intermedia register, then move to lr. (pc cant be the dest, either, as here is bxns instead of bx).\n\n\nWe have to use two pop to address the one push above.\n\n- r4 is not changing during this period, pop to r4 does not make sense.\n- pop {r?, r4} destroys r4 with lr value.\n- pop {r4, r?}, ? needs to be 5~7, which destroys another callee register.\n- hence we can only use {r0~r3}, since r0 may be used for return values, apply {r2, r3} here.",
+      "parentUuid": "95f09dd5_327cc89a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94b458bb_288860a4",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 11
