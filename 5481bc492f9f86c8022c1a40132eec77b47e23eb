@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f69477_c544c649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-26T07:55:21Z",
+      "side": 1,
+      "message": "It is fine to reduce complexity by bringing in \"default\" configuration, considering TF-M as a reference implementation.\nHowever, default configurations cannot help in some actual scenarios. In lots of use cases, secure image and non-secure image are managed separately. For example, at first, neither S nor NS enables FP. If later NS enables FP after image update, S is unable to support FP unless S image is also updated. However, it might be out of scope of NS developers.\n\nI\u0027m wondering if a most strict configuration exists to satisfy all the NS configurations. So no matter NS enables FP or not, S won\u0027t have to be changed, although it may affect performance.\nAlternatively, is it possible to dynamically check if NS enables FP?\n\nRegarding the NS build, I fully agree to split NS and S library build. But I\u0027m not sure if it is a best solution to add FP flags to each library. It is really annoying in actual use cases in which all the libraries have to explicitly set FP flags even if they are irrelevant to FP.\nImoo, a more comprehensive alternative is to add FP flag in toolchain flags and therefore it is transparent to normal libraries.\nBut it may requires to set toolchain flags according to NS and S build.",
+      "parentUuid": "a42c259e_77d935b5",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf5ab85d_2d736fd2",
