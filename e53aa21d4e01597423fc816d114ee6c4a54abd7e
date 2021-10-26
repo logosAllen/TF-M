@@ -1,6 +1,190 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0688ef75_dfc6cb72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "T",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a2531e_a56a9dc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "This patch redirects",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c31fb9_35f86c4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "execute in Thread mode",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57cf3412_acbc0afa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "backend",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cccbb0d_4e33a60c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "PSA APIs are",
+      "range": {
+        "startLine": 16,
+        "startChar": 36,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e27f6d_d46853a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "SPM stack?",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc45cf04_0e342529",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "PSA APIs return",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d4aa02_b677f3d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "ensure that no scheduling causes",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fcb4d557_8bc52f25",
@@ -565,6 +749,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a25643a9_648f661a",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "What is this code for?\nI mean is SPM_THREAD_CONTEXT used in following codes?",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad6aeed8_1ede4b67",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 11
@@ -647,6 +854,30 @@
       "side": 1,
       "message": "Yes, that is for base and limit.\nSomeone keeps confusing what is base and limit, hence using haddr, and laddr which make it more straight. But if it is a common sense that base is the higher address we can rename into that.",
       "parentUuid": "e0b6f8e4_78df9986",
+      "range": {
+        "startLine": 157,
+        "startChar": 43,
+        "endLine": 158,
+        "endChar": 62
+      },
+      "revId": "e53aa21d4e01597423fc816d114ee6c4a54abd7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ebe786_5cdebeb0",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-26T06:06:03Z",
+      "side": 1,
+      "message": "I support limit and base as well. In my patches, I didn\u0027t use haddr and laddr. They are confusing.",
+      "parentUuid": "4144cd1f_3bc4edbf",
       "range": {
         "startLine": 157,
         "startChar": 43,
