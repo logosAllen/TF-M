@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ea9e01e_08311961",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-10-26T07:21:30Z",
+      "side": 1,
+      "message": "I am not sure if this is correct. As far as I know Protected Storage is using ITS at the moment, not external flash. And the encryption and authentication part comes from the PS itself. So I think that it is fair remove the \"When using external flash\" part. You can state that PS currently is using ITS but may later use external storage. So I agree with the comments from Chirs Brand below as well.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6641c32_a272e1f0",
         "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
         "patchSetId": 1
