@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35193e6a_f17c1ad4",
+        "filename": "interface/src/multi_core/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-26T03:45:40Z",
+      "side": 1,
+      "message": "Thanks for the fix.\nJust a minor comment that it was intended to put those 2 inline functions here as all those several functions are small utilities for mailbox operations.\nI\u0027m fine if those 2 functions are combined with line 263. But they may be also used in other branch later. So probably they can be wrapped by TFM_MULTI_CORE_NS_OS directive here.",
+      "revId": "a58f0c98de2da952e691f9d014e0d8e9bf872ae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
