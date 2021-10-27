@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfcf1e6_5c5aabd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-27T09:17:52Z",
+      "side": 1,
+      "message": "The CI has no information of the failure.\n\nIs there a delay before information becomes available?\n\nBut I believe that this file is not exercised by CI so running CI should not be necessary.",
+      "revId": "54c81729b59d3059479e8b744fe40fad0186b2a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1020f64c_d8f8ab46",
