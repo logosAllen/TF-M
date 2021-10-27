@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1446de8_7e35113e",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "Previously the ns agent stack size setting is 2048. Using 1024 seems enough. But it is not easy to estimate the accurate size required.",
+      "parentUuid": "a9ebd257_5c1c355d",
+      "range": {
+        "startLine": 17,
+        "startChar": 64,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b259bc4a_072f3ad1",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-26T06:07:24Z",
       "side": 1,
       "message": "The logic becomes more and more complex. Suggest to add /* TFM_LVL \u003e 1 */ to make the branches more clear.",
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d361e9f_2007623c",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b259bc4a_072f3ad1",
       "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b1f1c2_d325d53b",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5264d64_1f52bca6",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0deb67e_84949b2b",
@@ -81,6 +147,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f8a9bc_292c23e0",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0deb67e_84949b2b",
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07fa5357_a99bcb15",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-10-26T06:07:24Z",
       "side": 1,
       "message": "So why not also define thread stack size as TZ_NS_AGENT_STACK_SIZE?",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8f4c06_4079a69b",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "In pure SFN model, partitions use the same stack, and the NS Agent stack is not available. Will refine the phases.",
+      "parentUuid": "07fa5357_a99bcb15",
       "range": {
         "startLine": 38,
         "startChar": 7,
@@ -144,6 +252,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beeaecda_ca1334e2",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11f0e1c2_75758c8d",
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de188cc_f67b3f42",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "(total size)/2, align to 8 bytes. Will update.",
+      "parentUuid": "026931d6_8d1ea10c",
+      "range": {
+        "startLine": 54,
+        "startChar": 58,
+        "endLine": 54,
+        "endChar": 70
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90c7979_681ced44",
@@ -157,6 +307,30 @@
       "writtenOn": "2021-10-26T06:07:24Z",
       "side": 1,
       "message": "On dual-core platforms, ns agent partition is PSA RoT.\nWill it break the isolation boundary if the stack is put in APP RoT domain?\nIs it possible to let dual-core own its specific stack assignment?",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 39
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c257e6a_4097d1e7",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "Change the ns agent to a PSA-ROT to avoid this problem.",
+      "parentUuid": "e90c7979_681ced44",
       "range": {
         "startLine": 227,
         "startChar": 4,
@@ -190,6 +364,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "159b4c6d_e2f17e34",
+        "filename": "secure_fw/partitions/ns_agent/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ea2f79f_fce80427",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d2b49a5_fc557071",
@@ -203,6 +401,30 @@
       "writtenOn": "2021-10-26T06:07:24Z",
       "side": 1,
       "message": "It looks like an empty library in Library model, right?\nIs it necessary to define it for Library model?",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ab5657_91c6ce61",
+        "filename": "secure_fw/partitions/ns_agent/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d2b49a5_fc557071",
       "range": {
         "startLine": 21,
         "startChar": 19,
@@ -236,6 +458,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00675bda_ccdba8d7",
+        "filename": "secure_fw/partitions/ns_agent/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "1d48f2f7_27fe1693",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41dd9ef4_5fbfa435",
@@ -259,6 +505,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76abeb92_afe6cea9",
+        "filename": "secure_fw/partitions/ns_agent/ns_agent.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41dd9ef4_5fbfa435",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5261f9d3_1f6b3992",
@@ -272,6 +542,30 @@
       "writtenOn": "2021-10-26T06:07:24Z",
       "side": 1,
       "message": "What\u0027s ACC_STATCK?",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb0c94a_06cef6de",
+        "filename": "secure_fw/partitions/ns_agent/ns_agent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-27T07:38:40Z",
+      "side": 1,
+      "message": "This file should be removed.",
+      "parentUuid": "5261f9d3_1f6b3992",
       "range": {
         "startLine": 10,
         "startChar": 7,
