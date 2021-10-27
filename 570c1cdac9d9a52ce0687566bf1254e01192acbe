@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f5ac9d_640e96a1",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-10-27T13:17:46Z",
+      "side": 1,
+      "message": "This gives a compilation errors (ignore the line number):\n          \"   movs   r3, \"M2S(EXC_RETURN_SECURE_STACK)\"   \\n\"\n                           ^\n\"C:\\Users\\thomasto\\Projects\\tf-m13\\trusted-firmware-m\\secure_fw\\spm\\cmsis_psa\\arch\\tfm_arch_v8m_base.c\",79  Error[Og006]:\n          Error in inline assembly: \"Operand syntax error\"\n[",
+      "revId": "570c1cdac9d9a52ce0687566bf1254e01192acbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec7dcfe_d254e0de",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-10-27T13:17:46Z",
+      "side": 1,
+      "message": "Move and merge this block to the top of the file.",
+      "revId": "570c1cdac9d9a52ce0687566bf1254e01192acbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abda68ab_71f3320c",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-10-27T13:17:46Z",
+      "side": 1,
+      "message": "You also need to add a forward declaration of the function. See comment below.",
+      "revId": "570c1cdac9d9a52ce0687566bf1254e01192acbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d7efcd_27c2037b",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-10-27T13:17:46Z",
+      "side": 1,
+      "message": "This gives a compilation error:\n          \"   movs   r5, \"M2S(EXC_RETURN_SECURE_STACK)\"   \\n\"\n                           ^\n\"C:\\Users\\thomasto\\Projects\\tf-m13\\trusted-firmware-m\\secure_fw\\spm\\cmsis_psa\\arch\\tfm_arch_v8m_main.c\",79  Error[Og006]:\n          Error in inline assembly: \"Operand syntax error\"",
+      "revId": "570c1cdac9d9a52ce0687566bf1254e01192acbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7152939c_16259e5a",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-10-27T13:17:46Z",
+      "side": 1,
+      "message": "Move these two lines to the pragma block at the top and remove one of the identical pragmas.",
+      "revId": "570c1cdac9d9a52ce0687566bf1254e01192acbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6fc23c_7dcdb28a",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_thread.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-10-27T13:17:46Z",
+      "side": 1,
+      "message": "It appears that the only one needed is this one. Only jumps need the pragmas so you can remove lines 22-42.",
+      "revId": "570c1cdac9d9a52ce0687566bf1254e01192acbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
