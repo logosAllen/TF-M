@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5264d64_1f52bca6",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-27T07:37:09Z",
+      "side": 1,
+      "message": "Dont forget to rename this to THREAD_CALL.",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0deb67e_84949b2b",
         "filename": "interface/include/config_impl.h.template",
         "patchSetId": 1
