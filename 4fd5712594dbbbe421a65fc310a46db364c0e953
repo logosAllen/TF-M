@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3f20ece_93693f7e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-27T03:01:22Z",
+      "side": 1,
+      "message": "It\u0027s a Python thing.\nThe context is defined in line #28.\nThis \"global context\" is kind of similar to \"extern context\" in C.\nYou cannot directly reference the global variable even if it is defined in the same file. You have to do a \"global context\" to explicitly say that I\u0027m using the global one.\nOtherwise, the \"context\" in this method (function) is a local variable.",
+      "parentUuid": "e1095f73_98e823a6",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 18
+      },
+      "revId": "4fd5712594dbbbe421a65fc310a46db364c0e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b4a66ab_e8305b2f",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2021-10-25T03:30:16Z",
       "side": 1,
       "message": "32 refers to?",
+      "range": {
+        "startLine": 213,
+        "startChar": 79,
+        "endLine": 213,
+        "endChar": 81
+      },
+      "revId": "4fd5712594dbbbe421a65fc310a46db364c0e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5825e426_47289c7e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-27T03:01:22Z",
+      "side": 1,
+      "message": "The max supported stateless service.",
+      "parentUuid": "2b4a66ab_e8305b2f",
       "range": {
         "startLine": 213,
         "startChar": 79,
