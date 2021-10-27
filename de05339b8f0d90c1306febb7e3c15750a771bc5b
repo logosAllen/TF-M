@@ -576,6 +576,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b55e77a_44bb477d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-27T03:30:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c17ff41_0a7c4bd3",
+      "range": {
+        "startLine": 82,
+        "startChar": 32,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "de05339b8f0d90c1306febb7e3c15750a771bc5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45d769b1_3f8cb4a4",
@@ -589,6 +613,30 @@
       "writtenOn": "2021-10-20T07:48:37Z",
       "side": 1,
       "message": "Usually we do the following:\n((msg_body)-\u003eiovec_status(your mm_iovec_flag) \u003e\u003e iovec_idx * IOVEC_STATUS_BITS) \u0026 IOVEC_IS_UNMAPPED_BIT\nAnother thing is that you need to think about this part \"iovec_idx * IOVEC_STATUS_BITS\" as we have two sets of IOVEC using the same index.",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 59
+      },
+      "revId": "de05339b8f0d90c1306febb7e3c15750a771bc5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba658352_7ce7f293",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-10-27T03:30:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45d769b1_3f8cb4a4",
       "range": {
         "startLine": 83,
         "startChar": 5,
