@@ -16,6 +16,52 @@
       "message": "Block merge.",
       "revId": "bd7747b98aafcb3d349b7acbacdafe6c4b7adc0f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5405e0c6_180c1647",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-27T03:38:28Z",
+      "side": 1,
+      "message": "Assume a vmov takes 2~3 cycles, the checking here costs almost 10 cycles.\n\ndefine a new flag here:\n\n#ifdef CONFIG_TFM_SPM_FLUSH_FP_CONTEXT\n    vmov   s0, s0\n#endif\n\nThis flag is defined if:\n\nFPU is enabled (can be decided by compiler or toolchain flags).\n\nLAZY FP is enabled (optional, as the difference is just a vmov here. we can always apply a 2 cycles vmov).",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "bd7747b98aafcb3d349b7acbacdafe6c4b7adc0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb0008d_f4319490",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-27T03:38:28Z",
+      "side": 1,
+      "message": "Is this register accessible by nonpriv or NS reader? If it can not then we can skip this line.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 78
+      },
+      "revId": "bd7747b98aafcb3d349b7acbacdafe6c4b7adc0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
