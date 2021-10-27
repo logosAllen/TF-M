@@ -34,6 +34,24 @@
       "parentUuid": "1020f64c_d8f8ab46",
       "revId": "54c81729b59d3059479e8b744fe40fad0186b2a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5501419f_f484e433",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-27T08:50:07Z",
+      "side": 1,
+      "message": "It looks fine if you prefer the if() block.",
+      "parentUuid": "43115c36_88a7e7c2",
+      "revId": "54c81729b59d3059479e8b744fe40fad0186b2a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
