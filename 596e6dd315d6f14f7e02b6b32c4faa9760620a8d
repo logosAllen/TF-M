@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003a7c2a_5ac61910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-28T08:42:59Z",
+      "side": 1,
+      "message": "PS15 makes sure that *output_length is zeroed in case of failures to avoid leaking any information.",
+      "revId": "596e6dd315d6f14f7e02b6b32c4faa9760620a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
