@@ -93,6 +93,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88162cbb_7e3fb4fb",
+        "filename": "interface/include/psa_interface_redirect.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-28T09:59:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc40c978_07ab3c34",
+      "range": {
+        "startLine": 56,
+        "startChar": 33,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88e9f12a_b0730372",
@@ -106,6 +130,30 @@
       "writtenOn": "2021-10-26T06:27:11Z",
       "side": 1,
       "message": "Can I suggest to define all those psa_xxx_direct() and wrap corresponding tfm_spm_client_xxx().\nIt can make code more readable and manatainence more easier.",
+      "range": {
+        "startLine": 58,
+        "startChar": 33,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4dc8c0_27aeac0c",
+        "filename": "interface/include/psa_interface_redirect.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-28T09:59:48Z",
+      "side": 1,
+      "message": "Okay, will try this.",
+      "parentUuid": "88e9f12a_b0730372",
       "range": {
         "startLine": 58,
         "startChar": 33,
@@ -141,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c542b0f_47f79b1c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-28T09:59:48Z",
+      "side": 1,
+      "message": "Why was this commented?",
+      "parentUuid": "e4e2006f_3380b3c7",
+      "range": {
+        "startLine": 724,
+        "startChar": 8,
+        "endLine": 724,
+        "endChar": 9
+      },
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c6c3b3c_14e2db68",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 3
@@ -152,6 +224,24 @@
       "writtenOn": "2021-10-26T06:27:11Z",
       "side": 1,
       "message": "Better to add a comment to clarify which member is used in IPC model and SFN model respectively.",
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82d47b3_6eb61133",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-28T09:59:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c6c3b3c_14e2db68",
       "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -179,6 +269,53 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63e9658_2ab379e3",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-28T09:59:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dd59e1e9_1d513ebf",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dfb5e5f_9fd100c8",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-28T09:59:48Z",
+      "side": 1,
+      "message": "Is this used somewhere?",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e86dae7b_af4a20ae",
@@ -192,6 +329,30 @@
       "writtenOn": "2021-10-26T03:25:01Z",
       "side": 1,
       "message": "\"*\" is not needed.",
+      "range": {
+        "startLine": 107,
+        "startChar": 12,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "a2a0a7b07a46055a184717f8818a7be1c4f16af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22c5c2f_bba0bbe2",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-28T09:59:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e86dae7b_af4a20ae",
       "range": {
         "startLine": 107,
         "startChar": 12,
