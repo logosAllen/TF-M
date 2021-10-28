@@ -33,6 +33,23 @@
       "message": "Armclang 6.12 on psoc also passed.",
       "revId": "44b12703f06dd261d126233975c33e5c7b76e047",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa61fcde_69a70e58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-28T08:19:20Z",
+      "side": 1,
+      "message": "Goes through the \"Convert \u0027extend asm\u0027 into \u0027basic asm\u0027 for naked functions.\" Looks good to me.",
+      "revId": "44b12703f06dd261d126233975c33e5c7b76e047",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
