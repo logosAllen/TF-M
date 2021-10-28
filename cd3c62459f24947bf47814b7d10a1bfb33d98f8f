@@ -318,6 +318,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cea6fd2_47e35c03",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-28T07:04:46Z",
+      "side": 1,
+      "message": "An estimated value... Not all partitions are running together, thus not all the stack spaces are used.",
+      "parentUuid": "0f33029f_523d2efc",
+      "range": {
+        "startLine": 54,
+        "startChar": 58,
+        "endLine": 54,
+        "endChar": 70
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90c7979_681ced44",
@@ -379,6 +403,30 @@
       "side": 1,
       "message": "Errr, is it a bit over-killing?\nCan we just simply assign a memory area to dual-core ns agent instead?",
       "parentUuid": "9c257e6a_4097d1e7",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 39
+      },
+      "revId": "cd3c62459f24947bf47814b7d10a1bfb33d98f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d1c4cd_10c42545",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-10-28T07:04:46Z",
+      "side": 1,
+      "message": "As discussed with Ken, changing this special partition to a PROT brings much convenience.",
+      "parentUuid": "3e561ecd_9e83a901",
       "range": {
         "startLine": 227,
         "startChar": 4,
