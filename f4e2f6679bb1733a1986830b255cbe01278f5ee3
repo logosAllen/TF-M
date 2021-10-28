@@ -39,6 +39,24 @@
       "message": "In this change currently in review I extended an547\u0027s platform init with the initialization of the syscounter.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12036/3/platform/ext/target/arm/mps3/an547/target_cfg.c\nIf the linked change is merged first than this change needs to updated",
       "revId": "f4e2f6679bb1733a1986830b255cbe01278f5ee3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd4316d_e93b73ec",
+        "filename": "platform/ext/target/arm/mps3/an547/tfm_hal_platform.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-28T01:40:30Z",
+      "side": 1,
+      "message": "Could you rebase your patch on this series?\nOr I\u0027m not sure I can do that favor (not sure about the permissions).",
+      "parentUuid": "abd94782_8163c358",
+      "revId": "f4e2f6679bb1733a1986830b255cbe01278f5ee3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
