@@ -146,6 +146,24 @@
       "parentUuid": "b620f5c2_dbe2d1c0",
       "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ee4ef0_05f2e744",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-28T08:30:05Z",
+      "side": 1,
+      "message": "But without this check, if the ps_crypto_buf size is changed, the psa_its_get can touch unexpected memory without any warning. The sequence is very serious and hard to identify.",
+      "parentUuid": "fd33abb5_6603dd12",
+      "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
