@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f37d94_fa37a651",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-28T07:24:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68df5921_0bf9f110",
+      "range": {
+        "startLine": 173,
+        "startChar": 7,
+        "endLine": 173,
+        "endChar": 10
+      },
+      "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f25245a_6cd05ea0",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-28T07:24:39Z",
+      "side": 1,
+      "message": "change to \"of\"",
+      "parentUuid": "59eddf1a_719b7dc6",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 73
+      },
+      "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81945942_97af8388",
@@ -60,6 +108,24 @@
       "writtenOn": "2021-10-28T06:43:41Z",
       "side": 1,
       "message": "Will this occur?\n\nsizeof(ps_crypto_buf) \u003d PS_CRYPTO_BUF_LEN \nPS_CRYPTO_BUF_LEN \u003d PS_MAX_ENCRYPTED_OBJ_SIZE + PS_TAG_IV_LEN_MAX;\nPS_TAG_IV_LEN_MAX \u003d larger one in PS_TAG_LEN_BYTES and PS_IV_LEN_BYTES;\n\nSo sizeof(ps_crypto_buf) will always \u003e\u003d PS_MAX_ENCRYPTED_OBJ_SIZE + PS_IV_LEN_BYTES;\n\nWhich case does this check cover?",
+      "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b620f5c2_dbe2d1c0",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-28T07:24:39Z",
+      "side": 1,
+      "message": "Just in case the size of the ps_crypto_buf is changed in the future. In the current definition, this should never happen.",
+      "parentUuid": "81945942_97af8388",
       "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
