@@ -164,6 +164,24 @@
       "parentUuid": "fd33abb5_6603dd12",
       "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2198147a_10617de9",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-28T08:39:22Z",
+      "side": 1,
+      "message": "In current implementation, the length ps_crypto_buf can only be presented by a MACRO (as the array is statically assigned), which is static and fixed.\nSo as long as the MARRO value can guarantee that the size won\u0027t overflow, it is unnecessary to perform a runtime check.\n\nThis check is necessary if the definition of length MACRO decouples from PS_MAX_ENCRYPTED_OBJ_SIZE or PS_IV_LEN_BYTES. But even if so, since it is likely that the length will be implemented by MACRO still, a static or pre-processor check is more proper. Runtime check increase code size and latency.",
+      "parentUuid": "f6ee4ef0_05f2e744",
+      "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
