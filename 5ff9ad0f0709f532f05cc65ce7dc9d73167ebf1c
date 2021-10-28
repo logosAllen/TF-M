@@ -128,6 +128,24 @@
       "parentUuid": "81945942_97af8388",
       "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd33abb5_6603dd12",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-10-28T07:44:07Z",
+      "side": 1,
+      "message": "Thanks. Then I\u0027d suggest to skip the check for now.\nUsually it is recommend to prevent adding code for unavailable features.",
+      "parentUuid": "b620f5c2_dbe2d1c0",
+      "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
