@@ -176,6 +176,14 @@ if(NOT TARGET crypto_service_mbedcrypto)
     Hint: The command might be `cd ${MBEDCRYPTO_PATH} && git apply ${CMAKE_SOURCE_DIR}/lib/ext/mbedcrypto/*.patch`")
 endif()
 
+if (TARGET crypto_service_mbedtls)
+    set_target_properties(crypto_service_mbedtls PROPERTIES EXCLUDE_FROM_ALL TRUE)
+endif()
+
+if (TARGET crypto_service_mbedx509)
+    set_target_properties(crypto_service_mbedx509 PROPERTIES EXCLUDE_FROM_ALL TRUE)
+endif()
+
 target_include_directories(crypto_service_mbedcrypto
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}

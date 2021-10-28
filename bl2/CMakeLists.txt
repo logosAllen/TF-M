@@ -101,6 +101,14 @@ if(NOT TARGET bl2_mbedcrypto)
     Hint: The command might be `cd ${MBEDCRYPTO_PATH} && git apply ${CMAKE_SOURCE_DIR}/lib/ext/mbedcrypto/*.patch`")
 endif()
 
+if (TARGET bl2_mbedtls)
+    set_target_properties(bl2_mbedtls PROPERTIES EXCLUDE_FROM_ALL TRUE)
+endif()
+
+if (TARGET bl2_mbedx509)
+    set_target_properties(bl2_mbedx509 PROPERTIES EXCLUDE_FROM_ALL TRUE)
+endif()
+
 target_link_libraries(bl2_mbedcrypto
     PUBLIC
         bl2_mbedcrypto_config
