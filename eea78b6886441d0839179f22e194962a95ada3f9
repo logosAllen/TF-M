@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b8c28e_d22b139d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-28T09:45:23Z",
+      "side": 1,
+      "message": "Hi Jamie,\nLet me explain why the current tests can pass.\nWhen creating a new object in psa_its_set. The call stack can be psa_it_set-\u003etfm_its_set-\u003eits_flash_fs_file_write:\n1. In the its_flash_fs_file_write_aligned_data():\n   When writing the data block into the scratch data block, it reads the correct \n   scratch data block. The reason is that in the \n   its_flash_fs_mblock_cur_data_scratch_id(), it returns the fs_ctx- \n   \u003escratch_metablock for ITS_LOGICAL_DBLOCK0.\n   Then when calling its_flash_fs_block_to_block_move() API, the block_meta- \n   \u003ephy_id is used. So it used the wrong src_block in the copy. But the copy \n   size is 0 at the very beginning call to ITS. Then the file data is \n   written into the right scratch data block. Then when calling \n   its_flash_fs_block_to_block_move again the copy_size is still 0.\n   To make a summary in this step: even though the block_meta-\u003ephy_id is wrong, \n   but no wrong operation is done.\n\n2. When updating the metadata ITS_LOGICAL_DBLOCK0 at https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c#n367,  the new block_meta-\u003ephy_id is \n   assigned with fs_ctx-\u003escratch_metablock. So the metadata of ITS_LOGICAL_DBLOCK0 come back to correct!!!\n\nThis is a very interesting bug that looks very serious but causes no failure.:-)",
+      "parentUuid": "d1b9dce9_76799ca8",
+      "revId": "eea78b6886441d0839179f22e194962a95ada3f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6d880c8_097f40c9",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81592409_1a9cba52",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-28T09:45:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6d880c8_097f40c9",
+      "range": {
+        "startLine": 982,
+        "startChar": 56,
+        "endLine": 983,
+        "endChar": 38
+      },
+      "revId": "eea78b6886441d0839179f22e194962a95ada3f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a08661a_04fd5caf",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-10-27T14:31:27Z",
       "side": 1,
       "message": "I would use fs_ctx-\u003escratch_metablock instead, so it stays correct if the assignment of scratch/active changes on line 979/980.",
+      "range": {
+        "startLine": 989,
+        "startChar": 24,
+        "endLine": 989,
+        "endChar": 43
+      },
+      "revId": "eea78b6886441d0839179f22e194962a95ada3f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf771093_01f4f5ac",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-28T09:45:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a08661a_04fd5caf",
       "range": {
         "startLine": 989,
         "startChar": 24,
