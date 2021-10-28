@@ -9,6 +9,20 @@ cmake_minimum_required(VERSION 3.15)
 
 include(version.cmake)
 
+# Set a default build type if none was specified. 'RelWithDebInfo¨
+# should produce the same .hex file as 'Release'. It only adds debug
+# symbols to the .elf file and it is therefore safe to release with
+# RelWithDebInfo.
+set(default_build_type "RelWithDebInfo")
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE "${default_build_type}" CACHE
+      STRING "Choose the type of build." FORCE)
+  # Set the possible values of build type for cmake-gui
+  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS
+    "Debug" "Release" "MinSizeRelWithDebInfo" "RelWithDebInfo")
+endif()
+
 ############################ CONFIGURATION #####################################
 
 if (IS_ABSOLUTE "${TFM_PLATFORM}")
@@ -70,6 +84,16 @@ set(CMAKE_PROJECT_INCLUDE_BEFORE ${CMAKE_SOURCE_DIR}/cmake/disable_compiler_dete
 
 project("Trusted Firmware M" VERSION ${TFM_VERSION} LANGUAGES C ASM)
 tfm_toolchain_reload_compiler()
+
+# CMAKE_C_FLAGS_DEBUG is -g. So the below adds the flag -g to the
+# *WITHDEBINFO variables to add debug symbols to the .elf file.
+set(CMAKE_C_FLAGS_RELWITHDEBINFO
+  "${CMAKE_C_FLAGS_RELEASE} ${CMAKE_C_FLAGS_DEBUG}"
+  CACHE STRING "" FORCE)
+
+set(CMAKE_C_FLAGS_MINSIZERELWITHDEBINFO
+  "${CMAKE_C_FLAGS_MINSIZEREL} ${CMAKE_C_FLAGS_DEBUG}"
+  CACHE STRING "" FORCE)
 
 # Synchronise the install path variables. If CMAKE_INSTALL_PREFIX is manually
 # set then set both to the value of that, else set both to the value of
