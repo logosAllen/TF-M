@@ -16,6 +16,23 @@
       "message": "This is a simple fix, apply a quick merge.",
       "revId": "4818ff0ae4319c46c704be41c6980f10493c3cfc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2378bbc_8999e364",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-28T08:44:17Z",
+      "side": 1,
+      "message": "This is one of the solutions - if there are better solutions please advice and we will fix later.\n\nWe dont want to touch .ld.sct.icf file to involce such changes into linker level, which is a bit specific and user may forget to update this part in linker file.",
+      "revId": "4818ff0ae4319c46c704be41c6980f10493c3cfc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
