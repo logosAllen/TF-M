@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c009dc_735c452d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-10-28T12:32:33Z",
+      "side": 1,
+      "message": "Is the metadata actually any larger though? Since C requires structs to be padded to a multiple of the size of their largest member, the compat metadata header already has size 2*sizeof(uint32_t). The extra uint8_t slots into space that was previously padding and the new struct still fits inside 2*sizeof(uint32_t). So I think all that may be required to upgrade it is to calculate the xor and shift the active_swap_count down by one byte.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 58
+      },
+      "revId": "7f886b861e8753379b2bc3c8c91d98424a2aefc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
