@@ -25,10 +25,10 @@ psa_status_t cc3xx_ecc_cc_error_to_psa_error(CCError_t cc_error)
     psa_status_t err;
 
     switch (cc_error) {
-    case CC_SUCCESS:
-        return PSA_SUCCESS;
-        break;
 
+    case CC_SUCCESS:
+        err = PSA_SUCCESS;
+        break;
     case CC_ECPKI_ILLEGAL_DOMAIN_ID_ERROR:
     case CC_ECPKI_BUILD_KEY_ILLEGAL_DOMAIN_ID_ERROR:
     case CC_ECPKI_EXPORT_PUBL_KEY_ILLEGAL_DOMAIN_ID_ERROR:
@@ -153,12 +153,11 @@ psa_status_t cc3xx_ecc_cc_error_to_psa_error(CCError_t cc_error)
 
     default:
         err = PSA_ERROR_GENERIC_ERROR;
-        CC_PAL_LOG_ERR("Unknown CC_ERROR %d\r\n", cc_error);
+        CC_PAL_LOG_ERR("Unknown CC_ERROR %d\n", cc_error);
         break;
     }
 
-    CC_PAL_LOG_DEBUG("Converted CC_ERROR %d (0x%08x) to PSA_ERROR %d\r\n",
-                     cc_error, cc_error, err);
+    CC_PAL_LOG_INFO("Converted CC_ERROR %d to PSA_ERROR %d\n", cc_error, err);
     return err;
 }
 
@@ -210,17 +209,20 @@ psa_status_t cc3xx_ecc_cc_priv_to_cc_publ(CCEcpkiUserPrivKey_t *pUserPrivKey,
 
 psa_status_t cc3xx_ecc_cc_publ_to_psa_publ(CCEcpkiUserPublKey_t *pUserPublKey,
                                            uint8_t *publ_key,
-                                           size_t publ_key_size)
+                                           size_t publ_key_size,
+                                           size_t *publ_key_length)
 {
     psa_status_t err = PSA_ERROR_CORRUPTION_DETECTED;
     CCError_t cc_err;
 
-    if (publ_key == NULL) {
+    if (publ_key == NULL || publ_key_length == NULL) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
+    *publ_key_length = publ_key_size;
+
     cc_err = CC_EcpkiPubKeyExport(pUserPublKey, CC_EC_PointUncompressed,
-                                  publ_key, &publ_key_size);
+                                  publ_key, publ_key_length);
     err = cc3xx_ecc_cc_error_to_psa_error(cc_err);
 
     if (err != PSA_SUCCESS) {
