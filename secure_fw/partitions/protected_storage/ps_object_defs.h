@@ -31,6 +31,10 @@ struct ps_object_info_t {
  * \struct ps_obj_header_t
  *
  * \brief Metadata attached as a header to object data before storage.
+ *
+ * \note `info` field together with the object(encrypted) data is stored with
+ *        the same UID via ITS interface. This field should be the last `field`
+ *        in this structure.
  */
 struct ps_obj_header_t {
 #ifdef PS_ENCRYPTION
