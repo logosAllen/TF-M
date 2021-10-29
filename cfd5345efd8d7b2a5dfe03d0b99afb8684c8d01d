@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3e5b8f_3e0c9bce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-29T12:43:07Z",
+      "side": 1,
+      "message": "This is a light weight impl to ensure ICSR access is completed by a ISB.\n\nMerge it to see if this could help the nightly build of MUSCA B fail - it looks the PendSV get triggerred very late after PendSV is set.",
+      "revId": "cfd5345efd8d7b2a5dfe03d0b99afb8684c8d01d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
