@@ -39,7 +39,7 @@ psa_status_t cc3xx_cipher_finish(
 psa_status_t cc3xx_cipher_abort(
         cc3xx_cipher_operation_t *operation);
 
-psa_status_t cc3xx_psa_cipher_encrypt(
+psa_status_t cc3xx_cipher_encrypt(
         const psa_key_attributes_t *attributes,
         const uint8_t *key_buffer,
         size_t key_buffer_size,
@@ -50,7 +50,7 @@ psa_status_t cc3xx_psa_cipher_encrypt(
         size_t output_size,
         size_t *output_length);
 
-psa_status_t cc3xx_psa_cipher_decrypt(
+psa_status_t cc3xx_cipher_decrypt(
         const psa_key_attributes_t *attributes,
         const uint8_t *key_buffer,
         size_t key_buffer_size,
