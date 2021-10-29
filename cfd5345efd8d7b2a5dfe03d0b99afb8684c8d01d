@@ -33,6 +33,24 @@
       "message": "Looks like it does not work, the PC keeps go ahead.",
       "revId": "cfd5345efd8d7b2a5dfe03d0b99afb8684c8d01d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "485bf2cc_c128f2e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-29T15:48:52Z",
+      "side": 1,
+      "message": "It may be caused by stepping caused interrupt disable.\n\nStill proceed with this patch, and see the result.",
+      "parentUuid": "c33ecfa5_e2d18638",
+      "revId": "cfd5345efd8d7b2a5dfe03d0b99afb8684c8d01d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
