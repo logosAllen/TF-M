@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6f55a3_e9f8ee92",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-29T08:34:22Z",
+      "side": 1,
+      "message": "Please don\u0027t revert the changes in this conversion function as they help making the output less cluttered (specifically, no need to print when success codes are converted)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "bb25767eeda6edd88ebc86005bb635d6ffd96610",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f527c9_a56bc504",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-29T08:34:22Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "bb25767eeda6edd88ebc86005bb635d6ffd96610",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469c8edd_6d2e6e89",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-29T08:34:22Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 78
+      },
+      "revId": "bb25767eeda6edd88ebc86005bb635d6ffd96610",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186390d1_a9d6393d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-10-29T08:34:22Z",
+      "side": 1,
+      "message": "I think this is not needed. The conversion function will already print an error message in case of failure. We could just adapt to the pattern: \n\nreturn cc3xx_ecc_cc_error_to_psa_error(cc_err)",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 5
+      },
+      "revId": "bb25767eeda6edd88ebc86005bb635d6ffd96610",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
