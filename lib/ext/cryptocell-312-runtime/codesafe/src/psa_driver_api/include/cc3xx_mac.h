@@ -5,8 +5,8 @@
  *
  */
 
-#ifndef CC3XX_PSA_MAC_H
-#define CC3XX_PSA_MAC_H
+#ifndef CC3XX_MAC_H
+#define CC3XX_MAC_H
 
 #include "cc3xx_crypto_primitives.h"
 #include "psa/crypto.h"
@@ -41,4 +41,4 @@ psa_status_t cc3xx_mac_compute(const psa_key_attributes_t *attributes,
                                uint8_t *mac, size_t mac_size,
                                size_t *mac_length);
 
-#endif /* CC3XX_PSA_MAC_H */
+#endif /* CC3XX_MAC_H */
