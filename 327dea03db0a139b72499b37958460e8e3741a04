@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f43ec61e_c7a50c95",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-29T05:10:18Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "38ff9070_a5946cda",
+      "revId": "327dea03db0a139b72499b37958460e8e3741a04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d280e07_8bc45583",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
         "patchSetId": 14
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-28T11:11:05Z",
       "side": 1,
       "message": "Could save a bit of stack by combining these into a single buffer like\n    buf[ITS_UTILS_MAX(ITS_BLOCK_METADATA_SIZE, ITS_BLOCK_METADATA_SIZE)]",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 46
+      },
+      "revId": "327dea03db0a139b72499b37958460e8e3741a04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c3d806_22ba2805",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-29T05:10:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5d280e07_8bc45583",
       "range": {
         "startLine": 570,
         "startChar": 0,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0111ecc_3980b294",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-29T05:10:18Z",
+      "side": 1,
+      "message": "Not anymore. 😊",
+      "parentUuid": "8e0b6ae5_9edbbf5c",
+      "range": {
+        "startLine": 593,
+        "startChar": 8,
+        "endLine": 593,
+        "endChar": 14
+      },
+      "revId": "327dea03db0a139b72499b37958460e8e3741a04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3367b089_a08e154e",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
         "patchSetId": 14
@@ -77,6 +143,30 @@
       "writtenOn": "2021-10-28T12:45:01Z",
       "side": 1,
       "message": "PSA_ERROR_STORAGE_FAILURE may be more appropriate",
+      "range": {
+        "startLine": 639,
+        "startChar": 15,
+        "endLine": 639,
+        "endChar": 38
+      },
+      "revId": "327dea03db0a139b72499b37958460e8e3741a04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf867fc_d952cef2",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-29T05:10:18Z",
+      "side": 1,
+      "message": "Make sense as this error is caused by the flash itself.",
+      "parentUuid": "3367b089_a08e154e",
       "range": {
         "startLine": 639,
         "startChar": 15,
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd1c8b1_cb17c9d1",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-29T05:10:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "679278dc_58bbccaa",
+      "range": {
+        "startLine": 706,
+        "startChar": 4,
+        "endLine": 706,
+        "endChar": 42
+      },
+      "revId": "327dea03db0a139b72499b37958460e8e3741a04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed6f7fae_a33ef8fd",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-10-28T11:11:05Z",
       "side": 1,
       "message": "It doesn\u0027t need to be addressed in this patch (not urgent at all), but I just noticed this is quite inefficient. The function its_init_get_active_metablock() reads both metadata headers and validates them and decides which one is the active, then its_mblock_read_meta_header() is called which reads the active one and validates it again (in case the flash got changed in between).\n\nWould be better if its_init_get_active_metablock() copied the valid active metadata header into fs_ctx once it is done. Then its_mblock_read_meta_header() could be deleted since this is the only place it is used.",
+      "range": {
+        "startLine": 930,
+        "startChar": 0,
+        "endLine": 939,
+        "endChar": 5
+      },
+      "revId": "327dea03db0a139b72499b37958460e8e3741a04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8dd40ec_87b8b4bf",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-29T05:10:18Z",
+      "side": 1,
+      "message": "Agree, I will create a patch for it later.",
+      "parentUuid": "ed6f7fae_a33ef8fd",
       "range": {
         "startLine": 930,
         "startChar": 0,
