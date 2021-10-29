@@ -5,19 +5,20 @@
  *
  */
 
-#ifndef CC3XX_CRYPTO_PRIMITIVES_H
-#define CC3XX_CRYPTO_PRIMITIVES_H
+#ifndef CC3XX_TYPES_H
+#define CC3XX_TYPES_H
 
 #include "psa/crypto_driver_common.h"
 #include "psa/crypto_sizes.h"
 #include "psa/crypto_types.h"
 
 #include "hash_driver.h"
-
 #include "aes_driver.h"
 #include "chacha_driver.h"
 
-typedef HashContext_t cc3xx_hash_operation_t;
+typedef struct {
+    HashContext_t ctx;
+} cc3xx_hash_operation_t;
 
 typedef struct {
     psa_algorithm_t alg;
@@ -47,4 +48,4 @@ typedef struct {
     uint8_t opad[PSA_HMAC_MAX_HASH_BLOCK_SIZE];
 } cc3xx_mac_operation_t;
 
-#endif /* CC3XX_CRYPTO_PRIMITIVES_H */
+#endif /* CC3XX_TYPES_H */
