@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5266158c_38158b8d",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-10-29T08:23:46Z",
+      "side": 0,
+      "message": "I suggest the following patch to the top level CMakeList.txt instead:\n---\ndiff --git a/CMakeLists.txt b/CMakeLists.txt\nindex b46706d6..4deb8122 100644\n--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -9,6 +9,18 @@ cmake_minimum_required(VERSION 3.15)\n\n include(version.cmake)\n\n+# Set a default build type if none was specified\n+set(default_build_type \"RelWithDebInfo\")\n+\n+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)\n+  message(STATUS \"Setting build type to \u0027${default_build_type}\u0027 as none was specified.\")\n+  set(CMAKE_BUILD_TYPE \"${default_build_type}\" CACHE\n+      STRING \"Choose the type of build.\" FORCE)\n+  # Set the possible values of build type for cmake-gui\n+  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS\n+    \"Debug\" \"Release\" \"MinSizeRel\" \"RelWithDebInfo\")\n+endif()\n+\n ############################ CONFIGURATION #####################################\n\n if (IS_ABSOLUTE \"${TFM_PLATFORM}\")\n---\nThis works with all toolchains and can be overridden on the cmake command line if needed",
+      "revId": "383f2ae6c0f93e4a51d8b049cb402bf2dda18f9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
