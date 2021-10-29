@@ -5,8 +5,8 @@
  *
  */
 
-#ifndef CC3XX_PSA_ASYMMETRIC_SIGNATURE_H
-#define CC3XX_PSA_ASYMMETRIC_SIGNATURE_H
+#ifndef CC3XX_ASYMMETRIC_SIGNATURE_H
+#define CC3XX_ASYMMETRIC_SIGNATURE_H
 
 #include "psa/crypto.h"
 
@@ -35,4 +35,4 @@ psa_status_t cc3xx_verify_hash(const psa_key_attributes_t *attributes,
                                size_t hash_length, const uint8_t *signature,
                                size_t signature_length);
 
-#endif /* CC3XX_PSA_ASYMMETRIC_SIGNATURE_H */
+#endif /* CC3XX_ASYMMETRIC_SIGNATURE_H */
