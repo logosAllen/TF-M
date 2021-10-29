@@ -22,6 +22,30 @@
       },
       "revId": "879102167faaf1abd8d88edcc924bdcc3be7e376",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db317e65_8923ade8",
+        "filename": "platform/ext/target/arm/mps3/an547/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-10-29T07:08:45Z",
+      "side": 1,
+      "message": "If the driver does not have any data, putting them to sprt for test purpose only is acceptable.\n\nPutting them to the test Partitions should work for the time being as they use the drivers exclusively.",
+      "parentUuid": "a89f6bdc_ed78127a",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 138
+      },
+      "revId": "879102167faaf1abd8d88edcc924bdcc3be7e376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
