@@ -11,10 +11,6 @@
 #include "cc3xx_crypto_primitives.h"
 #include "psa/crypto.h"
 
-#if defined(MBEDTLS_CONFIG_FILE)
-#include MBEDTLS_CONFIG_FILE
-#endif
-
 psa_status_t cc3xx_hash_setup(cc3xx_hash_operation_t *operation,
                               psa_algorithm_t alg);
 
