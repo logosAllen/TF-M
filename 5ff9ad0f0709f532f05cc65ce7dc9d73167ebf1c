@@ -182,6 +182,24 @@
       "parentUuid": "f6ee4ef0_05f2e744",
       "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8828f1_45fb879a",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-29T02:36:56Z",
+      "side": 1,
+      "message": "I am just confused that sometimes we consider for the future possible changed while sometimes not. :-)\nIf this is a code for a real product, I would strongly suggest adding the at most 2 assembly instructions to avoid an even very low possibility of serious and silent error.",
+      "parentUuid": "2198147a_10617de9",
+      "revId": "5ff9ad0f0709f532f05cc65ce7dc9d73167ebf1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
