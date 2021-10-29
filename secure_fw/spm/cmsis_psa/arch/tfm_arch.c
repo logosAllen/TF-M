@@ -13,15 +13,15 @@ __attribute__((naked)) void tfm_arch_free_msp_and_exc_ret(uint32_t exc_return)
 {
     __ASM volatile(
 #if !defined(__ICCARM__)
-        ".syntax unified                  \n"
+        ".syntax unified                        \n"
 #endif
-        "MOV     lr, r0                   \n"
-        "LDR     r0, ="M2S(VTOR_ADDR)"    \n" /* VTOR */
-        "LDR     r0, [r0]                 \n" /* MSP address */
-        "LDR     r0, [r0]                 \n" /* MSP */
-        "SUBS    r0, #8                   \n" /* Exclude stack seal */
-        "MSR     msp, r0                  \n" /* Free Main Stack space */
-        "BX      lr                       \n"
+        "MOV     lr, r0                         \n"
+        "LDR     r0, ="M2S(VTOR_ADDR_TFMDEF)"   \n" /* VTOR */
+        "LDR     r0, [r0]                       \n" /* MSP address */
+        "LDR     r0, [r0]                       \n" /* MSP */
+        "SUBS    r0, #8                         \n" /* Exclude stack seal */
+        "MSR     msp, r0                        \n" /* Free Main Stack space */
+        "BX      lr                             \n"
     );
 }
 
@@ -36,12 +36,23 @@ __attribute__((naked)) uint32_t tfm_arch_trigger_pendsv(void)
 {
     __ASM volatile(
 #ifndef __ICCARM__
-        ".syntax unified                                 \n"
+        ".syntax unified                                  \n"
 #endif
-        "ldr     r0, ="M2S(ICSR_ADDR)"                   \n"
-        "ldr     r1, ="M2S(SCB_ICSR_PENDSVSET_Msk)"      \n"
-        "str     r1, [r0, #0]                            \n"
-        "bx      lr                                      \n"
+        "   ldr     r0, ="M2S(ICSR_ADDR_TFMDEF)"          \n"
+        "   ldr     r1, ="M2S(ICSR_PENDSVSET_BIT_TFMDEF)" \n"
+        "   str     r1, [r0, #0]                          \n"
+        "   dsb     #0xf                                  \n"
+        "   mrs     r2, ipsr                              \n" /* Skip poll  */
+        "   cmp     r2, #0                                \n" /* PendSV in  */
+        "   bne     no_poll_exit                          \n" /* Handler M. */
+        "poll_pendsv_state:                               \n"
+        "   ldr     r2, ="M2S(ICSR_ADDR_TFMDEF)"          \n"
+        "   ldr     r2, [r2, #0]                          \n" /* Keep       */
+        "   ldr     r3, ="M2S(ICSR_PENDSVSET_BIT_TFMDEF)" \n" /* polling    */
+        "   ands    r2, r3                                \n" /* until      */
+        "   bne     poll_pendsv_state                     \n" /* handled    */
+        "no_poll_exit:                                    \n"
+        "   bx      lr                                    \n"
     );
 }
 
