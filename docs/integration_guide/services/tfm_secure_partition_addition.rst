@@ -196,6 +196,7 @@ Here is the RoT Service ID table used in TF-M.
    internal_trusted_storage    0x00000                0x070-0x07F
    crypto                      0x00000                0x080-0x09F
    firmware_update             0x00000                0x0A0-0x0BF
+   measured_boot               0x00000                0x0C0-0x0DF
    tfm_secure_client           0x0000F                0x000-0x01F
    core_test                   0x0000F                0x020-0x03F
    core_test_2                 0x0000F                0x040-0x05F

@@ -93,6 +93,11 @@ if (TFM_PARTITION_INITIAL_ATTESTATION OR FORWARD_PROT_MSG)
             DESTINATION ${INSTALL_INTERFACE_INC_DIR})
 endif()
 
+if(TFM_PARTITION_MEASURED_BOOT)
+    install(FILES       ${INTERFACE_INC_DIR}/tfm_measured_boot_api.h
+            DESTINATION ${INSTALL_INTERFACE_INC_DIR})
+endif()
+
 if(TFM_PARTITION_AUDIT_LOG)
     install(FILES       ${INTERFACE_INC_DIR}/psa_audit_api.h
                         ${INTERFACE_INC_DIR}/psa_audit_defs.h
@@ -185,6 +190,15 @@ if(TFM_PARTITION_PLATFORM OR FORWARD_PROT_MSG)
     endif()
 endif()
 
+if(TFM_PARTITION_MEASURED_BOOT)
+    if(TFM_PSA_API)
+        install(FILES       ${INTERFACE_SRC_DIR}/tfm_measured_boot_ipc_api.c
+                DESTINATION ${INSTALL_INTERFACE_SRC_DIR})
+    else()
+        install(FILES       ${INTERFACE_SRC_DIR}/tfm_measured_boot_func_api.c
+                DESTINATION ${INSTALL_INTERFACE_SRC_DIR})
+    endif()
+endif()
 
 ##################### Export image signing information #########################
 
