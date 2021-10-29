@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53444185_69588bc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-29T12:02:10Z",
+      "side": 1,
+      "message": "There is a scene observed that PendSV wound not being handled immediately the register is set. This would make thread state into an odd state that it keeps running while it should be blocked.\n\nAdd code to poll PendSV state until it has bening handle. And do not poll under handler mode, and it is going to be handled by the tailchain.\n\nAs the change is small, involved some refing job in it - if you guys mind that, I can separate them.",
+      "revId": "d6a7ca8ce2edc4f629719fa4370953049eef96d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
