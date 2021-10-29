@@ -5,6 +5,10 @@
 #
 #-------------------------------------------------------------------------------
 
+if (TFM_MULTI_CORE_TOPOLOGY)
+    return()
+endif()
+
 cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0079 NEW)
 
