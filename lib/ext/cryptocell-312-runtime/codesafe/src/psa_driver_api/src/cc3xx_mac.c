@@ -240,9 +240,11 @@ static psa_status_t hmac_setup(cc3xx_mac_operation_t *operation,
     cc3xx_hash_operation_t *hmac = &(operation->hmac);
 
     switch (hash_alg) {
+#ifdef CC3XX_SUPPORT_SHA1
     case PSA_ALG_SHA_1:
         hmac->ctx.mode = HASH_SHA1;
         break;
+#endif /* CC3XX_SUPPORT_SHA1 */
     case PSA_ALG_SHA_224:
         hmac->ctx.mode = HASH_SHA224;
         break;
@@ -308,9 +310,11 @@ static psa_status_t hmac_finish(cc3xx_mac_operation_t *operation, uint8_t *mac,
     size_t block_size;
 
     switch (hmac->ctx.mode) {
+#ifdef CC3XX_SUPPORT_SHA1
     case HASH_SHA1:
         hash_alg = PSA_ALG_SHA_1;
         break;
+#endif /* CC3XX_SUPPORT_SHA1 */
     case HASH_SHA224:
         hash_alg = PSA_ALG_SHA_224;
         break;

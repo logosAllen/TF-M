@@ -21,7 +21,7 @@
  * \brief  Update a hash operation
  *
  * In CC312, DMA (i.e. for hash module input ) needs access to physical and
- * continues memory. In order to assure the DMA can access the residue data saved
+ * contiguous memory. In order to assure the DMA can access the residue data saved
  * in the hashCtx, it is being to copied to a local stack variable. In case memory
  * is guaranteed to be DMAable, this copy can be removed, and hashCtx->prevData can
  * be used.
@@ -34,29 +34,31 @@ static psa_status_t hash_update(cc3xx_hash_operation_t *pHashUserCtx,
     uint32_t localPrevDataIn[HASH_SHA512_BLOCK_SIZE_IN_WORDS];
     CCBuffInfo_t inBuffInfo;
 
-    /* If pHashUserCtx->ctx.prevDataInSize > 0, fill it with with the current data
+    /* If pHashUserCtx->ctx.prevDataInSize > 0, fill it with with the
+     * current data
      */
     bytesToAdd = CC_MIN(
-        ((pHashUserCtx->ctx.blockSizeInBytes - pHashUserCtx->ctx.prevDataInSize) %
-         pHashUserCtx->ctx.blockSizeInBytes),
+      ((pHashUserCtx->ctx.blockSizeInBytes - pHashUserCtx->ctx.prevDataInSize) %
+        pHashUserCtx->ctx.blockSizeInBytes),
         dataInSize);
     if (bytesToAdd > 0) {
         /* add the data to the remaining buffer */
-        CC_PalMemCopy(
-            &(((uint8_t *)
-                (pHashUserCtx->ctx.prevDataIn))[pHashUserCtx->ctx.prevDataInSize]),
+        CC_PalMemCopy(&(((uint8_t *)
+            (pHashUserCtx->ctx.prevDataIn))[pHashUserCtx->ctx.prevDataInSize]),
             pDataIn, bytesToAdd);
         pHashUserCtx->ctx.prevDataInSize += bytesToAdd;
         pDataIn += bytesToAdd;
         dataInSize -= bytesToAdd;
     }
 
-    /* If the remaining buffer is full, process the block (else, the remaining
-    buffer will be processed in the next update or finish) */
-    if (pHashUserCtx->ctx.prevDataInSize == pHashUserCtx->ctx.blockSizeInBytes) {
-        /* Copy prevDataIn to stack, in order to ensure continues and physical
-        memory access. That way, DMA will be able to access the data on any
-        platform.*/
+    /* If the remaining buffer is full, process the block (else, the
+     * remaining buffer will be processed in the next update or finish)
+     */
+    if (pHashUserCtx->ctx.prevDataInSize == pHashUserCtx->ctx.blockSizeInBytes){
+        /* Copy prevDataIn to stack, in order to ensure contiguous and physical
+         * memory access. That way, DMA will be able to access the data on any
+         * platform.
+         */
         CC_PalMemCopy(localPrevDataIn, pHashUserCtx->ctx.prevDataIn,
                       CC_MIN(HASH_SHA512_BLOCK_SIZE_IN_WORDS * sizeof(uint32_t),
                              pHashUserCtx->ctx.prevDataInSize));
@@ -131,7 +133,7 @@ psa_status_t cc3xx_hash_setup(cc3xx_hash_operation_t *operation,
     case PSA_ALG_SHA_1:
         pHashCtx->mode = HASH_SHA1;
         break;
-#endif
+#endif /* CC3XX_SUPPORT_SHA1 */
     case PSA_ALG_SHA_224:
         pHashCtx->mode = HASH_SHA224;
         break;
@@ -175,8 +177,9 @@ psa_status_t cc3xx_hash_update(cc3xx_hash_operation_t *operation,
     }
 
     if (0 == input_length) {
-        /* This is a valid situation, no need to call hashUpdate.
-        HashFinish will produce the result. */
+        /* This is a valid situation, no need to call cc3xx_hash_update.
+         * cc3xx_hash_finish will produce the result.
+         */
         return PSA_SUCCESS;
     }
 
@@ -224,8 +227,9 @@ psa_status_t cc3xx_hash_finish(cc3xx_hash_operation_t *operation,
     pHashCtx = &(operation->ctx);
     if (pHashCtx->prevDataInSize != 0) {
         /* Copy prevDataIn to stack, in order to ensure continues and physical
-        memory access. That way, DMA will be able to access the data on any
-        platform.*/
+         * memory access. That way, DMA will be able to access the data on any
+         * platform.
+         */
         CC_PalMemCopy(localPrevDataIn, pHashCtx->prevDataIn,
                       CC_MIN(HASH_SHA512_BLOCK_SIZE_IN_WORDS * sizeof(uint32_t),
                              pHashCtx->prevDataInSize));
