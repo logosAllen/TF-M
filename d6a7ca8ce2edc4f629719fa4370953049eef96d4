@@ -33,6 +33,23 @@
       "message": "Verified locally with IAR build on AN521/519 and psoc. Run An521 and AN519. All passed.\n\nAnyone can help to verify if PSoC runs well?",
       "revId": "d6a7ca8ce2edc4f629719fa4370953049eef96d4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e202f6a2_ea8025bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-29T12:41:42Z",
+      "side": 1,
+      "message": "This scenario is observed on MUSCA B1 when nightly build.\n\nCreated a lightweight version: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12197\n\nWill merge it to see if this could help the nightly build.",
+      "revId": "d6a7ca8ce2edc4f629719fa4370953049eef96d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
