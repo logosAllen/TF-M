@@ -5,14 +5,15 @@
  *
  */
 
-#ifndef CC3XX_PSA_DRIVER_AEAD_GCM_H
-#define CC3XX_PSA_DRIVER_AEAD_GCM_H
+#ifndef CC3XX_AEAD_GCM_H
+#define CC3XX_AEAD_GCM_H
 
-#include <psa/crypto_driver_common.h>
+#include <psa/crypto.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
 psa_status_t cc3xx_psa_aead_encrypt_gcm(
     const psa_key_attributes_t *attributes, const uint8_t *key_buffer,
     size_t key_buffer_size, psa_algorithm_t alg, const uint8_t *nonce,
@@ -33,4 +34,4 @@ psa_status_t cc3xx_psa_aead_decrypt_gcm(
 }
 #endif
 
-#endif /* CC3XX_PSA_DRIVER_AEAD_GCM_H */
+#endif /* CC3XX_AEAD_GCM_H */

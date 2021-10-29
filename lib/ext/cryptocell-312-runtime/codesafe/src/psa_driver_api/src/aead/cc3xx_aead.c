@@ -11,10 +11,10 @@
 #include "cc_pal_types.h"
 #include <psa/crypto.h>
 
-#include "cc3xx_psa_aead.h"
-#include "internal/cc3xx_psa_aead_ccm.h"
-#include "internal/cc3xx_psa_aead_chacha20_poly1305.h"
-#include "internal/cc3xx_psa_aead_gcm.h"
+#include "cc3xx_aead.h"
+#include "internal/cc3xx_aead_ccm.h"
+#include "internal/cc3xx_aead_chacha20_poly1305.h"
+#include "internal/cc3xx_aead_gcm.h"
 
 /*
  * NOTE: The cc3xx chachapoly impl assumes 256-bit keys.

@@ -12,7 +12,7 @@
 #include "cc_pal_types.h"
 #include <psa/crypto.h>
 
-#include "internal/cc3xx_psa_aead_gcm.h"
+#include "internal/cc3xx_aead_gcm.h"
 
 /*! API is NOT supported. */
 #define CC3XX_ERR_GCM_API_IS_NOT_SUPPORTED -0x0016

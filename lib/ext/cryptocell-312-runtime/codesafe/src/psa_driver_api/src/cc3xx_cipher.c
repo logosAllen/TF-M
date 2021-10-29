@@ -5,7 +5,9 @@
  *
  */
 
-#include "cc3xx_psa_cipher.h"
+#include "cc3xx_cipher.h"
+#include "cc3xx_internal_aes.h"
+#include "cc3xx_internal_chacha20.h"
 #include "cc_pal_mem.h"
 
 /* FixMe: implement pkcs#7 padding in HW

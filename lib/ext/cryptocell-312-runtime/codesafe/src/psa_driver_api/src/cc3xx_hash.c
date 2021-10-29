@@ -5,7 +5,7 @@
  *
  */
 
-#include "cc3xx_psa_hash.h"
+#include "cc3xx_hash.h"
 #include "cc_pal_log.h"
 #include "cc_pal_mem.h"
 

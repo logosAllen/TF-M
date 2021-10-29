@@ -5,8 +5,8 @@
  *
  */
 
-#ifndef CC3XX_PSA_KEY_GENERATION_H
-#define CC3XX_PSA_KEY_GENERATION_H
+#ifndef CC3XX_KEY_GENERATION_H
+#define CC3XX_KEY_GENERATION_H
 
 #include "psa/crypto.h"
 
@@ -19,4 +19,4 @@ psa_status_t cc3xx_export_public_key(const psa_key_attributes_t *attributes,
                                      size_t key_buffer_size, uint8_t *data,
                                      size_t data_size, size_t *data_length);
 
-#endif /* CC3XX_PSA_KEY_GENERATION_H */
+#endif /* CC3XX_KEY_GENERATION_H */
