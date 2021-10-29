@@ -5,14 +5,11 @@
  *
  */
 
-#ifndef CC3XX_PSA_CIPHER_H
-#define CC3XX_PSA_CIPHER_H
+#ifndef CC3XX_CIPHER_H
+#define CC3XX_CIPHER_H
 
 #include "psa/crypto.h"
-
 #include "cc3xx_crypto_primitives.h"
-#include "cc3xx_internal_aes.h"
-#include "cc3xx_internal_chacha20.h"
 
 psa_status_t cc3xx_cipher_encrypt_setup(
         cc3xx_cipher_operation_t *operation,
@@ -64,4 +61,4 @@ psa_status_t cc3xx_psa_cipher_decrypt(
         size_t output_size,
         size_t *output_length);
 
-#endif /* CC3XX_PSA_CIPHER_H */
+#endif /* CC3XX_CIPHER_H */

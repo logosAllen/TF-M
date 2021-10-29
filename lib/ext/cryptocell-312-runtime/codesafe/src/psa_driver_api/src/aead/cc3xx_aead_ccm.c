@@ -15,7 +15,7 @@
 #include "cc_pal_types.h"
 
 /* PSA new */
-#include "internal/cc3xx_psa_aead_ccm.h"
+#include "internal/cc3xx_aead_ccm.h"
 #include <psa/crypto.h>
 
 /************************ From "mbedtls_ccm_common" *************/

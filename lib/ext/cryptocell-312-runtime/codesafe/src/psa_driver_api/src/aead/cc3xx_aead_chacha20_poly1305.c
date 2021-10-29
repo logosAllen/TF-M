@@ -15,7 +15,7 @@
 #include <psa/crypto.h>
 
 #include "cc3xx_internal_chacha20.h"
-#include "internal/cc3xx_psa_aead_chacha20_poly1305.h"
+#include "internal/cc3xx_aead_chacha20_poly1305.h"
 
 static psa_status_t chacha20_poly1305_crypt(const unsigned char key[32],
                                             const unsigned char nonce[12],

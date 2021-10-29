@@ -5,9 +5,9 @@
  *
  */
 
-#include "cc3xx_psa_mac.h"
-#include "cc3xx_psa_cipher.h"
-#include "cc3xx_psa_hash.h"
+#include "cc3xx_mac.h"
+#include "cc3xx_cipher.h"
+#include "cc3xx_hash.h"
 #include "aes_driver.h"
 #include "cc_pal_log.h"
 #include "cc_pal_mem.h"
