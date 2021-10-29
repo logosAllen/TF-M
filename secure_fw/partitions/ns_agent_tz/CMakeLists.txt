@@ -5,10 +5,14 @@
 #
 #-------------------------------------------------------------------------------
 
+if (TFM_MULTI_CORE_TOPOLOGY)
+    return()
+endif()
+
 cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0079 NEW)
 
 target_sources(tfm_partitions
     INTERFACE
-        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/load_info_ns_agent.c>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/load_info_ns_agent_tz.c>
 )
