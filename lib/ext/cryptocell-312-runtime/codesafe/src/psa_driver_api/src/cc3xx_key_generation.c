@@ -5,12 +5,12 @@
  *
  */
 
-#include "cc3xx_psa_key_generation.h"
+#include "cc3xx_key_generation.h"
 #include "cc3xx_internal_asn1_util.h"
 #include "cc3xx_internal_drbg_util.h"
 #include "cc3xx_internal_ecc_util.h"
 #include "cc3xx_internal_rsa_util.h"
-#include "cc3xx_psa_hash.h"
+#include "cc3xx_hash.h"
 #include "psa/crypto.h"
 
 #include "cc_common.h"
