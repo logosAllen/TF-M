@@ -17,7 +17,8 @@
 
 /* Gets the size of data to encrypt */
 #define PS_ENCRYPT_SIZE(plaintext_size) \
-    ((plaintext_size) + PS_OBJECT_HEADER_SIZE - sizeof(union ps_crypto_t))
+    ((plaintext_size) + PS_OBJECT_HEADER_SIZE - \
+            offsetof(struct ps_obj_header_t, info))
 
 #define PS_OBJECT_START_POSITION  0
 
