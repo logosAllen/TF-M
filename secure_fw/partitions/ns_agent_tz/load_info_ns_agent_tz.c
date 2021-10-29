@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -29,7 +30,7 @@ REGION_DECLARE(Image$$, ER_INITIAL_PSP, $$ZI$$Limit);
 /* Entrypoint function declaration */
 extern void tfm_nspm_thread_entry(void);
 
-struct partition_tfm_sp_ns_agent_load_info_t {
+struct partition_tfm_sp_ns_agent_tz_load_info_t {
     /* common length load data */
     struct partition_load_info_t    load_info;
     /* per-partition variable length load data */
@@ -45,17 +46,13 @@ struct partition_tfm_sp_ns_agent_load_info_t {
 #pragma location = ".part_load"
 __root
 #endif
-const struct partition_tfm_sp_ns_agent_load_info_t
-    tfm_sp_ns_agent_load __attribute__((used, section(".part_load"))) = {
+const struct partition_tfm_sp_ns_agent_tz_load_info_t
+    tfm_sp_ns_agent_tz_load __attribute__((used, section(".part_load"))) = {
     .load_info = {
         .psa_ff_ver                 = 0x0100 | PARTITION_INFO_MAGIC,
         .pid                        = TFM_SP_NON_SECURE_ID,
         .flags                      = (PARTITION_PRI_LOWEST - 1)
-                                    | PARTITION_MODEL_IPC
-#if TFM_MULTI_CORE_TOPOLOGY
-                                    | PARTITION_MODEL_PSA_ROT
-#endif
-                                    ,
+                                    | PARTITION_MODEL_IPC,
         .entry                      = ENTRY_TO_POSITION(tfm_nspm_thread_entry),
         .stack_size                 = S_PSP_STACK_SIZE,
         .heap_size                  = 0,
@@ -85,5 +82,5 @@ const struct partition_tfm_sp_ns_agent_load_info_t
 __root
 #endif
 /* Placeholder for partition runtime space. Do not reference it. */
-static struct partition_t tfm_sp_ns_agent_partition_runtime_item
+static struct partition_t tfm_sp_ns_agent_tz_partition_runtime_item
     __attribute__((used, section(".bss.part_runtime")));
