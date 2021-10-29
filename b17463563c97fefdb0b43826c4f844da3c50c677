@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c272644_ebce64c7",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-10-29T14:47:04Z",
+      "side": 1,
+      "message": "Can you please remove this parameter?",
+      "revId": "b17463563c97fefdb0b43826c4f844da3c50c677",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700c7411_010938f0",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-10-29T14:47:04Z",
+      "side": 1,
+      "message": "This statement is redundant as the value gets overwritten by CC_EcpkiPubKeyExport",
+      "revId": "b17463563c97fefdb0b43826c4f844da3c50c677",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90742c5_a2be9f0a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-10-29T14:47:04Z",
+      "side": 1,
+      "message": "The function would be more useful if we had a more comprehensive mapping from CC to PSA errors. Right now, this returns PSA_SUCCESS if cc_err \u003d CC_SUCCESS and PSA_ERROR_INVALID_ARGUMENT otherwise, making the function call borderline unjustifiable.",
+      "revId": "b17463563c97fefdb0b43826c4f844da3c50c677",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
