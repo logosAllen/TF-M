@@ -7,9 +7,8 @@
 
 target_include_directories(${CC312_LIB_TARGET}
     PUBLIC
-        include
-        include/internal
         .
+        include
 )
 
 target_sources(${CC312_LIB_TARGET}
@@ -32,10 +31,10 @@ target_sources(${CC312_LIB_TARGET}
         src/cc3xx_internal_chacha20.c
         src/cc3xx_internal_ecdh.c
 
-        src/aead/cc3xx_aead.c
-        src/aead/cc3xx_aead_ccm.c
-        src/aead/cc3xx_aead_gcm.c
-        src/aead/cc3xx_aead_chacha20_poly1305.c
+        src/cc3xx_aead.c
+        src/cc3xx_internal_ccm.c
+        src/cc3xx_internal_gcm.c
+        src/cc3xx_internal_chacha20_poly1305.c
 )
 
 target_compile_definitions(${CC312_LIB_TARGET}

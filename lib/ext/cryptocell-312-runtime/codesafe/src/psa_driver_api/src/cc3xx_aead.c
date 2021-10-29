@@ -12,9 +12,9 @@
 #include <psa/crypto.h>
 
 #include "cc3xx_aead.h"
-#include "internal/cc3xx_aead_ccm.h"
-#include "internal/cc3xx_aead_chacha20_poly1305.h"
-#include "internal/cc3xx_aead_gcm.h"
+#include "cc3xx_internal_ccm.h"
+#include "cc3xx_internal_chacha20_poly1305.h"
+#include "cc3xx_internal_gcm.h"
 
 /*
  * NOTE: The cc3xx chachapoly impl assumes 256-bit keys.
@@ -43,7 +43,7 @@ cc3xx_aead_encrypt(const psa_key_attributes_t *attributes,
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_CCM, 12):
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_CCM, 14):
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_CCM, 16):
-        status = cc3xx_psa_aead_encrypt_ccm(
+        status = cc3xx_encrypt_ccm(
             attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
             additional_data, additional_data_length, plaintext,
             plaintext_length, ciphertext, ciphertext_size, ciphertext_length);
@@ -56,14 +56,14 @@ cc3xx_aead_encrypt(const psa_key_attributes_t *attributes,
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_GCM, 14):
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_GCM, 15):
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_GCM, 16):
-        status = cc3xx_psa_aead_encrypt_gcm(
+        status = cc3xx_encrypt_gcm(
             attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
             additional_data, additional_data_length, plaintext,
             plaintext_length, ciphertext, ciphertext_size, ciphertext_length);
         break;
 
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_CHACHA20_POLY1305, 16):
-        status = cc3xx_psa_aead_encrypt_chacha20_poly1305(
+        status = cc3xx_encrypt_chacha20_poly1305(
             attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
             additional_data, additional_data_length, plaintext,
             plaintext_length, ciphertext, ciphertext_size, ciphertext_length);
@@ -97,7 +97,7 @@ psa_status_t cc3xx_aead_decrypt(const psa_key_attributes_t *attributes,
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_CCM, 12):
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_CCM, 14):
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_CCM, 16):
-        status = cc3xx_psa_aead_decrypt_ccm(
+        status = cc3xx_decrypt_ccm(
             attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
             additional_data, additional_data_length, ciphertext,
             ciphertext_length, plaintext, plaintext_size, plaintext_length);
@@ -110,14 +110,14 @@ psa_status_t cc3xx_aead_decrypt(const psa_key_attributes_t *attributes,
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_GCM, 14):
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_GCM, 15):
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_GCM, 16):
-        status = cc3xx_psa_aead_decrypt_gcm(
+        status = cc3xx_decrypt_gcm(
             attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
             additional_data, additional_data_length, ciphertext,
             ciphertext_length, plaintext, plaintext_size, plaintext_length);
         break;
 
     case PSA_ALG_AEAD_WITH_SHORTENED_TAG(PSA_ALG_CHACHA20_POLY1305, 16):
-        status = cc3xx_psa_aead_decrypt_chacha20_poly1305(
+        status = cc3xx_decrypt_chacha20_poly1305(
             attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
             additional_data, additional_data_length, ciphertext,
             ciphertext_length, plaintext, plaintext_size, plaintext_length);
