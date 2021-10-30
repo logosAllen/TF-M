@@ -41,7 +41,9 @@ __attribute__((naked)) uint32_t tfm_arch_trigger_pendsv(void)
         "ldr     r0, ="M2S(ICSR_ADDR_TFMDEF)"          \n"
         "ldr     r1, ="M2S(ICSR_PENDSVSET_BIT_TFMDEF)" \n"
         "str     r1, [r0, #0]                          \n"
-        "bx      lr                                    \n"
+        "nop                                           \n" /* Ensure being   */
+        "nop                                           \n" /* preempted      */
+        "bx      lr                                    \n" /* before return. */
     );
 }
 
