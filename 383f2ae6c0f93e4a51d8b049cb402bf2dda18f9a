@@ -16,6 +16,24 @@
       "message": "I suggest the following patch to the top level CMakeList.txt instead:\n---\ndiff --git a/CMakeLists.txt b/CMakeLists.txt\nindex b46706d6..4deb8122 100644\n--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -9,6 +9,18 @@ cmake_minimum_required(VERSION 3.15)\n\n include(version.cmake)\n\n+# Set a default build type if none was specified\n+set(default_build_type \"RelWithDebInfo\")\n+\n+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)\n+  message(STATUS \"Setting build type to \u0027${default_build_type}\u0027 as none was specified.\")\n+  set(CMAKE_BUILD_TYPE \"${default_build_type}\" CACHE\n+      STRING \"Choose the type of build.\" FORCE)\n+  # Set the possible values of build type for cmake-gui\n+  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS\n+    \"Debug\" \"Release\" \"MinSizeRel\" \"RelWithDebInfo\")\n+endif()\n+\n ############################ CONFIGURATION #####################################\n\n if (IS_ABSOLUTE \"${TFM_PLATFORM}\")\n---\nThis works with all toolchains and can be overridden on the cmake command line if needed",
       "revId": "383f2ae6c0f93e4a51d8b049cb402bf2dda18f9a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a8af36_d034c219",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-01T10:04:35Z",
+      "side": 0,
+      "message": "Hi,\n\nI am against respecting CMAKE_BUILD_TYPE in embedded projects for three reasons.\n\n1. MinSizeRel will remove the -g flag to reduce the size of the .elf file, but this doesn\u0027t make sense in embedded as it is not the .elf file, but the .hex file we are trying to minimize. So we need to introduce and document the non-standard build type MinSizeRelWithDebInfo.\n\n2. Encoding multiple configuration options into a single variable, e.g. RelWithDebInfo is ugly and difficult to document.\n\n3. The optimization level is by default changed when changing the configuration from Release to RelWithDebInfo. Even though all we want is to add debug symbols. Changing the optimization level means we won\u0027t be able to debug the same build. I have pushed a patch that overrides and fixes this but it is a bit hacky as it assumes CMAKE_C_FLAGS_DEBUG is set only to \"-g\".\n\nIt would IMHO be cleaner to not respect CMAKE_BUILD_TYPE at all and use individual configuration options for each thing we want to configure. That being said, I have pushed a patch that complies with your proposal for review.\n\nThe build type flags before this patch:\n\n//Flags used by the C compiler during DEBUG builds.\nCMAKE_C_FLAGS_DEBUG:STRING\u003d-g\n\n//Flags used by the C compiler during MINSIZEREL builds.\nCMAKE_C_FLAGS_MINSIZEREL:STRING\u003d-Os -DNDEBUG\n\n//Flags used by the C compiler during RELEASE builds.\nCMAKE_C_FLAGS_RELEASE:STRING\u003d-O3 -DNDEBUG\n\n//Flags used by the C compiler during RELWITHDEBINFO builds.\nCMAKE_C_FLAGS_RELWITHDEBINFO:STRING\u003d-O2 -g -DNDEBUG",
+      "parentUuid": "5266158c_38158b8d",
+      "revId": "383f2ae6c0f93e4a51d8b049cb402bf2dda18f9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
