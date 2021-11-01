@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddd151a_5da59300",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-01T07:20:29Z",
+      "side": 1,
+      "message": "If source path and output path don\u0027t have overlapped path, is it necessary to execute this block?",
+      "range": {
+        "startLine": 176,
+        "startChar": 20,
+        "endLine": 176,
+        "endChar": 31
+      },
+      "revId": "391789414b7d7719711184d2266a617840bf955d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
