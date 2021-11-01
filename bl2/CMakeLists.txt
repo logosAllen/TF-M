@@ -107,8 +107,10 @@ target_link_libraries(bl2_mbedcrypto
 
 target_include_directories(bl2_mbedcrypto
     PUBLIC
-        ${MBEDCRYPTO_PATH}/library
+        $<BUILD_INTERFACE:${MBEDCRYPTO_PATH}/library>
 )
+
+install(TARGETS bl2_mbedcrypto_config EXPORT "MbedTLSTargets")
 
 ############################### CODE SHARING ###################################
 

@@ -177,7 +177,7 @@ endif()
 
 target_include_directories(crypto_service_mbedcrypto
     PUBLIC
-        ${CMAKE_CURRENT_SOURCE_DIR}
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
 )
 
 target_sources(crypto_service_mbedcrypto
@@ -209,3 +209,5 @@ target_link_libraries(crypto_service_mbedx509
     PRIVATE
         platform_s
 )
+
+install(TARGETS crypto_service_mbedcrypto_config EXPORT "MbedTLSTargets")
