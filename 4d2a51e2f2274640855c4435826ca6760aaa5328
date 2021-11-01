@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db544177_d1f31d5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-01T04:09:14Z",
+      "side": 1,
+      "message": "preemption is caused by PendSV exception?\nCan tfm_arch_trigger_pendsv() be executed in SVC mode in some configurations? Will it be preempted still?",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "4d2a51e2f2274640855c4435826ca6760aaa5328",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9944a9_8999d333",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-01T04:09:14Z",
+      "side": 1,
+      "message": "\"before return\" shall be in line 45?",
+      "range": {
+        "startLine": 46,
+        "startChar": 62,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "4d2a51e2f2274640855c4435826ca6760aaa5328",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
