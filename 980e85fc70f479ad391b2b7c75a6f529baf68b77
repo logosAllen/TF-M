@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa5ec28_27caf9b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-01T04:23:57Z",
+      "side": 1,
+      "message": "As the commit message mentioned, the intention is to start seperating generic extend arch code with CMSIS.",
+      "revId": "980e85fc70f479ad391b2b7c75a6f529baf68b77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "029bbc7b_17ba9aa0",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-11-01T04:18:15Z",
       "side": 1,
       "message": "Is this postfix really necessary?\nWhat\u0027s difference between general ICSR_ADDR and TF-M specific ICSR_ADDR definition?",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "980e85fc70f479ad391b2b7c75a6f529baf68b77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb15c178_faf8cd18",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-01T04:23:57Z",
+      "side": 1,
+      "message": "Now the code is not 100% cleaned up hence it is still mixed with CMSIS- postfix to distinguish.",
+      "parentUuid": "029bbc7b_17ba9aa0",
       "range": {
         "startLine": 38,
         "startChar": 17,
