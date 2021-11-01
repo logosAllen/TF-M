@@ -14,21 +14,68 @@
 extern "C" {
 #endif
 
+/******************************************************************************
+ * Multipart APIs                                                             *
+ ******************************************************************************/
+
+void cc3xx_gcm_init(AesGcmContext_t *ctx);
+
+void cc3xx_gcm_free(AesGcmContext_t *ctx);
+
+psa_status_t cc3xx_gcm_setkey_enc(
+        AesGcmContext_t *ctx,
+        const uint8_t *key,
+        size_t key_bits);
+
+psa_status_t cc3xx_gcm_setkey_dec(
+        AesGcmContext_t *ctx,
+        const uint8_t *key,
+        size_t key_bits);
+
+psa_status_t cc3xx_gcm_set_nonce(
+        AesGcmContext_t *ctx,
+        const uint8_t *nonce,
+        size_t nonce_length);
+
+psa_status_t cc3xx_gcm_set_lengths(
+        AesGcmContext_t *ctx,
+        size_t aadSize,
+        size_t dataSize);
+
+psa_status_t cc3xx_gcm_update(
+        AesGcmContext_t *ctx,
+        size_t size,
+        const uint8_t *input,
+        uint8_t *output);
+
+psa_status_t cc3xx_gcm_finish(
+        AesGcmContext_t *ctx,
+        uint8_t *tag,
+        size_t tag_len);
+
+psa_status_t cc3xx_gcm_update_ad(
+        AesGcmContext_t *ctx,
+        const uint8_t *add,
+        size_t add_len);
+
+/******************************************************************************
+ * Single-part APIs                                                           *
+ ******************************************************************************/
 psa_status_t cc3xx_encrypt_gcm(
-    const psa_key_attributes_t *attributes, const uint8_t *key_buffer,
-    size_t key_buffer_size, psa_algorithm_t alg, const uint8_t *nonce,
-    size_t nonce_length, const uint8_t *additional_data,
-    size_t additional_data_length, const uint8_t *plaintext,
-    size_t plaintext_length, uint8_t *ciphertext, size_t ciphertext_size,
-    size_t *ciphertext_length);
+        const psa_key_attributes_t *attributes, const uint8_t *key_buffer,
+        size_t key_buffer_size, psa_algorithm_t alg, const uint8_t *nonce,
+        size_t nonce_length, const uint8_t *additional_data,
+        size_t additional_data_length, const uint8_t *plaintext,
+        size_t plaintext_length, uint8_t *ciphertext, size_t ciphertext_size,
+        size_t *ciphertext_length);
 
 psa_status_t cc3xx_decrypt_gcm(
-    const psa_key_attributes_t *attributes, const uint8_t *key_buffer,
-    size_t key_buffer_size, psa_algorithm_t alg, const uint8_t *nonce,
-    size_t nonce_length, const uint8_t *additional_data,
-    size_t additional_data_length, const uint8_t *ciphertext,
-    size_t ciphertext_length, uint8_t *plaintext, size_t plaintext_size,
-    size_t *plaintext_length);
+        const psa_key_attributes_t *attributes, const uint8_t *key_buffer,
+        size_t key_buffer_size, psa_algorithm_t alg, const uint8_t *nonce,
+        size_t nonce_length, const uint8_t *additional_data,
+        size_t additional_data_length, const uint8_t *ciphertext,
+        size_t ciphertext_length, uint8_t *plaintext, size_t plaintext_size,
+        size_t *plaintext_length);
 
 #ifdef __cplusplus
 }
