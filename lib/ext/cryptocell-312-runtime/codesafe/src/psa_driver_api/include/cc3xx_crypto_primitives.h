@@ -12,11 +12,11 @@
 #include "psa/crypto_sizes.h"
 #include "psa/crypto_types.h"
 
-#include "hash_driver.h"
 #include "aes_driver.h"
 #include "aesgcm_driver.h"
 #include "aesccm_driver.h"
 #include "chacha_driver.h"
+#include "hash_driver.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -47,6 +47,8 @@ typedef struct {
     } ctx;
 } cc3xx_cipher_operation_t;
 
+typedef cc3xx_cipher_operation_t cc3xx_aead_operation_t;
+
 typedef struct {
     psa_algorithm_t alg;
     union {
@@ -60,4 +62,5 @@ typedef struct {
 #ifdef __cplusplus
 }
 #endif
+
 #endif /* CC3XX_CRYPTO_PRIMITIVES_H */
