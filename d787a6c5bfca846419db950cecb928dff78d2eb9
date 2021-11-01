@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776b573a_9f84559b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-01T01:47:01Z",
+      "side": 1,
+      "message": "These functions are going to be the first Partition HAL for NS Agent, the need standalone file eventually.\n\nCan go forward if it is needed by upcomping patches depending on this; in other case please refine it with NS Agent changes together.",
+      "revId": "d787a6c5bfca846419db950cecb928dff78d2eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
