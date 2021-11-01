@@ -16,6 +16,23 @@
       "message": "This can be a workaround to fix the nightly fail. Need to find the root cause.",
       "revId": "fd577ac84851ae9d5d9b14ca248682ed8b030a27",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6639dba_45b80572",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-01T13:23:31Z",
+      "side": 1,
+      "message": "I\u0027d like to merge this patch to fix the CI fail issue -- a series of patches get merged and it is impossible to revert the merged one. Please explain the root cause and provide a formal version in two days. @Kevin Peng.",
+      "revId": "fd577ac84851ae9d5d9b14ca248682ed8b030a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
