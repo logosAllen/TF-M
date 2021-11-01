@@ -146,7 +146,7 @@ psa_status_t cc3xx_hash_setup(cc3xx_hash_operation_t *operation,
         return PSA_ERROR_NOT_SUPPORTED;
     }
     pHashCtx->blockSizeInBytes = HASH_BLOCK_SIZE_IN_BYTES;
-    drvError_t ret             = InitHashDrv(operation);
+    drvError_t ret = InitHashDrv(operation);
     if (ret == HASH_DRV_OK) {
         return PSA_SUCCESS;
     } else { /* change PSA error code? */
