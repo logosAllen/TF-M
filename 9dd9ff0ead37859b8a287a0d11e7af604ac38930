@@ -199,6 +199,30 @@
       },
       "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59f5725_92782f18",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-01T12:03:50Z",
+      "side": 1,
+      "message": "Raef, could I get a +1 if I re-write to introduce a default-on CMake variable for controlling -g ?\n\nWith a patch in each toolchain file to conditionally add -g.",
+      "parentUuid": "9188f59c_40af2ce9",
+      "range": {
+        "startLine": 95,
+        "startChar": 33,
+        "endLine": 95,
+        "endChar": 52
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
