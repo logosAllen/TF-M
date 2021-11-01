@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26092fd7_7a217f5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-01T07:10:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b08f5934_960fcb17",
+      "revId": "94e2d486cedc272864879c6a2d500ca0a12a3400",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d8830d6_e0f7282e",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-29T17:43:40Z",
       "side": 1,
       "message": "Subtracting the offset of a struct member seems fragile to me - what if the ordering of struct ps_obj_header_t is changed?",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "94e2d486cedc272864879c6a2d500ca0a12a3400",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2cce433_541a2fd5",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-01T07:10:35Z",
+      "side": 1,
+      "message": "The implementation suppose that the `info` field is after the `crypto` field. See code https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/protected_storage/ps_encrypted_object.c#n72 for example.\nI will add the description here.",
+      "parentUuid": "1d8830d6_e0f7282e",
       "range": {
         "startLine": 21,
         "startChar": 12,
