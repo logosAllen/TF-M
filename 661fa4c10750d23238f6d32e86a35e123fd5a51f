@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e435133_8a3eb6b7",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-01T08:19:09Z",
+      "side": 1,
+      "message": "The size of `info` field can be greater than sizeof(info). C code structure will pad itself to the maxinum field.",
+      "parentUuid": "bb9eaabe_0e2c15ce",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "661fa4c10750d23238f6d32e86a35e123fd5a51f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bc9048b_fbbc1581",
         "filename": "secure_fw/partitions/protected_storage/ps_object_defs.h",
         "patchSetId": 4
