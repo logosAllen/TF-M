@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9245aeb1_de22119d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-01T15:37:00Z",
+      "side": 1,
+      "message": "I was not aware of release.cmake and friends.\n\nAll the more reason to not use CMAKE_BUILD_TYPE to determine if the -g flag is used then.\n\nI need the ability to add -g without changing the log level. Changing anything other than -g can affect the build and make the issue disappear.",
+      "parentUuid": "9ab3c030_3bc52366",
+      "revId": "5b30683514062381caf5a62dfbff4fe757815991",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c85b207_6fe8590b",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 1
