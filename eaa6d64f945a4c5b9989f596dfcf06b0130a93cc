@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf27207d_34ad18b8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-01T15:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4455ed23_a8c8883c",
+      "revId": "eaa6d64f945a4c5b9989f596dfcf06b0130a93cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed76c907_070caa34",
@@ -69,6 +87,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d254d8fe_2515e49a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-01T15:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed76c907_070caa34",
+      "revId": "eaa6d64f945a4c5b9989f596dfcf06b0130a93cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ff70d9_b4886048",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-11-01T13:47:42Z",
       "side": 1,
       "message": "Why did you remove the psa suffixes?",
+      "revId": "eaa6d64f945a4c5b9989f596dfcf06b0130a93cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c737d1f4_a3652ee6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_aead.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-01T15:54:44Z",
+      "side": 1,
+      "message": "To follow the same pattern as the driver entry points, i.e.\n\nAn entry point for psa_aead_encrypt(), is defined in the spec as \u003cdriver_prefix\u003e_aead_encrypt()\n\nRepeating the _psa_ suffix in the file name only looks inconsistent with the function names (i.e. the file cc3xx_aead.c must contain cc3xx_aead_* functions) and overall redundant wrt the naming of the driver itself, i.e. this is a PSA-compliant driver as described by the name of the base directory, no need to repeat the psa suffix in the file names.",
+      "parentUuid": "31ff70d9_b4886048",
       "revId": "eaa6d64f945a4c5b9989f596dfcf06b0130a93cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -116,6 +170,24 @@
       "writtenOn": "2021-11-01T14:42:34Z",
       "side": 1,
       "message": "Could you please do the same trick with the other functions where you have a pointer with the actual pointer of the hash so that we can avoid the pHashUserCtx-\u003ectx...?\nI think that it makes it a bit more consistent and easy to read.",
+      "revId": "eaa6d64f945a4c5b9989f596dfcf06b0130a93cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dff737_eebe4f79",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_hash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-01T15:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c80654e5_06293f71",
       "revId": "eaa6d64f945a4c5b9989f596dfcf06b0130a93cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
