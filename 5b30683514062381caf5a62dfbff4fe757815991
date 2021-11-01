@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a7ea21_dc7c488b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-01T10:09:02Z",
+      "side": 1,
+      "message": "Will propogate and document after the approach is accepted.",
+      "parentUuid": "c4102b4a_47bd98cd",
+      "revId": "5b30683514062381caf5a62dfbff4fe757815991",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c85b207_6fe8590b",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-10-28T16:07:58Z",
       "side": 1,
       "message": "better avoid using tabs.",
+      "revId": "5b30683514062381caf5a62dfbff4fe757815991",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd29263e_1f8c948c",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-01T10:09:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c85b207_6fe8590b",
       "revId": "5b30683514062381caf5a62dfbff4fe757815991",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
