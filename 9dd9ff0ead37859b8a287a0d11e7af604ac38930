@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9da57b8_ab84fa2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-01T10:50:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure I like the approach here. I do agree that because of the way embedded development works, there\u0027s no real technical penalty to adding the debug symbols, but I think there may be other downsides. Currently the way we handle these flags is down to cmake, which has the advantage of being the same across all cmake projects, so people know expect when they change the BUILD_TYPE variable. With this change, suddenly those assumptions will turn out to be incorrect, which means we really need to at minimum document the difference between what we\u0027re doing and what cmake normally does.\n\nGiven that the upside to this patch is a very slight time-saving compared to manually setting the build type when you need debug symbols, I\u0027m not sure it\u0027s actually worth it.\n\nHowever, if we were to set the default build type to `relwithdebinfo` (which is a tiny change since we\u0027ve already got code to set it), then this downside disappears, so that\u0027s a change that I\u0027d support.",
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed36b00c_ad29765a",
@@ -43,6 +60,52 @@
         "startChar": 24,
         "endLine": 16,
         "endChar": 38
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6cdceb2_da2ab3f5",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-01T10:50:12Z",
+      "side": 1,
+      "message": "Does this persist after a `tfm_toolchain_reload_compiler()`? There are quite a few of those in the code, so that might be a problem.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 24
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b069bb_ee51302f",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-01T10:50:12Z",
+      "side": 1,
+      "message": "As you yourself point out, this makes quite a bold assumption about the contents of these flags. Since they\u0027re compiler-specific, I don\u0027t think this is a good approach, since it may well break on future compilers / cmake versions.\n\nI\u0027d manually tweak the cmake flag variables in each compiler toolchain file. This might also resolve the above issue.",
+      "range": {
+        "startLine": 95,
+        "startChar": 33,
+        "endLine": 95,
+        "endChar": 52
       },
       "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
