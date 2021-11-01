@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a65a3e_504ddfda",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-01T09:21:54Z",
+      "side": 1,
+      "message": "Error will be returned if copy_size is not program_unit aligned.",
+      "range": {
+        "startLine": 161,
+        "startChar": 39,
+        "endLine": 161,
+        "endChar": 79
+      },
+      "revId": "c133f1458ec26a643635e7373a7dbd81656691e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7674e72f_920a8f72",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-01T09:21:54Z",
+      "side": 1,
+      "message": "I am confused here. Is this API allowed to write flash beyond the range of the struct flash_otp_nv_counters_region_t?",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 74
+      },
+      "revId": "c133f1458ec26a643635e7373a7dbd81656691e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a61f42_d7aba827",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-01T09:21:54Z",
+      "side": 1,
+      "message": "Ditto. Error will be returned if copy_size is not program_unit aligned.",
+      "range": {
+        "startLine": 362,
+        "startChar": 67,
+        "endLine": 362,
+        "endChar": 76
+      },
+      "revId": "c133f1458ec26a643635e7373a7dbd81656691e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b79e786_35e9d4ff",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-01T09:21:54Z",
+      "side": 1,
+      "message": "Does it make sense if primary is valid and backup is also valid?",
+      "range": {
+        "startLine": 388,
+        "startChar": 12,
+        "endLine": 388,
+        "endChar": 55
+      },
+      "revId": "c133f1458ec26a643635e7373a7dbd81656691e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
