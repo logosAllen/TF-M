@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7c98ee_4a610b2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-01T14:42:34Z",
+      "side": 1,
+      "message": "One minor comment only, overall looks very good! \n",
+      "revId": "eaa6d64f945a4c5b9989f596dfcf06b0130a93cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4455ed23_a8c8883c",
@@ -82,6 +99,23 @@
       "writtenOn": "2021-11-01T13:59:29Z",
       "side": 1,
       "message": "Did you mean to rename this file?",
+      "revId": "eaa6d64f945a4c5b9989f596dfcf06b0130a93cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80654e5_06293f71",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_hash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-01T14:42:34Z",
+      "side": 1,
+      "message": "Could you please do the same trick with the other functions where you have a pointer with the actual pointer of the hash so that we can avoid the pHashUserCtx-\u003ectx...?\nI think that it makes it a bit more consistent and easy to read.",
       "revId": "eaa6d64f945a4c5b9989f596dfcf06b0130a93cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
