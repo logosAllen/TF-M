@@ -46,6 +46,30 @@
       },
       "revId": "391789414b7d7719711184d2266a617840bf955d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbc2180_121dab8f",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-01T09:29:45Z",
+      "side": 1,
+      "message": "This has been removed in following patches since \"output_dir“ is required there",
+      "parentUuid": "2f3dae24_3bd5434a",
+      "range": {
+        "startLine": 176,
+        "startChar": 20,
+        "endLine": 176,
+        "endChar": 31
+      },
+      "revId": "391789414b7d7719711184d2266a617840bf955d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
