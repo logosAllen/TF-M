@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75505738_1608dca9",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-01T08:08:44Z",
+      "side": 1,
+      "message": "Meaning to have only the publ_key_length as [in/out], right?",
+      "parentUuid": "9c272644_ebce64c7",
+      "revId": "b17463563c97fefdb0b43826c4f844da3c50c677",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "700c7411_010938f0",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c72ef00_7d42f1ad",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-01T08:08:44Z",
+      "side": 1,
+      "message": "I think that\u0027s not accurate. The value of this is [in/out] in the export function. It does some checks to verify that the buffer is big enough internally before it overwrites it. So I will not remove this.",
+      "parentUuid": "700c7411_010938f0",
+      "revId": "b17463563c97fefdb0b43826c4f844da3c50c677",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e90742c5_a2be9f0a",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2021-10-29T14:47:04Z",
       "side": 1,
       "message": "The function would be more useful if we had a more comprehensive mapping from CC to PSA errors. Right now, this returns PSA_SUCCESS if cc_err \u003d CC_SUCCESS and PSA_ERROR_INVALID_ARGUMENT otherwise, making the function call borderline unjustifiable.",
+      "revId": "b17463563c97fefdb0b43826c4f844da3c50c677",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9003ffb1_fe4bbcf0",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ecc_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-01T08:08:44Z",
+      "side": 1,
+      "message": "Not sure if I follow here. This function returns PSA_SUCCESS, PSA_ERROR_NOT_SUPPORTED, PSA_GENERIC_ERROR and PSA_ERROR_INVALID_ARGUMENT depending on the error value. Do I miss something here?",
+      "parentUuid": "e90742c5_a2be9f0a",
       "revId": "b17463563c97fefdb0b43826c4f844da3c50c677",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
