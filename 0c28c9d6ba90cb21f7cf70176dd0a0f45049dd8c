@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd14ad2_ddb51df5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-01T09:33:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39bcd75d_ee8f6163",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "0c28c9d6ba90cb21f7cf70176dd0a0f45049dd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe95e791_7c2a0afe",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "241cdb87_e8726565",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-01T09:33:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe95e791_7c2a0afe",
+      "range": {
+        "startLine": 10,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "0c28c9d6ba90cb21f7cf70176dd0a0f45049dd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4c2959_b520eac0",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-01T08:20:52Z",
       "side": 1,
       "message": "The difference is the path of partition source code.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "0c28c9d6ba90cb21f7cf70176dd0a0f45049dd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a68af65_dac282b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-01T09:33:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db4c2959_b520eac0",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e89dfbb_e9fc0f7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-01T09:33:41Z",
+      "side": 1,
+      "message": "I meant \"within\" - manifest lists in TF-M repo such as the tfm_manifest_list.yaml and manifest_list_with_se.yaml.\nIt cannot be set to tfm_test_manifest_list.yaml in test repo.",
+      "parentUuid": "a189c7d1_984e8bcb",
+      "range": {
+        "startLine": 19,
+        "startChar": 57,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "0c28c9d6ba90cb21f7cf70176dd0a0f45049dd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab259d2a_e192e311",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 1
@@ -106,6 +202,30 @@
       "writtenOn": "2021-11-01T08:20:52Z",
       "side": 1,
       "message": "Is \"extra\" still necessary?",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "0c28c9d6ba90cb21f7cf70176dd0a0f45049dd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41fe7db_acbfe874",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-01T09:33:41Z",
+      "side": 1,
+      "message": "No, this one was missed. Good catch.",
+      "parentUuid": "ab259d2a_e192e311",
       "range": {
         "startLine": 121,
         "startChar": 12,
