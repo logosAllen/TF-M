@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb78f6bf_6c490954",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-01T07:35:33Z",
+      "side": 1,
+      "message": "The only question is: how do you know two \"nop\"s are enough? Is it guaranteed that PendSV shall occur in one cycle after triggered?",
+      "revId": "0d9b01a93e9b4bea4d776d7322ffdd503f5c139a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
