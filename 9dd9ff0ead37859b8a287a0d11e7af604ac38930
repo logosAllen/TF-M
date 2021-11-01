@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86f2622_54210838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-01T11:31:33Z",
+      "side": 1,
+      "message": "I don\u0027t like the approach either, but I wanted to test it and demonstrate it as it was proposed in review by Thomas.\n\nI would prefer to have the \"-g\" flag be an opt-out flag for all release types with a documented variable determining if it is in or out.\n\nIt is project and toolchain specific what exactly happens when a certain CMAKE_BUILD_TYPE is used, so we are not violating any documented or implied behaviour.\n\nUsing -g for Release builds is desired behaviour for all embedded projects. After the release it is useful if the .elf file is archived, with debug symbols, for debugging reported issues.\n\nAllowing CMake\u0027s default behaviour to populate toolchain flags does not make sense since it was not designed for embedded IMHO.\n\nWe can\u0027t just change the default from Release to RelWithDebInfo because that would change the optimization level from 3 to 2, which is undesired behaviour. We want the same optimization level in Release and RelWithDebInfo.",
+      "parentUuid": "f9da57b8_ab84fa2a",
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed36b00c_ad29765a",
@@ -90,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33f18f08_14a396e9",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-01T11:31:33Z",
+      "side": 1,
+      "message": "Will check if there are any issues after an approach has been agreed upon.",
+      "parentUuid": "a6cdceb2_da2ab3f5",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 24
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20b069bb_ee51302f",
         "filename": "CMakeLists.txt",
         "patchSetId": 2
@@ -101,6 +143,30 @@
       "writtenOn": "2021-11-01T10:50:12Z",
       "side": 1,
       "message": "As you yourself point out, this makes quite a bold assumption about the contents of these flags. Since they\u0027re compiler-specific, I don\u0027t think this is a good approach, since it may well break on future compilers / cmake versions.\n\nI\u0027d manually tweak the cmake flag variables in each compiler toolchain file. This might also resolve the above issue.",
+      "range": {
+        "startLine": 95,
+        "startChar": 33,
+        "endLine": 95,
+        "endChar": 52
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59668989_149626a9",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-01T11:31:33Z",
+      "side": 1,
+      "message": "Will modify each toolchain file after the overall approach is agreed upon.",
+      "parentUuid": "20b069bb_ee51302f",
       "range": {
         "startLine": 95,
         "startChar": 33,
