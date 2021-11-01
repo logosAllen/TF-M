@@ -1,6 +1,98 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11c530f_161be5d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-01T18:11:56Z",
+      "side": 1,
+      "message": "Looking at the diff, it removes the call to this function, not the function itself. Or is there also a change to spm_hal.c that should be part of this patch?",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "b175c5648b6624986fd44f04ca0f560115049078",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b52c61e_9f3bc304",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-01T18:11:56Z",
+      "side": 1,
+      "message": "What in the patch makes this change specific to IPC?",
+      "range": {
+        "startLine": 7,
+        "startChar": 54,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "b175c5648b6624986fd44f04ca0f560115049078",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c23179_6c39abc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-01T18:11:56Z",
+      "side": 1,
+      "message": "\"nordic_nrf\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b175c5648b6624986fd44f04ca0f560115049078",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2929be26_3d94bb4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-01T18:11:56Z",
+      "side": 1,
+      "message": "Again, this doesn\u0027t seem describe the actual patch accurately.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "b175c5648b6624986fd44f04ca0f560115049078",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2ad90b6b_314a67df",
@@ -14,6 +106,23 @@
       "writtenOn": "2021-11-01T03:40:57Z",
       "side": 1,
       "message": "Hi Sebastian,\n\nWould you have another review? Thanks.",
+      "revId": "b175c5648b6624986fd44f04ca0f560115049078",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f517afb_5206423d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-01T18:11:56Z",
+      "side": 1,
+      "message": "Is there a plan to remove the duplicated code at some point?",
       "revId": "b175c5648b6624986fd44f04ca0f560115049078",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
