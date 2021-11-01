@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dcfc0ba_e1665646",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-01T06:21:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4182a63a_20c21537",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 1
+      },
+      "revId": "6aff8adbff9d6fbf75fadfd2ea4d223fe71cbe49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36a9084c_00131753",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-29T15:54:28Z",
       "side": 1,
       "message": "Needs to be inside ITS_VALIDATE_METADATA_FROM_FLASH. Probably makes sense to set meta_block_header.metadata_xor to 0 if ITS_VALIDATE_METADATA_FROM_FLASH is not defined. Or alternatively initialise it to 0 in its_flash_fs_mblock_reset_metablock().",
+      "range": {
+        "startLine": 700,
+        "startChar": 4,
+        "endLine": 700,
+        "endChar": 5
+      },
+      "revId": "6aff8adbff9d6fbf75fadfd2ea4d223fe71cbe49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a04412b_61915dd6",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-01T06:21:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36a9084c_00131753",
       "range": {
         "startLine": 700,
         "startChar": 4,
