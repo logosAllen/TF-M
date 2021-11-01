@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94b44b23_b4bcc184",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-11-01T10:30:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand your proposal, as I don\u0027t see how that would solve our use case.\n\nWe need to set the value of `TFM_MBEDCRYPTO_CONFIG_PATH` to a path which does not exist at cmake configure time.\n\nDo you mean that a a new variable, lets call it `TFM_MBEDCRYPTO_CONFIG_EXTERNAL_PATH`, could be introduced and when this is set, its value is used instead of the value of `TFM_MBEDCRYPTO_CONFIG_PATH`?\n\nIf that is the case then I would argue that the solution proposed in this PR is less intrusive and enables the same use case.",
+      "parentUuid": "a48a2516_d1d77322",
+      "range": {
+        "startLine": 190,
+        "startChar": 114,
+        "endLine": 190,
+        "endChar": 124
+      },
+      "revId": "fc22dc252abbe470757f7c1e4bb5ff9b88ca7534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2cc2417_f4440242",
         "filename": "config/config_default.cmake",
         "patchSetId": 3
