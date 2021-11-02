@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d4a38d_bb7c7e71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2021-11-02T13:11:31Z",
+      "side": 1,
+      "message": "I\u0027d rather wait your feedback on this topic to do this patch. I will include this in my next version.",
+      "parentUuid": "98e0856f_2838ac20",
+      "revId": "5d36e038b32206792909a383dfe92055a05b1497",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6cdb19d_edde857c",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34d5a62_f8221370",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2021-11-02T13:11:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6cdb19d_edde857c",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "5d36e038b32206792909a383dfe92055a05b1497",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad82ac72_2844605b",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-11-02T10:54:13Z",
       "side": 1,
       "message": "Usually it is not recommended to do if/else in this default config.\nAs BL2 is ON by default in line 13 above, BL2_HEADER_SIZE shall be set as 0x400 by default.\n\nInstead, I\u0027d suggest to set BL2_HEADER_SIZE as 0x0 here:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/set_config.cmake#n56",
+      "revId": "5d36e038b32206792909a383dfe92055a05b1497",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca9570e_a87d30e5",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2021-11-02T13:11:31Z",
+      "side": 1,
+      "message": "Ack\n\nI add:\n # Load MCUboot specific default.cmake\n if (BL2)\n     include(${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/mcuboot_default_config.cmake)\n+else()\n+    set(BL2_HEADER_SIZE 0x0 CACHE STRING \"Header size\")",
+      "parentUuid": "ad82ac72_2844605b",
       "revId": "5d36e038b32206792909a383dfe92055a05b1497",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
