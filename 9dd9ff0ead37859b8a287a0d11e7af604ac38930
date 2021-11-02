@@ -280,6 +280,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e0d9161_8f593642",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-02T09:49:02Z",
+      "side": 1,
+      "message": "I will re-write to use a CMake variable. I did not do so already because I wanted to get the approach accepted before re-writing for a third time.\n\nThe biggest problem with specifying RelWithDebInfo is that I want to only add the -g flag for debug purposes. But changing from Release to RelWithDebInfo will also change the optimization level and the features enabled. Features are changed because of config/build_type/*.cmake.\n\nI want to only change the -g flag because I want to reproduce the exact same binary that provokes the issue. The -g flag does not change the binary, only the metadata in the .elf file.\n\nInvoking a binutil, like size, on the .elf file and then parsing the output of it is the simplest and most reliable way I can think of.\n\nTo measure \"data\", one would count it twice, once for flash usage, and once for RAM usage. Because in embedded data is stored in flash before it is loaded into ram. text counts only towards flash usage and bss counts only towards ram usage.\n\nThe total RAM usage is unknown as it depends on how large the stacks grow. Which is impossible to know for all possible executions of the program.\n\nsebo@sebo:~/ncs/nrf/samples/tfm/tfm_hello_world$ ~/Downloads/gcc-arm-none-eabi-9-2019-q4-major/bin/arm-none-eabi-size -G -d build/tfm/bin/tfm_s.elf \n      text       data        bss      total filename\n     28948       1564      42052      72564 build/tfm/bin/tfm_s.elf\n\nsebo@sebo:~/ncs/nrf/samples/tfm/tfm_hello_world$ ~/Downloads/gcc-arm-none-eabi-9-2019-q4-major/bin/arm-none-eabi-size -A -d build/tfm/bin/tfm_s.elf \nbuild/tfm/bin/tfm_s.elf  :\nsection                      size        addr\n.TFM_VECTORS                  608           0\n.copy.table                    36         608\n.TFM_DATA                     548   536905888\n.TFM_PSA_ROT_LINKER_DATA        0   536879616\n.TFM_APP_ROT_LINKER_DATA        0   536879104\n.zero.table                    24         644\n.TFM_BSS                     6148   536906436\n.TFM_PSA_ROT_LINKER_BSS     26272   536879616\n.TFM_APP_ROT_LINKER_BSS       512   536879104\n.TFM_UNPRIV_CODE              768         672\n.TFM_SP_STATIC_LIST           332        1440\n.TFM_PSA_ROT_LINKER          2464        1792\n.TFM_APP_ROT_LINKER            96        4256\n.ER_TFM_CODE                24916        4352\n.tfm_rodata                   616       29280\n.ARM.exidx                      8       29896\n.tfm_secure_data_start          0   536870912\n.tfm_bl2_shared_data         1024   536870912\n.msp_stack                   1024   536871936\n.psp_stack                   2048   536872960\n.heap                        4096   536875008\n.gnu.sgstubs                   96       31744\n.sg_end_dummy                 928       31840\n.ARM.attributes                48           0\n.comment                      194           0\n.debug_info                162991           0\n.debug_abbrev               29892           0\n.debug_loc                  85018           0\n.debug_aranges               4472           0\n.debug_ranges                9288           0\n.debug_line                 82227           0\n.debug_str                  46642           0\n.debug_frame                11680           0\nTotal                      505016",
+      "parentUuid": "21fbb221_b0b5036f",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a6c2b71_eba77199",
         "filename": "CMakeLists.txt",
         "patchSetId": 2
