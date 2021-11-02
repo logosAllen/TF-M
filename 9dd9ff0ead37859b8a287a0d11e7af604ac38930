@@ -36,6 +36,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a646cb2d_b226e8f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-02T02:23:40Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned, although it is not a strong reason, about adding debug info into elf by default even though it is unnecessary. TF-M is tracking and analyzing code size and memory footprint. The elf and map file with unnecessary debug info can be misleading.",
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed36b00c_ad29765a",
@@ -78,6 +95,53 @@
         "startChar": 24,
         "endLine": 16,
         "endChar": 38
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d092410e_aecca3b2",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-02T02:23:40Z",
+      "side": 1,
+      "message": "I may have a different opinion.\nProbably I\u0027m just making a fuss. It doesn\u0027t make sense to add Debug info by default if it is unnecessary.\n\nThe code size/memory footprint of TF-M becomes more and more critical. We are tracking and analyzing TF-M code size and memory footprint, by default in Release build type. Adding Debug info in elf or map by default will bring unnecessary troubles.",
+      "parentUuid": "aa58dc70_91b566d6",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6c2b71_eba77199",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-02T02:23:40Z",
+      "side": 1,
+      "message": "Is it a standard CMake build type?",
+      "range": {
+        "startLine": 23,
+        "startChar": 23,
+        "endLine": 23,
+        "endChar": 44
       },
       "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
