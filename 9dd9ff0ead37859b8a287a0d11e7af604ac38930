@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c300dbb_b9aeb6d7",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-02T09:12:45Z",
+      "side": 1,
+      "message": "If we are using the size of the .elf file as a heuristic for the size of the flash usage then that is quite silly and we should stop doing so immediately.\n\nIt is not the adding of -g that is the problem, it is the manner in which you measure code size that is the problem.",
+      "parentUuid": "c701c2ac_3773f488",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a6c2b71_eba77199",
         "filename": "CMakeLists.txt",
         "patchSetId": 2
