@@ -16,6 +16,23 @@
       "message": "We don\u0027t want to unnecessarily prevent our users from using FPU in the non-secure domain.",
       "revId": "9db583d9660d437dbfa51e84ac9e808ef2a16d7a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c71352_845efec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-02T02:30:41Z",
+      "side": 1,
+      "message": "Perhaps you may have interest to review FPU patches: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11688/6",
+      "revId": "9db583d9660d437dbfa51e84ac9e808ef2a16d7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
