@@ -9,7 +9,7 @@
 
 #include "psa/storage_common.h"
 #include "tfm_memory_utils.h"
-
+#include "tfm_sp_log.h"
 #ifndef ITS_MAX_BLOCK_DATA_COPY
 #define ITS_MAX_BLOCK_DATA_COPY 256
 #endif
@@ -587,11 +587,13 @@ static psa_status_t its_mblock_write_scratch_meta_header(
 
     /* Increment the swap count */
     fs_ctx->meta_block_header.active_swap_count++;
+    LOG_INFFMT("its_mblock_write_scratch_meta_header active_swap_count=%d.\r\n", fs_ctx->meta_block_header.active_swap_count);
 
     err = its_mblock_validate_swap_count(fs_ctx,
                                    fs_ctx->meta_block_header.active_swap_count);
     if (err != PSA_SUCCESS) {
         /* Increment again to avoid using the erase val as the swap count */
+        LOG_INFFMT("its_mblock_write_scratch_meta_header active_swap_count=%d.\r\n", fs_ctx->meta_block_header.active_swap_count);
         fs_ctx->meta_block_header.active_swap_count++;
     }
 
@@ -617,6 +619,7 @@ static psa_status_t its_mblock_read_meta_header(
                             (uint8_t *)&fs_ctx->meta_block_header, 0,
                             ITS_BLOCK_META_HEADER_SIZE);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("fs_ctx->ops->read its_mblock_read_meta_header.\r\n");
         return err;
     }
 
@@ -695,19 +698,27 @@ static psa_status_t its_init_get_active_metablock(
     err = fs_ctx->ops->read(fs_ctx->cfg, ITS_METADATA_BLOCK0,
                             (uint8_t *)&h_meta0, 0, ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
+        LOG_INFFMT("h_meta0.fs_version=%d.\r\n", h_meta0.fs_version);
+        LOG_INFFMT("h_meta0.active_swap_count=%d.\r\n", h_meta0.active_swap_count);
         if (its_mblock_validate_header_meta(fs_ctx, &h_meta0) == PSA_SUCCESS) {
             num_valid_meta_blocks++;
             cur_meta_block = ITS_METADATA_BLOCK0;
         }
+    } else {
+        LOG_INFFMT("fs_ctx->ops->read ITS_METADATA_BLOCK0.\r\n");
     }
 
     err = fs_ctx->ops->read(fs_ctx->cfg, ITS_METADATA_BLOCK1,
                             (uint8_t *)&h_meta1, 0, ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
+        LOG_INFFMT("h_meta0.fs_version=%d.\r\n", h_meta1.fs_version);
+        LOG_INFFMT("h_meta0.active_swap_count=%d.\r\n", h_meta1.active_swap_count);
         if (its_mblock_validate_header_meta(fs_ctx, &h_meta1) == PSA_SUCCESS) {
             num_valid_meta_blocks++;
             cur_meta_block = ITS_METADATA_BLOCK1;
         }
+    } else {
+        LOG_INFFMT("fs_ctx->ops->read ITS_METADATA_BLOCK1.\r\n");
     }
 
     /* If there are more than 1 potential metablocks, the previous
@@ -718,6 +729,7 @@ static psa_status_t its_init_get_active_metablock(
         cur_meta_block = its_mblock_latest_meta_block(fs_ctx, &h_meta0,
                                                       &h_meta1);
     } else if (num_valid_meta_blocks == 0) {
+        LOG_INFFMT("num_valid_meta_blocks=0CCCC.\r\n");
         return PSA_ERROR_GENERIC_ERROR;
     }
 
@@ -812,16 +824,19 @@ psa_status_t its_flash_fs_mblock_init(struct its_flash_fs_ctx_t *fs_ctx)
     /* Initialize Flash Interface */
     err = fs_ctx->ops->init(fs_ctx->cfg);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("fs_ctx->ops->init(fs_ctx->cfg).\r\n");    
         return err;
     }
 
     err = its_init_get_active_metablock(fs_ctx);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("its_init_get_active_metablock.\r\n");    
         return PSA_ERROR_GENERIC_ERROR;
     }
 
     err = its_mblock_read_meta_header(fs_ctx);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("its_mblock_read_meta_header its_flash_fs_mblock_init.\r\n");    
         return PSA_ERROR_GENERIC_ERROR;
     }
 
@@ -959,16 +974,19 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
      */
     if (its_init_get_active_metablock(fs_ctx) == PSA_SUCCESS) {
         metablock_to_erase_first = fs_ctx->scratch_metablock;
+        LOG_INFFMT("its_flash_fs_mblock_reset_metablock.\r\n");
     }
 
     err = fs_ctx->ops->erase(fs_ctx->cfg, metablock_to_erase_first);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("fs_ctx->ops->erasemetablock_to_erase_first.\r\n");
         return err;
     }
 
     err = fs_ctx->ops->erase(fs_ctx->cfg,
                              ITS_OTHER_META_BLOCK(metablock_to_erase_first));
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("fs_ctx->ops->erasemetatheother.\r\n");
         return err;
     }
 
@@ -992,8 +1010,10 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
     err = its_mblock_update_scratch_block_meta(fs_ctx, ITS_LOGICAL_DBLOCK0,
                                                &block_meta);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("its_mblock_update_scratch_block_meta ITS_LOGICAL_DBLOCK0.\r\n");
         return err;
     }
+    LOG_INFFMT("metadata updated ITS_LOGICAL_DBLOCK0.\r\n");
 
     /* Fill the block metadata for the dedicated datablocks, which have logical
      * ids beginning from 1 and physical ids initially beginning from
@@ -1014,6 +1034,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
      * system error to abort core wipe process.
      */
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("fs_ctx->ops->erase its_num_dedicated_dblocks.\r\n");
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
@@ -1021,6 +1042,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
         block_meta.phy_id = i + its_init_dblock_start(fs_ctx);
         err = its_mblock_update_scratch_block_meta(fs_ctx, i + 1, &block_meta);
         if (err != PSA_SUCCESS) {
+            LOG_INFFMT("its_mblock_update_scratch_block_meta its_num_dedicated_dblocks.\r\n");
             return PSA_ERROR_GENERIC_ERROR;
         }
     }
@@ -1034,21 +1056,24 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
         err = its_flash_fs_mblock_update_scratch_file_meta(fs_ctx, i,
                                                            &file_metadata);
         if (err != PSA_SUCCESS) {
+            LOG_INFFMT("its_flash_fs_mblock_update_scratch_file_meta max_num_files.\r\n");
             return PSA_ERROR_GENERIC_ERROR;
         }
     }
 
     err = its_mblock_write_scratch_meta_header(fs_ctx);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("its_mblock_write_scratch_meta_header max_num_files.\r\n");
         return PSA_ERROR_GENERIC_ERROR;
     }
-
+    LOG_INFFMT("its_mblock_write_scratch_meta_header 55555.\r\n");
     /* Commit metadata block modifications to flash */
     err = fs_ctx->ops->flush(fs_ctx->cfg);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("fs_ctx->ops->flush init.\r\n");
         return err;
     }
-
+    LOG_INFFMT("its_mblock_write_scratch_meta_header 66666.\r\n");
     /* Swap active and scratch metablocks */
     its_mblock_swap_metablocks(fs_ctx);
 
