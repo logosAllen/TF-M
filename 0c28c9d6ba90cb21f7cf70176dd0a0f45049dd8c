@@ -310,6 +310,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aad5c5dc_1ba29e61",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T10:36:44Z",
+      "side": 1,
+      "message": "What is the output_path the users should expect if they don\u0027t set it?\nIt\u0027s quite unclear to me.\nI only found this:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/integration_guide/services/tfm_secure_partition_addition.rst#n292",
+      "parentUuid": "b8079aa4_2594aa14",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 61
+      },
+      "revId": "0c28c9d6ba90cb21f7cf70176dd0a0f45049dd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab259d2a_e192e311",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 1
