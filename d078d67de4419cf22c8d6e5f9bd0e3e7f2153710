@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80889f73_43d375ae",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-02T11:08:29Z",
+      "side": 1,
+      "message": "I‘d suggest to specify that is_enabled shall be set as off/on/false/true. and throw an error if not.\nOtherwise, it can be tricky. For example, if is_enabled is set as \"disabled\", do you accept it as enabled? Since the flag is named as is_*enabled*, it makes some sense for users to set it to disabled.\n\nSo I\u0027d suggest to specify the valid value of is_enabeld.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 20
+      },
+      "revId": "d078d67de4419cf22c8d6e5f9bd0e3e7f2153710",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
