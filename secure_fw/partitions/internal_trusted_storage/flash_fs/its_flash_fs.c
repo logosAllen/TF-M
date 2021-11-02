@@ -13,7 +13,7 @@
 #include "its_flash_fs_dblock.h"
 #include "tfm_memory_utils.h"
 #include "its_utils.h"
-
+#include "tfm_sp_log.h"
 /* Filesystem-internal flags, which cannot be passed by the caller */
 #define ITS_FLASH_FS_INTERNAL_FLAGS_MASK  (UINT32_MAX - ((1U << 24) - 1))
 /* Flag that indicates the file is to be deleted in the next block update */
@@ -150,6 +150,7 @@ psa_status_t its_flash_fs_init_ctx(its_flash_fs_ctx_t *fs_ctx,
     /* Check for valid filesystem configuration */
     err = its_flash_fs_validate_config(fs_cfg);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("its_flash_fs_validate_config.\r\n");    
         return err;
     }
 
@@ -171,6 +172,7 @@ psa_status_t its_flash_fs_prepare(its_flash_fs_ctx_t *fs_ctx)
     /* Initialize metadata block with the valid/active metablock */
     err = its_flash_fs_mblock_init(fs_ctx);
     if (err != PSA_SUCCESS) {
+        LOG_INFFMT("its_flash_fs_mblock_init111.\r\n");
         return err;
     }
 
@@ -180,6 +182,7 @@ psa_status_t its_flash_fs_prepare(its_flash_fs_ctx_t *fs_ctx)
     err = its_flash_fs_mblock_get_file_idx_flag(fs_ctx,
                                                 ITS_FLASH_FS_FLAG_DELETE, &idx);
     if (err == PSA_SUCCESS) {
+        LOG_INFFMT("got file to delete.\r\n");
         return its_flash_fs_delete_idx(fs_ctx, idx);
     } else if (err != PSA_ERROR_DOES_NOT_EXIST) {
         return err;

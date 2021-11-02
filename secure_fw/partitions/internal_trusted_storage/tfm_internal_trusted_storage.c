@@ -17,7 +17,6 @@
 #include "tfm_its_req_mngr.h"
 #include "its_utils.h"
 #include "tfm_sp_log.h"
-
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 #include "ps_object_defs.h"
 #endif
@@ -112,6 +111,8 @@ static psa_status_t init_fs_cfg(void)
     fs_cfg_its.block_size = fs_cfg_its.sector_size
                             * its_fs_info.sectors_per_block;
     fs_cfg_its.num_blocks = its_fs_info.flash_area_size / fs_cfg_its.block_size;
+    LOG_INFFMT("fs_cfg_its.block_size=%d.\r\n", fs_cfg_its.block_size);
+    LOG_INFFMT("fs_cfg_its.num_blocks=%d.\r\n", fs_cfg_its.num_blocks);
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     struct tfm_hal_ps_fs_info_t ps_fs_info;
@@ -135,23 +136,28 @@ static psa_status_t init_fs_cfg(void)
     fs_cfg_ps.flash_area_addr = ps_fs_info.flash_area_addr;
     fs_cfg_ps.block_size = fs_cfg_ps.sector_size * ps_fs_info.sectors_per_block;
     fs_cfg_ps.num_blocks = ps_fs_info.flash_area_size / fs_cfg_ps.block_size;
+    LOG_INFFMT("fs_cfg_ps.block_size=%d.\r\n", fs_cfg_ps.block_size);
+    LOG_INFFMT("fs_cfg_ps.num_blocks=%d.\r\n", fs_cfg_ps.num_blocks);
 #endif
 
     return PSA_SUCCESS;
 }
-
+//extern int stdio_output_string(const unsigned char *str, uint32_t len);
 psa_status_t tfm_its_init(void)
 {
     psa_status_t status;
-
     status = init_fs_cfg();
+    //stdio_output_string("");
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("init_fs_cfg.\r\n");    
         return status;
     }
+    LOG_INFFMT("tfm_its_init started.\r\n");    
 
     /* Initialise the ITS filesystem context */
     status = its_flash_fs_init_ctx(&fs_ctx_its, &fs_cfg_its, &ITS_FLASH_OPS);
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("its_flash_fs_init_ctx111222.\r\n");    
         return status;
     }
 
@@ -176,11 +182,15 @@ psa_status_t tfm_its_init(void)
         LOG_INFFMT("Creating an empty ITS flash layout.\r\n");
         status = its_flash_fs_wipe_all(&fs_ctx_its);
         if (status != PSA_SUCCESS) {
+            LOG_INFFMT("its_flash_fs_wipe_all failed.\r\n");    
             return status;
         }
 
         /* Attempt to prepare again */
         status = its_flash_fs_prepare(&fs_ctx_its);
+        if (status != PSA_SUCCESS) {
+            LOG_INFFMT("its_flash_fs_prepare failed again.\r\n");    
+        }
     }
 #endif /* ITS_CREATE_FLASH_LAYOUT */
 
@@ -189,10 +199,12 @@ psa_status_t tfm_its_init(void)
     if (status != PSA_SUCCESS) {
         return status;
     }
+    LOG_INFFMT("tfm_its_init PS started.\r\n");    
 
     /* Initialise the PS filesystem context */
     status = its_flash_fs_init_ctx(&fs_ctx_ps, &fs_cfg_ps, &PS_FLASH_OPS);
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("its_flash_fs_init_ctxpsssss.\r\n");    
         return status;
     }
 
@@ -217,11 +229,15 @@ psa_status_t tfm_its_init(void)
         LOG_INFFMT("Creating an empty PS flash layout.\r\n");
         status = its_flash_fs_wipe_all(&fs_ctx_ps);
         if (status != PSA_SUCCESS) {
+            LOG_INFFMT("its_flash_fs_wipe_all PS_CREATE_FLASH_LAYOUT.\r\n");    
             return status;
         }
 
         /* Attempt to prepare again */
         status = its_flash_fs_prepare(&fs_ctx_ps);
+        if (status != PSA_SUCCESS) {
+            LOG_INFFMT("its_flash_fs_prepare failed again.\r\n");    
+        }
     }
 #endif /* PS_CREATE_FLASH_LAYOUT */
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */

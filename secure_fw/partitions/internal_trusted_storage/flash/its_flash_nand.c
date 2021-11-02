@@ -10,6 +10,7 @@
 
 #include "flash_fs/its_flash_fs.h"
 #include "tfm_memory_utils.h"
+#include "tfm_sp_log.h"
 
 /**
  * \brief Gets physical address of the given block ID.
