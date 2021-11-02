@@ -1,0 +1,325 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7b8a00_521c788b",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "Suppose the declarations and descriptions are the same as the FF-M.",
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f964266_3ce5fa54",
+        "filename": "interface/include/psa_interface_redirect.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "I\u0027d suggest to create a empty framework_features.h and include wherever it is needed so that if someone want to taset on the MM-IOVEC, they can simply add #define PSA_FRAMEWORK_HAS_MM_IOVEC in that header.\nLater we will figure out how to manage the features.",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58bc0d2_de14ad09",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "I think the unmapped bit is required as:\n\"The input vector has already been unmapped by a call to psa_unmap_invec().\" - FF-M 1.1\nThe key point is: the status (mapped, unmapped and accessed) can not be reverted (cleared). So you need 3 bits to record 3 status.\n\nPlease add IOVEC_IS_UNMAPPED and ST_IOVEC_UNMAPPED accordingly.",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcfcbf3_b2d6385b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "Let\u0027s align with other codes: iovec with \"t\".",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 19
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f885b230_7d470e36",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "I think this should be moved forword, after IOVEC_IS_MAPPED check.\nI mean, you can put IOVEC_IS_MAPPED and SET_IOVEC_ACCESSED together.\nAnd put them as the last check. Once the read procees starts, IOVEC_IS_ACCESSED should be called.",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 22
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b453124c_ece4551b",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "Please move this check after message_handle_validation",
+      "range": {
+        "startLine": 592,
+        "startChar": 0,
+        "endLine": 600,
+        "endChar": 6
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2121ea1_dca46828",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 639,
+        "startChar": 4,
+        "endLine": 639,
+        "endChar": 22
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c25b56_80c151ec",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 709,
+        "startChar": 4,
+        "endLine": 709,
+        "endChar": 22
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec96c452_5f282160",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "You have to move it down, after the \"msg\" is fetched.",
+      "range": {
+        "startLine": 959,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 5
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51717ce4_d6e7e5a6",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "You need to add a validation: if the input vector has already been unmapped.\nAs I mentioned, the mapped, unmapped and accessed status are individual status.\nIt\u0027s not that not mapped equals to unmapped.\nAn IOVEC can be both mapped and unmapped.",
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6207664_a612519a",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 1066,
+        "startChar": 0,
+        "endLine": 1068,
+        "endChar": 5
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30845470_08b3d0a0",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "Missing:\n    if (!SERVICE_ENABLED_MM_IOVEC(msg-\u003eservice-\u003ep_ldinf-\u003eflags)) {\n        tfm_core_panic();\n    }",
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5160fc76_b2a282ad",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "I\u0027m wondering if the OUTVEC_IDX_BASE should be hidden to caller.\nYou might need to split the IOVEC:\nINVEC_IS_MAPPED\nOUTVEC_IS_MAPPED.\nIn this manner, no matter how we change the layout in the status_flag, \nthe caller always calls by OUTVEC_IS_MAPPED(msg, outvec_idx).\nPlease think about it.",
+      "range": {
+        "startLine": 1101,
+        "startChar": 8,
+        "endLine": 1101,
+        "endChar": 60
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970e851d_d1a3ee2c",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "Missing validation on if the IOVEC has been unmapped.",
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8def72e9_9b24d3b9",
+        "filename": "secure_fw/spm/include/ffm/psa_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T06:59:53Z",
+      "side": 1,
+      "message": "I believe the descriptions are the same as psa/service.h\nI\u0027m wondering if it is necessary to duplicate them here since these APIs are TF-M internal APIs.",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 27
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
