@@ -87,6 +87,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8a648f_6e1c345a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-02T10:29:45Z",
+      "side": 1,
+      "message": "Another approach uploaded.\n\nTested for gnuarm, which is the only toolchain I have available.",
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed36b00c_ad29765a",
@@ -316,6 +333,30 @@
       "side": 1,
       "message": "Thanks Sabastian. It looks similar to our current scheme. I\u0027m a bit concerned whether the .debug_xxx at the end can affect the total size, which is tracked.\n\nIt is reasonable to me to agree on the solution with reviewers before a major change. But +1 or not also relies on the specific implementation details.\nSo I\u0027d suggest to agree on the idea now and update the patch accordingly. Even if there is further discussion on the details, it must be much more smooth.\n@Raef, any comment please?",
       "parentUuid": "4e0d9161_8f593642",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d88200_c8a70e00",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-02T10:29:45Z",
+      "side": 1,
+      "message": "I see that .debug_info for instance is 162kB, which is larger than the total size reported by \"size -G\". So it appears that the behaviour of \"size -G\" is sane.",
+      "parentUuid": "b1d2705f_1a83e382",
       "range": {
         "startLine": 16,
         "startChar": 24,
