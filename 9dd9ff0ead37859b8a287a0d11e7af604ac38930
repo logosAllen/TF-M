@@ -53,6 +53,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcca25e2_c4e78b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-02T08:54:37Z",
+      "side": 1,
+      "message": "Raef, Anton, and Thomas,\n\nif I re-write this to introduce a default-on CMake variable that controls whether\n-g is added, could I get a +1 ?",
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed36b00c_ad29765a",
@@ -126,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d573e574_9d89d3e0",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-02T08:54:37Z",
+      "side": 1,
+      "message": "This has nothing to do with code size or memory footprint.",
+      "parentUuid": "d092410e_aecca3b2",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a6c2b71_eba77199",
         "filename": "CMakeLists.txt",
         "patchSetId": 2
@@ -137,6 +178,30 @@
       "writtenOn": "2021-11-02T02:23:40Z",
       "side": 1,
       "message": "Is it a standard CMake build type?",
+      "range": {
+        "startLine": 23,
+        "startChar": 23,
+        "endLine": 23,
+        "endChar": 44
+      },
+      "revId": "9dd9ff0ead37859b8a287a0d11e7af604ac38930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16eb3478_9fbc9075",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-02T08:54:37Z",
+      "side": 1,
+      "message": "No, but we will most likely go in a different direction as soon as others agree.",
+      "parentUuid": "4a6c2b71_eba77199",
       "range": {
         "startLine": 23,
         "startChar": 23,
