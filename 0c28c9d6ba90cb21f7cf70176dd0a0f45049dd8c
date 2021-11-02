@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5ffac81_a5508971",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-02T02:46:32Z",
+      "side": 1,
+      "message": "My several considerations on this change:\n1. The manifest tool has to handle different types of manifest lists. It\u0027s a little hard for us TF-M developers to understand and maintain.\n2. Even for manifest lists developers, it would be confusing to have the different types of manifest lists, especially on the path settings. We only have documentations on out-off-tree build, not having any for \"in-tree-build\". (Of course documentations can be added, but still better to have a unified pattern.)\n3. The manifest lists are relatively stable, so adding another attribute wouldn\u0027t be too many burdens. Besides, as you mentioned, it is only a copy and paste if the developer does not really care about the path. (Well, actually they do, see the next point.)\n4. The \"output_path\" is used by CMakeLists to add source files and include directories. It would be easier if developers can explicitly set it and have the felexibility to choose a different fold structure. (Speaking of this, I believe the \"auto_generated\" folder should be removed.)",
+      "parentUuid": "265f9738_9dd1324e",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 61
+      },
+      "revId": "0c28c9d6ba90cb21f7cf70176dd0a0f45049dd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab259d2a_e192e311",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 1
