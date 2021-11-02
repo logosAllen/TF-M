@@ -16,7 +16,7 @@
 #include "tfm_its_defs.h"
 #include "tfm_its_req_mngr.h"
 #include "its_utils.h"
-
+#include "tfm_sp_log.h"
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 #include "ps_object_defs.h"
 #endif
@@ -138,19 +138,21 @@ static psa_status_t init_fs_cfg(void)
 
     return PSA_SUCCESS;
 }
-
+//extern int stdio_output_string(const unsigned char *str, uint32_t len);
 psa_status_t tfm_its_init(void)
 {
     psa_status_t status;
-
     status = init_fs_cfg();
+    //stdio_output_string("");
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("init_fs_cfg.\r\n");    
         return status;
     }
 
     /* Initialise the ITS filesystem context */
     status = its_flash_fs_init_ctx(&fs_ctx_its, &fs_cfg_its, &ITS_FLASH_OPS);
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("its_flash_fs_init_ctx111222.\r\n");    
         return status;
     }
 
@@ -172,13 +174,18 @@ psa_status_t tfm_its_init(void)
         /* Remove all data in the ITS memory area and create a valid ITS flash
          * layout in that area.
          */
+        LOG_INFFMT("its_flash_fs_wipe_all happened.\r\n");    
         status = its_flash_fs_wipe_all(&fs_ctx_its);
         if (status != PSA_SUCCESS) {
+            LOG_INFFMT("its_flash_fs_wipe_all failed.\r\n");    
             return status;
         }
 
         /* Attempt to prepare again */
         status = its_flash_fs_prepare(&fs_ctx_its);
+        if (status != PSA_SUCCESS) {
+            LOG_INFFMT("its_flash_fs_prepare failed again.\r\n");    
+        }
     }
 #endif /* ITS_CREATE_FLASH_LAYOUT */
 
@@ -191,6 +198,7 @@ psa_status_t tfm_its_init(void)
     /* Initialise the PS filesystem context */
     status = its_flash_fs_init_ctx(&fs_ctx_ps, &fs_cfg_ps, &PS_FLASH_OPS);
     if (status != PSA_SUCCESS) {
+        LOG_INFFMT("its_flash_fs_init_ctxpsssss.\r\n");    
         return status;
     }
 
@@ -212,13 +220,18 @@ psa_status_t tfm_its_init(void)
         /* Remove all data in the PS memory area and create a valid PS flash
          * layout in that area.
          */
+        LOG_INFFMT("its_flash_fs_prepare PS_CREATE_FLASH_LAYOUT222.\r\n");    
         status = its_flash_fs_wipe_all(&fs_ctx_ps);
         if (status != PSA_SUCCESS) {
+            LOG_INFFMT("its_flash_fs_wipe_all PS_CREATE_FLASH_LAYOUT.\r\n");    
             return status;
         }
 
         /* Attempt to prepare again */
         status = its_flash_fs_prepare(&fs_ctx_ps);
+        if (status != PSA_SUCCESS) {
+            LOG_INFFMT("its_flash_fs_prepare failed again PS_CREATE_FLASH_LAYOUT.\r\n");    
+        }
     }
 #endif /* PS_CREATE_FLASH_LAYOUT */
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */
