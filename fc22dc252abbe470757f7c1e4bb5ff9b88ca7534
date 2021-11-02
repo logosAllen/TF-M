@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76c3bf49_7cf64a85",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-02T01:49:54Z",
+      "side": 1,
+      "message": "Imoo, it is a bit different. Please correct me if I misunderstand anything.\n\nAccording to your current patch, it requires to provide two args:\n    - -DTFM_MBEDCRYPTO_CONFIG_PATH_TYPE\u003dString or set this in some preload file\n    - -DTFM_MBEDCRYPTO_CONFIG_PATH\u003d\u003can external path\u003e\n\nI\u0027d suggest to add a dedicated arg to specify this path\n    -DTFM_MBEDCRYPTO_CONFIG_PATH_EXTERNAL\u003d\u003can external path\u003e\n\nBesides, it can be more flexible and scalable to deal with a dedicated argument for external crypto settings.",
+      "parentUuid": "94b44b23_b4bcc184",
+      "range": {
+        "startLine": 190,
+        "startChar": 114,
+        "endLine": 190,
+        "endChar": 124
+      },
+      "revId": "fc22dc252abbe470757f7c1e4bb5ff9b88ca7534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2cc2417_f4440242",
         "filename": "config/config_default.cmake",
         "patchSetId": 3
