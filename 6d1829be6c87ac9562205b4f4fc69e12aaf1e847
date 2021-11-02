@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "564975cd_89edc3ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-11-02T05:54:59Z",
+      "side": 1,
+      "message": "Hi Antonio,\n\nI tried your patch, there are still some cmake errors, like:\nCMake Error in cmake_build/lib/ext/mbedcrypto-src/CMakeLists.txt:\n  export called with target \"crypto_service_mbedcrypto\" which requires target\n  \"psa_interface\" that is not in any export set.\n\nFrom my investigation, tfm needs to export some internal targets to export MbedTLSTargets.\nAnd I don\u0027t think it is reasonable to export these internal tfm targets in order to export MbedTLSTargets. We are the user of mbedtls, we can select the solution to use it.\nPlease correct me if something wrong : )\n\nBest Regards,\nSummer",
+      "revId": "6d1829be6c87ac9562205b4f4fc69e12aaf1e847",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
