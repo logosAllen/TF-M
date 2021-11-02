@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c245995f_faed6842",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-02T12:29:33Z",
+      "side": 1,
+      "message": "missing a check of this error",
+      "range": {
+        "startLine": 817,
+        "startChar": 4,
+        "endLine": 817,
+        "endChar": 7
+      },
+      "revId": "eaeac8ea590f081f630e69c0abef35b2fe44867b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e65748_78846ba9",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-02T12:29:33Z",
+      "side": 1,
+      "message": "I think you missed my previous two comments in the header file :)",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 3
+      },
+      "revId": "eaeac8ea590f081f630e69c0abef35b2fe44867b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
