@@ -12,6 +12,12 @@ set(CROSS_COMPILE                       arm-none-eabi CACHE STRING  "Cross-compi
 set(BL2                                 ON          CACHE BOOL      "Whether to build BL2")
 set(NS                                  ON          CACHE BOOL      "Whether to build NS app")
 
+if(BL2)
+	set(BL2_HEADER_SIZE		0x400       CACHE STRING   "Header size")
+else()
+	set(BL2_HEADER_SIZE		0x0         CACHE STRING   "Header size")
+endif()
+
 set(TEST_S                              OFF         CACHE BOOL      "Whether to build S regression tests")
 set(TEST_NS                             OFF         CACHE BOOL      "Whether to build NS regression tests")
 set(TEST_PSA_API                        ""          CACHE STRING    "Which (if any) of the PSA API tests should be compiled")
