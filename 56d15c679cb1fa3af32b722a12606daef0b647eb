@@ -46,6 +46,30 @@
       },
       "revId": "56d15c679cb1fa3af32b722a12606daef0b647eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34da6c4_89708c6f",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-03T09:31:32Z",
+      "side": 1,
+      "message": "Checked with another developers. It seems to be a flag used by a code coverage tool. I was not even aware of it.\n\nI don\u0027t think it is relevant to debug related setting. So probably the invalid check can be removed?",
+      "parentUuid": "c2ca5dd5_2d5886f9",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 113
+      },
+      "revId": "56d15c679cb1fa3af32b722a12606daef0b647eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
