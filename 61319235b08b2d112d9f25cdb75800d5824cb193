@@ -52,6 +52,24 @@
       "parentUuid": "c8653dfd_9a9e622d",
       "revId": "61319235b08b2d112d9f25cdb75800d5824cb193",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85490864_67d7b032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-03T10:07:12Z",
+      "side": 1,
+      "message": "If the tooling is including debug info, then really its the tooling\u0027s problem. I don\u0027t think we should be dictating what we do in TF-M based on bugs in tools designed to give us information about the code. As long as there _is_ a way to get the correct sizes, and that\u0027s true insofar as I can tell, it shouldn\u0027t be an issue.",
+      "parentUuid": "b4d0bf3a_f90c7f8a",
+      "revId": "61319235b08b2d112d9f25cdb75800d5824cb193",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
