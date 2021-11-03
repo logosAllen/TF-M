@@ -134,6 +134,47 @@
       "parentUuid": "ad82ac72_2844605b",
       "revId": "5d36e038b32206792909a383dfe92055a05b1497",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87d6570_b390ef37",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-03T06:55:01Z",
+      "side": 1,
+      "message": "I suggest setting this value in the platform-specific .cmake file. Some platforms set the BL2_HEADER_SIZE to 0x400 to make the start of the code the same when BL2 is enabled and BL2 is not enabled. So this value is very platform specific when BL2 is not enabled.",
+      "parentUuid": "eca9570e_a87d30e5",
+      "revId": "5d36e038b32206792909a383dfe92055a05b1497",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73aff156_5af04859",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-03T06:55:01Z",
+      "side": 1,
+      "message": "BL2_HEADER_SIZE is defined in the region_defs.h. So valued defined in region_defs.h replaces the value defined here.",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 42
+      },
+      "revId": "5d36e038b32206792909a383dfe92055a05b1497",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
