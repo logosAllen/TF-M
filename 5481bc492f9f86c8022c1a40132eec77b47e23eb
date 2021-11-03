@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a640342a_b3775933",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-03T03:02:16Z",
+      "side": 1,
+      "message": "Yes, you are right. Sometimes S and NS image will be compiled separately.\nCompiler provides three FP ABI options: software, hybird, hardware. The hybird FP ABIT option could resolved the issue you mentioned, FP hybird option can be used to compile software, then it could support the device with and without FPU. And inside the function, FP instruction still can be used for calculation.\n\nWhether FP is enabled can be detected by CPACR register. Are you talking about FP ABI option? FP hybird ABI option can be used to support device with or without FPU.\n\nAdding compile option to each library is necessary for any mismatch of FP ABI option will cause linker error.\nThe file Attributes must be same. Here is the sample of tfm_s.elf.\nAttribute Section: aeabi\nFile Attributes\n  Tag_CPU_name: \"8-M.MAIN\"\n  Tag_CPU_arch: v8-M.mainline\n  Tag_CPU_arch_profile: Microcontroller\n  Tag_THUMB_ISA_use: Yes\n  Tag_ABI_PCS_wchar_t: 4\n  Tag_ABI_FP_denormal: Needed\n  Tag_ABI_FP_exceptions: Needed\n  Tag_ABI_FP_number_model: IEEE 754\n  Tag_ABI_align_needed: 8-byte\n  Tag_ABI_enum_size: small\n  Tag_CPU_unaligned_access: v6\n  Tag_DSP_extension: Allowed\n\nIn current TF-M code, the compiler and linker flags are shared between S and NS side, then it is not possible to deal with S/NS FP configuration separately.",
+      "parentUuid": "a1f69477_c544c649",
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf5ab85d_2d736fd2",
@@ -67,6 +85,30 @@
       "writtenOn": "2021-10-07T07:58:58Z",
       "side": 1,
       "message": "Probably it can be named as \"TFM_SYSTEM_HAS_FPU\". Otherwise, it can be confused with TFM_SYSTEM_FP.",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "5481bc492f9f86c8022c1a40132eec77b47e23eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86cb162_e69df70d",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-03T03:02:16Z",
+      "side": 1,
+      "message": "TFM_SYSTEM_FPU is defined in preload.cmake for platform, it is enough to show whether system support FPU.",
+      "parentUuid": "bf5ab85d_2d736fd2",
       "range": {
         "startLine": 30,
         "startChar": 7,
