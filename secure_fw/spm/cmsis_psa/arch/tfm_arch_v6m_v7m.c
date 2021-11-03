@@ -223,7 +223,11 @@ void tfm_arch_set_secure_exception_priorities(void)
 #endif
 
     NVIC_SetPriority(SVCall_IRQn, 0);
-    NVIC_SetPriority(PendSV_IRQn, (1 << __NVIC_PRIO_BITS) - 1);
+    /*
+     * Set secure PendSV priority to the lowest in SECURE state.
+     * This value is picked to match the v8 code.
+     */
+    NVIC_SetPriority(PendSV_IRQn, (1 << (__NVIC_PRIO_BITS - 1)) - 1);
 }
 
 void tfm_arch_config_extensions(void)
