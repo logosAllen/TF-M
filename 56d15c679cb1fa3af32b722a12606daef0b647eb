@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad40f6fd_5411aa7b",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-03T09:48:03Z",
+      "side": 1,
+      "message": "I\u0027d change this too \"Whether to add debug symbols. Note that if CMAKE_BUILD_TYPE is debug or relwithdebinfo\" debug symbols will be included regardless of this flag\"\n\nIt\u0027s a bit wordy, but also worth noting as it\u0027s potentially confusing.",
+      "range": {
+        "startLine": 45,
+        "startChar": 69,
+        "endLine": 45,
+        "endChar": 110
+      },
+      "revId": "56d15c679cb1fa3af32b722a12606daef0b647eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "243703e5_6cd0090b",
         "filename": "config/config_default.cmake",
         "patchSetId": 4

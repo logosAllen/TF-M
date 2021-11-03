@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0185de22_507941c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-03T09:48:03Z",
+      "side": 1,
+      "message": "Sorry to have missed a bit of the discussion on this one yesterday.\n\nYou\u0027re right, when I suggested relwithdebinfo I wasn\u0027t thinking of the cmake switches we have related to logging etc. Given that, the approach you\u0027ve gone for here is the right one, and is worth adding.\n\nThe only potential issue is with how our code-size tooling is getting that data, however if it is including debug symbols in code size then that\u0027d be a tooling bug so we can fix it on that side.\n\nOne minor comment on the docstring for the option, then I\u0027ll happily +1",
+      "revId": "61319235b08b2d112d9f25cdb75800d5824cb193",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
