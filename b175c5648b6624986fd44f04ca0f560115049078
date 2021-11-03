@@ -119,6 +119,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "41d66754_e07311ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-03T15:23:19Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "2681f719_a715f123",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "b175c5648b6624986fd44f04ca0f560115049078",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2ad90b6b_314a67df",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -165,6 +189,24 @@
       "side": 1,
       "message": "I cannot say there is a plan already. But do have the intention to remove the duplicated code (or in fact the whole Library Model, when SFN is fully ready).",
       "parentUuid": "8f517afb_5206423d",
+      "revId": "b175c5648b6624986fd44f04ca0f560115049078",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479e8e58_06aef14c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-03T15:23:19Z",
+      "side": 1,
+      "message": "Ok. I\u0027m a bit concerned that any bugs found in any duplicated code will only get fixed in one copy and not the other",
+      "parentUuid": "b1561f35_2e30d3e8",
       "revId": "b175c5648b6624986fd44f04ca0f560115049078",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
