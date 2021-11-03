@@ -210,6 +210,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af4c2e03_06bf4cf0",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-03T13:28:58Z",
+      "side": 1,
+      "message": "* Usefully, if the variable isn\u0027t set it\u0027ll also be evaluated to OFF. This flow wouldn\u0027t work for options that default to ON, but I doubt we\u0027ll change the default BL2 option any time soon\n* Yes, but only for platforms that want to customise the BL2 header size, which I assume is somewhat rare",
+      "parentUuid": "c37c641f_e52168d7",
+      "revId": "5d36e038b32206792909a383dfe92055a05b1497",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73aff156_5af04859",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 1
