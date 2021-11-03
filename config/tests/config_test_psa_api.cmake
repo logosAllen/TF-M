@@ -17,3 +17,7 @@ endif()
 if (("${TEST_PSA_API}" STREQUAL "CRYPTO") AND NOT (ITS_MAX_ASSET_SIZE GREATER 1229))
     set(ITS_MAX_ASSET_SIZE                  "1229"      CACHE STRING    "The maximum asset size to be stored in the Internal Trusted Storage area")
 endif()
+
+if ("${TEST_PSA_API}" STREQUAL "IPC")
+    set(PSA_API_TEST_IPC    ON    CACHE    STRING "PSA Firmware Framework Test" FORCE)
+endif()
