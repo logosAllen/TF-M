@@ -34,6 +34,24 @@
       "parentUuid": "0185de22_507941c2",
       "revId": "61319235b08b2d112d9f25cdb75800d5824cb193",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d0bf3a_f90c7f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-03T10:01:53Z",
+      "side": 1,
+      "message": "Yes.\n\nDebug info is necessary for debugging.\n\nIt is better to allow all builds to be debugged by default than to avoid fixing a tooling issue.",
+      "parentUuid": "c8653dfd_9a9e622d",
+      "revId": "61319235b08b2d112d9f25cdb75800d5824cb193",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
