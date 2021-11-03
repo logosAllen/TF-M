@@ -11,16 +11,23 @@
   "type": "PSA-ROT",
   "priority": "LOW",
   "model": "IPC",
-  "entry_point": "tfm_nspm_thread_entry",
+  "entry_point": "ns_agent_mailbox_entry",
   "stack_size": "0x800",
-  "services": [
+  "services": [],
+  "irqs": [
     {
-      "name": "DUMMY_SERVICE",
-      "sid": "0x0000F200",
-      "connection_based": false,
-      "stateless_handle": "auto",
-      "non_secure_clients": false,
-      "version": 1,
-      "version_policy": "STRICT"
+      "source": "MAILBOX_IRQ",
+      "name": "MAILBOX",
+      "handling": "SLIH"
     }
-  ]}
+  ],
+  "dependencies": [
+    "TFM_CRYPTO",
+    "TFM_ATTESTATION_SERVICE",
+    "TFM_INTERNAL_TRUSTED_STORAGE_SERVICE",
+    "TFM_SP_PLATFORM_SYSTEM_RESET",
+    "TFM_SP_PLATFORM_IOCTL",
+    "TFM_SP_PLATFORM_NV_COUNTER",
+    "TFM_PROTECTED_STORAGE_SERVICE"
+  ]
+}

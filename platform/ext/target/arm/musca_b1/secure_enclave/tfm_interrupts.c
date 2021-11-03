@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2021, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -10,10 +11,7 @@
 #include "cmsis.h"
 #include "platform_multicore.h"
 
-__STATIC_INLINE void tfm_trigger_pendsv(void)
-{
-    SCB->ICSR = SCB_ICSR_PENDSVSET_Msk;
-}
+static struct irq_t mbox_irq_info = {0};
 
 void MHU0_MSG_0_Handler(void)
 {
@@ -25,4 +23,13 @@ void MHU0_MSG_0_Handler(void)
     if (magic == PSA_CLIENT_CALL_REQ_MAGIC) {
         tfm_trigger_pendsv();
     }
+}
+
+enum tfm_hal_status_t mailbox_irq_init(void *p_pt,
+                                      struct irq_load_info_t *p_ildi)
+{
+    mbox_irq_info.p_pt = p_pt;
+    mbox_irq_info.p_ildi = p_ildi;
+
+    return TFM_HAL_SUCCESS;
 }
