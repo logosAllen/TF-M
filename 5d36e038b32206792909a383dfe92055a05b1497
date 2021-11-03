@@ -154,6 +154,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1947aa_ec4d07ea",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2021-11-03T09:46:11Z",
+      "side": 1,
+      "message": "today, All platforms defined bl2_header_size at 0x400 if there is a bl2 and 0x0 else.\nDuring image building the header size is hard fixed at 0x400, So if a different value was used in the code, the load image failed.\n\nThe goal of this series is to align the bl2_header_size value in:\n - code\n - during image building (wrapper.py)\n\nI think is great to defined default values (which corresponds to all current platforms), and if a platform need a different value it can be overwritten in its config file.\n\nwhat do you think?",
+      "parentUuid": "c87d6570_b390ef37",
+      "revId": "5d36e038b32206792909a383dfe92055a05b1497",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73aff156_5af04859",
@@ -167,6 +185,30 @@
       "writtenOn": "2021-11-03T06:55:01Z",
       "side": 1,
       "message": "BL2_HEADER_SIZE is defined in the region_defs.h. So valued defined in region_defs.h replaces the value defined here.",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 42
+      },
+      "revId": "5d36e038b32206792909a383dfe92055a05b1497",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48602e4_e139fed7",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2021-11-03T09:46:11Z",
+      "side": 1,
+      "message": "The goal is to align code and tools on bl2 header size.\nSo, I define a cmake variable which is used:\n - in parameter of wrapper (image building)\n - to define the BL2_HEADER_SIZE used by code, then the define of region_defs.h can be removed.\n (send in next version of this series)",
+      "parentUuid": "73aff156_5af04859",
       "range": {
         "startLine": 166,
         "startChar": 8,
