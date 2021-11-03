@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb5ef9a_796ac5bf",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/include/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-03T15:10:09Z",
+      "side": 0,
+      "message": "It can be different logic from the original one.\nThe BL2_HEADER_SIZE is fixed to 0x400 no matter whether BL2 is ON or OFF.\nBut if it is removed, its value will vary when BL2 is changed.\n\nPerhaps BL2_HEADER_SIZE shall be defined in nucleo\u0027s preload.cmake.",
+      "revId": "9dbaaa332f3d8727da55d3514e59ecd9a2731986",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e12bdec_72d5b665",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/include/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-03T15:10:09Z",
+      "side": 0,
+      "message": "ditto",
+      "revId": "9dbaaa332f3d8727da55d3514e59ecd9a2731986",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
