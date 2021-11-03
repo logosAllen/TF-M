@@ -16,6 +16,24 @@
       "message": "The CI test is failing on corstone, it is the same issue as ci test report for https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11924 beeing merged.",
       "revId": "ad016f8c53bf99550c1b978d6f0549595107eef4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f648f03_b39a6b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-03T03:56:05Z",
+      "side": 1,
+      "message": "It can be fixed by adding\n\n    $\u003c$\u003cBOOL:${PLATFORM_DEFAULT_OTP_WRITEABLE}\u003e:OTP_WRITEABLE\u003e\n\nin https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/corstone1000/bl1/CMakeLists.txt#n204.",
+      "parentUuid": "c356601e_2fed13e9",
+      "revId": "ad016f8c53bf99550c1b978d6f0549595107eef4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
