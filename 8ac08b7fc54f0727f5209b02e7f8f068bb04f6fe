@@ -229,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a2a2f2_9d16e52a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-03T02:21:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30bc77e2_1ac368cb",
+      "range": {
+        "startLine": 81,
+        "startChar": 73,
+        "endLine": 81,
+        "endChar": 80
+      },
+      "revId": "8ac08b7fc54f0727f5209b02e7f8f068bb04f6fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c0f5d23_2e4d5cb8",
@@ -242,6 +266,30 @@
       "writtenOn": "2021-11-01T17:33:29Z",
       "side": 1,
       "message": "this is duplicated from above",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 80
+      },
+      "revId": "8ac08b7fc54f0727f5209b02e7f8f068bb04f6fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24cc015_29f66f4b",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-03T02:21:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c0f5d23_2e4d5cb8",
       "range": {
         "startLine": 322,
         "startChar": 0,
