@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87294149_8de7203c",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-03T11:16:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b670666b_a65c186b",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "01c199ae3471959e408ac6d2dd5a08318ded065d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f809959f_41383d37",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-03T10:33:34Z",
       "side": 1,
       "message": "I\u0027d split this into two instead of using the OR, since it gives a better indication to the user of which option is incorrect",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "01c199ae3471959e408ac6d2dd5a08318ded065d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e21a5d3_808b2e6e",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-03T11:16:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f809959f_41383d37",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66fb9df6_2fe620de",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-03T11:16:31Z",
+      "side": 1,
+      "message": "ok for rename",
+      "parentUuid": "62618eab_26972612",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 33
+      },
+      "revId": "01c199ae3471959e408ac6d2dd5a08318ded065d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9527ad7_03ec8616",
         "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.h",
         "patchSetId": 13
@@ -100,6 +172,30 @@
       "writtenOn": "2021-11-03T10:33:34Z",
       "side": 1,
       "message": "What\u0027s the reasoning behind this change? Is this needed to be exposed somewhere else in the code?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "01c199ae3471959e408ac6d2dd5a08318ded065d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc846902_8ba0d419",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-03T11:16:31Z",
+      "side": 1,
+      "message": "Yes, when OTP_WRITEABLE is not active, with this value beeing exproted, it is possible to build during compilation  a structure containing the information beeing provisionned. For instance the information are provisionned with the bl2 code download. And can be read only",
+      "parentUuid": "a9527ad7_03ec8616",
       "range": {
         "startLine": 18,
         "startChar": 0,
