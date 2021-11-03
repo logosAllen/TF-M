@@ -5,7 +5,7 @@
 #
 #-------------------------------------------------------------------------------
 
-if (NOT TFM_PSA_API OR TFM_MULTI_CORE_TOPOLOGY)
+if (NOT TFM_PSA_API)
     return()
 endif()
 

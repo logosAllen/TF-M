@@ -8,6 +8,8 @@
 #include <stdint.h>
 
 #include "cmsis.h"
+#include "cy_ipc_drv.h"
+#include "spe_ipc_config.h"
 #include "spm_ipc.h"
 #include "tfm_hal_interrupt.h"
 #include "tfm_peripherals_def.h"
@@ -32,6 +34,41 @@ enum tfm_hal_status_t tfm_timer0_irq_init(void *p_pt,
     return TFM_HAL_SUCCESS;
 }
 
+static struct irq_t mbox_irq_info = {0};
+
+static void mailbox_clear_intr(void)
+{
+    uint32_t status;
+
+    status = Cy_IPC_Drv_GetInterruptStatusMasked(
+                            Cy_IPC_Drv_GetIntrBaseAddr(IPC_RX_INTR_STRUCT));
+    status >>= CY_IPC_NOTIFY_SHIFT;
+    if ((status & IPC_RX_INT_MASK) == 0) {
+        return;
+    }
+
+    Cy_IPC_Drv_ClearInterrupt(Cy_IPC_Drv_GetIntrBaseAddr(IPC_RX_INTR_STRUCT),
+                              0, IPC_RX_INT_MASK);
+}
+
+void NvicMux7_IRQHandler(void)
+{
+    mailbox_clear_intr();
+
+    spm_handle_interrupt(mbox_irq_info.p_pt, mbox_irq_info.p_ildi);
+}
+
+enum tfm_hal_status_t nvicmux7_irqn_init(void *p_pt,
+                                         struct irq_load_info_t *p_ildi)
+{
+    mbox_irq_info.p_pt = p_pt;
+    mbox_irq_info.p_ildi = p_ildi;
+
+    NVIC_SetPriority(NvicMux7_IRQn, DEFAULT_IRQ_PRIORITY);
+    NVIC_DisableIRQ(NvicMux7_IRQn);
+
+    return TFM_HAL_SUCCESS;
+}
 #ifdef PSA_API_TEST_IPC
 
 static struct irq_t ff_test_uart_irq;
