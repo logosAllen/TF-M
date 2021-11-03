@@ -16,6 +16,29 @@
       "message": "Please do check that the comments make sense, especially for the functions you have worked on :) It\u0027s not mandatory to describe each parameter for the public (internal) functions as they are not supposed to be used by the external callers anyway.",
       "revId": "5213510aaa370a5faa281b393b3e9627bdf9125f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cc46ec_ebfb276d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_rsa_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-03T21:30:23Z",
+      "side": 1,
+      "message": "@Georgios, I was wondering if a more appropriate name for this parameter would be psa_priv_key_buffer, if I understood correctly what this utility function is doing...",
+      "range": {
+        "startLine": 83,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 72
+      },
+      "revId": "5213510aaa370a5faa281b393b3e9627bdf9125f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
