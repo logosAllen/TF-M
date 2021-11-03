@@ -16,6 +16,98 @@
       "message": "Wait for other comments",
       "revId": "01c199ae3471959e408ac6d2dd5a08318ded065d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b670666b_a65c186b",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-03T10:33:34Z",
+      "side": 1,
+      "message": "I\u0027d reorder these - it\u0027s slightly more readable if you have the primary option first, since that gives an idea of what\u0027s the option and what\u0027s the missing dependency",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "01c199ae3471959e408ac6d2dd5a08318ded065d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f809959f_41383d37",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-03T10:33:34Z",
+      "side": 1,
+      "message": "I\u0027d split this into two instead of using the OR, since it gives a better indication to the user of which option is incorrect",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "01c199ae3471959e408ac6d2dd5a08318ded065d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62618eab_26972612",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-03T10:33:34Z",
+      "side": 1,
+      "message": "Please rename this function, since it\u0027s hard to tell the relationship between it and init_otp_nv_counters_flash. It\u0027s an internal function so doesn\u0027t need a prefix, so maybe \"create_or_restore_layout()\"",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 33
+      },
+      "revId": "01c199ae3471959e408ac6d2dd5a08318ded065d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9527ad7_03ec8616",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-03T10:33:34Z",
+      "side": 1,
+      "message": "What\u0027s the reasoning behind this change? Is this needed to be exposed somewhere else in the code?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "01c199ae3471959e408ac6d2dd5a08318ded065d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
