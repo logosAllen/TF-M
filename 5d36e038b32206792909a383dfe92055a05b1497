@@ -192,6 +192,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c37c641f_e52168d7",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2021-11-03T13:10:50Z",
+      "side": 1,
+      "message": "sounds good to me, just some questions to be sure to go in the right way:\n- like the mcuboot config has loaded before config_default.cmake, the BL2 value depend of platform or command line, and the default value of BL2 is off (config_default.cmake)?\n- we must add \"set(BL2 ON or OFF choice in each platform ?",
+      "parentUuid": "3ce93a8e_1e8bb882",
+      "revId": "5d36e038b32206792909a383dfe92055a05b1497",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73aff156_5af04859",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 1
