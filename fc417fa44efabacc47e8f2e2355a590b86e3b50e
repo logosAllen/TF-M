@@ -71,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a47da26_dc4c5cd5",
+        "filename": "platform/ext/platform_introduction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-11-03T12:39:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "702c1807_b9559100",
+      "revId": "fc417fa44efabacc47e8f2e2355a590b86e3b50e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9cc635d_623edf6f",
@@ -94,6 +112,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f029b4d5_3267e02a",
+        "filename": "platform/ext/target/arm/mps3/corstone_polaris/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-11-03T12:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9cc635d_623edf6f",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "fc417fa44efabacc47e8f2e2355a590b86e3b50e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3a03fe4_1f0f32b5",
@@ -107,6 +149,24 @@
       "writtenOn": "2021-11-03T08:50:53Z",
       "side": 1,
       "message": "This file can be removed if it is empty.\nPlatform specific config file is optional.\n\n    if (EXISTS ${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config.cmake)\n        include(platform/ext/target/${TFM_PLATFORM}/config.cmake)\n    endif()",
+      "revId": "fc417fa44efabacc47e8f2e2355a590b86e3b50e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96df3140_a83ea89b",
+        "filename": "platform/ext/target/arm/mps3/corstone_polaris/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2021-11-03T12:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a03fe4_1f0f32b5",
       "revId": "fc417fa44efabacc47e8f2e2355a590b86e3b50e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
