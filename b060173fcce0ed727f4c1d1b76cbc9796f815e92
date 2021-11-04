@@ -85,6 +85,29 @@
       "message": "The commit message above only describes why this issue occurs. It doesn\u0027t explain how it is fixed in this patch.\nProbably you can add:\n\n    Put NV counter operation buffers in heap instead of in stack.",
       "revId": "b060173fcce0ed727f4c1d1b76cbc9796f815e92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2375db96_9f15a3f8",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-04T06:31:06Z",
+      "side": 1,
+      "message": "It can be clean up after all the operations complete in line 369",
+      "range": {
+        "startLine": 367,
+        "startChar": 16,
+        "endLine": 367,
+        "endChar": 48
+      },
+      "revId": "b060173fcce0ed727f4c1d1b76cbc9796f815e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
