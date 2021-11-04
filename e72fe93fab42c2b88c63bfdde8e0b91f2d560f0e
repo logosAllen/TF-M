@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2571983_a3c9053f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_aead.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-04T14:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ba4d86_aafd4a28",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edf366b6_403d5ba6",
@@ -69,6 +87,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d303de4_fcf9daa3",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_aead.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-04T14:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edf366b6_403d5ba6",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a93d35fd_1bdb570b",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-11-04T11:10:14Z",
       "side": 1,
       "message": "That\u0027s a pretty high-level description. Can you mention that it sets the encryption key:   \n\n\u003e \\brief Set the key for a multipart symmetric encryption operation.",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762decc2_aa70d2ff",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-04T14:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93d35fd_1bdb570b",
       "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b72398d1_ab3a764b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-04T14:51:59Z",
+      "side": 1,
+      "message": "While it\u0027s true that for PSA APIs an operation / multipart context must be initialised using one of the methods prescribed by the spec, this is not strictly true for driver dependent contexts, as far as I understand from the driver spec. In fact, we don\u0027t have any specific check in the driver code that rejects non-initialised operation objects (we don\u0027t really have a definition of how an initialised operation context should look like). I am inclined of not putting such constraint in the doc, unless you can point me to some part of the documentation which prescribe this for the driver code - but in that case, we probably will have to put some checks in the driver as well - that could be done later I guess).",
+      "parentUuid": "a5af03fe_f6687e44",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2590da3a_2cbea076",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_cipher.h",
         "patchSetId": 2
@@ -116,6 +188,24 @@
       "writtenOn": "2021-11-04T11:10:14Z",
       "side": 1,
       "message": "Can you mention that PSA_ALG_IS_CIPHER(alg) must be true?",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30811aca_1bb58b95",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-04T14:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2590da3a_2cbea076",
       "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -133,6 +223,24 @@
       "writtenOn": "2021-11-04T11:10:14Z",
       "side": 1,
       "message": "I know it\u0027s cumbersome but it could be useful to list all the possible return values:\n\n\u003e \\retval #PSA_SUCCESS\n\u003e \\retval #PSA_ERROR_NOT_SUPPORTED\n\u003e \\retval #PSA_ERROR_INVALID_ARGUMENT\n\u003e \\retval #PSA_ERROR_CORRUPTION_DETECTED",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "869e3d32_8a9c90ad",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-04T14:51:59Z",
+      "side": 1,
+      "message": "I agree. I simply did not do that as I wasn\u0027t sure about all of them. I will add them here, but I wouldn\u0027t want to prescribe it for all the descriptions, simply because many of them will have too many and it looks a bit redundant to explicitly list them.",
+      "parentUuid": "ba2dc6e0_1e165faf",
       "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
