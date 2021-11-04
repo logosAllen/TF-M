@@ -5,6 +5,13 @@
  *
  */
 
+/** \file cc3xx_internal_rsa_util.c
+ *
+ * This file contains the implementation of the internal utility functions used
+ * to manipulate RSA types and key formats
+ *
+ */
+
 #include "cc3xx_internal_rsa_util.h"
 #include "cc3xx_internal_asn1_util.h"
 
@@ -25,6 +32,13 @@
 #define mbedtls_free free
 #endif
 
+/** \defgroup internal_rsa_util Internal RSA utility functions
+ *
+ *  Internal functions required to provide utilities for handling RSA type
+ *  conversions
+ *
+ *  @{
+ */
 psa_status_t cc3xx_rsa_cc_error_to_psa_error(CCError_t cc_error)
 {
 #ifndef CC3XX_CONFIG_ENABLE_CC_TO_PSA_TYPE_CONVERSION
@@ -704,3 +718,4 @@ end:
 
     return cc3xx_rsa_cc_error_to_psa_error(cc_err);
 }
+/** @} */ // end of internal_rsa_util
