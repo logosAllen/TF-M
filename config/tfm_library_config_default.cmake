@@ -9,3 +9,5 @@
 
 set(TFM_PSA_API                 OFF          CACHE BOOL      "Use PSA API instead of secure library model")
 set(TFM_PARTITION_AUDIT_LOG     ON           CACHE BOOL      "Enable Audit Log partition")
+
+set(TFM_ENABLE_MM_IOVEC     "0")
