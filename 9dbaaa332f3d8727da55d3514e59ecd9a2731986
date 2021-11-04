@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0b3d3fe_129b416e",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/include/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-04T03:43:25Z",
+      "side": 0,
+      "message": "Hi Ludovic, I guess you are more familiar with those STM boards according to your email account.\nAs I commented, is it intended to adjust the logic here? Or are you going to  define B2_HEADER_SIZE in those platforms\u0027 preload later?",
+      "parentUuid": "ab2103b7_25bb6568",
+      "revId": "9dbaaa332f3d8727da55d3514e59ecd9a2731986",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e12bdec_72d5b665",
         "filename": "platform/ext/target/stm/stm32l562e_dk/include/region_defs.h",
         "patchSetId": 1
