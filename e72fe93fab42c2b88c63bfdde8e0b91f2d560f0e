@@ -16,6 +16,125 @@
       "message": "LGTM 😊",
       "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4979c5cf_790f46e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-04T11:10:14Z",
+      "side": 1,
+      "message": "Thanks for the patch Antonio :-)\n\nI wonder should the documentation for the entry points be more specific and detailed? \n\nI added some inline comments under the `cc3xx_cipher_encrypt_setup` doxy.   ",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ba4d86_aafd4a28",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_aead.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-04T11:10:14Z",
+      "side": 1,
+      "message": "Can you align the parameter descriptions?",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf366b6_403d5ba6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_aead.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-04T11:10:14Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93d35fd_1bdb570b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-04T11:10:14Z",
+      "side": 1,
+      "message": "That\u0027s a pretty high-level description. Can you mention that it sets the encryption key:   \n\n\u003e \\brief Set the key for a multipart symmetric encryption operation.",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5af03fe_f6687e44",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-04T11:10:14Z",
+      "side": 1,
+      "message": "Can you mention that it must be initialized as per the PSA docs?",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2590da3a_2cbea076",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-04T11:10:14Z",
+      "side": 1,
+      "message": "Can you mention that PSA_ALG_IS_CIPHER(alg) must be true?",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2dc6e0_1e165faf",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-04T11:10:14Z",
+      "side": 1,
+      "message": "I know it\u0027s cumbersome but it could be useful to list all the possible return values:\n\n\u003e \\retval #PSA_SUCCESS\n\u003e \\retval #PSA_ERROR_NOT_SUPPORTED\n\u003e \\retval #PSA_ERROR_INVALID_ARGUMENT\n\u003e \\retval #PSA_ERROR_CORRUPTION_DETECTED",
+      "revId": "e72fe93fab42c2b88c63bfdde8e0b91f2d560f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
