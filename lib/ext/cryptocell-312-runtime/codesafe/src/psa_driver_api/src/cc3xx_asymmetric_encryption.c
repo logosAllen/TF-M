@@ -58,16 +58,17 @@ static psa_status_t cc3xx_internal_rsa_encrypt(
     }
 
     if (PSA_KEY_TYPE_IS_KEY_PAIR(key_type)) {
-        error = cc3xx_rsa_psa_priv_to_cc_pub(key_buffer,
+        status = cc3xx_rsa_psa_priv_to_cc_pub(key_buffer,
                                              key_buffer_size,
                                              pUserPubKey);
     } else {
-        error = cc3xx_rsa_psa_pub_to_cc_pub(key_buffer,
+        status = cc3xx_rsa_psa_pub_to_cc_pub(key_buffer,
                                             key_buffer_size,
                                             pUserPubKey);
     }
 
-    if (error != CC_OK) {
+    if (status != PSA_SUCCESS) {
+        error = CC_FAIL;
         goto cleanup;
     }
 
@@ -144,9 +145,10 @@ static psa_status_t cc3xx_internal_rsa_decrypt(
         goto cleanup;
     }
 
-    error = cc3xx_rsa_psa_priv_to_cc_priv(key_buffer, key_buffer_size,
+    status = cc3xx_rsa_psa_priv_to_cc_priv(key_buffer, key_buffer_size,
                                           pUserPrivKey);
-    if (error != CC_OK) {
+    if (status != PSA_SUCCESS) {
+        error = CC_FAIL;
         goto cleanup;
     }
 
