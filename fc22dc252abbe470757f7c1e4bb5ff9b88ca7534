@@ -194,6 +194,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbe096b9_1a755ccf",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-11-04T14:14:28Z",
+      "side": 1,
+      "message": "When implementing your proposal a a co-worker showed me a mechanism which solves the issue without having to modify the CMake code at all. I updated this PR with a comment for other users that will end up in the same situation like me.\n\nSorry for the time wasted in this review just for it to boil down to a comment update, but hopefully it will give some value.",
+      "parentUuid": "76c3bf49_7cf64a85",
+      "range": {
+        "startLine": 190,
+        "startChar": 114,
+        "endLine": 190,
+        "endChar": 124
+      },
+      "revId": "fc22dc252abbe470757f7c1e4bb5ff9b88ca7534",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2cc2417_f4440242",
         "filename": "config/config_default.cmake",
         "patchSetId": 3
