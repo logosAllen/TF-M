@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b16f46f_93f9b230",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/include/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2021-11-04T10:03:49Z",
+      "side": 0,
+      "message": "if the board needs a specific value of bl2_header_size like it\u0027s a software problematic, I was thinking of adding this property to config.cmake of the board\u0027s repository. I thought the preload.cmake was compiler and hardware oriented, right?",
+      "parentUuid": "d0b3d3fe_129b416e",
+      "revId": "9dbaaa332f3d8727da55d3514e59ecd9a2731986",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e12bdec_72d5b665",
         "filename": "platform/ext/target/stm/stm32l562e_dk/include/region_defs.h",
         "patchSetId": 1
