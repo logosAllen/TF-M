@@ -16,6 +16,29 @@
       "message": "@Kevin please help check HAL APIs as you making changes to HAL.",
       "revId": "98c8d32eab4664ef6701b656ee7b4d94911b7d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000c0504_8596a71a",
+        "filename": "platform/ext/target/arm/mps3/corstone_polaris/native_drivers/ppc_polaris_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-11-04T06:39:43Z",
+      "side": 1,
+      "message": "just wonder if the name is correct?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "98c8d32eab4664ef6701b656ee7b4d94911b7d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
