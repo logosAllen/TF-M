@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fcc9e5_c5be8fb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-04T08:15:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a02bd33_06233514",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "b060173fcce0ed727f4c1d1b76cbc9796f815e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7acc9174_96f3224b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-04T06:28:35Z",
       "side": 1,
       "message": "shall",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "b060173fcce0ed727f4c1d1b76cbc9796f815e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f5b415_db3fe35f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-04T08:15:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7acc9174_96f3224b",
       "range": {
         "startLine": 9,
         "startChar": 59,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b479cb71_6e10431c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-04T08:15:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef6bd302_4cc2dc22",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "b060173fcce0ed727f4c1d1b76cbc9796f815e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba934216_165776e5",
@@ -87,6 +159,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90542e87_79f37c49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-04T08:15:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba934216_165776e5",
+      "revId": "b060173fcce0ed727f4c1d1b76cbc9796f815e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2375db96_9f15a3f8",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-11-04T06:31:06Z",
       "side": 1,
       "message": "It can be clean up after all the operations complete in line 369",
+      "range": {
+        "startLine": 367,
+        "startChar": 16,
+        "endLine": 367,
+        "endChar": 48
+      },
+      "revId": "b060173fcce0ed727f4c1d1b76cbc9796f815e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce30efad_2e56e24b",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-04T08:15:44Z",
+      "side": 1,
+      "message": "It reminds me that this memset is not needed at all. \u0027block\u0027 will be written before it is used again.",
+      "parentUuid": "2375db96_9f15a3f8",
       "range": {
         "startLine": 367,
         "startChar": 16,
