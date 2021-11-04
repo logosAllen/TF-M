@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04f19272_89144772",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-04T06:08:23Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it is necessary to expose those details.\nTesting with LAVA is a part of release test performed by TF-M team. So far it is unnecessary to describe the details of TF-M release test.\n\nBesides, as LAVA covers a subset of platforms and configurations, shall vendors duplicate the same tests in their own tests or can they skip them?\nIf vendors skip those LAVA tests in their own tests, who will take responsible for the LAVA test results? TF-M who triggers LAVA or platform vendors?\n\nI\u0027d suggest to just mention that vendors shall verify their own platforms. It is platform specific plan to use OpenCI LAVA and perform special tests.",
+      "parentUuid": "c7997aeb_ed5603ef",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "4c35a29dc73b3e5c242d977014051357092d5bf0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27c624ce_bd5322d6",
         "filename": "docs/releases/release_process.rst",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I am with you and that\u0027s exactly the intention of cherry-pick:\na critical (security) issue is fixed in the master branch but only the fix changes are cherry-picked to a release branch for a hotfix of the last release.",
       "parentUuid": "27c624ce_bd5322d6",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "4c35a29dc73b3e5c242d977014051357092d5bf0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d814a0_d0aadfb6",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-04T06:08:23Z",
+      "side": 1,
+      "message": "I might have a different opinion. Imoo, the critical issue shall be fixed at first in release branch and then ported back to master.\n\nUsually, the critical issue fix is originally targeted to release branch, because it is more urgent to mitigate the critical issue in the latest release.\n\nBesides, it is more convenient to apply the fix to release branch as the process is more simple.\n\nFurthermore, it is much easier and quicker to test the critical fix on release branch. On master branch, it also includes other irrelevant issues and may take more time.",
+      "parentUuid": "5441d7ee_6ef460fe",
       "range": {
         "startLine": 43,
         "startChar": 8,
