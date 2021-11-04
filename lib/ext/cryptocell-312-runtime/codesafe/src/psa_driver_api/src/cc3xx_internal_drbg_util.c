@@ -12,6 +12,14 @@
 
 #define CC3XX_CTR_DRBG_INITIALIZED 0x5A44A5A8
 
+/** \defgroup internal_drbg_util Internal DRBG objects
+ *
+ *  This module implements the internal functions and global objects
+ *  required to provide DRBG functionalities. This module has a
+ *  direct dependency on mbedTLS CTR/DRBG/entropy objects
+ *
+ *  @{
+ */
 mbedtls_ctr_drbg_context global_ctr_drbg_ctx;
 mbedtls_hmac_drbg_context global_hmac_drbg_ctx;
 mbedtls_entropy_context global_entropy_ctx;
@@ -121,3 +129,4 @@ psa_status_t cc3xx_hmac_drbg_get_ctx(CCRndContext_t *rnd_ctx,
 
     return PSA_SUCCESS;
 }
+/** @} */ // end of internal_drbg_util

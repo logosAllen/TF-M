@@ -11,6 +11,13 @@
 #include "cc_pal_mem.h"
 #include "cc_pal_abort.h"
 
+/** \defgroup internal_chacha20 Internal Chacha20 functions
+ *
+ *  This module implements the internal functions used by the driver to
+ *  perform Chacha20 cipher encryption and decryption
+ *
+ *  @{
+ */
 void cc3xx_chacha20_init(ChachaContext_t *ctx)
 {
     if (NULL == ctx) {
@@ -110,3 +117,4 @@ psa_status_t cc3xx_chacha20_update(
 
     return PSA_SUCCESS;
 }
+/** @} */ // end of internal_chacha20

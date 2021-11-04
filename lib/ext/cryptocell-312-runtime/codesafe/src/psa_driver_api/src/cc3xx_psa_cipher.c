@@ -119,6 +119,14 @@ static psa_status_t cipher_setup(
     return ret;
 }
 
+/** \defgroup psa_cipher cc3xx PSA driver entry points for AEAD
+ *
+ *  This module implements the entry points for symmetric cipher encryption
+ *  and decryption as described by the PSA Cryptoprocessor Unified Driver
+ *  interface
+ *
+ *  @{
+ */
 psa_status_t cc3xx_cipher_encrypt_setup(
         cc3xx_cipher_operation_t *operation,
         const psa_key_attributes_t *attributes,
@@ -614,3 +622,4 @@ psa_status_t cc3xx_cipher_decrypt(
 
     return ret;
 }
+/** @} */ // end of psa_cipher

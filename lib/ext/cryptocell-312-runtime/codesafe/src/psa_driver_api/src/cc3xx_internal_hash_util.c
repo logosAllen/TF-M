@@ -10,6 +10,13 @@
 #include "cc_rsa_types.h"
 #include "cc_pal_log.h"
 
+/** \defgroup internal_hash_util Internal ECC utility functions
+ *
+ *  This module implements the internal functions required to provide
+ *  utilities for handling hash type conversions
+ *
+ *  @{
+ */
 psa_status_t cc3xx_psa_hash_mode_to_cc_hash_mode(psa_algorithm_t alg,
                                                  bool performHashing,
                                                  void *hash_mode)
@@ -113,3 +120,4 @@ psa_status_t cc3xx_psa_hash_mode_to_cc_hash_mode(psa_algorithm_t alg,
 
     return PSA_SUCCESS;
 }
+/** @} */ // end of internal_hash_util

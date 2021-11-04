@@ -11,6 +11,14 @@
 #include <cc_pal_log.h>
 #include <cc_pal_mem.h>
 
+/** \defgroup internal_ecdh_util Internal ECDH functions
+ *
+ *  This module implements the internal functions required to
+ *  implement the Diffie-Hellman protocol based on Elliptic
+ *  Curves, i.e. ECDH
+ *
+ *  @{
+ */
 psa_status_t cc3xx_ecdh_calc_secret_wrst(
         cc3xx_ecdh_context_t *ctx,
         uint8_t *secret, size_t *secret_size)
@@ -77,3 +85,4 @@ exit:
     CC_PalMemSetZero(&EcMontTempBuff, sizeof(CCEcMontTempBuff_t));
     return ret;
 }
+/** @} */ // end of internal_ecdh_util
