@@ -309,6 +309,40 @@
       },
       "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6230e1e1_dd464809",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T05:31:58Z",
+      "side": 1,
+      "message": "You need to add unmap any iovecs that are not explicitly unmapped by RoT services.\nAnd for outvects, report that zero bytes data has been written.\n\nPlease check the API \"Description\" for more details.",
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60345200_5db41b40",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T05:31:58Z",
+      "side": 1,
+      "message": "You need to \"update the caller\u0027s psa_outvec structure with the number of bytes written to the output vector\".\ni.e. update msg-\u003eoutvec[outvec_idx].len with input param \"len\".\nPlease also add test cases to make sure that the service requestor gets the right length.",
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
