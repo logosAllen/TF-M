@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cbb1fd_61a37816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-04T09:51:57Z",
+      "side": 1,
+      "message": "This makes these functions _much_ more prone to bugs, since now calling one while the other is using the block will overwrite the data in it (which is the reason I chose not to implement it this way in the first place).",
+      "revId": "a73a964b92eb3abcba2f0004c30ce9a9e3f70e7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
