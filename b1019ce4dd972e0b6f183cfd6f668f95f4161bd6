@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f9aec0_1166d565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "Generally looks good to still.\nStill sonme nitpickings.",
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6fb366_ad48fdef",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "The MM-IOVEC status",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0cdb864_207490b6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "total number",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d97364b_5cb6def4",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "32 bits in total.",
+      "range": {
+        "startLine": 62,
+        "startChar": 32,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4a1e65_78dc88b4",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "These can be removed as the table below has the same descriptions.",
+      "range": {
+        "startLine": 62,
+        "startChar": 34,
+        "endLine": 63,
+        "endChar": 75
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c1700e_fe2f13b0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "of the MM-IOVEC status",
+      "range": {
+        "startLine": 65,
+        "startChar": 23,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfd60e9_4cef6159",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "missing psa_write.",
+      "range": {
+        "startLine": 76,
+        "startChar": 52,
+        "endLine": 76,
+        "endChar": 77
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520344e5_608bde95",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "Add () around it.",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23386a83_7309dc4e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "Add () around it.",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce48e69_d6df529c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "Better to surround it with ().",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 95,
+        "endChar": 54
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540e5766_ca3444e9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "Please add some indentions.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c39c34d7_525b4ceb",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "Just \"MM-IOVEC status\"",
+      "range": {
+        "startLine": 134,
+        "startChar": 41,
+        "endLine": 134,
+        "endChar": 72
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd24b81_ca410eba",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-04T02:58:32Z",
+      "side": 1,
+      "message": "To align with psa_read, move this block after the in_size check below.",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 6
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
