@@ -127,6 +127,53 @@
       },
       "revId": "bd7747b98aafcb3d349b7acbacdafe6c4b7adc0f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c3e863_39090207",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-04T06:31:29Z",
+      "side": 1,
+      "message": "In this case, you can move this line into secure_fw\\spm\\cmsis_psa\\spm_ipc.c, around line 698.\n\ndefine a inline assembly saying:\n\n#ifdef CONFIG_TFM_LAZY_xxx (you don\u0027t need to 100% take my naming here)\n#define ARCH_FLUSH_FP_CONTEXT()  __asm volatile(\"movs  s0, s0 \\n\":::\"memory\");\n#else\n#define ARCH_FLUSH_FP_CONTEXT()\n#endif\n\nThen you just put a line there:\nif (boundaries !\u003d ....)\n{\n    tfm_hal_update_boundaires(...);\n    ARCH_FLUSH_FP_CONTEXT();\n}",
+      "parentUuid": "d82663b0_2037b591",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 78
+      },
+      "revId": "bd7747b98aafcb3d349b7acbacdafe6c4b7adc0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6529afe_c790a1a8",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-04T06:31:29Z",
+      "side": 1,
+      "message": "Have I put comments somewhere saying that this function needs to be verfied?",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 28
+      },
+      "revId": "bd7747b98aafcb3d349b7acbacdafe6c4b7adc0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
