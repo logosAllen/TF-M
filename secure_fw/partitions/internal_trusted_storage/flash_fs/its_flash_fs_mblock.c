@@ -757,17 +757,6 @@ static psa_status_t its_mblock_write_scratch_meta_header(
         /* Increment again to avoid using the erase val as the swap count */
         fs_ctx->meta_block_header.active_swap_count++;
     }
-#ifdef ITS_VALIDATE_METADATA_FROM_FLASH
-    /* Calculate metadata XOR value. */
-    err = its_mblock_calculate_metadata_xor(fs_ctx,
-                                       fs_ctx->scratch_metablock,
-                                       &fs_ctx->meta_block_header.metadata_xor);
-    if (err != PSA_SUCCESS) {
-        return err;
-    }
-#else
-    fs_ctx->meta_block_header.metadata_xor = 0;
-#endif
 
     /* Write the metadata block header */
     return fs_ctx->ops->write(fs_ctx->cfg, fs_ctx->scratch_metablock,
@@ -1080,6 +1069,18 @@ psa_status_t its_flash_fs_mblock_meta_update_finalize(
 {
     psa_status_t err;
 
+#ifdef ITS_VALIDATE_METADATA_FROM_FLASH
+    /* Calculate metadata XOR value. */
+    err = its_mblock_calculate_metadata_xor(fs_ctx,
+                                       fs_ctx->scratch_metablock,
+                                       &fs_ctx->meta_block_header.metadata_xor);
+    if (err != PSA_SUCCESS) {
+        return err;
+    }
+#else
+    fs_ctx->meta_block_header.metadata_xor = 0;
+#endif
+
     /* Write the metadata block header to flash */
     err = its_mblock_write_scratch_meta_header(fs_ctx);
     if (err != PSA_SUCCESS) {
@@ -1222,6 +1223,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
     uint32_t i;
     uint32_t metablock_to_erase_first = ITS_METADATA_BLOCK0;
     struct its_file_meta_t file_metadata;
+    uint8_t xor_value_temp = 0;
 
     /* Erase both metadata blocks. If at least one metadata block is valid,
      * ensure that the active metadata block is erased last to prevent rollback
@@ -1265,6 +1267,17 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
         return err;
     }
 
+#ifdef ITS_VALIDATE_METADATA_FROM_FLASH
+    /* The metadata has not been programmed into flash until ops->flush is
+     * called for NAND flash. So is it not right to calculate XOR via reading
+     * metadata from flash. Instead, use the local metadata context.
+     * Update the XOR value of the block metadata of ITS_LOGICAL_DBLOCK0.
+     */
+    for (i = 0; i < ITS_BLOCK_METADATA_SIZE; i++) {
+        xor_value_temp ^= ((uint8_t *)&block_meta)[i];
+    }
+#endif
+
     /* Fill the block metadata for the dedicated datablocks, which have logical
      * ids beginning from 1 and physical ids initially beginning from
      * ITS_INIT_DBLOCK_START. For these datablocks, the space available for
@@ -1293,6 +1306,12 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
         if (err != PSA_SUCCESS) {
             return PSA_ERROR_GENERIC_ERROR;
         }
+    #ifdef ITS_VALIDATE_METADATA_FROM_FLASH
+        /* Update the XOR value of the block metadata. */
+        for (i = 0; i < ITS_BLOCK_METADATA_SIZE; i++) {
+            xor_value_temp ^= ((uint8_t *)&block_meta)[i];
+        }
+    #endif
     }
 
     /* Initialize file metadata table */
@@ -1308,6 +1327,11 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
         }
     }
 
+    /*
+     * No need to calculate XOR based on file metadata.
+     * xor_value_temp ^ 0 = xor_value_temp.
+     */
+    fs_ctx->meta_block_header.metadata_xor = xor_value_temp;
     err = its_mblock_write_scratch_meta_header(fs_ctx);
     if (err != PSA_SUCCESS) {
         return PSA_ERROR_GENERIC_ERROR;
