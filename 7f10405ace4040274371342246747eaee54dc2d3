@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d76458_6c36ed5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-04T09:03:27Z",
+      "side": 1,
+      "message": "Hey Abbas, here are my first comments for this PS.",
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9c6bc1_660e900e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-04T09:03:27Z",
+      "side": 1,
+      "message": "nit: Use sizeof here.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 7
+      },
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fee5c70_6b7e9f2a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-04T09:03:27Z",
+      "side": 1,
+      "message": "I think that key key_length can be used to verify that the expected key size is the actual buffer size. (Or maybe it is at least the actual buffer size?)",
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97e25ae_c344823f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-04T09:03:27Z",
+      "side": 1,
+      "message": "Is it intentional that the plaintext parameters are unused here?",
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f43bf235_f11b87a6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-04T09:03:27Z",
+      "side": 1,
+      "message": "It\u0027s better to use PSA_BYTES_TO_BITS for the conversion of the key buffer size I think. Just so that it\u0027s more clear why we do this.",
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dadbeb7_a8e4426d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-04T09:03:27Z",
+      "side": 1,
+      "message": "nit: you can use CC_PalMemSetZero here (and below)",
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
