@@ -24,6 +24,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5b40c4_aa4f719d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2021-11-04T10:26:34Z",
+      "side": 1,
+      "message": "A comment on the internal/external flash requirements for PS",
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b67d5da1_d3294e6d",
@@ -179,6 +196,30 @@
       "side": 1,
       "message": "I think we\u0027d better check it with @Andrew.",
       "parentUuid": "08424692_745bbd38",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7827e624_297e835d",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2021-11-04T10:26:34Z",
+      "side": 1,
+      "message": "The PSA storage specification is agnostic regarding the type and location of flash technology that is used to provide the PS API. Whereas ITS needs to be internal to provide tamper-resistance, PS can be either internal or external. If PS uses internal flash it might have better security properties than strictly necessary, but that is not a security issue.\n\nSome background context for the ITS and PS definitions in the PSA specification...\n\nThe separation of ITS and PS is to handle the combined challenges of the following use cases:\n\n* PRoT services that require secure/trusted storage (such as the Crypto key store), but can accept the limited capacity that might be available of hardware-isolated, internal flash.\n\n* Some services require tamper resistance, not just tamper detection, for their data - for example the stored keys or the integrity roots for tamper-evident storage on external flash.\n\n* ARoT services and NSPE applications can require large amounts of secure storage, but typically can sacrifice tamper-resistance in order to have larger capacity.\n\nThus ITS is defined to provide storage for PRoT services, and also ARoT assets that require the higher level of protection. PS is aiming to support \u0027everything else\u0027.\n\nFor devices without additional flash memories, it is acceptable for the PS API to be a very thin layer over ITS (even thinner than the TF-M implementation), and provided by the same PRoT partition/service. The TF-M design is an attempt to solve a couple of design concerns:\n\n* In a device with a single flash device, the flash interface has to be owned by a single partition. TF-M ITS provides that management, both for its own storage API, and on behalf of the PS service partition. In the latter case, ITS detects the PS partition client when handling a request and channels those requests to a separate flash region. (It would be nice if the documentation was clearer about this design approach).\n\n* Even in systems where the PS storage is in a different flash device, TF-M uses the same design where PS objects are stored via the ITS API. This allows the PS service to reuse the flash filesystem layout design and code from ITS, without duplication.\n\nIf TF-M PS had its own filesystem, that was designed/optimised for the cryptographic protection that PS uses, and the larger flash capacities that may be available - this could make TF-M\u0027s PS more efficient and scalable. However, that would come at the expense of a larger code footprint, and an inability to handle the \u0027I only have a single internal flash memory\u0027 scenario.\n\n[The current design does not prevent TF-M providing an alternate PS implementation (in future) that does exactly that, and retain the current design for the single-flash systems that need PS to use ITS for device I/O.]",
+      "parentUuid": "8bf97808_de3bc562",
       "range": {
         "startLine": 18,
         "startChar": 0,
