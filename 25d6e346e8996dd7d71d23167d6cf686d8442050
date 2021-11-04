@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71819b8_53617363",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-04T02:16:11Z",
+      "side": 1,
+      "message": "Yes, those descriptions refered from FF-M spec.",
+      "parentUuid": "2a7b8a00_521c788b",
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f964266_3ce5fa54",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "6f964266_3ce5fa54",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071967e6_0191c6ab",
+        "filename": "interface/include/psa_interface_redirect.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-04T02:16:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4508e957_5d9a095a",
       "range": {
         "startLine": 56,
         "startChar": 7,
@@ -159,6 +201,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f02ba9b_9acae4bb",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-04T02:16:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f849ab9d_fd980499",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 19
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f899ebfd_6cec5849",
@@ -172,6 +238,30 @@
       "writtenOn": "2021-11-02T08:42:52Z",
       "side": 1,
       "message": "I thought there could be much more code to be shared.\nIf these are the only codes that can be abtracted, I\u0027m not sure if it is that necessary.\nThe validation can be actually done with tfm_spm_get_msg_from_handle.",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 48
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be85b4a0_a4fef7ea",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-04T02:16:11Z",
+      "side": 1,
+      "message": "Revert it.",
+      "parentUuid": "f899ebfd_6cec5849",
       "range": {
         "startLine": 41,
         "startChar": 23,
@@ -434,6 +524,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bbcff7_35a2760a",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-04T02:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51717ce4_d6e7e5a6",
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6207664_a612519a",
@@ -563,6 +671,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ae4391_96692ee4",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-04T02:16:11Z",
+      "side": 1,
+      "message": "Add INVEC_IDX_BASE to keep align with the OUTVEC_IDX_BASE.",
+      "parentUuid": "bd48ec08_d58d219f",
+      "range": {
+        "startLine": 1101,
+        "startChar": 8,
+        "endLine": 1101,
+        "endChar": 60
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "970e851d_d1a3ee2c",
@@ -611,6 +743,30 @@
       "writtenOn": "2021-11-02T06:59:53Z",
       "side": 1,
       "message": "I believe the descriptions are the same as psa/service.h\nI\u0027m wondering if it is necessary to duplicate them here since these APIs are TF-M internal APIs.",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 27
+      },
+      "revId": "25d6e346e8996dd7d71d23167d6cf686d8442050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd7f475_ed85777d",
+        "filename": "secure_fw/spm/include/ffm/psa_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-04T02:16:11Z",
+      "side": 1,
+      "message": "Remove the duplicated comments.",
+      "parentUuid": "8def72e9_9b24d3b9",
       "range": {
         "startLine": 357,
         "startChar": 2,
