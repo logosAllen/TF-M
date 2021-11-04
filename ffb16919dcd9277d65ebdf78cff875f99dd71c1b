@@ -16,6 +16,23 @@
       "message": "Add platform owners to take a look",
       "revId": "ffb16919dcd9277d65ebdf78cff875f99dd71c1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31e9e90_e59f834c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-11-04T17:02:53Z",
+      "side": 1,
+      "message": "Would it make sense to create a cmake property for BL2_TRAILER_SIZE as well? It seems a little weird that the header can be overwritten on cmake cli, but the trailer is not.\nOtherwise I support this change, as setting these macros to the very same value in almost all of the platforms just creates duplication, and the cmake property solution makes it easy for any platform to overwrite the default.",
+      "revId": "ffb16919dcd9277d65ebdf78cff875f99dd71c1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
