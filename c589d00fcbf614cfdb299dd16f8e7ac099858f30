@@ -16,6 +16,29 @@
       "message": "Manual test summary:\nlpcxpresso55s69\nBuild command:\ncmake -S . -B cmake_build -DTFM_PLATFORM\u003dnxp/lpcxpresso55s69 -DBL2\u003d0 -DTEST_NS\u003dON -DTEST_S\u003dON\n1. Regression tests all pass.\n2. The file system was inherited after the reboot.\n\nMusca_b1/sse_200\nBuild command:\ncmake -S . -B musca_b -DTFM_PLATFORM\u003darm/musca_b1/sse_200 -DTEST_NS\u003dON -DTEST_S\u003dON\n1. Regression tests all pass.\n2. The file system was inherited after the reboot.\n\n",
       "revId": "c589d00fcbf614cfdb299dd16f8e7ac099858f30",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae456216_d88863b7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nand.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-05T11:47:02Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s good to introduce filesystem abstractions into the flash layer, since it\u0027s meant to be a lower layer. Instead, you can have a generic pair of write buffers. When a write comes in, check if the block id matches either of the buffers and if so use that one. If not, assign the block id to the first buffer that has ITS_BLOCK_INVALID_ID.",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 45
+      },
+      "revId": "c589d00fcbf614cfdb299dd16f8e7ac099858f30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
