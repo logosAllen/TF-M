@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53959b6_7c74f7ac",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-05T16:30:49Z",
+      "side": 0,
+      "message": "This will cause status to be set to PSA_ERROR_NOT_SUPPORTED all the time for chacha20-poly1305",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "a4b9493ee1d8daece5f9147a487e6aca66bd0e1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
