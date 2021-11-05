@@ -26,8 +26,12 @@ extern "C" {
 
 struct its_flash_nand_dev_t {
     ARM_DRIVER_FLASH *driver;
-    uint32_t buf_block_id;
-    uint8_t *write_buf;
+    uint32_t buf_block_id_meta;
+    uint32_t buf_block_id_data;
+    /* The buffer for write scratch metadata block. */
+    uint8_t *write_buf_meta;
+    /* The buffer for write scratch file data block. */
+    uint8_t *write_buf_data;
     size_t buf_size;
 };
 
