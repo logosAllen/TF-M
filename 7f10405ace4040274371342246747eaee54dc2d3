@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6264d7_f49ffd19",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-05T10:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9c6bc1_660e900e",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 7
+      },
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fee5c70_6b7e9f2a",
@@ -76,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "268bf0ce_711051ce",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-05T10:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d11d0ee5_043e2226",
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b97e25ae_c344823f",
@@ -89,6 +131,24 @@
       "writtenOn": "2021-11-04T09:03:27Z",
       "side": 1,
       "message": "Is it intentional that the plaintext parameters are unused here?",
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1746682_2f4a5bf7",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-05T10:41:23Z",
+      "side": 1,
+      "message": "This is in line with the Mbed TLS software implementation, which expects the user to decrypt the entire ciphertext via a series of cc3xx_aead_update calls and cc3xx_aead_verify is used to simply compute and verify the tag. The plaintext parameters are used to decrypt any ciphertext leftover from the `cc3xx_aead_update` calls, but that is currently not supported. In saying that, I agree that it would be useful to support it, so I am working on implementing and testing it.",
+      "parentUuid": "b97e25ae_c344823f",
       "revId": "7f10405ace4040274371342246747eaee54dc2d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -110,6 +170,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3102e94e_c0db95ea",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-05T10:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f43bf235_f11b87a6",
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dadbeb7_a8e4426d",
@@ -123,6 +201,24 @@
       "writtenOn": "2021-11-04T09:03:27Z",
       "side": 1,
       "message": "nit: you can use CC_PalMemSetZero here (and below)",
+      "revId": "7f10405ace4040274371342246747eaee54dc2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb2c959_ce0457f6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-05T10:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dadbeb7_a8e4426d",
       "revId": "7f10405ace4040274371342246747eaee54dc2d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
