@@ -64,6 +64,17 @@ struct its_flash_fs_config_t {
 };
 
 /**
+ * \brief ITS flash filesystem context type, used to maintain state across FS
+ *        operations.
+ *
+ * \details The user should allocate a variable of this type, initialised to
+ *          zero, before calling its_flash_fs_prepare, and then pass it to each
+ *          subsequent FS operation. The contents are internal to the
+ *          filesystem.
+ */
+typedef struct its_flash_fs_ctx_t its_flash_fs_ctx_t;
+
+/**
  * \struct its_flash_fs_ops_t
  *
  * \brief Structure containing the filesystem flash operation parameters.
@@ -129,13 +140,16 @@ struct its_flash_fs_ops_t {
      *
      * \param[in] cfg  Filesystem configuration
      *
+     * \param[in] block_id  Block ID
+     *
      * \note It is permitted for write() to commit block updates immediately, in
      *       which case this function is a no-op.
      *
      * \return Returns PSA_SUCCESS if the function is executed correctly.
      *         Otherwise, it returns PSA_ERROR_STORAGE_FAILURE.
      */
-    psa_status_t (*flush)(const struct its_flash_fs_config_t *cfg);
+    psa_status_t (*flush)(const struct its_flash_fs_config_t *cfg,
+                          uint32_t block_id);
 
     /**
      * \brief Erases block ID data.
@@ -151,17 +165,6 @@ struct its_flash_fs_ops_t {
     psa_status_t (*erase)(const struct its_flash_fs_config_t *cfg,
                           uint32_t block_id);
 };
-
-/**
- * \brief ITS flash filesystem context type, used to maintain state across FS
- *        operations.
- *
- * \details The user should allocate a variable of this type, initialised to
- *          zero, before calling its_flash_fs_prepare, and then pass it to each
- *          subsequent FS operation. The contents are internal to the
- *          filesystem.
- */
-typedef struct its_flash_fs_ctx_t its_flash_fs_ctx_t;
 
 /*!
  * \struct its_file_info_t
