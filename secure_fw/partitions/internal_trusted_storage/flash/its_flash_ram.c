@@ -43,23 +43,26 @@ static psa_status_t its_flash_ram_read(const struct its_flash_fs_config_t *cfg,
     return PSA_SUCCESS;
 }
 
-static psa_status_t its_flash_ram_write(const struct its_flash_fs_config_t *cfg,
+static psa_status_t its_flash_ram_write(const struct its_flash_fs_ctx_t *fs_ctx,
                                         uint32_t block_id, const uint8_t *buff,
                                         size_t offset, size_t size)
 {
-    uint32_t idx = get_phys_address(cfg, block_id, offset);
+    uint32_t idx = get_phys_address(fs_ctx->cfg, block_id, offset);
 
-    (void)tfm_memcpy((uint8_t *)cfg->flash_dev + idx, buff, size);
+    (void)tfm_memcpy((uint8_t *)fs_ctx->cfg->flash_dev + idx, buff, size);
 
     return PSA_SUCCESS;
 }
 
-static psa_status_t its_flash_ram_flush(const struct its_flash_fs_config_t *cfg)
+static psa_status_t its_flash_ram_flush(const struct its_flash_fs_config_t *cfg,
+                                        uint32_t block_id)
+
 {
     /* Nothing needs to be done for flash emulated in RAM, as writes are
      * commited immediately.
      */
     (void)cfg;
+    (void)block_id;
     return PSA_SUCCESS;
 }
 

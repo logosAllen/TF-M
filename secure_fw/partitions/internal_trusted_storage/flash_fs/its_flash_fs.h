@@ -64,6 +64,17 @@ struct its_flash_fs_config_t {
 };
 
 /**
+ * \brief ITS flash filesystem context type, used to maintain state across FS
+ *        operations.
+ *
+ * \details The user should allocate a variable of this type, initialised to
+ *          zero, before calling its_flash_fs_prepare, and then pass it to each
+ *          subsequent FS operation. The contents are internal to the
+ *          filesystem.
+ */
+typedef struct its_flash_fs_ctx_t its_flash_fs_ctx_t;
+
+/**
  * \struct its_flash_fs_ops_t
  *
  * \brief Structure containing the filesystem flash operation parameters.
@@ -83,11 +94,11 @@ struct its_flash_fs_ops_t {
      * \brief Reads block data from the position specified by block ID and
      *        offset.
      *
-     * \param[in]  cfg       Filesystem configuration
-     * \param[in]  block_id  Block ID
-     * \param[out] buf       Buffer pointer to store the data read
-     * \param[in]  offset    Offset position from the init of the block
-     * \param[in]  size      Number of bytes to read
+     * \param[in]  cfg          Filesystem configuration
+     * \param[in]  block_id     Block ID
+     * \param[out] buf          Buffer pointer to store the data read
+     * \param[in]  offset       Offset position from the init of the block
+     * \param[in]  size         Number of bytes to read
      *
      * \note This function assumes all input values are valid. That is, the
      *       address range, based on block_id, offset and size, is a valid range
@@ -104,7 +115,7 @@ struct its_flash_fs_ops_t {
      * \brief Writes block data to the position specified by block ID and
      *        offset.
      *
-     * \param[in] cfg       Filesystem configuration
+     * \param[in] fs_ctx    Filesystem context
      * \param[in] block_id  Block ID
      * \param[in] buf       Buffer pointer to the write data
      * \param[in] offset    Offset position from the init of the block
@@ -117,7 +128,7 @@ struct its_flash_fs_ops_t {
      * \return Returns PSA_SUCCESS if the function is executed correctly.
      *         Otherwise, it returns PSA_ERROR_STORAGE_FAILURE.
      */
-    psa_status_t (*write)(const struct its_flash_fs_config_t *cfg,
+    psa_status_t (*write)(const struct its_flash_fs_ctx_t *fs_ctx,
                           uint32_t block_id, const uint8_t *buf, size_t offset,
                           size_t size);
 
@@ -129,13 +140,16 @@ struct its_flash_fs_ops_t {
      *
      * \param[in] cfg  Filesystem configuration
      *
+     * \param[in] block_id  Block ID
+     *
      * \note It is permitted for write() to commit block updates immediately, in
      *       which case this function is a no-op.
      *
      * \return Returns PSA_SUCCESS if the function is executed correctly.
      *         Otherwise, it returns PSA_ERROR_STORAGE_FAILURE.
      */
-    psa_status_t (*flush)(const struct its_flash_fs_config_t *cfg);
+    psa_status_t (*flush)(const struct its_flash_fs_config_t *cfg,
+                          uint32_t block_id);
 
     /**
      * \brief Erases block ID data.
@@ -151,17 +165,6 @@ struct its_flash_fs_ops_t {
     psa_status_t (*erase)(const struct its_flash_fs_config_t *cfg,
                           uint32_t block_id);
 };
-
-/**
- * \brief ITS flash filesystem context type, used to maintain state across FS
- *        operations.
- *
- * \details The user should allocate a variable of this type, initialised to
- *          zero, before calling its_flash_fs_prepare, and then pass it to each
- *          subsequent FS operation. The contents are internal to the
- *          filesystem.
- */
-typedef struct its_flash_fs_ctx_t its_flash_fs_ctx_t;
 
 /*!
  * \struct its_file_info_t

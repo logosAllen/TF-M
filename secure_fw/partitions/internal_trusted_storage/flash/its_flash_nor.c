@@ -53,14 +53,16 @@ static psa_status_t its_flash_nor_read(const struct its_flash_fs_config_t *cfg,
     return PSA_SUCCESS;
 }
 
-static psa_status_t its_flash_nor_write(const struct its_flash_fs_config_t *cfg,
+static psa_status_t its_flash_nor_write(const struct its_flash_fs_ctx_t *fs_ctx,
                                         uint32_t block_id, const uint8_t *buff,
                                         size_t offset, size_t size)
 {
     int32_t err;
-    uint32_t addr = get_phys_address(cfg, block_id, offset);
+    uint32_t addr = get_phys_address(fs_ctx->cfg, block_id, offset);
 
-    err = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ProgramData(addr, buff, size);
+    err = ((ARM_DRIVER_FLASH *)fs_ctx->cfg->flash_dev)->ProgramData(addr,
+                                                                    buff,
+                                                                    size);
     if (err != ARM_DRIVER_OK) {
         return PSA_ERROR_STORAGE_FAILURE;
     }
@@ -68,12 +70,14 @@ static psa_status_t its_flash_nor_write(const struct its_flash_fs_config_t *cfg,
     return PSA_SUCCESS;
 }
 
-static psa_status_t its_flash_nor_flush(const struct its_flash_fs_config_t *cfg)
+static psa_status_t its_flash_nor_flush(const struct its_flash_fs_config_t *cfg,
+                                        uint32_t block_id)
 {
     /* Nothing needs to be done for NOR flash, as writes are commited to flash
      * immediately.
      */
     (void)cfg;
+    (void)block_id;
     return PSA_SUCCESS;
 }
 

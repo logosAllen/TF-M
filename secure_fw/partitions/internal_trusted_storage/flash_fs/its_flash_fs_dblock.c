@@ -105,7 +105,7 @@ psa_status_t its_flash_fs_dblock_compact_block(
      * block update.
      */
     if (lblock != ITS_LOGICAL_DBLOCK0) {
-        err = fs_ctx->ops->flush(fs_ctx->cfg);
+        err = fs_ctx->ops->flush(fs_ctx->cfg, scratch_id);
     }
 
     return err;
@@ -161,7 +161,8 @@ psa_status_t its_flash_fs_dblock_write_file(
     }
 
     /* Write the new file data */
-    err = fs_ctx->ops->write(fs_ctx->cfg, scratch_id, data, pos, size);
+    err = fs_ctx->ops->write((const struct its_flash_fs_ctx_t *)fs_ctx,
+                             scratch_id, data, pos, size);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -184,7 +185,7 @@ psa_status_t its_flash_fs_dblock_write_file(
      * block update.
      */
     if (file_meta->lblock != ITS_LOGICAL_DBLOCK0) {
-        err = fs_ctx->ops->flush(fs_ctx->cfg);
+        err = fs_ctx->ops->flush(fs_ctx->cfg, scratch_id);
     }
 
     return err;

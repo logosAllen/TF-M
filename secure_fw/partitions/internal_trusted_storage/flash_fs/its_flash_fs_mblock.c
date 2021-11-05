@@ -560,7 +560,8 @@ static psa_status_t its_mblock_update_scratch_block_meta(
 
     /* Calculate the position */
     pos = its_mblock_block_meta_offset(lblock);
-    return fs_ctx->ops->write(fs_ctx->cfg, fs_ctx->scratch_metablock,
+    return fs_ctx->ops->write((const struct its_flash_fs_ctx_t *)fs_ctx,
+                              fs_ctx->scratch_metablock,
                               (const uint8_t *)block_meta, pos,
                               ITS_BLOCK_METADATA_SIZE);
 }
@@ -770,7 +771,8 @@ static psa_status_t its_mblock_write_scratch_meta_header(
 #endif
 
     /* Write the metadata block header */
-    return fs_ctx->ops->write(fs_ctx->cfg, fs_ctx->scratch_metablock,
+    return fs_ctx->ops->write((const struct its_flash_fs_ctx_t *)fs_ctx,
+                              fs_ctx->scratch_metablock,
                               (uint8_t *)(&fs_ctx->meta_block_header), 0,
                               ITS_BLOCK_META_HEADER_SIZE);
 }
@@ -1087,7 +1089,7 @@ psa_status_t its_flash_fs_mblock_meta_update_finalize(
     }
 
     /* Commit metadata block modifications to flash */
-    err = fs_ctx->ops->flush(fs_ctx->cfg);
+    err = fs_ctx->ops->flush(fs_ctx->cfg, fs_ctx->scratch_metablock);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -1314,7 +1316,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
     }
 
     /* Commit metadata block modifications to flash */
-    err = fs_ctx->ops->flush(fs_ctx->cfg);
+    err = fs_ctx->ops->flush(fs_ctx->cfg, fs_ctx->scratch_metablock);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -1365,7 +1367,8 @@ psa_status_t its_flash_fs_mblock_update_scratch_file_meta(
 
     /* Calculate the position */
     pos = its_mblock_file_meta_offset(fs_ctx, idx);
-    return fs_ctx->ops->write(fs_ctx->cfg, fs_ctx->scratch_metablock,
+    return fs_ctx->ops->write((const struct its_flash_fs_ctx_t *)fs_ctx,
+                              fs_ctx->scratch_metablock,
                               (const uint8_t *)file_meta, pos,
                               ITS_FILE_METADATA_SIZE);
 }
@@ -1395,7 +1398,8 @@ psa_status_t its_flash_fs_block_to_block_move(struct its_flash_fs_ctx_t *fs_ctx,
         }
 
         /* Writes in flash the in-memory block content after modification */
-        status = fs_ctx->ops->write(fs_ctx->cfg, dst_block, dst_block_data_copy,
+        status = fs_ctx->ops->write((const struct its_flash_fs_ctx_t *)fs_ctx,
+                                    dst_block, dst_block_data_copy,
                                     dst_offset, bytes_to_move);
         if (status != PSA_SUCCESS) {
             return status;
