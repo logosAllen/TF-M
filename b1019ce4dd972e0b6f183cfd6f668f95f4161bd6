@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c29474c_995e93e2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6fb366_ad48fdef",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0cdb864_207490b6",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-04T02:58:32Z",
       "side": 1,
       "message": "total number",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d610508_95749429",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0cdb864_207490b6",
       "range": {
         "startLine": 61,
         "startChar": 11,
@@ -104,6 +152,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf58c3d_4a1ec250",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d97364b_5cb6def4",
+      "range": {
+        "startLine": 62,
+        "startChar": 32,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c4a1e65_78dc88b4",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-11-04T02:58:32Z",
       "side": 1,
       "message": "These can be removed as the table below has the same descriptions.",
+      "range": {
+        "startLine": 62,
+        "startChar": 34,
+        "endLine": 63,
+        "endChar": 75
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e085cf5a_4393d236",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c4a1e65_78dc88b4",
       "range": {
         "startLine": 62,
         "startChar": 34,
@@ -150,6 +246,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbab13e_61d426c3",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28c1700e_fe2f13b0",
+      "range": {
+        "startLine": 65,
+        "startChar": 23,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cfd60e9_4cef6159",
@@ -163,6 +283,30 @@
       "writtenOn": "2021-11-04T02:58:32Z",
       "side": 1,
       "message": "missing psa_write.",
+      "range": {
+        "startLine": 76,
+        "startChar": 52,
+        "endLine": 76,
+        "endChar": 77
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b7d4ea_cb47ce90",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cfd60e9_4cef6159",
       "range": {
         "startLine": 76,
         "startChar": 52,
@@ -219,6 +363,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b606c083_c052ed20",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "520344e5_608bde95",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e3c6d6_9a769c5b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23386a83_7309dc4e",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cce48e69_d6df529c",
@@ -232,6 +424,30 @@
       "writtenOn": "2021-11-04T02:58:32Z",
       "side": 1,
       "message": "Better to surround it with ().",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 95,
+        "endChar": 54
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad33856_018c9840",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce48e69_d6df529c",
       "range": {
         "startLine": 95,
         "startChar": 25,
@@ -265,6 +481,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f594c1_72efb0d4",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "540e5766_ca3444e9",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c39c34d7_525b4ceb",
@@ -278,6 +518,30 @@
       "writtenOn": "2021-11-04T02:58:32Z",
       "side": 1,
       "message": "Just \"MM-IOVEC status\"",
+      "range": {
+        "startLine": 134,
+        "startChar": 41,
+        "endLine": 134,
+        "endChar": 72
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065b4e0d_15a02f6c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c39c34d7_525b4ceb",
       "range": {
         "startLine": 134,
         "startChar": 41,
@@ -311,6 +575,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9c60dd_8a6575ae",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd24b81_ca410eba",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 6
+      },
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6230e1e1_dd464809",
@@ -328,6 +616,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04abb7da_9fdf988c",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6230e1e1_dd464809",
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60345200_5db41b40",
@@ -341,6 +647,24 @@
       "writtenOn": "2021-11-04T05:31:58Z",
       "side": 1,
       "message": "You need to \"update the caller\u0027s psa_outvec structure with the number of bytes written to the output vector\".\ni.e. update msg-\u003eoutvec[outvec_idx].len with input param \"len\".\nPlease also add test cases to make sure that the service requestor gets the right length.",
+      "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20af6721_df2818ff",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-05T08:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60345200_5db41b40",
       "revId": "b1019ce4dd972e0b6f183cfd6f668f95f4161bd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
