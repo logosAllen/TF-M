@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7862d5a6_307334ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-06T00:09:33Z",
+      "side": 1,
+      "message": "This patch doesn\u0027t quite work, but it\u0027s getting close, and I figured it might be good to get some feedback while I debug it, if only to confirm that the approach taken is reasonable.\nI do see the first message from the NSPE processed correctly and the reply returned. The second message doesn\u0027t seem to arrive, though, and the SPE just sits in the idle partition.\n\nThere\u0027s some PSoC-specific code that shouldn\u0027t be there.\n",
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
