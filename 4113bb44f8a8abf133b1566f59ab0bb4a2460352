@@ -16,6 +16,24 @@
       "message": "I wonder whether it makes sense to rename ns_agent to ns_svc_agent, too.",
       "revId": "4113bb44f8a8abf133b1566f59ab0bb4a2460352",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b29da81_8a7e9aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-07T12:58:35Z",
+      "side": 1,
+      "message": "We can rename the existing ns_agent into: \u0027tz_ns_agent\u0027 or \u0027ns_agent_tz\u0027, as it is Trustzone specific (I prefer to put \u0027ns agent\u0027 together instead of inserting one more word to break the \u0027ns agent\u0027); and this one is mailbox specific, it can be called \u0027mailbox_ns_agent\u0027/\u0027ns_agent_mailbox\u0027 - actually I mentioned the mailbox based mechanism as \u0027RPC\u0027, and feedback shows the worry about the confusion between \u0027IPC\u0027.\n\nYou can decide what to go, and if you need help please tell us here.",
+      "parentUuid": "2c76e68f_aa5038bf",
+      "revId": "4113bb44f8a8abf133b1566f59ab0bb4a2460352",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
