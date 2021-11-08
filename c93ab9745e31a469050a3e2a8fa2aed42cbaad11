@@ -16,6 +16,46 @@
       "message": "Manual test summary:\nlpcxpresso55s69\nBuild command:\ncmake -S . -B cmake_build -DTFM_PLATFORM\u003dnxp/lpcxpresso55s69 -DBL2\u003d0 -DTEST_NS\u003dON -DTEST_S\u003dON\n1. Regression tests all pass.\n2. The file system was inherited after the reboot.\n\nMusca_b1/sse_200\nBuild command:\ncmake -S . -B musca_b -DTFM_PLATFORM\u003darm/musca_b1/sse_200 -DTEST_NS\u003dON -DTEST_S\u003dON\n1. Regression tests all pass.\n2. The file system was inherited after the reboot.",
       "revId": "c93ab9745e31a469050a3e2a8fa2aed42cbaad11",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07136b75_46c7d39f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-08T10:14:41Z",
+      "side": 1,
+      "message": "looks like not a required change",
+      "revId": "c93ab9745e31a469050a3e2a8fa2aed42cbaad11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62f8ebe_45c3ee48",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-08T10:14:41Z",
+      "side": 1,
+      "message": "you can change this back to fs_config_t now that the FS state isn\u0027t needed",
+      "range": {
+        "startLine": 131,
+        "startChar": 39,
+        "endLine": 131,
+        "endChar": 65
+      },
+      "revId": "c93ab9745e31a469050a3e2a8fa2aed42cbaad11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
