@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d94f88_add041a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:25:54Z",
+      "side": 1,
+      "message": "Thanks. I like ns_agent_mailbox and ns_agent_tz.\nRPC feels more like an implementation detail, whereas \"servicing the mailbox\" is the actual purpose.",
+      "parentUuid": "8b29da81_8a7e9aa8",
+      "revId": "4113bb44f8a8abf133b1566f59ab0bb4a2460352",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "760c2f42_2a821894",
@@ -97,6 +115,30 @@
       "side": 1,
       "message": "I\u0027d suggest to remove prefix \"ns_\". Mailbox can be used in more complicated scenarios, such as Musca-B1 SE. The peer party of mailbox is not really NS.",
       "parentUuid": "430058c5_81dc951e",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "4113bb44f8a8abf133b1566f59ab0bb4a2460352",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438d53ba_8a753ea6",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:25:54Z",
+      "side": 1,
+      "message": "Yeah, with Musca B1 SE we effectively introduce a third context but we keep the existing S/NS terminology (and we have two distinct builds there rather than the single build everywhere else). It would be good to clean that up, but I think it\u0027s outside the scope of what I\u0027m trying to achieve here. I\u0027m inclined to keep the ns_ prefix, despite the usage on Musca B1 SE. It\u0027s not any worse that what we have now, and I think removing it could be more confusing (because the proxy partition also deals with the mailbox, but on the other side).",
+      "parentUuid": "5dc58d0c_9bd1289f",
       "range": {
         "startLine": 32,
         "startChar": 28,
