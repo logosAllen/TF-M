@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "42127e4a_0d0e75f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:43:25Z",
+      "side": 1,
+      "message": "I\u0027ll split that into a separate patch.",
+      "parentUuid": "681dd561_af815132",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ffac30ff_1a1bdb8b",
@@ -76,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fd069f_99273370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:43:25Z",
+      "side": 1,
+      "message": "I could squash them all together, but personally I find smaller patches make for more productive reviews, and as it stands the system still builds and runs after both the first patch and this one. The first could potentially even be merged while this one is still under discussion.",
+      "parentUuid": "ffac30ff_1a1bdb8b",
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff7d544b_9a690a04",
@@ -89,6 +131,30 @@
       "writtenOn": "2021-11-08T02:37:08Z",
       "side": 1,
       "message": "The stack is quite huge.",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bce524_3e5b7247",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:43:25Z",
+      "side": 1,
+      "message": "This is actually unchanged from the existing implementation. secure_fw/partitions/ns_agent/load_info_ns_agent.c contains tfm_sp_ns_agent_load, which contains \".stack_size \u003d S_PSP_STACK_SIZE\", and S_PSP_STACK_SIZE is specified in the various platform\u0027s region_defs.h, but always with the value 0x800. I wanted to change as little as possible at each stage, and optimise later.",
+      "parentUuid": "ff7d544b_9a690a04",
       "range": {
         "startLine": 15,
         "startChar": 17,
@@ -147,6 +213,30 @@
       "writtenOn": "2021-11-08T02:35:33Z",
       "side": 1,
       "message": "How was this ID picked?\nI think as a dummy service, it should use 0x0000Fxxx as \"Non-production services\"?\nAnyway, I think it\u0027s better to remove the requirement of having at least one service or IRQ on the special Partitions.",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a59584_40dc1204",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:43:25Z",
+      "side": 1,
+      "message": "The ID is arbitrary. The tooling currently insists that partitions have either a service or an irq, and I figured that it would be easier to add a dummy service. The next patch in the series removes the dummy service anyway. If the check was removed from the tools, then I could get rid of the dummy service altogether, which would definitely improve this patch.",
+      "parentUuid": "6495b56f_ca2ce6df",
       "range": {
         "startLine": 19,
         "startChar": 14,
