@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a613f309_78c4f846",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-08T13:10:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07136b75_46c7d39f",
+      "revId": "c93ab9745e31a469050a3e2a8fa2aed42cbaad11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e62f8ebe_45c3ee48",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-11-08T10:14:41Z",
       "side": 1,
       "message": "you can change this back to fs_config_t now that the FS state isn\u0027t needed",
+      "range": {
+        "startLine": 131,
+        "startChar": 39,
+        "endLine": 131,
+        "endChar": 65
+      },
+      "revId": "c93ab9745e31a469050a3e2a8fa2aed42cbaad11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c846b879_579b5aa6",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-08T13:10:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e62f8ebe_45c3ee48",
       "range": {
         "startLine": 131,
         "startChar": 39,
