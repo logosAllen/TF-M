@@ -33,6 +33,7 @@ typedef struct {
     size_t block_size;
 
     psa_status_t(*add_padding)(uint8_t *, size_t, size_t);
+    psa_status_t(*get_padding)(uint8_t *, size_t, size_t *);
 
     uint8_t unprocessed_data[AES_BLOCK_SIZE];
     size_t  unprocessed_size;
