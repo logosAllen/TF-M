@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "85e3f868_fffe599d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-08T09:43:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "643f4f15_265c777d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "b6c27b0704ddad154b7fcdeaa60779bd6df3f5ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2cce35de_334f2f6c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-04T09:44:28Z",
       "side": 1,
       "message": "I\u0027d reword to:\n\nDebug symbols are added by default to all builds, but can be removed from ``Release`` or ``MinSizeRel`` builds by setting ``TFM_DEBUG_SYMBOLS`` to ``OFF``.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "b6c27b0704ddad154b7fcdeaa60779bd6df3f5ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90b2519_b23e4322",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-08T09:43:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5cdac1e5_2e04d364",
       "range": {
         "startLine": 103,
         "startChar": 0,
