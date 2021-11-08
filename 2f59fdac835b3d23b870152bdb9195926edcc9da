@@ -33,6 +33,138 @@
       "message": "Are you trying to move the mailbox logic into a partition?",
       "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042d61a9_18a46661",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-08T03:13:11Z",
+      "side": 1,
+      "message": "It can be skipped now as it is checked in line 8 above.",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ab1ad5_1017afeb",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-08T03:13:11Z",
+      "side": 1,
+      "message": "Probably it requires some restructure of cmsis_psa to prevent such a far-far-away include.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64f6332_57c0f57c",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-08T03:13:11Z",
+      "side": 1,
+      "message": "Suggest to add a check against other unsupported signal",
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00dd7ba7_c228588f",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-08T03:13:11Z",
+      "side": 1,
+      "message": "Can it be represented by a macro which can be defined by platforms?",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db73fe76_8c917c95",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-08T03:13:11Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we can ignore those dependencies. It is independent to mailbox functionalities which other SPs are supported.\nAssuming that PS service is not enabled on a dual-core platform without external flash, so this mailbox agent SP cannot be built or run as the dependency check breaks.\n\nAs the mailbox agent SP is put in a very low priority, it will start NS init or provide mailbox functionalities, only after all the other SPs init complete. So probably it is unnecessary to explicitly add the dependencies.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f821752_b08240d8",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-08T03:13:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this stands in Armv6/v7-m or in dual-core system.\nArmv6/v7-M don\u0027t define AIRCR.PRIS register. Dual-core systems don\u0027t need to care about preemption by non-secure exceptions.",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 7
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
