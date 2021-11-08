@@ -41,6 +41,46 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9cb2ad_76857188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-08T02:37:08Z",
+      "side": 1,
+      "message": "Can the entry function https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/cmsis_psa/tfm_multi_core.c#n21 be moved under ns_mailbox_agent folder?\n\nBesides, what functionalities will ns_mailbox_agent consist of eventually? If it just performs NS init and WFI, is it necessary to split it from shared ns_agent partition?",
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7d544b_9a690a04",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-08T02:37:08Z",
+      "side": 1,
+      "message": "The stack is quite huge.",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6495b56f_ca2ce6df",
@@ -59,6 +99,29 @@
         "startChar": 14,
         "endLine": 19,
         "endChar": 24
+      },
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86eed9b6_5f7e7da9",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-08T02:37:08Z",
+      "side": 1,
+      "message": "probably \"false\" to protect this dummy service from being an attack interface from NS.",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 32
       },
       "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
