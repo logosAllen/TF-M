@@ -22,6 +22,30 @@
       },
       "revId": "4113bb44f8a8abf133b1566f59ab0bb4a2460352",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2104467_d4250c7f",
+        "filename": "interface/include/psa_manifest/pid.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-08T03:25:29Z",
+      "side": 0,
+      "message": "It is TF-M specific.\nI guess there was the need to reserve some special PID.\nThe FF-M does not have details on PID distribution.",
+      "parentUuid": "fa47cbd7_d34e30ad",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "4113bb44f8a8abf133b1566f59ab0bb4a2460352",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
