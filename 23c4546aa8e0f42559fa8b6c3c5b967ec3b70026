@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2bdd41_f97df6ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T20:01:13Z",
+      "side": 1,
+      "message": "Separate patch at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12367",
+      "parentUuid": "42127e4a_0d0e75f4",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ffac30ff_1a1bdb8b",
@@ -247,6 +271,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8bf2ae4_240cfe2d",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T20:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86a59584_40dc1204",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86eed9b6_5f7e7da9",
@@ -260,6 +308,30 @@
       "writtenOn": "2021-11-08T02:37:08Z",
       "side": 1,
       "message": "probably \"false\" to protect this dummy service from being an attack interface from NS.",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe104ed3_3dcf9a7f",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T20:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86eed9b6_5f7e7da9",
       "range": {
         "startLine": 22,
         "startChar": 28,
