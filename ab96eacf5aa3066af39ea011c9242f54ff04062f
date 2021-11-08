@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17d7524_7eb8ed3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-08T03:48:16Z",
+      "side": 1,
+      "message": "Generally looks good for me.\nPutting a -1 here to wait for test cases to verify. Don\u0027t panic 😊",
+      "revId": "ab96eacf5aa3066af39ea011c9242f54ff04062f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb092a4_58f15221",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-08T03:48:16Z",
+      "side": 1,
+      "message": "Shall we move this code block to psa_api.c @Ken ?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "ab96eacf5aa3066af39ea011c9242f54ff04062f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c1f8ec_89702695",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-08T03:48:16Z",
+      "side": 1,
+      "message": "Suggest \"int i \u003d 0\", make code clearer.",
+      "range": {
+        "startLine": 782,
+        "startChar": 8,
+        "endLine": 782,
+        "endChar": 19
+      },
+      "revId": "ab96eacf5aa3066af39ea011c9242f54ff04062f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
