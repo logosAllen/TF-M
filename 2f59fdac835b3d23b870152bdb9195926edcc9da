@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d435d9de_b1abc770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:57:46Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the plan.",
+      "parentUuid": "47510af4_2907e5f1",
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042d61a9_18a46661",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-11-08T03:13:11Z",
       "side": 1,
       "message": "It can be skipped now as it is checked in line 8 above.",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cdf7199_a939588b",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:57:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "042d61a9_18a46661",
       "range": {
         "startLine": 19,
         "startChar": 25,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2d66b72_4539e4ed",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:57:46Z",
+      "side": 1,
+      "message": "Yes, this patch currently makes a bit of a mess as far as code structure is concerned, and it should also move some code around. I was thinking that I\u0027d get it to work first and then do the clean-up either as part of this patch or in a follow-up patch.",
+      "parentUuid": "b0ab1ad5_1017afeb",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c64f6332_57c0f57c",
         "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.c",
         "patchSetId": 1
@@ -94,6 +160,24 @@
       "writtenOn": "2021-11-08T03:13:11Z",
       "side": 1,
       "message": "Suggest to add a check against other unsupported signal",
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2e4b88_9fd3f3cf",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:57:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c64f6332_57c0f57c",
       "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -111,6 +195,30 @@
       "writtenOn": "2021-11-08T03:13:11Z",
       "side": 1,
       "message": "Can it be represented by a macro which can be defined by platforms?",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a66dd4_c7fac905",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:57:46Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I\u0027m intending to do. It doesn\u0027t really belong in flash_layout.h or region_defs.h, though, and I believe those are the only two header files that the platforms are currently required to provide, so I\u0027m thinking that I will add a new header file that multi-core platforms have to provide.",
+      "parentUuid": "00dd7ba7_c228588f",
       "range": {
         "startLine": 20,
         "startChar": 17,
@@ -146,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6543fd2_8e5a8612",
+        "filename": "secure_fw/partitions/ns_mailbox_agent/ns_mailbox_agent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:57:46Z",
+      "side": 1,
+      "message": "tfm_spm_check_authorization() checks that a calling partition lists a called partition as a dependency, so this is needed. Unfortunately, that will get messy if partitions are removed, but https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12186 would help with that.",
+      "parentUuid": "db73fe76_8c917c95",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f821752_b08240d8",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
         "patchSetId": 1
@@ -157,6 +289,30 @@
       "writtenOn": "2021-11-08T03:13:11Z",
       "side": 1,
       "message": "I\u0027m not sure if this stands in Armv6/v7-m or in dual-core system.\nArmv6/v7-M don\u0027t define AIRCR.PRIS register. Dual-core systems don\u0027t need to care about preemption by non-secure exceptions.",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 7
+      },
+      "revId": "2f59fdac835b3d23b870152bdb9195926edcc9da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d9a60f_a72bc234",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-08T16:57:46Z",
+      "side": 1,
+      "message": "You\u0027re probably right :-) I just copied this block from the v8 files.\nShould I leave the priority unchanged then? I\u0027d prefer to use the same priority on v6/v7 as on v8 if possible to avoid any surprises.",
+      "parentUuid": "0f821752_b08240d8",
       "range": {
         "startLine": 226,
         "startChar": 0,
