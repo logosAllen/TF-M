@@ -26,6 +26,167 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a0bea6d_a55b80c6",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T08:40:54Z",
+      "side": 1,
+      "message": "EMPTY? Sounds wired.\nHow about NOT_INIT.",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62374c5_06a6aace",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T08:40:54Z",
+      "side": 1,
+      "message": "Why not partition_list_head?",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697ea5a4_00e0ffc4",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T08:40:54Z",
+      "side": 1,
+      "message": "You need to check the return status.",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5cae0a_6196b5ee",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T08:40:54Z",
+      "side": 1,
+      "message": "\"NS Agent thread is the only thread\"?",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 44
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bcb68a_421a88de",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T08:40:54Z",
+      "side": 1,
+      "message": "What\u0027s this about, any functionality impacts if it is not disabled?",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23630ca_0e0597c0",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T08:40:54Z",
+      "side": 1,
+      "message": "Suggest to use PID.\nThe PARTITION_MODEL_IPC is quite confusing since it\u0027s the SFN backend.",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd84c714_a8da7d08",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T08:40:54Z",
+      "side": 1,
+      "message": "You need to check the return status.",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 54
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec2e100c_3ec95fad",
         "filename": "tools/templates/partition_load_info.template",
         "patchSetId": 2
