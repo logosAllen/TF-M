@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50fe2d5_2efa69b1",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_drbg_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-09T15:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a598ea_6eeb2b46",
+      "revId": "45cdad321a392f21cb362d0fc9037948e7195e63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc1e29ad_1000a47c",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-09T12:27:32Z",
       "side": 1,
       "message": "Nit: Didn\u0027t they removed the Unified from the driver name? https://github.com/ARMmbed/mbedtls/blob/development/docs/proposed/psa-driver-interface.md\n\nIf this is correct please remove all unified instances in the other files as well.",
+      "revId": "45cdad321a392f21cb362d0fc9037948e7195e63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803f8b67_2329fe60",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_asymmetric_encryption.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-09T15:21:20Z",
+      "side": 1,
+      "message": "You are right. I have prepared a separate patch that addresses the name to remove all the \"unified\" references. It looks just simpler to fix everything in a separate patch than with this review.",
+      "parentUuid": "cc1e29ad_1000a47c",
       "revId": "45cdad321a392f21cb362d0fc9037948e7195e63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
