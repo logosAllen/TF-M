@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906725c0_f82d3b86",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T08:19:05Z",
+      "side": 0,
+      "message": "The service field is still there.\nWhy this line is removed?",
+      "range": {
+        "startLine": 446,
+        "startChar": 4,
+        "endLine": 446,
+        "endChar": 27
+      },
+      "revId": "069802e085d522c97d4b80df3be631855ab8525a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
