@@ -104,6 +104,24 @@
       "parentUuid": "00258b98_c694a9ea",
       "revId": "3aaee8ecf5559e5a4d042d18c37cfd1cd39ac646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2089fdc3_cfde0aab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-09T11:11:29Z",
+      "side": 1,
+      "message": "For TF-M v1.5.0 code freeze do we consider this patch? Mcuboot review is ongoing but it is unlikely that this PR will be merged before code freeze.",
+      "parentUuid": "b25ba132_efba9de1",
+      "revId": "3aaee8ecf5559e5a4d042d18c37cfd1cd39ac646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
