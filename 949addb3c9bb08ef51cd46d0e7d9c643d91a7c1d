@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a14d418_edb5b7b7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nand.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-09T02:15:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e0a79ec_2fae0335",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "949addb3c9bb08ef51cd46d0e7d9c643d91a7c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "098cac92_907e41de",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "494ac6aa_0bbbffd4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nand.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-09T02:15:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "098cac92_907e41de",
+      "range": {
+        "startLine": 29,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "949addb3c9bb08ef51cd46d0e7d9c643d91a7c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ec564d1_20071b9d",
@@ -60,6 +108,24 @@
       "writtenOn": "2021-11-08T13:51:09Z",
       "side": 1,
       "message": "no need to move this now",
+      "revId": "949addb3c9bb08ef51cd46d0e7d9c643d91a7c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473c3156_64a280dd",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-09T02:15:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ec564d1_20071b9d",
       "revId": "949addb3c9bb08ef51cd46d0e7d9c643d91a7c1d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
