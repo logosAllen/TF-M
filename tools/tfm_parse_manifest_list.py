@@ -52,18 +52,22 @@ class TemplateLoader(BaseLoader):
             source = f.read()
         return source, template, False
 
-def manifest_validation(partition_manifest):
+def manifest_validation(partition_manifest, pid):
     """
     This function validates FF-M compliance for partition manifest, and sets
     default values for optional attributes.
     More validation items will be added.
     """
 
-    # Service FF-M manifest validation
-    if 'services' not in partition_manifest.keys():
-        return partition_manifest
+    service_list = partition_manifest.get('services', [])
+    irq_list     = partition_manifest.get('irqs', [])
 
-    for service in partition_manifest['services']:
+    if len(service_list) == 0 and len(irq_list) == 0 and pid >= 256:
+        raise Exception('Service and IRQ at least one must be declared for {}'
+                        .format(partition_manifest['name']))
+
+    # Service FF-M manifest validation
+    for service in service_list:
         if 'version' not in service.keys():
             service['version'] = 1
         if 'version_policy' not in service.keys():
@@ -131,11 +135,14 @@ def process_partition_manifests(manifest_list_files, extra_manifests_list):
         # Check if partition ID is manually set
         if 'pid' not in manifest_item.keys():
             no_pid_manifest_idx.append(i)
-        # Check if partition ID is duplicated
-        elif manifest_item['pid'] in pid_list:
-            raise Exception('PID No. {pid} has already been used!'.format(pid=manifest_item['pid']))
+            pid = -1 # Assign negative PID to indicate that PID is not set
         else:
-            pid_list.append(manifest_item['pid'])
+            pid = manifest_item['pid']
+            if pid in pid_list:
+                # Check if partition ID is duplicated
+                raise Exception('PID No. {pid} has already been used!'.format(pid))
+            else:
+                pid_list.append(pid)
 
         # Replace environment variables in the manifest path
         manifest_path = os.path.expandvars(manifest_item['manifest'])
@@ -148,7 +155,7 @@ def process_partition_manifests(manifest_list_files, extra_manifests_list):
                 manifest_path = os.path.join(manifest_item['extra_path'], manifest_path).replace('\\', '/')
 
         with open(manifest_path) as manifest_file:
-            manifest = manifest_validation(yaml.safe_load(manifest_file))
+            manifest = manifest_validation(yaml.safe_load(manifest_file), pid)
 
         # Count the number of IPC partitions
         if manifest['psa_framework_version'] == 1.1 and manifest['model'] == 'IPC':
@@ -311,7 +318,10 @@ def process_stateless_services(partitions, stateless_index_max_num):
         # Skip the FF-M 1.0 partitions
         if partition['manifest']['psa_framework_version'] < 1.1:
             continue
-        for service in partition['manifest']['services']:
+
+        service_list = partition['manifest'].get('services', [])
+
+        for service in service_list:
             if 'connection_based' not in service:
                 raise Exception("'connection_based' is mandatory in FF-M 1.1 service!")
             if service['connection_based'] is False:
