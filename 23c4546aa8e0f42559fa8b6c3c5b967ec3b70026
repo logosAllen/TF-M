@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7f3613_ae0a302b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T03:25:37Z",
+      "side": 1,
+      "message": "Chris, you also need something in the script - tfm_parse_manifest_tool.py.\nHmmm...well, I think it\u0027s not too many code. I can try to create a patch.",
+      "parentUuid": "ba2bdd41_f97df6ce",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ffac30ff_1a1bdb8b",
@@ -138,6 +162,24 @@
       "side": 1,
       "message": "I could squash them all together, but personally I find smaller patches make for more productive reviews, and as it stands the system still builds and runs after both the first patch and this one. The first could potentially even be merged while this one is still under discussion.",
       "parentUuid": "ffac30ff_1a1bdb8b",
+      "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e24ff68_95d71b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T03:25:37Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "a4fd069f_99273370",
       "revId": "23c4546aa8e0f42559fa8b6c3c5b967ec3b70026",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
