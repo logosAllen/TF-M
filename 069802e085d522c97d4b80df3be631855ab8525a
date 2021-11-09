@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b480daf3_4d4953aa",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T07:11:11Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "069802e085d522c97d4b80df3be631855ab8525a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3c46bb_7729f2df",
+        "filename": "secure_fw/partitions/ns_agent/load_info_ns_agent.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T07:11:11Z",
+      "side": 1,
+      "message": "why is it changed to PRoT?",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 54,
+        "endChar": 61
+      },
+      "revId": "069802e085d522c97d4b80df3be631855ab8525a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468e189b_bcb492d9",
+        "filename": "secure_fw/partitions/ns_agent/tfm_psa_api_veneers.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T07:11:11Z",
+      "side": 1,
+      "message": "What\u0027s rational behind this renaming?",
+      "revId": "069802e085d522c97d4b80df3be631855ab8525a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
