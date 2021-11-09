@@ -16,6 +16,9 @@
 #define TFM_SP_IDLE_ID                          (1)
 #define INVALID_PARTITION_ID                    (~0U)
 
+/* PIDs below the base are reserved for TF-M internal usage */
+#define TFM_PID_BASE                            (256)
+
 /* Encode a magic number into version for validating partition info */
 #define PARTITION_INFO_VERSION_MASK             (0x0000FFFF)
 #define PARTITION_INFO_MAGIC_MASK               (0xFFFF0000)
