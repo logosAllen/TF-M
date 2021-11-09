@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c242b4_2a521877",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-09T08:27:39Z",
+      "side": 1,
+      "message": "All feedback addressed",
+      "revId": "bcbfc594c5df9875c2dc24aa2a797f86be61da8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee38caea_106c9d47",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-11-09T08:16:24Z",
       "side": 1,
       "message": "I suggest replacing this with the following two lines added to add_compile_options() above:\n---\n        $\u003c$\u003cAND:$\u003cCOMPILE_LANGUAGE:C,CXX\u003e,$\u003cBOOL:${TFM_DEBUG_SYMBOLS}\u003e\u003e:--debug\u003e\n        $\u003c$\u003cAND:$\u003cCOMPILE_LANGUAGE:ASM\u003e,$\u003cBOOL:${TFM_DEBUG_SYMBOLS}\u003e\u003e:-r\u003e\n---\nThis follows the changes for ARMCLANG and GNUARM closer.",
+      "revId": "bcbfc594c5df9875c2dc24aa2a797f86be61da8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472d4a41_63fd30c4",
+        "filename": "toolchain_IARARM.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-09T08:27:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee38caea_106c9d47",
       "revId": "bcbfc594c5df9875c2dc24aa2a797f86be61da8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
