@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9b11bf_7123092f",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-09T06:23:03Z",
+      "side": 1,
+      "message": "This part does not actually work because the Audit log does not have any services or irqs. It does not support \"IPC\" Model.\nTo make it work, some tweaks needed - remove audit log in the manifest list.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "6dbe105cf8b23891f59839c11c1ab7214821e675",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
