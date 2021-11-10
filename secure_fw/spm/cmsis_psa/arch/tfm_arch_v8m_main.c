@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -18,7 +18,10 @@
 #include "tfm_secure_api.h"
 #include "tfm_svcalls.h"
 #include "utilities.h"
-#if defined(__FPU_USED) && (__FPU_USED == 1U) && (CONFIG_TFM_SPE_FP >= 1)
+#if (defined(__FPU_USED) && (__FPU_USED == 1U) && (CONFIG_TFM_SPE_FP >= 1)) ||\
+    (defined(__ARM_FEATURE_MVE) && (__ARM_FEATURE_MVE >= 1U) && (CONFIG_TFM_SPE_MVE >= 1)) ||\
+    (defined(__FPU_USED) && (__FPU_USED == 1U) && defined(__ARM_FEATURE_MVE) &&\
+    (__ARM_FEATURE_MVE >= 1U) && (CONFIG_TFM_SPE_MVE_FP >= 1))
 #include "core_ext.h"
 #endif
 
@@ -264,16 +267,18 @@ void tfm_arch_set_secure_exception_priorities(void)
 
 void tfm_arch_config_extensions(void)
 {
-#if defined(__FPU_PRESENT) && (__FPU_PRESENT == 1U)
-    /* Configure Secure access to the FPU only if the secure image is being
-     * built with the FPU in use. This avoids introducing extra interrupt
-     * latency when the FPU is not used by the SPE.
+    /* Configure Secure access to the FPU and MVE only if the secure image is
+     * being built with the FPU or MVE in use. This avoids introducing extra
+     * interrupt latency when neither FPU nor MVE is used by the SPE.
      */
-#if defined(__FPU_USED) && (__FPU_USED == 1U)
-/* For secure uses FPU only */
-#if (CONFIG_TFM_SPE_FP >= 1)
+#if (defined(__FPU_PRESENT) && (__FPU_PRESENT == 1U) &&\
+     defined(__FPU_USED) && (__FPU_USED == 1U)) ||\
+    (defined(__ARM_FEATURE_MVE) && (__ARM_FEATURE_MVE >= 1U))
+/* For secure uses FPU or MVE only */
+#if (CONFIG_TFM_SPE_FP >= 1 || CONFIG_TFM_SPE_MVE >= 1 || CONFIG_SPE_MVE_FP >= 1)
 #ifdef __GNUC__
-    /* Enable Secure privileged and unprivilged access to the FP Extension */
+    /* Enable Secure privileged and unprivileged access to the FP and MVE
+       Extension */
     SCB->CPACR |= (3U << 10U*2U)     /* enable CP10 full access */
                   | (3U << 11U*2U);  /* enable CP11 full access */
 #endif
@@ -294,17 +299,16 @@ void tfm_arch_config_extensions(void)
                   | FPU_FPCCR_CLRONRET_Msk
                   | FPU_FPCCR_CLRONRETS_Msk;
 
-    /* If FPU is used by secure only, prevent non-secure from modifying FPU’s
-     * power setting.
+    /* If coprocessor CP10 and CP11 (FPU/MVE) is used by secure only,
+     * prevent non-secure from modifying power setting of CP10 and CP11.
      */
     SCnSCB->CPPWR |= SCnSCB_CPPWR_SUS11_Msk | SCnSCB_CPPWR_SUS10_Msk;
 
-    /* Disable Non-secure access to the Floating-point Extension.
+    /* Disable Non-secure access to the Floating-point and MVE Extension.
      */
     SCB->NSACR &= ~(SCB_NSACR_CP10_Msk | SCB_NSACR_CP11_Msk);
-#endif /* CONFIG_TFM_SPE_FP >= 1 */
-#endif /* __FPU_USED */
-#endif /* __FPU_PRESENT */
+#endif /* CONFIG_TFM_SPE_FP >= 1 || CONFIG_TFM_SPE_MVE >= 1 || CONFIG_SPE_MVE_FP >= 1 */
+#endif /* (__FPU_PRESENT && __FPU_USED) || __ARM_FEATURE_MVE */
 
 #if defined(__ARM_ARCH_8_1M_MAIN__)
     SCB->CCR |= SCB_CCR_TRD_Msk;
@@ -322,7 +326,7 @@ __attribute__((naked, noinline)) void tfm_arch_clear_fp_status(void)
                   );
 }
 
-#if (CONFIG_TFM_SPE_FP >= 1)
+#if (CONFIG_TFM_SPE_FP >= 1 || CONFIG_TFM_SPE_MVE >= 1 || CONFIG_SPE_MVE_FP >= 1)
 __attribute__((naked, noinline)) void tfm_arch_clear_fp_data(void)
 {
     __ASM volatile(
@@ -360,6 +364,9 @@ __attribute__((naked, noinline)) void tfm_arch_clear_fp_data(void)
                     "vmov s30, r0            \n"
                     "vmov s31, r0            \n"
                     "vmsr fpscr, r0          \n"
+#if (CONFIG_TFM_SPE_MVE >= 1 || CONFIG_SPE_MVE_FP >= 1)
+                    "vmsr vpr, r0            \n"
+#endif
                     "bx   lr                 \n"
                   );
 }
