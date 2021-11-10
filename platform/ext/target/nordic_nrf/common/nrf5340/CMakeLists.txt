@@ -45,12 +45,16 @@ target_sources(platform_s
         target_cfg.c
         $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c>
         ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf5340_application.c
+        $<$<BOOL:${TFM_ITS_ENCRYPT}>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_hal_its_encryption.c>
 )
 
 target_compile_definitions(platform_s
     PUBLIC
         NRF5340_XXAA_APPLICATION
         NRF_SKIP_FICR_NS_COPY_TO_RAM
+        $<$<BOOL:${TFM_ITS_ENCRYPT}>:TFM_ITS_ENCRYPT>
+        $<$<BOOL:${TFM_ITS_ENCRYPT}>:TFM_ITS_ENC_NONCE_SIZE=${TFM_ITS_ENC_NONCE_SIZE}>
+        $<$<BOOL:${TFM_ITS_ENCRYPT}>:TFM_ITS_ENC_TAG_SIZE=${TFM_ITS_ENC_TAG_SIZE}>
 )
 
 #========================= Platform Non-Secure ================================#

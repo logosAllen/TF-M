@@ -36,8 +36,32 @@
 static uint8_t asset_data[ITS_UTILS_ALIGN(ITS_BUF_SIZE,
                                           ITS_FLASH_MAX_ALIGNMENT)];
 
+#ifdef TFM_ITS_ENCRYPT
+
+#if ITS_BUF_SIZE != ITS_MAX_ASSET_SIZE
+#error "ITS_BUF_SIZE needs to be equal to the ITS_MAX_ASSET_SIZE when ITS encryption is enabled"
+#endif
+
+/* Buffer to store the encrypted asset data before it is stored in the filesystem.
+ */
+static uint8_t enc_asset_data[ITS_UTILS_ALIGN(ITS_BUF_SIZE,
+                                              ITS_FLASH_MAX_ALIGNMENT)];
+
+/* Global encryption counter which resets per boot. The counter ensures that the nonce will not be
+ * identical for consecutive file writes in the same session.
+ */
+static uint32_t g_enc_counter;
+
+/* The global nonce seed which is fetched in the initialization phase of ITS. The seed is used
+ * as part of the nonce and allows the platforms to diversify their nonces across resets. Note
+ * that the way that this seed is generated is platform specific, so the diversification is
+ * optional.
+ */
+static uint8_t g_enc_nonce_seed[TFM_ITS_ENC_NONCE_SIZE - sizeof(g_enc_counter)];
+#endif
+
 static uint8_t g_fid[ITS_FILE_ID_SIZE];
-static struct its_file_info_t g_file_info;
+static struct its_flash_fs_file_info_t g_file_info;
 
 static its_flash_fs_ctx_t fs_ctx_its;
 static struct its_flash_fs_config_t fs_cfg_its = {
@@ -66,6 +90,162 @@ static its_flash_fs_ctx_t *get_fs_ctx(int32_t client_id)
     return &fs_ctx_its;
 #endif
 }
+
+#ifdef TFM_ITS_ENCRYPT
+/**
+ * \brief Fills the AEAD additional data used for the encryption/decryption
+ *
+ * \details The additional data are not encypted their integrity is checked. For the ITS encryption
+ *          we use the file id, the file flags and the data size of the file as addditional data.
+ *
+ * \param[out]  aad       Additional data
+ * \param[in]   aad_size  Additional data size in bytes
+ * \param[in]   fid       Identifier of the file
+ * \param[in]   fid_size  Identifier of the file size in bytes
+ * \param[in]   flags     Flags of the file
+ * \param[in]   data_size Data size in bytes
+ *
+ * \retval PSA_SUCCESS                On success
+ * \retval PSA_ERROR_INVALID_ARGUMENT When the addditional data buffer is not the correct size
+ *
+ */
+static psa_status_t tfm_its_fill_enc_aad(uint8_t *aad,
+                                         size_t aad_size,
+                                         uint8_t *fid,
+                                         size_t fid_size,
+                                         uint32_t flags,
+                                         size_t data_size)
+
+{
+    /* Only the user flags are populated in the function which
+     * gets the file info from ITS (see its_flash_fs_file_get_info).
+     * We use the same flags for comformity.
+     */
+    uint32_t user_flags = flags & ITS_FLASH_FS_USER_FLAGS_MASK;
+
+    /* The additional data consist of the file id, the flags and the data size of the file */
+    if (aad_size != (ITS_FILE_ID_SIZE + sizeof(user_flags) + sizeof(data_size))) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    tfm_memcpy(aad, fid, fid_size);
+    tfm_memcpy(aad + fid_size, &user_flags, sizeof(user_flags));
+    tfm_memcpy(aad + fid_size + sizeof(user_flags), &data_size, sizeof(data_size));
+
+    return PSA_SUCCESS;
+}
+
+/**
+ * \brief Fills the AEAD nonce used for the encryption/decryption
+ *
+ * \param[out]  nonce            Nonce
+ * \param[in]   nonce_size       Nonce size in bytes
+ * \param[in]   nonce_seed       Nonce seed
+ * \param[in]   nonce_seed_size  Nonce seed size in bytes
+ * \param[in]   counter          Counter to include to the nonce
+ *
+ * \retval PSA_SUCCESS                On success
+ * \retval PSA_ERROR_INVALID_ARGUMENT When the nonce buffer is not the correct size
+ *
+ */
+static psa_status_t tfm_its_fill_enc_nonce(uint8_t *nonce,
+                                           size_t nonce_size,
+                                           uint8_t *nonce_seed,
+                                           size_t nonce_seed_size,
+                                           uint32_t counter)
+
+{
+    if( nonce_size != nonce_seed_size + sizeof(counter)){
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    tfm_memcpy(nonce, nonce_seed, nonce_seed_size);
+    tfm_memcpy(nonce + nonce_seed_size, &counter, sizeof(counter));
+
+    return PSA_SUCCESS;
+}
+
+/**
+ * \brief Perform encryption/decryption of the buffer using the tfm_hal_its_aead APIs
+ *
+ * \param[in]   finfo         Pointer to file information structure \ref its_flash_fs_file_info_t
+ * \param[in]   fid           File identifier
+ * \param[in]   fid_size      File identifier size in bytes
+ * \param[in]   input         Input buffer
+ * \param[in]   input_size    Input size in bytes
+ * \param[out]  output        Output buffer
+ * \param[in]   output_size   Output size in bytes
+ * \param[out]  output_length Output produced in bytes
+ * \param[in]   is_encrypt    Flag to specify the operation (encryption/decryption)
+ *
+ * \return PSA_SUCCESS on succesfull operation or a valid PSA error code
+ *
+ */
+static psa_status_t tfm_its_crypt_file(struct its_flash_fs_file_info_t *finfo,
+                                       uint8_t *fid,
+                                       size_t fid_size,
+                                       uint8_t *input,
+                                       size_t input_size,
+                                       uint8_t *output,
+                                       size_t output_size,
+                                       size_t *output_length,
+                                       bool is_encrypt)
+{
+
+    struct tfm_hal_its_aead_ctx aead_ctx = {0};
+    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+
+    status = tfm_hal_its_aead_set_deriv_label(&aead_ctx,
+                                              fid,
+                                              fid_size);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    status = tfm_hal_its_aead_set_nonce(&aead_ctx,
+                                        finfo->nonce,
+                                        sizeof(finfo->nonce));
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    status = tfm_hal_its_aead_set_aad(&aead_ctx,
+                                      finfo->aad,
+                                      sizeof(finfo->aad));
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    status = tfm_hal_its_aead_set_tag(&aead_ctx,
+                                      finfo->tag,
+                                      sizeof(finfo->tag));
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    if (is_encrypt) {
+        status = tfm_hal_its_aead_encrypt(&aead_ctx,
+                                          input,
+                                          input_size,
+                                          output,
+                                          output_size,
+                                          output_length);
+    } else {
+        status = tfm_hal_its_aead_decrypt(&aead_ctx,
+                                          input,
+                                          input_size,
+                                          output,
+                                          output_size,
+                                          output_length);
+    }
+
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    return PSA_SUCCESS;
+}
+#endif
 
 /**
  * \brief Maps a pair of client id and uid to a file id.
@@ -226,6 +406,14 @@ psa_status_t tfm_its_init(void)
 #endif /* PS_CREATE_FLASH_LAYOUT */
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */
 
+#ifdef TFM_ITS_ENCRYPT
+        if (status != PSA_SUCCESS) {
+            return status;
+        }
+
+        status = tfm_hal_its_aead_get_nonce_seed(g_enc_nonce_seed, sizeof(g_enc_nonce_seed));
+#endif
+
     return status;
 }
 
@@ -238,6 +426,14 @@ psa_status_t tfm_its_set(int32_t client_id,
     size_t write_size;
     size_t offset;
     uint32_t flags;
+    uint8_t *buffer_pnt = asset_data;
+
+#ifdef TFM_ITS_ENCRYPT
+    /* When encryption is enabled the whole file needs to fit in the global buffer */
+    if(data_length > sizeof(asset_data)){
+        return PSA_ERROR_BUFFER_TOO_SMALL;
+    }
+#endif
 
     /* Check that the UID is valid */
     if (uid == TFM_ITS_INVALID_UID) {
@@ -275,20 +471,66 @@ psa_status_t tfm_its_set(int32_t client_id,
     flags = (uint32_t)create_flags |
             ITS_FLASH_FS_FLAG_CREATE | ITS_FLASH_FS_FLAG_TRUNCATE;
 
+    /* Populate the file info for the new file */
+    g_file_info.size_max = data_length;
+    g_file_info.flags = flags;
+
     /* Iteratively read data from the caller and write it to the filesystem, in
      * chunks no larger than the size of the asset_data buffer.
      */
     do {
-        /* Write as much of the data as will fit in the asset_data buffer */
         write_size = ITS_UTILS_MIN(data_length, sizeof(asset_data));
 
         /* Read asset data from the caller */
         (void)its_req_mngr_read(asset_data, write_size);
 
+#ifdef TFM_ITS_ENCRYPT
+        status = tfm_its_fill_enc_aad(g_file_info.aad,
+                                      sizeof(g_file_info.aad),
+                                      g_fid,
+                                      sizeof(g_fid),
+                                      flags,
+                                      data_length);
+        if( status != PSA_SUCCESS ){
+            return status;
+        }
+
+        status = tfm_its_fill_enc_nonce(g_file_info.nonce,
+                                        sizeof(g_file_info.nonce),
+                                        g_enc_nonce_seed,
+                                        sizeof(g_enc_nonce_seed),
+                                        g_enc_counter);
+        if (status != PSA_SUCCESS) {
+            return status;
+        }
+
+        g_enc_counter++;
+
+        size_t  enc_output_size = 0;
+        status = tfm_its_crypt_file(&g_file_info,
+                                    g_fid,
+                                    sizeof(g_fid),
+                                    asset_data,
+                                    sizeof(asset_data),
+                                    enc_asset_data,
+                                    sizeof(enc_asset_data),
+                                    &enc_output_size,
+                                    true);
+
+        if (status != PSA_SUCCESS) {
+            return status;
+        }
+
+        g_file_info.plaintext_size = data_length;
+        g_file_info.size_max = enc_output_size;
+        buffer_pnt = enc_asset_data;
+
+#endif
+
         /* Write to the file in the file system */
-        status = its_flash_fs_file_write(get_fs_ctx(client_id), g_fid, flags,
-                                         data_length, write_size, offset,
-                                         asset_data);
+        status = its_flash_fs_file_write(get_fs_ctx(client_id), g_fid,
+                                         &g_file_info, write_size, offset,
+                                         buffer_pnt);
         if (status != PSA_SUCCESS) {
             return status;
         }
@@ -311,6 +553,9 @@ psa_status_t tfm_its_get(int32_t client_id,
 {
     psa_status_t status;
     size_t read_size;
+    /* The data size of the required file, this will be equal to the data_size
+     * argument when ITS encryption is not enabled */
+    size_t f_data_size;
 
 #ifdef TFM_PARTITION_TEST_PS
     /* The PS test partition can call tfm_its_get() through PS code. Treat it
@@ -329,6 +574,12 @@ psa_status_t tfm_its_get(int32_t client_id,
     /* Set file id */
     tfm_its_get_fid(client_id, uid, g_fid);
 
+#ifdef TFM_ITS_ENCRYPT
+        if (data_size > sizeof(asset_data)) {
+            return PSA_ERROR_BUFFER_TOO_SMALL;
+        }
+#endif
+
     /* Read file info */
     status = its_flash_fs_file_get_info(get_fs_ctx(client_id), g_fid,
                                         &g_file_info);
@@ -336,14 +587,20 @@ psa_status_t tfm_its_get(int32_t client_id,
         return status;
     }
 
+#ifdef TFM_ITS_ENCRYPT
+    f_data_size = g_file_info.plaintext_size;
+#else
+    f_data_size = g_file_info.size_current;
+#endif
+
     /* Boundary check the incoming request */
-    if (data_offset > g_file_info.size_current) {
+    if (data_offset > f_data_size) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     /* Copy the object data only from within the file boundary */
     data_size = ITS_UTILS_MIN(data_size,
-                              g_file_info.size_current - data_offset);
+                              f_data_size - data_offset);
 
     /* Update the size of the output data */
     *p_data_length = data_size;
@@ -355,6 +612,45 @@ psa_status_t tfm_its_get(int32_t client_id,
         /* Read as much of the data as will fit in the asset_data buffer */
         read_size = ITS_UTILS_MIN(data_size, sizeof(asset_data));
 
+#ifdef TFM_ITS_ENCRYPT
+        if ( g_file_info.size_max > sizeof(enc_asset_data) ){
+            return PSA_ERROR_BUFFER_TOO_SMALL;
+        }
+
+        /* When encryption is enabled we need to read the whole file */
+        status = its_flash_fs_file_read(get_fs_ctx(client_id), g_fid, g_file_info.size_max,
+                                        0, enc_asset_data);
+        if (status != PSA_SUCCESS) {
+            *p_data_length = 0;
+            return status;
+        }
+
+        status = tfm_its_fill_enc_aad(g_file_info.aad,
+                                      sizeof(g_file_info.aad),
+                                      g_fid,
+                                      sizeof(g_fid),
+                                      g_file_info.flags,
+                                      g_file_info.size_max);
+        if (status != PSA_SUCCESS) {
+            return PSA_ERROR_GENERIC_ERROR;
+        }
+
+        size_t output_size = 0;
+        status = tfm_its_crypt_file(&g_file_info,
+                                    g_fid,
+                                    sizeof(g_fid),
+                                    enc_asset_data,
+                                    g_file_info.size_max,
+                                    asset_data,
+                                    sizeof(asset_data),
+                                    &output_size,
+                                    false);
+
+
+        tfm_memcpy(asset_data, asset_data + data_offset, data_size);
+        tfm_memset(asset_data + data_size, 0x0, g_file_info.plaintext_size - data_size);
+
+#else
         /* Read file data from the filesystem */
         status = its_flash_fs_file_read(get_fs_ctx(client_id), g_fid, read_size,
                                         data_offset, asset_data);
@@ -362,6 +658,7 @@ psa_status_t tfm_its_get(int32_t client_id,
             *p_data_length = 0;
             return status;
         }
+#endif
 
         /* Write asset data to the caller */
         its_req_mngr_write(asset_data, read_size);
