@@ -13,7 +13,7 @@
 #include "tfm_hal_platform.h"
 #include "tfm_plat_defs.h"
 #include "uart_stdout.h"
-#if (CONFIG_TFM_FP == 2) && (TEST_NS_FPU == 1)
+#if (CONFIG_TFM_FLOAT_ABI == 2) && (TEST_NS_FPU == 1)
 #include "tfm_plat_test.h"
 #endif
 
@@ -55,7 +55,7 @@ enum tfm_hal_status_t tfm_hal_platform_init(void)
         return TFM_HAL_ERROR_GENERIC;
     }
 
-#if (CONFIG_TFM_FP == 2) && (TEST_NS_FPU == 1)
+#if (CONFIG_TFM_FLOAT_ABI == 2) && (TEST_NS_FPU == 1)
     /* Configure secure timer */
     tfm_plat_test_secure_timer_nvic_configure();
     if (!timer_cmsdk_is_initialized(&CMSDK_TIMER0_DEV_S)) {

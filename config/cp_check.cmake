@@ -9,7 +9,7 @@
 
 # Check compiler with mitigation for the VLLDM instruction security vulnerability or not.
 # For more information, please check https://developer.arm.com/support/arm-security-updates/vlldm-instruction-security-vulnerability.
-if (CONFIG_TFM_FP STREQUAL "hard")
+if (CONFIG_TFM_FLOAT_ABI STREQUAL "hard")
     # Create test C file.
     file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/cvetest.c "int x;")
     # Compile with mitigation -mfix-cmse-cve-2021-35465.

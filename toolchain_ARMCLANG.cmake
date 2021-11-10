@@ -86,10 +86,10 @@ macro(tfm_toolchain_set_processor_arch)
     if (DEFINED TFM_SYSTEM_PROCESSOR)
         set(CMAKE_SYSTEM_PROCESSOR       ${TFM_SYSTEM_PROCESSOR})
 
+        # MVE is currently not supported in case of armclang regardless of TFM_SYSTEM_MVE configuration
         if (DEFINED TFM_SYSTEM_MVE)
-            if(NOT TFM_SYSTEM_MVE)
-                string(APPEND CMAKE_SYSTEM_PROCESSOR "+nomve")
-            endif()
+            message(WARNING "MVE is currently not supported in case of armclang")
+            string(APPEND CMAKE_SYSTEM_PROCESSOR "+nomve")
         endif()
 
         if (DEFINED TFM_SYSTEM_DSP)
@@ -129,10 +129,10 @@ macro(tfm_toolchain_set_processor_arch)
     set(CMAKE_C_COMPILER_TARGET      arm-${CROSS_COMPILE})
     set(CMAKE_ASM_COMPILER_TARGET    arm-${CROSS_COMPILE})
 
+    # MVE is currently not supported in case of armclang regardless of TFM_SYSTEM_MVE configuration
     if (DEFINED TFM_SYSTEM_MVE)
-        if(NOT TFM_SYSTEM_MVE)
-            string(APPEND CMAKE_SYSTEM_ARCH "+nomve")
-        endif()
+        message(WARNING "MVE is currently not supported in case of armclang")
+        string(APPEND CMAKE_SYSTEM_ARCH "+nomve")
     endif()
 
     if (DEFINED TFM_SYSTEM_DSP)

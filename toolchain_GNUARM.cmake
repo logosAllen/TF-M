@@ -84,9 +84,27 @@ macro(tfm_toolchain_set_processor_arch)
         endif()
         if(GCC_VERSION VERSION_GREATER_EQUAL "8.0.0")
             if (DEFINED CONFIG_TFM_FP)
-                if(CONFIG_TFM_FP STREQUAL "0" AND
+                if(NOT CONFIG_TFM_FP AND
                    NOT TFM_SYSTEM_ARCHITECTURE STREQUAL "armv6-m")
                     string(APPEND CMAKE_SYSTEM_PROCESSOR "+nofp")
+                endif()
+            endif()
+        endif()
+
+        if (GCC_VERSION VERSION_GREATER_EQUAL "11.0.0")
+            if (DEFINED CONFIG_TFM_MVE)
+                if (NOT CONFIG_TFM_MVE AND
+                    TFM_SYSTEM_ARCHITECTURE STREQUAL "armv8.1-m.main")
+                    string(APPEND CMAKE_SYSTEM_PROCESSOR "+nomve")
+                endif()
+            endif()
+        endif()
+
+        if (GCC_VERSION VERSION_GREATER_EQUAL "11.0.0")
+            if (DEFINED CONFIG_TFM_MVE_FP)
+                if (NOT CONFIG_TFM_MVE_FP AND
+                    TFM_SYSTEM_ARCHITECTURE STREQUAL "armv8.1-m.main")
+                    string(APPEND CMAKE_SYSTEM_PROCESSOR "+nomve.fp")
                 endif()
             endif()
         endif()
@@ -112,11 +130,30 @@ macro(tfm_toolchain_set_processor_arch)
 
     if(GCC_VERSION VERSION_GREATER_EQUAL "8.0.0")
         if (DEFINED CONFIG_TFM_FP)
-            if(CONFIG_TFM_FP STREQUAL "hard")
+            if(CONFIG_TFM_FP)
                 string(APPEND CMAKE_SYSTEM_ARCH "+fp")
             endif()
         endif()
     endif()
+
+    if(GCC_VERSION VERSION_GREATER_EQUAL "11.0.0")
+        if (DEFINED CONFIG_TFM_MVE)
+            if (CONFIG_TFM_MVE AND
+                TFM_SYSTEM_ARCHITECTURE STREQUAL "armv8.1-m.main")
+                string(APPEND CMAKE_SYSTEM_ARCH "+mve")
+            endif()
+        endif()
+    endif()
+
+    if(GCC_VERSION VERSION_GREATER_EQUAL "11.0.0")
+        if (DEFINED CONFIG_TFM_MVE_FP)
+            if (CONFIG_TFM_MVE_FP AND
+                TFM_SYSTEM_ARCHITECTURE STREQUAL "armv8.1-m.main")
+                string(APPEND CMAKE_SYSTEM_ARCH "+mve.fp")
+            endif()
+        endif()
+    endif()
+
 endmacro()
 
 macro(tfm_toolchain_reload_compiler)
@@ -157,7 +194,7 @@ macro(tfm_toolchain_reload_compiler)
 
     set(BL2_COMPILER_CP_FLAG -mfloat-abi=soft)
 
-    if (CONFIG_TFM_FP STREQUAL "hard")
+    if (CONFIG_TFM_FLOAT_ABI STREQUAL "hard")
         set(COMPILER_CP_FLAG -mfloat-abi=hard -mfpu=${CONFIG_TFM_FP_ARCH})
         set(LINKER_CP_OPTION -mfloat-abi=hard -mfpu=${CONFIG_TFM_FP_ARCH})
     else()
