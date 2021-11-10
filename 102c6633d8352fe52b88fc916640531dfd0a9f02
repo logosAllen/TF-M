@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9870916d_0569778c",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-10T06:09:22Z",
+      "side": 1,
+      "message": "I don\u0027t think so.\nIf the entry_init ensure the success of init otherwise panic, then what\u0027s the meaning of having a return value?\npsa_status_t «entry_init»(void);\nAnd probably the thrd_fn_t should have return value as well.",
+      "parentUuid": "b1aecee6_64d1b5ce",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da5cae0a_6196b5ee",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 2
@@ -331,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d6cc392_828b201a",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-10T06:09:22Z",
+      "side": 1,
+      "message": "We can because this is the SFN backend.\nThere would be only special TFM Partitions that could be IPC model.",
+      "parentUuid": "51e1230c_c131f922",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd84c714_a8da7d08",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 2
@@ -366,6 +414,30 @@
       "side": 1,
       "message": "init funtion is void.",
       "parentUuid": "cd84c714_a8da7d08",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 54
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c134f6d2_c41f5412",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-10T06:09:22Z",
+      "side": 1,
+      "message": "It is psa_status_t «entry_init»(void);",
+      "parentUuid": "b52c1e29_7f6cd633",
       "range": {
         "startLine": 122,
         "startChar": 12,
