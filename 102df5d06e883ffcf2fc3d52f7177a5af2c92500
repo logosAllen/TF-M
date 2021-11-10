@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0173225_bcd9ca89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T15:24:08Z",
+      "side": 1,
+      "message": "Hi Abbas, thanks for the rework. I added some more comments that I missed on the first review.",
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955a3da8_c8ade00e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_aead.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T15:24:08Z",
+      "side": 1,
+      "message": "Can you add doxygen style comments for these new functions? Something similar to what is done in the current patches in review now.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 65
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a5ed05_15254d44",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_gcm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T15:24:08Z",
+      "side": 1,
+      "message": "Comment style:\n\n/*\n *\n */",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 80
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e95756_32b55a16",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_gcm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T15:24:08Z",
+      "side": 1,
+      "message": "Doxygen style comments also on these public functions.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d24f5f6_9e9ecb08",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_gcm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T15:24:08Z",
+      "side": 1,
+      "message": "Comment style:\n\n/*\n *\n */",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 80
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee55535b_51688ea6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T15:24:08Z",
+      "side": 1,
+      "message": "better to initialise this at the the beginning of the function grouped with other initialisations.",
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8cbaf0_e8d5ac4b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T15:24:08Z",
+      "side": 1,
+      "message": "Can you remove this as it\u0027s not used anywhere",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58a2989_7c4c2713",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T15:24:08Z",
+      "side": 1,
+      "message": "Please move to multiline comment style:\n\n/*\n *\n */",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 80
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
