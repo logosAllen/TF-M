@@ -74,6 +74,10 @@
 #define psa_skip                 psa_skip_sfn
 #define psa_write                psa_write_sfn
 #define psa_panic                psa_panic_sfn
+#define psa_irq_enable           psa_irq_enable_sfn
+#define psa_irq_disable          psa_irq_disable_sfn
+#define psa_eoi                  psa_eoi_sfn
+#define psa_reset_signal         psa_reset_signal_sfn
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
 #define psa_map_invec            psa_map_invec_sfn
