@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d1b8515_7d88cd8a",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-10T17:22:24Z",
+      "side": 1,
+      "message": "I\u0027m not questioning the typecast, but why we\u0027re returning the value in status at all. If this function gets called with status \u003d PSA_ERROR_GENERIC_ERROR, for example, it will send that error in the reply, but it will also return an error to the caller, which seems odd - shouldn\u0027t it return PSA_SUCCESS in that case?",
+      "parentUuid": "f0cf7670_26ec3de7",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 31
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a0bea6d_a55b80c6",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 2
@@ -605,6 +629,30 @@
       "side": 1,
       "message": "It is used by function psa_connect_sfn.",
       "parentUuid": "57dac595_5d61f075",
+      "range": {
+        "startLine": 250,
+        "startChar": 41,
+        "endLine": 250,
+        "endChar": 62
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5ad2b4_b7bfae27",
+        "filename": "secure_fw/spm/include/ffm/psa_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-10T17:22:24Z",
+      "side": 1,
+      "message": "I\u0027m not looking at where it\u0027s used but where the handle comes from. Seems there are two implementations of this function, ipc_replying(), which does this:\n\n    return (psa_status_t)status;\n\nand sfn_replying(), which does this:\n\n    return status;\n\nWhere is there an implementation that actually returns a connection handle?",
+      "parentUuid": "15be1306_d2acbdfc",
       "range": {
         "startLine": 250,
         "startChar": 41,
