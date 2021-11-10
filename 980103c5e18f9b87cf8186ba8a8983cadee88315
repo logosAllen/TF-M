@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0f48def_66cf2c28",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-11-10T18:19:29Z",
+      "side": 1,
+      "message": "Release start and branch creation is the same event and the anouncement. Will try to rephrase to avoid confusion.",
+      "parentUuid": "675b6876_efc5f908",
+      "revId": "980103c5e18f9b87cf8186ba8a8983cadee88315",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21a7849e_8af09142",
         "filename": "docs/releases/release_process.rst",
         "patchSetId": 5
@@ -48,6 +66,30 @@
       "writtenOn": "2021-11-10T12:45:49Z",
       "side": 1,
       "message": "I guess \"shall be fixed.\" is accurate enough.\nSome issues may not be caused by platforms :)",
+      "range": {
+        "startLine": 20,
+        "startChar": 42,
+        "endLine": 20,
+        "endChar": 78
+      },
+      "revId": "980103c5e18f9b87cf8186ba8a8983cadee88315",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed91498_4119071e",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-11-10T18:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21a7849e_8af09142",
       "range": {
         "startLine": 20,
         "startChar": 42,
