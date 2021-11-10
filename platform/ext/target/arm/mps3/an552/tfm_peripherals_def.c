@@ -86,7 +86,7 @@ struct platform_data_t tfm_peripheral_timer0 = {
 };
 
 struct platform_data_t tfm_peripheral_timer1 = {
-#if (CONFIG_TFM_FP == 2) && (TEST_NS_FPU == 1)
+#if (CONFIG_TFM_FLOAT_ABI == 2) && (TEST_NS_FPU == 1)
         SYSTIMER1_ARMV8_M_BASE_NS,
         SYSTIMER1_ARMV8_M_BASE_NS + 0xFFF,
         PPC_SP_DO_NOT_CONFIGURE,
