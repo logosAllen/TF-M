@@ -113,6 +113,11 @@ void sfn_comp_init_assuredly(struct partition_t *p_pt, uint32_t service_set)
             spm_stack_limit = p_pt->ctx_ctrl.sp_limit;
             spm_stack_base = p_pt->ctx_ctrl.sp;
         }
+
+        if (p_pldi->pid == TFM_SP_IDLE_ID) {
+            /* Assign a dummy for idle Partition because it calls psa_wait() */
+            p_pt->signals_allowed |= 0x1;
+        }
     }
 
     (void)service_set;
