@@ -118,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4f21a5_2be826d8",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-10T09:53:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a0bea6d_a55b80c6",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b62374c5_06a6aace",
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "it is copied, put renaming later.",
       "parentUuid": "b62374c5_06a6aace",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d10660b_43781ad7",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-10T09:53:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd9d084b_085bec20",
       "range": {
         "startLine": 27,
         "startChar": 24,
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "I don\u0027t think so.\nIf the entry_init ensure the success of init otherwise panic, then what\u0027s the meaning of having a return value?\npsa_status_t «entry_init»(void);\nAnd probably the thrd_fn_t should have return value as well.",
       "parentUuid": "b1aecee6_64d1b5ce",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4bb2579_f3f9a063",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-10T09:53:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9870916d_0569778c",
       "range": {
         "startLine": 55,
         "startChar": 12,
@@ -379,6 +451,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1781449_d551cee8",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-10T09:53:46Z",
+      "side": 1,
+      "message": "This is an intermedia patch hence use this code - when IDLE partition is stripped this checking can be removed as well.",
+      "parentUuid": "1d6cc392_828b201a",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd84c714_a8da7d08",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 2
@@ -438,6 +534,30 @@
       "side": 1,
       "message": "It is psa_status_t «entry_init»(void);",
       "parentUuid": "b52c1e29_7f6cd633",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 54
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20d4078_d98ece44",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-10T09:53:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c134f6d2_c41f5412",
       "range": {
         "startLine": 122,
         "startChar": 12,
