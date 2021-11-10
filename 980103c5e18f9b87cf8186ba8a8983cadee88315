@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c759ada4_a4a793ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-10T12:45:49Z",
+      "side": 1,
+      "message": "Minor comments. Otherwise LGTM.",
+      "revId": "980103c5e18f9b87cf8186ba8a8983cadee88315",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675b6876_efc5f908",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-10T12:45:49Z",
+      "side": 1,
+      "message": "nit: can we describe the announcement in a dedicated sentence?\n\nAt the first glance, I thought TF-M will only announce the creation of release branch. But TF-M shall announce the release plan at first, is it correct?",
+      "revId": "980103c5e18f9b87cf8186ba8a8983cadee88315",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a7849e_8af09142",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-10T12:45:49Z",
+      "side": 1,
+      "message": "I guess \"shall be fixed.\" is accurate enough.\nSome issues may not be caused by platforms :)",
+      "range": {
+        "startLine": 20,
+        "startChar": 42,
+        "endLine": 20,
+        "endChar": 78
+      },
+      "revId": "980103c5e18f9b87cf8186ba8a8983cadee88315",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
