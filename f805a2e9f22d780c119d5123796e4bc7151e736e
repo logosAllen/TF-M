@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bf20231_4a9ab83f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-10T10:04:06Z",
+      "side": 1,
+      "message": "Personally, I think it\u0027s cleaner with the switch statements. Further, this style is consistent with the cipher module, which was based on the code examples from the Mbed TLS design docs.",
+      "parentUuid": "7dfac681_d1cc54b8",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 5
+      },
+      "revId": "f805a2e9f22d780c119d5123796e4bc7151e736e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ec1349a_80755599",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-05T16:30:49Z",
       "side": 1,
       "message": "return an error",
+      "range": {
+        "startLine": 626,
+        "startChar": 8,
+        "endLine": 626,
+        "endChar": 15
+      },
+      "revId": "f805a2e9f22d780c119d5123796e4bc7151e736e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb45f81_e8121ee1",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-10T10:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ec1349a_80755599",
       "range": {
         "startLine": 626,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99cc5af_a65ef91d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-10T10:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a025671c_f2358e57",
+      "range": {
+        "startLine": 645,
+        "startChar": 8,
+        "endLine": 645,
+        "endChar": 15
+      },
+      "revId": "f805a2e9f22d780c119d5123796e4bc7151e736e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae17ec9b_015a0314",
@@ -110,6 +182,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05691a5b_756717c2",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-10T10:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae17ec9b_015a0314",
+      "range": {
+        "startLine": 674,
+        "startChar": 8,
+        "endLine": 674,
+        "endChar": 15
+      },
+      "revId": "f805a2e9f22d780c119d5123796e4bc7151e736e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02845403_79741a63",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-11-05T16:30:49Z",
       "side": 1,
       "message": "I prefer the ret \u003d gcm_process_cipher() to be out of the if condition. It makes it globally more readable and less prone to errors. Applies to other parts in the file.",
+      "range": {
+        "startLine": 677,
+        "startChar": 10,
+        "endLine": 677,
+        "endChar": 77
+      },
+      "revId": "f805a2e9f22d780c119d5123796e4bc7151e736e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c116d42d_12faf3b8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-10T10:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02845403_79741a63",
       "range": {
         "startLine": 677,
         "startChar": 10,
