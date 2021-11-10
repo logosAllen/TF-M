@@ -11,3 +11,4 @@ set(SECURE_UART1                        ON                   CACHE BOOL      "En
 set(SECURE_QSPI                         ON                   CACHE BOOL      "Enable secure QSPI")
 set(ITS_NUM_ASSETS                      "5"                  CACHE STRING    "The maximum number of assets to be stored in the Internal Trusted Storage area")
 set(MCUBOOT_UPGRADE_STRATEGY            "SWAP"               CACHE STRING    "Enable using scratch flash section for swapping images")
+set(NRF_NS_STORAGE                      OFF                  CACHE BOOL      "Enable non-secure storage partition")
