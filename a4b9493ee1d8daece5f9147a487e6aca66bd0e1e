@@ -93,6 +93,52 @@
       },
       "revId": "a4b9493ee1d8daece5f9147a487e6aca66bd0e1e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a649fa34_04c364a1",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T10:29:45Z",
+      "side": 0,
+      "message": "missing break on the correct patch set now. Apologies for the confusion.",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 4
+      },
+      "revId": "a4b9493ee1d8daece5f9147a487e6aca66bd0e1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a28e77_934ad490",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-10T10:29:45Z",
+      "side": 0,
+      "message": "Also here.",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "a4b9493ee1d8daece5f9147a487e6aca66bd0e1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
