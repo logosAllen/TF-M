@@ -16,6 +16,98 @@
       "message": "There is a bug in checkpatch hence ignore the CI reproted failure.",
       "revId": "3646f65fae548a56bfb850e79262a83953afce47",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b25ac5_ecaa150d",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-10T17:04:06Z",
+      "side": 1,
+      "message": "\"CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE\"?",
+      "range": {
+        "startLine": 18,
+        "startChar": 26,
+        "endLine": 18,
+        "endChar": 59
+      },
+      "revId": "3646f65fae548a56bfb850e79262a83953afce47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "871ce698_71ed688e",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-10T17:04:06Z",
+      "side": 1,
+      "message": "Again, NS_AGENT_TZ?",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "3646f65fae548a56bfb850e79262a83953afce47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b35cc583_a2879a1d",
+        "filename": "secure_fw/partitions/ns_agent/load_info_ns_agent.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-10T17:04:06Z",
+      "side": 1,
+      "message": "\"ns_agent_tz_stack\"?",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "3646f65fae548a56bfb850e79262a83953afce47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b897bb78_1660ba77",
+        "filename": "secure_fw/partitions/ns_agent/load_info_ns_agent.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-10T17:04:06Z",
+      "side": 1,
+      "message": "\"CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE\"?",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 71
+      },
+      "revId": "3646f65fae548a56bfb850e79262a83953afce47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
