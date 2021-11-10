@@ -19,6 +19,8 @@ void tfm_idle_thread(void)
          */
         if (psa_wait(PSA_WAIT_ANY, PSA_POLL) == 0) {
             __WFI();
+        } else {
+            psa_panic();
         }
     }
 
@@ -33,6 +35,8 @@ void tfm_idle_thread(void)
          */
         if (psa_wait(PSA_WAIT_ANY, PSA_POLL) == 0) {
             __WFI();
+        } else {
+            psa_panic();
         }
     }
 #endif
