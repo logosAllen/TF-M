@@ -82,6 +82,22 @@ macro(tfm_toolchain_set_processor_arch)
                 endif()
             endif()
         endif()
+
+        if (DEFINED TFM_SYSTEM_MVE)
+            if (TFM_SYSTEM_MVE)
+                if (DEFINED CONFIG_TFM_SPE_MVE)
+                    if(CONFIG_TFM_SPE_MVE STREQUAL "0")
+                        string(APPEND CMAKE_SYSTEM_PROCESSOR "+nomve")
+                    endif()
+                endif()
+
+                if (DEFINED CONFIG_TFM_SPE_MVE_FP)
+                    if(CONFIG_TFM_SPE_MVE STREQUAL "0")
+                        string(APPEND CMAKE_SYSTEM_PROCESSOR "+nomve.fp")
+                    endif()
+                endif()
+            endif()
+        endif()
     endif()
 
     # CMAKE_SYSTEM_ARCH variable is not a built-in CMAKE variable. It is used to
@@ -106,6 +122,22 @@ macro(tfm_toolchain_set_processor_arch)
         if (DEFINED CONFIG_TFM_SPE_FP)
             if(CONFIG_TFM_SPE_FP STRGREATER 0)
                 string(APPEND CMAKE_SYSTEM_ARCH "+fp")
+            endif()
+        endif()
+    endif()
+
+    if (DEFINED TFM_SYSTEM_MVE)
+        if (TFM_SYSTEM_MVE)
+            if (DEFINED CONFIG_TFM_SPE_MVE)
+                if(CONFIG_TFM_SPE_MVE STRGREATER 0)
+                    string(APPEND CMAKE_SYSTEM_ARCH "+mve")
+                endif()
+            endif()
+
+            if (DEFINED CONFIG_TFM_SPE_MVE_FP)
+                if(CONFIG_TFM_SPE_MVE_FP STRGREATER 0)
+                    string(APPEND CMAKE_SYSTEM_ARCH "+mve.fp")
+                endif()
             endif()
         endif()
     endif()
@@ -142,10 +174,14 @@ macro(tfm_toolchain_reload_compiler)
 
     set(BL2_COMPILER_CP_FLAG -mfloat-abi=soft)
 
-    if (CONFIG_TFM_SPE_FP STREQUAL "2")
+    if (CONFIG_TFM_SPE_FP     STREQUAL "2" OR
+        CONFIG_TFM_SPE_MVE    STREQUAL "2" OR
+        CONFIG_TFM_SPE_MVE_FP STREQUAL "2")
         set(COMPILER_CP_FLAG -mfloat-abi=hard -mfpu=${CONFIG_TFM_FP_ARCH})
         set(LINKER_CP_OPTION -mfloat-abi=hard -mfpu=${CONFIG_TFM_FP_ARCH})
-    elseif (CONFIG_TFM_SPE_FP STREQUAL "1")
+    elseif (CONFIG_TFM_SPE_FP     STREQUAL "1" OR
+            CONFIG_TFM_SPE_MVE    STREQUAL "1" OR
+            CONFIG_TFM_SPE_MVE_FP STREQUAL "1")
         set(COMPILER_CP_FLAG -mfloat-abi=softfp -mfpu=${CONFIG_TFM_FP_ARCH})
         set(LINKER_CP_OPTION -mfloat-abi=softfp -mfpu=${CONFIG_TFM_FP_ARCH})
     else()

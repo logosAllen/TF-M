@@ -104,10 +104,27 @@ static fih_int tfm_core_init(void)
 #if (CONFIG_TFM_SPE_FP == 0)
     SPMLOG_INFMSG("TF-M FP mode: Software\r\n");
 #elif (CONFIG_TFM_SPE_FP == 1)
-    SPMLOG_INFMSG("TF-M FP mode: Hybird\r\n");
+    SPMLOG_INFMSG("TF-M FP mode: Hybrid\r\n");
 #elif (CONFIG_TFM_SPE_FP == 2)
     SPMLOG_INFMSG("TF-M FP mode: Hardware\r\n");
 #endif
+
+#if (CONFIG_TFM_SPE_MVE == 0)
+    SPMLOG_INFMSG("TF-M MVE-I mode: Software\033[0m\r\n");
+#elif (CONFIG_TFM_SPE_MVE == 1)
+    SPMLOG_INFMSG("TF-M MVE-I mode: Hybrid\033[0m\r\n");
+#elif (CONFIG_TFM_SPE_MVE == 2)
+    SPMLOG_INFMSG("TF-M MVE-I mode: Hardware\033[0m\r\n");
+#endif
+
+#if (CONFIG_TFM_SPE_MVE_FP == 0)
+    SPMLOG_INFMSG("TF-M MVE-FP mode: Software\033[0m\r\n");
+#elif (CONFIG_TFM_SPE_MVE_FP == 1)
+    SPMLOG_INFMSG("TF-M MVE-FP mode: Hybrid\033[0m\r\n");
+#elif (CONFIG_TFM_SPE_MVE_FP == 2)
+    SPMLOG_INFMSG("TF-M MVE-FP mode: Hardware\033[0m\r\n");
+#endif
+
 
 #if (CONFIG_TFM_SPE_FP >= 1)
 #ifdef CONFIG_TFM_LAZY_STACKING_SPE
@@ -151,7 +168,7 @@ int main(void)
      */
     tfm_arch_set_secure_exception_priorities();
 
-#if (CONFIG_TFM_SPE_FP >= 1)
+#if (CONFIG_TFM_SPE_FP >= 1 || CONFIG_TFM_SPE_MVE >= 1 || CONFIG_SPE_MVE_FP >= 1)
     tfm_arch_clear_fp_data();
 #endif
 

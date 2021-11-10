@@ -56,6 +56,10 @@ set(TFM_EXCEPTION_INFO_DUMP             OFF         CACHE BOOL      "On fatal er
 set(CONFIG_TFM_SPE_FP                   0           CACHE STRING    "FP ABI type in SPE: 0-software, 1-hybird, 2-hardware")
 set(CONFIG_TFM_LAZY_STACKING_SPE        OFF         CACHE BOOL      "Disable lazy stacking from SPE")
 
+set(CONFIG_TFM_SPE_MVE                  0           CACHE STRING    "FP ABI type in SPE using MVE: 0-software, 1-hybird, 2-hardware")
+
+set(CONFIG_TFM_SPE_MVE_FP               0           CACHE STRING    "FP ABI type in SPE MVE.FP: 0-software, 1-hybird, 2-hardware")
+
 ############################ Platform ##########################################
 
 set(TFM_MULTI_CORE_TOPOLOGY             OFF         CACHE BOOL      "Whether to build for a dual-cpu architecture")
@@ -172,3 +176,9 @@ set_property(CACHE TFM_FIH_PROFILE PROPERTY STRINGS "OFF;LOW;MEDIUM;HIGH")
 ########################## FP #################################################
 
 set_property(CACHE CONFIG_TFM_SPE_FP PROPERTY STRINGS "0;1;2")
+
+########################## MVE #################################################
+
+set_property(CACHE CONFIG_TFM_SPE_MVE   PROPERTY    STRINGS         "0;1;2")
+
+set_property(CACHE CONFIG_TFM_SPE_MVE_FP PROPERTY    STRINGS         "0;1;2")
