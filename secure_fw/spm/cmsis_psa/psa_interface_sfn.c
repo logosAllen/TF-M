@@ -43,12 +43,15 @@ psa_status_t psa_call_pack_sfn(psa_handle_t handle, uint32_t ctrl_param,
 
 psa_signal_t psa_wait_sfn(psa_signal_t signal_mask, uint32_t timeout)
 {
-    /*
-     * TODO:
-     *   Need to trigger scheduler here, when 'psa_wait'
-     *   is needed (interrupt case, e.g.).
-     */
-    return tfm_spm_partition_psa_wait(signal_mask, timeout);
+    psa_signal_t signal;
+
+    signal = tfm_spm_partition_psa_wait(signal_mask, timeout);
+
+    if (THRD_EXPECTING_SCHEDULE()) {
+        return tfm_arch_trigger_pendsv();
+    } else {
+        return signal;
+    }
 }
 
 size_t psa_read_sfn(psa_handle_t msg_handle, uint32_t invec_idx,
@@ -111,6 +114,31 @@ void psa_close_sfn(psa_handle_t handle)
 
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API */
 
+void psa_panic_sfn(void)
+{
+    tfm_spm_partition_psa_panic();
+}
+
+void psa_irq_enable_sfn(psa_signal_t irq_signal)
+{
+    tfm_spm_partition_psa_irq_enable(irq_signal);
+}
+
+psa_irq_status_t psa_irq_disable_sfn(psa_signal_t irq_signal)
+{
+    return tfm_spm_partition_psa_irq_disable(irq_signal);
+}
+
+void psa_eoi_sfn(psa_signal_t irq_signal)
+{
+    tfm_spm_partition_psa_eoi(irq_signal);
+}
+
+void psa_reset_signal_sfn(psa_signal_t irq_signal)
+{
+    tfm_spm_partition_psa_reset_signal(irq_signal);
+}
+
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
 
 const void *psa_map_invec_sfn(psa_handle_t msg_handle, uint32_t invec_idx)
@@ -135,8 +163,3 @@ void psa_unmap_outvec_sfn(psa_handle_t msg_handle, uint32_t outvec_idx,
 }
 
 #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
-
-void psa_panic_sfn(void)
-{
-    tfm_spm_partition_psa_panic();
-}

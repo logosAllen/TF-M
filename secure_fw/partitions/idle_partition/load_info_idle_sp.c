@@ -13,6 +13,8 @@
 #include "load/asset_defs.h"
 
 #define IDLE_SP_STACK_SIZE      (0x100)
+#define IDLE_SP_NSERVS          (1)
+#define IDLE_SP_DUMMY_SIGNAL    (1U << 4)
 
 struct partition_tfm_sp_idle_load_info_t {
     /* common length load data */
@@ -20,6 +22,7 @@ struct partition_tfm_sp_idle_load_info_t {
     /* per-partition variable length load data */
     uintptr_t                       stack_addr;
     uintptr_t                       heap_addr;
+    struct service_load_info_t      services[IDLE_SP_NSERVS];
 } __attribute__((aligned(4)));
 
 /* Entrypoint function declaration */
@@ -43,11 +46,21 @@ const struct partition_tfm_sp_idle_load_info_t
         .stack_size                 = IDLE_SP_STACK_SIZE,
         .heap_size                  = 0,
         .ndeps                      = 0,
-        .nservices                  = 0,
+        .nservices                  = IDLE_SP_NSERVS,
         .nassets                    = 0,
     },
     .stack_addr                     = (uintptr_t)idle_sp_stack,
     .heap_addr                      = 0,
+    .services = {      /* A dummy service that should not be called by anyone */
+        {
+            .name_strid             = STRING_PTR_TO_STRID("IDLE_SP_DUMMY"),
+            .signal                 = IDLE_SP_DUMMY_SIGNAL,
+            .sid                    = 0xFFFFFFFF,
+            .flags                  = 0
+                                    | SERVICE_VERSION_POLICY_STRICT,
+            .version                = 1,
+        }
+    }
 };
 
 /* Placeholder for partition runtime space. Do not reference it. */
@@ -57,3 +70,9 @@ __root
 #endif
 static struct partition_t tfm_idle_partition_runtime_item
     __attribute__((used, section(".bss.part_runtime")));
+#if defined(__ICCARM__)
+#pragma location = ".bss.serv_runtime"
+__root
+#endif /* __ICCARM__ */
+static struct service_t tfm_sp_idle_service_runtime_item[IDLE_SP_NSERVS]
+    __attribute__((used, section(".bss.serv_runtime")));

@@ -115,7 +115,10 @@ void sfn_comp_init_assuredly(struct partition_t *p_pt, uint32_t service_set)
         }
     }
 
-    (void)service_set;
+    /* TF-M internal Partitions can still be IPC Model even in SFN backend */
+    if (p_pt->p_ldinf->flags & PARTITION_MODEL_IPC) {
+        p_pt->signals_allowed |= service_set;
+    }
 }
 
 static void spm_thread_fn(void *p)
