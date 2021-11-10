@@ -52,12 +52,13 @@ tfm_invalid_config(TEST_PSA_API STREQUAL "STORAGE" AND NOT TFM_PARTITION_PROTECT
 
 ########################## FPU ################################################
 
-tfm_invalid_config(NOT (CONFIG_TFM_FP STREQUAL "soft" OR CONFIG_TFM_FP STREQUAL "hard"))
-tfm_invalid_config(NOT CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CONFIG_TFM_FP STREQUAL "hard")
-tfm_invalid_config((NOT CONFIG_TFM_FP_ARCH) AND CONFIG_TFM_FP STREQUAL "hard")
-tfm_invalid_config((NOT TFM_PSA_API) AND CONFIG_TFM_FP STREQUAL "hard")
-tfm_invalid_config(CONFIG_TFM_FP STREQUAL "soft" AND CONFIG_TFM_LAZY_STACKING)
-tfm_invalid_config(CONFIG_TFM_FP STREQUAL "hard" AND NOT CONFIG_TFM_ENABLE_FPU)
+tfm_invalid_config(NOT (CONFIG_TFM_FLOAT_ABI STREQUAL "soft" OR CONFIG_TFM_FLOAT_ABI STREQUAL "hard"))
+tfm_invalid_config((NOT CONFIG_TFM_FP) AND (NOT CONFIG_TFM_MVE) AND (NOT CONFIG_TFM_MVE_FP) AND (CONFIG_TFM_FLOAT_ABI STREQUAL "hard"))
+tfm_invalid_config(NOT CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CONFIG_TFM_FLOAT_ABI STREQUAL "hard")
+tfm_invalid_config((NOT CONFIG_TFM_FP_ARCH) AND CONFIG_TFM_FLOAT_ABI STREQUAL "hard")
+tfm_invalid_config((NOT TFM_PSA_API) AND CONFIG_TFM_FLOAT_ABI STREQUAL "hard")
+tfm_invalid_config(CONFIG_TFM_FLOAT_ABI STREQUAL "soft" AND CONFIG_TFM_LAZY_STACKING)
+tfm_invalid_config(CONFIG_TFM_FLOAT_ABI STREQUAL "hard" AND NOT CONFIG_TFM_ENABLE_CP10CP11)
 
 ########################## BL2 #################################################
 

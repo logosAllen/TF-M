@@ -86,7 +86,7 @@ static fih_int tfm_core_init(void)
 
     SPMLOG_DBGMSGVAL("TF-M isolation level is: ", TFM_LVL);
 
-#if (CONFIG_TFM_FP == 2)
+#if (CONFIG_TFM_FLOAT_ABI == 2)
     SPMLOG_INFMSG("TF-M FP mode: Hardware\r\n");
 #ifdef CONFIG_TFM_LAZY_STACKING
     SPMLOG_INFMSG("Lazy stacking enabled\r\n");
@@ -127,7 +127,7 @@ int main(void)
      */
     tfm_arch_set_secure_exception_priorities();
 
-#if (CONFIG_TFM_FP >= 1)
+#if (CONFIG_TFM_FLOAT_ABI >= 1)
     tfm_arch_clear_fp_data();
 #endif
 

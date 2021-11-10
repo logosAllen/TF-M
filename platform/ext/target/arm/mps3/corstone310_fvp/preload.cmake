@@ -12,4 +12,3 @@
 
 # Set architecture
 set(TFM_SYSTEM_ARCHITECTURE armv8.1-m.main)
-set(TFM_SYSTEM_MVE OFF)
