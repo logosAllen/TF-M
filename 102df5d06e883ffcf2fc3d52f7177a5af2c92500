@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c323ce1_2f29444a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_aead.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-11T12:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "955a3da8_c8ade00e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 65
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8a5ed05_15254d44",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-10T15:24:08Z",
       "side": 1,
       "message": "Comment style:\n\n/*\n *\n */",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 80
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84a84f1_b93ad015",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_gcm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-11T12:44:52Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "a8a5ed05_15254d44",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07248553_90bafa37",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_gcm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-11T12:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e95756_32b55a16",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d24f5f6_9e9ecb08",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-11-10T15:24:08Z",
       "side": 1,
       "message": "Comment style:\n\n/*\n *\n */",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 80
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9eadaf_45303b5d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_gcm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-11T12:44:52Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "5d24f5f6_9e9ecb08",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -127,6 +223,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabc109d_8922e5f8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-11T12:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee55535b_51688ea6",
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db8cbaf0_e8d5ac4b",
@@ -150,6 +264,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c629ea2a_e8bf5715",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-11T12:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db8cbaf0_e8d5ac4b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c58a2989_7c4c2713",
@@ -163,6 +301,30 @@
       "writtenOn": "2021-11-10T15:24:08Z",
       "side": 1,
       "message": "Please move to multiline comment style:\n\n/*\n *\n */",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 80
+      },
+      "revId": "102df5d06e883ffcf2fc3d52f7177a5af2c92500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8f8a61_9da46a27",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-11-11T12:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58a2989_7c4c2713",
       "range": {
         "startLine": 577,
         "startChar": 0,
