@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22827f4d_f83a7503",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-11T02:38:05Z",
+      "side": 1,
+      "message": "Need to check if scheduling is required:\n    psa_signal_t signal;\n\n    signal \u003d tfm_spm_partition_psa_wait(signal_mask, timeout);\n\n    if (THRD_EXPECTING_SCHEDULE()) {\n        return tfm_arch_trigger_pendsv();\n    } else {\n        return signal;\n    }",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 60
+      },
+      "revId": "cffa6e02dc4ed4120aa3082169135bcc7576eb39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
