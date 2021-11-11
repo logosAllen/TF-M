@@ -75,6 +75,30 @@
       },
       "revId": "236825915f5e0ac272b647491982599350e6c079",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901263c0_996e2bdc",
+        "filename": "interface/include/psa_manifest/pid.h.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-11T22:30:44Z",
+      "side": 1,
+      "message": "It would be nice if we could use the #defines from partition_defs.h in tools/tfm_manifest_list.yaml (\"pid\": \"TFM_SP_NON_SECURE_ID\").",
+      "parentUuid": "5172067d_69cd8c52",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 76
+      },
+      "revId": "236825915f5e0ac272b647491982599350e6c079",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
