@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218ff713_3f38f216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-11T02:50:50Z",
+      "side": 1,
+      "message": "Verified with the test cases https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/12414, manually set PSA_FRAMEWORK_HAS_MM_IOVEC to 1 to enable the MMIO test.",
+      "revId": "8bfa28b5df0e2097c8df53f01febc40d9f0fcb91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
