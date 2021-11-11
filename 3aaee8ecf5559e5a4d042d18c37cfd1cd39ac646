@@ -122,6 +122,24 @@
       "parentUuid": "b25ba132_efba9de1",
       "revId": "3aaee8ecf5559e5a4d042d18c37cfd1cd39ac646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537fa9a5_3e36499c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-11T03:10:02Z",
+      "side": 1,
+      "message": "Hi Michel,\nI noticed that the CI of the MCUboot PR fails. So I am afraid this patch could have the possibility of breaking other platforms. Open CI does not cover all the platforms anyway. So I suggest speeding up the merging of the MCUboot PR.",
+      "parentUuid": "2089fdc3_cfde0aab",
+      "revId": "3aaee8ecf5559e5a4d042d18c37cfd1cd39ac646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
