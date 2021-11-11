@@ -88,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63390371_df929c1f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_asymmetric_encryption.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-11T09:18:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f17c826d_3a6b2948",
+      "revId": "dc83c4402133ddc91da3cd8aa716c94c448f762c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e187b431_1c8d4e77",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "reworked",
       "parentUuid": "e187b431_1c8d4e77",
+      "revId": "dc83c4402133ddc91da3cd8aa716c94c448f762c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9aedc8d_fe6d62ea",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_asymmetric_encryption.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-11T09:18:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc5c1193_7c94bfb2",
       "revId": "dc83c4402133ddc91da3cd8aa716c94c448f762c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
