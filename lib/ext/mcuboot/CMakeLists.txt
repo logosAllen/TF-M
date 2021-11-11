@@ -10,14 +10,11 @@ set(FETCHCONTENT_QUIET FALSE)
 
 # Set to not download submodules if that option is available.
 # Because of https://gitlab.kitware.com/cmake/cmake/-/issues/20579 CMP0097 is
-# non-functional until cmake 3.18.0.
-if(${CMAKE_VERSION} VERSION_GREATER_EQUAL "3.18.0")
-    cmake_policy(SET CMP0097 NEW)
-    set(MCUBOOT_SUBMODULES "")
-else()
-    # Workaround for not having CMP0097. Fetch the smallest submodule.
-    set(MCUBOOT_SUBMODULES "boot/cypress/libs/cy-mbedtls-acceleration/")
-endif()
+# non-functional in any version (at least in Windows)
+cmake_policy(SET CMP0097 NEW)
+#set(MCUBOOT_SUBMODULES "")
+# Workaround for not working CMP0097, seting to a directory with no submpdules
+set(MCUBOOT_SUBMODULES "docs")
 
 if ("${MCUBOOT_PATH}" STREQUAL "DOWNLOAD")
     FetchContent_Declare(mcuboot
