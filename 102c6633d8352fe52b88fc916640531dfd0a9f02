@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "409a5050_549c3724",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-11T03:11:49Z",
+      "side": 1,
+      "message": "Make sense, make it PSA_SUCCESS under IPC model.",
+      "parentUuid": "9d1b8515_7d88cd8a",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 31
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a0bea6d_a55b80c6",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 2
@@ -653,6 +677,30 @@
       "side": 1,
       "message": "I\u0027m not looking at where it\u0027s used but where the handle comes from. Seems there are two implementations of this function, ipc_replying(), which does this:\n\n    return (psa_status_t)status;\n\nand sfn_replying(), which does this:\n\n    return status;\n\nWhere is there an implementation that actually returns a connection handle?",
       "parentUuid": "15be1306_d2acbdfc",
+      "range": {
+        "startLine": 250,
+        "startChar": 41,
+        "endLine": 250,
+        "endChar": 62
+      },
+      "revId": "102c6633d8352fe52b88fc916640531dfd0a9f02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ee9c98_996d6d1f",
+        "filename": "secure_fw/spm/include/ffm/psa_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-11T03:11:49Z",
+      "side": 1,
+      "message": "It is for SFN model, function name \"psa_connect_sfn\".\n\n\u0027psa_connect\u0027 contains a message method to deliver the message to the service; and a reply method to put the returned result. In SFN model, these two methods are called in \u0027psa_connect_sfn\u0027, and the \u0027tfm_spm_partition_psa_reply\u0027 returns the handle value. In \u0027tfm_spm_partition_psa_reply\u0027 it calls \u0027replying\u0027 method with a handle value.\n\nLet me add a comment here.",
+      "parentUuid": "3b5ad2b4_b7bfae27",
       "range": {
         "startLine": 250,
         "startChar": 41,
