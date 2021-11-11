@@ -140,6 +140,24 @@
       "parentUuid": "2089fdc3_cfde0aab",
       "revId": "3aaee8ecf5559e5a4d042d18c37cfd1cd39ac646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11c30a3_813b88ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-11T08:28:53Z",
+      "side": 1,
+      "message": "Hello,\nThe failing test from MCUBOOT CI reports a signed off that is missing. And then the failing test were not executed. Since the signed off has been fixed, but CI test has not been executed.",
+      "parentUuid": "537fa9a5_3e36499c",
+      "revId": "3aaee8ecf5559e5a4d042d18c37cfd1cd39ac646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
