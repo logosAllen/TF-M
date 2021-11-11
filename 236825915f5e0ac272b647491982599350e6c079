@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1542ffa0_c2639409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-11T01:24:57Z",
+      "side": 1,
+      "message": "Hi,\n\nMoving into the manifest scheme is to help service developers to make their work align with FFM. The manifest can be the service definition file (project file?) and others are the source code. (Build system file should be included in FFM  scope but current it is missing as it is not that complete, hence it is a trade-off now and for quite a period).\n\nA standard partition contains at least one service or interrupt. \nSpecial partitions (not a standard one) can skip manifest schemes such as NS Agent unless there are advantages the manifest scheme can provide (For easier MMIO binding, e.g.). \n\nHence this template is for standard partitions, that\u0027s why the limitation is here.\n\nWondered if it is okay that the mailbox agent uses a C source for load info, as it does not provide any service (I saw a dummy in the manifest).",
+      "revId": "236825915f5e0ac272b647491982599350e6c079",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
