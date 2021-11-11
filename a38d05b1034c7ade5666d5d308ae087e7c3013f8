@@ -33,6 +33,24 @@
       "message": "Can you please rebase the patch? I guess the merge conflict is caused by change of BL2_HEADER/TAILER size definitions:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12274/3\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12317/2",
       "revId": "a38d05b1034c7ade5666d5d308ae087e7c3013f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fe9400_f40f6755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-11-11T07:08:08Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d1311bea_ca13fa92",
+      "revId": "a38d05b1034c7ade5666d5d308ae087e7c3013f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
