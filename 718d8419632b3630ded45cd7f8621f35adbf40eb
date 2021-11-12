@@ -172,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab0e3cab_9ea8627b",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-12T09:56:05Z",
+      "side": 1,
+      "message": "So the list operations are not covered in this change https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12448/1/secure_fw/spm/cmsis_psa/spm_ipc.c？\nBetter to protect the list operation alone to decrease the time of keeping IRQ disabled, I guess.",
+      "parentUuid": "efd9392c_7aa1a35d",
+      "revId": "718d8419632b3630ded45cd7f8621f35adbf40eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c15e368_f2f72735",
         "filename": "secure_fw/spm/ffm/psa_api.c",
         "patchSetId": 1
@@ -207,6 +225,30 @@
       "side": 1,
       "message": "It is also required when multiple secure context is involved.",
       "parentUuid": "7c15e368_f2f72735",
+      "range": {
+        "startLine": 785,
+        "startChar": 4,
+        "endLine": 785,
+        "endChar": 26
+      },
+      "revId": "718d8419632b3630ded45cd7f8621f35adbf40eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e46099_9628ac84",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-12T09:56:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a67ba45_c73f011b",
       "range": {
         "startLine": 785,
         "startChar": 4,
