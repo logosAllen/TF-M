@@ -52,6 +52,24 @@
       "parentUuid": "1f05b1af_a98e14f8",
       "revId": "8734cb37d7b61f4d3d9597ca6a209e97f77d9149",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824768dd_8427be84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-11-12T08:16:53Z",
+      "side": 1,
+      "message": "Hi David,\nYes both this and https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12398 are essential for our platform, if we could get them merged prior to the close window for the upcoming release that would be great.\nThanks,\nJamie",
+      "parentUuid": "81ed31d3_ed2d61a2",
+      "revId": "8734cb37d7b61f4d3d9597ca6a209e97f77d9149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
