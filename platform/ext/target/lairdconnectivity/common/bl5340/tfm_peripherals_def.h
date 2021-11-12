@@ -80,10 +80,10 @@ extern struct platform_data_t tfm_peripheral_mutex;
 extern struct platform_data_t tfm_peripheral_qdec0;
 extern struct platform_data_t tfm_peripheral_qdec1;
 extern struct platform_data_t tfm_peripheral_usbd;
-extern struct platform_data_t tfm_peripheral_usbregulator;
+extern struct platform_data_t tfm_peripheral_usbreg;
 extern struct platform_data_t tfm_peripheral_nvmc;
-extern struct platform_data_t tfm_peripheral_p0;
-extern struct platform_data_t tfm_peripheral_p1;
+extern struct platform_data_t tfm_peripheral_gpio0;
+extern struct platform_data_t tfm_peripheral_gpio1;
 extern struct platform_data_t tfm_peripheral_vmc;
 
 #define TFM_PERIPHERAL_DCNF         (&tfm_peripheral_dcnf)
@@ -144,10 +144,10 @@ extern struct platform_data_t tfm_peripheral_vmc;
 #define TFM_PERIPHERAL_QDEC0        (&tfm_peripheral_qdec0)
 #define TFM_PERIPHERAL_QDEC1        (&tfm_peripheral_qdec1)
 #define TFM_PERIPHERAL_USBD         (&tfm_peripheral_usbd)
-#define TFM_PERIPHERAL_USBREGULATOR (&tfm_peripheral_usbregulator)
+#define TFM_PERIPHERAL_USBREG       (&tfm_peripheral_usbreg)
 #define TFM_PERIPHERAL_NVMC         (&tfm_peripheral_nvmc)
-#define TFM_PERIPHERAL_P0           (&tfm_peripheral_p0)
-#define TFM_PERIPHERAL_P1           (&tfm_peripheral_p1)
+#define TFM_PERIPHERAL_GPIO0        (&tfm_peripheral_gpio0)
+#define TFM_PERIPHERAL_GPIO1        (&tfm_peripheral_gpio1)
 #define TFM_PERIPHERAL_VMC          (&tfm_peripheral_vmc)
 
 #define TFM_PERIPHERAL_STD_UART     TFM_PERIPHERAL_UARTE1
