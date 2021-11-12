@@ -57,6 +57,30 @@
       },
       "revId": "e3e00203b582c3cde71d12589685821137e4da3c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41346baa_beb69642",
+        "filename": "platform/ext/target/arm/musca_b1/secure_enclave/tfm_hal_isolation.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-11-12T07:03:35Z",
+      "side": 1,
+      "message": "The implementation is not required in level1.\nCan leave the implementation empty for SE.",
+      "parentUuid": "632ff610_2510c1f8",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "e3e00203b582c3cde71d12589685821137e4da3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
