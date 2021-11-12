@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51132b34_d541ea9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-11-12T09:01:18Z",
+      "side": 1,
+      "message": "This patch blocks downloading of 34 unnecessary submodules of MCUBoot project.",
+      "revId": "077e8e276d263e32a064aef4502d0299b0d822ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0b8df13_c807a939",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "985ff8cd_9be02dce",
+        "filename": "lib/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-11-12T09:01:18Z",
+      "side": 1,
+      "message": "And it did. CMP0097\u003d\u003dNew does not work in Windows and WSL resulting in 34 submodules to download and sufficiently slowing down MCUboot cloning. Suggest not to use it at all.",
+      "parentUuid": "f0b8df13_c807a939",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "077e8e276d263e32a064aef4502d0299b0d822ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dea6cad_ce53c177",
         "filename": "lib/ext/mcuboot/CMakeLists.txt",
         "patchSetId": 1
@@ -54,6 +95,30 @@
       "writtenOn": "2021-11-11T12:47:09Z",
       "side": 1,
       "message": "We previously set it to the smallest submodule - is there a reason why it\u0027s being changed?",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "077e8e276d263e32a064aef4502d0299b0d822ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c64fa8c_12fddd09",
+        "filename": "lib/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-11-12T09:01:18Z",
+      "side": 1,
+      "message": "Still, that submodule is a dummy so none is better than one.",
+      "parentUuid": "7dea6cad_ce53c177",
       "range": {
         "startLine": 17,
         "startChar": 24,
