@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ae4e32_93cffd5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-11-12T08:01:56Z",
+      "side": 1,
+      "message": "This patch adds an manifest list file item, but it can make the processing logic of in-tree and out-of-tree manifest processing logic the same. TF-M native partition manifests are unlikely to change frequently, and this also aligns the manifest list items.",
+      "revId": "94eae6b730799ab833fb4d03b9caa5173dd7a4c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
