@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13d1f6b2_c768929a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-12T10:06:30Z",
+      "side": 1,
+      "message": "Updated commit message.",
+      "parentUuid": "80a93482_9af9365a",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "2fb325010c1838429cd8662df8a31a18acc55788",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87f76e16_e59fb299",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-12T03:08:17Z",
       "side": 1,
       "message": "Please move this sentence above note and may rephrase it as:\n\n    FPU will be enabled in following patches.\n\nPutting this sentence together with note may be confusing.",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "2fb325010c1838429cd8662df8a31a18acc55788",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feaca9bb_c9d8a514",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-12T10:06:30Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "87f76e16_e59fb299",
       "range": {
         "startLine": 18,
         "startChar": 3,
@@ -77,6 +125,24 @@
       "writtenOn": "2021-11-12T03:08:17Z",
       "side": 1,
       "message": "Is this copied from other CMSIS file or your own code?\n\nIt is fine if it is copied from CMSIS.\nBut better to keep it in another file if it is created by yourself as this is a common CMSIS header file. It may generate conflicts when it is updated later.",
+      "revId": "2fb325010c1838429cd8662df8a31a18acc55788",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbf44e5_67261d81",
+        "filename": "platform/ext/cmsis/core_cm33.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-12T10:06:30Z",
+      "side": 1,
+      "message": "I write the code by myself, there is no such code in CMSIS pack.\nAlready create another file, and will update this later.",
+      "parentUuid": "9cf64af0_363b63be",
       "revId": "2fb325010c1838429cd8662df8a31a18acc55788",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
