@@ -16,6 +16,24 @@
       "message": "Hi Georgios,\n\nThanks for the patch! \n\nDid you test the specific case where the block is equal to the AES_BLOCK_SIZE(\u003d16)?\n\n- Abbas    ",
       "revId": "cafaf81e9917027cbc2683fc9bb187cb0d39b818",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f934fa08_78ada541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2021-11-12T08:30:59Z",
+      "side": 1,
+      "message": "Hey Abbas, \n\nThis should be fine I think since with PKCS7 padding we always pad the input. If the input is 16 we will have to pad it (with 16 more bytes) so this should work ok I think.\n\nYou can have a look here:\nhttps://datatracker.ietf.org/doc/html/rfc5652#section-6.3",
+      "parentUuid": "d13d910a_a9a59f5a",
+      "revId": "cafaf81e9917027cbc2683fc9bb187cb0d39b818",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
