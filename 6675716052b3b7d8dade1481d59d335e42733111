@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9126c591_565e9a9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-12T16:35:28Z",
+      "side": 1,
+      "message": "Hi Georgios, I tested this patch with the following updated test:\n\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/12457\n\nand unfortunately the CBC_PKCS7 case still fails for me. It passes correctly on pure mbedTLS software based implementation (AN521).\n\nAbbas, could you give a further look into this to try to understand the failure?\n\nOur test covers exactly the case where the input is aligned in size to the AES block size (in that case, 48 bytes). It might still be for a more generic case, this patch works. I have not tested it yet though.",
+      "revId": "6675716052b3b7d8dade1481d59d335e42733111",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
