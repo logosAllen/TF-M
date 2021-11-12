@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60c0c67_05dce01d",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-12T02:52:39Z",
+      "side": 1,
+      "message": "You need to surround the condition with @...@ so that the manifest tool can correctly include/exclude it.\nOf course, you need a rebase as well.",
+      "range": {
+        "startLine": 19,
+        "startChar": 22,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "1ff567293596c6c9142b94e91613cab419d37098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
