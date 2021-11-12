@@ -56,6 +56,29 @@
       "message": "Does this also mitigate dual-core issue?",
       "revId": "718d8419632b3630ded45cd7f8621f35adbf40eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c15e368_f2f72735",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-12T07:53:03Z",
+      "side": 1,
+      "message": "If this is required only for dual-core, probably add a TODO or hightlight it in commit message that it can be optimized further by moving CRITICAL_SECTION_XXX() in mailbox critical section protection.",
+      "range": {
+        "startLine": 785,
+        "startChar": 4,
+        "endLine": 785,
+        "endChar": 26
+      },
+      "revId": "718d8419632b3630ded45cd7f8621f35adbf40eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
