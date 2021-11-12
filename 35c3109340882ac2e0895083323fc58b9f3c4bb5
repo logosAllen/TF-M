@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2c6a9f5_dcde3e5d",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-12T06:37:08Z",
+      "side": 1,
+      "message": "If the stat is not comming from RoT service - for example, connecting a stateless service returns programmer error without messaging to serivce - the following reply would fail.\nIt is expected that the programmer error is returned to NS client.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "35c3109340882ac2e0895083323fc58b9f3c4bb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f7e7c01_b652e58b",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 9
