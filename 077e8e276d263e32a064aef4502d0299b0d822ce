@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e56dd1ca_66e63169",
+        "filename": "lib/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-12T09:08:05Z",
+      "side": 1,
+      "message": "The other option is a workaround - CMP0097 is the only official way to disable submodule cloning. What we probably want is the check to read `if version \u003e\u003d 3.18 \u0026\u0026 os !\u003d windows`. I\u0027m not sure exactly how you check for windows on cmake, but it should be possible",
+      "parentUuid": "985ff8cd_9be02dce",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "077e8e276d263e32a064aef4502d0299b0d822ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dea6cad_ce53c177",
         "filename": "lib/ext/mcuboot/CMakeLists.txt",
         "patchSetId": 1
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "Still, that submodule is a dummy so none is better than one.",
       "parentUuid": "7dea6cad_ce53c177",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "077e8e276d263e32a064aef4502d0299b0d822ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01637bfd_cc94d58f",
+        "filename": "lib/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-12T09:08:05Z",
+      "side": 1,
+      "message": "I think we originally did this, and then changed it back. Not sure exactly why but I\u0027d be wary of doing it again. I assume there\u0027s some git implementation somewhere that errors if you give it something that isn\u0027t actually a submodule.",
+      "parentUuid": "3c64fa8c_12fddd09",
       "range": {
         "startLine": 17,
         "startChar": 24,
