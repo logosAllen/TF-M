@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7e7c01_b652e58b",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-12T06:02:28Z",
+      "side": 1,
+      "message": "Needs to be defined as int32_t xxx.\nAnd the \"spm_thread_fn\" need to be changed accordingly as well.",
+      "range": {
+        "startLine": 55,
+        "startChar": 23,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "35c3109340882ac2e0895083323fc58b9f3c4bb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
