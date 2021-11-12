@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3ebd1c_21c412cf",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-12T06:36:59Z",
+      "side": 1,
+      "message": "It is actually difficult for users to modify this value. It is not exposed in cmake for users to override and it is not possible to overwrite it in other platform specific files.\nFurthermore developers cannot modify the generated file as it is generated during build.\n\nSo developers have to directly hack this template, which doesn\u0027t make any sense.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 66
+      },
+      "revId": "c2521f71216f8125ef3c0608ef9120ef6ba78264",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
