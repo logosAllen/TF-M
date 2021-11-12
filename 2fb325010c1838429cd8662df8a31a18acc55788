@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a93482_9af9365a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-12T03:08:17Z",
+      "side": 1,
+      "message": "It is different from what the code behaviors.\n\nThe initialization disables NS FP without checking SPE FP setting:\n\n    /* Disable Non-secure access to the Floating-point Extension.\n     */\n    SCB-\u003eNSACR \u0026\u003d ~(SCB_NSACR_CP10_Msk | SCB_NSACR_CP11_Msk);\n\nSo either you can just say NSPE FP is disabled, or put the disabling ops into SPE FP directive branch.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "2fb325010c1838429cd8662df8a31a18acc55788",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f76e16_e59fb299",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-12T03:08:17Z",
+      "side": 1,
+      "message": "Please move this sentence above note and may rephrase it as:\n\n    FPU will be enabled in following patches.\n\nPutting this sentence together with note may be confusing.",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "2fb325010c1838429cd8662df8a31a18acc55788",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd7c9af_158e69fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-12T03:08:17Z",
+      "side": 1,
+      "message": "The commit message doesn\u0027t align with the code.",
+      "revId": "2fb325010c1838429cd8662df8a31a18acc55788",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf64af0_363b63be",
+        "filename": "platform/ext/cmsis/core_cm33.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-12T03:08:17Z",
+      "side": 1,
+      "message": "Is this copied from other CMSIS file or your own code?\n\nIt is fine if it is copied from CMSIS.\nBut better to keep it in another file if it is created by yourself as this is a common CMSIS header file. It may generate conflicts when it is updated later.",
+      "revId": "2fb325010c1838429cd8662df8a31a18acc55788",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
