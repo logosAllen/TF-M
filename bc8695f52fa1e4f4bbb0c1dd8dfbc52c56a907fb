@@ -16,6 +16,24 @@
       "message": "It looks like some test cases failed on ST boards. Can you please double check if they are known issues?",
       "revId": "bc8695f52fa1e4f4bbb0c1dd8dfbc52c56a907fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6954216_164ddac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-12T08:25:30Z",
+      "side": 1,
+      "message": "Yes, it should not be merged before I found the fix.",
+      "parentUuid": "b7b56766_9fe71617",
+      "revId": "bc8695f52fa1e4f4bbb0c1dd8dfbc52c56a907fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
