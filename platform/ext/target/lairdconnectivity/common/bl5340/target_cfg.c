@@ -318,7 +318,7 @@ struct platform_data_t tfm_peripheral_usbd = {
     NRF_USBD_S_BASE + (sizeof(NRF_USBD_Type) - 1),
 };
 
-struct platform_data_t tfm_peripheral_usbregulator = {
+struct platform_data_t tfm_peripheral_usbreg = {
     NRF_USBREGULATOR_S_BASE,
     NRF_USBREGULATOR_S_BASE + (sizeof(NRF_USBREG_Type) - 1),
 };
@@ -328,12 +328,12 @@ struct platform_data_t tfm_peripheral_nvmc = {
     NRF_NVMC_S_BASE + (sizeof(NRF_NVMC_Type) - 1),
 };
 
-struct platform_data_t tfm_peripheral_p0 = {
+struct platform_data_t tfm_peripheral_gpio0 = {
     NRF_P0_S_BASE,
     NRF_P0_S_BASE + (sizeof(NRF_GPIO_Type) - 1),
 };
 
-struct platform_data_t tfm_peripheral_p1 = {
+struct platform_data_t tfm_peripheral_gpio1 = {
     NRF_P1_S_BASE,
     NRF_P1_S_BASE + (sizeof(NRF_GPIO_Type) - 1),
 };
@@ -613,11 +613,11 @@ enum tfm_plat_err_t spu_periph_init_cfg(void)
     spu_peripheral_config_non_secure((uint32_t)NRF_VMC, false);
 
     /* DPPI channel configuration */
-    spu_dppi_config_non_secure(false);
+    spu_dppi_config_non_secure(0x0, false);
 
     /* GPIO pin configuration (P0 and P1 ports) */
-    spu_gpio_config_non_secure(0, false);
-    spu_gpio_config_non_secure(1, false);
+    spu_gpio_config_non_secure(0, 0x0, false);
+    spu_gpio_config_non_secure(1, 0x0, false);
 
     /* Configure properly the XL1 and XL2 pins so that the low-frequency crystal
      * oscillator (LFXO) can be used.
