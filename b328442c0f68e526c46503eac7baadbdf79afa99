@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65434543_45765d1e",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-14T14:12:29Z",
+      "side": 1,
+      "message": "Just to wrap those flag strings with \"\", like line 134 above.\nOtherwise it probably causes the failure in CI.",
+      "range": {
+        "startLine": 144,
+        "startChar": 29,
+        "endLine": 144,
+        "endChar": 73
+      },
+      "revId": "b328442c0f68e526c46503eac7baadbdf79afa99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
