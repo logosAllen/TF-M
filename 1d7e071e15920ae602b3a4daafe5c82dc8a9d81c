@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f2f74c_e1110b17",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-14T02:37:36Z",
+      "side": 1,
+      "message": "Use a relative path makes it coupled with our folder structure tightly.\n\nThis part needs to be reviewed in details in future to provide a very straight usage. Now it has so many settings to be made.",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "1d7e071e15920ae602b3a4daafe5c82dc8a9d81c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
