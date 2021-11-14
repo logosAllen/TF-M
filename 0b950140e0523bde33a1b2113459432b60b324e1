@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b10d42_461c0153",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-14T03:10:48Z",
+      "side": 1,
+      "message": "Build.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "0b950140e0523bde33a1b2113459432b60b324e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edc847a_9b2c8e07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-14T03:10:48Z",
+      "side": 1,
+      "message": "Tiny comments. Dont need to be updated if there is no more update rounds.",
+      "revId": "0b950140e0523bde33a1b2113459432b60b324e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f8aab5_d7b8a65c",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/system_core_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-14T03:10:48Z",
+      "side": 1,
+      "message": "The purpose here does not align with the commit message.",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "0b950140e0523bde33a1b2113459432b60b324e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
