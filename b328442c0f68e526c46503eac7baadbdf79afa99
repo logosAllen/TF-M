@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f759907a_1632f229",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-15T02:30:18Z",
+      "side": 1,
+      "message": "Please check my comment",
+      "revId": "b328442c0f68e526c46503eac7baadbdf79afa99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65434543_45765d1e",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-11-14T14:12:29Z",
       "side": 1,
       "message": "Just to wrap those flag strings with \"\", like line 134 above.\nOtherwise it probably causes the failure in CI.",
+      "range": {
+        "startLine": 144,
+        "startChar": 29,
+        "endLine": 144,
+        "endChar": 73
+      },
+      "revId": "b328442c0f68e526c46503eac7baadbdf79afa99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0628c012_d136c71a",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-15T02:30:18Z",
+      "side": 1,
+      "message": "If change like in this way, error generates:\n[  0%] Building C object lib/ext/qcbor/CMakeFiles/tfm_qcbor.dir/src/ieee754.o\ncd /home/feder/repo/1.5.0_rc/tf-m/cmake_build_musca_s1/lib/ext/qcbor \u0026\u0026 /home/xinzha01/gcc-arm-none-eabi-7-2018-q2-update/bin/arm-none-eabi-gcc -DT_COSE_COMPILE_TIME_CONFIG -DT_COSE_DISABLE_CONTENT_TYPE -DT_COSE_DISABLE_ES384 -DT_COSE_DISABLE_ES512 -DT_COSE_DISABLE_MAC0 -DT_COSE_DISABLE_SIGN_VERIFY_TESTS -DT_COSE_USE_PSA_CRYPTO -DT_COSE_USE_PSA_CRYPTO_FROM_TFM -I/home/feder/repo/1.5.0_rc/tf-m/lib/ext/qcbor/inc -I/home/feder/repo/1.5.0_rc/tf-m/secure_fw/partitions/initial_attestation/. -I/home/feder/repo/1.5.0_rc/tf-m/lib/ext/t_cose/inc -I/home/feder/repo/1.5.0_rc/tf-m/lib/ext/t_cose/src  -mcpu\u003dcortex-m33 -g   --specs\u003dnano.specs -Wall -Wno-format -Wno-return-type -Wno-unused-but-set-variable -c -fdata-sections -ffunction-sections -fno-builtin -fshort-enums -funsigned-char -mthumb -nostdlib -std\u003dc99 -g \"-mfloat-abi\u003dhard -mfpu\u003dfpv5-sp-d16\" -o CMakeFiles/tfm_qcbor.dir/src/ieee754.o   -c /home/feder/repo/1.5.0_rc/tf-m/lib/ext/qcbor/src/ieee754.c\narm-none-eabi-gcc: error: unrecognized argument in option \u0027-mfloat-abi\u003dhard -mfpu\u003dfpv5-sp-d16\u0027\narm-none-eabi-gcc: note: valid arguments to \u0027-mfloat-abi\u003d\u0027 are: hard soft softfp\nlib/ext/qcbor/CMakeFiles/tfm_qcbor.dir/build.make:62: recipe for target \u0027lib/ext/qcbor/CMakeFiles/tfm_qcbor.dir/src/ieee754.o\u0027 failed\nmake[2]: *** [lib/ext/qcbor/CMakeFiles/tfm_qcbor.dir/src/ieee754.o] Error 1\nmake[2]: Leaving directory \u0027/home/feder/repo/1.5.0_rc/tf-m/cmake_build_musca_s1\u0027\nCMakeFiles/Makefile2:134: recipe for target \u0027lib/ext/qcbor/CMakeFiles/tfm_qcbor.dir/all\u0027 failed\nmake[1]: *** [lib/ext/qcbor/CMakeFiles/tfm_qcbor.dir/all] Error 2\nmake[1]: Leaving directory \u0027/home/feder/repo/1.5.0_rc/tf-m/cmake_build_musca_s1\u0027\nMakefile:129: recipe for target \u0027all\u0027 failed\nmake: *** [all] Error 2",
+      "parentUuid": "65434543_45765d1e",
       "range": {
         "startLine": 144,
         "startChar": 29,
