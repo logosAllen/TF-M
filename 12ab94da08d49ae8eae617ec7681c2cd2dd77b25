@@ -16,6 +16,23 @@
       "message": "PS8 fixed indentation and uses uniform style for function naming among single part and multipart GCM functions.",
       "revId": "12ab94da08d49ae8eae617ec7681c2cd2dd77b25",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3e4916_80f794ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-15T09:25:01Z",
+      "side": 1,
+      "message": "This rebased patch passes our Crypto regression. I will merge end of business today, Georgios can test it when its test setup is ready and we can fix any problem later if they are uncovered at that stage. ",
+      "revId": "12ab94da08d49ae8eae617ec7681c2cd2dd77b25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
