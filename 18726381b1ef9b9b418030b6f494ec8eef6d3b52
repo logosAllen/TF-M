@@ -16,6 +16,23 @@
       "message": "The function looks okay. Others please take a quick go through.",
       "revId": "18726381b1ef9b9b418030b6f494ec8eef6d3b52",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "924c63be_a47138cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-15T02:21:56Z",
+      "side": 1,
+      "message": "I\u0027m good with it.\nJust waited for test cases:\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/12414\nTests for normal use cases are good.\n\nAs this feature is disabled by default.\nCI wouldn\u0027t be able to cover. So we can merge the test cases and feature individually.",
+      "revId": "18726381b1ef9b9b418030b6f494ec8eef6d3b52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
