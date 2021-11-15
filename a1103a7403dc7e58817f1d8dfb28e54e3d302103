@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2f7c94_badf22c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-15T13:16:26Z",
+      "side": 1,
+      "message": "Just to confirm. I have extended our test coverage for CBC_PKCS7 to cover three cases:\n\n12 bytes input, 20 bytes input, 48 bytes input. \n\nWith this fix, we are able to pass only the 12 bytes input test. Probably it needs to be extended to cover all possibilities.",
+      "revId": "a1103a7403dc7e58817f1d8dfb28e54e3d302103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
