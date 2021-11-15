@@ -46,6 +46,30 @@
       },
       "revId": "18726381b1ef9b9b418030b6f494ec8eef6d3b52",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd86ea8c_30344319",
+        "filename": "interface/include/psa/framework_feature.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-15T08:58:13Z",
+      "side": 0,
+      "message": "If this header file is also required by NS and will be exposed to NS, this block is essential.",
+      "parentUuid": "a73ae918_407fbdb5",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "18726381b1ef9b9b418030b6f494ec8eef6d3b52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
