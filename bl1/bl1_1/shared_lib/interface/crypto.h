@@ -34,10 +34,17 @@ fih_int bl1_sha256_compute(const uint8_t *data,
 
 /* Performs AES-256-CTR decryption */
 int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
+                                uint8_t *key_material,
                                 uint8_t *counter,
                                 const uint8_t *ciphertext,
                                 size_t ciphertext_length,
                                 uint8_t *plaintext);
+
+/* Derives key material from a BL1 key and some label and context */
+int32_t bl1_derive_key(enum tfm_bl1_key_id_t input_key, uint8_t *label,
+                       size_t label_length, uint8_t* context, size_t
+                       context_length, uint8_t *output_key, size_t
+                       output_length);
 
 #ifdef __cplusplus
 }
