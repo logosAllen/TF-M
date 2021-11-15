@@ -39,6 +39,30 @@
       },
       "revId": "8c56b88847846c40b45240de50c241cae9765be9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f3b320_253cea1e",
+        "filename": "interface/include/psa/framework_feature.h.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-15T09:05:24Z",
+      "side": 1,
+      "message": "Sorry\n\n    #cmakedefine PSA_FRAMEWORK_ISOLATION_LEVEL   @PSA_FRAMEWORK_ISOLATION_LEVEL@\n\nThe pair of \"\" can be skipped.",
+      "parentUuid": "63b5658f_6e3756da",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "8c56b88847846c40b45240de50c241cae9765be9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
