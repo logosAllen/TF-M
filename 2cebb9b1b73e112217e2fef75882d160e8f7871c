@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a01d0b_3da82983",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-15T07:49:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48581c1c_545a7292",
+      "range": {
+        "startLine": 87,
+        "startChar": 38,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "2cebb9b1b73e112217e2fef75882d160e8f7871c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08a97e76_55482659",
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8135356_954fc12c",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-15T07:49:26Z",
+      "side": 1,
+      "message": "Map and unmap are two statuses, so use two bits to record them. You can also check this comment https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11723/3..9/secure_fw/spm/cmsis_psa/spm_ipc.h#b76",
+      "parentUuid": "08a97e76_55482659",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "2cebb9b1b73e112217e2fef75882d160e8f7871c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55848263_aba8f453",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-15T07:15:23Z",
       "side": 1,
       "message": "Wrong indent in the \"if\" branch.",
+      "range": {
+        "startLine": 830,
+        "startChar": 0,
+        "endLine": 830,
+        "endChar": 8
+      },
+      "revId": "2cebb9b1b73e112217e2fef75882d160e8f7871c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613d5fbf_aeb43424",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-11-15T07:49:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "55848263_aba8f453",
       "range": {
         "startLine": 830,
         "startChar": 0,
