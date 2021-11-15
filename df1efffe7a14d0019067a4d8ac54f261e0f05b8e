@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddaf31e_eca86009",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-15T14:04:34Z",
+      "side": 1,
+      "message": "Let\u0027s change it to APPLICATION-ROT since it\u0027s more likely to be the correct choice for someone adding a new partition.",
+      "range": {
+        "startLine": 115,
+        "startChar": 13,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604397c6_073f8dbe",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-15T14:04:34Z",
+      "side": 1,
+      "message": "Change to NORMAL for same reason as above.",
+      "range": {
+        "startLine": 116,
+        "startChar": 17,
+        "endLine": 116,
+        "endChar": 21
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03599d9d_490649be",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-15T14:04:34Z",
+      "side": 1,
+      "message": "Signal should be deleted for FF-M 1.1",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d267d1c_92185227",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-15T14:04:34Z",
+      "side": 1,
+      "message": "replace it",
+      "range": {
+        "startLine": 256,
+        "startChar": 44,
+        "endLine": 256,
+        "endChar": 53
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a1e156_d207d7a6",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-15T14:04:34Z",
+      "side": 1,
+      "message": "missing space",
+      "range": {
+        "startLine": 258,
+        "startChar": 22,
+        "endLine": 258,
+        "endChar": 24
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18633435_d48118f9",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-15T14:04:34Z",
+      "side": 1,
+      "message": "RoT",
+      "range": {
+        "startLine": 258,
+        "startChar": 58,
+        "endLine": 258,
+        "endChar": 61
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981ccd3d_8c69ecb8",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-15T14:04:34Z",
+      "side": 1,
+      "message": "nit: tf-m code style is space before the * instead of after",
+      "range": {
+        "startLine": 263,
+        "startChar": 47,
+        "endLine": 263,
+        "endChar": 50
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a909e60d_c04fbaa3",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-15T14:04:34Z",
+      "side": 1,
+      "message": "app_rot if you change it above",
+      "range": {
+        "startLine": 274,
+        "startChar": 8,
+        "endLine": 274,
+        "endChar": 15
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc3ba1d_c03b9875",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-15T14:04:34Z",
+      "side": 1,
+      "message": "Should now be \"@TFM_PARTITION_EXAMPLE@\"",
+      "range": {
+        "startLine": 325,
+        "startChar": 21,
+        "endLine": 325,
+        "endChar": 44
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
