@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "123e7474_cfae579e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-15T03:04:32Z",
+      "side": 1,
+      "message": "Hold on for furthur updates.",
+      "revId": "1d7e071e15920ae602b3a4daafe5c82dc8a9d81c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5f2f74c_e1110b17",
@@ -62,6 +79,30 @@
       "side": 1,
       "message": "Agree to Ken.\nIt does brings some trouble, especially when I restructed the code to split NS and S build.\nIt requires further simplification or some refine to get rid of the relative paths. CMake now recommends or even requires that paths shall be absolute ones. Considering this file is now co-working with CMake closely, better to follow CMake rules too.",
       "parentUuid": "e08f76f2_59590e7a",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "1d7e071e15920ae602b3a4daafe5c82dc8a9d81c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7339fd3f_04ddac2d",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-15T03:04:32Z",
+      "side": 1,
+      "message": "Right, we can use abs paths.\nThe tool has already supported abs paths.\nLet me change it.",
+      "parentUuid": "4d3d3c53_bc9abde3",
       "range": {
         "startLine": 25,
         "startChar": 19,
