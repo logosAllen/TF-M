@@ -20,8 +20,8 @@
  *        Controllers (MPC).
  */
 
-#ifndef __MPC_SIE__DRV_H__
-#define __MPC_SIE__DRV_H__
+#ifndef __MPC_SIE_DRV_H__
+#define __MPC_SIE_DRV_H__
 
 #include <stdint.h>
 #include <stdbool.h>
