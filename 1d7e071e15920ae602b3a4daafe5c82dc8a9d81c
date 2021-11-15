@@ -22,6 +22,30 @@
       },
       "revId": "1d7e071e15920ae602b3a4daafe5c82dc8a9d81c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08f76f2_59590e7a",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-15T02:26:58Z",
+      "side": 1,
+      "message": "That\u0027s kind of trade-off, right?\nIf you want the tool to handle all manifest lists the same way, then you also need to unify the path relations.\nThis patch gives more flexibility.\nAnd we don\u0027t frequently change folder strutures I believe.",
+      "parentUuid": "b5f2f74c_e1110b17",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "1d7e071e15920ae602b3a4daafe5c82dc8a9d81c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
