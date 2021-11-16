@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875c873f_b17db9c6",
+        "filename": "config/tfm_ipc_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-16T05:20:41Z",
+      "side": 1,
+      "message": "Actually I\u0027m a bit confused. Sorry if I confused you too.\n\nThe framework_feature.h requires the value of TFM_ISOLATION_LEVEL. So it is unnecessary to define this variable.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "6fbeeb28d0b84c0b7ece0e753e233c74a6f3c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
