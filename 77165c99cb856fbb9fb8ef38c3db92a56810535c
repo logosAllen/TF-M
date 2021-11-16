@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8775d0f1_a15cfe06",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-16T08:09:58Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it is more reasonable to throw a warning/error here to force users/platform to increase stack size.\nImplicitly increasing stack size may conflict with linker script and confuse users. An explicit error can let users/platforms to adjust memory assignment to avoid any conflict.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938823d6_15fe62b6",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-16T08:09:58Z",
+      "side": 1,
+      "message": "Suggest to improve here a bit later.\nHope the model flag can be read into CMake and then we can select the build with the flag. The big #if #endif in those .c can be removed then.",
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774f87d9_898ed3cb",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-16T08:09:58Z",
+      "side": 1,
+      "message": "Is it still necessary to return if ASSERT is triggered?\n\nBesides, PROGRAMMER ERROR shall be returned even if it has to. The state content is meaningless after this fatal error is found.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22dfdf20_07222623",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-16T08:09:58Z",
+      "side": 1,
+      "message": "I\u0027m wondering why union is used here.\nIPC and SFN are exclusive in runtime. So it unnecessary to keep them both in an union.\nBesides, even SFN model is in use, union will take up the space of larger space, for example thrd. It probably wastes a lot of memory space.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 6
+      },
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
