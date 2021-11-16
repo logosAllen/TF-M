@@ -70,6 +70,30 @@
       },
       "revId": "6fbeeb28d0b84c0b7ece0e753e233c74a6f3c12f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aabfdb7_c6af9d17",
+        "filename": "config/tfm_ipc_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T06:28:07Z",
+      "side": 1,
+      "message": "Is TFM_ISOLATION_LEVEL available at this current stage?\n - No, that\u0027s why I have to set a dummy one here.\nBesides, your explanation was what confused me.\n - How about the comments above (I mean the comments in this file). Is it clear or need more clarifications?\n\nSo it is more reasonable to use #ifdef PSA_FRAMEWORK_ISOLATION_LEVEL, instead #if PSA_FRAMEWORK_ISOLATION_LEVEL, in the C code including the psa_framework.h\n - I cann\u0027t really catch this. Anyway PSA_FRAMEWORK_ISOLATION_LEVEL has to be [1, 2, 3]. I guess I should set the dummy value for all configurations.",
+      "parentUuid": "baf58bef_ed14ec7f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "6fbeeb28d0b84c0b7ece0e753e233c74a6f3c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
