@@ -51,6 +51,24 @@
       "parentUuid": "63a358a8_67d512d3",
       "revId": "4406178b6c1e9f9794dd252d553996e7a5010018",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50b21c7_efada105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-16T08:42:05Z",
+      "side": 1,
+      "message": "This is bad practice wrt. to feature flags.\n\nBut I will not block this in review.\n\nNote that another way to achieve the same purpose is to have the same user that is enabling CODE_COVERAGE also enable DEBUG_SYMBOLS.",
+      "parentUuid": "77e1e0d1_9e8858bf",
+      "revId": "4406178b6c1e9f9794dd252d553996e7a5010018",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
