@@ -33,6 +33,24 @@
       "message": "Isn\u0027t it better to have only one option enabling something instead of each user enabling the same thing?\n\nTo enforce that \"-g\" is added when TFM_CODE_COVERAGE is enabled one could error-out in invalid configurations by asserting (! (TFM_CODE_COVERAGE \u0026\u0026 ! DEBUG_SYMBOLS)) in check_config.cmake.\n\nThis is cleaner IMHO.\n\nIf we want to do this patch as-is we need to update the docs about debug symbols since there are more options that can turn them on now.",
       "revId": "4406178b6c1e9f9794dd252d553996e7a5010018",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e1e0d1_9e8858bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-16T08:31:26Z",
+      "side": 1,
+      "message": "Imoo, these two flags are independent. TFM_CODE_COVERAGE enables a 3-rd party tool to analyze the code coverage in runtime.\nThe current implementation breaks this code coverage feature with GNUARM. It breaks some profiling tracks on TF-M project. So it is a bit critical to bring it back.\n\nIt is probably out of my scope to discuss whether it is an error to enable TFM_CODE_COVERAGE and disable debug info at the same time. 😊 It is the requirement of that analysis tool.\nIt was an existing question when TFM_CODE_COVERAGE is ON with pure release build.\nSo my purpose is just to make the setting back to previous state and fix the profiling tracks on TF-M.",
+      "parentUuid": "63a358a8_67d512d3",
+      "revId": "4406178b6c1e9f9794dd252d553996e7a5010018",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
