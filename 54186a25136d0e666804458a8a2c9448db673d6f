@@ -16,6 +16,41 @@
       "message": "Needs review by Andreas.\n\nI think Andreas deliberately made this one-shot because some test required it. But I might be confusing this with a different TF-M HAL.",
       "revId": "54186a25136d0e666804458a8a2c9448db673d6f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4587caa1_ab54c7b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-11-16T07:27:16Z",
+      "side": 1,
+      "message": "No, my PR (which I ended up abandoning since it was open for so long and it was easier just waiting for Joakim\u0027s changes) also removed the one shot, so this should be good!",
+      "parentUuid": "12240a37_9cc0e451",
+      "revId": "54186a25136d0e666804458a8a2c9448db673d6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02eba33_81a8b061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000572
+      },
+      "writtenOn": "2021-11-16T07:27:16Z",
+      "side": 1,
+      "message": "Have you executed both the FLIH and the SLIH IPC tests in tf-m-tests?",
+      "revId": "54186a25136d0e666804458a8a2c9448db673d6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
