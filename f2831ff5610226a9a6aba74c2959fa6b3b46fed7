@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57479d7f_9513da1b",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-11-16T03:14:40Z",
+      "side": 1,
+      "message": "Declaring variables in the header file may cause multiple definition errors.",
+      "parentUuid": "0b8fc891_5bc7d931",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "f2831ff5610226a9a6aba74c2959fa6b3b46fed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d397dba_851c3c08",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-15T19:32:36Z",
       "side": 1,
       "message": "Is there no risk of a conflict between a call to tfm_spm_create_conn() from this function and one from tfm_spm_client_psa_connect()? I\u0027m surprised that they use separate cs_assert variables.",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 30
+      },
+      "revId": "f2831ff5610226a9a6aba74c2959fa6b3b46fed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfad924_206a0ca5",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-11-16T03:14:40Z",
+      "side": 1,
+      "message": "After entering the critical section, the interrupt is disabled. So tfm_spm_create_conn_handle() can not be re-entered.",
+      "parentUuid": "9d397dba_851c3c08",
       "range": {
         "startLine": 210,
         "startChar": 8,
