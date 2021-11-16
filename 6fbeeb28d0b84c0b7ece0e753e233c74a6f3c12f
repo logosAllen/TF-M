@@ -46,6 +46,30 @@
       },
       "revId": "6fbeeb28d0b84c0b7ece0e753e233c74a6f3c12f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf58bef_ed14ec7f",
+        "filename": "config/tfm_ipc_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-16T05:43:32Z",
+      "side": 1,
+      "message": "I see.\nSo why not\n\n    set(PSA_FRAMEWORK_ISOLATION_LEVEL TFM_ISOLATION_LEVEL)\n\nand\n\n   #cmakedefine PSA_FRAMEWORK_ISOLATION_LEVEL  @PSA_FRAMEWORK_ISOLATION_LEVEL@\n\nIs TFM_ISOLATION_LEVEL available at this current stage?\n\nBesides, your explanation was what confused me.\nIn non-IPC model, PSA_FRAMEWORK_ISOLATION_LEVEL is not defined and it becomes undefined in the generated file.\nSo it is more reasonable to use #ifdef PSA_FRAMEWORK_ISOLATION_LEVEL, instead #if PSA_FRAMEWORK_ISOLATION_LEVEL, in the C code including the psa_framework.h",
+      "parentUuid": "46f7a330_21418c3f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "6fbeeb28d0b84c0b7ece0e753e233c74a6f3c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
