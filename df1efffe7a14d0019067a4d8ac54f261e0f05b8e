@@ -20,6 +20,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dc7baa5_46360750",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "I think this should be \"Library, IPC and SFN Model\".",
+      "range": {
+        "startLine": 49,
+        "startChar": 59,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9576467_1e6029a8",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "IPC and SFN",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 10
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9aa382f_5d080914",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "There should be also a set of API for NSPE if the services permitt NS clients.\nAnd if the Secure Partition does not have Library Model support, the API implementations are identical.\n\nThis is a little complicated. Suggest to have a dedicated section talking about APIs.",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 52
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc8c960_0633ed7d",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "Library and SFN Model are two different programming models, or more about different framework \"models\".\nI don\u0027t think you can simply replace it with SFN.",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cddaf31e_eca86009",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -31,6 +123,30 @@
       "writtenOn": "2021-11-15T14:04:34Z",
       "side": 1,
       "message": "Let\u0027s change it to APPLICATION-ROT since it\u0027s more likely to be the correct choice for someone adding a new partition.",
+      "range": {
+        "startLine": 115,
+        "startChar": 13,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c54882_afef612c",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "cddaf31e_eca86009",
       "range": {
         "startLine": 115,
         "startChar": 13,
@@ -82,6 +198,99 @@
         "startChar": 8,
         "endLine": 140,
         "endChar": 35
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de95a30_76eae6fa",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "Yep, replaced by name.",
+      "parentUuid": "03599d9d_490649be",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f1741a_f45d4d00",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "This should be \"Secure Partition\"",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 14
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb213d2_169309c9",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "Prefer:\nAlso the connection-based attributed must be set to false for stateless services.",
+      "range": {
+        "startLine": 204,
+        "startChar": 63,
+        "endLine": 205,
+        "endChar": 74
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc70a157_c44ddc68",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "I think this section belongs to \"Implement the RoT services\" where the current description is for IPC Model.\nThere should be an SFN sub-section and needs more details to be more comprehensive.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 17
       },
       "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -197,6 +406,29 @@
         "startChar": 8,
         "endLine": 274,
         "endChar": 15
+      },
+      "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d32a76c_74c3db4d",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-16T07:11:35Z",
+      "side": 1,
+      "message": "The CMake variable is actually a user configuration.\nIf you want to optionally add c pre-preprocessor definition, you need to target_compile_definitions",
+      "range": {
+        "startLine": 290,
+        "startChar": 15,
+        "endLine": 290,
+        "endChar": 26
       },
       "revId": "df1efffe7a14d0019067a4d8ac54f261e0f05b8e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
