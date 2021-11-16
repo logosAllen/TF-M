@@ -28,7 +28,7 @@ target_sources(${CC312_LIB_TARGET}
 )
 
 target_include_directories(${CC312_PAL_TARGET}
-    INTERFACE
+    PRIVATE
         include
         include/proj/cc3x
         hw/include
@@ -37,7 +37,7 @@ target_include_directories(${CC312_PAL_TARGET}
 )
 
 target_include_directories(${CC312_CDMPU_TARGET}
-    INTERFACE
+    PRIVATE
         include/crypto_api
         include/crypto_api/cc3x
         include/cc_mng
