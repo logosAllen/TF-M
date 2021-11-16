@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc5660c_64e6f6cf",
+        "filename": "platform/ext/accelerator/cc312/mbedtls_accelerator_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-11-16T13:20:34Z",
+      "side": 1,
+      "message": "How about avoid repeating the same check multiple times but wrap the old code in a single \n#if !defined(DISABLE_ALT_IMPLEMENTATIONS) \n?",
+      "revId": "e0f210f075b65efbf92190e493cf5332a073cf39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
