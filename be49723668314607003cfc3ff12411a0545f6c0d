@@ -69,6 +69,24 @@
       "parentUuid": "9a54ff2a_f60ad1f3",
       "revId": "be49723668314607003cfc3ff12411a0545f6c0d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bfe036_2edf6135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2021-11-17T11:58:55Z",
+      "side": 1,
+      "message": "No, BL5340 should be unchanged apart from the renaming that was done.\n\nSince you copied the changes for mmio_defs.h for nordic_nrf/nrf5340 I would think you would like these changes for the BL5340 as well.\nIn order to pass the FLIH/SLIH tests at least support for TIMER0 interrupt has to be added to tfm_interrupts.c\nShould be simple to just copy the nrf53 changes. If you\u0027d like I can do that update as well.",
+      "parentUuid": "cc32340f_205f618a",
+      "revId": "be49723668314607003cfc3ff12411a0545f6c0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
