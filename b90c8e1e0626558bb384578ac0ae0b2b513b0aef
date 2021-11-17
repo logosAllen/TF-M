@@ -33,6 +33,23 @@
       "message": "Will verify with staging CI.",
       "revId": "b90c8e1e0626558bb384578ac0ae0b2b513b0aef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9e21da_cd4bade6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-11-17T07:47:27Z",
+      "side": 1,
+      "message": "Verified by staging CI with test repo (https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/12299):\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/240/",
+      "revId": "b90c8e1e0626558bb384578ac0ae0b2b513b0aef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
