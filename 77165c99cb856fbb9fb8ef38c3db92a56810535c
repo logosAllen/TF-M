@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9ad7748_c9cf72c1",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-17T01:43:17Z",
+      "side": 1,
+      "message": "The linker script should not hard code, but use bss to collect the global variables (Include header file may not be supported by all toolchains hence it is not a neat solution; or all modern linkers support including already?).\n\nPrint a warning is hard in JINJA I believe.",
+      "parentUuid": "8775d0f1_a15cfe06",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "938823d6_15fe62b6",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 12
@@ -61,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f35dc1a9_e88ec4f9",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-17T01:43:17Z",
+      "side": 1,
+      "message": "Make this a TODO item.",
+      "parentUuid": "39faedac_a3555b19",
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "774f87d9_898ed3cb",
         "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
         "patchSetId": 12
@@ -84,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f33165ae_1d327d5d",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-17T01:43:17Z",
+      "side": 1,
+      "message": "assert may be empty in a particular build type.",
+      "parentUuid": "774f87d9_898ed3cb",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22dfdf20_07222623",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 12
@@ -95,6 +161,30 @@
       "writtenOn": "2021-11-16T08:09:58Z",
       "side": 1,
       "message": "I\u0027m wondering why union is used here.\nIPC and SFN are exclusive in runtime. So it unnecessary to keep them both in an union.\nBesides, even SFN model is in use, union will take up the space of larger space, for example thrd. It probably wastes a lot of memory space.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 6
+      },
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa71ef5_bbc875a4",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-17T01:43:17Z",
+      "side": 1,
+      "message": "This is the simplest way to do this.\n\n- The partition_t needs to be separated actually.\n- But if we do this, we need to create a patch to create separated runtime types and affect bunches of files.\n- Hence we now use union, it can remind us this part needs to be purified for both size and structure.",
+      "parentUuid": "22dfdf20_07222623",
       "range": {
         "startLine": 100,
         "startChar": 0,
