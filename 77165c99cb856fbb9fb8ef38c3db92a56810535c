@@ -150,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3b6b27a_f9c185b7",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-17T01:59:34Z",
+      "side": 1,
+      "message": "ACK. What about core_panic() instead of return state then?\nBesdies, as I mentioned, I guess it should return PROGRAMMER ERROR instead of the state, even if return is required.",
+      "parentUuid": "f33165ae_1d327d5d",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22dfdf20_07222623",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 12
@@ -185,6 +209,30 @@
       "side": 1,
       "message": "This is the simplest way to do this.\n\n- The partition_t needs to be separated actually.\n- But if we do this, we need to create a patch to create separated runtime types and affect bunches of files.\n- Hence we now use union, it can remind us this part needs to be purified for both size and structure.",
       "parentUuid": "22dfdf20_07222623",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 6
+      },
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65064e2_93b202d1",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-17T01:59:34Z",
+      "side": 1,
+      "message": "Need a refine later.",
+      "parentUuid": "aaa71ef5_bbc875a4",
       "range": {
         "startLine": 100,
         "startChar": 0,
