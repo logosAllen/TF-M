@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46dc294_1b6a679b",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-17T16:00:42Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned that this level of flexibility could lead to misuse of the function. I mean accidentally just partially read an entry if too small buffer was passed to tfm_plat_otp_read(). At least the behaviour should be documented in a comment or might introduce an output flag which would indicate that an entry just partially read.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 71
+      },
+      "revId": "18763f51f012babf5862731012523a7835f1b823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9922bfd2_1b69add3",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-17T16:00:42Z",
+      "side": 1,
+      "message": "Not related to this change. But this seems to be a copy-paste error at first glance. Please add a comment to clarify that this is intentional.",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 44
+      },
+      "revId": "18763f51f012babf5862731012523a7835f1b823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
