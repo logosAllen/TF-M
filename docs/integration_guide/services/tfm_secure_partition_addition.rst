@@ -291,15 +291,23 @@ necessary information of secure partition.
 - ``manifest``: the relative path of the manifest file to TF-M root.
   In out-of-tree secure partition, ``manifest`` can be an absolute path or the
   relative path to the current manifest list file.
-- ``conditional``: Optional. Configure control macro for this partition.
+- ``conditional``: Optional configuration to enable or disable this partition:
+  It must be a CMake variable surrounded by ``@``. The variable must be set to
+  the following valid values:
+
+  - ``ON``, ``TRUE`` and ``ENABLED`` to enable the Partition.
+  - ``OFF``, ``FALSE`` and ``DISABLED`` to disable the Partition.
+
 - ``version_major``: major version the partition manifest.
 - ``version_minor``: minor version the partition manifest.
 - ``pid``: Secure Partition ID value distributed in chapter `Secure Partition
   ID Distribution`_.
-- ``output_dir``: Optional. Secure Partition can specify a relative path to
-  ``<build_dir>/generated`` to hold the generated files.
-  It enables Secure Partition to select a generated path independent from its
-  source code path, for example in out-of-tree Secure Parition build.
+- ``output_dir``: Optional path to hold the generated files.
+  The files are generated to:
+
+  - ``<build_dir>/generated/<output_dir>``, if ``output_dir`` is relative path.
+  - ``<output_dir>``, if ``output_dir`` is absolute path.
+  - ``<build_dir>/generated/``, if ``output_dir`` is not set.
 
 Reference configuration example:
 
@@ -309,10 +317,11 @@ Reference configuration example:
       "name": "Example Service",
       "short_name": "TFM_SP_EXAMPLE",
       "manifest": "secure_fw/partitions/EXAMPLE/tfm_example.yaml",
-      "conditional": "TFM_PARTITION_EXAMPLE",
+      "conditional": "@TFM_PARTITION_EXAMPLE@",
+      "output_path": "partitions/example",
       "version_major": 0,
       "version_minor": 1,
-      "pid": 256
+      "pid": 280
     }
 
 Implement the RoT services
