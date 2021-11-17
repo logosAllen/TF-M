@@ -198,6 +198,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0758fc2_31de3a89",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-17T02:18:29Z",
+      "side": 1,
+      "message": "Well, the comment is misleading. I have refined that.",
+      "parentUuid": "0efe3834_5bed801f",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "77165c99cb856fbb9fb8ef38c3db92a56810535c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22dfdf20_07222623",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 12
