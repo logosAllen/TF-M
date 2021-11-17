@@ -199,6 +199,30 @@
       },
       "revId": "f2831ff5610226a9a6aba74c2959fa6b3b46fed7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee7bc84_62e97d2d",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-17T01:25:29Z",
+      "side": 1,
+      "message": "Hi Chris, the current implementation is based on interrupt disable/enalbe hence it works. Later for each shareable component, there would be assigned CS then it would be safe, such as each partition runtime object, global heap instance. We are planning to purify the runtime object after the release.\n\nI can feel making a trade-off is not perfect, let\u0027s solve the problem first. Thanks.",
+      "parentUuid": "579f7dc6_e1d0dd21",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 30
+      },
+      "revId": "f2831ff5610226a9a6aba74c2959fa6b3b46fed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
