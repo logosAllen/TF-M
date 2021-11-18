@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745dd489_9a52a922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-18T14:23:23Z",
+      "side": 1,
+      "message": "Looks good - one thing to test",
+      "revId": "403cca64d5d243c7522724c25e38262605ecbb7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb83eec_8492d6ae",
+        "filename": "lib/ext/cryptocell-312-runtime/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-18T14:23:23Z",
+      "side": 1,
+      "message": "If we\u0027re not sharing the targets, then these might be able to be static",
+      "range": {
+        "startLine": 22,
+        "startChar": 32,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "403cca64d5d243c7522724c25e38262605ecbb7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876ec227_8d26e1c5",
+        "filename": "lib/ext/cryptocell-312-runtime/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-18T14:23:23Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 23,
+        "startChar": 34,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "403cca64d5d243c7522724c25e38262605ecbb7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
