@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a1bce2_ca617ceb",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-18T16:35:55Z",
+      "side": 1,
+      "message": "\"STATIC\" (same with the other new variables)\n\nHmmm. These should really be fixed in spm_ipc.h, too - I created https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12581",
+      "range": {
+        "startLine": 417,
+        "startChar": 4,
+        "endLine": 417,
+        "endChar": 9
+      },
+      "revId": "d1a35f863ba5bd10c096f0ee986e6b61d722d547",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
