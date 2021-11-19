@@ -92,11 +92,20 @@ target_include_directories(crypto_service_mbedcrypto
         ${PLATFORM_DIR}/ext/cmsis
 )
 
+if (TFM_PARTITION_PROTECTED_STORAGE AND ${PS_CRYPTO_AEAD_ALG} STREQUAL PSA_ALG_GCM)
 target_compile_definitions(crypto_service_crypto_hw
     PRIVATE
         ST_HW_CONTEXT_SAVING
         BUILD_CRYPTO_TFM
+    INTERFACE
+        MBEDTLS_GCM_C
 )
+else()
+target_compile_definitions(crypto_service_crypto_hw
+    PRIVATE
+        ST_HW_CONTEXT_SAVING
+)
+endif()
 
 target_link_libraries(crypto_service_crypto_hw
     PRIVATE
