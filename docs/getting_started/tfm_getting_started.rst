@@ -35,7 +35,7 @@ The following environments are supported:
 
         .. note::
 
-            Please download cmake 3.15 or later version from https://cmake.org/download/.
+            Please download cmake 3.22 or later version from https://cmake.org/download/.
 
         4. add CMake path into environment:
 
