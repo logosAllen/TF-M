@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c10546be_52a19450",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-22T15:24:39Z",
+      "side": 1,
+      "message": "I\u0027ve thought about this for a while, and I\u0027ve come to the conclusion that the behavior here is correct IMO. The way I see it, the software using the OTP content should know what size it expects them to be, and should then request that size. \n\nIf the size of the OTP item is larger than the request (i.e. a 16 byte key in a 32 byte slot), then that\u0027s reasonable since whatever code wrote that item into OTP will have written an item the same size as is later requested back (assuming the reading and writing code are both sane). The problem with treating this case as an error is that it means that the software needs to know the size of the OTP item, which is implementation defined but discoverable via the API, but this then leads to needing to use malloc to allocate buffers instead of just allocating stack buffers the size of the item you\u0027re expecting.\n\nIf the size of the request is larger than the OTP item, it means that we\u0027re using a buffer that\u0027s too large for that particular OTP item, which is also reasonable. This seems at first glance like it could be an error, but remember that the OTP write _will_ fail if the write is too large, so it\u0027s not possible to end up in a scenario where the OTP implementation only supports 16 byte keys and you\u0027re trying to use 32 byte ones (unless you\u0027re manually provisioning the OTP separately, which is in a different scope and is probably at your own risk WRT sizing things correctly). If we did make this an error, it\u0027d be less problematic, but it still requires exact buffer alignment between the two, and we can see this in the failure in the IAK key ID loading. The code running there is perfectly acceptable, but it\u0027s being treated as an error depending on how big the internal OTP slot size is.\n\nSo I\u0027ve come to the conclusion that it\u0027s probably better to not treat either of them as errors, despite it looking like that might be reasonable. An output flag for the bytes read/written might work, but it\u0027d be an API change which I\u0027d rather not make as a bugfix, particularly as there\u0027s already an API which software can use to work out how big an OTP item slot is.\n\nThoughts?",
+      "parentUuid": "c46dc294_1b6a679b",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 71
+      },
+      "revId": "18763f51f012babf5862731012523a7835f1b823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9922bfd2_1b69add3",
         "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-17T16:00:42Z",
       "side": 1,
       "message": "Not related to this change. But this seems to be a copy-paste error at first glance. Please add a comment to clarify that this is intentional.",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 44
+      },
+      "revId": "18763f51f012babf5862731012523a7835f1b823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd437334_b86c42ce",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-22T15:24:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9922bfd2_1b69add3",
       "range": {
         "startLine": 588,
         "startChar": 0,
