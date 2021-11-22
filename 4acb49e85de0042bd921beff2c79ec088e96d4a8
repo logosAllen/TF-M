@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16732137_66993c52",
+        "filename": "platform/ext/accelerator/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:00:32Z",
+      "side": 1,
+      "message": "The default flow of this function is to return a success return code. This makes it prone to physical attacks where the loop 157-163 can be skipped altogether by attacking the PC, thus bypassing the application of the permission mask.\n\nI suggest to rewrite it using a default negative approach, for example:\n\nint crypto_hw_apply_debug_permissions(uint8_t *permissions_mask, uint32_t len)\n{\n    int ret_val \u003d -1;\n    uint32_t before_dcu[4];\n    uint32_t after_dcu;\n    uint32_t host_dcu_en_offsets[] \u003d {\n                        DX_BASE_HOST_RGF + DX_HOST_DCU_EN0_REG_OFFSET,\n                        DX_BASE_HOST_RGF + DX_HOST_DCU_EN1_REG_OFFSET,\n                        DX_BASE_HOST_RGF + DX_HOST_DCU_EN2_REG_OFFSET,\n                        DX_BASE_HOST_RGF + DX_HOST_DCU_EN3_REG_OFFSET};\n\n    if (len !\u003d 16 || permissions_mask \u003d\u003d NULL) {\n        return ret_val;\n    }\n\n    for (int i \u003d 0; i \u003c 4; i++) {\n        before_dcu[i] \u003d *((uint32_t*)(permissions_mask + (i*4)));\n    }\n\n    for (int failure \u003d 4, int i \u003d 0; i \u003c 4; i++) {\n\n        CC_HAL_WRITE_REGISTER(host_dcu_en_offsets[i], before_dcu[i]);\n        after_dcu \u003d CC_HAL_READ_REGISTER(host_dcu_en_offsets[i]);\n\n        if (after_dcu \u003d\u003d before_dcu[i]) {\n            failure--;\n        } \n\n        if (!failure) {\n            ret_val \u003d 0;\n        }\n    }\n\n    return ret_val;\n}\n\nIn this version the function does not leak any information as well related to an attacker trying to manipulate the write-then-read back operation wrt timings.",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 37
+      },
+      "revId": "4acb49e85de0042bd921beff2c79ec088e96d4a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6293f24a_96853dc6",
+        "filename": "platform/ext/accelerator/interface/crypto_hw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:00:32Z",
+      "side": 1,
+      "message": "should we specify that this mask is target-specific?",
+      "range": {
+        "startLine": 54,
+        "startChar": 35,
+        "endLine": 54,
+        "endChar": 70
+      },
+      "revId": "4acb49e85de0042bd921beff2c79ec088e96d4a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96fc5486_b9670907",
+        "filename": "platform/ext/accelerator/interface/crypto_hw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:00:32Z",
+      "side": 1,
+      "message": "len param is undocumented",
+      "range": {
+        "startLine": 58,
+        "startChar": 65,
+        "endLine": 58,
+        "endChar": 77
+      },
+      "revId": "4acb49e85de0042bd921beff2c79ec088e96d4a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
