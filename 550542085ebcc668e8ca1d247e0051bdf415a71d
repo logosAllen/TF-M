@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82175c64_c615c801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-22T10:28:45Z",
+      "side": 1,
+      "message": "Can you test this with with cmake 6.15, and also with armclang 6.10.1, which I believe are the two edge cases for our armclang support",
+      "revId": "550542085ebcc668e8ca1d247e0051bdf415a71d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
