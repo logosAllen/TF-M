@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076cd993_e689b21e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-22T12:19:42Z",
+      "side": 1,
+      "message": "missing \"return\"?",
+      "revId": "b0f495a1aac6a1ddf5096a9bf3c8006262f2074f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0980470f_bc795996",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-22T12:19:42Z",
+      "side": 1,
+      "message": "TF-M",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "b0f495a1aac6a1ddf5096a9bf3c8006262f2074f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117d137b_d0c2796b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-22T12:19:42Z",
+      "side": 1,
+      "message": "Just a minor comment: imoo, it may be better to explicitly set key_id to PSA_KEY_ID_NULL on failure, in tfm_crypto_import_key(). Please ignore the comment if you believe Mbed TLS can always follow PSA spec.",
+      "revId": "b0f495a1aac6a1ddf5096a9bf3c8006262f2074f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
