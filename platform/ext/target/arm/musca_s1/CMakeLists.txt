@@ -44,7 +44,16 @@ if(NS)
     )
     target_link_libraries(CMSIS_5_tfm_ns
         INTERFACE
-            CMSIS_5_RTX_V8MMN
+            $<$<STREQUAL:${TEST_CONFIG_NSPE_FP},hard>:CMSIS_5_RTX_V8MMFN>
+            $<$<STREQUAL:${TEST_CONFIG_NSPE_FP},soft>:CMSIS_5_RTX_V8MMN>
+    )
+    target_compile_options(tfm_ns
+        PUBLIC
+            ${COMPILER_CP_FLAG}
+    )
+    target_link_options(tfm_ns
+        PUBLIC
+            ${LINKER_CP_OPTION}
     )
 endif()
 
@@ -121,7 +130,7 @@ target_sources(platform_ns
         Native_Driver/uart_pl011_drv.c
         Native_Driver/timer_cmsdk_drv.c
         CMSIS_Driver/Driver_USART.c
-        Device/Source/system_core_init.c
+        Device/Source/system_core_init_ns.c
         Device/Source/device_definition.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
 )

@@ -119,7 +119,12 @@ target_compile_definitions(tfm_spm
         $<$<AND:$<BOOL:${BL2}>,$<BOOL:${MCUBOOT_MEASURED_BOOT}>>:BOOT_DATA_AVAILABLE>
         $<$<BOOL:${TFM_EXCEPTION_INFO_DUMP}>:TFM_EXCEPTION_INFO_DUMP>
         $<$<BOOL:${TFM_NS_MANAGE_NSID}>:TFM_NS_MANAGE_NSID>
-        CONFIG_TFM_SPE_FP=${CONFIG_TFM_SPE_FP}
+        # CONFIG_TFM_SPE_FP
+        $<$<STREQUAL:${CONFIG_TFM_SPE_FP},hard>:CONFIG_TFM_SPE_FP=2>
+        $<$<STREQUAL:${CONFIG_TFM_SPE_FP},soft>:CONFIG_TFM_SPE_FP=0>
+        # TEST_CONFIG_NSPE_FP
+        $<$<STREQUAL:${TEST_CONFIG_NSPE_FP},hard>:TEST_CONFIG_NSPE_FP=2>
+        $<$<STREQUAL:${TEST_CONFIG_NSPE_FP},soft>:TEST_CONFIG_NSPE_FP=0>
 )
 
 target_compile_options(tfm_spm

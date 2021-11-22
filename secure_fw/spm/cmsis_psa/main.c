@@ -103,8 +103,6 @@ static fih_int tfm_core_init(void)
 
 #if (CONFIG_TFM_SPE_FP == 0)
     SPMLOG_INFMSG("TF-M FP mode: Software\r\n");
-#elif (CONFIG_TFM_SPE_FP == 1)
-    SPMLOG_INFMSG("TF-M FP mode: Hybird\r\n");
 #elif (CONFIG_TFM_SPE_FP == 2)
     SPMLOG_INFMSG("TF-M FP mode: Hardware\r\n");
 #endif
