@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d8cecb_2bf2d1be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-22T22:55:49Z",
+      "side": 1,
+      "message": "This patch in particular is very much a \"first attempt\" - very much looking forward to your feedback.",
+      "parentUuid": "720f6b68_a38a0839",
+      "revId": "573f7872add695d2c53b716867c38a158ebb1d98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b42370e_565d8af4",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-22T02:18:26Z",
       "side": 1,
       "message": "v8m with security extension has the secure exception priority boost functionality, making NS exception can\u0027t preempt S unless the NS priority value can be less than 0x80 (happen only for critical faults). Hence the PendSV priority is set to the practical value that maps to 0x80 (it is not 0x79 because of priority register granule) then minus 1.\n\nv6/7m has no such setting hence it can be set to the 0x100 minus 1 (not 0xff because of granule). Hence the original code is correct, which should not be changed.",
+      "range": {
+        "startLine": 229,
+        "startChar": 7,
+        "endLine": 229,
+        "endChar": 49
+      },
+      "revId": "573f7872add695d2c53b716867c38a158ebb1d98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833f8840_c97e412d",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-22T22:55:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b42370e_565d8af4",
       "range": {
         "startLine": 229,
         "startChar": 7,
