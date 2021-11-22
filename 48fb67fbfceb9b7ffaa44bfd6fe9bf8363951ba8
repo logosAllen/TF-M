@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccfe8c4_e97ef9ec",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "line width should be 80 chars max as per TF-M coding style. please check for any multiple occurrence of this issue.",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 103
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99666b89_774f32e1",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "Initialise to a failure value, i.e. PSA_ERROR_CORRUPTION_DETECTED",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdaac49_fd8bdaba",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "Initialise to PSA_ERROR_CORRUPTION_DETECTED",
+      "range": {
+        "startLine": 129,
+        "startChar": 17,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09688d7_3ebe1fae",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "Can you remove commented logging?",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 64
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b92b51_8471ba78",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "Also here, not sure if there are other occurrences in other files, please double check.",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 80
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b6640a_8f494e99",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_pk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "Initialise to CC_FAIL to have a default failure flow.",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfc01e0_dab253ba",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_pk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "80 chars width limit seems to be exceeded, multiple occurrences.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 66
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3a1b42_966ae8e2",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_rng.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "no capital letters for variables as per TF-M codestyle, and better to initialise to an error value by default.",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc535aee_0e55a03e",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/include/psa_adac_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "should it be better to add protection for C++ linkage:\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif",
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8e2d50_18edeed7",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/include/psa_adac_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-11-22T14:38:29Z",
+      "side": 1,
+      "message": "Would it be possible to document all the remaining functions with the same level of details as the functions above? i.e. at least describing params",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 91,
+        "endChar": 26
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
