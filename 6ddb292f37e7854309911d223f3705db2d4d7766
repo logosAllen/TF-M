@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b7122b_c81b22f4",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-22T16:54:51Z",
+      "side": 1,
+      "message": "\"conforms to the\"",
+      "range": {
+        "startLine": 52,
+        "startChar": 25,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "6ddb292f37e7854309911d223f3705db2d4d7766",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8abbea_704920f3",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-22T16:54:51Z",
+      "side": 1,
+      "message": "Looks like the two things not mentioned here are \"dependencies\" and \"weak_dependencies\". I\u0027d suggest adding one or the other here and mentioning the other as an option. They don\u0027t seem to be documented anywhere else within TF-M, as far as I can see.",
+      "revId": "6ddb292f37e7854309911d223f3705db2d4d7766",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c81fd6_2050d1cf",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-22T16:54:51Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 12
+      },
+      "revId": "6ddb292f37e7854309911d223f3705db2d4d7766",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0724dd8d_de6146eb",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-22T16:54:51Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear in the following code",
+      "range": {
+        "startLine": 392,
+        "startChar": 20,
+        "endLine": 392,
+        "endChar": 34
+      },
+      "revId": "6ddb292f37e7854309911d223f3705db2d4d7766",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
