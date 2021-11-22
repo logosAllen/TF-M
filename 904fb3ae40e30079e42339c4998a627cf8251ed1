@@ -87,6 +87,30 @@
       },
       "revId": "904fb3ae40e30079e42339c4998a627cf8251ed1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc62296_d485187c",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-22T02:21:57Z",
+      "side": 1,
+      "message": "Sorry, look like I replied in concept but not for the line.\n\nAs a partition, we need to parse the mailbox messages here locally, then convert into PSA Client API to SPM, let SPM handle the subsequent.\n\nThis function body \u0027ns_agent_mailbox_entry\u0027 has to be updated. As MMIO is supported, the MMIO can be mapped into the partition address space, and the driver (now in platform code) can be called by the partition directly.",
+      "parentUuid": "9d867c3a_eb184bda",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "904fb3ae40e30079e42339c4998a627cf8251ed1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
