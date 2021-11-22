@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc3e211_aabdc441",
+        "filename": "toolchain_IARARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-11-22T10:43:56Z",
+      "side": 0,
+      "message": "This change will cause issues for debug builds. The IAR tools (iasmarm) are picky about duplicate command line arguments and the debug builds will add one \"-r\" and this change will add another so the build will fail.\nI am open to other suggestions, but this will not work with assembler files.",
+      "revId": "629b0f60432887c4ae0c1eb1bcc3272c9fab0231",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
