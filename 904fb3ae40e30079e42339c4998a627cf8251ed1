@@ -63,6 +63,30 @@
       },
       "revId": "904fb3ae40e30079e42339c4998a627cf8251ed1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d867c3a_eb184bda",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-11-22T02:07:05Z",
+      "side": 1,
+      "message": "Well, it is noticed finally. Currently, with only one ongoing NS client, it can work, because the existing implementation would just block those who are calling client API.\n\nWhen multiple NS ongoing call is supported, TZ and RPC have different ways to do that. TZ provides a specific API for the RTOS kernel when scheduling. While RPC needs the Client API can be async, and pass the NS client ID to SPM, this needs a specific Client API set.\n\nCurrently, if all NS client uses the same ID (-1 for example), blocking the agent thread can bring consistency for the scheduler, making it easier to work as we don\u0027t need to do another job (handling client request) in PendSV.",
+      "parentUuid": "596bb7c6_ccab6d01",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "904fb3ae40e30079e42339c4998a627cf8251ed1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
