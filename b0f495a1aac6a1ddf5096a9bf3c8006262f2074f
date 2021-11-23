@@ -56,6 +56,24 @@
       "message": "Just a minor comment: imoo, it may be better to explicitly set key_id to PSA_KEY_ID_NULL on failure, in tfm_crypto_import_key(). Please ignore the comment if you believe Mbed TLS can always follow PSA spec.",
       "revId": "b0f495a1aac6a1ddf5096a9bf3c8006262f2074f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3821e0b_5dc52f9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-23T02:16:03Z",
+      "side": 1,
+      "message": "The psa_import_key in mbedtls lib has already followed the PSA spec.",
+      "parentUuid": "117d137b_d0c2796b",
+      "revId": "b0f495a1aac6a1ddf5096a9bf3c8006262f2074f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
