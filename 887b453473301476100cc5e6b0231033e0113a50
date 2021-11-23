@@ -16,6 +16,24 @@
       "message": "Reverted the CDMPU target to original INTERFACE type. That needs some more analysis to enable it as a STATIC library, and given that the target is not used anywhere in the project, I\u0027d rather leave it as it is for the time being and follow up later.",
       "revId": "887b453473301476100cc5e6b0231033e0113a50",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f965e18e_5cb0e518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-23T10:44:12Z",
+      "side": 1,
+      "message": "Yeah realistically we could probably delete the cmake code for it, but there\u0027s not much point when we can just leave it.",
+      "parentUuid": "98cd2bca_04899bc4",
+      "revId": "887b453473301476100cc5e6b0231033e0113a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
