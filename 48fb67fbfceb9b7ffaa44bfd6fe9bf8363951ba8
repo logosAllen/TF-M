@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43111ada_a4b208bf",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-11-23T07:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ccfe8c4_e97ef9ec",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 103
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99666b89_774f32e1",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-22T14:38:29Z",
       "side": 1,
       "message": "Initialise to a failure value, i.e. PSA_ERROR_CORRUPTION_DETECTED",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eab6126_098a42b2",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-11-23T07:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99666b89_774f32e1",
       "range": {
         "startLine": 103,
         "startChar": 17,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2f593f_91815d99",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-11-23T07:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fbdaac49_fd8bdaba",
+      "range": {
+        "startLine": 129,
+        "startChar": 17,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d09688d7_3ebe1fae",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-22T14:38:29Z",
       "side": 1,
       "message": "Can you remove commented logging?",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 64
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dcc313_84ff17fd",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-11-23T07:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d09688d7_3ebe1fae",
       "range": {
         "startLine": 139,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "815bab95_b2a2dd04",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-11-23T07:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7b92b51_8471ba78",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 80
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45b6640a_8f494e99",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-11-22T14:38:29Z",
       "side": 1,
       "message": "Initialise to CC_FAIL to have a default failure flow.",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb15c9d_163635f8",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_pk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-11-23T07:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45b6640a_8f494e99",
       "range": {
         "startLine": 36,
         "startChar": 22,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80424fb8_f73106b2",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_pk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-11-23T07:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ebfc01e0_dab253ba",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 66
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d3a1b42_966ae8e2",
@@ -185,6 +353,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafcb9c8_f562409a",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/adac_crypto_cc312_rng.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-11-23T07:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7d3a1b42_966ae8e2",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc535aee_0e55a03e",
@@ -198,6 +390,24 @@
       "writtenOn": "2021-11-22T14:38:29Z",
       "side": 1,
       "message": "should it be better to add protection for C++ linkage:\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif",
+      "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66dfe505_f4a00d11",
+        "filename": "platform/ext/accelerator/cc312/psa-adac/include/psa_adac_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-11-23T07:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc535aee_0e55a03e",
       "revId": "48fb67fbfceb9b7ffaa44bfd6fe9bf8363951ba8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
