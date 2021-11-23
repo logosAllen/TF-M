@@ -217,13 +217,12 @@ LR_CODE S_CODE_START {
 #endif
 }
 
-LR_VENEER CMSE_VENEER_REGION_START {
+LR_VENEER +0 ALIGN 32 {
     /*
-     * Place the CMSE Veneers (containing the SG instruction) in a separate
-     * 32 bytes aligned region so that the SAU can be programmed to
-     * just set this region as Non-Secure Callable.
+     * The CMSE veneers region should be 32 bytes aligned so that the SAU can
+     * set this region as Non-Secure Callable.
      */
-    CMSE_VENEER CMSE_VENEER_REGION_START CMSE_VENEER_REGION_SIZE {
+    CMSE_VENEER +0 ALIGN 32 {
         *(Veneer$$CMSE)
     }
 }
