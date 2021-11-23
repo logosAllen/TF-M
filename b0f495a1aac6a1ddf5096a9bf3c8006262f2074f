@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a45b089_59db2736",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-11-23T02:27:36Z",
+      "side": 1,
+      "message": "will add",
+      "parentUuid": "076cd993_e689b21e",
+      "revId": "b0f495a1aac6a1ddf5096a9bf3c8006262f2074f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0980470f_bc795996",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-22T12:19:42Z",
       "side": 1,
       "message": "TF-M",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "b0f495a1aac6a1ddf5096a9bf3c8006262f2074f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b14c2106_6b7e646d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-11-23T02:27:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0980470f_bc795996",
       "range": {
         "startLine": 11,
         "startChar": 22,
@@ -72,6 +114,24 @@
       "side": 1,
       "message": "The psa_import_key in mbedtls lib has already followed the PSA spec.",
       "parentUuid": "117d137b_d0c2796b",
+      "revId": "b0f495a1aac6a1ddf5096a9bf3c8006262f2074f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5630005_0a4f0fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-11-23T02:27:36Z",
+      "side": 1,
+      "message": "yes, another situation is that if the error code is PSA_ERROR_ALREADY_EXISTS, it means there is already a persistent key with the given identifier, we should not change the key id.",
+      "parentUuid": "e3821e0b_5dc52f9a",
       "revId": "b0f495a1aac6a1ddf5096a9bf3c8006262f2074f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
