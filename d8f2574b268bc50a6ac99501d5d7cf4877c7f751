@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e1477e_3917f00d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-11-23T07:33:54Z",
+      "side": 1,
+      "message": "The link script for IAR compiler should also be updated so that we can\n1. remove the CMSE_VENEER_REGION_START from porting_TFM_to_a_new_hardware.rst document;\n2. remove the  CMSE_VENEER_REGION_START definition from region_defs.h.\nBut I am not familiar with IAR compiler and I do not have the IAR compiler license.\nDoes anyone want to update the IAR link script?",
+      "revId": "d8f2574b268bc50a6ac99501d5d7cf4877c7f751",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
