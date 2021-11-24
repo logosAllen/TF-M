@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f22837_e38dab08",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-24T17:34:16Z",
+      "side": 1,
+      "message": "I would say \"Sometimes a secure partition...\" to indicate this doesn\u0027t apply to all secure partitions",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 22
+      },
+      "revId": "6680799e2fff7b958db15482b6d503118560df1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1088cf90_6e67926d",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-24T17:34:16Z",
+      "side": 1,
+      "message": "The doc is missing a description of this attribute in the above list",
+      "range": {
+        "startLine": 338,
+        "startChar": 6,
+        "endLine": 338,
+        "endChar": 22
+      },
+      "revId": "6680799e2fff7b958db15482b6d503118560df1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588048f3_5bc32b35",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-24T17:34:16Z",
+      "side": 1,
+      "message": "psa_status_t",
+      "range": {
+        "startLine": 414,
+        "startChar": 4,
+        "endLine": 414,
+        "endChar": 8
+      },
+      "revId": "6680799e2fff7b958db15482b6d503118560df1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0238cc55_d3020af1",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-24T17:34:16Z",
+      "side": 1,
+      "message": "This isn\u0027t right, the entry_init function should just do any necessary initialisation and return the status. So for example, the full function could be\n\n        /* Secure Partition initialization */\n        return example_init();",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 9
+      },
+      "revId": "6680799e2fff7b958db15482b6d503118560df1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3f4070_5e3733c3",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-24T17:34:16Z",
+      "side": 1,
+      "message": "this is about how SPM implements SFN model, not needed here",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 50
+      },
+      "revId": "6680799e2fff7b958db15482b6d503118560df1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c547ce81_de3938e6",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-11-24T17:34:16Z",
+      "side": 1,
+      "message": "tf-m code style is for \"case\" lines to have same indent as \"switch\" line",
+      "range": {
+        "startLine": 464,
+        "startChar": 10,
+        "endLine": 464,
+        "endChar": 11
+      },
+      "revId": "6680799e2fff7b958db15482b6d503118560df1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
