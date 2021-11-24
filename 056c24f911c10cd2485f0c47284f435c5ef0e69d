@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b686804f_5dd2976c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-24T14:41:07Z",
+      "side": 1,
+      "message": "@Thomas any comment pls?",
+      "revId": "056c24f911c10cd2485f0c47284f435c5ef0e69d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fce9647_1ee10cda",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-24T14:41:07Z",
+      "side": 1,
+      "message": "Hmmm, it may require to update all the minimal version checks in CMake files.\nWhat about just specifying cmake 3.22 for IAR?",
+      "range": {
+        "startLine": 38,
+        "startChar": 34,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "056c24f911c10cd2485f0c47284f435c5ef0e69d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
