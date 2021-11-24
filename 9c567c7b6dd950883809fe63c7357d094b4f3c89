@@ -1,0 +1,302 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231384ad_514106f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "Thanks for the updates.\nIt\u0027s much better now. But still missing something.",
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7ae7e6_be471572",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "Suggest to update it to FF-M, Firmware Framework M",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcba2c1a_e5ad66fd",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "Over 80 characters.",
+      "range": {
+        "startLine": 52,
+        "startChar": 80,
+        "endLine": 52,
+        "endChar": 82
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fe8156_23991a47",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "Please add:\n\"Weak\" dependency is a TF-M specific feature. It should be only used for test purposes.",
+      "range": {
+        "startLine": 139,
+        "startChar": 62,
+        "endLine": 139,
+        "endChar": 63
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9713fc6d_17886d2f",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "FF-M",
+      "range": {
+        "startLine": 256,
+        "startChar": 66,
+        "endLine": 256,
+        "endChar": 74
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea045eed_fed79083",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "to include the CMake configuration variable of the newly added Secure Partitoin, e.g. TFM_PARTITION_EXAMPLE.",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 39
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c238c9cf_8d9086ed",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "This is legacy and not valid anymore.\nPlease remove it.",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 66
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad631a4_8ea7ed6f",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "Entry point for IPC Model Partitions",
+      "range": {
+        "startLine": 362,
+        "startChar": 12,
+        "endLine": 362,
+        "endChar": 20
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48c6434_99e93b05",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "Could you update this:\nThis function must have a loop that repeatedly waits for input signals and then processes them, following the Secure Partition initialization.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 31
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56b5d44_3a26ead3",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "Please add a example_init().",
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e367d52_78a66cfc",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "Please add an \"Entry init for SFN Partitions\" section.\nIn this section, the following descriptions should be included:\n1. The init function is optional\n2. It does not process signals like the IPC Model",
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6351d3b_4e589278",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "for IPC Model",
+      "range": {
+        "startLine": 389,
+        "startChar": 8,
+        "endLine": 389,
+        "endChar": 22
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57850334_e2633ad6",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "The following style is more common for multi-line comments:\n/*\n * This is a\n * multi-line comment\n */\nNote that the asterisks need to be aligned in indents.",
+      "range": {
+        "startLine": 414,
+        "startChar": 12,
+        "endLine": 416,
+        "endChar": 14
+      },
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9459e08e_c583f14a",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-24T06:02:48Z",
+      "side": 1,
+      "message": "Please add \"Service implementation for SFN Model\" section and moves line #354 in. And add an example code - no psa_get is required as messages are passed from SPM.",
+      "revId": "9c567c7b6dd950883809fe63c7357d094b4f3c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
