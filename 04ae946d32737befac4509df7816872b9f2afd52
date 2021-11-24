@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6576cf_88a46c9c",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/accelerator/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-24T14:47:09Z",
+      "side": 1,
+      "message": "Just nit:\nWhat about:\n\n    target_compile_definitions(crypto_service_crypto_hw\n        PRIVATE\n            ST_HW_CONTEXT_SAVING\n            $\u003c$\u003cAND:$\u003cBOOL:${TFM_PARTITION_PROTECTED_STORAGE}\u003e,$\u003cSTREQUAL:${PS_CRYPTO_AEAD_ALG},PSA_ALG_GCM\u003e\u003e:BUILD_CRYPTO_TFM\u003e\n        INTERFACE\n            $\u003c$\u003cAND:$\u003cBOOL:${TFM_PARTITION_PROTECTED_STORAGE}\u003e,$\u003cSTREQUAL:${PS_CRYPTO_AEAD_ALG},PSA_ALG_GCM\u003e\u003e:MBEDTLS_GCM_C\u003e\n    )",
+      "revId": "04ae946d32737befac4509df7816872b9f2afd52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
