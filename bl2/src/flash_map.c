@@ -175,7 +175,7 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
     uint32_t src_written_idx = 0;
     uint32_t add_padding_size, len_padding_size;
     uint32_t write_size;
-    uint32_t last_unit_start_off = 0;
+    uint32_t last_unit_start_off;
     /*
      *    aligned_off           off           last_unit_start_off
      *        |                  |                     |
