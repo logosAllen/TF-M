@@ -12,11 +12,12 @@ Point Unit (FPU) [2]_ when FP support is enabled in SPE at current stage.
   hardware.
 * Support lazy stacking on/off.
 * Support Inter-Process Communication (IPC) [5]_ model in TF-M, and doesn't
-  support LIBRARY model.
+  support LIBRARY, SFN model.
 * Support Armv8-M [6]_ mainline or later.
 * Support isolation level 1,2,3.
+* It is not allowed to use FPU in First-Level Interrupt Handling (FLIH) [7]_.
 
-FP support is enabled on Arm musca S1 [7]_ platform as a reference
+FP support is enabled on Arm musca S1 [8]_ platform as a reference
 implementation. Please refer to musca s1 platform code when FP support is
 enabled on other platforms.
 
@@ -95,7 +96,9 @@ Reference
 
 .. [6] `Armv8-M Architecture Reference Manual <https://developer.arm.com/documentation/ddi0553/latest>`_
 
-.. [7] `Musca-S1 Test Chip Board <https://developer.arm.com/tools-and-software/development-boards/iot-test-chips-and-boards/musca-s1-test-chip-board>`_
+.. [7] `Secure Interrupt Integration Guide </docs/integration_guide/tfm_secure_irq_integration_guide.rst>`
+
+.. [8] `Musca-S1 Test Chip Board <https://developer.arm.com/tools-and-software/development-boards/iot-test-chips-and-boards/musca-s1-test-chip-board>`_
 
 
 --------------
