@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9bc298_1d247e89",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-25T02:56:07Z",
+      "side": 1,
+      "message": "I guess this should be:\ncontains the information for linker place the symbols of the Secure Partition.\nThe following patterns are supported:\n-- ``library_list`` - the library defined by CMake in \"Add configuration\" section. It must be ``*tfm_*partition_\u003cname\u003e.*``, the ``\u003cname\u003e\u003e`` must match the CMake library name.\n-- ``object_list`` - Any object files contain symbols belong to the Secure Partition but are not included in the Secure Partitions library.",
+      "range": {
+        "startLine": 325,
+        "startChar": 22,
+        "endLine": 326,
+        "endChar": 45
+      },
+      "revId": "58e01cd4418b189fc7c0f93deda2c9962c72f4e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2234366_b38ee119",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-25T02:56:07Z",
+      "side": 1,
+      "message": "This should be moved the below section \"Service implementation for SFN Model\" as this section is \"*Entry init* for SFN Model Partitions\".",
+      "range": {
+        "startLine": 407,
+        "startChar": 4,
+        "endLine": 407,
+        "endChar": 65
+      },
+      "revId": "58e01cd4418b189fc7c0f93deda2c9962c72f4e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78352782_9dcefca5",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-25T02:56:07Z",
+      "side": 1,
+      "message": "Let\u0027s add more descriptions:\nThe connection, disconnection and request messages do not\ncause a Secure Partition signal to be asserted for SFN Secure Partitions. Instead, the Secure Function (SFN) for the RoT Service is invoked by the framework, with the message details provided as a parameter to the SFN.\nTo add a ...",
+      "revId": "58e01cd4418b189fc7c0f93deda2c9962c72f4e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02f7b99_a47713e3",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-25T02:56:07Z",
+      "side": 1,
+      "message": "To be more clear that this is example for connect-base services:\nA connection-based example service has been ...",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 466,
+        "endChar": 18
+      },
+      "revId": "58e01cd4418b189fc7c0f93deda2c9962c72f4e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
