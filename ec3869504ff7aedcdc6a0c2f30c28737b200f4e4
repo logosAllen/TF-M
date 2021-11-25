@@ -45,6 +45,46 @@
       },
       "revId": "ec3869504ff7aedcdc6a0c2f30c28737b200f4e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee5105e_58951746",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-11-25T14:25:05Z",
+      "side": 1,
+      "message": "Suggest explicitly mentioning any limitations for FPU support now or in general to avoid confusion.",
+      "revId": "ec3869504ff7aedcdc6a0c2f30c28737b200f4e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4986bd_3f9bf139",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-11-25T14:25:05Z",
+      "side": 1,
+      "message": "A problem with link formatting. Suppose role :doc: is missed and no need of file extension(.rst)",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "ec3869504ff7aedcdc6a0c2f30c28737b200f4e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
