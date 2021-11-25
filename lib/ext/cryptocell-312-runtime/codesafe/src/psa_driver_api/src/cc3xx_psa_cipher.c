@@ -38,7 +38,7 @@ static psa_status_t add_pkcs_padding(
 }
 
 static psa_status_t get_pkcs_padding(
-        uint8_t *input,
+        const uint8_t *input,
         size_t input_len,
         size_t *data_len)
 {

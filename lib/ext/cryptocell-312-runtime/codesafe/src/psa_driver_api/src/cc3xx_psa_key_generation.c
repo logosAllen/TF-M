@@ -154,20 +154,20 @@ cc3xx_internal_gen_rsa_keypair(const psa_key_attributes_t *attributes,
     }
 
     pCcPrivKey = (CCRsaPrivKey_t *)mbedtls_calloc(1, sizeof(CCRsaPrivKey_t));
-    if (pCcPubKey == NULL) {
+    if (pCcPrivKey == NULL) {
         mbedtls_free(pCcPubKey);
         return PSA_ERROR_INSUFFICIENT_MEMORY;
     }
 
     pKeyGenData = (CCRsaKgData_t *)mbedtls_calloc(1, sizeof(CCRsaKgData_t));
-    if (pCcPubKey == NULL) {
+    if (pKeyGenData == NULL) {
         mbedtls_free(pCcPubKey);
         mbedtls_free(pCcPrivKey);
         return PSA_ERROR_INSUFFICIENT_MEMORY;
     }
 
     d_buff = (uint32_t *)mbedtls_calloc(1, PSA_BITS_TO_BYTES(key_bits));
-    if (pCcPubKey == NULL) {
+    if (d_buff == NULL) {
         mbedtls_free(pKeyGenData);
         mbedtls_free(pCcPubKey);
         mbedtls_free(pCcPrivKey);
