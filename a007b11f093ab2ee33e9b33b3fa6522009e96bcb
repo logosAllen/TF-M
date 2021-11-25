@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201de5d5_0c4b0bd6",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-25T14:48:34Z",
+      "side": 1,
+      "message": "Probably, mcuboot_default_config shall be moved after config_default.cmake: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/set_config.cmake#n55",
+      "revId": "a007b11f093ab2ee33e9b33b3fa6522009e96bcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
