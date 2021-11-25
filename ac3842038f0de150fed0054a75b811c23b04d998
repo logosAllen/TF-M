@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67ff5e3_f13275a0",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-25T18:39:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3f53a7d_11535daf",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "ac3842038f0de150fed0054a75b811c23b04d998",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867d0deb_3c4daf9c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-25T07:36:12Z",
       "side": 1,
       "message": "tfm_partitions links tfm_psa_rot_partition_ns_agent_mailbox, which contains include ns_agent_mailbox.\n\nWhat about\n\n    target_include_directories(tfm_psa_rot_partition_ns_agent_mailbox\n        PRIVATE\n            $\u003cBUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}\u003e\n        PUBLIC\n            ${CMAKE_BINARY_DIR}/generated/secure_fw/partitions/ns_agent_mailbox\n\nSo line 35 can be removed perhaps",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "ac3842038f0de150fed0054a75b811c23b04d998",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d137058a_02875dbb",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-25T18:39:29Z",
+      "side": 1,
+      "message": "Oh yes, that\u0027s cleaner. Thanks!",
+      "parentUuid": "867d0deb_3c4daf9c",
       "range": {
         "startLine": 35,
         "startChar": 27,
