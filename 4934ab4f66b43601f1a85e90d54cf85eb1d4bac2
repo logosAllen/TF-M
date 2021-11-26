@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7585568d_6a3a8348",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-26T08:40:54Z",
+      "side": 1,
+      "message": "Removed from this file.",
+      "parentUuid": "db519da9_750e3522",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "4934ab4f66b43601f1a85e90d54cf85eb1d4bac2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8671a60_fceccab0",
         "filename": "interface/include/config_impl.h.template",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Move out and keep the CONFIG_TFM_SPM_BACKEND_SFN \u003d\u003d 1",
       "parentUuid": "6364ffa5_b0cf0d10",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "4934ab4f66b43601f1a85e90d54cf85eb1d4bac2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c3c868_d99d872a",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-26T08:40:54Z",
+      "side": 1,
+      "message": "As Kevin suggested, move the check at end.",
+      "parentUuid": "829e4e21_537152b7",
       "range": {
         "startLine": 39,
         "startChar": 32,
