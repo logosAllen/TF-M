@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db519da9_750e3522",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-26T02:38:07Z",
+      "side": 1,
+      "message": "I\u0027ve seem multiple definitions - platform_s, tfm_spm and this one.\nIs it possible to combine them in one libraries and others link it?",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "4934ab4f66b43601f1a85e90d54cf85eb1d4bac2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8671a60_fceccab0",
         "filename": "interface/include/config_impl.h.template",
         "patchSetId": 1
@@ -14,6 +37,30 @@
       "writtenOn": "2021-11-25T09:45:27Z",
       "side": 1,
       "message": "It is in the SFN branch. Unnecessary to check SFN again.",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "4934ab4f66b43601f1a85e90d54cf85eb1d4bac2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6364ffa5_b0cf0d10",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-26T02:38:07Z",
+      "side": 1,
+      "message": "This file has many #if/#else, I\u0027d suggest to move out from the SFN branch so that it\u0027s more clear that SPE_FP is not supported by SFN backend.",
+      "parentUuid": "d8671a60_fceccab0",
       "range": {
         "startLine": 39,
         "startChar": 32,
