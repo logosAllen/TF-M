@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c990408a_fb1e5040",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-26T08:31:33Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "bc258e54_48034551",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "ec3869504ff7aedcdc6a0c2f30c28737b200f4e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec99bae3_7f7c8532",
         "filename": "docs/integration_guide/tfm_fpu_support.rst",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-25T09:42:33Z",
       "side": 1,
       "message": "Please specify the reason.",
+      "range": {
+        "startLine": 18,
+        "startChar": 76,
+        "endLine": 18,
+        "endChar": 77
+      },
+      "revId": "ec3869504ff7aedcdc6a0c2f30c28737b200f4e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4bcc32_159f91c9",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-26T08:31:33Z",
+      "side": 1,
+      "message": "Updated to address it doesn\u0027t support use FPU in FLIH.\n\nThe reason is during design of FP support, FLIH is not available at that time.",
+      "parentUuid": "ec99bae3_7f7c8532",
       "range": {
         "startLine": 18,
         "startChar": 76,
@@ -83,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "127f0804_8e5bd292",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-26T08:31:33Z",
+      "side": 1,
+      "message": "All limitation for FP support is listed above, such as not support library and SFN model, doesn\u0027t support use FPU in FLIH.\n\nRemove first sentence.",
+      "parentUuid": "bee5105e_58951746",
+      "revId": "ec3869504ff7aedcdc6a0c2f30c28737b200f4e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e4986bd_3f9bf139",
         "filename": "docs/integration_guide/tfm_fpu_support.rst",
         "patchSetId": 1
@@ -94,6 +160,30 @@
       "writtenOn": "2021-11-25T14:25:05Z",
       "side": 1,
       "message": "A problem with link formatting. Suppose role :doc: is missed and no need of file extension(.rst)",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "ec3869504ff7aedcdc6a0c2f30c28737b200f4e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61ea93f_82e38638",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-26T08:31:33Z",
+      "side": 1,
+      "message": "Udpated.",
+      "parentUuid": "6e4986bd_3f9bf139",
       "range": {
         "startLine": 99,
         "startChar": 6,
