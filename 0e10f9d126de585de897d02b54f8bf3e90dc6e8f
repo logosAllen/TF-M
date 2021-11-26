@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45259836_7881d60f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-26T01:02:30Z",
+      "side": 1,
+      "message": "This patch uses SLIH, not FLIH. To be honest, I didn\u0027t look deeply at the tradeoffs. It seemed to me that if it could work as either then SLIH is the better choice.\n\nThis version still has issues, so I don\u0027t have any performance comparison yet. Once it\u0027s working reliably, I will provide them. I anticipate adding follow-on patches to improve the performance (and to tweak the new partition\u0027s stack size).",
+      "parentUuid": "1266a721_44af82a0",
+      "revId": "0e10f9d126de585de897d02b54f8bf3e90dc6e8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd5cbd87_e3ba173c",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8a119b_3ecf0739",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-26T01:02:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd5cbd87_e3ba173c",
+      "revId": "0e10f9d126de585de897d02b54f8bf3e90dc6e8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59a123fe_3b574490",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-11-25T07:59:18Z",
       "side": 1,
       "message": "\"weak_dependencies\" is brought in for tf-m test service.\nI\u0027m no sure if it is a good idea to use it in TF-M native SP as it is not a standard PSA manifest keyword.\n\nI\u0027m wondering the consequence if ns_agent_mailbox SP doesn\u0027t specify dependencies on other SPs. If SPE mailbox receives a message and the target SP is not init yet, the SPM message will wait in the SP queue. So I guess it may still work without this weak dependency, as long as mailbox HW init completes before ns_agent_mailbox starts.",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "0e10f9d126de585de897d02b54f8bf3e90dc6e8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8510e150_e1d0119e",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-11-26T01:02:30Z",
+      "side": 1,
+      "message": "At one point during development, I was seeing a panic because tfm_spm_check_authorization() was returning an error. I guess that was before ns_caller was being set correctly. So no, this is not actually needed. Thanks!",
+      "parentUuid": "59a123fe_3b574490",
       "range": {
         "startLine": 24,
         "startChar": 3,
