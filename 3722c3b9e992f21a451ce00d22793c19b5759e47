@@ -33,6 +33,24 @@
       "message": "Did you consider having\n\nTFM_PERIPHERAL_SPIM0_SPIS0_TWIM0_TWIS0_UARTE0_SECURE ?\n\nI suspect it would be beneficial if the user-visible abstractions matched the actual HW as closely as possible.",
       "revId": "3722c3b9e992f21a451ce00d22793c19b5759e47",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd74e65_bbf2749b",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_interrupts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2021-11-29T09:30:36Z",
+      "side": 1,
+      "message": "Yes, I did not do it like that because I want the configuration to match nrfx configuration.",
+      "parentUuid": "6bd9f89b_fa9b0545",
+      "revId": "3722c3b9e992f21a451ce00d22793c19b5759e47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
