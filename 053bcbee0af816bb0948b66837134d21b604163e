@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faae3874_14c47515",
+        "filename": "docs/security/threat_models/generic_threat_model.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-29T07:39:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d620ade3_bdceb195",
+      "range": {
+        "startLine": 894,
+        "startChar": 45,
+        "endLine": 894,
+        "endChar": 51
+      },
+      "revId": "053bcbee0af816bb0948b66837134d21b604163e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e236d7f_2b5f0ef8",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-11-29T06:06:46Z",
       "side": 1,
       "message": "are?",
+      "range": {
+        "startLine": 928,
+        "startChar": 68,
+        "endLine": 928,
+        "endChar": 74
+      },
+      "revId": "053bcbee0af816bb0948b66837134d21b604163e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e17bfba_6879f6c9",
+        "filename": "docs/security/threat_models/generic_threat_model.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-29T07:39:25Z",
+      "side": 1,
+      "message": "is",
+      "parentUuid": "7e236d7f_2b5f0ef8",
       "range": {
         "startLine": 928,
         "startChar": 68,
@@ -96,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09f3ca66_a095e4eb",
+        "filename": "docs/security/threat_models/generic_threat_model.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-29T07:39:25Z",
+      "side": 1,
+      "message": "is",
+      "parentUuid": "fbaf260b_21a3c42a",
+      "range": {
+        "startLine": 1008,
+        "startChar": 68,
+        "endLine": 1008,
+        "endChar": 74
+      },
+      "revId": "053bcbee0af816bb0948b66837134d21b604163e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5c5ef75_2181004d",
         "filename": "docs/security/threat_models/generic_threat_model.rst",
         "patchSetId": 1
@@ -107,6 +179,30 @@
       "writtenOn": "2021-11-29T06:06:46Z",
       "side": 1,
       "message": "Secure data in FP registers are protected from NSPE. - Aligns with the description.",
+      "range": {
+        "startLine": 1103,
+        "startChar": 31,
+        "endLine": 1104,
+        "endChar": 40
+      },
+      "revId": "053bcbee0af816bb0948b66837134d21b604163e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106edd26_0e8a9dc6",
+        "filename": "docs/security/threat_models/generic_threat_model.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-11-29T07:39:25Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "a5c5ef75_2181004d",
       "range": {
         "startLine": 1103,
         "startChar": 31,
