@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bada45_c0e0d431",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-29T14:56:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3c28cf8_fabf6e7a",
+      "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c7c68a4_917efb34",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-29T10:09:18Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db993f22_bc301280",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-29T14:56:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c7c68a4_917efb34",
       "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -69,6 +105,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "459d8443_3aed9108",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-29T14:56:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be2f536b_d3a3430a",
+      "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f00b46c7_93b3346c",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-11-29T10:09:18Z",
       "side": 1,
       "message": "Perhaps this should be named \"isolation_l3_icf\" to avoid confusion?",
+      "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999e3979_60b03522",
+        "filename": "platform/ext/target/stm/common/generated_file_list.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-11-29T14:56:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f00b46c7_93b3346c",
       "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
