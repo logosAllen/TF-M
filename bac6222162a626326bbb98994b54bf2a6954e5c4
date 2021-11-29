@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7964d03_e11c4bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-11-29T10:09:18Z",
+      "side": 1,
+      "message": "I have not tried it out on HW, but with the exception of a few minor nits it looks good.",
+      "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c28cf8_fabf6e7a",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-11-29T10:09:18Z",
+      "side": 1,
+      "message": "Trailing white space",
+      "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7c68a4_917efb34",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-11-29T10:09:18Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2f536b_d3a3430a",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-11-29T10:09:18Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00b46c7_93b3346c",
+        "filename": "platform/ext/target/stm/common/generated_file_list.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-11-29T10:09:18Z",
+      "side": 1,
+      "message": "Perhaps this should be named \"isolation_l3_icf\" to avoid confusion?",
+      "revId": "bac6222162a626326bbb98994b54bf2a6954e5c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
