@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ba8f03_6c36709a",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-29T06:06:54Z",
+      "side": 1,
+      "message": "Firmware Framework for M",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "117891e28150533d18c7bfddbad95a8b9fc2dd11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86804e3_1616acb2",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-29T06:06:54Z",
+      "side": 1,
+      "message": "SFN model           Secure Function model\n\nSecure Function model is PSA specific term while Secure Function is not.\nSecure Function is defined in almost every trusted software.",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "117891e28150533d18c7bfddbad95a8b9fc2dd11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d406b337_aa4f4aad",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-29T06:06:54Z",
+      "side": 1,
+      "message": "Firmware Framework for M (FF-M)\n\nto align with the abbrev table change.",
+      "range": {
+        "startLine": 52,
+        "startChar": 46,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "117891e28150533d18c7bfddbad95a8b9fc2dd11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd95c9c_955b46a0",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-29T06:06:54Z",
+      "side": 1,
+      "message": "It is not a dependency then.\nI\u0027d suggest to focus on the test service description. Besides, the \"dependencies\" specifies the relationship between services, instead of partitions.\n\n    A TF-M regression test service calls other RoT services for test. But it\n    can still run other tests if some of the RoT services are disabled.\n    TF-M defines a ``\"weak_dependencies\"`` attribute in partition manifests of\n    regression test partitions to describe test service access to other RoT\n    services. It *shall* be only used for TF-M regression test services.",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 67
+      },
+      "revId": "117891e28150533d18c7bfddbad95a8b9fc2dd11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b844328_4e40dbfe",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-29T06:06:54Z",
+      "side": 1,
+      "message": "This note shall be put above the example code.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 71
+      },
+      "revId": "117891e28150533d18c7bfddbad95a8b9fc2dd11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
