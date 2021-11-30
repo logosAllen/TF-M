@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db877fcf_f8096632",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-30T05:09:33Z",
+      "side": 1,
+      "message": "excluded from individual Secure Partition manifest.\n\nOr is it necessary to mention it here? It sounds like a description focusing on this change, rather than a general one for entire validation.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 61
+      },
+      "revId": "6e968267f1e3316cd015becc268557795b4995cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83225084_263dbca8",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-30T05:09:33Z",
+      "side": 1,
+      "message": "{} must declare at least either a secure service or an IRQ.",
+      "range": {
+        "startLine": 68,
+        "startChar": 25,
+        "endLine": 68,
+        "endChar": 53
+      },
+      "revId": "6e968267f1e3316cd015becc268557795b4995cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c6e847_22f8a8b5",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-30T05:09:33Z",
+      "side": 1,
+      "message": "It is already captured as an error.\nProbably\n\n    # Error: partition ID is duplicated",
+      "range": {
+        "startLine": 163,
+        "startChar": 18,
+        "endLine": 163,
+        "endChar": 26
+      },
+      "revId": "6e968267f1e3316cd015becc268557795b4995cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
