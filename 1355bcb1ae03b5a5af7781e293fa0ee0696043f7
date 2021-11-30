@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5b91d9_6890b734",
+        "filename": "platform/ext/target/nordic_nrf/common/core/services/src/tfm_platform_hal_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-30T10:14:14Z",
+      "side": 1,
+      "message": "Let\u0027s also check that destination + len is non-secure to prevent overflow into secure.\n\nProbably not possible today, but it might be possible in the future for a non-secure area to precede a secure area.",
+      "revId": "1355bcb1ae03b5a5af7781e293fa0ee0696043f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
