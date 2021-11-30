@@ -155,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbd428a1_a677b187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-11-30T09:05:02Z",
+      "side": 1,
+      "message": "I see, I was wondering what is vector table.\nI think that\u0027s OK as there is the RESET and FIRST attribute that should work.",
+      "parentUuid": "274a9923_76a3ad1c",
+      "revId": "f0d7adc472ff138e3d1d8e35322cb8bf09b6fad3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5bd5cf9_aa519596",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct",
         "patchSetId": 3
