@@ -338,8 +338,8 @@ Enabling the Interrupt Tests
 TF-M provides test suites for FLIH and SLIH interrupts respectively.
 They are disabled by default. The configurations are:
 
-- TEST_NS_FLIH_IRQ
-- TEST_NS_SLIH_IRQ
+- TEST_S_FLIH_IRQ
+- TEST_S_SLIH_IRQ
 
 The tests share the same timer ``TFM_TIMER0_IRQ`` thus cannot be enabled at the
 same time.
