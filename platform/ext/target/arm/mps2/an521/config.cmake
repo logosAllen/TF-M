@@ -11,7 +11,7 @@ set(PLATFORM_SLIH_IRQ_TEST_SUPPORT    ON    CACHE BOOL    "Platform supports SLI
 set(PLATFORM_FLIH_IRQ_TEST_SUPPORT    ON    CACHE BOOL    "Platform supports FLIH IRQ tests")
 
 # Make FLIH IRQ test as the default IRQ test on AN521
-set(TEST_NS_SLIH_IRQ                  OFF   CACHE BOOL    "Whether to build NS regression Second-Level Interrupt Handling tests")
+set(TEST_S_SLIH_IRQ                   OFF   CACHE BOOL    "Whether to build NS regression Second-Level Interrupt Handling tests")
 
 if(BL2)
     set(BL2_TRAILER_SIZE 0x10000 CACHE STRING "Trailer size")

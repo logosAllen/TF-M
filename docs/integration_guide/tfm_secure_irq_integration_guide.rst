@@ -360,8 +360,8 @@ to indicate that FLIH and SLIH interrupt tests are supported respectively.
 
 The following configurations control SLIH and FLIH interrupt tests:
 
-- ``TEST_NS_FLIH_IRQ``
-- ``TEST_NS_SLIH_IRQ``
+- ``TEST_S_FLIH_IRQ``
+- ``TEST_S_SLIH_IRQ``
 
 They can be enabled via build command line or via ``TEST_NS``.
 
