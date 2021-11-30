@@ -39,6 +39,30 @@
       },
       "revId": "1ff1c0bc384cfadac3dd1d6b14b2083db9ca7b3b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf545039_3f1a6843",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-11-30T09:01:21Z",
+      "side": 1,
+      "message": "Functionally, they should be entirely equivalent, but we shouldn\u0027t be setting the BL2 setting in some flow control file because then it\u0027s hard to know that there _is_ a BL2 option (since it\u0027s not in the default config), if we set BL2 here then we can\u0027t set it in config_default since it\u0027s already been set, so the value in config_default would be ignored which is potentially more confusing",
+      "parentUuid": "21b3ed1b_673e6944",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "1ff1c0bc384cfadac3dd1d6b14b2083db9ca7b3b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
