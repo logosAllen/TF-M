@@ -26,6 +26,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06c2cb70_82b0c5db",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-30T04:58:28Z",
+      "side": 1,
+      "message": "TFM_PID_RESERVED_LIMIT?",
+      "parentUuid": "12406a82_a058b1ec",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "ab73f428a24a3bd94c2f18693989181ac5b94bea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e4134a_f9d2845c",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-11-30T04:58:28Z",
+      "side": 1,
+      "message": "Any corner case if\n\n    #ifndef xxx\n    #define xxx  yyy\n    #endif\n\nxxx may be defined via CMake. So the value yyy doesn\u0027t take effect actually.",
+      "revId": "ab73f428a24a3bd94c2f18693989181ac5b94bea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "322dd3a2_281b3cbd",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 2
