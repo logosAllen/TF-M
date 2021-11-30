@@ -172,9 +172,9 @@ them are disabled by default.
 +---------------------+--------------------------------------------------------------------+
 | TEST_NS_IPC         | Build non-secure regression IPC tests.                             |
 +---------------------+--------------------------------------------------------------------+
-| TEST_NS_SLIH_IRQ    | Build non-secure regression Second-Level Interrupt Handling tests. |
+| TEST_S_SLIH_IRQ     | Build non-secure regression Second-Level Interrupt Handling tests. |
 +---------------------+--------------------------------------------------------------------+
-| TEST_NS_FLIH_IRQ    | Build non-secure regression First-Level Interrupt Handling tests.  |
+| TEST_S_FLIH_IRQ     | Build non-secure regression First-Level Interrupt Handling tests.  |
 +---------------------+--------------------------------------------------------------------+
 | TEST_NS_MULTI_CORE  | Build non-secure regression multi-core tests.                      |
 +---------------------+--------------------------------------------------------------------+

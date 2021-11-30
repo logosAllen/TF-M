@@ -13,7 +13,7 @@
 
 #define TIMER_RELOAD_VALUE          (CTIMER_CLK_FREQ * 1) /* 1 sec */
 
-#ifdef TEST_NS_SLIH_IRQ
+#ifdef TEST_S_SLIH_IRQ
 
 #if (__ARM_FEATURE_CMSE & 0x2) /* Secure */
 
@@ -100,4 +100,4 @@ void tfm_plat_test_non_secure_timer_stop(void)
 }
 #endif /* (__ARM_FEATURE_CMSE & 0x2) */
 
-#endif /* TEST_NS_SLIH_IRQ */
+#endif /* TEST_S_SLIH_IRQ */
