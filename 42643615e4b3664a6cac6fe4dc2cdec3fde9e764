@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8246dd0f_9913868d",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/load_info_ns_agent_mailbox.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-01T03:27:10Z",
+      "side": 1,
+      "message": "Does the mailbox ns agent support isolation level3?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "42643615e4b3664a6cac6fe4dc2cdec3fde9e764",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecdf1c28_f8c2ab2f",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/load_info_ns_agent_mailbox.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-01T03:27:10Z",
+      "side": 1,
+      "message": "Change the name, this partition is for mailbox rather than tz now.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "42643615e4b3664a6cac6fe4dc2cdec3fde9e764",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d7b515_e1647ba8",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/load_info_ns_agent_mailbox.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-01T03:27:10Z",
+      "side": 1,
+      "message": "can define a macro for the mailbox ns agent partition.",
+      "range": {
+        "startLine": 57,
+        "startChar": 38,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "42643615e4b3664a6cac6fe4dc2cdec3fde9e764",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663b367d_7f08c0ed",
+        "filename": "secure_fw/partitions/ns_agent_tz/load_info_ns_agent_tz.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-01T03:27:10Z",
+      "side": 1,
+      "message": "Avoid using linker symbol, use variables as the stack. (the \"ns_agent_tz_stack\")\nThe \"ER_INITIAL_PSP\" symbol is going to be removed in linker.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "42643615e4b3664a6cac6fe4dc2cdec3fde9e764",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
