@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80ff3d11_937dc024",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/load_info_ns_agent_mailbox.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-01T03:37:41Z",
+      "side": 1,
+      "message": "When level 3, the private data boundaries need to be set for isolation.\n\nBut, as we are now treat ns agent as PRoT, we can skip this.",
+      "parentUuid": "5b39ae40_d7bf2b2b",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "42643615e4b3664a6cac6fe4dc2cdec3fde9e764",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecdf1c28_f8c2ab2f",
         "filename": "secure_fw/partitions/ns_agent_mailbox/load_info_ns_agent_mailbox.c",
         "patchSetId": 8
