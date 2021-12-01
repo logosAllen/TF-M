@@ -158,6 +158,24 @@
       "parentUuid": "79d08682_15d951a9",
       "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e3a486_f4c6915c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-01T08:51:18Z",
+      "side": 1,
+      "message": "Verbosity level being configurable, where the current level is the default is OK with me.\n\nAlthough I would prefer the default to be lower, at least having it configurable is much better than the current situation.",
+      "parentUuid": "77508684_5a7767f4",
+      "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
