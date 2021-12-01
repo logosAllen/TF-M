@@ -52,6 +52,75 @@
       "parentUuid": "5db7a759_74f666dd",
       "revId": "44ad59b974aa60eb6ea3c56d7d68329959d59bd1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfef35d_f3b307b4",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-01T23:53:07Z",
+      "side": 1,
+      "message": "multiline comment to use the same style as line 614 for example.",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 80
+      },
+      "revId": "44ad59b974aa60eb6ea3c56d7d68329959d59bd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d07787_0610da5b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-01T23:53:07Z",
+      "side": 1,
+      "message": "should we check for sizeOfN \u003c\u003d 15 here? otherwise it will wrap the integer.",
+      "range": {
+        "startLine": 749,
+        "startChar": 25,
+        "endLine": 749,
+        "endChar": 38
+      },
+      "revId": "44ad59b974aa60eb6ea3c56d7d68329959d59bd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f3f956_06f05314",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_ccm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-01T23:53:07Z",
+      "side": 1,
+      "message": "securityLevelField is declared at the beginning, while securityField is declared here. I guess it makes sense to follow the same style (and TF-M codebase recommends to declare all variables at the beginning of the file).",
+      "range": {
+        "startLine": 766,
+        "startChar": 16,
+        "endLine": 766,
+        "endChar": 29
+      },
+      "revId": "44ad59b974aa60eb6ea3c56d7d68329959d59bd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
