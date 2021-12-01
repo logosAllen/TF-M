@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba7df95a_803b3c82",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-01T02:29:16Z",
+      "side": 1,
+      "message": "Sorry, I can not fully understand your comment.\nAre you saying that the manifest tool - tfm_parse_manifest_list.py - is also used out of TFM\u0027s CMake build system?\nIn theory, it could be. But since it is part of the whole build system, it now leverages some nice CMake features to easily solve some shortages.\nFor this particular part, by explicitly setting the \u0027conditional\u0027 attribute to ON/OFF or not setting it, it should work without CMake.\n\nAnyway, I\u0027ll make it more clear here.",
+      "parentUuid": "fff2bba4_323840c1",
+      "revId": "70ef21d0764f5e4c3fa2cedf819c2c36c18dd720",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a7f2029_b7697bd8",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "writtenOn": "2021-11-30T16:13:56Z",
       "side": 1,
       "message": "Is there a reason for changing this? Was 256 not a valid PID?",
+      "revId": "70ef21d0764f5e4c3fa2cedf819c2c36c18dd720",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c214fe85_10ef138f",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-01T02:29:16Z",
+      "side": 1,
+      "message": "It is simply because it is already used by Protected Storage.\nIf someone used this code snippet directly, they would get the PID duplication exception.",
+      "parentUuid": "5e5fc99b_5daf7c0a",
       "revId": "70ef21d0764f5e4c3fa2cedf819c2c36c18dd720",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
