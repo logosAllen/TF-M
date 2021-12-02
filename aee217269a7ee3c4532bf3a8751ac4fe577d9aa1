@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be97e77f_bb441f70",
+        "filename": "lib/ext/cryptocell-312-runtime/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-12-02T11:33:00Z",
+      "side": 0,
+      "message": "A better way to do this might be to link against the `platform_common_interface` target here. Would you mind trying that solution out, since this is quite a heavyweight solution",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "aee217269a7ee3c4532bf3a8751ac4fe577d9aa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
