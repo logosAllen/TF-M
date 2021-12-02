@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6c3ac9_284f791f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-02T09:40:08Z",
+      "side": 1,
+      "message": "I remembered the name proposed is: spm_handle_programmer_error(), where is the \u0027handle\u0027.\n\nIf the handle is not perfect, I think the name \u0027spm_filter_progammer_error\u0027 is also fine.\n\n\nThis can be resolved by a function renaming, hence we don\u0027t need to separate the into several lines.\n\nPlease use lower case for function name. And do not assign inline for this function, which could save a couple of bytes.",
+      "parentUuid": "88786c2e_e504043c",
+      "revId": "4d76d6ba878cef2a0a3adb7121781fe0d5e42f25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73080141_82462665",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-02T08:26:38Z",
       "side": 1,
       "message": "what about\n\n    if (!tfm_spm_is_ns_caller()) {\n        tfm_core_panic();\n    }\n\nThen you avoid a redundant return status.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "revId": "4d76d6ba878cef2a0a3adb7121781fe0d5e42f25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f0a071_b217a146",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-02T09:40:08Z",
+      "side": 1,
+      "message": "But for NS caller it needs the status. Compare to:\n\n  handle_programmer_error(status);\n  return status;\n\nand\n  return handle_programmer_error(status);\n\n...\n   (void)handle_programmer_error(status);\n\n\nThere is no obvious advantage/disadvantage between then, the discussion is caused by an improper name \u0027spm_programmer_error\u0027.",
+      "parentUuid": "73080141_82462665",
       "range": {
         "startLine": 94,
         "startChar": 0,
