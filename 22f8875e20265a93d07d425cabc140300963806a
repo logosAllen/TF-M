@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e170fe52_9af3cc6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-12-02T13:23:47Z",
+      "side": 1,
+      "message": "The change is okay, but be aware that if you set sector size to 64KB then ITS will copy \u0026 erase the 64KB sector every time you write something (most commonly 32-byte keys), so performance will not be too good.",
+      "revId": "22f8875e20265a93d07d425cabc140300963806a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
