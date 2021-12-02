@@ -53,7 +53,7 @@ struct cc3xx_cipher_operation_s {
     size_t block_size;            /*!< Block size of the underlying cipher */
 
     psa_status_t(*add_padding)(uint8_t *, size_t, size_t);   /*!< Add padding func */
-    psa_status_t(*get_padding)(uint8_t *, size_t, size_t *); /*!< Get padding func */
+    psa_status_t(*get_padding)(const uint8_t *, size_t, size_t *); /*!< Get padding func */
 
     uint8_t unprocessed_data[AES_BLOCK_SIZE]; /*!< Any data still to process */
     size_t  unprocessed_size; /*!< Size of the data in unprocesse_data */
