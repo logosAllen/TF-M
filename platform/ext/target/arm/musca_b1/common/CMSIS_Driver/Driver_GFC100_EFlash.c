@@ -39,6 +39,7 @@
 /* Driver version */
 #define ARM_FLASH_DRV_VERSION   ARM_DRIVER_VERSION_MAJOR_MINOR(1, 0)
 
+
 const ARM_DRIVER_VERSION GFC100_EFlash_Driver_Version = {
     ARM_FLASH_API_VERSION,  /* Defined in the CMSIS Flash Driver header file */
     ARM_FLASH_DRV_VERSION
@@ -60,7 +61,14 @@ enum {
  enum {
     DATA_WIDTH_8BIT   = 0u,
     DATA_WIDTH_16BIT,
-    DATA_WIDTH_32BIT
+    DATA_WIDTH_32BIT,
+    DATA_WIDTH_ENUM_SIZE
+};
+
+static const uint32_t data_width_byte[DATA_WIDTH_ENUM_SIZE] = {
+    sizeof(uint8_t),
+    sizeof(uint16_t),
+    sizeof(uint32_t),
 };
 
 /**
@@ -165,6 +173,9 @@ static int32_t ARM_Flashx_ReadData(ARM_FLASHx_Resources *ARM_FLASHx_DEV,
     enum gfc100_error_t err = GFC100_ERROR_NONE;
     uint32_t flash_size = gfc100_get_eflash_size(ARM_FLASHx_DEV->dev);
 
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
+
     ARM_FLASHx_DEV->status.error = DRIVER_STATUS_NO_ERROR;
 
     /* Check if range is valid */
@@ -184,7 +195,10 @@ static int32_t ARM_Flashx_ReadData(ARM_FLASHx_Resources *ARM_FLASHx_DEV,
         return ARM_DRIVER_ERROR;
     }
 
-    return ARM_DRIVER_OK;
+    /* Conversion between bytes and data items */
+    cnt /= data_width_byte[DriverCapabilities.data_width];
+
+    return cnt;
 }
 
 static int32_t ARM_Flashx_ProgramData(ARM_FLASHx_Resources *ARM_FLASHx_DEV,
@@ -192,6 +206,9 @@ static int32_t ARM_Flashx_ProgramData(ARM_FLASHx_Resources *ARM_FLASHx_DEV,
                                       uint32_t cnt)
 {
     enum gfc100_error_t err = GFC100_ERROR_NONE;
+
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
 
     ARM_FLASHx_DEV->status.error = DRIVER_STATUS_NO_ERROR;
     ARM_FLASHx_DEV->status.busy = DRIVER_STATUS_BUSY;
@@ -216,7 +233,10 @@ static int32_t ARM_Flashx_ProgramData(ARM_FLASHx_Resources *ARM_FLASHx_DEV,
         return ARM_DRIVER_ERROR;
     }
 
-    return ARM_DRIVER_OK;
+    /* Conversion between bytes and data items */
+    cnt /= data_width_byte[DriverCapabilities.data_width];
+
+    return cnt;
 }
 
 static int32_t ARM_Flashx_EraseSector(ARM_FLASHx_Resources *ARM_FLASHx_DEV,
