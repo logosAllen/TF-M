@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e982a18_3ef2e1ae",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-12-02T16:10:07Z",
+      "side": 1,
+      "message": "cppcheck remarks \"style: Variable \u0027last_unit_start_off\u0027 is assigned a value that is never used. [unreadVariable]\"\n\nBut, actually `last_unit_start_off` is used in a couple of places when programming the last data unit into flash. Is it flagging this because it\u0027s set equal to `src_written_idx` later or because it\u0027s auto-initialized to zero anyway? In the latter case, should we also not manually initialize `src_written_idx`?",
+      "revId": "914cbcb9681860f96e16897774fc1f6d79e7aba7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
