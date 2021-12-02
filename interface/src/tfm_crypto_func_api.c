@@ -772,12 +772,19 @@ psa_status_t psa_aead_encrypt(psa_key_id_t key,
         .sfn_id = TFM_CRYPTO_AEAD_ENCRYPT_SID,
         .key_id = key,
         .alg = alg,
-        .aead_in = {.nonce = {0}, .nonce_length = nonce_length}
+        .aead_in = {.nonce = {0}, .nonce_length = 0}
     };
 
     /* Sanitize the optional input */
     if ((additional_data == NULL) && (additional_data_length != 0)) {
         return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    if (nonce != NULL) {
+        for (size_t idx = 0; idx < nonce_length; idx++) {
+            iov.aead_in.nonce[idx] = nonce[idx];
+        }
+        iov.aead_in.nonce_length = nonce_length;
     }
 
     psa_invec in_vec[] = {
@@ -791,12 +798,6 @@ psa_status_t psa_aead_encrypt(psa_key_id_t key,
 
     if (nonce_length > TFM_CRYPTO_MAX_NONCE_LENGTH) {
         return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    if (nonce != NULL) {
-        for (size_t idx = 0; idx < nonce_length; idx++) {
-            iov.aead_in.nonce[idx] = nonce[idx];
-        }
     }
 
     status = API_DISPATCH(tfm_crypto_aead_encrypt,
@@ -824,12 +825,19 @@ psa_status_t psa_aead_decrypt(psa_key_id_t key,
         .sfn_id = TFM_CRYPTO_AEAD_DECRYPT_SID,
         .key_id = key,
         .alg = alg,
-        .aead_in = {.nonce = {0}, .nonce_length = nonce_length}
+        .aead_in = {.nonce = {0}, .nonce_length = 0}
     };
 
     /* Sanitize the optional input */
     if ((additional_data == NULL) && (additional_data_length != 0)) {
         return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    if (nonce != NULL) {
+        for (size_t idx = 0; idx < nonce_length; idx++) {
+            iov.aead_in.nonce[idx] = nonce[idx];
+        }
+        iov.aead_in.nonce_length = nonce_length;
     }
 
     psa_invec in_vec[] = {
@@ -843,12 +851,6 @@ psa_status_t psa_aead_decrypt(psa_key_id_t key,
 
     if (nonce_length > TFM_CRYPTO_MAX_NONCE_LENGTH) {
         return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    if (nonce != NULL) {
-        for (size_t idx = 0; idx < nonce_length; idx++) {
-            iov.aead_in.nonce[idx] = nonce[idx];
-        }
     }
 
     status = API_DISPATCH(tfm_crypto_aead_decrypt,
