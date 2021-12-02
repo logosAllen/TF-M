@@ -782,7 +782,7 @@ psa_status_t psa_aead_encrypt(psa_key_id_t key,
         .sfn_id = TFM_CRYPTO_AEAD_ENCRYPT_SID,
         .key_id = key,
         .alg = alg,
-        .aead_in = {.nonce = {0}, .nonce_length = nonce_length}
+        .aead_in = {.nonce = {0}, .nonce_length = 0}
     };
 
     /* Sanitize the optional input */
@@ -790,7 +790,13 @@ psa_status_t psa_aead_encrypt(psa_key_id_t key,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    size_t idx = 0;
+    if (nonce != NULL) {
+        for (size_t idx = 0; idx < nonce_length; idx++) {
+            iov.aead_in.nonce[idx] = nonce[idx];
+        }
+        iov.aead_in.nonce_length = nonce_length;
+    }
+
     psa_invec in_vec[] = {
         {.base = &iov, .len = sizeof(struct tfm_crypto_pack_iovec)},
         {.base = plaintext, .len = plaintext_length},
@@ -802,12 +808,6 @@ psa_status_t psa_aead_encrypt(psa_key_id_t key,
 
     if (nonce_length > TFM_CRYPTO_MAX_NONCE_LENGTH) {
         return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    if (nonce != NULL) {
-        for (idx = 0; idx < nonce_length; idx++) {
-            iov.aead_in.nonce[idx] = nonce[idx];
-        }
     }
 
     size_t in_len = IOVEC_LEN(in_vec);
@@ -839,7 +839,7 @@ psa_status_t psa_aead_decrypt(psa_key_id_t key,
         .sfn_id = TFM_CRYPTO_AEAD_DECRYPT_SID,
         .key_id = key,
         .alg = alg,
-        .aead_in = {.nonce = {0}, .nonce_length = nonce_length}
+        .aead_in = {.nonce = {0}, .nonce_length = 0}
     };
 
     /* Sanitize the optional input */
@@ -847,7 +847,13 @@ psa_status_t psa_aead_decrypt(psa_key_id_t key,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    size_t idx = 0;
+    if (nonce != NULL) {
+        for (size_t idx = 0; idx < nonce_length; idx++) {
+            iov.aead_in.nonce[idx] = nonce[idx];
+        }
+        iov.aead_in.nonce_length = nonce_length;
+    }
+
     psa_invec in_vec[] = {
         {.base = &iov, .len = sizeof(struct tfm_crypto_pack_iovec)},
         {.base = ciphertext, .len = ciphertext_length},
@@ -859,12 +865,6 @@ psa_status_t psa_aead_decrypt(psa_key_id_t key,
 
     if (nonce_length > TFM_CRYPTO_MAX_NONCE_LENGTH) {
         return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    if (nonce != NULL) {
-        for (idx = 0; idx < nonce_length; idx++) {
-            iov.aead_in.nonce[idx] = nonce[idx];
-        }
     }
 
     size_t in_len = IOVEC_LEN(in_vec);

@@ -13,6 +13,39 @@ extern "C" {
 #endif
 
 #ifdef TFM_PSA_API
+
+/* \brief Verifies that in_len is in the [in_min, in_max] range
+ *        AND out_len is in the [out_min, out_max] range. In
+ *        case any of the two in_len or out_len is out of range,
+ *        returns false. Returns true in case of success.
+ */
+static inline bool tfm_crypto_private_check_length(
+    size_t in_len, size_t in_min, size_t in_max,
+    size_t out_len, size_t out_min, size_t out_max)
+{
+    if (in_min == 0) {
+        if (in_len > in_max) {
+            return false;
+        }
+    } else {
+        if (in_len < in_min || in_len > in_max) {
+            return false;
+        }
+    }
+
+    if (out_min == 0) {
+        if (out_len > out_max) {
+            return false;
+        }
+    } else {
+        if (out_len < out_min || out_len > out_max) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 /*
  * Validate the IOVEC[] lengths for IPC model. The tfm_crypto_call_sfn()
  * reduces the entries in IOVEC[] which are empty from `in_len` and `out_len`.
@@ -25,9 +58,9 @@ extern "C" {
  * and `out_len`.
  */
 #define CRYPTO_IN_OUT_LEN_VALIDATE(in_len, in_min, in_max, out_len, out_min, out_max)   \
-            if (!(((in_len) >= (in_min)) && ((in_len) <= (in_max))) ||      \
-                !(((out_len) >= (out_min)) && ((out_len) <= (out_max)))) {  \
-                    return PSA_ERROR_PROGRAMMER_ERROR;                      \
+            if (!tfm_crypto_private_check_length(                             \
+                    in_len, in_min, in_max, out_len, out_min, out_max)) {    \
+                return PSA_ERROR_PROGRAMMER_ERROR;                           \
             }
 #else
 /*
