@@ -178,6 +178,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0502e495_b32f864e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-02T09:47:14Z",
+      "side": 1,
+      "message": "So my concern is, will this change be misled by that corner case?\nProbably you need some description about exceptions or add some corner case check, as I can\u0027t find a description about which header files this auto parse is applied to.",
+      "parentUuid": "57e19cf7_58329286",
+      "revId": "ab73f428a24a3bd94c2f18693989181ac5b94bea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "322dd3a2_281b3cbd",
