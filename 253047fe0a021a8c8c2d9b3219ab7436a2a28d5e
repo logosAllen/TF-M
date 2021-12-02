@@ -34,6 +34,29 @@
       "parentUuid": "38bf34ec_5e8e7453",
       "revId": "253047fe0a021a8c8c2d9b3219ab7436a2a28d5e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b82930_6bb835dc",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/load_info_ns_agent_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-02T06:31:22Z",
+      "side": 1,
+      "message": "Hi, I suggest defining the mail agent stack size equal to the tz ns agent.\nDefine a CONFIG_TFM_NS_AGENT_MAILBOX_STACK_SIZE for the stack size, and add a\n\"#define CONFIG_TFM_NS_AGENT_MAILBOX_STACK_SIZE    CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE\" in this file.\nHow about this?",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "253047fe0a021a8c8c2d9b3219ab7436a2a28d5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
