@@ -70,6 +70,30 @@
       },
       "revId": "aee217269a7ee3c4532bf3a8751ac4fe577d9aa1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33d367d_9f463df6",
+        "filename": "lib/ext/cryptocell-312-runtime/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-02T13:03:09Z",
+      "side": 0,
+      "message": "Just for reference: the problem with using \"platform_common_interface\" is in the way FPU flags are now applied only to the S build. This would require better analysis and as agreed is more appropriate for a dedicated task. Just using platform_bl2 is the simplest appropriate fix for this particular build error at the moment.",
+      "parentUuid": "6695e43c_dfeee6ae",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "aee217269a7ee3c4532bf3a8751ac4fe577d9aa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
