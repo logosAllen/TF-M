@@ -29,6 +29,15 @@ add_subdirectory(codesafe)
 add_subdirectory(host)
 add_subdirectory(shared)
 
+if (${CC312_LIB_PREFIX} STREQUAL bl2_)
+  set(CC312_PLATFORM_DEPENDENCY platform_bl2)
+elseif (${CC312_LIB_PREFIX} STREQUAL crypto_service_)
+  set(CC312_PLATFORM_DEPENDENCY platform_s)
+else()
+  set(CC312_PLATFORM_DEPENDENCY platform_s)
+  message(WARNING "Using default platform depedency: ${CC312_PLATFORM_DEPENDENCY}")
+endif()
+
 ########################## LIB #################################################
 
 target_compile_definitions(${CC312_LIB_TARGET}
@@ -46,7 +55,7 @@ target_link_libraries(${CC312_LIB_TARGET}
     PRIVATE
         ${CC312_PAL_TARGET}
         ${CC312_LIB_PREFIX}mbedcrypto
-        platform_s
+        ${CC312_PLATFORM_DEPENDENCY}
     INTERFACE
         ${CC312_MBEDTLS_API_TARGET}
 )
@@ -62,7 +71,7 @@ target_compile_definitions(${CC312_PAL_TARGET}
 
 target_link_libraries(${CC312_PAL_TARGET}
     PRIVATE
-        platform_s
+        ${CC312_PLATFORM_DEPENDENCY}
 )
 
 ########################## CDMPU ###############################################
@@ -89,5 +98,5 @@ target_link_libraries(${CC312_MBEDTLS_API_TARGET}
     INTERFACE
         ${CC312_LIB_TARGET}
     PRIVATE
-        platform_s
+        ${CC312_PLATFORM_DEPENDENCY}
 )
