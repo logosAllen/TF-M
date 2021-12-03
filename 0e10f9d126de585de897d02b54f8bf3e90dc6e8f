@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6812a39b_ac945012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-03T01:44:09Z",
+      "side": 1,
+      "message": "Use the SLIH at the beginning stage is preferred, this makes the mailbox work just like before:\n\nFrom:\n\n  IRQ (set_flag) -\u003e PendSV -\u003e Sched\n\nto:\n\n  IRQ (set_signal) -\u003e PendSV -\u003e thread",
+      "parentUuid": "aacfe272_18678830",
+      "revId": "0e10f9d126de585de897d02b54f8bf3e90dc6e8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd5cbd87_e3ba173c",
