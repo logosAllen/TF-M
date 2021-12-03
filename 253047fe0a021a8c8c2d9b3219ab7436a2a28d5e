@@ -74,6 +74,30 @@
       },
       "revId": "253047fe0a021a8c8c2d9b3219ab7436a2a28d5e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d651254d_c2897c42",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/load_info_ns_agent_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-03T01:18:24Z",
+      "side": 1,
+      "message": "There are following up mailbox patches, we can do it there. The mailbox partition needs several rounds to refine, let\u0027s focus on the following up patches for these practical changes.",
+      "parentUuid": "b2b82930_6bb835dc",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "253047fe0a021a8c8c2d9b3219ab7436a2a28d5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
