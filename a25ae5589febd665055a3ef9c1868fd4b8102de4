@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca168bf_d4f0c13c",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-12-03T12:40:44Z",
+      "side": 1,
+      "message": "this check needs to happen before the copy to guarantee the buffer isn\u0027t overflowed",
+      "range": {
+        "startLine": 852,
+        "startChar": 0,
+        "endLine": 855,
+        "endChar": 0
+      },
+      "revId": "a25ae5589febd665055a3ef9c1868fd4b8102de4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
