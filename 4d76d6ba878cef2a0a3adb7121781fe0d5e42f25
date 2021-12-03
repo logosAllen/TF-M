@@ -153,6 +153,30 @@
       },
       "revId": "4d76d6ba878cef2a0a3adb7121781fe0d5e42f25",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208ff7d6_059e7e69",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-03T01:52:06Z",
+      "side": 1,
+      "message": "Well, if we need to create a specific handler for specific error codes, returning void is acceptable, it can be \u0027spm_handle_programmer_errors\u0027, there is an \u0027s\u0027 after \u0027error\u0027.\n\nthe code can be:\n\n  void spm_handle_programmer_errors(psa_status_t status);\n\nthe routine can be:\n\n    status \u003d _internal_functions();\n\n    spm_handle_programmer_errors(status);\n\n    return status;",
+      "parentUuid": "9652f08c_e9d532fa",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "revId": "4d76d6ba878cef2a0a3adb7121781fe0d5e42f25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
