@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0dfaa9c_3bb4b691",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-12-03T18:01:12Z",
+      "side": 1,
+      "message": "Looks like this condition is irrelevant. Is it required?",
+      "revId": "4988d27363e43d3d899caeb4c38dd2d0d9963953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
