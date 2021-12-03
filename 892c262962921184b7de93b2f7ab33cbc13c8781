@@ -81,6 +81,30 @@
       },
       "revId": "892c262962921184b7de93b2f7ab33cbc13c8781",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b25a30a_a0623218",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-03T08:52:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6ae5644_ce59a2fe",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "892c262962921184b7de93b2f7ab33cbc13c8781",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
