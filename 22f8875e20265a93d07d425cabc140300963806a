@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe12c33_c9fb06f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-03T02:16:48Z",
+      "side": 1,
+      "message": "Use capital, please:\nITS: Change ...",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "22f8875e20265a93d07d425cabc140300963806a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e170fe52_9af3cc6a",
@@ -32,6 +55,24 @@
       "side": 1,
       "message": "Yeah but we have no other option as the flash in use cannot handle erase below 64KB.",
       "parentUuid": "e170fe52_9af3cc6a",
+      "revId": "22f8875e20265a93d07d425cabc140300963806a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c05aa7a_87e917ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-03T02:16:48Z",
+      "side": 1,
+      "message": "Which platform/flash do you refer to?",
+      "parentUuid": "8553b03a_62a5bd78",
       "revId": "22f8875e20265a93d07d425cabc140300963806a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
