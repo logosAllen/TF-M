@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90aed9f9_98ddfab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-03T05:42:03Z",
+      "side": 1,
+      "message": "The overall look good.\n\nAs the \u0027thread call (switches stack and call)\u0027 is supported in 1.5.0, PRoT Calling SPM with \u0027thread call\u0027 or \u0027direct call\u0027 is possible.\n\nDirectly calling into SPM by an IPC partition would increase the stack usage of the caller, as SPM needs an extra stack to work. That is why the \u0027thread call\u0027 is involved - make SPM work on its dedicated stack.\n\nAnd the function inside: \u0027tfm_mailbox_dispatch\u0027 can be eventually renamed with standard client interfaces \u0027psa_connect\u0027/\u0027psa_call\u0027/\u0027psa_close\u0027 and so on, because the ABI is chosen by configurations in config_impl.h eventually. And note that the existing implementation applies SVC call always when isolation level 2/3 case.",
+      "revId": "a5a1043f0b010609a746189258b12aabb769dcfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
