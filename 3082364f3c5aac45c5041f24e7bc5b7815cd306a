@@ -16,6 +16,24 @@
       "message": "Not sure if the CI error is intentional (Generally, it may be hard sometimes to separate patches into small logic pieces and make each of them pass the build), please fix it if it is not. Or please group the patches with topic then we can merge them together after group review.\n",
       "revId": "3082364f3c5aac45c5041f24e7bc5b7815cd306a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e817ace_80046894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-03T17:29:42Z",
+      "side": 1,
+      "message": "Not intentional. This patch needs some changes in tfm_manifest_list.yaml due to commit 65064c5.",
+      "parentUuid": "6f1c027d_271e68d0",
+      "revId": "3082364f3c5aac45c5041f24e7bc5b7815cd306a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
