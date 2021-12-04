@@ -33,6 +33,7 @@ include(config/pre_config.cmake)
 
 if(USE_KCONFIG_TOOL)
     include(${CMAKE_SOURCE_DIR}/config/kconfig.cmake)
+    include(${CMAKE_SOURCE_DIR}/config/kconfig_post_config.cmake)
 else()
     include(${CMAKE_SOURCE_DIR}/config/set_config.cmake)
 endif()
