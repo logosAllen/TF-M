@@ -5,8 +5,11 @@
 #
 #-------------------------------------------------------------------------------
 
+# Load root build project defaults, such as whether NS and PSA Arch test are required.
+include(${CMAKE_CURRENT_LIST_DIR}/root_config_default.cmake)
+
 # Load defaults, setting options not already set
-include(config/config_base.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/config_base.cmake)
 
 # Load regression configs overrided by platform
 if(EXISTS ${TARGET_PLATFORM_PATH}/reg_config_override.cmake)

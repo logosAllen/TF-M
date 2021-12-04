@@ -79,4 +79,4 @@ include(${CMAKE_CURRENT_LIST_DIR}/cp_config_default.cmake)
 
 # Set secure log configs
 # It also depends on regression test config.
-include(${CMAKE_CURRENT_LIST_DIR}/tfm_secure_log.cmake)
+include(${TFM_SOURCE_DIR}/secure_fw/config/tfm_secure_log.cmake)
