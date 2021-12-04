@@ -137,12 +137,4 @@ target_link_libraries(signing_layout_ns
         platform_bl2
 )
 
-set(BL2_INSTALL_PATH ${CMAKE_BINARY_DIR}/install/image_signing)
-
-# Signing operations will be called by SEP and NSPE builds respectively.
-include(${CMAKE_CURRENT_LIST_DIR}/signing/image_secure_signing.cmake)
-if(NS)
-    include(${CMAKE_CURRENT_LIST_DIR}/signing/image_ns_signing.cmake)
-endif()
-
 include(${CMAKE_CURRENT_LIST_DIR}/install.cmake)
