@@ -66,7 +66,3 @@ include(${CMAKE_CURRENT_LIST_DIR}/root_config_default.cmake)
 
 # Load defaults, setting options not already set
 include(${CMAKE_CURRENT_LIST_DIR}/config_base.cmake)
-
-# Set secure log configs
-# It also depends on regression test config.
-include(${TFM_SOURCE_DIR}/secure_fw/config/tfm_secure_log.cmake)

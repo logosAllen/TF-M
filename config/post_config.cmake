@@ -5,16 +5,6 @@
 #
 #-------------------------------------------------------------------------------
 
-# Fetch tf-m-tests repo during config, if NS or regression test is required.
-# Therefore tf-m-tests configs can be set with TF-M configs since their configs
-# are coupled.
-include(${TFM_SOURCE_DIR}/lib/ext/tf-m-tests/fetch_repo.cmake)
-
-# Load TF-M regression test suites setting
-if(NOT USE_KCONFIG_TOOL AND (TFM_NS_REG_TEST OR TFM_S_REG_TEST))
-    include(${TFM_TEST_PATH}/config/set_config.cmake)
-endif()
-
 # Build system log config
 include(${CMAKE_CURRENT_LIST_DIR}/tfm_build_log_config.cmake)
 
@@ -51,13 +41,3 @@ target_include_directories(tfm_config
     INTERFACE
         ${CMAKE_CURRENT_LIST_DIR}
 )
-
-# Control platform build
-# It is a temporary workaround until build modules are separated.
-set(S_BUILD ON)
-if(NS)
-    set(NS_BUILD ON)
-endif()
-if (BL2 OR (BL1 AND PLATFORM_DEFAULT_BL1))
-    set(BL_BUILD ON)
-endif()
