@@ -77,9 +77,13 @@ include(${CMAKE_CURRENT_LIST_DIR}/tfm_fwu_config.cmake)
 # Include coprocessor configs
 include(${CMAKE_CURRENT_LIST_DIR}/cp_config_default.cmake)
 
+# Load top-level project defaults, such as whether NS and PSA Arch test are
+# required.
+include(${CMAKE_CURRENT_LIST_DIR}/root_config_default.cmake)
+
 # Load defaults, setting options not already set
 include(${CMAKE_CURRENT_LIST_DIR}/config_base.cmake)
 
 # Set secure log configs
 # It also depends on regression test config.
-include(${CMAKE_CURRENT_LIST_DIR}/tfm_secure_log.cmake)
+include(${TFM_SOURCE_DIR}/secure_fw/config/tfm_secure_log.cmake)
