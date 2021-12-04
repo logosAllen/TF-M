@@ -10,11 +10,6 @@ cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0076 NEW)
 cmake_policy(SET CMP0079 NEW)
 
-if (EXISTS ${PLATFORM_DIR}/ext/target/${TFM_PLATFORM}/preload_ns.cmake)
-    include(${PLATFORM_DIR}/ext/target/${TFM_PLATFORM}/preload_ns.cmake)
-    tfm_toolchain_reload_compiler()
-endif()
-
 add_library(platform_ns STATIC EXCLUDE_FROM_ALL)
 
 add_subdirectory(${PLATFORM_DIR}/ext/target/${TFM_PLATFORM} ${CMAKE_CURRENT_BINARY_DIR}/target)
