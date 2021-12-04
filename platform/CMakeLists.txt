@@ -12,33 +12,41 @@ cmake_policy(SET CMP0079 NEW)
 
 set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
 
-add_library(platform_s STATIC)
 add_library(platform_region_defs INTERFACE)
 add_library(platform_common_interface INTERFACE)
 
-if(NS)
-    add_subdirectory(build/ns)
+if(S_BUILD)
+    add_library(platform_s STATIC)
+    if(TFM_PARTITION_CRYPTO)
+        add_library(platform_crypto_keys STATIC)
+    endif()
 endif()
 
-if (BL2)
+if (BL_BUILD)
     add_library(platform_bl2 STATIC)
+
+    if (BL1 AND PLATFORM_DEFAULT_BL1)
+        add_library(platform_bl1 STATIC)
+        add_library(platform_bl1_interface INTERFACE)
+    endif()
 endif()
 
-if (BL1 AND PLATFORM_DEFAULT_BL1)
-    add_library(platform_bl1 STATIC)
-    add_library(platform_bl1_interface INTERFACE)
-endif()
-
-if (TFM_PARTITION_CRYPTO)
-    add_library(platform_crypto_keys STATIC)
+if(NS_BUILD)
+    add_library(platform_ns STATIC)
 endif()
 
 add_subdirectory(${PLATFORM_DIR}/ext/target/${TFM_PLATFORM} ${CMAKE_CURRENT_BINARY_DIR}/target)
 
-if(BL2 OR BL1)
+# Control platform build
+if(BL_BUILD)
     include(build/platform_bl.cmake)
 endif()
-include(build/platform_s.cmake)
+if(S_BUILD)
+    include(build/platform_s.cmake)
+endif()
+if(NS_BUILD)
+    include(build/platform_ns.cmake)
+endif()
 
 #====================== CMSIS stack override interface ========================#
 

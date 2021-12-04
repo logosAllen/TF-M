@@ -280,7 +280,7 @@ function(fetch_remote_library)
 
         # Put an entry in shared repo record and therefore it can be shared by multiple projects
         include(add_shared_repo_path)
-        add_shared_repo_path(ARG_LIB_SOURCE_PATH_VAR)
+        add_shared_repo_path(${ARG_LIB_SOURCE_PATH_VAR})
     endif()
 
     if (ARG_LIB_PATCH_DIR AND (SOURCE_PATH_IS_DOWNLOAD OR ARG_LIB_FORCE_PATCH))

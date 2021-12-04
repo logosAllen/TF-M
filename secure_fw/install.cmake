@@ -17,7 +17,7 @@ set(INTERFACE_SRC_DIR ${TFM_ROOT_SOURCE_DIR}/interface/src)
 set(INSTALL_INTERFACE_INC_DIR    ${TFM_INSTALL_PATH}/interface/include)
 set(INSTALL_INTERFACE_SRC_DIR    ${TFM_INSTALL_PATH}/interface/src)
 set(INSTALL_INTERFACE_LIB_DIR    ${TFM_INSTALL_PATH}/interface/lib)
-set(INSTALL_CONFIG_DIR           ${TFM_INSTALL_PATH}/config)
+set(INSTALL_IMAGE_SIGNING_DIR    ${TFM_INSTALL_PATH}/image_signing)
 
 # export veneer lib
 if (CONFIG_TFM_USE_TRUSTZONE)
@@ -42,12 +42,10 @@ install(FILES       ${INTERFACE_INC_DIR}/tfm_api.h
 install(FILES       ${INTERFACE_INC_DIR}/tfm_ns_client_ext.h
         DESTINATION ${INSTALL_INTERFACE_INC_DIR})
 
-install(FILES       ${CMAKE_BINARY_DIR}/generated/interface/include/config_impl.h
-        DESTINATION ${INSTALL_INTERFACE_INC_DIR})
-install(FILES       ${CMAKE_BINARY_DIR}/generated/tools/config_impl.cmake
-        DESTINATION ${INSTALL_CONFIG_DIR})
 install(FILES       ${TFM_ROOT_SOURCE_DIR}/secure_fw/include/config_tfm.h
-        DESTINATION ${INSTALL_CONFIG_DIR})
+        DESTINATION ${INSTALL_INTERFACE_INC_DIR})
+install(FILES       ${CMAKE_SOURCE_DIR}/config/config_base.h
+        DESTINATION ${INSTALL_INTERFACE_INC_DIR})
 
 install(FILES       ${INTERFACE_INC_DIR}/tfm_psa_call_pack.h
         DESTINATION ${INSTALL_INTERFACE_INC_DIR})
@@ -131,10 +129,6 @@ endif()
 if (TFM_PARTITION_NS_AGENT_TZ)
     install(FILES       ${INTERFACE_SRC_DIR}/tfm_psa_ns_api.c
             DESTINATION ${INSTALL_INTERFACE_SRC_DIR})
-    if (CONFIG_TFM_CONNECTION_BASED_SERVICE_API)
-        install(FILES       ${INTERFACE_SRC_DIR}/tfm_psa_ns_connection_api.c
-                DESTINATION ${INSTALL_INTERFACE_SRC_DIR})
-    endif()
 endif()
 
 if (CONFIG_TFM_USE_TRUSTZONE)

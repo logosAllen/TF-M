@@ -5,6 +5,21 @@
 #
 #-------------------------------------------------------------------------------
 
+cmake_policy(SET CMP0076 NEW)
+set(CMAKE_CURRENT_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})
+
+#========================= Platform region defs ===============================#
+
+target_include_directories(platform_region_defs
+    INTERFACE
+        partition
+)
+
+target_link_libraries(platform_region_defs
+    INTERFACE
+        tfm_fih_headers
+)
+
 # Specify the location of platform specific build dependencies.
 target_sources(tfm_s
     PRIVATE
