@@ -13,6 +13,8 @@ set(NS                                  ON          CACHE BOOL      "Whether to 
 # Set BL2 to ON by default, OFF if the platform specifically defines this property
 set(BL2                                 ON          CACHE BOOL      "Whether to build BL2")
 
+set(TFM_INSTALL_PATH                    ${CMAKE_BINARY_DIR}/tf-m/install CACHE PATH "Path to which to install TF-M files")
+
 # tf-m-tests repo configuration
 set(TFM_TEST_REPO_PATH                  "DOWNLOAD"  CACHE PATH      "Path to TFM-TEST repo (or DOWNLOAD to fetch automatically")
 set(TFM_TEST_REPO_VERSION               "219434b"   CACHE STRING    "The version of tf-m-tests to use")

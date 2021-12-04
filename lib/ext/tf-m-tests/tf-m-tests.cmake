@@ -15,7 +15,7 @@ foreach(CACHE_VAR ${CACHE_VARS})
     if (_NS_TEST_FOUND AND "${${CACHE_VAR}}")
         # TFM_NS_REG_TEST is a TF-M internal cmake flag to manage building
         # tf-m-tests non-secure regression tests related source
-        set(TFM_NS_REG_TEST ON)
+        set(TFM_NS_REG_TEST ON CACHE BOOL "Whether non-secure regression test is enabled")
         break()
     endif()
 endforeach()
@@ -28,7 +28,7 @@ foreach(CACHE_VAR ${CACHE_VARS})
     if (_S_TEST_FOUND AND "${${CACHE_VAR}}")
         # TFM_S_REG_TEST is a TF-M internal cmake flag to manage building
         # tf-m-tests secure regression tests related source
-        set(TFM_S_REG_TEST ON)
+        set(TFM_S_REG_TEST ON CACHE BOOL "Whether secure regression test is enabled")
         break()
     endif()
 endforeach()
@@ -37,12 +37,16 @@ endforeach()
 # out-of-tree build regression test, and if they are enabled,
 # TFM_<NS/S>_REG_TEST will be enabled.
 if (EXTRA_NS_TEST_SUITES_PATHS)
-    set(TFM_NS_REG_TEST ON)
+    set(TFM_NS_REG_TEST ON CACHE BOOL "Whether non-secure regression test is enabled")
 endif()
 
 if (EXTRA_S_TEST_SUITES_PATHS)
-    set(TFM_S_REG_TEST ON)
+    set(TFM_S_REG_TEST ON CACHE BOOL "Whether secure regression test is enabled")
 endif()
+
+# Default values
+set(TFM_NS_REG_TEST OFF CACHE BOOL "Whether non-secure regression test is enabled")
+set(TFM_S_REG_TEST  OFF CACHE BOOL "Whether secure regression test is enabled")
 
 # If NS app, secure regression test or non-secure regression test is enabled,
 # fetch tf-m-tests repo.

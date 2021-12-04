@@ -12,7 +12,7 @@ add_library(tfm_sprt STATIC)
 target_include_directories(tfm_sprt
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        ${CMAKE_SOURCE_DIR}/secure_fw/include
+        ${CMAKE_SOURCE_DIR}/include
 )
 
 target_sources(tfm_sprt
@@ -51,7 +51,7 @@ if (TFM_SP_LOG_RAW_ENABLED)
     target_sources(tfm_sp_log_raw
         INTERFACE
             ${CMAKE_CURRENT_SOURCE_DIR}/tfm_sp_log_raw.c
-            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_sp_logdev_periph.c
+            ${PLATFORM_DIR}/ext/common/tfm_hal_sp_logdev_periph.c
     )
 
     target_include_directories(tfm_sp_log_raw
