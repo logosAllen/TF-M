@@ -57,6 +57,10 @@ endif()
 # Include coprocessor configs
 include(config/cp_config_default.cmake)
 
+# Load top-level project defaults, such as whether NS and PSA Arch test are
+# required.
+include(config/top_level_config_default.cmake)
+
 # Load defaults, setting options not already set
 include(config/config_default.cmake)
 
