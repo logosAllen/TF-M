@@ -8,6 +8,43 @@
 
 cmake_minimum_required(VERSION 3.15)
 
+include(${TFM_TOP_SOURCE_DIR}/version.cmake)
+include(${CMAKE_SOURCE_DIR}/config/set_spe_config.cmake)
+
+########################### Compiler configuration #############################
+
+# Reset the toolchain flags
+include(${TFM_TOOLCHAIN_FILE})
+set(CMAKE_PROJECT_INCLUDE_BEFORE ${TFM_TOP_SOURCE_DIR}/cmake/disable_compiler_detection.cmake)
+
+project("TF-M-SPE" VERSION ${TFM_VERSION} LANGUAGES C ASM)
+
+tfm_toolchain_reload_compiler()
+
+############################## Config Check ####################################
+
+include(${TFM_TOP_SOURCE_DIR}/config/check_config.cmake)
+
+# Synchronise the install path variables. If CMAKE_INSTALL_PREFIX is manually
+# set then set both to the value of that, else set both to the value of
+# TFM_INSTALL_PATH. This has to be done after the call to `project()`.
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+    set(CMAKE_INSTALL_PREFIX  ${TFM_INSTALL_PATH} CACHE PATH  "" FORCE)
+else()
+    set(TFM_INSTALL_PATH  ${CMAKE_INSTALL_PREFIX} CACHE PATH  "Path to which to install TF-M files" FORCE)
+endif()
+
+################################################################################
+
+add_subdirectory(${TFM_TOP_SOURCE_DIR}/lib/ext
+                 ${CMAKE_CURRENT_BINARY_DIR}/lib/ext)
+add_subdirectory(${TFM_TOP_SOURCE_DIR}/lib/fih
+                 ${CMAKE_CURRENT_BINARY_DIR}/lib/fih)
+add_subdirectory(${TFM_TOP_SOURCE_DIR}/tools
+                 ${CMAKE_CURRENT_BINARY_DIR}/tools)
+
+########################### secure firmware build ##############################
+
 add_executable(tfm_s)
 add_library(secure_fw INTERFACE)
 add_library(tfm_secure_api INTERFACE)
@@ -78,9 +115,9 @@ target_link_libraries(tfm_secure_api
 )
 
 set_source_files_properties(
-    ${CMAKE_SOURCE_DIR}/secure_fw/spm/cmsis_psa/psa_interface_svc.c
-    ${CMAKE_SOURCE_DIR}/secure_fw/spm/cmsis_psa/psa_interface_cross.c
-    ${CMAKE_SOURCE_DIR}/secure_fw/spm/cmsis_psa/psa_interface_sfn.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/spm/cmsis_psa/psa_interface_svc.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/spm/cmsis_psa/psa_interface_cross.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/spm/cmsis_psa/psa_interface_sfn.c
     PROPERTIES
     COMPILE_FLAGS $<$<C_COMPILER_ID:GNU>:-Wno-unused-parameter>
     COMPILE_FLAGS $<$<C_COMPILER_ID:ARMClang>:-Wno-unused-parameter>
@@ -90,9 +127,9 @@ set_source_files_properties(
 # into this target, also the SPE build indicator.
 target_sources(tfm_secure_api
     INTERFACE
-        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_SOURCE_DIR}/secure_fw/spm/cmsis_psa/psa_interface_svc.c>
-        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_SOURCE_DIR}/secure_fw/spm/cmsis_psa/psa_interface_cross.c>
-        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_SOURCE_DIR}/secure_fw/spm/cmsis_psa/psa_interface_sfn.c>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/spm/cmsis_psa/psa_interface_svc.c>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/spm/cmsis_psa/psa_interface_cross.c>
+        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/spm/cmsis_psa/psa_interface_sfn.c>
 )
 
 target_compile_definitions(tfm_secure_api
@@ -154,9 +191,39 @@ if (TFM_CODE_SHARING)
         )
     else()
         compiler_link_shared_code(tfm_s
-                                  ${CMAKE_CURRENT_BINARY_DIR}/../bl2
+                                  ${CMAKE_CURRENT_BINARY_DIR}/bl2
                                   bl2
                                   "${LIB_LIST}"
         )
     endif()
 endif()
+
+################################################################################
+
+add_subdirectory(${TFM_TOP_SOURCE_DIR}/interface
+                 ${CMAKE_CURRENT_BINARY_DIR}/interface)
+if(BL2)
+    add_subdirectory(${TFM_TOP_SOURCE_DIR}/bl2
+                     ${CMAKE_CURRENT_BINARY_DIR}/bl2)
+endif()
+add_subdirectory(${PLATFORM_DIR} ${CMAKE_CURRENT_BINARY_DIR}/platform)
+
+if(CRYPTO_HW_ACCELERATOR)
+    add_subdirectory(${PLATFORM_DIR}/ext/accelerator
+                     ${CMAKE_CURRENT_BINARY_DIR}/platform/ext/accelerator)
+endif()
+
+if(TFM_NS_REG_TEST OR TFM_S_REG_TEST)
+    # Set to ${TFM_TEST_REPO_PATH}/test by default
+    add_subdirectory(${TFM_TEST_PATH} ${CMAKE_CURRENT_BINARY_DIR}/test)
+endif()
+
+############################## Image Signing ###################################
+
+if(BL2)
+    include(${TFM_TOP_SOURCE_DIR}/bl2/ext/mcuboot/secure_image_signing.cmake)
+endif()
+
+################################ Install #######################################
+
+include(${TFM_TOP_SOURCE_DIR}/cmake/install.cmake)
