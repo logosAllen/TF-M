@@ -15,11 +15,6 @@ target_include_directories(platform_region_defs
         partition
 )
 
-target_link_libraries(platform_region_defs
-    INTERFACE
-        tfm_fih_headers
-)
-
 if(S_BUILD)
     # Specify the location of platform specific build dependencies.
     target_sources(tfm_s

@@ -503,11 +503,18 @@ if (RSS_XIP)
             PRIVATE
                 platform_bl2
         )
+
+        install(FILES <TARGET_FILE_DIR:tfm_s>/tfm_s_sic_tables_signed.bin>
+                DESTINATION ${TFM_INSTALL_PATH}/outputs)
+
+        install(FILES $<TARGET_OBJECTS:signing_layout_ns>
+                DESTINATION ${TFM_INSTALL_PATH}/layout_files)
     endif()
 
     if(NS_BUILD)
-        set(TFM_S_SIC_SIGN_BIN    <TARGET_FILE_DIR:tfm_s>/tfm_s_sic_tables_signed.bin)
-        set(TFM_NS_LAYOUT         $<TARGET_OBJECTS:signing_layout_ns>)
+        include(${BL2_INSTALL_PATH}/mcuboot_ns_config.cmake)
+        set(TFM_S_SIC_SIGN_BIN    ${TFM_INSTALL_PATH}/outputs/tfm_s_sic_tables_signed.bin)
+        set(TFM_NS_LAYOUT         ${TFM_INSTALL_PATH}/layout_files/signing_layout_ns.o)
 
         add_custom_target(tfm_ns_sic_tables
             SOURCES bin/tfm_ns_sic_tables.bin
@@ -534,7 +541,7 @@ if (RSS_XIP)
             WORKING_DIRECTORY ${MCUBOOT_PATH}/scripts
     
             #Sign non-secure binary image with provided secret key
-            COMMAND ${Python3_EXECUTABLE} ${TFM_ROOT_SOURCE_DIR}/bl2/ext/mcuboot/scripts/wrapper/wrapper.py
+            COMMAND ${Python3_EXECUTABLE} ${BL2_INSTALL_PATH}/scripts/wrapper/wrapper.py
                 -v ${MCUBOOT_IMAGE_VERSION_NS}
                 --layout ${TFM_NS_LAYOUT}
                 -k ${MCUBOOT_INSTALL_KEY_NS}
