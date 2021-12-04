@@ -17,10 +17,11 @@ set(INTERFACE_SRC_DIR ${TFM_ROOT_SOURCE_DIR}/interface/src)
 set(INSTALL_INTERFACE_INC_DIR    ${TFM_INSTALL_PATH}/interface/include)
 set(INSTALL_INTERFACE_SRC_DIR    ${TFM_INSTALL_PATH}/interface/src)
 set(INSTALL_INTERFACE_LIB_DIR    ${TFM_INSTALL_PATH}/interface/lib)
+set(INSTALL_IMAGE_SIGNING_DIR    ${TFM_INSTALL_PATH}/image_signing)
 
 # export veneer lib
 if (CONFIG_TFM_USE_TRUSTZONE)
-    install(FILES       ${CMAKE_BINARY_DIR}/secure_fw/s_veneers.o
+    install(FILES       ${CMAKE_BINARY_DIR}/s_veneers.o
             DESTINATION ${INSTALL_INTERFACE_LIB_DIR})
 endif()
 
@@ -156,35 +157,6 @@ endif()
 if(TFM_PARTITION_PLATFORM)
     install(FILES       ${INTERFACE_SRC_DIR}/tfm_platform_api.c
             DESTINATION ${INSTALL_INTERFACE_SRC_DIR})
-endif()
-
-
-##################### Export image signing information #########################
-
-set(INSTALL_IMAGE_SIGNING_DIR ${TFM_INSTALL_PATH}/image_signing)
-
-if(BL2)
-    install(DIRECTORY bl2/ext/mcuboot/scripts
-            DESTINATION ${INSTALL_IMAGE_SIGNING_DIR})
-
-    if (MCUBOOT_ENC_IMAGES)
-        install(FILES ${MCUBOOT_KEY_ENC}
-                DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
-    endif()
-
-    install(FILES $<TARGET_OBJECTS:signing_layout_s>
-            DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/layout_files)
-
-    if(MCUBOOT_IMAGE_NUMBER GREATER 1)
-        install(FILES $<TARGET_OBJECTS:signing_layout_ns>
-                DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/layout_files)
-
-        install(FILES ${MCUBOOT_KEY_NS}
-                DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
-    else()
-        install(FILES ${MCUBOOT_KEY_S}
-                DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
-    endif()
 endif()
 
 if(TFM_PARTITION_FIRMWARE_UPDATE)
