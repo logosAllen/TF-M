@@ -5,8 +5,6 @@
 #
 #-------------------------------------------------------------------------------
 
-set(BL2_INSTALL_PATH ${CMAKE_BINARY_DIR}/install/image_signing)
-
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/scripts
         DESTINATION ${BL2_INSTALL_PATH})
 
