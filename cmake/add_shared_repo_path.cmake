@@ -5,8 +5,6 @@
 #
 #-------------------------------------------------------------------------------
 
-file(TOUCH ${SHARED_REPO_PATH_FILE})
-
 # Diverse modules share some external dependencies. For example
 # - tf-m-tests. shared by TF-M SPE and NSPE
 # - PSA Arch tests. shared by TF-M SPE and NSPE
