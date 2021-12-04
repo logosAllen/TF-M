@@ -18,9 +18,13 @@ if(POLICY CMP0123)
     cmake_policy(SET CMP0123 NEW)
 endif()
 
+project("Trusted Firmware-M" NONE)
+
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
-include(version)
+include(utils)
 include(remote_library)
+
+############################### Top-level config ###############################
 
 # Root source directory points to the current root directory, for various build
 # components to locate dependencies under the root directory.
@@ -29,74 +33,62 @@ set(TFM_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 set(TFM_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR})
 
 ############################ CONFIGURATION #####################################
-include(config/pre_config.cmake)
 
-if(USE_KCONFIG_TOOL)
-    include(${CMAKE_SOURCE_DIR}/config/kconfig.cmake)
-else()
-    include(${CMAKE_SOURCE_DIR}/config/set_config.cmake)
+# Build configs passed to external project
+set(TFM_BUILD_CONFIGS "")
+# Include top-level configurations
+include(${CMAKE_CURRENT_SOURCE_DIR}/config/set_root_config.cmake)
+
+########################### Top-level build process ############################
+
+include(ExternalProject)
+# Make installing silent in the top-level build as those installs are implemented for backward
+# compatibility.
+set(CMAKE_INSTALL_MESSAGE NEVER)
+
+################################### TF-M SPE ###################################
+
+ExternalProject_Add(TF-M-SPE
+    DOWNLOAD_COMMAND ""
+    SOURCE_DIR       ${CMAKE_CURRENT_SOURCE_DIR}/secure_fw
+    BINARY_DIR       ${CMAKE_CURRENT_BINARY_DIR}/tfm
+    INSTALL_DIR      ${TFM_INSTALL_PATH}
+    CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${TFM_INSTALL_PATH}
+    CMAKE_CACHE_DEFAULT_ARGS ${TFM_BUILD_CONFIGS}
+)
+
+# Keep backward compatiable to previous build directory
+install(DIRECTORY ${TFM_INSTALL_PATH}/ DESTINATION ${CMAKE_BINARY_DIR}/install)
+install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/tfm/bin DESTINATION ${CMAKE_BINARY_DIR})
+install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/tfm/generated DESTINATION ${CMAKE_BINARY_DIR})
+
+list(APPEND TFM_BUILD_CONFIGS "-DTFM_INSTALL_PATH:PATH=${TFM_INSTALL_PATH}")
+
+########################## NS example and NS tests #############################
+
+if(NS)
+    if(NS_EVALUATION_APP_PATH)
+        set(TFM_NS_SOURCE_DIR ${NS_EVALUATION_APP_PATH})
+        set(TFM_NS_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/evaluation-app)
+        set(TFM_NS_INSTALL_DIR ${CMAKE_CURRENT_BINARY_DIR}/evaluation-app/install)
+    else()
+        set(TFM_NS_SOURCE_DIR ${TFM_TEST_REPO_PATH}/app)
+        set(TFM_NS_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/ns)
+        set(TFM_NS_INSTALL_DIR ${CMAKE_CURRENT_BINARY_DIR}/ns/install)
+    endif()
+
+    ExternalProject_Add(TF-M-NSPE
+        DOWNLOAD_COMMAND ""
+        INSTALL_COMMAND  ""
+        SOURCE_DIR       ${TFM_NS_SOURCE_DIR}
+        BINARY_DIR       ${TFM_NS_BINARY_DIR}
+        INSTALL_DIR      ${TFM_NS_INSTALL_DIR}
+        CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${TFM_NS_INSTALL_DIR}
+        CMAKE_CACHE_DEFAULT_ARGS ${TFM_BUILD_CONFIGS}
+    )
+
+    add_dependencies(TF-M-NSPE TF-M-SPE)
+
+    # Keep backward compatiable to previous build directory
+    install(DIRECTORY ${TFM_NS_BINARY_DIR}/bin DESTINATION ${CMAKE_BINARY_DIR})
 endif()
-
-include(config/post_config.cmake)
-
-############################### Compiler configuration #########################
-
-include(${TFM_TOOLCHAIN_FILE})
-set(CMAKE_PROJECT_INCLUDE_BEFORE ${CMAKE_SOURCE_DIR}/cmake/disable_compiler_detection.cmake)
-
-project("Trusted Firmware M" VERSION ${TFM_VERSION} LANGUAGES C CXX ASM)
-tfm_toolchain_reload_compiler()
-
-# Synchronise the install path variables. If CMAKE_INSTALL_PREFIX is manually
-# set then set both to the value of that, else set both to the value of
-# TFM_INSTALL_PATH. This has to be done after the call to `project()`.
-if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
-    set(CMAKE_INSTALL_PREFIX  ${TFM_INSTALL_PATH} CACHE PATH  "" FORCE)
-else()
-    set(TFM_INSTALL_PATH  ${CMAKE_INSTALL_PREFIX} CACHE PATH  "Path to which to install TF-M files" FORCE)
-endif()
-
-####################### Prepare shared repo paths record #######################
-
-set(SHARED_REPO_PATH_FILE    ${TFM_BINARY_DIR}/shared_repo_path.cmake)
-# If SHARED_REPO_PATH_FILE already exists, remove it.
-file(REMOVE ${SHARED_REPO_PATH_FILE})
-# Create a clean file
-file(TOUCH ${SHARED_REPO_PATH_FILE})
-
-################################################################################
-
-add_subdirectory(lib/ext)
-add_subdirectory(lib/fih)
-add_subdirectory(tools)
-add_subdirectory(secure_fw)
-
-if(NS AND NS_EVALUATION_APP_PATH)
-    add_subdirectory(${NS_EVALUATION_APP_PATH} ${CMAKE_CURRENT_BINARY_DIR}/evaluation-app)
-elseif(NS OR TFM_S_REG_TEST OR TFM_NS_REG_TEST OR TEST_BL2 OR TEST_BL1_1 OR TEST_BL1_2)
-    add_subdirectory(${TFM_TEST_REPO_PATH} ${CMAKE_CURRENT_BINARY_DIR}/tf-m-tests)
-endif()
-
-add_subdirectory(interface)
-if(BL2)
-    add_subdirectory(bl2)
-endif()
-
-if(BL1 AND PLATFORM_DEFAULT_BL1)
-    add_subdirectory(bl1/bl1_2)
-    add_subdirectory(bl1/bl1_1)
-endif()
-
-add_subdirectory(platform)
-
-if(CRYPTO_HW_ACCELERATOR)
-    add_subdirectory(platform/ext/accelerator)
-endif()
-
-############################ Config Check ######################################
-
-include(${CMAKE_SOURCE_DIR}/config/check_config.cmake)
-
-################################################################################
-
-include(cmake/install.cmake)
