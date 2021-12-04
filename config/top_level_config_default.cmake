@@ -34,4 +34,4 @@ set(TEST_BL1_2                          OFF         CACHE BOOL      "Whether to 
 # PSA arch tests repo configuration
 set(TEST_PSA_API                        ""          CACHE STRING    "Which (if any) of the PSA API tests should be compiled")
 
-set(TFM_INSTALL_PATH                    ${TFM_BINARY_DIR}/install CACHE PATH "Path to which to install TF-M files in SPE build")
+set(TFM_INSTALL_PATH                    ${TFM_BINARY_DIR}/tfm/install CACHE PATH "Path to which to install TF-M files in SPE build")
