@@ -1,0 +1,36 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2021, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+include(${TFM_TOP_SOURCE_DIR}/config/module_set_common_config.cmake)
+
+# The Configuration sequence is captured in the documentation, in
+# docs/getting_started/tfm_build_instructions.rst under Cmake Configuration. If
+# the sequence is updated here the docs must also be updated.
+
+include(${TFM_TOP_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake)
+
+tfm_module_set_common_config()
+
+# Include coprocessor configs
+include(${TFM_TOP_SOURCE_DIR}/config/cp_config_default.cmake)
+
+# Load PSA config, setting options not already set
+if (TEST_PSA_API)
+    include(${TFM_TOP_SOURCE_DIR}/config/tests/config_test_psa_api.cmake)
+endif()
+
+# Load defaults, setting options not already set
+include(${TFM_TOP_SOURCE_DIR}/config/config_default.cmake)
+
+# Load TF-M regression test suites setting
+if (TFM_NS_REG_TEST OR TFM_S_REG_TEST)
+    include(${TFM_TEST_PATH}/config/set_config.cmake)
+endif()
+
+# Set secure log configs
+# It also depends on regression test config
+include(${CMAKE_SOURCE_DIR}/config/tfm_secure_log.cmake)
