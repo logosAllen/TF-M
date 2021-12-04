@@ -40,7 +40,7 @@ install(FILES       ${INTERFACE_INC_DIR}/tfm_api.h
 install(FILES       ${INTERFACE_INC_DIR}/tfm_ns_client_ext.h
         DESTINATION ${INSTALL_INTERFACE_INC_DIR})
 
-install(FILES       ${CMAKE_SOURCE_DIR}/secure_fw/include/config_tfm.h
+install(FILES       ${CMAKE_SOURCE_DIR}/config/config_tfm.h
         DESTINATION ${INSTALL_INTERFACE_INC_DIR})
 install(FILES       ${CMAKE_SOURCE_DIR}/config/config_base.h
         DESTINATION ${INSTALL_INTERFACE_INC_DIR})
