@@ -19,6 +19,11 @@ target_link_libraries(platform_region_defs
 
 #========================= Platform Secure ====================================#
 
+target_link_libraries(platform_region_defs
+    INTERFACE
+        tfm_fih_headers
+)
+
 target_include_directories(platform_s
     PUBLIC
         $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${PLATFORM_DIR}/ext/accelerator/interface>
