@@ -12,39 +12,39 @@ cmake_policy(SET CMP0079 NEW)
 
 set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
 
-set(SPE_BUILD ON)
-add_library(platform_s STATIC)
 add_library(platform_region_defs INTERFACE)
 add_library(platform_common_interface INTERFACE)
 
-if(NS)
-    set(NS_BUILD ON)
-    add_subdirectory(build/ns)
+if(SPE_BUILD)
+    add_library(platform_s STATIC)
+    add_library(platform_crypto_keys STATIC EXCLUDE_FROM_ALL)
 endif()
 
-if (BL2)
-    set(BL_BUILD ON)
+if (BL_BUILD)
     add_library(platform_bl2 STATIC)
+
+    if (BL1 AND PLATFORM_DEFAULT_BL1)
+        add_library(platform_bl1 STATIC)
+        add_library(platform_bl1_interface INTERFACE)
+    endif()
 endif()
 
-if (BL1 AND PLATFORM_DEFAULT_BL1)
-    set(BL_BUILD ON)
-    add_library(platform_bl1 STATIC)
-    add_library(platform_bl1_interface INTERFACE)
-endif()
-
-if (TFM_PARTITION_CRYPTO)
-    add_library(platform_crypto_keys STATIC)
+if(NS_BUILD)
+    add_library(platform_ns STATIC)
 endif()
 
 add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/ext/target/${TFM_PLATFORM} ${CMAKE_CURRENT_BINARY_DIR}/target)
 
 # Control platform build
-# It is a temporary workaround until build modules are separated.
-if(BL2 OR BL1)
+if(BL_BUILD)
     include(build/platform_bl.cmake)
 endif()
-include(build/platform_s.cmake)
+if(SPE_BUILD)
+    include(build/platform_s.cmake)
+endif()
+if(NS_BUILD)
+    include(build/platform_ns.cmake)
+endif()
 
 #========================= Platform Common interface ==========================#
 
