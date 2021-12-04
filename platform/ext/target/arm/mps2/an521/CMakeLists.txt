@@ -137,11 +137,6 @@ if(NS_BUILD)
             $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
     )
 
-    target_link_libraries(platform_ns
-        PRIVATE
-            tfm_fih # To expand include path
-    )
-
     target_include_directories(platform_ns
         PUBLIC
             .
