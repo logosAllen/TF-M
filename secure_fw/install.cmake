@@ -17,10 +17,11 @@ set(INTERFACE_SRC_DIR ${TFM_ROOT_SOURCE_DIR}/interface/src)
 set(INSTALL_INTERFACE_INC_DIR    ${TFM_INSTALL_PATH}/interface/include)
 set(INSTALL_INTERFACE_SRC_DIR    ${TFM_INSTALL_PATH}/interface/src)
 set(INSTALL_INTERFACE_LIB_DIR    ${TFM_INSTALL_PATH}/interface/lib)
+set(INSTALL_IMAGE_SIGNING_DIR    ${TFM_INSTALL_PATH}/image_signing)
 
 # export veneer lib
 if (CONFIG_TFM_USE_TRUSTZONE)
-    install(FILES       ${CMAKE_BINARY_DIR}/secure_fw/s_veneers.o
+    install(FILES       ${CMAKE_BINARY_DIR}/s_veneers.o
             DESTINATION ${INSTALL_INTERFACE_LIB_DIR})
 endif()
 
@@ -201,35 +202,6 @@ if(TFM_PARTITION_PLATFORM)
     endif()
 endif()
 
-
-##################### Export image signing information #########################
-
-set(INSTALL_IMAGE_SIGNING_DIR ${TFM_INSTALL_PATH}/image_signing)
-
-if(BL2)
-    install(DIRECTORY bl2/ext/mcuboot/scripts
-            DESTINATION ${INSTALL_IMAGE_SIGNING_DIR})
-
-    if (MCUBOOT_ENC_IMAGES)
-        install(FILES ${MCUBOOT_KEY_ENC}
-                DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
-    endif()
-
-    install(FILES $<TARGET_OBJECTS:signing_layout_s>
-            DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/layout_files)
-
-    if(MCUBOOT_IMAGE_NUMBER GREATER 1)
-        install(FILES $<TARGET_OBJECTS:signing_layout_ns>
-                DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/layout_files)
-
-        install(FILES ${MCUBOOT_KEY_NS}
-                DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
-    else()
-        install(FILES ${MCUBOOT_KEY_S}
-                DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
-    endif()
-endif()
-
 if(TFM_PARTITION_FIRMWARE_UPDATE)
     if(TFM_PSA_API)
         install(FILES       ${INTERFACE_SRC_DIR}/tfm_firmware_update_ipc_api.c
@@ -238,6 +210,44 @@ if(TFM_PARTITION_FIRMWARE_UPDATE)
         install(FILES       ${INTERFACE_SRC_DIR}/tfm_firmware_update_func_api.c
                 DESTINATION ${INSTALL_INTERFACE_SRC_DIR})
     endif()
+endif()
+
+############################# Test install #####################################
+
+set(TFM_TEST_INSTALL_PATH ${TFM_INSTALL_PATH}/test)
+
+if(TEST_NS_T_COSE OR TEST_NS_ATTESTATION)
+    install(DIRECTORY ${TFM_ROOT_SOURCE_DIR}/lib/ext/t_cose/src
+            DESTINATION ${TFM_TEST_INSTALL_PATH}/t_cose)
+    install(DIRECTORY ${TFM_ROOT_SOURCE_DIR}/lib/ext/t_cose/inc
+            DESTINATION ${TFM_TEST_INSTALL_PATH}/t_cose)
+    install(DIRECTORY ${TFM_ROOT_SOURCE_DIR}/lib/ext/t_cose/test
+            DESTINATION ${TFM_TEST_INSTALL_PATH}/t_cose)
+    install(DIRECTORY ${TFM_ROOT_SOURCE_DIR}/lib/ext/t_cose/crypto_adapters
+            DESTINATION ${TFM_TEST_INSTALL_PATH}/t_cose)
+endif()
+
+if(TEST_NS_T_COSE OR TEST_NS_QCBOR OR TEST_NS_ATTESTATION)
+    install(DIRECTORY ${TFM_ROOT_SOURCE_DIR}/lib/ext/qcbor/src
+            DESTINATION ${TFM_TEST_INSTALL_PATH}/qcbor)
+    install(DIRECTORY ${TFM_ROOT_SOURCE_DIR}/lib/ext/qcbor/inc
+            DESTINATION ${TFM_TEST_INSTALL_PATH}/qcbor)
+    install(DIRECTORY ${TFM_ROOT_SOURCE_DIR}/lib/ext/qcbor/test
+            DESTINATION ${TFM_TEST_INSTALL_PATH}/qcbor)
+endif()
+
+if(TEST_NS_ATTESTATION)
+    install(DIRECTORY ${CMAKE_SOURCE_DIR}/partitions/initial_attestation
+            DESTINATION ${TFM_TEST_INSTALL_PATH}
+            FILES_MATCHING PATTERN "*.h")
+    install(FILES ${CMAKE_SOURCE_DIR}/spm/include/boot/tfm_boot_status.h
+            DESTINATION ${TFM_TEST_INSTALL_PATH}/initial_attestation)
+endif()
+
+if(TEST_NS_AUDIT)
+    install(DIRECTORY ${CMAKE_SOURCE_DIR}/partitions/audit_logging
+            DESTINATION ${TFM_TEST_INSTALL_PATH}
+            FILES_MATCHING PATTERN "*.h")
 endif()
 
 ##################### Platform-specific installation ###########################
