@@ -43,3 +43,13 @@ endif()
 if (EXTRA_S_TEST_SUITES_PATHS)
     set(TFM_S_REG_TEST ON)
 endif()
+
+# If NS app, secure regression test or non-secure regression test is enabled,
+# fetch tf-m-tests repo.
+# The conditiions are actually overlapped but it can make the logic more clear.
+# Besides, the dependencies between NS app and regression tests will be
+# optimized later.
+if (NS OR TFM_S_REG_TEST OR TFM_NS_REG_TEST)
+    # Fetch tf-m-tests repo
+    include(${TFM_ROOT_SOURCE_DIR}/lib/ext/tf-m-tests/fetch_repo.cmake)
+endif()

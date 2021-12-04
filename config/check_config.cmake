@@ -125,7 +125,7 @@ endif()
 
 ###################### Compiler check for FP support ###########################
 
-include(config/cp_check.cmake)
+include(${TFM_ROOT_SOURCE_DIR}/config/cp_check.cmake)
 
 ###################### Platform-specific checks ################################
 

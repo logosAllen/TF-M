@@ -16,16 +16,14 @@ add_library(platform_region_defs INTERFACE)
 add_library(platform_common_interface INTERFACE)
 
 # Control platform build
-# It is a temporary workaround until build modules are separated.
-if(BL2 OR BL1)
-    set(BL_BUILD ON)
+if(BL_BUILD)
     include(build/platform_bl.cmake)
 endif()
-set(SPE_BUILD ON)
-include(build/platform_s.cmake)
-if(NS)
-    set(NS_BUILD ON)
-    add_subdirectory(build/ns)
+if(SPE_BUILD)
+    include(build/platform_s.cmake)
+endif()
+if(NS_BUILD)
+    include(build/platform_ns.cmake)
 endif()
 
 add_subdirectory(${PLATFORM_DIR}/ext/target/${TFM_PLATFORM} ${CMAKE_CURRENT_BINARY_DIR}/target)
