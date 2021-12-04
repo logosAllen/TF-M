@@ -9,31 +9,23 @@
 
 cmake_minimum_required(VERSION 3.15)
 
-include(cmake/version.cmake)
+project("Trusted Firmware M" NONE)
 
-############################ CONFIGURATION #####################################
+######################### Top-level configuration ##############################
 
 # Root source directory points to the current root directory, for various build
 # components to locate dependencies under the root directory.
 set(TFM_ROOT_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR} CACHE PATH "Path to the root directory of trusted-firmware-m source")
 
-# Configure TFM_PLATFORM
-include(${CMAKE_SOURCE_DIR}/config/tfm_platform.cmake)
+# Include top-level configurations
+include(${CMAKE_SOURCE_DIR}/config/set_top_level_config.cmake)
 
-if(TFM_SYSTEM_DSP)
-    message(FATAL_ERROR "Hardware DSP is currently not supported in TF-M")
-endif()
-
-include(config/set_config.cmake)
+############################### Compiler configuration #########################
 
 if(NOT ${CMAKE_GENERATOR} STREQUAL "Unix Makefiles" AND
    NOT ${CMAKE_GENERATOR} STREQUAL "Ninja")
     Message(FATAL_ERROR "Unsupported generator ${CMAKE_GENERATOR}. Hint: Try -G\"Unix Makefiles\"")
 endif()
-
-list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
-
-############################### Compiler configuration #########################
 
 #Legacy compat option - load CMAKE_TOOLCHAIN_FILE as a TFM_TOOLCHAIN_FILE
 if (CMAKE_TOOLCHAIN_FILE)
@@ -47,52 +39,91 @@ if (NOT IS_ABSOLUTE ${TFM_TOOLCHAIN_FILE})
     message(FATAL_ERROR "SETTING CMAKE_TOOLCHAIN_FILE no longer accepts relative paths. Please supply an absolute path or instead use TFM_TOOLCHAIN_FILE (which does accept relative paths)")
 endif()
 
-include(${TFM_TOOLCHAIN_FILE})
-set(CMAKE_PROJECT_INCLUDE_BEFORE ${CMAKE_SOURCE_DIR}/cmake/disable_compiler_detection.cmake)
+######################### Shared External dependencies #########################
 
-project("Trusted Firmware M" VERSION ${TFM_VERSION} LANGUAGES C ASM)
-tfm_toolchain_reload_compiler()
+# Fetch shared external dependencies in advanced.
+# Therefore all projects can be aware of shared repo source code paths.
 
-# Synchronise the install path variables. If CMAKE_INSTALL_PREFIX is manually
-# set then set both to the value of that, else set both to the value of
-# TFM_INSTALL_PATH. This has to be done after the call to `project()`.
-if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
-    set(CMAKE_INSTALL_PREFIX  ${TFM_INSTALL_PATH} CACHE PATH  "" FORCE)
-else()
-    set(TFM_INSTALL_PATH  ${CMAKE_INSTALL_PREFIX} CACHE PATH  "Path to which to install TF-M files" FORCE)
+include(${CMAKE_CURRENT_SOURCE_DIR}/lib/ext/tf-m-tests/fetch_repo.cmake)
+
+if (TEST_PSA_API)
+    # Pass PSA Arch test path to TF-M-NSPE
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lib/ext/psa_arch_tests)
 endif()
 
-############################ Config Check ######################################
+############################## Collect args ####################################
 
-include(${CMAKE_SOURCE_DIR}/config/check_config.cmake)
+# Collect arguments via command line. Those arguments will be passed to TF-M-SPE
+# and TF-M-NPSE build
+# Those arguments shall not be populated by the settings parsed inside each ExternalProject_Add()
+get_cmake_property(CACHE_ARGS CACHE_VARIABLES)
+foreach(CACHE_ARG ${CACHE_ARGS})
+    string(REGEX MATCH "^CMAKE_.*" _ARG_FOUND "${CACHE_ARG}")
+    if (_ARG_FOUND)
+        if ("${CACHE_ARG}" STREQUAL "CMAKE_BUILD_TYPE" OR
+            "${CACHE_ARG}" STREQUAL "CMAKE_GENERATOR")
+            get_property(CACHE_ARG_TYPE CACHE ${CACHE_ARG} PROPERTY TYPE)
+            list(APPEND COMMAND_LINE_CONFIGS "-D${CACHE_ARG}:${CACHE_ARG_TYPE}=${${CACHE_ARG}}")
+        else()
+            continue()
+        endif()
+    endif()
 
-################################################################################
+    get_property(CACHE_ARG_TYPE CACHE ${CACHE_ARG} PROPERTY TYPE)
+    list(APPEND COMMAND_LINE_CONFIGS "-D${CACHE_ARG}:${CACHE_ARG_TYPE}=${${CACHE_ARG}}")
+endforeach()
 
-add_subdirectory(lib/ext)
-add_subdirectory(lib/fih)
-add_subdirectory(tools)
-add_subdirectory(secure_fw)
+########################### Top-level build process ############################
 
-if(NS AND NS_EVALUATION_APP_PATH)
-    add_subdirectory(${NS_EVALUATION_APP_PATH} ${CMAKE_CURRENT_BINARY_DIR}/evaluation-app)
-elseif(NS OR TFM_S_REG_TEST OR TFM_NS_REG_TEST OR TEST_BL2 OR TEST_BL1_1 OR TEST_BL1_2)
-    add_subdirectory(${TFM_TEST_REPO_PATH} ${CMAKE_CURRENT_BINARY_DIR}/tf-m-tests)
+include(ExternalProject)
+
+if (BL2)
+    list(APPEND COMMAND_LINE_CONFIGS "-DBL2_INSTALL_PATH:PATH=${CMAKE_CURRENT_BINARY_DIR}/bl2/install")
 endif()
 
-add_subdirectory(interface)
-if(BL2)
-    add_subdirectory(bl2)
+################################### TF-M SPE ###################################
+
+list(APPEND SPE_CONFIG_LIST ${COMMAND_LINE_CONFIGS})
+
+ExternalProject_Add(TF-M-SPE
+    DOWNLOAD_COMMAND ""
+    SOURCE_DIR       ${CMAKE_CURRENT_SOURCE_DIR}/secure_fw
+    BINARY_DIR       ${TFM_BINARY_DIR}
+    INSTALL_DIR      ${TFM_INSTALL_PATH}
+    CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${TFM_INSTALL_PATH}
+    CMAKE_CACHE_DEFAULT_ARGS ${SPE_CONFIG_LIST}
+)
+
+install(DIRECTORY ${TFM_BINARY_DIR}/bin DESTINATION ${CMAKE_BINARY_DIR})
+# Keep backward compatiable to previous build directory
+install(DIRECTORY ${TFM_INSTALL_PATH}/ DESTINATION ${CMAKE_BINARY_DIR}/install)
+
+########################## NS example and NS tests #############################
+
+if(NS)
+    if(NS_EVALUATION_APP_PATH)
+        set(TFM_NS_SOURCE_DIR ${NS_EVALUATION_APP_PATH})
+        set(TFM_NS_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/evaluation-app)
+        set(TFM_NS_INSTALL_DIR ${CMAKE_CURRENT_BINARY_DIR}/evaluation-app/install)
+    else()
+        set(TFM_NS_SOURCE_DIR ${TFM_TEST_REPO_PATH}/app)
+        set(TFM_NS_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/ns)
+        set(TFM_NS_INSTALL_DIR ${CMAKE_CURRENT_BINARY_DIR}/ns/install)
+    endif()
+
+    list(APPEND NSPE_CONFIG_LIST ${COMMAND_LINE_CONFIGS})
+
+    ExternalProject_Add(TF-M-NSPE
+        DOWNLOAD_COMMAND ""
+        INSTALL_COMMAND  ""
+        SOURCE_DIR       ${TFM_NS_SOURCE_DIR}
+        BINARY_DIR       ${TFM_NS_BINARY_DIR}
+        INSTALL_DIR      ${TFM_NS_INSTALL_DIR}
+        CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${TFM_NS_INSTALL_DIR}
+        CMAKE_CACHE_DEFAULT_ARGS ${NSPE_CONFIG_LIST}
+    )
+
+    add_dependencies(TF-M-NSPE TF-M-SPE)
+
+    install(DIRECTORY ${TFM_NS_BINARY_DIR}/bin/ DESTINATION ${CMAKE_BINARY_DIR}/bin)
 endif()
-
-if(BL1 AND PLATFORM_DEFAULT_BL1)
-    add_subdirectory(bl1/bl1_2)
-    add_subdirectory(bl1/bl1_1)
-endif()
-
-add_subdirectory(platform)
-
-if(CRYPTO_HW_ACCELERATOR)
-    add_subdirectory(platform/ext/accelerator)
-endif()
-
-include(cmake/install.cmake)

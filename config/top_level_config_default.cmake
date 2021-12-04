@@ -19,6 +19,9 @@ set(NS_EVALUATION_APP_PATH              ""          CACHE PATH      "Path to TFM
 set(BL2                                 ON          CACHE BOOL      "Whether to build BL2")
 set(BL1                                 OFF         CACHE BOOL      "Whether to build BL1")
 
+set(TFM_BINARY_DIR                      ${CMAKE_BINARY_DIR}/tfm   CACHE PATH "Build directory of TF-M SPE build")
+set(TFM_INSTALL_PATH                    ${TFM_BINARY_DIR}/install CACHE PATH "Path to which to install TF-M files in SPE build")
+
 # tf-m-tests repo configuration
 set(TFM_TEST_REPO_PATH                  "DOWNLOAD"  CACHE PATH      "Path to TFM-TEST repo (or DOWNLOAD to fetch automatically")
 set(TFM_TEST_REPO_VERSION               "3e6c52b"   CACHE STRING    "The version of tf-m-tests to use")
