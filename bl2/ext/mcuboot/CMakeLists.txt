@@ -138,6 +138,3 @@ target_link_libraries(signing_layout_ns
 )
 
 include(${CMAKE_CURRENT_LIST_DIR}/install.cmake)
-
-include(${CMAKE_CURRENT_LIST_DIR}/signing/image_secure_signing.cmake)
-include(${CMAKE_CURRENT_LIST_DIR}/signing/image_ns_signing.cmake)
