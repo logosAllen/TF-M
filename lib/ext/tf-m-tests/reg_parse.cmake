@@ -15,7 +15,7 @@ foreach(CACHE_VAR ${CACHE_VARS})
     if (_NS_TEST_FOUND AND "${${CACHE_VAR}}")
         # TFM_NS_REG_TEST is a TF-M internal cmake flag to manage building
         # tf-m-tests non-secure regression tests related source
-        set(TFM_NS_REG_TEST ON)
+        set(TFM_NS_REG_TEST ON CACHE BOOL "Enable non-secure regression tests")
         break()
     endif()
 endforeach()
@@ -28,7 +28,7 @@ foreach(CACHE_VAR ${CACHE_VARS})
     if (_S_TEST_FOUND AND "${${CACHE_VAR}}")
         # TFM_S_REG_TEST is a TF-M internal cmake flag to manage building
         # tf-m-tests secure regression tests related source
-        set(TFM_S_REG_TEST ON)
+        set(TFM_S_REG_TEST ON CACHE BOOL "Enable secure regression tests")
         break()
     endif()
 endforeach()
@@ -37,11 +37,11 @@ endforeach()
 # out-of-tree build regression test, and if they are enabled,
 # TFM_<NS/S>_REG_TEST will be enabled.
 if (EXTRA_NS_TEST_SUITE_PATH)
-    set(TFM_NS_REG_TEST ON)
+    set(TFM_NS_REG_TEST ON CACHE BOOL "Enable non-secure regression tests")
 endif()
 
 if (EXTRA_S_TEST_SUITE_PATH)
-    set(TFM_S_REG_TEST ON)
+    set(TFM_S_REG_TEST ON "Enable secure regression tests")
 endif()
 
 # Load regression configs overrided by platform

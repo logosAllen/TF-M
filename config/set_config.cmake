@@ -9,15 +9,12 @@
 # docs/getting_started/tfm_build_instructions.rst under Cmake Configuration. If
 # the sequence is updated here the docs must also be updated.
 
-# The default build type is MinSizeRel. If debug symbols are needed then
-# -DCMAKE_BUILD_TYPE=debug should be used (likewise with other build types)
-if (NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE "MinSizeRel" CACHE STRING "Build type: [Debug, Release, RelWithDebInfo, MinSizeRel]" FORCE)
-endif()
-
-if (TFM_LIB_MODEL)
-    message(FATAL_ERROR "Library Model is deprecated, please DO NOT use TFM_LIB_MODEL anymore."
-                        "SFN model is a replacement for Library Model. You can use -DCONFIG_TFM_SPM_BACKEND=SFN to select SFN model.")
+# Some compiler flags depend on the CPU / platform config. This include should
+# be run before the toolchain file so the compiler can be configured properly.
+if (NOT EXISTS "${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake")
+    message(FATAL_ERROR "Unsupported TFM_PLATFORM ${TFM_PLATFORM}")
+else()
+    include(${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake)
 endif()
 
 # Load extra config
@@ -104,6 +101,10 @@ include(config/tfm_fwu_config.cmake)
 # Include coprocessor configs
 include(config/cp_config_default.cmake)
 
+# Load top-level project defaults, such as whether NS and PSA Arch test are
+# required.
+include(config/top_level_config_default.cmake)
+
 # Load defaults, setting options not already set
 include(config/config_base.cmake)
 
@@ -114,7 +115,7 @@ include(lib/ext/tf-m-tests/fetch_repo.cmake)
 
 # Set secure log configs
 # It also depends on regression test config.
-include(config/tfm_secure_log.cmake)
+include(${TFM_ROOT_SOURCE_DIR}/secure_fw/config/tfm_secure_log.cmake)
 
 # Set user defined TF-M config header file
 if(PROJECT_CONFIG_HEADER_FILE)
