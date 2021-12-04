@@ -50,8 +50,6 @@ endif()
 # Besides, the dependencies between NS app and regression tests will be
 # optimized later.
 if (NS OR TFM_S_REG_TEST OR TFM_NS_REG_TEST)
-    # Set tf-m-tests repo config
-    include(${CMAKE_SOURCE_DIR}/lib/ext/tf-m-tests/repo_config_default.cmake)
     # Fetch tf-m-tests repo
     include(${CMAKE_SOURCE_DIR}/lib/ext/tf-m-tests/fetch_repo.cmake)
 endif()
