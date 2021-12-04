@@ -82,12 +82,12 @@ endfunction()
 
 parse_field_from_yaml("${GENERATED_FILE_LISTS}" template TEMPLATE_FILES)
 # Replace relative paths with absolute paths
-# Paths used in GENERATED_FILE_LISTS are all relative to TF-M root (${CMAKE_SOURCE_DIR})
-list(TRANSFORM TEMPLATE_FILES REPLACE "^([^/\\][^:].*)" "${CMAKE_SOURCE_DIR}/\\1")
+# Paths used in GENERATED_FILE_LISTS are all relative to TF-M root (${TFM_TOP_SOURCE_DIR})
+list(TRANSFORM TEMPLATE_FILES REPLACE "^([^/\\][^:].*)" "${TFM_TOP_SOURCE_DIR}/\\1")
 
 parse_field_from_yaml("${GENERATED_FILE_LISTS}" output OUTPUT_FILES)
 # Replace relative paths with absolute paths
-# Paths used in GENERATED_FILE_LISTS are all relative to TF-M root (${CMAKE_SOURCE_DIR})
+# Paths used in GENERATED_FILE_LISTS are all relative to TF-M root (${TFM_TOP_SOURCE_DIR})
 list(TRANSFORM OUTPUT_FILES REPLACE "^([^/\\][^:].*)" "${CMAKE_BINARY_DIR}/generated/\\1")
 
 # Each manifest list may have different original path

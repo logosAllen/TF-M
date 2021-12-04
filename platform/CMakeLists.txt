@@ -13,22 +13,10 @@ add_library(platform_region_defs INTERFACE)
 add_library(platform_common_interface INTERFACE)
 set(SPE_BUILD ON)
 
-# under the multicore topology, NS is declared in the same place as the PSA
-# interface so that it picks up the compiler definitions for the NS CPU
-if(NOT TFM_MULTI_CORE_TOPOLOGY)
-    add_library(platform_ns STATIC EXCLUDE_FROM_ALL)
-endif()
-
-if (NS)
-    set(NS_BUILD ON)
-endif()
-
 if (BL2)
     set(BL_BUILD ON)
     add_library(platform_bl2 STATIC)
 endif()
-
-set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
 
 add_subdirectory(ext/target/${TFM_PLATFORM} target)
 
@@ -106,26 +94,6 @@ target_compile_definitions(platform_s
 target_compile_options(platform_s
     PUBLIC
         ${COMPILER_CP_FLAG}
-)
-
-#========================= Platform Non-Secure ================================#
-
-target_sources(platform_ns
-    PRIVATE
-        $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/uart_stdout.c>
-        $<$<AND:$<NOT:$<BOOL:${ATTEST_TEST_GET_PUBLIC_KEY}>>,$<NOT:$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>>,$<BOOL:${TEST_NS_ATTESTATION}>>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/template/tfm_initial_attest_pub_key.c>
-)
-
-target_link_libraries(platform_ns
-    PUBLIC
-        platform_common_interface
-        platform_region_defs
-        tfm_ns_interface
-)
-
-target_compile_definitions(platform_ns
-    PRIVATE
-        $<$<BOOL:${TEST_NS_SLIH_IRQ}>:TEST_NS_SLIH_IRQ>
 )
 
 #========================= Platform BL2 =======================================#
