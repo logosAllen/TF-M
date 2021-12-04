@@ -113,3 +113,7 @@ tfm_invalid_config(NOT CRYPTO_NV_SEED AND NOT CRYPTO_HW_ACCELERATOR)
 if(TFM_S_REG_TEST OR TFM_NS_REG_TEST)
     include(${TFM_TEST_PATH}/config/check_config.cmake)
 endif()
+
+if (EXISTS ${TFM_TOP_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/check_config.cmake)
+    include(${TFM_TOP_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/check_config.cmake)
+endif()
