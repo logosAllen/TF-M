@@ -17,6 +17,7 @@ set(INTERFACE_SRC_DIR ${TFM_ROOT_SOURCE_DIR}/interface/src)
 set(INSTALL_INTERFACE_INC_DIR    ${TFM_INSTALL_PATH}/interface/include)
 set(INSTALL_INTERFACE_SRC_DIR    ${TFM_INSTALL_PATH}/interface/src)
 set(INSTALL_INTERFACE_LIB_DIR    ${TFM_INSTALL_PATH}/interface/lib)
+set(INSTALL_IMAGE_SIGNING_DIR    ${TFM_INSTALL_PATH}/image_signing)
 set(INSTALL_CONFIG_DIR           ${TFM_INSTALL_PATH}/config)
 
 # export veneer lib

@@ -27,17 +27,10 @@ if(NOT ${CMAKE_GENERATOR} STREQUAL "Unix Makefiles" AND
     Message(FATAL_ERROR "Unsupported generator ${CMAKE_GENERATOR}. Hint: Try -G\"Unix Makefiles\"")
 endif()
 
-#Legacy compat option - load CMAKE_TOOLCHAIN_FILE as a TFM_TOOLCHAIN_FILE
-if (CMAKE_TOOLCHAIN_FILE)
-    message(DEPRECATION "SETTING CMAKE_TOOLCHAIN_FILE is deprecated. It has been replaced with TFM_TOOLCHAIN_FILE.")
-    message(DEPRECATION "INTERPRETING -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE} as -DTFM_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}")
-    set(TFM_TOOLCHAIN_FILE ${CMAKE_TOOLCHAIN_FILE})
-    unset(CMAKE_TOOLCHAIN_FILE)
-endif()
+############################## Collect args ####################################
 
-if (NOT IS_ABSOLUTE ${TFM_TOOLCHAIN_FILE})
-    message(FATAL_ERROR "SETTING CMAKE_TOOLCHAIN_FILE no longer accepts relative paths. Please supply an absolute path or instead use TFM_TOOLCHAIN_FILE (which does accept relative paths)")
-endif()
+set(CMD_LINE_CONFIGS "")
+collect_build_cmd_args(CMD_LINE_CONFIGS)
 
 ########################### Top-level configurations ############################
 
@@ -49,11 +42,6 @@ endif()
 # Configure TFM_PLATFORM
 include(${CMAKE_CURRENT_LIST_DIR}/tfm_platform.cmake)
 
-# Parse tf-m-tests config prior to platform specific config.cmake
-# Some platforms select different configuration according when regression tests
-# are enabled.
-include(${TFM_ROOT_SOURCE_DIR}/lib/ext/tf-m-tests/pre_parse.cmake)
-
 # Load platform config, setting options not already set
 if (EXISTS ${TFM_ROOT_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config.cmake)
     include(${TFM_ROOT_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config.cmake)
@@ -61,3 +49,28 @@ endif()
 
 # Load top-level default settings
 include(${CMAKE_CURRENT_LIST_DIR}/top_level_config_default.cmake)
+
+############################# External dependencies ############################
+
+# If SHARED_REPO_PATH_FILE already exists, save it as an old version.
+# Create a new one for this build
+if(EXISTS ${SHARED_REPO_PATH_FILE})
+    file(RENAME ${SHARED_REPO_PATH_FILE} "${SHARED_REPO_PATH_FILE}.old")
+endif()
+file(TOUCH ${SHARED_REPO_PATH_FILE})
+
+# Fetch tf-m-tests repo in advanced if it is required to be downloaded.
+# Otherwise it is difficult for top-level project to be aware of the tf-m-tests source directory.
+include(${TFM_ROOT_SOURCE_DIR}/lib/ext/tf-m-tests/fetch_repo.cmake)
+
+################ Prepare the configs passed to external projects ###############
+
+list(APPEND TFM_BUILD_CONFIGS "-DTFM_ROOT_SOURCE_DIR:PATH=${TFM_ROOT_SOURCE_DIR}")
+list(APPEND TFM_BUILD_CONFIGS "-DTFM_ROOT_BINARY_DIR:PATH=${TFM_ROOT_BINARY_DIR}")
+if (BL2)
+    list(APPEND TFM_BUILD_CONFIGS "-DBL2_INSTALL_PATH:PATH=${TFM_ROOT_BINARY_DIR}/bl2/install")
+endif()
+list(APPEND TFM_BUILD_CONFIGS "-DSHARED_REPO_PATH_FILE:PATH=${SHARED_REPO_PATH_FILE}")
+list(APPEND TFM_BUILD_CONFIGS "-DTFM_TEST_REPO_PATH:PATH=${TFM_TEST_REPO_PATH}")
+list(APPEND TFM_BUILD_CONFIGS "-DTFM_TEST_PATH:PATH=${TFM_TEST_PATH}")
+list(APPEND TFM_BUILD_CONFIGS ${CMD_LINE_CONFIGS})

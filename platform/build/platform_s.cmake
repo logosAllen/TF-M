@@ -8,13 +8,6 @@ cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0076 NEW)
 cmake_policy(SET CMP0079 NEW)
 
-#========================= FIH definitions ====================================#
-
-target_link_libraries(platform_region_defs
-    INTERFACE
-        tfm_fih_headers
-)
-
 #========================= Platform Secure ====================================#
 
 target_include_directories(platform_s

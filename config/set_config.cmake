@@ -9,39 +9,18 @@
 # docs/getting_started/tfm_build_instructions.rst under Cmake Configuration. If
 # the sequence is updated here the docs must also be updated.
 
-# Some compiler flags depend on the CPU / platform config. This include should
-# be run before the toolchain file so the compiler can be configured properly.
-if (NOT EXISTS "${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake")
-    message(FATAL_ERROR "Unsupported TFM_PLATFORM ${TFM_PLATFORM}")
-else()
-    include(${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake)
-endif()
-
-# Load extra config
-if (TFM_EXTRA_CONFIG_PATH)
-    include(${TFM_EXTRA_CONFIG_PATH})
-endif()
-
-# Some compiler flags depend on the CPU / platform config. This include should
-# be run before the toolchain file so the compiler can be configured properly.
-if (NOT EXISTS ${TARGET_PLATFORM_PATH}/preload.cmake)
-    Message(FATAL_ERROR "preload.cmake is not found in ${TFM_PLATFORM}")
-else()
-    include(${TARGET_PLATFORM_PATH}/preload.cmake)
-endif()
-
 # Set TF-M project config header file
 add_library(tfm_config INTERFACE)
 
 # Load PSA config, setting options not already set
 if (TEST_PSA_API)
-    include(config/tests/config_test_psa_api.cmake)
+    include(${CMAKE_CURRENT_LIST_DIR}/tests/config_test_psa_api.cmake)
 endif()
 
 # Load build type config, setting options not already set
 string(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWERCASE)
-if (EXISTS ${TFM_ROOT_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
-    include(${TFM_ROOT_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
+if (EXISTS ${CMAKE_CURRENT_LIST_DIR}/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
+    include(${CMAKE_CURRENT_LIST_DIR}/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
 endif()
 
 # Load platform config, setting options not already set
@@ -50,16 +29,16 @@ if (EXISTS ${TARGET_PLATFORM_PATH}/config.cmake)
 endif()
 
 # Load configs generated from Kconfig
-include(${TFM_ROOT_SOURCE_DIR}/config/kconfig.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/kconfig.cmake)
 
 # Parse tf-m-tests config prior to platform specific config.cmake
 # Some platforms select different configuration according when regression tests
 # are enabled.
-include(lib/ext/tf-m-tests/reg_parse.cmake)
+include(${TFM_ROOT_SOURCE_DIR}/lib/ext/tf-m-tests/reg_parse.cmake)
 
 # Load profile config, setting options not already set
 if (TFM_PROFILE)
-    include(config/profile/${TFM_PROFILE}.cmake)
+    include(${CMAKE_CURRENT_LIST_DIR}/profile/${TFM_PROFILE}.cmake)
 endif()
 
 # Load Secure Partition settings according to regression configuration as all SPs are disabled
@@ -68,7 +47,7 @@ if(TFM_S_REG_TEST OR TFM_NS_REG_TEST)
     include(${CMAKE_CURRENT_LIST_DIR}/tests/regression_config.cmake)
 endif()
 
-include(${TFM_ROOT_SOURCE_DIR}/config/tfm_build_log_config.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/tfm_build_log_config.cmake)
 
 # Load TF-M model specific default config
 # Load IPC backend config if isolation level is explicitly specified to 2/3 or IPC backend is
@@ -79,10 +58,10 @@ include(${TFM_ROOT_SOURCE_DIR}/config/tfm_build_log_config.cmake)
 if ((DEFINED TFM_ISOLATION_LEVEL AND TFM_ISOLATION_LEVEL GREATER 1) OR
     CONFIG_TFM_SPM_BACKEND STREQUAL "IPC" OR
     TFM_MULTI_CORE_TOPOLOGY)
-    include(config/tfm_ipc_config_default.cmake)
+    include(${CMAKE_CURRENT_LIST_DIR}/tfm_ipc_config_default.cmake)
 else()
     #The default backend is SFN
-    include(config/tfm_sfn_config_default.cmake)
+    include(${CMAKE_CURRENT_LIST_DIR}/tfm_sfn_config_default.cmake)
 endif()
 
 # Load bl1 config
@@ -96,26 +75,26 @@ if (NOT DEFINED BL2 OR BL2)
 endif()
 
 # Include FWU partition configs.
-include(config/tfm_fwu_config.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/tfm_fwu_config.cmake)
 
 # Include coprocessor configs
-include(config/cp_config_default.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/cp_config_default.cmake)
 
-# Load top-level project defaults, such as whether NS and PSA Arch test are
-# required.
-include(config/top_level_config_default.cmake)
+# Load top-level default settings
+include(${CMAKE_CURRENT_LIST_DIR}/top_level_config_default.cmake)
 
 # Load defaults, setting options not already set
-include(config/config_base.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/config_base.cmake)
 
 # Fetch tf-m-tests repo during config, if NS or regression test is required.
 # Therefore tf-m-tests configs can be set with TF-M configs since their configs
 # are coupled.
-include(lib/ext/tf-m-tests/fetch_repo.cmake)
+include(${TFM_ROOT_SOURCE_DIR}/lib/ext/tf-m-tests/fetch_repo.cmake)
 
-# Set secure log configs
-# It also depends on regression test config.
-include(${TFM_ROOT_SOURCE_DIR}/secure_fw/config/tfm_secure_log.cmake)
+# Load TF-M regression test suites setting
+if (TFM_NS_REG_TEST OR TFM_S_REG_TEST)
+    include(${TFM_TEST_PATH}/config/set_config.cmake)
+endif()
 
 # Set user defined TF-M config header file
 if(PROJECT_CONFIG_HEADER_FILE)
@@ -135,14 +114,4 @@ if(EXISTS ${TARGET_CONFIG_HEADER_FILE})
         INTERFACE
             TARGET_CONFIG_HEADER_FILE="${TARGET_CONFIG_HEADER_FILE}"
     )
-endif()
-
-# Control platform build
-# It is a temporary workaround until build modules are separated.
-set(S_BUILD ON)
-if(NS)
-    set(NS_BUILD ON)
-endif()
-if (BL2 OR (BL1 AND PLATFORM_DEFAULT_BL1))
-    set(BL_BUILD ON)
 endif()
