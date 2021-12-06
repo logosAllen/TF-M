@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 # Copyright (c) 2021 STMicroelectronics. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -13,13 +13,13 @@ cmake_policy(SET CMP0076 NEW)
 if(NOT DEFINED PLATFORM_DIR)
     set(PLATFORM_DIR ../../.. CACHE PATH "Path to plaform dir")
 endif()
-target_compile_definitions(platform_bl2
-    PRIVATE
-        CRYPTO_HW_ACCELERATOR
-)
 
 ################################ BL2 ###########################################
-if(BL2)
+if(BL_BUILD)
+    target_compile_definitions(platform_bl2
+        PRIVATE
+            CRYPTO_HW_ACCELERATOR
+    )
 
     set(STM_LIB_TARGET bl2_crypto_hw)
 
@@ -34,9 +34,10 @@ if(BL2)
             $<$<C_COMPILER_ID:ARMClang>:-Wno-unused-parameter>
     )
 endif()
+
 include(${PLATFORM_DIR}/ext/target/${TFM_PLATFORM}/accelerator/CMakeLists.txt)
 
-if (TFM_PARTITION_CRYPTO)
+if(S_BUILD AND TFM_PARTITION_CRYPTO)
     set(STM_LIB_TARGET crypto_service_crypto_hw)
 
     target_link_libraries(crypto_service_mbedcrypto
