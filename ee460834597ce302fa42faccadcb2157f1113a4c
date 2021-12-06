@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f485ead9_1b029a94",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-12-06T14:36:00Z",
+      "side": 1,
+      "message": "I understand but will we get a new warning in relation to implicit casts to `const uint8_t *` in its usage (e.g., line 449)?",
+      "parentUuid": "36c27e8f_2099dce8",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "756bdf44_160b16c7",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
         "patchSetId": 8
