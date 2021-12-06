@@ -18,7 +18,7 @@ target_include_directories(platform_region_defs
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
-target_sources(tfm_s
+target_sources(platform_s
     PRIVATE
     $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/armclang/startup_cmsdk_mps2_an521_s.s>
     $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_cmsdk_mps2_an521_s.S>
@@ -37,7 +37,7 @@ target_add_scatter_file(tfm_s
 )
 
 if(NS)
-    target_sources(tfm_ns
+    target_sources(platform_ns
         PRIVATE
             $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/armclang/startup_cmsdk_mps2_an521_ns.s>
             $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_cmsdk_mps2_an521_ns.S>
