@@ -5,25 +5,29 @@
 #
 #-------------------------------------------------------------------------------
 
-add_subdirectory(bundle_cm)
-add_subdirectory(bundle_dm)
+if(S_BUILD)
+    target_sources(platform_s
+        PRIVATE
+            ./runtime_stub_provisioning.c
+    )
+endif()
 
-target_sources(platform_s
-    PRIVATE
-        ./runtime_stub_provisioning.c
-)
+if(BL_BUILD)
+    add_subdirectory(bundle_cm)
+    add_subdirectory(bundle_dm)
 
-target_sources(platform_bl2
-    PRIVATE
-        ./bl2_stub_provisioning.c
-)
+    target_sources(platform_bl2
+        PRIVATE
+            ./bl2_stub_provisioning.c
+    )
 
-target_sources(bl1_1_lib
-    INTERFACE
-        ./bl1_provisioning.c
-)
+    target_sources(bl1_1_lib
+        INTERFACE
+            ./bl1_provisioning.c
+    )
 
-target_include_directories(bl1_1_lib
-    INTERFACE
-        ./bundle_common
-)
+    target_include_directories(bl1_1_lib
+        INTERFACE
+            ./bundle_common
+    )
+endif()

@@ -13,16 +13,13 @@ if(NOT DEFINED CC312_PATH)
     set(CC312_PATH ../../../../lib/ext/cryptocell-312-runtime CACHE PATH "Path to CC312 lib")
 endif()
 
-if(BL2)
+################################ BL2 ###########################################
+
+if(BL2 AND BL_BUILD)
     target_compile_definitions(platform_bl2
         PRIVATE
             CRYPTO_HW_ACCELERATOR
     )
-endif()
-
-################################ BL2 ###########################################
-
-if(BL2)
 
     set(CC312_LIB_PREFIX bl2_)
     # Platform depedency needed to access platform specific dx_reg_base_host.h
@@ -122,7 +119,7 @@ endif()
 
 ############################ Crypto Service ####################################
 
-if (TFM_PARTITION_CRYPTO)
+if(S_BUILD AND TFM_PARTITION_CRYPTO)
     set(CC312_LIB_PREFIX crypto_service_)
     # Platform depedency needed to access platform specific dx_reg_base_host.h
     set(CC312_PLATFORM_DEPENDENCY platform_s)
