@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9465e325_f50a72d1",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:52:46Z",
+      "side": 1,
+      "message": "you mean during the function call? No you won\u0027t get that as when upgrading something to const you never get warnings, you would get warning in the other way round (i.e. something that was qualified const was casted implicit to a non-const parameter)",
+      "parentUuid": "f485ead9_1b029a94",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "756bdf44_160b16c7",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
         "patchSetId": 8
