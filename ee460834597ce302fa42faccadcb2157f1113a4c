@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbabcc19_f251765b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives_private.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:26:44Z",
+      "side": 1,
+      "message": "We do, I will move the comments above the line.",
+      "parentUuid": "074e22ef_38c9bd8d",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0c24d7c_d81e3d71",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_asn1_util.c",
         "patchSetId": 8
@@ -55,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7f5231e_901b241d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_asn1_util.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4c1560ce_c03ab384",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d0bbf91_28c4f6df",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
         "patchSetId": 8
@@ -84,6 +120,24 @@
       "side": 1,
       "message": "This is semantically an output but in practice this function does not do anything with it other than checking that is not NULL, hence cppcheck flags that it could be declared as a pointer to const. I tend to agree with the suggestion as declaring as a const it immediately clarifies that this function does not do anything with the output indeed (which might be a bit confusing at the beginning as this is an init function).",
       "parentUuid": "9d0bbf91_28c4f6df",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c27e8f_2099dce8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "54fc5f0c_08d2566e",
       "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
