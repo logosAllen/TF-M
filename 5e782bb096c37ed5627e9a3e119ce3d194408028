@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ba649d_3031d08c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:22:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "141a721d_adf923f8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5e782bb096c37ed5627e9a3e119ce3d194408028",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c48a79c_c6162a15",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-03T18:22:53Z",
       "side": 1,
       "message": "The code is easier to read if functions returning a bool are named for the test they perform. In this case, I\u0027d suggest \"...length_valid\" in this case",
+      "range": {
+        "startLine": 24,
+        "startChar": 38,
+        "endLine": 24,
+        "endChar": 50
+      },
+      "revId": "5e782bb096c37ed5627e9a3e119ce3d194408028",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43482556_7cff9ac9",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:22:58Z",
+      "side": 1,
+      "message": "Thanks Chris, this makes sense. I will fix this in the cherry-pick of this patch on master as there is already some discussion there with other reviewers.",
+      "parentUuid": "3c48a79c_c6162a15",
       "range": {
         "startLine": 24,
         "startChar": 38,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488a3694_78cb9b91",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:22:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d8719b6_dde3481c",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "5e782bb096c37ed5627e9a3e119ce3d194408028",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa1b7d93_f3143194",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeeeec9c_9d1056a3",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:22:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa1b7d93_f3143194",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "5e782bb096c37ed5627e9a3e119ce3d194408028",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e1b01ff_72d80e91",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-12-03T18:22:53Z",
       "side": 1,
       "message": "Why not\n(void)psa_read(...);\n?",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "5e782bb096c37ed5627e9a3e119ce3d194408028",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0b49e9_f3b551ca",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:22:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e1b01ff_72d80e91",
       "range": {
         "startLine": 232,
         "startChar": 8,
