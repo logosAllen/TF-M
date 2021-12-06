@@ -13,7 +13,7 @@ if(NOT DEFINED CC312_PATH)
     set(CC312_PATH ../../../../lib/ext/cryptocell-312-runtime CACHE PATH "Path to CC312 lib")
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_compile_definitions(platform_bl2
         PRIVATE
             CRYPTO_HW_ACCELERATOR
@@ -22,21 +22,23 @@ endif()
 
 ################################ OTP ###########################################
 
-target_sources(platform_s
-    PRIVATE
-        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
-)
+if(SPE_BUILD)
+    target_sources(platform_s
+        PRIVATE
+            $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
+    )
+endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(platform_bl2
         PRIVATE
-        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
+            $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
     )
 endif()
 
 ################################ BL2 ###########################################
 
-if(BL2)
+if(BL_BUILD)
 
     set(CC312_LIB_PREFIX bl2_)
     # Platform depedency needed to access platform specific dx_reg_base_host.h
@@ -135,65 +137,67 @@ endif()
 
 ############################ Crypto Service ####################################
 
-set(CC312_LIB_PREFIX crypto_service_)
-# Platform depedency needed to access platform specific dx_reg_base_host.h
-set(CC312_PLATFORM_DEPENDENCY platform_s)
+if(SPE_BUILD)
+    set(CC312_LIB_PREFIX crypto_service_)
+    # Platform depedency needed to access platform specific dx_reg_base_host.h
+    set(CC312_PLATFORM_DEPENDENCY platform_s)
 
-target_sources(crypto_service_crypto_hw
-    PRIVATE
-        cc312.c
-        $<$<OR:$<CONFIG:Debug>,$<CONFIG:relwithdebinfo>>:${CMAKE_CURRENT_SOURCE_DIR}/cc312_log.c>
-)
+    target_sources(crypto_service_crypto_hw
+        PRIVATE
+            cc312.c
+            $<$<OR:$<CONFIG:Debug>,$<CONFIG:relwithdebinfo>>:${CMAKE_CURRENT_SOURCE_DIR}/cc312_log.c>
+    )
 
-target_include_directories(crypto_service_crypto_hw
-    PUBLIC
-        ${CMAKE_CURRENT_SOURCE_DIR}
-)
+    target_include_directories(crypto_service_crypto_hw
+        PUBLIC
+            ${CMAKE_CURRENT_SOURCE_DIR}
+    )
 
-target_link_libraries(crypto_service_crypto_hw
-    PUBLIC
-        ${CC312_LIB_PREFIX}cc312
-    PRIVATE
-        crypto_service_mbedcrypto
-        platform_s
-)
+    target_link_libraries(crypto_service_crypto_hw
+        PUBLIC
+            ${CC312_LIB_PREFIX}cc312
+        PRIVATE
+            crypto_service_mbedcrypto
+            platform_s
+    )
 
-set(SAVED_BUILD_TYPE ${CMAKE_BUILD_TYPE})
-set(CMAKE_BUILD_TYPE ${MBEDCRYPTO_BUILD_TYPE})
-add_subdirectory(${CC312_PATH} ${CMAKE_CURRENT_BINARY_DIR}/${CC312_LIB_PREFIX}cc312)
-set(CMAKE_BUILD_TYPE ${SAVED_BUILD_TYPE} CACHE STRING "Build type: [Debug, Release, RelWithDebInfo, MinSizeRel]" FORCE)
+    set(SAVED_BUILD_TYPE ${CMAKE_BUILD_TYPE})
+    set(CMAKE_BUILD_TYPE ${MBEDCRYPTO_BUILD_TYPE})
+    add_subdirectory(${CC312_PATH} ${CMAKE_CURRENT_BINARY_DIR}/${CC312_LIB_PREFIX}cc312)
+    set(CMAKE_BUILD_TYPE ${SAVED_BUILD_TYPE} CACHE STRING "Build type: [Debug, Release, RelWithDebInfo, MinSizeRel]" FORCE)
 
-target_sources(${CC312_LIB_PREFIX}cc312
-    PRIVATE
-        $<$<OR:$<CONFIG:Debug>,$<CONFIG:relwithdebinfo>>:${CMAKE_CURRENT_SOURCE_DIR}/cc312_log.c>
-)
+    target_sources(${CC312_LIB_PREFIX}cc312
+        PRIVATE
+            $<$<OR:$<CONFIG:Debug>,$<CONFIG:relwithdebinfo>>:${CMAKE_CURRENT_SOURCE_DIR}/cc312_log.c>
+    )
 
-# Adding two targets as link-time dependencies of each other seems bad, but
-# in reality it just means that they'll share headers and compile defs.
-target_link_libraries(${CC312_LIB_PREFIX}cc312_mbedtls_api
-    PRIVATE
-        crypto_service_mbedcrypto
-    PUBLIC
-        platform_s
-)
-target_link_libraries(crypto_service_mbedcrypto
-    PRIVATE
-        ${CC312_LIB_PREFIX}cc312_mbedtls_api
-    PUBLIC
-        crypto_service_crypto_hw
-)
+    # Adding two targets as link-time dependencies of each other seems bad, but
+    # in reality it just means that they'll share headers and compile defs.
+    target_link_libraries(${CC312_LIB_PREFIX}cc312_mbedtls_api
+        PRIVATE
+            crypto_service_mbedcrypto
+        PUBLIC
+            platform_s
+    )
+    target_link_libraries(crypto_service_mbedcrypto
+        PRIVATE
+            ${CC312_LIB_PREFIX}cc312_mbedtls_api
+        PUBLIC
+            crypto_service_crypto_hw
+    )
 
-target_compile_definitions(crypto_service_mbedcrypto
-    PUBLIC
-        CRYPTO_HW_ACCELERATOR
-        MBEDTLS_ECDH_LEGACY_CONTEXT
-)
+    target_compile_definitions(crypto_service_mbedcrypto
+        PUBLIC
+            CRYPTO_HW_ACCELERATOR
+            MBEDTLS_ECDH_LEGACY_CONTEXT
+    )
 
-target_compile_options(crypto_service_mbedcrypto
-    PRIVATE
-        $<$<C_COMPILER_ID:GNU>:-Wno-unused-parameter>
-        $<$<C_COMPILER_ID:ARMClang>:-Wno-unused-parameter>
-)
+    target_compile_options(crypto_service_mbedcrypto
+        PRIVATE
+            $<$<C_COMPILER_ID:GNU>:-Wno-unused-parameter>
+            $<$<C_COMPILER_ID:ARMClang>:-Wno-unused-parameter>
+    )
 
-unset(CC312_LIB_PREFIX)
-unset(CC312_PLATFORM_DEPENDENCY)
+    unset(CC312_LIB_PREFIX)
+    unset(CC312_PLATFORM_DEPENDENCY)
+endif()
