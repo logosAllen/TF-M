@@ -13,7 +13,7 @@ if(NOT DEFINED CC312_PATH)
     set(CC312_PATH ../../../../lib/ext/cryptocell-312-runtime CACHE PATH "Path to CC312 lib")
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_compile_definitions(platform_bl2
         PRIVATE
             CRYPTO_HW_ACCELERATOR
@@ -22,21 +22,23 @@ endif()
 
 ################################ OTP ###########################################
 
-target_sources(platform_s
-    PRIVATE
-        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
-)
+if(SPE_BUILD)
+    target_sources(platform_s
+        PRIVATE
+            $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
+    )
+endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(platform_bl2
         PRIVATE
-        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
+            $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
     )
 endif()
 
 ################################ BL2 ###########################################
 
-if(BL2)
+if(BL_BUILD)
 
     set(CC312_LIB_PREFIX bl2_)
     # Platform depedency needed to access platform specific dx_reg_base_host.h

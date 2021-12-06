@@ -13,13 +13,13 @@ cmake_policy(SET CMP0076 NEW)
 if(NOT DEFINED PLATFORM_DIR)
     set(PLATFORM_DIR ../../.. CACHE PATH "Path to plaform dir")
 endif()
-target_compile_definitions(platform_bl2
-    PRIVATE
-        CRYPTO_HW_ACCELERATOR
-)
 
 ################################ BL2 ###########################################
-if(BL2)
+if(BL_BUILD)
+    target_compile_definitions(platform_bl2
+        PRIVATE
+            CRYPTO_HW_ACCELERATOR
+    )
 
     set(STM_LIB_TARGET bl2_crypto_hw)
 
