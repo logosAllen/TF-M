@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9119f188_f059023e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-06T08:33:43Z",
+      "side": 1,
+      "message": "Tried running a test of this and https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12561 using `cmake -DTFM_PLATFORM\u003dlairdconnectivity/bl5340_dvk_cpuapp -GNinja -DTFM_TOOLCHAIN_FILE\u003d../toolchain_GNUARM.cmake -DTEST_S\u003don -DTEST_NS\u003don -DCMAKE_BUILD_TYPE\u003ddebug -DPS_TEST_NV_COUNTERS\u003don ..` and something is broken. Second image loaded to QSPI:\n```\n[INF] Starting bootloader\n[INF] Beginning BL2 provisioning\n[WRN] TFM_DUMMY_PROVISIONING is not suitable for production! This device is NOT SECURE\n[INF] Primary image: magic\u003dunset, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Scratch: magic\u003dunset, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Boot source: primary slot\n[INF] Swap type: test\n[ERR] Image in the secondary slot is not valid!\n[INF] Primary image: magic\u003dunset, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Scratch: magic\u003dunset, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Boot source: primary slot\n[INF] Swap type: test\n[ERR] Unable to find bootable image\n```\nImage loaded normally to internal flash:\n```\n[INF] Starting bootloader\n[INF] Beginning BL2 provisioning\n[WRN] TFM_DUMMY_PROVISIONING is not suitable for production! This device is NOT SECURE\n[INF] Primary image: magic\u003dgood, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Scratch: magic\u003dunset, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Boot source: primary slot\n[INF] Swap type: none\n[INF] Primary image: magic\u003dgood, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Scratch: magic\u003dunset, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Boot source: primary slot\n[INF] Swap type: test\n[INF] Bootloader chainload address offset: 0x10000\n[INF] Jumping to the first image slot\n[INF] Beginning TF-M provisioning\n[WRN] TFM_DUMMY_PROVISIONING is not suitable for production! This device is NOT SECURE\n[Sec Thread] Secure image initializing!\nTF-M isolation level is: 0x00000001\nTF-M FP mode: Software\nBooting TFM v1.4.0\n[INF] Starting bootloader\n[WRN] This device was provisioned with dummy keys. This device is NOT SECURE\n[INF] Primary image: magic\u003dgood, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Scratch: magic\u003dbad, swap_type\u003d0x1, copy_done\u003d0x2, image_ok\u003d0x2\n[INF] Boot source: primary slot\n[INF] Swap type: none\n[INF] Primary image: magic\u003dgood, swap_type\u003d0x2, copy_done\u003d0x1, image_ok\u003d0x3\n[INF] Scratch: magic\u003dbad, swap_type\u003d0x1, copy_done\u003d0x2, image_ok\u003d0x2\n[INF] Boot source: none\n[INF] Swap type: revert\n[INF] Bootloader chainload address offset: 0x10000\n[INF] Jumping to the first image slot\n[WRN] This device was provisioned with dummy keys. This device is NOT SECURE\n[Sec Thread] Secure image initializing!\nTF-M isolation level is: 0x00000001\nTF-M FP mode: Software\nBooting TFM v1.4.0\n[INF] Starting bootloader\n[WRN] This device was provisioned with dummy keys. This device is NOT SECURE\n[INF] Primary image: magic\u003dgood, swap_type\u003d0x1, copy_done\u003d0x3, image_ok\u003d0x3\n[INF] Scratch: magic\u003dbad, swap_type\u003d0x1, copy_done\u003d0x2, image_ok\u003d0x2\n[INF] Boot source: primary slot\n[INF] Swap type: none\n[INF] Primary image: magic\u003dgood, swap_type\u003d0x4, copy_done\u003d0x1, image_ok\u003d0x1\n[INF] Scratch: magic\u003dbad, swap_type\u003d0x1, copy_done\u003d0x2, image_ok\u003d0x2\n[INF] Boot source: none\n[INF] Swap type: none\n[INF] Bootloader chainload address offset: 0x10000\n[INF] Jumping to the first image slot\n```\n(And it reboot loops continuously at this point)",
+      "revId": "c277761674ff97d66c3351d3e335e714cc42ffb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b03a3e_4ea0d137",
+        "filename": "platform/ext/target/lairdconnectivity/common/core/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-06T08:33:43Z",
+      "side": 1,
+      "message": "Extra }",
+      "revId": "c277761674ff97d66c3351d3e335e714cc42ffb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
