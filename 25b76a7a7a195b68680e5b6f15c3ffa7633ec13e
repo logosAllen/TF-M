@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "680dca23_b4802d8d",
+        "filename": "platform/ext/target/arm/mps3/an552/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2021-12-06T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81bd90b0_7f50516a",
+      "range": {
+        "startLine": 8,
+        "startChar": 53,
+        "endLine": 8,
+        "endChar": 86
+      },
+      "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e650e3c_f6e70596",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-06T05:30:32Z",
       "side": 1,
       "message": "Can this long term be replaced by \"AN522\"?",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 93
+      },
+      "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7128736b_0b1bb087",
+        "filename": "platform/ext/target/arm/mps3/an552/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2021-12-06T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e650e3c_f6e70596",
       "range": {
         "startLine": 21,
         "startChar": 27,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd750b9c_97e35632",
+        "filename": "platform/ext/target/arm/mps3/an552/boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2021-12-06T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9666bf_dc31d4f9",
+      "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c658cf7_19426da5",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-12-06T08:39:16Z",
       "side": 1,
       "message": "_ is enough",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee684fe_bbbbe69c",
+        "filename": "platform/ext/target/arm/mps3/an552/native_drivers/mpc_sie_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2021-12-06T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c658cf7_19426da5",
       "range": {
         "startLine": 23,
         "startChar": 17,
@@ -104,6 +194,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f92408_937663d4",
+        "filename": "platform/ext/target/arm/mps3/an552/native_drivers/systimer_armv8-m_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2021-12-06T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38b2a02b_98f8674c",
+      "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "519d0d2e_da08cd65",
@@ -127,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "632ae170_a86596cf",
+        "filename": "platform/ext/target/arm/mps3/an552/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2021-12-06T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "519d0d2e_da08cd65",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2208f293_37df9b89",
@@ -140,6 +272,24 @@
       "writtenOn": "2021-12-06T08:39:16Z",
       "side": 1,
       "message": "remove the blank line.",
+      "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d758cc2_87e91ad9",
+        "filename": "platform/ext/target/arm/mps3/an552/services/src/tfm_platform_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2021-12-06T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2208f293_37df9b89",
       "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
