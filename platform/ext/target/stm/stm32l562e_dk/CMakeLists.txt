@@ -16,19 +16,21 @@ include(${STM_COMMON_DIR}/stm32l5xx/CMakeLists.txt)
 #========================= Platform defs ===============================#
 
 # Specify the location of platform specific build dependencies.
-target_sources(tfm_s
-    PRIVATE
-        ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_s.c
-)
+if(SPE_BUILD)
+    target_sources(tfm_s
+        PRIVATE
+            ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_s.c
+    )
+endif()
 
-if(NS)
+if(NS_BUILD)
     target_sources(tfm_ns
         PRIVATE
             ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_ns.c
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(bl2
         PRIVATE
             ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_bl2.c
@@ -44,10 +46,12 @@ if(BL2)
     )
 endif()
 
-install(FILES ${STM32L563E_DK_DIR}/include/flash_layout.h
-              ${STM32L563E_DK_DIR}/include/region_defs.h
-        DESTINATION ${CMAKE_BINARY_DIR} )
-set (BL2_FILE_TO_PREPROCESS ${CMAKE_CURRENT_BINARY_DIR}/image_macros_to_preprocess_bl2.c)
-file(WRITE ${BL2_FILE_TO_PREPROCESS} ${BL2_PREPROCESSING})
-install(FILES ${BL2_FILE_TO_PREPROCESS}
-        DESTINATION ${CMAKE_BINARY_DIR} )
+if(SPE_BUILD)
+    install(FILES ${STM32L563E_DK_DIR}/include/flash_layout.h
+                  ${STM32L563E_DK_DIR}/include/region_defs.h
+            DESTINATION ${CMAKE_BINARY_DIR} )
+    set (BL2_FILE_TO_PREPROCESS ${CMAKE_CURRENT_BINARY_DIR}/image_macros_to_preprocess_bl2.c)
+    file(WRITE ${BL2_FILE_TO_PREPROCESS} ${BL2_PREPROCESSING})
+    install(FILES ${BL2_FILE_TO_PREPROCESS}
+            DESTINATION ${CMAKE_BINARY_DIR} )
+endif()

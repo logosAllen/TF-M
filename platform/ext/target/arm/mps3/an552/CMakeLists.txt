@@ -23,18 +23,20 @@ if (${CMAKE_C_COMPILER_ID} STREQUAL ARMClang)
     endif()
 endif()
 
-# Specify the location of platform specific build dependencies.
-target_sources(tfm_s
-    PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/device/source/startup_an552_s.c
-)
-target_add_scatter_file(tfm_s
-    $<$<C_COMPILER_ID:ARMClang>:${CMAKE_SOURCE_DIR}/platform/ext/common/armclang/tfm_common_s.sct>
-    $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
-    $<$<C_COMPILER_ID:IAR>:${CMAKE_SOURCE_DIR}/platform/ext/common/iar/tfm_common_s.icf>
-)
+if(SPE_BUILD)
+    # Specify the location of platform specific build dependencies.
+    target_sources(tfm_s
+        PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/device/source/startup_an552_s.c
+    )
+    target_add_scatter_file(tfm_s
+        $<$<C_COMPILER_ID:ARMClang>:${CMAKE_SOURCE_DIR}/platform/ext/common/armclang/tfm_common_s.sct>
+        $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
+        $<$<C_COMPILER_ID:IAR>:${CMAKE_SOURCE_DIR}/platform/ext/common/iar/tfm_common_s.icf>
+    )
+endif()
 
-if(NS)
+if(NS_BUILD)
     target_sources(tfm_ns
         PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/device/source/startup_an552_ns.c
@@ -52,7 +54,7 @@ if(NS)
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(bl2
         PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/device/source/startup_an552_bl2.c
@@ -66,94 +68,98 @@ endif()
 
 #========================= Platform Secure ====================================#
 
-target_include_directories(platform_s
-    PUBLIC
-        .
-        ../common
-        cmsis_drivers
-        cmsis_drivers/config
-        device
-        device/config
-        device/include
-        device/source/armclang
-        native_drivers
-        partition
-        services/src
-        ${PLATFORM_DIR}/..
-)
+if(SPE_BUILD)
+    target_include_directories(platform_s
+        PUBLIC
+            .
+            ../common
+            cmsis_drivers
+            cmsis_drivers/config
+            device
+            device/config
+            device/include
+            device/source/armclang
+            native_drivers
+            partition
+            services/src
+            ${PLATFORM_DIR}/..
+    )
 
-target_sources(platform_s
-    PRIVATE
-        cmsis_drivers/Driver_Flash.c
-        cmsis_drivers/Driver_AN552_MPC.c
-        cmsis_drivers/Driver_SSE300_PPC.c
-        cmsis_drivers/Driver_USART.c
-        device/source/device_definition.c
-        device/source/system_core_init.c
-        native_drivers/mpc_sie_drv.c
-        native_drivers/mpu_armv8m_drv.c
-        native_drivers/ppc_sse300_drv.c
-        native_drivers/emulated_flash_drv.c
-        native_drivers/syscounter_armv8-m_cntrl_drv.c
-        native_drivers/uart_cmsdk_drv.c
-        spm_hal.c
-        tfm_interrupts.c
-        target_cfg.c
-        tfm_peripherals_def.c
-        tfm_hal_isolation.c
-        tfm_hal_platform.c
-        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
-        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
-        $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
-)
+    target_sources(platform_s
+        PRIVATE
+            cmsis_drivers/Driver_Flash.c
+            cmsis_drivers/Driver_AN552_MPC.c
+            cmsis_drivers/Driver_SSE300_PPC.c
+            cmsis_drivers/Driver_USART.c
+            device/source/device_definition.c
+            device/source/system_core_init.c
+            native_drivers/mpc_sie_drv.c
+            native_drivers/mpu_armv8m_drv.c
+            native_drivers/ppc_sse300_drv.c
+            native_drivers/emulated_flash_drv.c
+            native_drivers/syscounter_armv8-m_cntrl_drv.c
+            native_drivers/uart_cmsdk_drv.c
+            spm_hal.c
+            tfm_interrupts.c
+            target_cfg.c
+            tfm_peripherals_def.c
+            tfm_hal_isolation.c
+            tfm_hal_platform.c
+            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
+            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
+            $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+    )
 
-target_sources(tfm_sprt
-    PRIVATE
-        # SLIH test Partition and FLIH test Partition access the timer as ARoT Partitions.
-        # Put the driver to SPRT so that both SLIH and FLIH tests can access it.
-        $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/native_drivers/systimer_armv8-m_drv.c>
-)
+    target_sources(tfm_sprt
+        PRIVATE
+            # SLIH test Partition and FLIH test Partition access the timer as ARoT Partitions.
+            # Put the driver to SPRT so that both SLIH and FLIH tests can access it.
+            $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/native_drivers/systimer_armv8-m_drv.c>
+    )
 
-target_link_libraries(platform_s
-    PRIVATE
-        tfm_utilities
-)
+    target_link_libraries(platform_s
+        PRIVATE
+            tfm_utilities
+    )
 
-target_compile_options(platform_s
-    PUBLIC
-        ${COMPILER_CMSE_FLAG}
-)
+    target_compile_options(platform_s
+        PUBLIC
+            ${COMPILER_CMSE_FLAG}
+    )
+endif()
 
 #========================= Platform Non-Secure ================================#
 
-target_sources(platform_ns
-    PRIVATE
-        cmsis_drivers/Driver_Flash.c
-        cmsis_drivers/Driver_USART.c
-        device/source/device_definition.c
-        device/source/system_core_init.c
-        native_drivers/uart_cmsdk_drv.c
-)
+if(NS_BUILD)
+    target_sources(platform_ns
+        PRIVATE
+            cmsis_drivers/Driver_Flash.c
+            cmsis_drivers/Driver_USART.c
+            device/source/device_definition.c
+            device/source/system_core_init.c
+            native_drivers/uart_cmsdk_drv.c
+    )
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        ../common
-        ${PLATFORM_DIR}/..
-        cmsis_drivers
-        cmsis_drivers/config
-        device
-        device/config
-        device/include
-        device/source/armclang
-        native_drivers
-        partition
-)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            ../common
+            ${PLATFORM_DIR}/..
+            cmsis_drivers
+            cmsis_drivers/config
+            device
+            device/config
+            device/include
+            device/source/armclang
+            native_drivers
+            partition
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 
-if(BL2)
+if(BL_BUILD)
     target_sources(platform_bl2
         PRIVATE
             cmsis_drivers/Driver_Flash.c
