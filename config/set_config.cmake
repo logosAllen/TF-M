@@ -88,3 +88,13 @@ include(lib/ext/tf-m-tests/fetch_repo.cmake)
 # Set secure log configs
 # It also depends on regression test config.
 include(config/tfm_secure_log.cmake)
+
+# Control platform build
+# It is a temporary workaround until build modules are separated.
+set(SPE_BUILD ON)
+if(NS)
+    set(NS_BUILD ON)
+endif()
+if (BL2 OR (BL1 AND PLATFORM_DEFAULT_BL1))
+    set(BL_BUILD ON)
+endif()
