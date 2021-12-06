@@ -77,3 +77,13 @@ endif()
 # Set secure log configs
 # It also depends on regression test config.
 include(config/tfm_secure_log.cmake)
+
+# Control platform build
+# It is a temporary workaround until build modules are separated.
+set(SPE_BUILD ON)
+if (NS)
+    set(NS_BUILD ON)
+endif()
+if (BL2)
+    set(BL_BUILD ON)
+endif()
