@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 # Copyright (c) 2020 Nuvoton Technology Corp. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -18,19 +18,21 @@ target_include_directories(platform_region_defs
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
-target_sources(tfm_s
-    PRIVATE
-    $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/armclang/startup_cmsdk_m2351_s.s>
-    $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/gcc/startup_cmsdk_m2351_s.S>
-    $<$<C_COMPILER_ID:IAR>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/iar/startup_cmsdk_m2351_s.s>
-)
-target_add_scatter_file(tfm_s
-    $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/armclang/m2351_s.sct>
-    $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
-    $<$<C_COMPILER_ID:IAR>:${CMAKE_SOURCE_DIR}/platform/ext/common/iar/tfm_common_s.icf>
-)
+if(SPE_BUILD)
+    target_sources(tfm_s
+        PRIVATE
+        $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/armclang/startup_cmsdk_m2351_s.s>
+        $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/gcc/startup_cmsdk_m2351_s.S>
+        $<$<C_COMPILER_ID:IAR>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/iar/startup_cmsdk_m2351_s.s>
+    )
+    target_add_scatter_file(tfm_s
+        $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/armclang/m2351_s.sct>
+        $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
+        $<$<C_COMPILER_ID:IAR>:${CMAKE_SOURCE_DIR}/platform/ext/common/iar/tfm_common_s.icf>
+    )
+endif()
 
-if(NS)
+if(NS_BUILD)
     target_sources(tfm_ns
         PRIVATE
             $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/armclang/startup_cmsdk_m2351_ns.s>
@@ -48,7 +50,7 @@ if(NS)
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(bl2
         PRIVATE
             $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/armclang/startup_cmsdk_m2351_bl2.s>
@@ -65,80 +67,84 @@ endif()
 
 #========================= Platform Secure ====================================#
 
-target_include_directories(platform_s
-    PUBLIC
-        .
-        ../common/
-        ../common/cmsis_drivers/config
-        ../common/native_drivers
-        partition
-        device/include
-        device/config
-        bsp/Device/Nuvoton/M2351/Include
-        bsp/Library/StdDriver/inc
-        ../common/bsp/Include
-        ../common/bsp/StdDriver/inc
-        ${PLATFORM_DIR}/ext/cmsis
-        ${PLATFORM_DIR}/ext/driver
-)
+if(SPE_BUILD)
+    target_include_directories(platform_s
+        PUBLIC
+            .
+            ../common/
+            ../common/cmsis_drivers/config
+            ../common/native_drivers
+            partition
+            device/include
+            device/config
+            bsp/Device/Nuvoton/M2351/Include
+            bsp/Library/StdDriver/inc
+            ../common/bsp/Include
+            ../common/bsp/StdDriver/inc
+            ${PLATFORM_DIR}/ext/cmsis
+            ${PLATFORM_DIR}/ext/driver
+    )
 
-target_sources(platform_s
-    PRIVATE
-        device/source/system_core_init.c
-        device/source/device_definition.c
-        ../common/cmsis_drivers/Driver_Flash.c
-        ../common/cmsis_drivers/Driver_USART.c
-        ../common/native_drivers/uart_cmsdk_drv.c
-        ../common/native_drivers/mpu_armv8m_drv.c
-        ../common/native_drivers/timer_cmsdk_drv.c
-        bsp/Library/StdDriver/src/timer.c
-        bsp/Library/StdDriver/src/fmc.c
-        ../common/services/src/tfm_platform_system.c
-        ../common/spm_hal.c
-        ../common/tfm_hal_isolation.c
-        ../common/tfm_hal_platform.c
-        ../common/boot_hal.c
-        target_cfg.c
-        ${PLATFORM_DIR}/ext/common/uart_stdout.c
-        ${PLATFORM_DIR}/ext/common/tfm_platform.c
-        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
-        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
-)
+    target_sources(platform_s
+        PRIVATE
+            device/source/system_core_init.c
+            device/source/device_definition.c
+            ../common/cmsis_drivers/Driver_Flash.c
+            ../common/cmsis_drivers/Driver_USART.c
+            ../common/native_drivers/uart_cmsdk_drv.c
+            ../common/native_drivers/mpu_armv8m_drv.c
+            ../common/native_drivers/timer_cmsdk_drv.c
+            bsp/Library/StdDriver/src/timer.c
+            bsp/Library/StdDriver/src/fmc.c
+            ../common/services/src/tfm_platform_system.c
+            ../common/spm_hal.c
+            ../common/tfm_hal_isolation.c
+            ../common/tfm_hal_platform.c
+            ../common/boot_hal.c
+            target_cfg.c
+            ${PLATFORM_DIR}/ext/common/uart_stdout.c
+            ${PLATFORM_DIR}/ext/common/tfm_platform.c
+            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
+            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+    )
 
-target_compile_options(platform_s
-    PUBLIC
-        ${COMPILER_CMSE_FLAG}
-)
+    target_compile_options(platform_s
+        PUBLIC
+            ${COMPILER_CMSE_FLAG}
+    )
+endif()
 
 #========================= Platform Non-Secure ================================#
 
-target_sources(platform_ns
-    PRIVATE
-        ../common/native_drivers/uart_cmsdk_drv.c
-        ../common/cmsis_drivers/Driver_USART.c
-        device/source/device_definition.c
-        device/source/system_core_init.c
-)
+if(NS_BUILD)
+    target_sources(platform_ns
+        PRIVATE
+            ../common/native_drivers/uart_cmsdk_drv.c
+            ../common/cmsis_drivers/Driver_USART.c
+            device/source/device_definition.c
+            device/source/system_core_init.c
+    )
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        ../common/
-        ${PLATFORM_DIR}/..
-        device/config
-        device/include
-        ../common/native_drivers
-        bsp/Device/Nuvoton/M2351/Include
-        bsp/Library/StdDriver/inc
-        ../common/bsp/Include
-        ../common/bsp/StdDriver/inc
-        ../common/cmsis_drivers/config
-)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            ../common/
+            ${PLATFORM_DIR}/..
+            device/config
+            device/include
+            ../common/native_drivers
+            bsp/Device/Nuvoton/M2351/Include
+            bsp/Library/StdDriver/inc
+            ../common/bsp/Include
+            ../common/bsp/StdDriver/inc
+            ../common/cmsis_drivers/config
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 
-if(BL2)
+if(BL_BUILD)
     target_sources(platform_bl2
         PRIVATE
             ../common/boot_hal.c

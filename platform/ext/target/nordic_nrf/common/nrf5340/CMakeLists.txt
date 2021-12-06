@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 # Copyright (c) 2020, Nordic Semiconductor ASA.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -13,20 +13,22 @@ add_subdirectory(../core nrf_common)
 
 #========================= Platform common defs ===============================#
 
-# Specify the location of platform specific build dependencies.
-target_sources(tfm_s
-    PRIVATE
-    $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_nrf5340_s.S>
-)
+if(SPE_BUILD)
+    # Specify the location of platform specific build dependencies.
+    target_sources(tfm_s
+        PRIVATE
+        $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_nrf5340_s.S>
+    )
+endif()
 
-if(NS)
+if(NS_BUILD)
     target_sources(tfm_ns
         PRIVATE
             $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_nrf5340_ns.S>
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(bl2
         PRIVATE
             $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_nrf5340_bl2.S>
@@ -35,46 +37,50 @@ endif()
 
 #========================= Platform Secure ====================================#
 
-target_include_directories(platform_s
-    PUBLIC
-        .
-)
+if(SPE_BUILD)
+    target_include_directories(platform_s
+        PUBLIC
+            .
+    )
 
-target_sources(platform_s
-    PRIVATE
-        target_cfg.c
-        tfm_interrupts.c
-        ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf5340_application.c
-)
+    target_sources(platform_s
+        PRIVATE
+            target_cfg.c
+            tfm_interrupts.c
+            ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf5340_application.c
+    )
 
-target_compile_definitions(platform_s
-    PUBLIC
-        NRF5340_XXAA_APPLICATION
-        NRF_SKIP_FICR_NS_COPY_TO_RAM
-)
+    target_compile_definitions(platform_s
+        PUBLIC
+            NRF5340_XXAA_APPLICATION
+            NRF_SKIP_FICR_NS_COPY_TO_RAM
+    )
+endif()
 
 #========================= Platform Non-Secure ================================#
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-)
+if(NS_BUILD)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+    )
 
-target_sources(platform_ns
-    PRIVATE
-        ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf5340_application.c
-)
+    target_sources(platform_ns
+        PRIVATE
+            ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf5340_application.c
+    )
 
-target_compile_definitions(platform_ns
-    PUBLIC
-        NRF5340_XXAA_APPLICATION
-        NRF_TRUSTZONE_NONSECURE
-        DOMAIN_NS=1
-)
+    target_compile_definitions(platform_ns
+        PUBLIC
+            NRF5340_XXAA_APPLICATION
+            NRF_TRUSTZONE_NONSECURE
+            DOMAIN_NS=1
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 
-if(BL2)
+if(BL_BUILD)
     target_include_directories(platform_bl2
         PRIVATE
             .

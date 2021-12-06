@@ -11,6 +11,7 @@ cmake_policy(SET CMP0079 NEW)
 add_library(platform_s STATIC)
 add_library(platform_region_defs INTERFACE)
 add_library(platform_common_interface INTERFACE)
+set(SPE_BUILD ON)
 
 # under the multicore topology, NS is declared in the same place as the PSA
 # interface so that it picks up the compiler definitions for the NS CPU
@@ -18,7 +19,12 @@ if(NOT TFM_MULTI_CORE_TOPOLOGY)
     add_library(platform_ns STATIC EXCLUDE_FROM_ALL)
 endif()
 
+if (NS)
+    set(NS_BUILD ON)
+endif()
+
 if (BL2)
+    set(BL_BUILD ON)
     add_library(platform_bl2 STATIC)
 endif()
 

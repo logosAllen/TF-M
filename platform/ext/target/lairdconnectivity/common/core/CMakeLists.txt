@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 # Copyright (c) 2020, Nordic Semiconductor ASA.
 # Copyright (c) 2021, Laird Connectivity.
 #
@@ -20,11 +20,13 @@ include(${NRF_FOLDER_PATH}/hal_nordic.cmake)
 
 # Specify the location of platform specific build dependencies.
 
-target_add_scatter_file(tfm_s
-    $<$<C_COMPILER_ID:GNU>:${NRF_FOLDER_PATH}/gcc/nordic_nrf_s.ld>
-)
+if(SPE_BUILD)
+    target_add_scatter_file(tfm_s
+        $<$<C_COMPILER_ID:GNU>:${NRF_FOLDER_PATH}/gcc/nordic_nrf_s.ld>
+    )
+endif()
 
-if(NS)
+if(NS_BUILD)
     target_add_scatter_file(tfm_ns
         $<$<C_COMPILER_ID:GNU>:${NRF_FOLDER_PATH}/gcc/nordic_nrf_ns.ld>
     )
@@ -34,7 +36,7 @@ if(NS)
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_add_scatter_file(bl2
             $<$<C_COMPILER_ID:GNU>:${NRF_FOLDER_PATH}/gcc/nordic_nrf_bl2.ld>
     )
@@ -42,81 +44,85 @@ endif()
 
 #========================= Platform Secure ====================================#
 
-target_include_directories(platform_s
-    PUBLIC
-        .
-        ${NRF_FOLDER_PATH}/native_drivers
-        ${HAL_NORDIC_PATH}/nrfx
-        ${HAL_NORDIC_PATH}/nrfx/mdk
-        ${HAL_NORDIC_PATH}/nrfx/drivers/include
-        ${NRF_FOLDER_PATH}/common
-        ${PLATFORM_DIR}/..
-)
+if(SPE_BUILD)
+    target_include_directories(platform_s
+        PUBLIC
+            .
+            ${NRF_FOLDER_PATH}/native_drivers
+            ${HAL_NORDIC_PATH}/nrfx
+            ${HAL_NORDIC_PATH}/nrfx/mdk
+            ${HAL_NORDIC_PATH}/nrfx/drivers/include
+            ${NRF_FOLDER_PATH}/common
+            ${PLATFORM_DIR}/..
+    )
 
-target_sources(platform_s
-    PRIVATE
-        cmsis_drivers/Driver_Flash.c
-        cmsis_drivers/Driver_QSPI.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_nvmc.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twim.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twi_twim.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_qspi.c
-        ${NRF_FOLDER_PATH}/nrfx_glue.c
-        ${NRF_FOLDER_PATH}/native_drivers/mpu_armv8m_drv.c
-        ${NRF_FOLDER_PATH}/native_drivers/spu.c
-        ${NRF_FOLDER_PATH}/spm_hal.c
-        ${NRF_FOLDER_PATH}/tfm_hal_isolation.c
-        ${NRF_FOLDER_PATH}/tfm_hal_platform_common.c
-        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
-    PUBLIC
-        plat_test.c
-)
-
-if(SECURE_UART1)
     target_sources(platform_s
         PRIVATE
-            ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_USART.c
-            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
+            cmsis_drivers/Driver_Flash.c
+            cmsis_drivers/Driver_QSPI.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_nvmc.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twim.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twi_twim.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_qspi.c
+            ${NRF_FOLDER_PATH}/nrfx_glue.c
+            ${NRF_FOLDER_PATH}/native_drivers/mpu_armv8m_drv.c
+            ${NRF_FOLDER_PATH}/native_drivers/spu.c
+            ${NRF_FOLDER_PATH}/spm_hal.c
+            ${NRF_FOLDER_PATH}/tfm_hal_isolation.c
+            ${NRF_FOLDER_PATH}/tfm_hal_platform_common.c
+            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
+        PUBLIC
+            plat_test.c
+    )
+
+    if(SECURE_UART1)
+        target_sources(platform_s
+            PRIVATE
+                ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_USART.c
+                ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
+        )
+    endif()
+
+    target_compile_options(platform_s
+        PUBLIC
+            ${COMPILER_CMSE_FLAG}
+    )
+
+    target_compile_definitions(platform_s
+        PUBLIC
+            $<$<BOOL:${TEST_PSA_API}>:PSA_API_TEST_ENABLED>
     )
 endif()
 
-target_compile_options(platform_s
-    PUBLIC
-        ${COMPILER_CMSE_FLAG}
-)
-
-target_compile_definitions(platform_s
-    PUBLIC
-        $<$<BOOL:${TEST_PSA_API}>:PSA_API_TEST_ENABLED>
-)
-
 #========================= Platform Non-Secure ================================#
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        ${HAL_NORDIC_PATH}/nrfx
-        ${HAL_NORDIC_PATH}/nrfx/mdk
-        ${HAL_NORDIC_PATH}/nrfx/drivers/include
-        ${NRF_FOLDER_PATH}/common
-        ${PLATFORM_DIR}/..
-    PRIVATE
-        ${PLATFORM_DIR}/../interface/include
-)
+if(NS_BUILD)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            ${HAL_NORDIC_PATH}/nrfx
+            ${HAL_NORDIC_PATH}/nrfx/mdk
+            ${HAL_NORDIC_PATH}/nrfx/drivers/include
+            ${NRF_FOLDER_PATH}/common
+            ${PLATFORM_DIR}/..
+        PRIVATE
+            ${PLATFORM_DIR}/../interface/include
+    )
 
-target_sources(platform_ns
-    PRIVATE
-        ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_USART.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twim.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twi_twim.c
-        ${NRF_FOLDER_PATH}/nrfx_glue.c
-        plat_test.c
-)
+    target_sources(platform_ns
+        PRIVATE
+            ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_USART.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twim.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twi_twim.c
+            ${NRF_FOLDER_PATH}/nrfx_glue.c
+            plat_test.c
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 
-if(BL2)
+if(BL_BUILD)
     target_include_directories(platform_bl2
         PUBLIC
             .
