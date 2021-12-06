@@ -52,6 +52,166 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bd60a8_e555049a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "Block it for a while. Need some reviewers to check details",
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ae1831_e1908385",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "Hmmm, not sure if any special purpose to extend the original logic.\nDoes this logic block below equal to the implementation here?\n \n   if ((in_len \u003e\u003d in_min) \u0026\u0026 (in_len \u003c\u003d in_max) \u0026\u0026\n        (out_len \u003e\u003d out_min) \u0026\u0026 (out_len \u003c\u003d out_max)) {\n        return true;\n    }\n\n    return false;",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32dfa9b2_5b80cbf3",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "It is not a good practice to put logic before declarations of in_vec and out_vec.\nWhat does cppcheck report after all?",
+      "range": {
+        "startLine": 936,
+        "startChar": 0,
+        "endLine": 946,
+        "endChar": 5
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5f3fce_94004e73",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67163a01_f7c6a565",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "I\u0027m wondering which error cppcheck reports about the original one.\nThe current looks a bit complex.\nBesides, why not just\n\n    const uint32_t lower_bound_check \u003d PLAT_NV_COUNTER_MAX \u003c NV_COUNTER_MAP_SIZE ?\n                                       PLAT_NV_COUNTER_MAX  : NV_COUNTER_MAP_SIZE;",
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f74352d_fe004af4",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "better to put a blank line before line 64",
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f816457f_fe4e3f6f",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "I\u0027d suggest to take advantage of num because line 226 explicitly requires msg-\u003ein_size[0] to be a fixed value.\n\n    if (num !\u003d msg-\u003ein_size[0]) {\n        return TFM_PLATFORM_ERR_SYSTEM_ERROR;\n    }",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f10cc4_6ba7df63",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "cppcheck doesn\u0027t complain about this but requires to change signals above?",
+      "range": {
+        "startLine": 424,
+        "startChar": 11,
+        "endLine": 424,
+        "endChar": 18
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfd38b00_36c2a69d",
@@ -70,6 +230,52 @@
         "startChar": 8,
         "endLine": 58,
         "endChar": 18
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebdb74f6_2f8c8534",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "index is defined as uint32_t in caller function.\nIs this signed int type cast intended?",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce25742_a168251f",
+        "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:22:07Z",
+      "side": 1,
+      "message": "Are those UL added to align with the changes in line 17 or line 18, or cppcheck requires to add UL as well?\nI\u0027m just interested about the cppcheck rule. Not intended to question this change 😊\n\nIf I understand it correctly, UL is required to avoid misleading compiler when the left shift may change type and cause overflow. Those left shift still keep the variable in 8-bit type. Probably U is enough. (Probably even U is not required as the MLB is not changed.).",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 58
       },
       "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
