@@ -59,3 +59,13 @@ target_include_directories(tfm_config
     INTERFACE
         ${CMAKE_CURRENT_LIST_DIR}
 )
+
+# Control platform build
+# It is a temporary workaround until build modules are separated.
+set(S_BUILD ON)
+if(NS)
+    set(NS_BUILD ON)
+endif()
+if (BL2 OR (BL1 AND PLATFORM_DEFAULT_BL1))
+    set(BL_BUILD ON)
+endif()

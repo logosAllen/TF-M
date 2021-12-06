@@ -29,22 +29,30 @@ target_sources(flash_drivers
         device/source/flash_device_definition.c
 )
 
-target_link_libraries(flash_drivers
-    PRIVATE
-        cmsis_includes_s
-)
+if(BL_BUILD OR S_BUILD)
+    target_link_libraries(flash_drivers
+        PRIVATE
+            cmsis_includes_s
+    )
+endif()
 
-target_link_libraries(platform_bl2
-    PRIVATE
-        flash_drivers
-)
+if(BL_BUILD)
+    target_link_libraries(platform_bl2
+        PRIVATE
+            flash_drivers
+    )
+endif()
 
-target_link_libraries(platform_s
-    PRIVATE
-        flash_drivers
-)
+if(S_BUILD)
+    target_link_libraries(platform_s
+        PRIVATE
+            flash_drivers
+    )
+endif()
 
-target_link_libraries(platform_ns
-    PRIVATE
-        flash_drivers
-)
+if(NS_BUILD)
+    target_link_libraries(platform_ns
+        PRIVATE
+            flash_drivers
+    )
+endif()
