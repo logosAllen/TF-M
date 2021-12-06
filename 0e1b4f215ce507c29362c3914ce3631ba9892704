@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5850b197_c4e9b21c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "Rebased, fixed some comments, commented on some others. Still a few points are open, please do suggest what you think it\u0027s best for them, don\u0027t really have a strong opinion. Maybe just on the ones related to the psa_invec/psa_outvec in aead_encrypt/aead_decrypt, we could agree on having the declaration first of psa_invec/psa_outvec - nonce checking - initialisation of the fields of psa_invec/psa_outvec",
+      "revId": "0e1b4f215ce507c29362c3914ce3631ba9892704",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -92,6 +92,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5536c2b_2efe3fce",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "Correct, the very complex version of that function is a remnant of a previous iteration of this fix that wasn\u0027t using a static inline function to fix the warning. I will use this smaller version which is obviously better.",
+      "parentUuid": "c3ae1831_e1908385",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32dfa9b2_5b80cbf3",
@@ -105,6 +129,30 @@
       "writtenOn": "2021-12-06T05:22:07Z",
       "side": 1,
       "message": "It is not a good practice to put logic before declarations of in_vec and out_vec.\nWhat does cppcheck report after all?",
+      "range": {
+        "startLine": 936,
+        "startChar": 0,
+        "endLine": 946,
+        "endChar": 5
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c483ef3_ceed9b4d",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "It complains that iov.aead_in parameter might be set to a value never used. I guess another approach to fix this would be to have declarations of psa_invec in_vec and psa_outout out_vec at the beginning and the initialisation of those to happen *after* the checks on nonce_length and copies of aead_in.nonce/nonce_length. This will make sure that cppcheck thinks that iov.aead_in is effectively used because the pointers will be assigned to the in_vec correctly after the values have been initialiased.",
+      "parentUuid": "32dfa9b2_5b80cbf3",
       "range": {
         "startLine": 936,
         "startChar": 0,
@@ -132,6 +180,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "862abb7c_5989af38",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb5f3fce_94004e73",
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67163a01_f7c6a565",
@@ -151,6 +217,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b1c349c_87d502c5",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "The original one complains for one of the checks on :\n\nnv_counter_no \u003e\u003d NV_COUNTER_MAP_SIZE ||\n        (int32_t)nv_counter_no \u003c 0 || nv_counter_no \u003e\u003d PLAT_NV_COUNTER_MAX\n\nto be redundant, which is indeed the case, as nv_counter_no can be \u003e\u003d NV_COUNTER_MAP_SIZE or PLAT_NV_COUNTER_MAX, so we basically need to make sure that a single lower bound is brought in the check. The style of the lower bound is due to the fact that this:\n\n    const uint32_t lower_bound_check \u003d PLAT_NV_COUNTER_MAX \u003c NV_COUNTER_MAP_SIZE ?\n                                       PLAT_NV_COUNTER_MAX  : NV_COUNTER_MAP_SIZE;\n\nis complained by Checkpatch on the other side, because we are comparing two compile time constant (one enum and one define), and checkpatch fails on that. \n\nThis present solution seemed to be the one the looked less ugly and was silencing both checkpatch and cppcheck",
+      "parentUuid": "67163a01_f7c6a565",
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f74352d_fe004af4",
         "filename": "secure_fw/partitions/platform/platform_sp.c",
         "patchSetId": 8
@@ -162,6 +246,24 @@
       "writtenOn": "2021-12-06T05:22:07Z",
       "side": 1,
       "message": "better to put a blank line before line 64",
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99809096_7fd45318",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f74352d_fe004af4",
       "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -189,6 +291,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406d4da5_400db3e9",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f816457f_fe4e3f6f",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f10cc4_6ba7df63",
@@ -202,6 +328,30 @@
       "writtenOn": "2021-12-06T05:22:07Z",
       "side": 1,
       "message": "cppcheck doesn\u0027t complain about this but requires to change signals above?",
+      "range": {
+        "startLine": 424,
+        "startChar": 11,
+        "endLine": 424,
+        "endChar": 18
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b5ff93_4b82d5fe",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "If I understand correctly, cppcheck complains only when the value is not used as part of the current scope. In the case above it complains because the value of signals is not used in the base scope, and it\u0027s overwritten in the scope of the while (1) { ... } loop. While in this case, it\u0027s just initialised and then overwritten just later in the same scope. But this is just my interpretation.",
+      "parentUuid": "e5f10cc4_6ba7df63",
       "range": {
         "startLine": 424,
         "startChar": 11,
@@ -284,6 +434,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df788771_9d163a6b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "The signed cast is intended in the sense that if we don\u0027t have it, cppcheck will raise an error saying it\u0027s not necessary to check for an unsigned type to be greater than 0 as Kevin points out.\n\nI think this is a recurring problem with macros like this. We could indeed remove the first check as the macro is called from a single point with an unsigned type, but then we put a constraint on the macro (i.e. use it only with an unsigned type) which can\u0027t be enforced/checked at compile time. This means that I could pass a crafted negative value to this macro that would pass the check.\n\nMaybe a better approach would be to have some static inline function to be wrapped through the macro?",
+      "parentUuid": "9439883f_07a902eb",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f1010e_59bb27c0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd38b00_36c2a69d",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 18
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce25742_a168251f",
         "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
         "patchSetId": 8
@@ -295,6 +493,30 @@
       "writtenOn": "2021-12-06T05:22:07Z",
       "side": 1,
       "message": "Are those UL added to align with the changes in line 17 or line 18, or cppcheck requires to add UL as well?\nI\u0027m just interested about the cppcheck rule. Not intended to question this change 😊\n\nIf I understand it correctly, UL is required to avoid misleading compiler when the left shift may change type and cause overflow. Those left shift still keep the variable in 8-bit type. Probably U is enough. (Probably even U is not required as the MLB is not changed.).",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 58
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539c7858_0f194bac",
+        "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T10:59:56Z",
+      "side": 1,
+      "message": "Correct, the UL is needed only on this:\n\n#define EXC_RETURN_INDICATOR                    (0xFFUL \u003c\u003c 24)\n\nas the define without U is assumed to be signed and would cause overflow of the type when shifting by 24 bits.\n\nI then decided to add everywhere there to be consistent. It proobably is enough to just have U, but got the feeling that having UL helps reminding the reader about the type of it (long) without confusion or need to double check",
+      "parentUuid": "dce25742_a168251f",
       "range": {
         "startLine": 19,
         "startChar": 0,
