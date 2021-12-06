@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c1560ce_c03ab384",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_asn1_util.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:18:36Z",
+      "side": 1,
+      "message": "Ack. But I prefer to leave it as it in this patch due to the fact that this is not being flagged by cppcheck",
+      "parentUuid": "d0c24d7c_d81e3d71",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d0bbf91_28c4f6df",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
         "patchSetId": 8
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54fc5f0c_08d2566e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:18:36Z",
+      "side": 1,
+      "message": "This is semantically an output but in practice this function does not do anything with it other than checking that is not NULL, hence cppcheck flags that it could be declared as a pointer to const. I tend to agree with the suggestion as declaring as a const it immediately clarifies that this function does not do anything with the output indeed (which might be a bit confusing at the beginning as this is an init function).",
+      "parentUuid": "9d0bbf91_28c4f6df",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "756bdf44_160b16c7",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
         "patchSetId": 8
@@ -65,6 +101,24 @@
       "writtenOn": "2021-12-06T08:27:52Z",
       "side": 1,
       "message": "There\u0027s probably no harm in a check",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94852298_2e37bdfa",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-06T14:18:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "756bdf44_160b16c7",
       "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
