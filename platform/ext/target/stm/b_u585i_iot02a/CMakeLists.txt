@@ -15,19 +15,21 @@ include(${STM_COMMON_DIR}/stm32u5xx/CMakeLists.txt)
 #========================= Platform defs ===============================#
 
 # Specify the location of platform specific build dependencies.
-target_sources(tfm_s
-    PRIVATE
-        ${STM_COMMON_DIR}/stm32u5xx/Device/Source/startup_stm32u5xx_s.c
-)
+if(SPE_BUILD)
+    target_sources(tfm_s
+        PRIVATE
+            ${STM_COMMON_DIR}/stm32u5xx/Device/Source/startup_stm32u5xx_s.c
+    )
+endif()
 
-if(NS)
+if(NS_BUILD)
     target_sources(tfm_ns
         PRIVATE
             ${STM_COMMON_DIR}/stm32u5xx/Device/Source/startup_stm32u5xx_ns.c
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(bl2
         PRIVATE
             ${STM_COMMON_DIR}/stm32u5xx/Device/Source/startup_stm32u5xx_bl2.c
