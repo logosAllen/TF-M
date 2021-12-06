@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81bd90b0_7f50516a",
+        "filename": "platform/ext/target/arm/mps3/an552/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:30:32Z",
+      "side": 1,
+      "message": "Can I suggest to wrap this in the next line (line 9) and wrap it with ``?\n\n    ``-DTFM_PLATFORM\u003darm/mps3/an552``",
+      "range": {
+        "startLine": 8,
+        "startChar": 53,
+        "endLine": 8,
+        "endChar": 86
+      },
+      "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e650e3c_f6e70596",
+        "filename": "platform/ext/target/arm/mps3/an552/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-06T05:30:32Z",
+      "side": 1,
+      "message": "Can this long term be replaced by \"AN522\"?",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 93
+      },
+      "revId": "25b76a7a7a195b68680e5b6f15c3ffa7633ec13e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
