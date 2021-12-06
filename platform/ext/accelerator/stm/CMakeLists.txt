@@ -19,7 +19,7 @@ target_compile_definitions(platform_bl2
 )
 
 ################################ BL2 ###########################################
-if(BL2)
+if(BL_BUILD)
 
     set(STM_LIB_TARGET bl2_crypto_hw)
 
