@@ -12,13 +12,13 @@ cmake_policy(SET CMP0079 NEW)
 
 set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
 
-if(NS)
-    add_subdirectory(build/ns)
-endif()
-
 add_library(platform_s STATIC)
 add_library(platform_region_defs INTERFACE)
 add_library(platform_common_interface INTERFACE)
+
+if(NS)
+    add_subdirectory(build/ns)
+endif()
 
 if (BL2)
     add_library(platform_bl2 STATIC)
@@ -35,7 +35,6 @@ endif()
 
 add_subdirectory(${PLATFORM_DIR}/ext/target/${TFM_PLATFORM} ${CMAKE_CURRENT_BINARY_DIR}/target)
 
-# Control platform build
 if(BL2 OR BL1)
     include(build/platform_bl.cmake)
 endif()
