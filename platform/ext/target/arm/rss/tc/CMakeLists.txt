@@ -17,10 +17,12 @@ target_include_directories(platform_region_defs
         .
 )
 
-#========================= Platform BL2 =======================================#
+if(BL_BUILD)
+    #========================= Platform BL2 =======================================#
 
-target_sources(platform_bl2
-    PRIVATE
-        bl2/boot_hal_bl2.c
-        bl2/flash_map_bl2.c
-)
+    target_sources(platform_bl2
+        PRIVATE
+            bl2/boot_hal_bl2.c
+            bl2/flash_map_bl2.c
+    )
+endif()
