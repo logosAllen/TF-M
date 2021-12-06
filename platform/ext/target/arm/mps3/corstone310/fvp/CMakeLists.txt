@@ -51,21 +51,13 @@ target_compile_options(platform_fvp
         ${COMPILER_CMSE_FLAG}
 )
 
-target_link_libraries(platform_fvp
-    PRIVATE
-        cmsis_includes_s
-        device_definition_s
-)
-
-target_link_libraries(platform_bl2
-    PUBLIC
-        platform_fvp
-)
-
-target_link_libraries(platform_s
-    PUBLIC
-        platform_fvp
-)
+if(S_BUILD OR BL_BUILD)
+    target_link_libraries(platform_fvp
+        PRIVATE
+            cmsis_includes_s
+            device_definition_s
+    )
+endif()
 
 target_include_directories(device_definition
     INTERFACE
@@ -89,37 +81,63 @@ target_sources(flash_drivers
         ${PLATFORM_DIR}/ext/target/arm/drivers/flash/emulated/emulated_flash_drv.c
 )
 
-target_link_libraries(flash_drivers
-    PRIVATE
-        cmsis_includes_s
-)
+if(S_BUILD)
+    target_link_libraries(platform_s
+        PUBLIC
+            platform_fvp
+    )
 
-target_link_libraries(platform_bl2
-    PRIVATE
-        flash_drivers
-)
+    target_sources(platform_s
+        PRIVATE
+            $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:${CMAKE_CURRENT_SOURCE_DIR}/platform_svc_handler.c>
+    )
 
-target_link_libraries(platform_s
-    PRIVATE
-        flash_drivers
-)
+    target_compile_definitions(platform_s
+        PRIVATE
+            $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:PLATFORM_SVC_HANDLERS>
+    )
 
-target_link_libraries(platform_ns
-    PRIVATE
-        flash_drivers
-)
+    target_link_libraries(flash_drivers
+        PRIVATE
+            cmsis_includes_s
+    )
 
-target_sources(platform_s
-    PRIVATE
-        $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:${CMAKE_CURRENT_SOURCE_DIR}/platform_svc_handler.c>
-)
+    target_link_libraries(platform_s
+        PRIVATE
+            flash_drivers
+    )
 
-target_compile_definitions(platform_s
-    PRIVATE
-        $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:PLATFORM_SVC_HANDLERS>
-)
+    target_sources(tfm_spm
+        PRIVATE
+            $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c>
+    )
+endif()
 
-target_sources(tfm_spm
-    PRIVATE
-        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c>
-)
+if(BL_BUILD)
+    target_link_libraries(platform_bl2
+        PUBLIC
+            platform_fvp
+    )
+
+    target_link_libraries(flash_drivers
+        PRIVATE
+            cmsis_includes_s
+    )
+
+    target_link_libraries(platform_bl2
+        PRIVATE
+            flash_drivers
+    )
+endif()
+
+if(NS_BUILD)
+    target_link_libraries(flash_drivers
+        PRIVATE
+            cmsis_includes_ns
+    )
+
+    target_link_libraries(platform_ns
+        PRIVATE
+            flash_drivers
+    )
+endif()
