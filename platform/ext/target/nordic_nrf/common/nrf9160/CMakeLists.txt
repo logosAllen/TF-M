@@ -13,20 +13,22 @@ add_subdirectory(../core nrf_common)
 
 #========================= Platform common defs ===============================#
 
-# Specify the location of platform specific build dependencies.
-target_sources(tfm_s
-    PRIVATE
-    $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_nrf9160_s.S>
-)
+if(SPE_BUILD)
+    # Specify the location of platform specific build dependencies.
+    target_sources(tfm_s
+        PRIVATE
+        $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_nrf9160_s.S>
+    )
+endif()
 
-if(NS)
+if(NS_BUILD)
     target_sources(tfm_ns
         PRIVATE
             $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_nrf9160_ns.S>
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(bl2
         PRIVATE
             $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/gcc/startup_nrf9160_bl2.S>
@@ -35,44 +37,56 @@ endif()
 
 #========================= Platform Secure ====================================#
 
-target_include_directories(platform_s
-    PUBLIC
-        .
-)
+if(SPE_BUILD)
+    target_include_directories(platform_s
+        PUBLIC
+            .
+    )
 
-target_sources(platform_s
-    PRIVATE
-        ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf9160.c
-)
+    target_sources(platform_s
+        PRIVATE
+            ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf9160.c
+    )
 
-target_compile_definitions(platform_s
-    PUBLIC
-        NRF9160_XXAA
-        NRF_SKIP_FICR_NS_COPY_TO_RAM
-)
+    target_compile_definitions(platform_s
+        PUBLIC
+            NRF9160_XXAA
+            NRF_SKIP_FICR_NS_COPY_TO_RAM
+    )
+
+    #========================= tfm_spm ========================================#
+
+    target_sources(tfm_spm
+        PRIVATE
+            target_cfg.c
+            $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c>
+    )
+endif()
 
 #========================= Platform Non-Secure ================================#
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-)
+if(NS_BUILD)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+    )
 
-target_sources(platform_ns
-    PRIVATE
-        ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf9160.c
-)
+    target_sources(platform_ns
+        PRIVATE
+            ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf9160.c
+    )
 
-target_compile_definitions(platform_ns
-    PUBLIC
-        NRF9160_XXAA
-        NRF_TRUSTZONE_NONSECURE
-        DOMAIN_NS=1
-)
+    target_compile_definitions(platform_ns
+        PUBLIC
+            NRF9160_XXAA
+            NRF_TRUSTZONE_NONSECURE
+            DOMAIN_NS=1
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 
-if(BL2)
+if(BL_BUILD)
     target_include_directories(platform_bl2
         PRIVATE
             .
@@ -95,12 +109,4 @@ endif()
 target_compile_definitions(platform_region_defs
     INTERFACE
         $<$<BOOL:${NRF_NS_STORAGE}>:NRF_NS_STORAGE>
-)
-
-#========================= tfm_spm ============================================#
-
-target_sources(tfm_spm
-    PRIVATE
-        target_cfg.c
-        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c>
 )

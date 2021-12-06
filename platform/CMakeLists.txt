@@ -11,6 +11,7 @@ cmake_policy(SET CMP0076 NEW)
 cmake_policy(SET CMP0079 NEW)
 
 if(NS)
+    set(NS_BUILD ON)
     add_subdirectory(build/ns)
 endif()
 
@@ -36,9 +37,12 @@ set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
 add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/ext/target/${TFM_PLATFORM} ${CMAKE_CURRENT_BINARY_DIR}/target)
 
 # Control platform build
+# It is a temporary workaround until build modules are separated.
 if(BL2 OR BL1)
+    set(BL_BUILD ON)
     include(build/platform_bl.cmake)
 endif()
+set(SPE_BUILD ON)
 include(build/platform_s.cmake)
 
 #========================= Platform Common interface ==========================#
