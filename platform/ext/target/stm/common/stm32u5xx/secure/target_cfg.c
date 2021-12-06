@@ -40,16 +40,15 @@ extern volatile uint32_t uFlowStage;
 volatile uint32_t uFlowStage;
 /* The section names come from the scatter file */
 REGION_DECLARE(Load$$LR$$, LR_NS_PARTITION, $$Base);
-REGION_DECLARE(Load$$LR$$, LR_VENEER, $$Base);
-REGION_DECLARE(Load$$LR$$, LR_VENEER, $$Limit);
+REGION_DECLARE(Image$$, ER_VENEER, $$Base);REGION_DECLARE(Image$$, ER_VENEER, $$Limit);
 REGION_DECLARE(Load$$LR$$, LR_SECONDARY_PARTITION, $$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_APP_RW_STACK_END, $$Base);
 
 #define NON_SECURE_BASE (uint32_t) &REGION_NAME(Load$$LR$$, LR_NS_PARTITION, $$Base)
 #define NON_SECURE_LIMIT (uint32_t)(FLASH_BASE_NS + FLASH_AREA_3_OFFSET + FLASH_AREA_3_SIZE - 1)
-#define VENEER_BASE (uint32_t) &REGION_NAME(Load$$LR$$, LR_VENEER, $$Base)
-#define VENEER_LIMIT (uint32_t) &REGION_NAME(Load$$LR$$, LR_VENEER, $$Limit)
+#define VENEER_BASE (uint32_t) &REGION_NAME(Image$$, LR_VENEER, $$Base)
+#define VENEER_LIMIT (uint32_t) &REGION_NAME(Image$$, VENEER_ALIGN, $$Limit)
 
 const struct memory_region_limits memory_regions =
 {
