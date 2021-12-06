@@ -17,19 +17,21 @@ set(NRF_FOLDER_PATH ${NRF_PLATFORM_PATH}/common/nrf5340)
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
+if(S_BUILD)
 target_sources(tfm_s
     PRIVATE
     $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/${NRF_FOLDER_PATH}/gcc/startup_nrf5340.c>
 )
+endif()
 
-if(NS)
+if(NS_BUILD)
     target_sources(tfm_ns
         PRIVATE
             $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/${NRF_FOLDER_PATH}/gcc/startup_nrf5340.c>
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(bl2
         PRIVATE
             $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/${NRF_FOLDER_PATH}/gcc/startup_nrf5340.c>
@@ -38,46 +40,58 @@ endif()
 
 #========================= Platform Secure ====================================#
 
-target_include_directories(platform_s
-    PUBLIC
-        .
-        ${NRF_PLATFORM_PATH}/common/core
-)
+if(S_BUILD)
+    target_include_directories(platform_s
+        PUBLIC
+            .
+            ${NRF_PLATFORM_PATH}/common/core
+    )
 
-target_sources(platform_s
-    PRIVATE
-        ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf5340_application.c
-)
+    target_sources(platform_s
+        PRIVATE
+            ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf5340_application.c
+    )
 
-target_compile_definitions(platform_s
-    PUBLIC
-        NRF5340_XXAA_APPLICATION
-        NRF_SKIP_FICR_NS_COPY_TO_RAM
-        $<$<BOOL:${SECURE_QSPI}>:SECURE_QSPI>
-)
+    target_compile_definitions(platform_s
+        PUBLIC
+            NRF5340_XXAA_APPLICATION
+            NRF_SKIP_FICR_NS_COPY_TO_RAM
+            $<$<BOOL:${SECURE_QSPI}>:SECURE_QSPI>
+    )
+
+    #========================= tfm_spm ========================================#
+
+    target_sources(tfm_spm
+        PRIVATE
+            target_cfg.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/${NRF_FOLDER_PATH}/tfm_interrupts.c
+    )
+endif()
 
 #========================= Platform Non-Secure ================================#
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-)
+if(NS_BUILD)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+    )
 
-target_sources(platform_ns
-    PRIVATE
-        ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf5340_application.c
-)
+    target_sources(platform_ns
+        PRIVATE
+            ${HAL_NORDIC_PATH}/nrfx/mdk/system_nrf5340_application.c
+    )
 
-target_compile_definitions(platform_ns
-    PUBLIC
-        NRF5340_XXAA_APPLICATION
-        NRF_TRUSTZONE_NONSECURE
-        DOMAIN_NS=1
-)
+    target_compile_definitions(platform_ns
+        PUBLIC
+            NRF5340_XXAA_APPLICATION
+            NRF_TRUSTZONE_NONSECURE
+            DOMAIN_NS=1
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 
-if(BL2)
+if(BL_BUILD)
     target_include_directories(platform_bl2
         PRIVATE
             .
@@ -100,12 +114,4 @@ endif()
 target_compile_definitions(platform_region_defs
     INTERFACE
         $<$<BOOL:${NRF_NS_STORAGE}>:NRF_NS_STORAGE>
-)
-
-#========================= tfm_spm ============================================#
-
-target_sources(tfm_spm
-    PRIVATE
-        target_cfg.c
-        ${CMAKE_CURRENT_SOURCE_DIR}/${NRF_FOLDER_PATH}/tfm_interrupts.c
 )
