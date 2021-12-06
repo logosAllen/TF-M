@@ -37,8 +37,29 @@ LR_CODE S_CODE_START {
     /**** This initial section contains mainly the SPM code and RO-data */
     ER_TFM_CODE +0 ALIGN 32 {
         *.o (RESET +First)
+    }
+#ifndef TFM_MULTI_CORE_TOPOLOGY
+    /*
+     * Place the CMSE Veneers (containing the SG instruction) in a separate
+     * 32 bytes aligned region so that the SAU can be programmed to
+     * just set this region as Non-Secure Callable.
+     */
+    CMSE_VENEER CMSE_VENEER_REGION_START ALIGN 32 {
+        *(Veneer$$CMSE)
+    }
+    /*
+     * The Limit of the LR_VENEER region should be 32 bytes aligned  so that the
+     * SAU can set this region as Non-Secure Callable.
+     */
+    CMSE_VENEER_ALIGN +0 ALIGN 32 EMPTY 0x0 {
+    }
+    Load$$LR$$LR_VENEER$$Base = ImageBase(CMSE_VENEER);
+    Load$$LR$$LR_VENEER$$Limit = ImageBase(CMSE_VENEER_ALIGN);
+#endif
+
+    ER_TFM_CODE {
+        *libplatform_s* (.text*, .rodata*)
         *libtfm_spm* (+RO)
-        *libplatform_s* (+RO)
     }
 
     /**** Section for holding partition RO load data */
