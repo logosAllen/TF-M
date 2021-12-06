@@ -20,11 +20,19 @@ include(${NRF_FOLDER_PATH}/hal_nordic.cmake)
 
 # Specify the location of platform specific build dependencies.
 
+<<<<<<< HEAD
 target_add_scatter_file(tfm_s
     $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/common/gcc/tfm_common_s.ld>
 )
+=======
+if(S_BUILD)
+    target_add_scatter_file(tfm_s
+        $<$<C_COMPILER_ID:GNU>:${NRF_FOLDER_PATH}/gcc/nordic_nrf_s.ld>
+    )
+endif()
+>>>>>>> 053217877... Platform: Add build flags for modules in each platform
 
-if(NS)
+if(NS_BUILD)
     target_add_scatter_file(tfm_ns
         $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/common/gcc/tfm_common_ns.ld>
     )
@@ -34,7 +42,7 @@ if(NS)
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_add_scatter_file(bl2
         $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/common/gcc/tfm_common_bl2.ld>
     )
@@ -42,91 +50,115 @@ endif()
 
 #========================= Platform Secure ====================================#
 
-target_include_directories(platform_s
-    PUBLIC
-        .
-        ${NRF_FOLDER_PATH}/native_drivers
-        ${HAL_NORDIC_PATH}/nrfx
-        ${HAL_NORDIC_PATH}/nrfx/mdk
-        ${HAL_NORDIC_PATH}/nrfx/drivers/include
-        ${NRF_FOLDER_PATH}/common
-        ${NRF_FOLDER_PATH}/services/include
-        ${PLATFORM_DIR}/..
-)
+if(S_BUILD)
+    target_include_directories(platform_s
+        PUBLIC
+            .
+            ${NRF_FOLDER_PATH}/native_drivers
+            ${HAL_NORDIC_PATH}/nrfx
+            ${HAL_NORDIC_PATH}/nrfx/mdk
+            ${HAL_NORDIC_PATH}/nrfx/drivers/include
+            ${NRF_FOLDER_PATH}/common
+            ${NRF_FOLDER_PATH}/services/include
+            ${PLATFORM_DIR}/..
+    )
 
-target_sources(platform_s
-    PRIVATE
-        ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_Flash.c
-        cmsis_drivers/Driver_QSPI.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_nvmc.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twim.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twi_twim.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_qspi.c
-        ${NRF_FOLDER_PATH}/nrfx_glue.c
-        ${NRF_FOLDER_PATH}/native_drivers/mpu_armv8m_drv.c
-        ${NRF_FOLDER_PATH}/native_drivers/spu.c
-        $<$<OR:$<BOOL:${TFM_S_REG_TEST}>,$<BOOL:${TFM_NS_REG_TEST}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
-)
-
-if(TFM_PARTITION_PLATFORM)
     target_sources(platform_s
         PRIVATE
-            ${NRF_FOLDER_PATH}/services/src/tfm_platform_hal_ioctl.c
-            ${NRF_FOLDER_PATH}/services/src/tfm_ioctl_core_s_api.c
+            ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_Flash.c
+            cmsis_drivers/Driver_QSPI.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_nvmc.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twim.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twi_twim.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_qspi.c
+            ${NRF_FOLDER_PATH}/nrfx_glue.c
+            ${NRF_FOLDER_PATH}/native_drivers/mpu_armv8m_drv.c
+            ${NRF_FOLDER_PATH}/native_drivers/spu.c
+            $<$<OR:$<BOOL:${TFM_S_REG_TEST}>,$<BOOL:${TFM_NS_REG_TEST}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
     )
 
-    target_sources(platform_ns
+    if(TFM_PARTITION_PLATFORM)
+        target_sources(platform_s
+            PRIVATE
+                ${NRF_FOLDER_PATH}/services/src/tfm_platform_hal_ioctl.c
+                ${NRF_FOLDER_PATH}/services/src/tfm_ioctl_core_s_api.c
+        )
+    endif()
+
+    if(SECURE_UART1)
+        target_sources(platform_s
+            PRIVATE
+                ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_USART.c
+                ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
+        )
+    endif()
+
+    target_compile_options(platform_s
+        PUBLIC
+            ${COMPILER_CMSE_FLAG}
+    )
+
+    target_compile_definitions(platform_s
+        PUBLIC
+            $<$<BOOL:${TEST_PSA_API}>:PSA_API_TEST_ENABLED>
+    )
+
+    if (TFM_PARTITION_PLATFORM)
+        install(FILES       ${NRF_FOLDER_PATH}/services/include/tfm_ioctl_core_api.h
+                DESTINATION ${TFM_INSTALL_PATH}/interface/include)
+    
+        install(FILES       ${NRF_FOLDER_PATH}/services/src/tfm_ioctl_core_ns_api.c
+                DESTINATION ${TFM_INSTALL_PATH}/interface/src)
+    endif()
+
+    #========================= tfm_spm ========================================#
+
+    target_sources(tfm_spm
         PRIVATE
-            ${NRF_FOLDER_PATH}/services/src/tfm_ioctl_core_ns_api.c
+            ${NRF_FOLDER_PATH}/faults.c
+            ${NRF_FOLDER_PATH}/tfm_hal_isolation.c
+            ${NRF_FOLDER_PATH}/tfm_hal_platform_common.c
     )
+
 endif()
-
-if(SECURE_UART1)
-    target_sources(platform_s
-        PRIVATE
-            ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_USART.c
-            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
-    )
-endif()
-
-target_compile_options(platform_s
-    PUBLIC
-        ${COMPILER_CMSE_FLAG}
-)
-
-target_compile_definitions(platform_s
-    PUBLIC
-        $<$<BOOL:${TEST_PSA_API}>:PSA_API_TEST_ENABLED>
-)
 
 #========================= Platform Non-Secure ================================#
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        ${HAL_NORDIC_PATH}/nrfx
-        ${HAL_NORDIC_PATH}/nrfx/mdk
-        ${HAL_NORDIC_PATH}/nrfx/drivers/include
-        ${NRF_FOLDER_PATH}/common
-        ${PLATFORM_DIR}/..
-        ${NRF_FOLDER_PATH}/services/include
-    PRIVATE
-        ${PLATFORM_DIR}/../interface/include
-)
+if(NS_BUILD)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            ${HAL_NORDIC_PATH}/nrfx
+            ${HAL_NORDIC_PATH}/nrfx/mdk
+            ${HAL_NORDIC_PATH}/nrfx/drivers/include
+            ${NRF_FOLDER_PATH}/common
+            ${PLATFORM_DIR}/..
+            ${NRF_FOLDER_PATH}/services/include
+        PRIVATE
+            ${PLATFORM_DIR}/../interface/include
+    )
 
-target_sources(platform_ns
-    PRIVATE
-        ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_USART.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twim.c
-        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twi_twim.c
-        ${NRF_FOLDER_PATH}/nrfx_glue.c
-        plat_test.c
-)
+    if(TFM_PARTITION_PLATFORM)
+        target_sources(platform_ns
+            PRIVATE
+                ${NRF_FOLDER_PATH}/services/src/tfm_ioctl_core_ns_api.c
+        )
+    endif()
+
+    target_sources(platform_ns
+        PRIVATE
+            ${NRF_FOLDER_PATH}/cmsis_drivers/Driver_USART.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twim.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_twi_twim.c
+            ${NRF_FOLDER_PATH}/nrfx_glue.c
+            plat_test.c
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 
-if(BL2)
+if(BL_BUILD)
     target_include_directories(platform_bl2
         PUBLIC
             .
@@ -151,21 +183,3 @@ if(BL2)
             ${NRF_FOLDER_PATH}/nrfx_glue.c
     )
 endif()
-
-if (TFM_PARTITION_PLATFORM)
-install(FILES       ${NRF_FOLDER_PATH}/services/include/tfm_ioctl_core_api.h
-        DESTINATION ${TFM_INSTALL_PATH}/interface/include)
-
-install(FILES       ${NRF_FOLDER_PATH}/services/src/tfm_ioctl_core_ns_api.c
-        DESTINATION ${TFM_INSTALL_PATH}/interface/src)
-
-endif()
-
-#========================= tfm_spm ============================================#
-
-target_sources(tfm_spm
-    PRIVATE
-        ${NRF_FOLDER_PATH}/faults.c
-        ${NRF_FOLDER_PATH}/tfm_hal_isolation.c
-        ${NRF_FOLDER_PATH}/tfm_hal_platform_common.c
-)

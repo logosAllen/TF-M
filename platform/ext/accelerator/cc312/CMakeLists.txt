@@ -13,43 +13,42 @@ if(NOT DEFINED CC312_PATH)
     set(CC312_PATH ../../../../lib/ext/cryptocell-312-runtime CACHE PATH "Path to CC312 lib")
 endif()
 
-if(BL2)
+############################ Project Config ####################################
+
+if(BL_BUILD)
+    ################################ BL1 ###########################################
+
+    if(BL1 AND PLATFORM_DEFAULT_BL1)
+        add_subdirectory(cc312-rom)
+
+        target_sources(bl1_crypto_hw
+            PRIVATE
+                ./cc312_rom_crypto_hw.c
+                $<$<NOT:$<BOOL:${TFM_BL1_SOFTWARE_CRYPTO}>>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/cc312_rom_crypto.c>
+                $<$<NOT:$<BOOL:${TFM_BL1_DUMMY_TRNG}>>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/cc312_rom_trng.c>
+        )
+
+        target_link_libraries(bl1_crypto_hw
+            PUBLIC
+                bl1_1_shared_lib_interface
+                cc312_rom
+                platform_region_defs
+                tfm_fih_headers
+                platform_bl1
+        )
+
+        target_link_libraries(bl1_1_shared_lib
+            PUBLIC
+                bl1_crypto_hw
+        )
+    endif()
+
+    ################################ BL2 ###########################################
+
     target_compile_definitions(platform_bl2
         PRIVATE
             CRYPTO_HW_ACCELERATOR
     )
-endif()
-
-################################ BL1 ###########################################
-
-if(BL1 AND PLATFORM_DEFAULT_BL1)
-    add_subdirectory(cc312-rom)
-
-    target_sources(bl1_crypto_hw
-        PRIVATE
-            ./cc312_rom_crypto_hw.c
-            $<$<NOT:$<BOOL:${TFM_BL1_SOFTWARE_CRYPTO}>>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/cc312_rom_crypto.c>
-            $<$<NOT:$<BOOL:${TFM_BL1_DUMMY_TRNG}>>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/cc312_rom_trng.c>
-    )
-
-    target_link_libraries(bl1_crypto_hw
-        PUBLIC
-            bl1_1_shared_lib_interface
-            cc312_rom
-            platform_region_defs
-            tfm_fih_headers
-            platform_bl1
-    )
-
-    target_link_libraries(bl1_1_shared_lib
-        PUBLIC
-            bl1_crypto_hw
-    )
-endif()
-
-################################ BL2 ###########################################
-
-if(BL2)
 
     set(CC312_LIB_PREFIX bl2_)
     # Platform depedency needed to access platform specific dx_reg_base_host.h
@@ -149,7 +148,7 @@ endif()
 
 ############################ Crypto Service ####################################
 
-if (TFM_PARTITION_CRYPTO)
+if(S_BUILD AND TFM_PARTITION_CRYPTO)
     set(CC312_LIB_PREFIX crypto_service_)
     # Platform depedency needed to access platform specific dx_reg_base_host.h
     set(CC312_PLATFORM_DEPENDENCY platform_s)

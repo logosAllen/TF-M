@@ -37,16 +37,18 @@ target_include_directories(platform_region_defs
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
-target_sources(tfm_s
-    PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/startup_lpcxpresso55s69.c
-)
-target_add_scatter_file(tfm_s
-    $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
-    $<$<C_COMPILER_ID:IAR>:${CMAKE_SOURCE_DIR}/platform/ext/common/iar/tfm_common_s.icf>
-)
+if(S_BUILD)
+    target_sources(tfm_s
+        PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/startup_lpcxpresso55s69.c
+    )
+    target_add_scatter_file(tfm_s
+        $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
+        $<$<C_COMPILER_ID:IAR>:${CMAKE_SOURCE_DIR}/platform/ext/common/iar/tfm_common_s.icf>
+    )
+endif()
 
-if(NS)
+if(NS_BUILD)
     target_sources(tfm_ns
         PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/startup_lpcxpresso55s69.c
@@ -61,7 +63,7 @@ if(NS)
     )
 endif()
 
-if(BL2)
+if(BL_BUILD)
     target_sources(bl2
         PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/startup_lpcxpresso55s69.c
@@ -73,137 +75,151 @@ endif()
 
 #========================= Platform Secure ====================================#
 
-target_include_directories(platform_s
-    PUBLIC
-        .
-        project_template/s
-        Device/Config
-        Device/Include
-        partition
-        ${PLATFORM_DIR}/ext/target/nxp/common
-        ${PLATFORM_DIR}/ext/target/nxp/common/CMSIS_Driver
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/lists
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/uart
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/debug_console
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/str
-)
+if(S_BUILD)
+    target_include_directories(platform_s
+        PUBLIC
+            .
+            project_template/s
+            Device/Config
+            Device/Include
+            partition
+            ${PLATFORM_DIR}/ext/target/nxp/common
+            ${PLATFORM_DIR}/ext/target/nxp/common/CMSIS_Driver
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/lists
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/uart
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/debug_console
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/str
+    )
 
-target_sources(platform_s
-    PRIVATE
-        ../common/CMSIS_Driver/Driver_Flash_iap1.c
-        ../common/CMSIS_Driver/Driver_USART.c
-        ../common/Native_Driver/mpu_armv8m_drv.c
-        project_template/s/board.c
-        project_template/s/clock_config.c
-        project_template/s/peripherals.c
-        project_template/s/pin_mux.c
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/system_LPC55S69_cm33_core0.c
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_clock.c
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_power.c
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_reset.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/lists/fsl_component_generic_list.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager/fsl_component_serial_manager.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager/fsl_component_serial_port_uart.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/uart/fsl_adapter_usart.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_casper.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_common.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_common_arm.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_ctimer.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_flexcomm.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_gpio.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_hashcrypt.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_iap.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_rng.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_usart.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/fsl_assert.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/fsl_sbrk.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/debug_console/fsl_debug_console.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/str/fsl_str.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${PLATFORM_DIR}/ext/target/nxp/common/plat_test.c>
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${PLATFORM_DIR}/ext/target/nxp/common/services/src/tfm_platform_system.c>
-        ${NXP_HAL_FILE_PATH}/common/plat_attest_hal.c
-)
+    target_sources(platform_s
+        PRIVATE
+            ../common/CMSIS_Driver/Driver_Flash_iap1.c
+            ../common/CMSIS_Driver/Driver_USART.c
+            ../common/Native_Driver/mpu_armv8m_drv.c
+            project_template/s/board.c
+            project_template/s/clock_config.c
+            project_template/s/peripherals.c
+            project_template/s/pin_mux.c
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/system_LPC55S69_cm33_core0.c
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_clock.c
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_power.c
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_reset.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/lists/fsl_component_generic_list.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager/fsl_component_serial_manager.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager/fsl_component_serial_port_uart.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/uart/fsl_adapter_usart.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_casper.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_common.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_common_arm.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_ctimer.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_flexcomm.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_gpio.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_hashcrypt.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_iap.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_rng.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_usart.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/fsl_assert.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/fsl_sbrk.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/debug_console/fsl_debug_console.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/str/fsl_str.c
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${PLATFORM_DIR}/ext/target/nxp/common/plat_test.c>
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${PLATFORM_DIR}/ext/target/nxp/common/services/src/tfm_platform_system.c>
+            ${NXP_HAL_FILE_PATH}/common/plat_attest_hal.c
+    )
 
-target_link_libraries(platform_s
-    PRIVATE
-    # For attest HAL strnlen
-        tfm_sprt
-)
+    target_link_libraries(platform_s
+        PRIVATE
+        # For attest HAL strnlen
+            tfm_sprt
+    )
 
-target_compile_options(platform_s
-    PUBLIC
-        ${COMPILER_CMSE_FLAG}
-)
+    target_compile_options(platform_s
+        PUBLIC
+            ${COMPILER_CMSE_FLAG}
+    )
 
-# GNU ld has some strange behaviour to do with weak functions, and does not deal
-# well with strong functions in static libraries overriding weak functions in
-# object files. For this reason, the file hardware_init is linked directly to
-# the s binary as an object file. This issue does not affect armclang, but the
-# fix is compatible.
-target_sources(tfm_s
-    PRIVATE
-        project_template/s/hardware_init.c
-)
+    # GNU ld has some strange behaviour to do with weak functions, and does not deal
+    # well with strong functions in static libraries overriding weak functions in
+    # object files. For this reason, the file hardware_init is linked directly to
+    # the s binary as an object file. This issue does not affect armclang, but the
+    # fix is compatible.
+    target_sources(tfm_s
+        PRIVATE
+            project_template/s/hardware_init.c
+    )
+
+    #========================= tfm_spm ========================================#
+
+    target_sources(tfm_spm
+        PRIVATE
+            target_cfg.c
+            ../common/faults.c
+            ../common/tfm_hal_isolation.c
+            ../common/tfm_hal_platform.c
+    )
+endif()
 
 #========================= Platform Non-Secure ================================#
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        Device/Config
-        Device/Include
-        Native_Driver
-        project_template/ns
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/lists
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/uart
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/debug_console
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/str
-)
+if(NS_BUILD)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            Device/Config
+            Device/Include
+            Native_Driver
+            project_template/ns
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/lists
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/uart
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/debug_console
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/str
+    )
 
-target_sources(platform_ns
-    PRIVATE
-        project_template/ns/board.c
-        project_template/ns/hardware_init.c
-        project_template/ns/clock_config.c
-        project_template/ns/peripherals.c
-        project_template/ns/pin_mux.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/CMSIS_Driver/Driver_USART.c
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/system_LPC55S69_cm33_core0.c
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_clock.c
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_power.c
-        ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_reset.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/lists/fsl_component_generic_list.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager/fsl_component_serial_manager.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager/fsl_component_serial_port_uart.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/uart/fsl_adapter_usart.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_casper.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_common.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_common_arm.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_ctimer.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_flexcomm.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_gpio.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_hashcrypt.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_iap.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_rng.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_usart.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/fsl_assert.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/fsl_sbrk.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/debug_console/fsl_debug_console.c
-        ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/str/fsl_str.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${PLATFORM_DIR}/ext/target/nxp/common/plat_test.c>
-)
+    target_sources(platform_ns
+        PRIVATE
+            project_template/ns/board.c
+            project_template/ns/hardware_init.c
+            project_template/ns/clock_config.c
+            project_template/ns/peripherals.c
+            project_template/ns/pin_mux.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/CMSIS_Driver/Driver_USART.c
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/system_LPC55S69_cm33_core0.c
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_clock.c
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_power.c
+            ${NXP_HAL_FILE_PATH}/lpcxpresso55s69/Native_Driver/drivers/fsl_reset.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/lists/fsl_component_generic_list.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager/fsl_component_serial_manager.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/serial_manager/fsl_component_serial_port_uart.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/components/uart/fsl_adapter_usart.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_casper.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_common.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_common_arm.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_ctimer.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_flexcomm.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_gpio.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_hashcrypt.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_iap.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_rng.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/drivers/fsl_usart.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/fsl_assert.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/fsl_sbrk.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/debug_console/fsl_debug_console.c
+            ${NXP_HAL_FILE_PATH}/common/Native_Driver/utilities/str/fsl_str.c
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${PLATFORM_DIR}/ext/target/nxp/common/plat_test.c>
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
-if(BL2)
+if(BL_BUILD)
 
     target_include_directories(platform_bl2
         PUBLIC
@@ -260,13 +276,3 @@ if(BL2)
         project_template/bl2/hardware_init.c
     )
 endif()
-
-#========================= tfm_spm ============================================#
-
-target_sources(tfm_spm
-    PRIVATE
-        target_cfg.c
-        ../common/faults.c
-        ../common/tfm_hal_isolation.c
-        ../common/tfm_hal_platform.c
-)

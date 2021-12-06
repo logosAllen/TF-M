@@ -18,24 +18,40 @@ target_include_directories(platform_region_defs
         ../common/bl5340/partition
 )
 
-target_sources(platform_s
-    PRIVATE
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
-)
+if(S_BUILD)
+    target_sources(platform_s
+        PRIVATE
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+    )
 
-target_include_directories(platform_s
-    PUBLIC
-        .
-        ../common/bl5340/partition
-        services/include
-)
+    target_include_directories(platform_s
+        PUBLIC
+            .
+            ../common/bl5340/partition
+            services/include
+    )
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-)
+    if (TFM_PARTITION_PLATFORM)
+        install(FILES       services/include/tfm_ioctl_api.h
+                DESTINATION ${TFM_INSTALL_PATH}/interface/include)
+    endif()
 
-if(BL2)
+    #========================= tfm_spm ========================================#
+
+    target_sources(tfm_spm
+        PRIVATE
+            tfm_hal_platform.c
+    )
+endif()
+
+if(NS_BUILD)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+    )
+endif()
+
+if(BL_BUILD)
     target_include_directories(platform_bl2
         PUBLIC
             ../common/bl5340/partition
@@ -43,15 +59,3 @@ if(BL2)
             .
     )
 endif()
-
-if (TFM_PARTITION_PLATFORM)
-install(FILES       services/include/tfm_ioctl_api.h
-        DESTINATION ${TFM_INSTALL_PATH}/interface/include)
-endif()
-
-#========================= tfm_spm ============================================#
-
-target_sources(tfm_spm
-    PRIVATE
-        tfm_hal_platform.c
-)
