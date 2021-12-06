@@ -7,14 +7,16 @@
 
 cmake_policy(SET CMP0079 NEW)
 
-if(BL1 AND PLATFORM_DEFAULT_BL1)
-    add_library(bl1_crypto_hw STATIC)
+if(BL_BUILD)
+    if(BL1 AND PLATFORM_DEFAULT_BL1)
+        add_library(bl1_crypto_hw STATIC)
+    endif()
+    if(BL2)
+        add_library(bl2_crypto_hw STATIC)
+    endif()
 endif()
-if(BL2)
-    add_library(bl2_crypto_hw STATIC)
-endif()
-if (TFM_PARTITION_CRYPTO)
-add_library(crypto_service_crypto_hw STATIC)
+if(S_BUILD AND TFM_PARTITION_CRYPTO)
+    add_library(crypto_service_crypto_hw STATIC)
 endif()
 
 add_subdirectory(${CRYPTO_HW_ACCELERATOR_TYPE})
@@ -28,35 +30,37 @@ target_compile_definitions(tfm_config
 
 ################################ BL1 ###########################################
 
-if(BL1 AND PLATFORM_DEFAULT_BL1)
-    target_include_directories(bl1_crypto_hw
-        PUBLIC
-            interface
-    )
+if(BL_BUILD)
+    if(BL1 AND PLATFORM_DEFAULT_BL1)
+        target_include_directories(bl1_crypto_hw
+            PUBLIC
+                interface
+        )
 
-    target_compile_definitions(bl1_crypto_hw
-        PUBLIC
-            CRYPTO_HW_ACCELERATOR
-    )
-endif()
+        target_compile_definitions(bl1_crypto_hw
+            PUBLIC
+                CRYPTO_HW_ACCELERATOR
+        )
+    endif()
 
 ################################ BL2 ###########################################
 
-if(BL2)
-    target_include_directories(bl2_crypto_hw
-        PUBLIC
-            interface
-    )
+    if(BL2)
+        target_include_directories(bl2_crypto_hw
+            PUBLIC
+                interface
+        )
 
-    target_compile_definitions(bl2_crypto_hw
-        PUBLIC
-            CRYPTO_HW_ACCELERATOR
-    )
+        target_compile_definitions(bl2_crypto_hw
+            PUBLIC
+                CRYPTO_HW_ACCELERATOR
+        )
+    endif()
 endif()
 
 ############################ Crypto Service ####################################
 
-if (TFM_PARTITION_CRYPTO)
+if(S_BUILD AND TFM_PARTITION_CRYPTO)
     target_include_directories(crypto_service_crypto_hw
         PUBLIC
             interface

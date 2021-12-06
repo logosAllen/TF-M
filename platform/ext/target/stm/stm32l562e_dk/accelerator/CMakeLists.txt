@@ -7,7 +7,7 @@
 #-------------------------------------------------------------------------------
 
 ################################ BL2 ###########################################
-if(BL2)
+if(BL_BUILD)
 
     target_sources(bl2_crypto_hw
         PUBLIC
@@ -56,7 +56,7 @@ if(BL2)
 endif()
 ############################ Crypto Service ####################################
 
-if(TFM_PARTITION_CRYPTO)
+if(S_BUILD AND TFM_PARTITION_CRYPTO)
     target_sources(crypto_service_crypto_hw
         PRIVATE
             ${PLATFORM_DIR}/ext/target/stm/common/hal/accelerator/rsa_alt.c
