@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074e22ef_38c9bd8d",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_crypto_primitives_private.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-12-06T08:27:52Z",
+      "side": 1,
+      "message": "That goes over 80 characters now. But, do we care since it\u0027s a comment?",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c24d7c_d81e3d71",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_asn1_util.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-12-06T08:27:52Z",
+      "side": 1,
+      "message": "The return type could also be unsigned.",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0bbf91_28c4f6df",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-12-06T08:27:52Z",
+      "side": 1,
+      "message": "That doesn\u0027t really make sense because the input certainly won\u0027t be `const`",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756bdf44_160b16c7",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2021-12-06T08:27:52Z",
+      "side": 1,
+      "message": "There\u0027s probably no harm in a check",
+      "revId": "ee460834597ce302fa42faccadcb2157f1113a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
