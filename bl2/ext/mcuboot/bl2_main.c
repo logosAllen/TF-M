@@ -101,9 +101,8 @@ int main(void)
     stdio_init();
 #endif
 
-    /* Perform platform specific initialization */
-    if (boot_platform_init() != 0) {
-        BOOT_LOG_ERR("Platform init failed");
+    if (boot_platform_early_init() != 0) {
+        BOOT_LOG_ERR("Platform early init failed");
         FIH_PANIC;
     }
 
@@ -123,6 +122,12 @@ int main(void)
         }
     } else {
         tfm_plat_provisioning_check_for_dummy_keys();
+    }
+
+    /* Perform platform specific initialization */
+    if (boot_platform_init() != 0) {
+        BOOT_LOG_ERR("Platform init failed");
+        FIH_PANIC;
     }
 
     FIH_CALL(boot_nv_security_counter_init, fih_rc);

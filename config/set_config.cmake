@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -47,6 +47,11 @@ if (TFM_LIB_MODEL)
     include(config/tfm_library_config_default.cmake)
 else()
     include(config/tfm_ipc_config_default.cmake)
+endif()
+
+# Load bl1 config
+if (BL1)
+    include(${CMAKE_SOURCE_DIR}/bl1/config/bl1_config_default.cmake)
 endif()
 
 # Load MCUboot specific default.cmake
