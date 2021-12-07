@@ -90,9 +90,13 @@ fih_int bl1_otp_read_key(enum tfm_bl1_key_id_t key_id, uint8_t *key_buf)
     fih_int fih_rc;
     enum tfm_plat_err_t plat_err;
 
-    switch (key_id) {
+    switch(key_id) {
     case TFM_BL1_KEY_HUK:
         plat_err = tfm_plat_otp_read(PLAT_OTP_ID_HUK, 32, key_buf);
+        fih_rc = fih_int_encode_zero_equality(plat_err);
+        break;
+    case TFM_BL1_KEY_GUK:
+        plat_err = tfm_plat_otp_read(PLAT_OTP_ID_GUK, 32, key_buf);
         fih_rc = fih_int_encode_zero_equality(plat_err);
         break;
     case TFM_BL1_KEY_BL2_ENCRYPTION:
