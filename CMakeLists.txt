@@ -107,6 +107,11 @@ if(TFM_NS_REG_TEST OR TFM_S_REG_TEST)
     add_subdirectory(${TFM_TEST_PATH} ${CMAKE_CURRENT_BINARY_DIR}/test)
 endif()
 
+if(BL1 AND PLATFORM_DEFAULT_BL1)
+    add_subdirectory(bl1/bl1_2)
+    add_subdirectory(bl1/bl1_1)
+endif()
+
 include(cmake/install.cmake)
 
 if(CRYPTO_HW_ACCELERATOR)
