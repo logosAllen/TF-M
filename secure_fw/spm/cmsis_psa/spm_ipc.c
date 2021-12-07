@@ -9,6 +9,7 @@
 #include <stdbool.h>
 #include "bitops.h"
 #include "critical_section.h"
+#include "config_impl.h"
 #include "current.h"
 #include "fih.h"
 #include "psa/client.h"
@@ -143,8 +144,6 @@ struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
     if (!p_handle) {
         return NULL;
     }
-
-    spm_memset(p_handle, 0, sizeof(*p_handle));
 
     p_handle->internal_msg.service = service;
     p_handle->status = TFM_HANDLE_STATUS_IDLE;
@@ -458,6 +457,9 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
     msg->p_client = GET_CURRENT_COMPONENT();
     msg->caller_outvec = caller_outvec;
     msg->msg.client_id = client_id;
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    msg->iovec_status = 0;
+#endif
 
     /* Copy contents */
     msg->msg.type = type;
