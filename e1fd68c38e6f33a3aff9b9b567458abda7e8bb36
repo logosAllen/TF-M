@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac2ec54_587a0ff8",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T03:01:04Z",
+      "side": 1,
+      "message": "Better to keep the descrptions.",
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d517e8a_697db880",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T03:01:04Z",
+      "side": 1,
+      "message": "Can line 58 be wrapped by #ifndef TFM_MULTI_CORE_TOPOLOGY?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34664af_43027433",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T03:01:04Z",
+      "side": 1,
+      "message": "Is CMSE_VENEER_REGION_SIZE used anywhere else?",
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8fdec6_418f04ac",
+        "filename": "platform/ext/target/arm/corstone1000/Device/Source/gcc/startup_corstone1000_s.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T03:01:04Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of \"a\"?",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
