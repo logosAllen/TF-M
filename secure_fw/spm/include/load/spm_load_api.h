@@ -13,7 +13,9 @@
 #include "interrupt_defs.h"
 #include "partition_defs.h"
 #include "service_defs.h"
+#ifdef TFM_PSA_API
 #include "spm_ipc.h"
+#endif
 
 /* No more partition to be loaded */
 #define NO_MORE_PARTITION        NULL
