@@ -79,6 +79,29 @@
       },
       "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e15f4e1_8e3923ee",
+        "filename": "platform/ext/target/arm/mps2/an519/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T03:06:30Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned about this hard-coded value.\nMay I know how to get the size of vector table? By counting the number of handlers in startup file?\nCan we get CMSE_VENEER_REGION_START from linker script?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 43
+      },
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
