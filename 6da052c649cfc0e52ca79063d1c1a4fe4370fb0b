@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09886a82_f1cf5ce6",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-12-07T11:49:38Z",
+      "side": 0,
+      "message": "There are two ER_TFM_CODE in this file, does that work?\nShould it be named TFM_VECTORS, like in the tfm_common_s file?\nIt seems there is some problems building with ARMCLANG where the S linking fails.",
+      "revId": "6da052c649cfc0e52ca79063d1c1a4fe4370fb0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7b21f82_013c0fa6",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 4
