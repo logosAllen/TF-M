@@ -116,6 +116,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f31f1c8_ce225088",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T02:31:50Z",
+      "side": 1,
+      "message": "Thx",
+      "parentUuid": "d5536c2b_2efe3fce",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32dfa9b2_5b80cbf3",
@@ -153,6 +177,30 @@
       "side": 1,
       "message": "It complains that iov.aead_in parameter might be set to a value never used. I guess another approach to fix this would be to have declarations of psa_invec in_vec and psa_outout out_vec at the beginning and the initialisation of those to happen *after* the checks on nonce_length and copies of aead_in.nonce/nonce_length. This will make sure that cppcheck thinks that iov.aead_in is effectively used because the pointers will be assigned to the in_vec correctly after the values have been initialiased.",
       "parentUuid": "32dfa9b2_5b80cbf3",
+      "range": {
+        "startLine": 936,
+        "startChar": 0,
+        "endLine": 946,
+        "endChar": 5
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784df488_d0f23fed",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T02:31:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c483ef3_ceed9b4d",
       "range": {
         "startLine": 936,
         "startChar": 0,
@@ -229,6 +277,24 @@
       "side": 1,
       "message": "The original one complains for one of the checks on :\n\nnv_counter_no \u003e\u003d NV_COUNTER_MAP_SIZE ||\n        (int32_t)nv_counter_no \u003c 0 || nv_counter_no \u003e\u003d PLAT_NV_COUNTER_MAX\n\nto be redundant, which is indeed the case, as nv_counter_no can be \u003e\u003d NV_COUNTER_MAP_SIZE or PLAT_NV_COUNTER_MAX, so we basically need to make sure that a single lower bound is brought in the check. The style of the lower bound is due to the fact that this:\n\n    const uint32_t lower_bound_check \u003d PLAT_NV_COUNTER_MAX \u003c NV_COUNTER_MAP_SIZE ?\n                                       PLAT_NV_COUNTER_MAX  : NV_COUNTER_MAP_SIZE;\n\nis complained by Checkpatch on the other side, because we are comparing two compile time constant (one enum and one define), and checkpatch fails on that. \n\nThis present solution seemed to be the one the looked less ugly and was silencing both checkpatch and cppcheck",
       "parentUuid": "67163a01_f7c6a565",
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcfd734c_56cc5486",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T02:31:50Z",
+      "side": 1,
+      "message": "I\u0027d rather hack cppcheck rule code now, instead of \"improving\" TF-M code. 😉",
+      "parentUuid": "9b1c349c_87d502c5",
       "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -352,6 +418,30 @@
       "side": 1,
       "message": "If I understand correctly, cppcheck complains only when the value is not used as part of the current scope. In the case above it complains because the value of signals is not used in the base scope, and it\u0027s overwritten in the scope of the while (1) { ... } loop. While in this case, it\u0027s just initialised and then overwritten just later in the same scope. But this is just my interpretation.",
       "parentUuid": "e5f10cc4_6ba7df63",
+      "range": {
+        "startLine": 424,
+        "startChar": 11,
+        "endLine": 424,
+        "endChar": 18
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8114f623_a149c5c3",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T02:31:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68b5ff93_4b82d5fe",
       "range": {
         "startLine": 424,
         "startChar": 11,
@@ -517,6 +607,30 @@
       "side": 1,
       "message": "Correct, the UL is needed only on this:\n\n#define EXC_RETURN_INDICATOR                    (0xFFUL \u003c\u003c 24)\n\nas the define without U is assumed to be signed and would cause overflow of the type when shifting by 24 bits.\n\nI then decided to add everywhere there to be consistent. It proobably is enough to just have U, but got the feeling that having UL helps reminding the reader about the type of it (long) without confusion or need to double check",
       "parentUuid": "dce25742_a168251f",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 58
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65623313_a85d00d4",
+        "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-07T02:31:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "539c7858_0f194bac",
       "range": {
         "startLine": 19,
         "startChar": 0,
