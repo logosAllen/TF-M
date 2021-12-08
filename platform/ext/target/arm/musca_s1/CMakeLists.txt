@@ -110,17 +110,25 @@ target_sources(platform_s
         tfm_hal_isolation.c
         tfm_hal_platform.c
         target_cfg.c
-        Native_Driver/timer_cmsdk_drv.c
+        $<$<NOT:$<BOOL:${TEST_NS_FPU}>>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/timer_cmsdk_drv.c>
         Libraries/mt25ql_flash_lib.c
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+        $<$<NOT:$<BOOL:${TEST_NS_FPU}>>:$<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
 
 target_compile_options(platform_s
     PUBLIC
         ${COMPILER_CMSE_FLAG}
+)
+
+target_sources(tfm_sprt
+    PRIVATE
+        # FPU client test partition access the timer as ARoT Partitions.
+        # Put the driver to SPRT so that FPU tests can access it.
+        $<$<BOOL:${TEST_NS_FPU}>:${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/timer_cmsdk_drv.c>
+        $<$<BOOL:${TEST_NS_FPU}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
 )
 
 #========================= Platform Non-Secure ================================#
@@ -132,7 +140,7 @@ target_sources(platform_ns
         CMSIS_Driver/Driver_USART.c
         Device/Source/system_core_init.c
         Device/Source/device_definition.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+        $<$<BOOL:${TEST_NS_FPU}>:${CMAKE_CURRENT_SOURCE_DIR}/ns_interrupts.c>
 )
 
 target_include_directories(platform_ns
@@ -144,6 +152,7 @@ target_include_directories(platform_ns
         Native_Driver
         services/include
         Libraries
+        ${CMAKE_SOURCE_DIR}/platform/ext/cmsis
 )
 
 #========================= Platform BL2 =======================================#
