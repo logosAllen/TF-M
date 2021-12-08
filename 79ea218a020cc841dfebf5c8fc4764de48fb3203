@@ -16,6 +16,23 @@
       "message": "+ Verified the Corstone1000 OpenAMP communication.",
       "revId": "79ea218a020cc841dfebf5c8fc4764de48fb3203",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce56734d_2d646550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-08T01:31:03Z",
+      "side": 1,
+      "message": "Running Relwithdebinfo (GNUARM toolchain), this now seems to work on PSoC64.\nRunning Debug (same toolchain), I see a Hard Fault around the time the first interrupt is received from the NS side. I\u0027m investigating that.\nPerformance-wise, the numbers reported by the multi-core test (for one run) are shown below:\nTest                NS slots occupied     Total ticks      Ticks per call\nlight (with patch)  2.9                   760              0.2\nlight (w/o patch)   2.9                   816              0.2\nheavy (with patch)  3.9                   339008           706.2\nheavy (w/o patch)   3.9                   339204           706.6\nOOO (with patch)    3.7                   67495            25.4\nOOO (w/o patch)     3.0                   29737            11.1",
+      "revId": "79ea218a020cc841dfebf5c8fc4764de48fb3203",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
