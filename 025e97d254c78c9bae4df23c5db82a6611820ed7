@@ -572,6 +572,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "722ddbbc_a55965d6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-08T03:24:03Z",
+      "side": 1,
+      "message": "I intention was to make it like:\n((uint32_t)(index) \u003c STATIC_HANDLE_NUM_LIMIT))\nWould this work?\nA negative value as int32_t is also a big value as uint32_t.\nNot sure if I understand correctly.",
+      "parentUuid": "df788771_9d163a6b",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce25742_a168251f",
         "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
         "patchSetId": 8
