@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecb82a6_bd8dac2d",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spe_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2021-12-08T11:08:43Z",
+      "side": 0,
+      "message": "Similar change is needed in the below file after rebase:\n\nplatform/ext/target/arm/corstone1000/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+      "range": {
+        "startLine": 278,
+        "startChar": 5,
+        "endLine": 284,
+        "endChar": 5
+      },
+      "revId": "c7ae090568a8bf0ee480850551759c843b98d900",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
