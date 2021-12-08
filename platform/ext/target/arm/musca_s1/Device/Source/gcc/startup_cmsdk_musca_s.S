@@ -261,6 +261,14 @@ Reset_Handler:
     .pool
     .size    Reset_Handler, . - Reset_Handler
 
+#ifdef TEST_NS_FPU
+    .align    1
+    .thumb_func
+TFM_TIMER0_IRQ_Handler:
+    mov      r0, lr
+    b        TIMER0_IRQHandler_C
+    .size    TFM_TIMER0_IRQ_Handler, . - TFM_TIMER0_IRQ_Handler
+#endif
 
 /*  Macro to define default handlers. */
     .macro    def_irq_handler    handler_name
@@ -286,7 +294,9 @@ Reset_Handler:
     def_irq_handler     NS_WATCHDOG_RESET_IRQHandler    /*  0: Non-Secure Watchdog Reset Request Interrupt */
     def_irq_handler     NS_WATCHDOG_IRQHandler          /*  1: Non-Secure Watchdog Interrupt */
     def_irq_handler     S32K_TIMER_IRQHandler           /*  2: S32K Timer Interrupt */
+#ifndef TEST_NS_FPU
     def_irq_handler     TFM_TIMER0_IRQ_Handler          /*  3: CMSDK Timer 0 Interrupt */
+#endif
     def_irq_handler     TIMER1_IRQHandler               /*  4: CMSDK Timer 1 Interrupt */
     def_irq_handler     DUALTIMER_IRQHandler            /*  5: CMSDK Dual Timer Interrupt */
     def_irq_handler     MHU0_IRQHandler                 /*  6: Message Handling Unit 0 Interrupt */

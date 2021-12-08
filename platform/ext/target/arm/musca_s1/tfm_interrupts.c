@@ -13,8 +13,10 @@
 #include "tfm_peripherals_def.h"
 #include "ffm/interrupt.h"
 #include "load/interrupt_defs.h"
+#include "tfm_plat_test.h"
 
 static struct irq_t timer0_irq = {0};
+volatile uint32_t timer0_counter = 0;
 
 void TFM_TIMER0_IRQ_Handler(void)
 {
@@ -56,4 +58,98 @@ enum tfm_hal_status_t ff_test_uart_irq_init(void *p_pt,
     return TFM_HAL_SUCCESS;
 }
 
+#endif
+
+#if (CONFIG_TFM_FP >= 1)
+/**
+ * Change FP registers.
+ */
+__attribute__((naked)) static void change_fp_in_secure_handler(void)
+{
+    __asm volatile(
+        "push      {r4, lr}                \n"
+
+        "mov       r0, #0xE0000000         \n"
+        "vmov      s0, r0                  \n"
+        "mov       r0, #0xE1000000         \n"
+        "vmov      s1, r0                  \n"
+        "mov       r0, #0xE2000000         \n"
+        "vmov      s2, r0                  \n"
+        "mov       r0, #0xE3000000         \n"
+        "vmov      s3, r0                  \n"
+        "mov       r0, #0xE4000000         \n"
+        "vmov      s4, r0                  \n"
+        "mov       r0, #0xE5000000         \n"
+        "vmov      s5, r0                  \n"
+        "mov       r0, #0xE6000000         \n"
+        "vmov      s6, r0                  \n"
+        "mov       r0, #0xE7000000         \n"
+        "vmov      s7, r0                  \n"
+        "mov       r0, #0xE8000000         \n"
+        "vmov      s8, r0                  \n"
+        "mov       r0, #0xE9000000         \n"
+        "vmov      s9, r0                  \n"
+        "mov       r0, #0xEA000000         \n"
+        "vmov      s10, r0                 \n"
+        "mov       r0, #0xEB000000         \n"
+        "vmov      s11, r0                 \n"
+        "mov       r0, #0xEC000000         \n"
+        "vmov      s12, r0                 \n"
+        "mov       r0, #0xED000000         \n"
+        "vmov      s13, r0                 \n"
+        "mov       r0, #0xEE000000         \n"
+        "vmov      s14, r0                 \n"
+        "mov       r0, #0xEF000000         \n"
+        "vmov      s15, r0                 \n"
+        "mov       r0, #0xF0000000         \n"
+        "vmov      s16, r0                 \n"
+        "mov       r0, #0xF1000000         \n"
+        "vmov      s17, r0                 \n"
+        "mov       r0, #0xF2000000         \n"
+        "vmov      s18, r0                 \n"
+        "mov       r0, #0xF3000000         \n"
+        "vmov      s19, r0                 \n"
+        "mov       r0, #0xF4000000         \n"
+        "vmov      s20, r0                 \n"
+        "mov       r0, #0xF5000000         \n"
+        "vmov      s21, r0                 \n"
+        "mov       r0, #0xF6000000         \n"
+        "vmov      s22, r0                 \n"
+        "mov       r0, #0xF7000000         \n"
+        "vmov      s23, r0                 \n"
+        "mov       r0, #0xF8000000         \n"
+        "vmov      s24, r0                 \n"
+        "mov       r0, #0xF9000000         \n"
+        "vmov      s25, r0                 \n"
+        "mov       r0, #0xFA000000         \n"
+        "vmov      s26, r0                 \n"
+        "mov       r0, #0xFB000000         \n"
+        "vmov      s27, r0                 \n"
+        "mov       r0, #0xFC000000         \n"
+        "vmov      s28, r0                 \n"
+        "mov       r0, #0xFD000000         \n"
+        "vmov      s29, r0                 \n"
+        "mov       r0, #0xFE000000         \n"
+        "vmov      s30, r0                 \n"
+        "mov       r0, #0xFF000000         \n"
+        "vmov      s31, r0                 \n"
+
+        "pop       {r4, pc}                \n"
+    );
+}
+
+void TIMER0_IRQHandler_C(uint32_t lr)
+{
+    timer0_counter++;
+    /*
+     * Check whether no-secure thread is interrupted by this exception.
+     * EXC_RETURN bit[6], indicates whether a Secure or Non-secure stack is
+     * used to restore stack frame on exception return.
+     */
+    if ((lr & 0x40) == 0){
+        change_fp_in_secure_handler();
+        tfm_plat_test_secure_timer_set_reload_value(0xDEADBEEF);
+        tfm_plat_test_secure_timer_stop();
+    }
+}
 #endif
