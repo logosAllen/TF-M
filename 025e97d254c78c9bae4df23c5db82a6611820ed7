@@ -596,6 +596,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c42249eb_91863715",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-08T03:36:40Z",
+      "side": 1,
+      "message": "Another issue is that if type cast is added to the first check, should it also be added to the second check?\n\"((uint32_t)(index) \u003c STATIC_HANDLE_NUM_LIMIT))\" only should work fine.\nA crafted negative \"index\" would be a big value after (uint32_t)index.",
+      "parentUuid": "722ddbbc_a55965d6",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce25742_a168251f",
         "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
         "patchSetId": 8
