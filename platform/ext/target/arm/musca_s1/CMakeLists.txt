@@ -187,7 +187,6 @@ if(BL_BUILD)
             Native_Driver
             ${TFM_SOURCE_DIR}/bl2/ext/mcuboot/include # for fih.h interop only
             ${MCUBOOT_PATH}/boot/bootutil/include # for fault_injection_hardening.h only
-            ${CMAKE_BINARY_DIR}/bl2/ext/mcuboot # for mcuboot_config.h only
     )
 
     target_compile_options(platform_bl2
