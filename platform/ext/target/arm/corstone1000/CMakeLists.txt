@@ -31,7 +31,7 @@ if(SPE_BUILD)
         $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/gcc/startup_corstone1000_s.S>
     )
     target_add_scatter_file(tfm_s
-        $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
+        $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/common/gcc/tfm_common_s.ld>
     )
 endif()
 
@@ -125,7 +125,7 @@ endif()
 #========================= Platform BL2 =======================================#
 
 if(BL_BUILD)
-    set(BL2_SOURCE ${CMAKE_SOURCE_DIR}/bl2)
+    set(BL2_SOURCE ${TFM_ROOT_SOURCE_DIR}/bl2)
 
     target_sources(platform_bl2
         PRIVATE
