@@ -7,9 +7,6 @@
 
 # Control platform build
 set(SPE_BUILD ON)
-if (BL2 OR BL1)
-    set(BL_BUILD ON)
-endif()
 
 set(CONFIG_PATH ${TFM_ROOT_SOURCE_DIR}/config)
 

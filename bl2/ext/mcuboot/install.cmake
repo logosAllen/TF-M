@@ -44,3 +44,17 @@ install(FILES $<TARGET_FILE_DIR:bl2>/tfm_s_signed.bin
 
 install(FILES $<TARGET_OBJECTS:signing_layout_ns>
         DESTINATION ${BL2_INSTALL_PATH}/layout_files)
+
+if (NOT TFM_CODE_SHARING)
+    configure_file(${CMAKE_CURRENT_LIST_DIR}/config/mcuboot_secure_config.cmake.in
+                   ${CMAKE_BINARY_DIR}/bl2/mcuboot_secure_config.cmake @ONLY)
+
+    install(FILES  ${CMAKE_BINARY_DIR}/bl2/mcuboot_secure_config.cmake
+            DESTINATION ${BL2_INSTALL_PATH})
+
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/mcuboot_config/mcuboot_config.h
+            DESTINATION ${BL2_INSTALL_PATH}/mucboot_config)
+
+    install(FILES $<TARGET_OBJECTS:signing_layout_s>
+            DESTINATION ${BL2_INSTALL_PATH}/layout_files)
+endif()

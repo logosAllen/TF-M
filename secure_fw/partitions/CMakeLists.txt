@@ -72,7 +72,7 @@ target_compile_definitions(tfm_partition_defs
 # be built again during NS build to fecth the non-secure libraries.
 if (TEST_PSA_API AND NOT PSA_ARCH_TESTS_BINARY_PATH)
     if(NOT PSA_INCLUDE_PATHS)
-        set(PSA_INCLUDE_PATHS ${TFM_TOP_SOURCE_DIR}/interface/include
+        set(PSA_INCLUDE_PATHS ${TFM_ROOT_SOURCE_DIR}/interface/include
                               ${CMAKE_BINARY_DIR}/generated/api-tests/platform/manifests/
                               ${CMAKE_BINARY_DIR}/generated/interface/include
         )

@@ -202,7 +202,6 @@ if(BL_BUILD)
             CMSIS_Driver/Config
             Device/Config
             ${MCUBOOT_PATH}/boot/bootutil/include # for fault_injection_hardening.h only
-            ${CMAKE_BINARY_DIR}/bl2/ext/mcuboot # for mcuboot_config.h only
             $<BUILD_INTERFACE:${BL2_SOURCE}/ext/mcuboot/include>
     )
 
