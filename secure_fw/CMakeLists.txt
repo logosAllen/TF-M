@@ -152,16 +152,10 @@ endif()
 add_subdirectory(${TFM_ROOT_SOURCE_DIR}/interface
                  ${CMAKE_CURRENT_BINARY_DIR}/interface)
 
-if(BL2)
+if(BL2 AND TFM_CODE_SHARING)
     add_subdirectory(${TFM_ROOT_SOURCE_DIR}/bl2
                      ${CMAKE_CURRENT_BINARY_DIR}/bl2)
-endif()
-if(BL1 AND PLATFORM_DEFAULT_BL1)
-    add_subdirectory(${TFM_ROOT_SOURCE_DIR}/bl1/bl1_2
-                     ${CMAKE_CURRENT_BINARY_DIR}/bl1/bl1_2)
-    add_subdirectory(${TFM_ROOT_SOURCE_DIR}/bl1/bl1_1
-                     ${CMAKE_CURRENT_BINARY_DIR}/bl1/bl1_1)
-endif()
+endif()                
 
 add_subdirectory(${TFM_ROOT_SOURCE_DIR}/platform ${CMAKE_CURRENT_BINARY_DIR}/platform)
 
@@ -170,7 +164,7 @@ if(CRYPTO_HW_ACCELERATOR)
                      ${CMAKE_CURRENT_BINARY_DIR}/platform/ext/accelerator)
 endif()
 
-if(TFM_S_REG_TEST OR TFM_NS_REG_TEST OR TEST_BL2 OR TEST_BL1_1 OR TEST_BL1_2)
+if(TFM_S_REG_TEST OR TFM_NS_REG_TEST)
     # Set to ${TFM_TEST_REPO_PATH}/test by default
     add_subdirectory(${TFM_TEST_PATH} ${CMAKE_CURRENT_BINARY_DIR}/test)
 endif()
