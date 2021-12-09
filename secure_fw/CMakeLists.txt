@@ -168,6 +168,28 @@ if(NOT (TFM_PSA_API AND TFM_MULTI_CORE_TOPOLOGY))
     )
 endif()
 
+################################################################################
+
+add_subdirectory(${TFM_TOP_SOURCE_DIR}/interface
+                 ${CMAKE_CURRENT_BINARY_DIR}/interface)
+
+add_subdirectory(${PLATFORM_DIR} ${CMAKE_CURRENT_BINARY_DIR}/platform)
+
+if(BL2 AND TFM_CODE_SHARING)
+    add_subdirectory(${TFM_TOP_SOURCE_DIR}/bl2
+                     ${CMAKE_CURRENT_BINARY_DIR}/bl2)
+endif()
+
+if(CRYPTO_HW_ACCELERATOR)
+    add_subdirectory(${PLATFORM_DIR}/ext/accelerator
+                     ${CMAKE_CURRENT_BINARY_DIR}/platform/ext/accelerator)
+endif()
+
+if(TFM_NS_REG_TEST OR TFM_S_REG_TEST)
+    # Set to ${TFM_TEST_REPO_PATH}/test by default
+    add_subdirectory(${TFM_TEST_PATH} ${CMAKE_CURRENT_BINARY_DIR}/test)
+endif()
+
 ############################### CODE SHARING ###################################
 if (TFM_CODE_SHARING)
     set(LIB_LIST mbedcrypto
@@ -196,26 +218,6 @@ if (TFM_CODE_SHARING)
                                   "${LIB_LIST}"
         )
     endif()
-endif()
-
-################################################################################
-
-add_subdirectory(${TFM_TOP_SOURCE_DIR}/interface
-                 ${CMAKE_CURRENT_BINARY_DIR}/interface)
-if(BL2)
-    add_subdirectory(${TFM_TOP_SOURCE_DIR}/bl2
-                     ${CMAKE_CURRENT_BINARY_DIR}/bl2)
-endif()
-add_subdirectory(${PLATFORM_DIR} ${CMAKE_CURRENT_BINARY_DIR}/platform)
-
-if(CRYPTO_HW_ACCELERATOR)
-    add_subdirectory(${PLATFORM_DIR}/ext/accelerator
-                     ${CMAKE_CURRENT_BINARY_DIR}/platform/ext/accelerator)
-endif()
-
-if(TFM_NS_REG_TEST OR TFM_S_REG_TEST)
-    # Set to ${TFM_TEST_REPO_PATH}/test by default
-    add_subdirectory(${TFM_TEST_PATH} ${CMAKE_CURRENT_BINARY_DIR}/test)
 endif()
 
 ############################## Image Signing ###################################
