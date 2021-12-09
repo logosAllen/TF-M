@@ -21,7 +21,7 @@ target_sources(tfm_fwu_mcuboot_util
 
 target_include_directories(tfm_fwu_mcuboot_util
     INTERFACE
-        ${CMAKE_BINARY_DIR}/bl2/ext/mcuboot
+        ${BL2_INSTALL_PATH}/ext/mcuboot
         ${TFM_TOP_SOURCE_DIR}/bl2/ext/mcuboot/include
         ${MCUBOOT_PATH}/boot/bootutil/include
         ${MCUBOOT_PATH}/boot/bootutil/src
