@@ -29,7 +29,7 @@ include(hal_nordic.cmake)
 
 if(SPE_BUILD)
     target_add_scatter_file(tfm_s
-        $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/target/nordic_nrf/common/core/gcc/nordic_nrf_s.ld>
+        $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/target/nordic_nrf/common/core/gcc/nordic_nrf_s.ld>
     )
 endif()
 
@@ -74,7 +74,7 @@ if(SPE_BUILD)
             spm_hal.c
             tfm_hal_isolation.c
             tfm_hal_platform_common.c
-            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
+            ${${PLATFORM_DIR}}/ext/common/tfm_hal_nvic.c
         PUBLIC
             plat_test.c
     )
