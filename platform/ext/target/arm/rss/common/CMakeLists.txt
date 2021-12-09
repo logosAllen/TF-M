@@ -543,7 +543,7 @@ if (RSS_XIP)
             WORKING_DIRECTORY ${MCUBOOT_PATH}/scripts
 
             #Sign secure binary image with provided secret key
-            COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/scripts/wrapper/wrapper.py
+            COMMAND ${Python3_EXECUTABLE} ${TFM_SOURCE_DIR}/bl2/ext/mcuboot/scripts/wrapper/wrapper.py
                 -v ${MCUBOOT_IMAGE_VERSION_S}
                 --layout $<TARGET_OBJECTS:signing_layout_s>
                 -k ${MCUBOOT_KEY_S}
@@ -612,7 +612,7 @@ if (RSS_XIP)
             WORKING_DIRECTORY ${MCUBOOT_PATH}/scripts
 
             #Sign non-secure binary image with provided secret key
-            COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/scripts/wrapper/wrapper.py
+            COMMAND ${Python3_EXECUTABLE} ${TFM_SOURCE_DIR}/bl2/ext/mcuboot/scripts/wrapper/wrapper.py
                 -v ${MCUBOOT_IMAGE_VERSION_NS}
                 --layout $<TARGET_OBJECTS:signing_layout_ns>
                 -k ${MCUBOOT_KEY_NS}
