@@ -197,7 +197,7 @@ target_sources(bl1_main
 target_link_libraries(bl1_main
     PRIVATE
         bl2_hal
-        tfm_arch
+        $<BUILD_INTERFACE:${TFM_ROOT_SOURCE_DIR}/secure_fw/spm/cmsis_psa/arch>
 )
 
 target_compile_definitions(bl1_main
