@@ -42,7 +42,7 @@ if (TEST_PSA_API)
     add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lib/ext/psa_arch_tests)
 endif()
 
-# Specify Mbed TLS path and therefore SPE can be aware of it.
+# Specify Mbed TLS path and therefore TF-M and BL2 can both be aware of it.
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lib/ext/mbedcrypto)
 
 ########################### Collect args #######################################
@@ -79,15 +79,34 @@ endforeach()
 
 include(ExternalProject)
 
-list(APPEND COMMAND_LINE_CONFIGS "-DTFM_INSTALL_PATH:PATH=${TFM_INSTALL_PATH}")
 list(APPEND COMMAND_LINE_CONFIGS "-DTFM_TOP_SOURCE_DIR:PATH=${TFM_TOP_SOURCE_DIR}")
 
-if (BL2)
-    list(APPEND COMMAND_LINE_CONFIGS "-DBL2_INSTALL_PATH:PATH=${CMAKE_CURRENT_BINARY_DIR}/bl2/install")
+############################### BL2 build ######################################
+
+if(BL2)
+    set(BL2_INSTALL_PATH ${CMAKE_CURRENT_BINARY_DIR}/bl2/install)
+
+    if(NOT TFM_CODE_SHARING)
+        ExternalProject_Add(BL2
+            DOWNLOAD_COMMAND ""
+            SOURCE_DIR       ${CMAKE_CURRENT_SOURCE_DIR}/bl2
+            BINARY_DIR       ${CMAKE_CURRENT_BINARY_DIR}/bl2
+            INSTALL_DIR      ${BL2_INSTALL_PATH}
+            CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${BL2_INSTALL_PATH};
+            CMAKE_CACHE_DEFAULT_ARGS ${COMMAND_LINE_CONFIGS}
+        )
+
+        ExternalProject_Get_Property(BL2 BINARY_DIR)
+        set(BL2_BINARY_DIR ${BINARY_DIR})
+        install(DIRECTORY ${BL2_BINARY_DIR}/bin/ DESTINATION ${CMAKE_BINARY_DIR}/bin)
+    endif()
+
+    list(APPEND COMMAND_LINE_CONFIGS "-DBL2_INSTALL_PATH:PATH=${BL2_INSTALL_PATH}")
 endif()
 
 ################################### TF-M SPE ###################################
 
+list(APPEND COMMAND_LINE_CONFIGS "-DTFM_INSTALL_PATH:PATH=${TFM_INSTALL_PATH}")
 list(APPEND SPE_CONFIG_LIST ${COMMAND_LINE_CONFIGS})
 
 ExternalProject_Add(TF-M-SPE
@@ -99,6 +118,10 @@ ExternalProject_Add(TF-M-SPE
                      -DNS:BOOL=OFF
     CMAKE_CACHE_DEFAULT_ARGS ${SPE_CONFIG_LIST}
 )
+
+if (BL2 AND NOT TFM_CODE_SHARING)
+    add_dependencies(TF-M-SPE BL2)
+endif()
 
 ExternalProject_Get_Property(TF-M-SPE BINARY_DIR)
 SET(TFM_BINARY_DIR ${BINARY_DIR})
@@ -117,7 +140,6 @@ if (NS)
         INSTALL_COMMAND  ""
         SOURCE_DIR       ${TFM_APP_PATH}
         BINARY_DIR       ${CMAKE_CURRENT_BINARY_DIR}/tf-m-tests
-        INSTALL_DIR      ${CMAKE_CURRENT_BINARY_DIR}/tf-m-tests/install
         CMAKE_ARGS       -DNS:BOOL=ON;
                          -DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_CURRENT_BINARY_DIR}/tf-m-tests/install;
         CMAKE_CACHE_DEFAULT_ARGS ${NSPE_CONFIG_LIST}
