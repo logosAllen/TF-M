@@ -34,8 +34,8 @@ if(SPE_BUILD)
         ${CMAKE_CURRENT_SOURCE_DIR}/device/source/startup_corstone310_s.c
     )
     target_add_scatter_file(tfm_s
-        $<$<C_COMPILER_ID:ARMClang>:${CMAKE_SOURCE_DIR}/platform/ext/common/armclang/tfm_common_s.sct>
-        $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
+        $<$<C_COMPILER_ID:ARMClang>:${TFM_ROOT_SOURCE_DIR}/platform/ext/common/armclang/tfm_common_s.sct>
+        $<$<C_COMPILER_ID:GNU>:${TFM_ROOT_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
     )
 endif()
 
