@@ -34,4 +34,8 @@ set(TEST_BL1_2                          OFF         CACHE BOOL      "Whether to 
 # PSA arch tests repo configuration
 set(TEST_PSA_API                        ""          CACHE STRING    "Which (if any) of the PSA API tests should be compiled")
 
-set(TFM_INSTALL_PATH                    ${TFM_BINARY_DIR}/tfm/install CACHE PATH "Path to which to install TF-M files in SPE build")
+set(TFM_INSTALL_PATH                    ${TFM_BINARY_DIR}/tfm/install        CACHE PATH "Path to which to install TF-M files in SPE build")
+set(BL2_INSTALL_PATH                    ${TFM_BINARY_DIR}/bootloader/install CACHE PATH "Path to which to install bootloader files in SPE build")
+
+set(TFM_CODE_SHARING                    OFF         CACHE BOOL      "Enable code sharing between MCUboot and secure firmware")
+set(BUILD_BOOTLOADER_INDEPENDENT        ON          CACHE BOOL      "Build bootloaders (BL1/BL2) independently from TF-M build")

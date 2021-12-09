@@ -33,6 +33,14 @@ endif()
 configure_file(${CMAKE_CURRENT_LIST_DIR}/config/mcuboot_secure_config.cmake.in
                ${CMAKE_BINARY_DIR}/bl2/mcuboot_secure_config.cmake @ONLY)
 
+if(BUILD_BOOTLOADER_INDEPENDENT)
+    install(FILES  ${CMAKE_BINARY_DIR}/bl2/mcuboot_secure_config.cmake
+            DESTINATION ${BL2_INSTALL_PATH})
+
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/mcuboot_config/mcuboot_config.h
+            DESTINATION ${BL2_INSTALL_PATH}/mcuboot_config)
+endif()
+
 configure_file(${CMAKE_CURRENT_LIST_DIR}/config/mcuboot_ns_config.cmake.in
                ${CMAKE_BINARY_DIR}/bl2/mcuboot_ns_config.cmake @ONLY)
 
@@ -41,6 +49,9 @@ install(FILES ${CMAKE_BINARY_DIR}/bl2/mcuboot_ns_config.cmake
 
 if(PLATFORM_DEFAULT_IMAGE_SIGNING)
     install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/signing/image_ns_signing.cmake
+            DESTINATION ${BL2_INSTALL_PATH})
+
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/signing/image_secure_signing.cmake
             DESTINATION ${BL2_INSTALL_PATH})
 
     install(FILES $<TARGET_OBJECTS:signing_layout_s>
