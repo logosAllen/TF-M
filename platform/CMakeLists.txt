@@ -12,10 +12,6 @@ add_library(platform_s STATIC)
 add_library(platform_region_defs INTERFACE)
 add_library(platform_common_interface INTERFACE)
 
-if (BL2)
-    add_library(platform_bl2 STATIC)
-endif()
-
 add_subdirectory(ext/target/${TFM_PLATFORM} target)
 
 #========================= Platform Common interface ==========================#
@@ -93,66 +89,6 @@ target_compile_options(platform_s
     PUBLIC
         ${COMPILER_CP_FLAG}
 )
-
-#========================= Platform BL2 =======================================#
-if(BL2)
-    #TODO import policy
-    target_include_directories(platform_bl2
-        PUBLIC
-            $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/accelerator/interface>
-    )
-
-    target_sources(platform_bl2
-        PRIVATE
-            ext/common/boot_hal.c
-            $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/uart_stdout.c>
-            $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:ext/common/template/nv_counters.c>
-            $<$<BOOL:${PLATFORM_DEFAULT_ROTPK}>:ext/common/template/tfm_rotpk.c>
-            $<$<OR:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>,$<BOOL:${PLATFORM_DEFAULT_OTP}>>:ext/common/template/flash_otp_nv_counters_backend.c>
-            $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:ext/common/template/otp_flash.c>
-    )
-
-    target_link_libraries(platform_bl2
-        PUBLIC
-            platform_common_interface
-            platform_region_defs
-        PRIVATE
-            psa_interface
-            bl2_hal
-            tfm_arch
-    )
-
-    target_compile_definitions(platform_bl2
-        PUBLIC
-            BL2
-            MCUBOOT_${MCUBOOT_UPGRADE_STRATEGY}
-            $<$<BOOL:${MCUBOOT_DIRECT_XIP_REVERT}>:MCUBOOT_DIRECT_XIP_REVERT>
-            $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:SYMMETRIC_INITIAL_ATTESTATION>
-            $<$<BOOL:${MCUBOOT_HW_KEY}>:MCUBOOT_HW_KEY>
-            MCUBOOT_FIH_PROFILE_${MCUBOOT_FIH_PROFILE}
-            $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:PLATFORM_DEFAULT_OTP>
-            $<$<BOOL:${OTP_NV_COUNTERS_RAM_EMULATION}>:OTP_NV_COUNTERS_RAM_EMULATION>
-            $<$<BOOL:${TFM_DUMMY_PROVISIONING}>:TFM_DUMMY_PROVISIONING>
-            $<$<BOOL:${ATTEST_INCLUDE_COSE_KEY_ID}>:ATTEST_INCLUDE_COSE_KEY_ID>
-            $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:PLATFORM_DEFAULT_NV_COUNTERS>
-            $<$<BOOL:${PLATFORM_DEFAULT_OTP_WRITEABLE}>:OTP_WRITEABLE>
-    )
-
-    if (${PLATFORM_PSA_ADAC_SECURE_DEBUG})
-
-        target_link_libraries(platform_bl2
-            PRIVATE
-                trusted-firmware-m-psa-adac
-        )
-
-        target_compile_definitions(platform_bl2
-            PRIVATE
-                PLATFORM_PSA_ADAC_SECURE_DEBUG
-        )
-
-    endif()
-
-endif()
 
 #========================= Platform region defs ===============================#
 

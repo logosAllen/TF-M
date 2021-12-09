@@ -8,8 +8,8 @@ cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0079 NEW)
 
 if (NOT TFM_CODE_SHARING)
-    if (EXISTS ${BL2_INSTALL_PATH}/ext/mcuboot/mcuboot_export_config.cmake)
-        include(${BL2_INSTALL_PATH}/ext/mcuboot/mcuboot_export_config.cmake)
+    if (EXISTS ${BL2_INSTALL_PATH}/mcuboot_export_config.cmake)
+        include(${BL2_INSTALL_PATH}/mcuboot_export_config.cmake)
     endif()
 endif()
 
@@ -27,7 +27,7 @@ target_sources(tfm_fwu_mcuboot_util
 
 target_include_directories(tfm_fwu_mcuboot_util
     INTERFACE
-        ${CMAKE_BINARY_DIR}/bl2/ext/mcuboot
+        ${BL2_INSTALL_PATH}/ext/mcuboot
         ${TFM_TOP_SOURCE_DIR}/bl2/ext/mcuboot/include
         ${MCUBOOT_PATH}/boot/bootutil/include
         ${MCUBOOT_PATH}/boot/bootutil/src

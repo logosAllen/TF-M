@@ -15,6 +15,18 @@ include(${TFM_TOP_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake)
 
 tfm_module_set_common_config()
 
+# Load MCUboot specific default.cmake
+if (BL2)
+    if (TFM_CODE_SHARING)
+        # When TFM_CORE_SHARING = ON, TF-M SPE builds with BL2 together. TF-M
+        # SPE build directly fetch generated files from shared binary directory.
+        set(BL2_INSTALL_PATH   ${CMAKE_BINARY_DIR}/bl2    CACHE PATH    "BL2 generated file path for TF-M SPE build")
+    else()
+        # Clear the default BL2 instal path to make sure it is passed in
+        set(BL2_INSTALL_PATH   ""                         CACHE PATH    "BL2 install file path for TF-M SPE build")
+    endif()
+endif()
+
 # Include coprocessor configs
 include(${TFM_TOP_SOURCE_DIR}/config/cp_config_default.cmake)
 
@@ -37,6 +49,3 @@ include(${CMAKE_SOURCE_DIR}/config/tfm_secure_log.cmake)
 
 # Control platform build
 set(SPE_BUILD ON)
-if (BL2)
-    set(BL_BUILD ON)
-endif()
