@@ -171,7 +171,7 @@ if(BL_BUILD)
             Device/Config
             Native_Driver
             ${MCUBOOT_PATH}/boot/bootutil/include # for fault_injection_hardening.h only
-            ${CMAKE_BINARY_DIR}/bl2/ext/mcuboot # for mcuboot_config.h only
+            ${BL2_BINARY_DIR}/ext/mcuboot # for mcuboot_config.h only
     )
 
     target_compile_options(platform_bl2

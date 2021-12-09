@@ -44,3 +44,8 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/mcuboot_export_config.cmake.in
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/mcuboot_export_config.cmake
         DESTINATION ${BL2_INSTALL_PATH})
+
+if (NOT TFM_CODE_SHARING)
+    install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/mcuboot_config
+            DESTINATION ${CMAKE_BINARY_DIR}/install/ext/mcuboot/)
+endif()
