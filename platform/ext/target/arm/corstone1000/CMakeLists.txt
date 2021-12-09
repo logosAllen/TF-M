@@ -25,7 +25,7 @@ if(SPE_BUILD)
         $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/gcc/startup_corstone1000_s.S>
     )
     target_add_scatter_file(tfm_s
-        $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
+        $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/common/gcc/tfm_common_s.ld>
     )
 endif()
 
@@ -72,7 +72,7 @@ if(SPE_BUILD)
             tfm_hal_multi_core.c
             tfm_hal_isolation.c
             tfm_hal_platform.c
-            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
+            ${PLATFORM_DIR}/ext/common/tfm_hal_nvic.c
             $<$<BOOL:TFM_PARTITION_PLATFORM>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
             fw_update_agent/uefi_capsule_parser.c
             fw_update_agent/fwu_agent.c
