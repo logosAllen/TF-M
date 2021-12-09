@@ -24,8 +24,14 @@ include(remote_library)
 
 ############################ CONFIGURATION #####################################
 
+# Root source directory points to the current root directory, for various build
+# components to locate dependencies under the root directory.
+set(TFM_ROOT_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+# Root binary directory to hold build outputs
+set(TFM_ROOT_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR})
+
 # Configure TFM_PLATFORM
-include(${CMAKE_SOURCE_DIR}/config/tfm_platform.cmake)
+include(${TFM_ROOT_SOURCE_DIR}/config/tfm_platform.cmake)
 
 if(TFM_SYSTEM_DSP)
     message(FATAL_ERROR "Hardware DSP is currently not supported in TF-M")
@@ -41,7 +47,7 @@ endif()
 ############################### Compiler configuration #########################
 
 include(${TFM_TOOLCHAIN_FILE})
-set(CMAKE_PROJECT_INCLUDE_BEFORE ${CMAKE_SOURCE_DIR}/cmake/disable_compiler_detection.cmake)
+set(CMAKE_PROJECT_INCLUDE_BEFORE ${TFM_ROOT_SOURCE_DIR}/cmake/disable_compiler_detection.cmake)
 
 project("Trusted Firmware M" VERSION ${TFM_VERSION} LANGUAGES C CXX ASM)
 tfm_toolchain_reload_compiler()
@@ -84,7 +90,7 @@ endif()
 
 ############################ Config Check ######################################
 
-include(${CMAKE_SOURCE_DIR}/config/check_config.cmake)
+include(${TFM_ROOT_SOURCE_DIR}/config/check_config.cmake)
 
 ################################################################################
 

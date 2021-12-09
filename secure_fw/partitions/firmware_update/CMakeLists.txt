@@ -16,7 +16,7 @@ add_library(tfm_psa_rot_partition_fwu STATIC)
 
 target_include_directories(tfm_psa_rot_partition_fwu
     INTERFACE
-        ${CMAKE_SOURCE_DIR}/secure_fw/include
+        ${TFM_ROOT_SOURCE_DIR}/secure_fw/include
     PRIVATE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
         ${CMAKE_BINARY_DIR}/generated/secure_fw/partitions/firmware_update
@@ -52,7 +52,7 @@ target_link_libraries(tfm_psa_rot_partition_fwu
 
 # Generate firmware update feature
 if (NOT FWU_DEVICE_CONFIG_FILE)
-    configure_file(${CMAKE_SOURCE_DIR}/interface/include/psa/fwu_config.h.in
+    configure_file(${TFM_ROOT_SOURCE_DIR}/interface/include/psa/fwu_config.h.in
                    ${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h
                    @ONLY)
     set(FWU_DEVICE_CONFIG_FILE "${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h")

@@ -34,7 +34,7 @@ target_include_directories(platform_fvp
         libraries
         native_drivers
     PRIVATE
-        ${CMAKE_SOURCE_DIR}
+        ${TFM_ROOT_SOURCE_DIR}
         device/config
         ${PLATFORM_DIR}/ext/cmsis
         ${PLATFORM_DIR}/ext/driver

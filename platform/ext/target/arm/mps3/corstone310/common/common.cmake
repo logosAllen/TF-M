@@ -76,7 +76,7 @@ if(S_BUILD)
             ${CORSTONE310_COMMON_DIR}/native_drivers
             ${CORSTONE310_COMMON_DIR}/partition
             ${CORSTONE310_COMMON_DIR}/services/src
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             ${CMAKE_CURRENT_SOURCE_DIR}/device/config
             ${PLATFORM_DIR}/ext/common
             ${CMAKE_CURRENT_SOURCE_DIR}
@@ -149,7 +149,7 @@ if(NS_BUILD)
     target_include_directories(platform_ns
         PUBLIC
             ${CORSTONE310_COMMON_DIR}
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             ${CORSTONE310_COMMON_DIR}/cmsis_drivers
             ${CORSTONE310_COMMON_DIR}/cmsis_drivers/config/non_secure
             ${CORSTONE310_COMMON_DIR}/device
@@ -201,6 +201,6 @@ if(BL_BUILD)
 
         PRIVATE
             ${CORSTONE310_COMMON_DIR}
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
     )
 endif()

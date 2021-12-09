@@ -47,9 +47,9 @@ endif()
 if(S_BUILD)
     install(FILES ${B_U585I_IOT02A_DIR}/include/flash_layout.h
                   ${B_U585I_IOT02A_DIR}/include/region_defs.h
-            DESTINATION  ${CMAKE_BINARY_DIR} )
+            DESTINATION  ${TFM_ROOT_BINARY_DIR} )
     set (BL2_FILE_TO_PREPROCESS ${CMAKE_CURRENT_BINARY_DIR}/image_macros_to_preprocess_bl2.c)
     file(WRITE ${BL2_FILE_TO_PREPROCESS} ${BL2_PREPROCESSING})
     install(FILES ${BL2_FILE_TO_PREPROCESS}
-            DESTINATION ${CMAKE_BINARY_DIR} )
+            DESTINATION ${TFM_ROOT_BINARY_DIR} )
 endif()
