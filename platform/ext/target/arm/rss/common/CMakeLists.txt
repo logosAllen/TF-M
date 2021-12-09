@@ -330,7 +330,7 @@ if(BL_BUILD)
 
     target_link_libraries(platform_bl2
         PRIVATE
-            $<$<AND:$<BOOL:${CONFIG_TFM_BOOT_STORE_MEASUREMENTS}>,$<BOOL:${TFM_PARTITION_MEASURED_BOOT}>>:tfm_boot_status>
+            $<$<AND:$<BOOL:${CONFIG_TFM_BOOT_STORE_MEASUREMENTS}>,$<BOOL:${TFM_PARTITION_MEASURED_BOOT}>>:${TFM_SOURCE_DIR}/secure_fw/spm/include/boot>
     )
 
     target_compile_definitions(platform_bl2
