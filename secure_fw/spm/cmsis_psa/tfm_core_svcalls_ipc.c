@@ -6,6 +6,7 @@
  */
 
 #include <string.h>
+#include "current.h"
 #include "region.h"
 #include "spm_ipc.h"
 #include "svc_num.h"
@@ -122,7 +123,7 @@ uint32_t tfm_flih_prepare_depriv_flih(uint32_t *svc_args)
 {
     struct partition_t *p_curr_sp;
     struct partition_t *p_owner_sp = (struct partition_t *)svc_args[0];
-    uintptr_t sp_limit, stack;
+    uintptr_t sp_base, sp_limit, curr_stack, ctx_stack;
     struct context_ctrl_t flih_ctx_ctrl;
 
     /* Come too early before runtime setup, should not happen. */
@@ -130,32 +131,35 @@ uint32_t tfm_flih_prepare_depriv_flih(uint32_t *svc_args)
         tfm_core_panic();
     }
 
-    p_curr_sp = GET_CTX_OWNER(CURRENT_THREAD->p_context_ctrl);
-    sp_limit =
-           ((struct context_ctrl_t *)p_owner_sp->thrd.p_context_ctrl)->sp_limit;
+    p_curr_sp = GET_CURRENT_COMPONENT();
+    sp_base  = LOAD_ALLOCED_STACK_ADDR(p_owner_sp->p_ldinf)
+                                              + p_owner_sp->p_ldinf->stack_size;
+    sp_limit = LOAD_ALLOCED_STACK_ADDR(p_owner_sp->p_ldinf);
 
-    if (p_owner_sp == p_curr_sp) {
-        stack = (uintptr_t)__get_PSP();
+    curr_stack = (uintptr_t)__get_PSP();
+    if (curr_stack < sp_base && curr_stack > sp_limit) {
+        /* The IRQ Partition's stack is being used */
+        ctx_stack = curr_stack;
     } else {
-        stack = ((struct context_ctrl_t *)p_owner_sp->thrd.p_context_ctrl)->sp;
-
-        if (p_owner_sp->p_boundaries != p_curr_sp->p_boundaries) {
-            tfm_hal_update_boundaries(p_owner_sp->p_ldinf,
-                                      p_owner_sp->p_boundaries);
-        }
-
-        /*
-         * CURRENT_THREAD->p_context_ctrl is the svc_args[2] on MSP, safe to
-         * update it. It is only used to track the owner of the thread data,
-         * i.e. the partition that has been interrupted.
-         */
-        THRD_UPDATE_CUR_CTXCTRL(&(p_owner_sp->ctx_ctrl));
+        ctx_stack =
+                 ((struct context_ctrl_t *)p_owner_sp->thrd.p_context_ctrl)->sp;
     }
+
+    if (p_owner_sp->p_boundaries != p_curr_sp->p_boundaries) {
+        tfm_hal_update_boundaries(p_owner_sp->p_ldinf,
+                                  p_owner_sp->p_boundaries);
+    }
+
+    /*
+     * The CURRENT_COMPONENT has been stored on MSP by the SVC call, safe to
+     * update it.
+     */
+    SET_CURRENT_COMPONENT(p_owner_sp);
 
     tfm_arch_init_context(&flih_ctx_ctrl,
                           (uintptr_t)svc_args[1], NULL,
                           (uintptr_t)tfm_flih_func_return,
-                          sp_limit, stack);
+                          sp_limit, ctx_stack);
 
     (void)tfm_arch_refresh_hardware_context(&flih_ctx_ctrl);
 
@@ -169,25 +173,24 @@ uint32_t tfm_flih_return_to_isr(psa_flih_result_t result, uint32_t *msp)
     struct context_flih_ret_t *p_ctx_flih_ret =
                                                (struct context_flih_ret_t *)msp;
 
-    p_prev_sp = GET_CTX_OWNER(p_ctx_flih_ret->state_ctx.r2);
-    p_owner_sp = GET_CTX_OWNER(CURRENT_THREAD->p_context_ctrl);
+    p_prev_sp = (struct partition_t *)(p_ctx_flih_ret->state_ctx.r2);
+    p_owner_sp = GET_CURRENT_COMPONENT();
 
     if (p_owner_sp->p_boundaries != p_prev_sp->p_boundaries) {
         tfm_hal_update_boundaries(p_prev_sp->p_ldinf,
                                   p_prev_sp->p_boundaries);
     }
 
-    /* Restore context pointer */
-    THRD_UPDATE_CUR_CTXCTRL(p_ctx_flih_ret->state_ctx.r2);
+    /* Restore current component */
+    SET_CURRENT_COMPONENT(p_prev_sp);
 
-    tfm_arch_set_psplim(
-        ((struct context_ctrl_t *)CURRENT_THREAD->p_context_ctrl)->sp_limit);
+    tfm_arch_set_psplim(p_ctx_flih_ret->psplim);
     __set_PSP(p_ctx_flih_ret->psp);
 
     /* Set FLIH result to the ISR */
     p_ctx_flih_ret->state_ctx.r0 = (uint32_t)result;
 
-    return p_ctx_flih_ret->exc_ret;
+    return EXC_RETURN_HANDLER_S_MSP;
 }
 
 uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t exc_return,
