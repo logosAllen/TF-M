@@ -16,6 +16,7 @@ if(BL2)
             $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${PLATFORM_DIR}/ext/accelerator/interface>
             ${MCUBOOT_PATH}/boot/bootutil/include
             ${TFM_SOURCE_DIR}/bl2/ext/mcuboot/include
+            ${TFM_SOURCE_DIR}/secure_fw/spm/include/boot
     )
 
     target_sources(platform_bl2
@@ -59,15 +60,16 @@ if(BL2)
     )
 endif()
 
-#========================= Platform BL1_1 =====================================#
-
 if(BL1 AND PLATFORM_DEFAULT_BL1)
+    #========================= Platform BL1_1 =====================================#
+
     target_include_directories(platform_bl1_1_interface
         INTERFACE
             ${PLATFORM_DIR}
             ${PLATFORM_DIR}/include
             ${PLATFORM_DIR}/ext/cmsis
             ${PLATFORM_DIR}/ext/driver
+            ${TFM_SOURCE_DIR}/secure_fw/spm/include/boot
     )
 
     target_link_libraries(platform_bl1_1_interface
@@ -105,19 +107,17 @@ if(BL1 AND PLATFORM_DEFAULT_BL1)
         PRIVATE
             tfm_fih
             tfm_fih_headers
-            tfm_boot_status
     )
-endif()
 
-#========================= Platform BL1_2 =====================================#
+    #========================= Platform BL1_2 =====================================#
 
-if(BL1 AND PLATFORM_DEFAULT_BL1)
     target_include_directories(platform_bl1_2
         PRIVATE
             ${PLATFORM_DIR}
             ${PLATFORM_DIR}/include
             ${PLATFORM_DIR}/ext/cmsis
             ${PLATFORM_DIR}/ext/driver
+            ${TFM_SOURCE_DIR}/secure_fw/spm/include/boot
     )
 
     target_link_libraries(platform_bl1_2
@@ -154,8 +154,10 @@ if(BL1 AND PLATFORM_DEFAULT_BL1)
         PRIVATE
             tfm_fih
             tfm_fih_headers
-            tfm_boot_status
             platform_region_defs
             bl1_1_shared_lib_interface
     )
+
+    # BL1 reuses TF-M FIH
+    add_subdirectory(${TFM_SOURCE_DIR}/lib/fih ${CMAKE_CURRENT_BINARY_DIR}/fih)
 endif()

@@ -46,6 +46,25 @@ include(ExternalProject)
 # compatibility.
 set(CMAKE_INSTALL_MESSAGE NEVER)
 
+############################### Bootloader build ######################################
+
+if(BL2 AND BUILD_BOOTLOADER_INDEPENDENT)
+    list(APPEND TFM_BUILD_CONFIGS "-DBL2_INSTALL_PATH:PATH=${BL2_INSTALL_PATH}")
+
+    ExternalProject_Add(BL2
+        DOWNLOAD_COMMAND ""
+        SOURCE_DIR       ${CMAKE_CURRENT_SOURCE_DIR}/bl2
+        BINARY_DIR       ${CMAKE_CURRENT_BINARY_DIR}/bootloader
+        INSTALL_DIR      ${BL2_INSTALL_PATH}
+        CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${BL2_INSTALL_PATH};
+        CMAKE_CACHE_DEFAULT_ARGS ${TFM_BUILD_CONFIGS}
+    )
+
+    # Keep backward compatiable to previous build directory
+    install(DIRECTORY ${BL2_INSTALL_PATH}/ DESTINATION ${CMAKE_BINARY_DIR}/install)
+    install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/bootloader/bin/ DESTINATION ${CMAKE_BINARY_DIR}/bin)
+endif()
+
 ################################### TF-M SPE ###################################
 
 ExternalProject_Add(TF-M-SPE
@@ -56,6 +75,10 @@ ExternalProject_Add(TF-M-SPE
     CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${TFM_INSTALL_PATH}
     CMAKE_CACHE_DEFAULT_ARGS ${TFM_BUILD_CONFIGS}
 )
+
+if (BL2 AND BUILD_BOOTLOADER_INDEPENDENT)
+    add_dependencies(TF-M-SPE BL2)
+endif()
 
 # Keep backward compatiable to previous build directory
 install(DIRECTORY ${TFM_INSTALL_PATH}/ DESTINATION ${CMAKE_BINARY_DIR}/install)
