@@ -38,8 +38,8 @@ target_include_directories(bl0
 
 target_include_directories(bl0
     PUBLIC
-        ${CMAKE_SOURCE_DIR}/platform/ext/cmsis
-        ${CMAKE_SOURCE_DIR}/platform/include
+        ${PLATFORM_DIR}/ext/cmsis
+        ${PLATFORM_DIR}/include
 )
 
 target_compile_definitions(bl0
