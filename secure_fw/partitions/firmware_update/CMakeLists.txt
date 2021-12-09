@@ -67,7 +67,7 @@ target_compile_definitions(tfm_partition_defs
     TFM_PARTITION_FIRMWARE_UPDATE
 )
 # Generate firmware update feature
-configure_file(${CMAKE_SOURCE_DIR}/interface/include/psa/fwu_config.h.in
+configure_file(${TFM_ROOT_SOURCE_DIR}/interface/include/psa/fwu_config.h.in
                ${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h
                @ONLY)
 
