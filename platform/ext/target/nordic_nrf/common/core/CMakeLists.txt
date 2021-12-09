@@ -34,7 +34,7 @@ target_add_scatter_file(tfm_s
 =======
 if(S_BUILD)
     target_add_scatter_file(tfm_s
-        $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/target/nordic_nrf/common/core/gcc/nordic_nrf_s.ld>
+        $<$<C_COMPILER_ID:GNU>:${TFM_ROOT_SOURCE_DIR}/platform/ext/target/nordic_nrf/common/core/gcc/nordic_nrf_s.ld>
     )
 endif()
 >>>>>>> 053217877... Platform: Add build flags for modules in each platform

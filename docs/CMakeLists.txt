@@ -9,7 +9,7 @@ cmake_minimum_required(VERSION 3.15)
 
 add_custom_target(docs)
 
-list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
+list(APPEND CMAKE_MODULE_PATH ${TFM_ROOT_SOURCE_DIR}/cmake)
 
 find_package(Sphinx)
 find_package(Doxygen 1.8.0)
@@ -24,7 +24,7 @@ set(SPHINXCFG_CONFIG_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 set(SPHINXCFG_OUTPUT_PATH ${CMAKE_CURRENT_BINARY_DIR}/user_guide)
 
 set(DOXYCFG_OUTPUT_PATH ${CMAKE_CURRENT_BINARY_DIR}/reference_manual)
-set(DOXYCFG_DOXYGEN_CFG_DIR ${CMAKE_SOURCE_DIR}/doxygen)
+set(DOXYCFG_DOXYGEN_CFG_DIR ${TFM_ROOT_SOURCE_DIR}/doxygen)
 
 # Enable to request the interface to build the doxygen documentation as well
 set(DOXYCFG_DOXYGEN_BUILD False)
@@ -51,18 +51,18 @@ add_dependencies(docs tfm_docs_userguide_pdf)
 
 ################################## DOXYGEN #####################################
 
-configure_file(${CMAKE_SOURCE_DIR}/doxygen/Doxyfile.in ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile @ONLY)
-file(GLOB_RECURSE DOXYCFG_DOC_FILES ${CMAKE_SOURCE_DIR}/*.c ${CMAKE_SOURCE_DIR}/*.h)
+configure_file(${TFM_ROOT_SOURCE_DIR}/doxygen/Doxyfile.in ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile @ONLY)
+file(GLOB_RECURSE DOXYCFG_DOC_FILES ${TFM_ROOT_SOURCE_DIR}/*.c ${TFM_ROOT_SOURCE_DIR}/*.h)
 
 add_custom_command(OUTPUT ${DOXYCFG_OUTPUT_PATH}/html
     OUTPUT ${DOXYCFG_OUTPUT_PATH}/latex
     OUTPUT ${DOXYCFG_OUTPUT_PATH}/latex/refman.pdf
     COMMAND ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    WORKING_DIRECTORY ${TFM_ROOT_SOURCE_DIR}
     DEPENDS ${DOXYCFG_DOC_FILES}
 )
 add_custom_target(tfm_docs_refman_html ALL
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    WORKING_DIRECTORY ${TFM_ROOT_SOURCE_DIR}
     DEPENDS ${DOXYCFG_OUTPUT_PATH}/html
 )
 add_dependencies(docs tfm_docs_refman_html)

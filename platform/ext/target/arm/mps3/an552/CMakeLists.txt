@@ -91,7 +91,7 @@ if(S_BUILD)
             native_drivers
             partition
             services/src
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             ${PLATFORM_DIR}/ext/target/arm/drivers/flash/emulated
             ${PLATFORM_DIR}/ext/target/arm/drivers/flash/common
             ${PLATFORM_DIR}/ext/target/arm/drivers/usart/cmsdk
@@ -172,7 +172,7 @@ if(NS_BUILD)
         PUBLIC
             .
             ${PLATFORM_DIR}/ext/common
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             cmsis_drivers
             cmsis_drivers/config
             device
@@ -181,6 +181,7 @@ if(NS_BUILD)
             device/source/armclang
             native_drivers
             partition
+<<<<<<< HEAD
             ${PLATFORM_DIR}/ext/cmsis
             ${PLATFORM_DIR}/ext/target/arm/drivers/flash/emulated
             ${PLATFORM_DIR}/ext/target/arm/drivers/flash/common
@@ -189,6 +190,9 @@ if(NS_BUILD)
             ${PLATFORM_DIR}/ext/target/arm/drivers/mpc_sie
             ${PLATFORM_DIR}/ext/target/arm/drivers/counter/armv8m
             ${PLATFORM_DIR}/ext/target/arm/drivers/timer/armv8m
+=======
+            ${TFM_ROOT_SOURCE_DIR}/platform/ext/cmsis
+>>>>>>> 98390e260... Build: Define the top-level directories
     )
 endif()
 
@@ -226,7 +230,7 @@ if(BL_BUILD)
 
         PRIVATE
             .
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             ${PLATFORM_DIR}/ext/common
     )
 endif()

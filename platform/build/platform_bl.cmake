@@ -15,7 +15,7 @@ if(BL2)
         PUBLIC
             $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${PLATFORM_DIR}/ext/accelerator/interface>
             ${MCUBOOT_PATH}/boot/bootutil/include
-            ${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/include
+            ${TFM_ROOT_SOURCE_DIR}/bl2/ext/mcuboot/include
     )
 
     target_sources(platform_bl2

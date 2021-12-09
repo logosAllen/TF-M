@@ -82,7 +82,7 @@ if(S_BUILD)
             native_drivers
             partition
             services/src
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             ${PLATFORM_DIR}/ext/target/arm/drivers/flash/emulated
             ${PLATFORM_DIR}/ext/target/arm/drivers/flash/common
             ${PLATFORM_DIR}/ext/target/arm/drivers/usart/cmsdk
@@ -154,7 +154,7 @@ if(NS_BUILD)
         PUBLIC
             .
             ${PLATFORM_DIR}/ext/common
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             cmsis_drivers
             cmsis_drivers/config
             device
@@ -207,7 +207,7 @@ if(BL_BUILD)
 
         PRIVATE
             .
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             ${PLATFORM_DIR}/ext/common
     )
 endif()
