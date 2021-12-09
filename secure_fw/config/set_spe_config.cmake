@@ -7,6 +7,9 @@
 
 # Control platform build
 set(S_BUILD ON)
+if(BL2 AND NOT BUILD_BOOTLOADER_INDEPENDENT)
+    set(BL_BUILD ON)
+endif()
 
 set(CONFIG_PATH ${TFM_ROOT_SOURCE_DIR}/config)
 
@@ -35,7 +38,3 @@ include(${CONFIG_PATH}/set_config.cmake)
 # Set secure log configs
 # It also depends on regression test config.
 include(${CMAKE_CURRENT_LIST_DIR}/tfm_secure_log.cmake)
-
-if(BL2 OR BL1)
-    set(BL_BUILD ON)
-endif()

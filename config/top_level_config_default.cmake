@@ -37,3 +37,6 @@ set(TEST_PSA_API                        ""          CACHE STRING    "Which (if a
 set(TFM_INSTALL_PATH                    ${TFM_ROOT_BINARY_DIR}/tfm/install  CACHE PATH "Path to which to install TF-M files in SPE build")
 
 set(SHARED_REPO_PATH_FILE               ${TFM_ROOT_BINARY_DIR}/shared_repo_path.cmake CACHE PATH "A file to collect shared external repositories already downloaded")
+
+set(TFM_CODE_SHARING                    OFF         CACHE BOOL      "Enable code sharing between MCUboot and secure firmware")
+set(BUILD_BOOTLOADER_INDEPENDENT        ON          CACHE BOOL      "Build bootloaders (BL1/BL2) independently from TF-M build")
