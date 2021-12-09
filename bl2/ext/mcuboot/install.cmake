@@ -41,3 +41,8 @@ endif()
 
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/image_sign_config.cmake.in
                ${IMAGE_SIGNING_INSTALL_PATH}/image_sign_config.cmake @ONLY)
+
+if (NOT TFM_CODE_SHARING)
+    install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/mcuboot_config
+            DESTINATION ${CMAKE_BINARY_DIR}/install/ext/mcuboot/)
+endif()
