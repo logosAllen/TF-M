@@ -78,7 +78,7 @@ target_include_directories(device_definition
         ${PLATFORM_DIR}/ext/target/arm/drivers/counter/armv8m
         ${PLATFORM_DIR}/ext/target/arm/drivers/timer/armv8m
         ${CMAKE_CURRENT_SOURCE_DIR}/device/config
-        ${CMAKE_SOURCE_DIR}
+        ${TFM_SOURCE_DIR}
 )
 
 #========================= CMSIS lib ===============================#

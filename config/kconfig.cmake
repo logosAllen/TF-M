@@ -16,7 +16,7 @@
 set(KCONFIG_OUTPUT_DIR  ${CMAKE_BINARY_DIR}/kconfig)
 
 set(DOTCONFIG_FILE      ${KCONFIG_OUTPUT_DIR}/.config)
-set(ROOT_KCONFIG        ${CMAKE_SOURCE_DIR}/Kconfig)
+set(ROOT_KCONFIG        ${TFM_SOURCE_DIR}/Kconfig)
 set(PLATFORM_KCONFIG    ${TARGET_PLATFORM_PATH}/Kconfig)
 
 if(TFM_PROFILE)
@@ -215,7 +215,7 @@ list(APPEND CONFIG_FILE_LIST
             ${COMMAND_LINE_CONFIG_TO_FILE})
 
 # Set up ENV variables for the tfm_kconfig.py which are then consumed by Kconfig files.
-set(KCONFIG_ENV_VARS "TFM_SOURCE_DIR=${CMAKE_SOURCE_DIR} \
+set(KCONFIG_ENV_VARS "TFM_SOURCE_DIR=${TFM_SOURCE_DIR} \
                       TFM_VERSION=${TFM_VERSION} \
                       PLATFORM_PATH=${PLATFORM_KCONFIG_PATH} \
                       CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}")
@@ -244,7 +244,7 @@ find_package(Python3)
 
 execute_process(
     COMMAND
-    ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/kconfig/tfm_kconfig.py
+    ${Python3_EXECUTABLE} ${TFM_SOURCE_DIR}/tools/kconfig/tfm_kconfig.py
     -k ${ROOT_KCONFIG} -o ${KCONFIG_OUTPUT_DIR}
     --envs ${KCONFIG_ENV_VARS}
     --config-files ${CONFIG_FILE_LIST}
@@ -274,29 +274,29 @@ if(EXISTS ${TARGET_PLATFORM_PATH}/reg_config_override.cmake)
 endif()
 
 # Load build type config, setting options not already set
-if(EXISTS ${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
-    include(${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
+if(EXISTS ${CMAKE_CURRENT_LIST_DIR}/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
+    include(${CMAKE_CURRENT_LIST_DIR}/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
 endif()
 
 # Load bl1 config
 if(BL1 AND PLATFORM_DEFAULT_BL1)
-    include(${CMAKE_SOURCE_DIR}/bl1/config/bl1_config_default.cmake)
+    include(${TFM_SOURCE_DIR}/bl1/config/bl1_config_default.cmake)
 endif()
 
 # Load MCUboot specific default.cmake
 if(NOT DEFINED BL2 OR BL2)
-    include(${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/mcuboot_default_config.cmake)
+    include(${TFM_SOURCE_DIR}/bl2/ext/mcuboot/mcuboot_default_config.cmake)
 endif()
 
 # Include FWU partition configs.
-include(config/tfm_fwu_config.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/tfm_fwu_config.cmake)
 
 # Include coprocessor configs
-include(config/cp_config_default.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/cp_config_default.cmake)
 
 # Load defaults, setting options not already set
-include(config/config_base.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/config_base.cmake)
 
 # Set secure log configs
 # It also depends on regression test config.
-include(config/tfm_secure_log.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/tfm_secure_log.cmake)
