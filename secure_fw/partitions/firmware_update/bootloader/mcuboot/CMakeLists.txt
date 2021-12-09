@@ -7,6 +7,10 @@
 cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0079 NEW)
 
+if(BUILD_BOOTLOADER_INDEPENDENT)
+    include(${BL2_INSTALL_PATH}/mcuboot_secure_config.cmake)
+endif()
+
 add_library(tfm_fwu_mcuboot_util INTERFACE)
 
 target_sources(tfm_fwu_mcuboot_util
@@ -21,7 +25,7 @@ target_sources(tfm_fwu_mcuboot_util
 
 target_include_directories(tfm_fwu_mcuboot_util
     INTERFACE
-        ${CMAKE_BINARY_DIR}/bl2/ext/mcuboot
+        $<$<BOOL:${BUILD_BOOTLOADER_INDEPENDENT}>:${BL2_INSTALL_PATH}>
         ${TFM_SOURCE_DIR}/bl2/ext/mcuboot/include
         ${MCUBOOT_PATH}/boot/bootutil/include
         ${MCUBOOT_PATH}/boot/bootutil/src
@@ -32,6 +36,7 @@ target_include_directories(tfm_fwu_mcuboot_util
 target_link_libraries(tfm_fwu_mcuboot_util
     INTERFACE
         platform_region_defs
+        $<$<NOT:$<BOOL:${BUILD_BOOTLOADER_INDEPENDENT}>>:mcuboot_config>
 )
 
 target_link_libraries(tfm_psa_rot_partition_fwu
