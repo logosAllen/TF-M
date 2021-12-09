@@ -38,3 +38,5 @@ set(TFM_BINARY_DIR                      ${TFM_ROOT_BINARY_DIR}/tfm CACHE PATH "B
 set(TFM_INSTALL_PATH                    ${TFM_BINARY_DIR}/install  CACHE PATH "Path to which to install TF-M files in SPE build")
 
 set(SHARED_REPO_PATH_FILE               ${TFM_ROOT_BINARY_DIR}/shared_repo_path.cmake CACHE PATH "A file to collect shared external repositories already downloaded")
+
+set(TFM_CODE_SHARING                    OFF         CACHE BOOL      "Enable code sharing between MCUboot and secure firmware")
