@@ -240,16 +240,12 @@ if(BL_BUILD)
         PRIVATE
             ${PLATFORM_DIR}/..
             native_drivers
+            $<$<AND:$<BOOL:${CONFIG_TFM_BOOT_STORE_MEASUREMENTS}>,$<BOOL:${TFM_PARTITION_MEASURED_BOOT}>>:${TFM_ROOT_SOURCE_DIR}/secure_fw/spm/include/boot>
     )
 
     target_sources(bl2
         PRIVATE
             bl2/flash_map_bl2.c
-    )
-
-    target_link_libraries(platform_bl2
-        PRIVATE
-            $<$<AND:$<BOOL:${CONFIG_TFM_BOOT_STORE_MEASUREMENTS}>,$<BOOL:${TFM_PARTITION_MEASURED_BOOT}>>:tfm_boot_status>
     )
 
     target_compile_definitions(platform_bl2
