@@ -33,6 +33,24 @@
       "message": "I assume this should be ER_VENEER.\n\nI am currently unable to build with ARMCLANG and I\u0027ll pause my attempts at porting this patch to IAR until the dust has settled and that things can be built with both ARMCLANG and GNUARM.",
       "revId": "f2d3ddce840c9dfb41044e46b4242caf235eaf40",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd0f19d_16af8c15",
+        "filename": "platform/ext/target/arm/musca_b1/sse_200/tfm_hal_isolation.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-09T10:20:57Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "558586e6_20c9c982",
+      "revId": "f2d3ddce840c9dfb41044e46b4242caf235eaf40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
