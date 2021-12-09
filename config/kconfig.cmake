@@ -16,7 +16,7 @@
 set(KCONFIG_OUTPUT_DIR  ${CMAKE_BINARY_DIR}/kconfig)
 
 set(DOTCONFIG_FILE      ${KCONFIG_OUTPUT_DIR}/.config)
-set(ROOT_KCONFIG        ${CMAKE_SOURCE_DIR}/Kconfig)
+set(ROOT_KCONFIG        ${TFM_SOURCE_DIR}/Kconfig)
 set(PLATFORM_KCONFIG    ${TARGET_PLATFORM_PATH}/Kconfig)
 
 # This function parses the input ${cmake_file} to get normal CMake variables and their values in the
@@ -193,12 +193,12 @@ string(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWERCASE)
 
 # TF-M profile config file
 if(TFM_PROFILE)
-    set(TFM_PROFILE_KCONFIG_FILE ${CMAKE_SOURCE_DIR}/config/profile/${TFM_PROFILE}.conf)
+    set(TFM_PROFILE_KCONFIG_FILE ${TFM_SOURCE_DIR}/config/profile/${TFM_PROFILE}.conf)
     if(NOT EXISTS ${TFM_PROFILE_KCONFIG_FILE})
         message(FATAL_ERROR "No such file: ${TFM_PROFILE_KCONFIG_FILE}, please check ${TFM_PROFILE} is right.")
     endif()
 
-    set(TFM_PROFILE_TEST_KCONFIG_FILE ${CMAKE_SOURCE_DIR}/lib/ext/tf-m-tests/${TFM_PROFILE}_test.conf)
+    set(TFM_PROFILE_TEST_KCONFIG_FILE ${TFM_SOURCE_DIR}/lib/ext/tf-m-tests/${TFM_PROFILE}_test.conf)
     if(NOT EXISTS ${TFM_PROFILE_TEST_KCONFIG_FILE})
         message(FATAL_ERROR "No such file: ${TFM_PROFILE_TEST_KCONFIG_FILE}, please check ${TFM_PROFILE} is right.")
     endif()
@@ -229,7 +229,7 @@ list(APPEND CONFIG_FILE_LIST
             ${COMMAND_LINE_CONFIG_TO_FILE})
 
 # Set up ENV variables for the tfm_kconfig.py which are then consumed by Kconfig files.
-set(KCONFIG_ENV_VARS "TFM_SOURCE_DIR=${CMAKE_SOURCE_DIR} \
+set(KCONFIG_ENV_VARS "TFM_SOURCE_DIR=${TFM_SOURCE_DIR} \
                       PLATFORM_PATH=${PLATFORM_KCONFIG_PATH} \
                       CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE_LOWERCASE}")
 
@@ -257,12 +257,12 @@ find_package(Python3)
 
 execute_process(
     COMMAND
-    ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/kconfig/tfm_kconfig.py
+    ${Python3_EXECUTABLE} ${TFM_SOURCE_DIR}/tools/kconfig/tfm_kconfig.py
     -k ${ROOT_KCONFIG} -o ${KCONFIG_OUTPUT_DIR}
     --envs ${KCONFIG_ENV_VARS}
     --config-files ${CONFIG_FILE_LIST}
     ${MENUCONFIG_ARG}
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    WORKING_DIRECTORY ${TFM_SOURCE_DIR}
     RESULT_VARIABLE ret
 )
 
