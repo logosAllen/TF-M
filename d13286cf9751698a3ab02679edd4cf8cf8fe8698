@@ -16,6 +16,24 @@
       "message": "I\u0027d suggest to use p_irq_info as a pointer instead of a array address.\nThen you can skip all the indexing.\n\n        p_partition-\u003esignals_allowed |\u003d p_irq_info-\u003esignal;\n\n        if (p_irq_info-\u003einit(p_partition, p_irq_info) !\u003d TFM_HAL_SUCCESS) {\n            tfm_core_panic();\n        }\n\n        if ((p_ldinf-\u003epsa_ff_ver \u0026 PARTITION_INFO_VERSION_MASK) \u003d\u003d 0x0100) {\n            tfm_hal_irq_enable(p_irq_info-\u003esource);\n        } else if ((p_ldinf-\u003epsa_ff_ver \u0026 PARTITION_INFO_VERSION_MASK)\n                                                                    \u003d\u003d 0x0101) {\n            tfm_hal_irq_disable(p_irq_info-\u003esource);\n        }\n\n        p_irq_info++;",
       "revId": "d13286cf9751698a3ab02679edd4cf8cf8fe8698",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef63d04_43568487",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-09T10:14:50Z",
+      "side": 1,
+      "message": "Yeah, I hesitated between the two solutions.\nSince someone has a preference, let\u0027s pick that one.",
+      "parentUuid": "6148c893_59081b51",
+      "revId": "d13286cf9751698a3ab02679edd4cf8cf8fe8698",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
