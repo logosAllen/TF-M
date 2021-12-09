@@ -29,8 +29,8 @@ if(SPE_BUILD)
         mailbox/mailbox_ipc_intr.c
     )
     target_add_scatter_file(tfm_s
-        $<$<C_COMPILER_ID:ARMClang>:${CMAKE_SOURCE_DIR}/platform/ext/common/armclang/tfm_common_s.sct>
-        $<$<C_COMPILER_ID:GNU>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
+        $<$<C_COMPILER_ID:ARMClang>:${PLATFORM_DIR}/ext/common/armclang/tfm_common_s.sct>
+        $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/common/gcc/tfm_common_s.ld>
     )
 endif()
 
@@ -84,7 +84,7 @@ if(SPE_BUILD)
             tfm_hal_multi_core.c
             tfm_hal_platform.c
             uart_stdout.c
-            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
+            ${PLATFORM_DIR}/ext/common/tfm_hal_nvic.c
             $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
     )
 endif()

@@ -70,7 +70,7 @@ if(SPE_BUILD)
             ${NRF_FOLDER_PATH}/spm_hal.c
             ${NRF_FOLDER_PATH}/tfm_hal_isolation.c
             ${NRF_FOLDER_PATH}/tfm_hal_platform_common.c
-            ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
+            ${${PLATFORM_DIR}}/ext/common/tfm_hal_nvic.c
         PUBLIC
             plat_test.c
     )
