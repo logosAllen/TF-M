@@ -55,7 +55,7 @@ add_library(platform_ns_fih_headers INTERFACE)
 
 target_include_directories(platform_ns_fih_headers
     INTERFACE
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib/fih/inc>
+        $<BUILD_INTERFACE:${TFM_ROOT_SOURCE_DIR}/lib/fih/inc>
 )
 
 # Turn off TF-M FIH in non-secure build. Only include the dummy definitions
