@@ -7,7 +7,21 @@
 
 cmake_minimum_required(VERSION 3.15)
 
+include(${CMAKE_CURRENT_SOURCE_DIR}/set_bl2_config.cmake)
+
+########################### Compiler configuration #############################
+
+# Reset the toolchain flags
+include(${TFM_TOOLCHAIN_FILE})
+set(CMAKE_PROJECT_INCLUDE_BEFORE ${TFM_TOP_SOURCE_DIR}/cmake/disable_compiler_detection.cmake)
+
 project("Bootloader" VERSION 0.1.0 LANGUAGES C ASM)
+
+tfm_toolchain_reload_compiler()
+
+############################## Config Check ####################################
+
+include(${TFM_TOP_SOURCE_DIR}/config/check_config.cmake)
 
 add_executable(bl2
     src/flash_map.c
@@ -17,6 +31,8 @@ add_executable(bl2
     $<$<BOOL:${PLATFORM_DEFAULT_PROVISIONING}>:src/provisioning.c>
 )
 
+add_subdirectory(${TFM_TOP_SOURCE_DIR}/lib/ext/mcuboot
+                 ${CMAKE_CURRENT_BINARY_DIR}/mcuboot)
 add_subdirectory(ext/mcuboot)
 
 set_target_properties(bl2
@@ -29,11 +45,6 @@ target_include_directories(bl2
     PRIVATE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<BUILD_INTERFACE:${MCUBOOT_PATH}/boot/bootutil/src>
-)
-
-target_link_libraries(bl2
-    PRIVATE
-        tfm_boot_status
 )
 
 target_compile_options(bl2
@@ -130,6 +141,17 @@ target_compile_options(bl2_mbedx509
     PRIVATE
         ${BL2_COMPILER_CP_FLAG}
 )
+
+############################### BL2 platform ###################################
+
+add_subdirectory(platform)
+
+################################ Crypto HW #####################################
+
+if(CRYPTO_HW_ACCELERATOR)
+    add_subdirectory(${PLATFORM_DIR}/ext/accelerator
+                     ${CMAKE_CURRENT_BINARY_DIR}/platform/ext/accelerator)
+endif()
 
 ############################### CODE SHARING ###################################
 
