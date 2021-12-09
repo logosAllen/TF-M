@@ -23,8 +23,8 @@ target_include_directories(psa_adac_cc312
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api
-        ${CMAKE_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/rnd_dma/local
+        ${TFM_ROOT_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api
+        ${TFM_ROOT_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/rnd_dma/local
 )
 
 target_compile_options(psa_adac_cc312
