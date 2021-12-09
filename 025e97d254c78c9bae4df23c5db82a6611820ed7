@@ -684,6 +684,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae11364f_0bdc91c7",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-09T02:20:12Z",
+      "side": 1,
+      "message": "- \"your proposal will fail only in the case where STATIC_HANDLE_NUM_LIMIT is bigger than 0x8000_0000 I guess\"\n\nI don\u0027t think that case would fail.\nAssume the STATIC_HANDLE_NUM_LIMIT is 0x8000_0008, (0x8000_0000 - 0x8000_0007) are valid index values. Although these values are negative as a signed int.\nIn this case, the \"index\" cannot be represented by int32_t anymore as the max value of int32_t is 0x7FFF_FFFF.",
+      "parentUuid": "d3b7dcf7_3d94cd4f",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "025e97d254c78c9bae4df23c5db82a6611820ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dce25742_a168251f",
