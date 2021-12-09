@@ -38,6 +38,14 @@ endif()
 # Load top-level default settings
 include(${CMAKE_CURRENT_LIST_DIR}/root_config_default.cmake)
 
+# Build bootloaders and TF-M together when TFM_CODE_SHARING is enabled.
+# Override BUILD_BOOTLOADER_INDEPENDENT in the top-level configuration to make it take effect
+# before calling ExternalProject_Add()
+if(TFM_CODE_SHARING)
+    set(BUILD_BOOTLOADER_INDEPENDENT    OFF    CACHE BOOL    "Build bootloaders (BL1/BL2) independently from TF-M build")
+endif()
+list(APPEND TFM_BUILD_CONFIGS "-DBUILD_BOOTLOADER_INDEPENDENT:BOOL=${BUILD_BOOTLOADER_INDEPENDENT}")
+
 ############################# External dependencies ############################
 
 set(SHARED_REPO_PATH_FILE    ${TFM_BINARY_DIR}/shared_repo_path.cmake)
@@ -55,8 +63,5 @@ include(${TFM_SOURCE_DIR}/lib/ext/tf-m-tests/fetch_repo.cmake)
 
 list(APPEND TFM_BUILD_CONFIGS "-DTFM_SOURCE_DIR:PATH=${TFM_SOURCE_DIR}")
 list(APPEND TFM_BUILD_CONFIGS "-DTFM_BINARY_DIR:PATH=${TFM_BINARY_DIR}")
-if (BL2)
-    list(APPEND TFM_BUILD_CONFIGS "-DBL2_INSTALL_PATH:PATH=${TFM_BINARY_DIR}/bl2/install")
-endif()
 list(APPEND TFM_BUILD_CONFIGS "-DTFM_TEST_REPO_PATH:PATH=${TFM_TEST_REPO_PATH}")
 list(APPEND TFM_BUILD_CONFIGS "-DTFM_TEST_PATH:PATH=${TFM_TEST_PATH}")
