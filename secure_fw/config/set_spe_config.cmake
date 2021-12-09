@@ -109,7 +109,3 @@ include(${CMAKE_CURRENT_LIST_DIR}/tfm_secure_log.cmake)
 if(EXISTS ${SHARED_REPO_PATH_FILE})
     include(${SHARED_REPO_PATH_FILE})
 endif()
-
-if(BL2 OR BL1)
-    set(BL_BUILD ON)
-endif()
