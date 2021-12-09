@@ -102,4 +102,5 @@ if(BL1 AND PLATFORM_DEFAULT_BL1)
             tfm_boot_status
     )
 
+    add_subdirectory(${TFM_ROOT_SOURCE_DIR}/lib/fih ${CMAKE_CURRENT_BINARY_DIR}/fih)
 endif()

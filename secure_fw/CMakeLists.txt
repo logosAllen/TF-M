@@ -152,16 +152,10 @@ endif()
 add_subdirectory(${TFM_ROOT_SOURCE_DIR}/interface
                  ${CMAKE_CURRENT_BINARY_DIR}/interface)
 
-if(BL2)
+if(BL2 AND TFM_CODE_SHARING)
     add_subdirectory(${TFM_ROOT_SOURCE_DIR}/bl2
                      ${CMAKE_CURRENT_BINARY_DIR}/bl2)
-endif()
-if(BL1 AND PLATFORM_DEFAULT_BL1)
-    add_subdirectory(${TFM_ROOT_SOURCE_DIR}/bl1/bl1_2
-                     ${CMAKE_CURRENT_BINARY_DIR}/bl1/bl1_2)
-    add_subdirectory(${TFM_ROOT_SOURCE_DIR}/bl1/bl1_1
-                     ${CMAKE_CURRENT_BINARY_DIR}/bl1/bl1_1)
-endif()
+endif()                
 
 add_subdirectory(${TFM_ROOT_SOURCE_DIR}/platform ${CMAKE_CURRENT_BINARY_DIR}/platform)
 
