@@ -40,7 +40,6 @@ target_include_directories(platform_bl2
         Native_Driver
         ${TFM_ROOT_SOURCE_DIR}/bl2/ext/mcuboot/include # for fih.h interop only
         ${MCUBOOT_PATH}/boot/bootutil/include # for fault_injection_hardening.h only
-        ${CMAKE_BINARY_DIR}/bl2/ext/mcuboot # for mcuboot_config.h only
         Native_Driver
         Libraries
 )
