@@ -52,7 +52,7 @@ target_sources(bl1
 # Needed for the GCC startup files
 target_include_directories(bl1
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/platform/include
+        ${PLATFORM_DIR}/include
 )
 
 # target_add_scatter_file(bl1) cannot be used as it would add the platform_region_defs dependency
@@ -178,20 +178,20 @@ target_include_directories(bl1_main
 # Configurations based on platform/CMakeLists.txt
 target_include_directories(bl1_main
     PRIVATE
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/include>
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/ext/cmsis>
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/ext/driver>
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/ext/common>
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/ext>
-        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_SOURCE_DIR}/platform/ext/accelerator/interface>
+        $<BUILD_INTERFACE:${PLATFORM_DIR}/include>
+        $<BUILD_INTERFACE:${PLATFORM_DIR}/ext/cmsis>
+        $<BUILD_INTERFACE:${PLATFORM_DIR}/ext/driver>
+        $<BUILD_INTERFACE:${PLATFORM_DIR}/ext/common>
+        $<BUILD_INTERFACE:${PLATFORM_DIR}/ext>
+        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${PLATFORM_DIR}/ext/accelerator/interface>
 )
 
 target_sources(bl1_main
     PRIVATE
-        $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${CMAKE_SOURCE_DIR}/platform/ext/common/uart_stdout.c>
-        $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:${CMAKE_SOURCE_DIR}/platform/ext/common/template/nv_counters.c>
-        $<$<OR:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>,$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_SOURCE_DIR}/platform/ext/common/template/flash_otp_nv_counters_backend.c>
-        $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:${CMAKE_SOURCE_DIR}/platform/ext/common/template/otp_flash.c>
+        $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${PLATFORM_DIR}/ext/common/uart_stdout.c>
+        $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:${PLATFORM_DIR}/ext/common/template/nv_counters.c>
+        $<$<OR:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>,$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${PLATFORM_DIR}/ext/common/template/flash_otp_nv_counters_backend.c>
+        $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:${PLATFORM_DIR}/ext/common/template/otp_flash.c>
 )
 
 target_link_libraries(bl1_main
