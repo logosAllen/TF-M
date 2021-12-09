@@ -19,5 +19,5 @@ fetch_remote_library(
 )
 
 if (NOT LIB_BINARY_PATH_VAR)
-set(LIBMETAL_BIN_PATH "${CMAKE_SOURCE_DIR}/build/lib/ext/libmetal-subbuild" CACHE PATH "Path to build directory of libmetal.")
+set(LIBMETAL_BIN_PATH "${TFM_ROOT_SOURCE_DIR}/build/lib/ext/libmetal-subbuild" CACHE PATH "Path to build directory of libmetal.")
 endif()

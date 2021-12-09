@@ -17,7 +17,7 @@ fetch_remote_library(
 )
 
 if (NOT LIB_BINARY_PATH_VAR)
-set(PLATFORM_PSA_ADAC_BUILD_PATH "${CMAKE_SOURCE_DIR}/build/lib/ext/libpsaadac-build" CACHE PATH "Path to build directory of psa-adac.")
+set(PLATFORM_PSA_ADAC_BUILD_PATH "${TFM_ROOT_SOURCE_DIR}/build/lib/ext/libpsaadac-build" CACHE PATH "Path to build directory of psa-adac.")
 endif()
 
 set(PSA_ADAC_TARGET "trusted-firmware-m")
