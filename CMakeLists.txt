@@ -22,6 +22,12 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 include(version)
 include(remote_library)
 
+# Root source directory points to the current root directory, for various build
+# components to locate dependencies under the root directory.
+set(TFM_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+# Root binary directory to hold build outputs
+set(TFM_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR})
+
 ############################ CONFIGURATION #####################################
 include(config/pre_config.cmake)
 
