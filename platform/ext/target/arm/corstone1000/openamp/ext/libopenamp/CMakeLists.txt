@@ -17,5 +17,5 @@ fetch_remote_library(
 )
 
 if (NOT LIB_BINARY_PATH_VAR)
-set(LIBOPENAMP_BIN_PATH "${CMAKE_SOURCE_DIR}/build/lib/ext/libopenamp-subbuild" CACHE PATH "Path to build directory of open-amp.")
+set(LIBOPENAMP_BIN_PATH "${TFM_ROOT_SOURCE_DIR}/build/lib/ext/libopenamp-subbuild" CACHE PATH "Path to build directory of open-amp.")
 endif()
