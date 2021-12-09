@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e750c42_da84ab03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-09T10:04:19Z",
+      "side": 1,
+      "message": "Well, it does not.\nShould this be supported?",
+      "parentUuid": "64daa3f7_4ca6cd87",
+      "revId": "a81c9adac8982bea5e8345ebd8ec287c4c9c1592",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd409a22_71b13ea2",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77135bde_67d7e6c2",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-09T10:04:19Z",
+      "side": 1,
+      "message": "You\u0027re right. I guess this should work:\n\u0027#define\\s+{}\\s+.*\u0027",
+      "parentUuid": "fd409a22_71b13ea2",
+      "range": {
+        "startLine": 74,
+        "startChar": 42,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "a81c9adac8982bea5e8345ebd8ec287c4c9c1592",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "915362a8_e5e53ca6",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 5
@@ -54,6 +96,30 @@
       "writtenOn": "2021-12-07T09:15:42Z",
       "side": 1,
       "message": "How about: macro_def \u003d result[0].split()[-1].strip(\u0027()\u0027)\n\n.split() splits the string by the blank string(\u0027\\s\\t\\n\u0027) by default.",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 70
+      },
+      "revId": "a81c9adac8982bea5e8345ebd8ec287c4c9c1592",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546b65de_19692ed8",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-09T10:04:19Z",
+      "side": 1,
+      "message": "Cool one.",
+      "parentUuid": "915362a8_e5e53ca6",
       "range": {
         "startLine": 80,
         "startChar": 8,
