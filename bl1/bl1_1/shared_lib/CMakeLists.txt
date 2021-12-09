@@ -12,11 +12,11 @@ target_include_directories(bl1_1_shared_lib_interface
     INTERFACE
         interface
         $<$<BOOL:${TFM_BL1_DEFAULT_OTP}>:${CMAKE_CURRENT_SOURCE_DIR}/otp>
+        ${TFM_SOURCE_DIR}/interface/include
 )
 
 target_link_libraries(bl1_1_shared_lib_interface
     INTERFACE
-        psa_interface
         tfm_fih_headers
 )
 

@@ -11,7 +11,17 @@ cmake_policy(SET CMP0079 NEW)
 ########################### Secure IMAGE SIGNING ###############################
 
 set(TFM_MCUBOOT_SOURCE_DIR ${TFM_SOURCE_DIR}/bl2/ext/mcuboot)
-set(TFM_S_LAYOUT           $<TARGET_OBJECTS:signing_layout_s>)
+
+if(BUILD_BOOTLOADER_INDEPENDENT)
+    include(${BL2_INSTALL_PATH}/mcuboot_secure_config.cmake)
+    if (MCUBOOT_IMAGE_NUMBER GREATER 1)
+        set(TFM_S_LAYOUT ${BL2_INSTALL_PATH}/layout_files/signing_layout_s.o)
+    else()
+        set(TFM_S_LAYOUT ${BL2_INSTALL_PATH}/layout_files/signing_layout_s_ns.o)
+    endif()
+else()
+    set(TFM_S_LAYOUT     $<TARGET_OBJECTS:signing_layout_s>)
+endif()
 
 find_package(Python3)
 

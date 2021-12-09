@@ -16,6 +16,7 @@ if(BL2)
             $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${PLATFORM_DIR}/ext/accelerator/interface>
             ${MCUBOOT_PATH}/boot/bootutil/include
             ${TFM_SOURCE_DIR}/bl2/ext/mcuboot/include
+            ${TFM_SOURCE_DIR}/secure_fw/spm/include/boot
     )
 
     target_sources(platform_bl2
@@ -68,6 +69,7 @@ if(BL1 AND PLATFORM_DEFAULT_BL1)
             ${PLATFORM_DIR}/include
             ${PLATFORM_DIR}/ext/cmsis
             ${PLATFORM_DIR}/ext/driver
+            ${TFM_SOURCE_DIR}/secure_fw/spm/include/boot
     )
 
     target_link_libraries(platform_bl1_interface
@@ -105,7 +107,8 @@ if(BL1 AND PLATFORM_DEFAULT_BL1)
             tfm_fih
             tfm_fih_headers
             $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:bl1_crypto_hw>
-            tfm_boot_status
     )
 
+    # BL1 reuses TF-M FIH
+    add_subdirectory(${TFM_SOURCE_DIR}/lib/fih ${CMAKE_CURRENT_BINARY_DIR}/fih)
 endif()

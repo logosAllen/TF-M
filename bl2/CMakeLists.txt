@@ -7,7 +7,32 @@
 
 cmake_minimum_required(VERSION 3.15)
 
+if(POLICY CMP0123)
+    cmake_policy(SET CMP0123 NEW)
+endif()
+
+if(BUILD_BOOTLOADER_INDEPENDENT)
+    list(APPEND CMAKE_MODULE_PATH ${TFM_SOURCE_DIR}/cmake)
+    include(version)
+    include(remote_library)
+    include(${CMAKE_CURRENT_LIST_DIR}/set_bootloader_config.cmake)
+
+    ########################### Compiler configuration #############################
+
+    # Reset the toolchain flags
+    include(${TFM_TOOLCHAIN_FILE})
+    set(CMAKE_PROJECT_INCLUDE_BEFORE ${TFM_SOURCE_DIR}/cmake/disable_compiler_detection.cmake)
+endif()
+
 project("Bootloader" VERSION 0.1.0 LANGUAGES C ASM)
+
+if(BUILD_BOOTLOADER_INDEPENDENT)
+    tfm_toolchain_reload_compiler()
+
+    ############################## Config Check ####################################
+
+    include(${TFM_SOURCE_DIR}/config/check_config.cmake)
+endif()
 
 add_executable(bl2
     src/flash_map.c
@@ -17,6 +42,8 @@ add_executable(bl2
     $<$<BOOL:${PLATFORM_DEFAULT_PROVISIONING}>:src/provisioning.c>
 )
 
+add_subdirectory(${TFM_SOURCE_DIR}/lib/ext/mcuboot
+                 ${CMAKE_CURRENT_BINARY_DIR}/lib/ext/mcuboot)
 add_subdirectory(ext/mcuboot)
 
 set_target_properties(bl2
@@ -29,11 +56,11 @@ target_include_directories(bl2
     PRIVATE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<BUILD_INTERFACE:${MCUBOOT_PATH}/boot/bootutil/src>
+        $<BUILD_INTERFACE:${TFM_SOURCE_DIR}/spm/include/boot>
 )
 
 target_link_libraries(bl2
     PRIVATE
-        tfm_boot_status
         $<$<BOOL:${TEST_BL2}>:mcuboot_tests>
         platform_bl2
 )
@@ -71,6 +98,8 @@ target_include_directories(bl2_hal
 )
 
 ############################### MBEDCRYPTO #####################################
+
+add_subdirectory(${TFM_SOURCE_DIR}/lib/ext/mbedcrypto ${CMAKE_CURRENT_BINARY_DIR}/lib/ext)
 
 add_library(bl2_mbedcrypto_config INTERFACE)
 
@@ -138,6 +167,32 @@ target_compile_options(bl2_mbedx509
         ${BL2_COMPILER_CP_FLAG}
 )
 
+################################ PSA ADAC ######################################
+
+if(PLATFORM_PSA_ADAC_SECURE_DEBUG)
+    add_subdirectory(${TFM_SOURCE_DIR}/lib/ext/psa-adac ${CMAKE_CURRENT_BINARY_DIR}/lib/ext)
+endif()
+
+################################ BL1 build ###################################
+
+if(BL1 AND PLATFORM_DEFAULT_BL1)
+    add_subdirectory(${TFM_SOURCE_DIR}/bl1/bl1_2
+                     ${CMAKE_CURRENT_BINARY_DIR}/bl1/bl1_2)
+    add_subdirectory(${TFM_SOURCE_DIR}/bl1/bl1_1
+                     ${CMAKE_CURRENT_BINARY_DIR}/bl1/bl1_1)
+endif()
+
+############################### BL2 platform ###################################
+
+add_subdirectory(${TFM_SOURCE_DIR}/platform ${CMAKE_CURRENT_BINARY_DIR}/platform)
+
+################################ Crypto HW #####################################
+
+if(CRYPTO_HW_ACCELERATOR)
+    add_subdirectory(${TFM_SOURCE_DIR}/platform/ext/accelerator
+                     ${CMAKE_CURRENT_BINARY_DIR}/platform/ext/accelerator)
+endif()
+
 ############################### CODE SHARING ###################################
 
 if (TFM_CODE_SHARING)
@@ -149,4 +204,11 @@ if (TFM_CODE_SHARING)
         been applied to the mbedcrypto repo at ${MBEDCRYPTO_PATH}?
         Hint: The command might be `cd ${MBEDCRYPTO_PATH} && git apply ${TFM_SOURCE_DIR}/lib/ext/mbedcrypto/*.patch`")
     endif()
+endif()
+
+############################# Bootloader tests ###############################
+
+if(TEST_BL2 OR TEST_BL1_1 OR TEST_BL1_2)
+    # Set to ${TFM_TEST_REPO_PATH}/test by default
+    add_subdirectory(${TFM_TEST_PATH} ${CMAKE_CURRENT_BINARY_DIR}/test)
 endif()
