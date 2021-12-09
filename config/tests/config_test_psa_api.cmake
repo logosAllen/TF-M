@@ -40,4 +40,4 @@ target_compile_definitions(tfm_config
         $<$<STREQUAL:${TEST_PSA_API},IPC>:TEST_PSA_API_IPC>
 )
 
-set(PROJECT_CONFIG_HEADER_FILE  "${CMAKE_SOURCE_DIR}/config/tests/config_test_psa_api.h" CACHE FILEPATH "User defined header file for TF-M config")
+set(PROJECT_CONFIG_HEADER_FILE  "${TFM_ROOT_SOURCE_DIR}/config/tests/config_test_psa_api.h" CACHE FILEPATH "User defined header file for TF-M config")

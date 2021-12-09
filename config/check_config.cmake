@@ -112,7 +112,7 @@ endif()
 
 ###################### Compiler check for FP support ###########################
 
-include(config/cp_check.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/cp_check.cmake)
 
 ###################### Platform-specific checks ################################
 

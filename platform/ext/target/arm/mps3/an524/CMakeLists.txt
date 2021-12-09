@@ -72,7 +72,7 @@ if(S_BUILD)
             partition
             device/include
             device/config
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             ${PLATFORM_DIR}/ext/target/arm/drivers/usart/cmsdk
             ${PLATFORM_DIR}/ext/target/arm/drivers/usart/common
             ${PLATFORM_DIR}/ext/target/arm/drivers/mpc_sie
@@ -132,7 +132,7 @@ if(NS_BUILD)
     target_include_directories(platform_ns
         PUBLIC
             .
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             device/include
             device/config
             native_drivers
@@ -169,7 +169,7 @@ if(BL_BUILD)
             ${PLATFORM_DIR}/ext/target/arm/drivers/timer/cmsdk
         PRIVATE
             .
-            ${CMAKE_SOURCE_DIR}
+            ${TFM_ROOT_SOURCE_DIR}
             native_drivers
             ${PLATFORM_DIR}/ext/common
     )

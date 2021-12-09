@@ -25,9 +25,9 @@ target_compile_definitions(platform_region_defs
 #========================= Platform common defs ===============================#
 if(S_BUILD)
     target_add_scatter_file(tfm_s
-        $<$<AND:$<VERSION_LESS:${TFM_ISOLATION_LEVEL},3>,$<C_COMPILER_ID:ARMClang>>:${CMAKE_SOURCE_DIR}/platform/ext/common/armclang/tfm_common_s.sct>
-        $<$<AND:$<VERSION_LESS:${TFM_ISOLATION_LEVEL},3>,$<C_COMPILER_ID:GNU>>:${CMAKE_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
-        $<$<AND:$<VERSION_LESS:${TFM_ISOLATION_LEVEL},3>,$<C_COMPILER_ID:IAR>>:${CMAKE_SOURCE_DIR}/platform/ext/common/iar/tfm_common_s.icf>
+        $<$<AND:$<VERSION_LESS:${TFM_ISOLATION_LEVEL},3>,$<C_COMPILER_ID:ARMClang>>:${TFM_ROOT_SOURCE_DIR}/platform/ext/common/armclang/tfm_common_s.sct>
+        $<$<AND:$<VERSION_LESS:${TFM_ISOLATION_LEVEL},3>,$<C_COMPILER_ID:GNU>>:${TFM_ROOT_SOURCE_DIR}/platform/ext/common/gcc/tfm_common_s.ld>
+        $<$<AND:$<VERSION_LESS:${TFM_ISOLATION_LEVEL},3>,$<C_COMPILER_ID:IAR>>:${TFM_ROOT_SOURCE_DIR}/platform/ext/common/iar/tfm_common_s.icf>
         $<$<AND:$<VERSION_EQUAL:${TFM_ISOLATION_LEVEL},3>,$<C_COMPILER_ID:ARMClang>>:${CMAKE_BINARY_DIR}/generated/platform/ext/common/armclang/tfm_isolation_l3.sct>
         $<$<AND:$<VERSION_EQUAL:${TFM_ISOLATION_LEVEL},3>,$<C_COMPILER_ID:GNU>>:${CMAKE_BINARY_DIR}/generated/platform/ext/common/gcc/tfm_isolation_l3.ld>
         $<$<AND:$<VERSION_EQUAL:${TFM_ISOLATION_LEVEL},3>,$<C_COMPILER_ID:IAR>>:${CMAKE_BINARY_DIR}/generated/platform/ext/common/iar/tfm_isolation_l3.icf>
@@ -163,7 +163,7 @@ if(BL_BUILD)
             ${CMAKE_CURRENT_SOURCE_DIR}/hal/Inc
             ${MCUBOOT_PATH}/boot/bootutil/include
             $<TARGET_PROPERTY:bl2,BINARY_DIR>/ext/mcuboot
-            ${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/include
+            ${TFM_ROOT_SOURCE_DIR}/bl2/ext/mcuboot/include
     )
 
     target_sources(platform_bl2
@@ -219,7 +219,7 @@ if(S_BUILD)
         ${STM_COMMON_DIR}/scripts/stm_tool.py
         ${STM_COMMON_DIR}/scripts/bin2hex.py
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../bl2/ext/mcuboot/scripts/macro_parser.py
-        DESTINATION ${CMAKE_BINARY_DIR}/scripts/ )
+        DESTINATION ${TFM_ROOT_BINARY_DIR}/scripts/ )
 
     if (${CMAKE_C_COMPILER_ID} STREQUAL GNU)
         set(PREPROCESSOR_FILE ${STM_COMMON_DIR}/scripts/gcc/preprocess.sh)
@@ -235,7 +235,7 @@ if(S_BUILD)
              ${STM_COMMON_DIR}/scripts/TFM_BIN2HEX.sh
              ${STM_COMMON_DIR}/scripts/postbuild.sh
              PERMISSIONS OWNER_EXECUTE OWNER_WRITE OWNER_READ
-             DESTINATION ${CMAKE_BINARY_DIR} )
+             DESTINATION ${TFM_ROOT_BINARY_DIR} )
 
     if (TFM_S_REG_TEST OR TFM_NS_REG_TEST)
         #the define FLASH_LAYOUT_FOR_TEST

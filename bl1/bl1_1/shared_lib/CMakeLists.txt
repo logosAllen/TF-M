@@ -78,8 +78,8 @@ if(TFM_BL1_SOFTWARE_CRYPTO)
     set(CMAKE_BUILD_TYPE ${SAVED_BUILD_TYPE} CACHE STRING "Build type: [Debug, Release, RelWithDebInfo, MinSizeRel]" FORCE)
 
     if(NOT TARGET bl1_1_crypto_mbedcrypto)
-        message(FATAL_ERROR "Target bl1_1_crypto_mbedcrypto does not exist. Have the patches in ${CMAKE_SOURCE_DIR}/lib/ext/mbedcrypto been applied to the mbedcrypto repo at ${MBEDCRYPTO_PATH} ?
-        Hint: The command might be `cd ${MBEDCRYPTO_PATH} && git apply ${CMAKE_SOURCE_DIR}/lib/ext/mbedcrypto/*.patch`")
+        message(FATAL_ERROR "Target bl1_1_crypto_mbedcrypto does not exist. Have the patches in ${TFM_ROOT_SOURCE_DIR}/lib/ext/mbedcrypto been applied to the mbedcrypto repo at ${MBEDCRYPTO_PATH} ?
+        Hint: The command might be `cd ${MBEDCRYPTO_PATH} && git apply ${TFM_ROOT_SOURCE_DIR}/lib/ext/mbedcrypto/*.patch`")
     endif()
 
     target_include_directories(bl1_1_crypto_mbedcrypto

@@ -127,7 +127,7 @@ endif()
 #========================= Platform BL2 =======================================#
 
 if(BL_BUILD)
-    set(BL2_SOURCE ${CMAKE_SOURCE_DIR}/bl2)
+    set(BL2_SOURCE ${TFM_ROOT_SOURCE_DIR}/bl2)
 
     target_sources(bl2
         PRIVATE
