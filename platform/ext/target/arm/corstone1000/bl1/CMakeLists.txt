@@ -53,7 +53,7 @@ target_sources(bl1
 # Needed for the GCC startup files
 target_include_directories(bl1
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/platform/include
+        ${TFM_ROOT_SOURCE_DIR}/platform/include
         ../Device/Include
 )
 
@@ -113,7 +113,7 @@ target_compile_definitions(bl1_main
 # Configurations based on bl2/CMakeLists.txt
 
 # Many files are reused form TF-M's bl2 directory
-set(BL2_SOURCE ${CMAKE_SOURCE_DIR}/bl2)
+set(BL2_SOURCE ${TFM_ROOT_SOURCE_DIR}/bl2)
 
 target_sources(bl1_main
     PRIVATE
@@ -180,20 +180,20 @@ target_include_directories(bl1_main
 # Configurations based on platform/CMakeLists.txt
 target_include_directories(bl1_main
     PRIVATE
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/include>
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/ext/cmsis>
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/ext/driver>
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/ext/common>
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/platform/ext>
-        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_SOURCE_DIR}/platform/ext/accelerator/interface>
+        $<BUILD_INTERFACE:${TFM_ROOT_SOURCE_DIR}/platform/include>
+        $<BUILD_INTERFACE:${TFM_ROOT_SOURCE_DIR}/platform/ext/cmsis>
+        $<BUILD_INTERFACE:${TFM_ROOT_SOURCE_DIR}/platform/ext/driver>
+        $<BUILD_INTERFACE:${TFM_ROOT_SOURCE_DIR}/platform/ext/common>
+        $<BUILD_INTERFACE:${TFM_ROOT_SOURCE_DIR}/platform/ext>
+        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${TFM_ROOT_SOURCE_DIR}/platform/ext/accelerator/interface>
 )
 
 target_sources(bl1_main
     PRIVATE
-        $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${CMAKE_SOURCE_DIR}/platform/ext/common/uart_stdout.c>
-        $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:${CMAKE_SOURCE_DIR}/platform/ext/common/template/nv_counters.c>
-        $<$<OR:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>,$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_SOURCE_DIR}/platform/ext/common/template/flash_otp_nv_counters_backend.c>
-        $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:${CMAKE_SOURCE_DIR}/platform/ext/common/template/otp_flash.c>
+        $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${TFM_ROOT_SOURCE_DIR}/platform/ext/common/uart_stdout.c>
+        $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:${TFM_ROOT_SOURCE_DIR}/platform/ext/common/template/nv_counters.c>
+        $<$<OR:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>,$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${TFM_ROOT_SOURCE_DIR}/platform/ext/common/template/flash_otp_nv_counters_backend.c>
+        $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:${TFM_ROOT_SOURCE_DIR}/platform/ext/common/template/otp_flash.c>
 )
 
 target_link_libraries(bl1_main
@@ -225,9 +225,9 @@ target_compile_definitions(bl1_main
 
 target_include_directories(bl1_main
     PRIVATE
-        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_SOURCE_DIR}/platform/ext/accelerator/cc312>
-        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/shared/include/mbedtls>
-        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/shared/include/crypto_api/cc3x>
+        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${PLATFORM_DIR}/ext/accelerator/cc312>
+        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${TFM_ROOT_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/shared/include/mbedtls>
+        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${TFM_ROOT_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/shared/include/crypto_api/cc3x>
 )
 
 # Configurations based on platform level cmake files
