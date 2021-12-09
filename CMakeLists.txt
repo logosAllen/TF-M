@@ -83,12 +83,31 @@ list(APPEND COMMAND_LINE_CONFIGS "-DSHARED_REPO_PATH_FILE:PATH=${SHARED_REPO_PAT
 
 include(ExternalProject)
 
-if (BL2)
-    list(APPEND COMMAND_LINE_CONFIGS "-DBL2_INSTALL_PATH:PATH=${CMAKE_CURRENT_BINARY_DIR}/bl2/install")
+############################### Bootloader build ######################################
+
+if(BL2 OR BL1)
+    set(BL2_INSTALL_PATH ${CMAKE_CURRENT_BINARY_DIR}/bootloader/install)
+    list(APPEND COMMAND_LINE_CONFIGS "-DBL2_INSTALL_PATH:PATH=${BL2_INSTALL_PATH}")
+
+    if(BL2 AND NOT TFM_CODE_SHARING)
+        ExternalProject_Add(BL2
+            DOWNLOAD_COMMAND ""
+            SOURCE_DIR       ${CMAKE_CURRENT_SOURCE_DIR}/bl2
+            BINARY_DIR       ${CMAKE_CURRENT_BINARY_DIR}/bootloader
+            INSTALL_DIR      ${BL2_INSTALL_PATH}
+            CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${BL2_INSTALL_PATH};
+            CMAKE_CACHE_DEFAULT_ARGS ${COMMAND_LINE_CONFIGS}
+        )
+
+        # Keep backward compatiable to previous build directory
+        install(DIRECTORY ${BL2_INSTALL_PATH}/ DESTINATION ${CMAKE_BINARY_DIR}/install)
+        install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/bootloader/bin/ DESTINATION ${CMAKE_BINARY_DIR}/bin)
+    endif()
 endif()
 
 ################################### TF-M SPE ###################################
 
+list(APPEND COMMAND_LINE_CONFIGS "-DTFM_INSTALL_PATH:PATH=${TFM_INSTALL_PATH}")
 list(APPEND SPE_CONFIG_LIST ${COMMAND_LINE_CONFIGS})
 
 ExternalProject_Add(TF-M-SPE
@@ -99,6 +118,10 @@ ExternalProject_Add(TF-M-SPE
     CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${TFM_INSTALL_PATH}
     CMAKE_CACHE_DEFAULT_ARGS ${SPE_CONFIG_LIST}
 )
+
+if (BL2 AND NOT TFM_CODE_SHARING)
+    add_dependencies(TF-M-SPE BL2)
+endif()
 
 # Keep backward compatiable to previous build directory
 install(DIRECTORY ${TFM_INSTALL_PATH}/ DESTINATION ${CMAKE_BINARY_DIR}/install)
