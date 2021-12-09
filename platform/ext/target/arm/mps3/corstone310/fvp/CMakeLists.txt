@@ -34,7 +34,7 @@ target_include_directories(platform_fvp
         libraries
         native_drivers
     PRIVATE
-        ${CMAKE_SOURCE_DIR}
+        ${TFM_SOURCE_DIR}
         device/config
         ${PLATFORM_DIR}/ext/driver
         ${CORSTONE310_COMMON_DIR}/device/include
