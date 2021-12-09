@@ -187,7 +187,7 @@ void load_irqs_assuredly(struct partition_t *p_partition)
     for (i = 0; i < p_ldinf->nirqs; i++) {
         p_partition->signals_allowed |= p_irq_info[i].signal;
 
-        if (p_irq_info[i].init(p_partition, p_irq_info) != TFM_HAL_SUCCESS) {
+        if (p_irq_info[i].init(p_partition, &p_irq_info[i]) != TFM_HAL_SUCCESS) {
             tfm_core_panic();
         }
 
@@ -197,6 +197,5 @@ void load_irqs_assuredly(struct partition_t *p_partition)
                                                                     == 0x0101) {
             tfm_hal_irq_disable(p_irq_info[i].source);
         }
-        p_irq_info++;
     }
 }
