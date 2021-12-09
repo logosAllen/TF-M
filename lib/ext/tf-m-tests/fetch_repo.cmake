@@ -17,7 +17,7 @@ endif()
 # optimized later.
 if (NS OR TFM_S_REG_TEST OR TFM_NS_REG_TEST OR TEST_BL2 OR TEST_BL1_1 OR TEST_BL1_2)
     # Set tf-m-tests repo config
-    include(${CMAKE_SOURCE_DIR}/lib/ext/tf-m-tests/repo_config_default.cmake)
+    include(${TFM_ROOT_SOURCE_DIR}/lib/ext/tf-m-tests/repo_config_default.cmake)
 
     include(FetchContent)
     set(FETCHCONTENT_QUIET FALSE)
