@@ -44,11 +44,11 @@ include(build/platform_s.cmake)
 
 target_include_directories(platform_common_interface
     INTERFACE
-        ${PLATFORM_DIR}/ext
-        ${PLATFORM_DIR}/ext/cmsis
-        ${PLATFORM_DIR}/ext/common
-        ${PLATFORM_DIR}/ext/driver
-        ${PLATFORM_DIR}/include
+        ${CMAKE_CURRENT_LIST_DIR}/ext
+        ${CMAKE_CURRENT_LIST_DIR}/ext/cmsis
+        ${CMAKE_CURRENT_LIST_DIR}/ext/common
+        ${CMAKE_CURRENT_LIST_DIR}/ext/driver
+        ${CMAKE_CURRENT_LIST_DIR}/include
 )
 
 #========================= Platform region defs ===============================#
