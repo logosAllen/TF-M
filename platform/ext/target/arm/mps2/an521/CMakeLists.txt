@@ -162,11 +162,6 @@ if(BL_BUILD)
             cmsis_drivers/Driver_USART.c
     )
 
-    target_link_libraries(platform_bl2
-        PRIVATE
-            tfm_fih # To expand include path
-    )
-
     target_include_directories(platform_bl2
         PUBLIC
             partition
