@@ -137,8 +137,10 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
             platform_bl2
     )
 
-    # Secure image signing
-    include(${CMAKE_CURRENT_LIST_DIR}/signing/image_secure_signing.cmake)
+    if(NOT BUILD_BOOTLOADER_INDEPENDENT)
+        # Secure image signing
+        include(${CMAKE_CURRENT_LIST_DIR}/signing/image_secure_signing.cmake)
+    endif()
 endif()
 
 include(${CMAKE_CURRENT_LIST_DIR}/install.cmake)
