@@ -13,6 +13,12 @@ include(cmake/version.cmake)
 
 ############################ CONFIGURATION #####################################
 
+# Root source directory points to the current root directory, for various build
+# components to locate dependencies under the root directory.
+set(TFM_ROOT_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+# Root binary directory to hold build outputs
+set(TFM_ROOT_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR})
+
 # Configure TFM_PLATFORM
 include(${CMAKE_SOURCE_DIR}/config/tfm_platform.cmake)
 
