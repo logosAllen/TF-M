@@ -90,27 +90,21 @@ endif()
 add_subdirectory(lib/ext)
 add_subdirectory(lib/fih)
 add_subdirectory(tools)
-if(NS)
-    # Set to ${TFM_TEST_REPO_PATH}/app by default
-    add_subdirectory(${TFM_APP_PATH} ${CMAKE_CURRENT_BINARY_DIR}/app)
-    add_subdirectory(${TFM_NS_LOG_PATH} ${CMAKE_CURRENT_BINARY_DIR}/ns_log)
-endif()
 add_subdirectory(secure_fw)
+
+if(NS OR TFM_S_REG_TEST OR TFM_NS_REG_TEST OR TEST_BL1_1 OR TEST_BL1_2)
+    add_subdirectory(${TFM_TEST_REPO_PATH} ${CMAKE_CURRENT_BINARY_DIR}/tf-m-tests)
+endif()
+
 add_subdirectory(interface)
 if(BL2)
     add_subdirectory(bl2)
 endif()
-add_subdirectory(platform)
-
-if(TFM_NS_REG_TEST OR TFM_S_REG_TEST)
-    # Set to ${TFM_TEST_REPO_PATH}/test by default
-    add_subdirectory(${TFM_TEST_PATH} ${CMAKE_CURRENT_BINARY_DIR}/test)
-endif()
-
 if(BL1 AND PLATFORM_DEFAULT_BL1)
     add_subdirectory(bl1/bl1_2)
     add_subdirectory(bl1/bl1_1)
 endif()
+add_subdirectory(platform)
 
 include(cmake/install.cmake)
 
