@@ -33,6 +33,24 @@
       "message": "I think that based on the implementation of the mbedtls development this needs to be invalid argument and not \"not supported\".\nhttps://github.com/ARMmbed/mbedtls/blob/fe051f6aab9220bc66fd82c1f9c43c32a8c9f9a4/library/psa_crypto.c#L3679\n\nYou can keep not supported for the tag_length \u003d\u003d 8 though.",
       "revId": "9075d0584a6f672db556f61e565e01a81975f087",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad86f4f_e6233b94",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-10T10:04:24Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "c48b3da1_df3c6d47",
+      "revId": "9075d0584a6f672db556f61e565e01a81975f087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
