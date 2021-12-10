@@ -33,7 +33,9 @@
 
 #include "tfm_plat_defs.h"
 
+#ifdef SECURE_UART1
 #define TFM_DRIVER_STDIO    Driver_USART1
+#endif
 #define NS_DRIVER_STDIO     Driver_USART0
 
 /**
