@@ -115,21 +115,6 @@ if(BL_BUILD)
             $<$<C_COMPILER_ID:ARMClang>:-Wno-unused-parameter>
     )
 
-    target_compile_options(${CC312_LIB_PREFIX}cc312
-        PRIVATE
-            ${BL2_COMPILER_CP_FLAG}
-    )
-
-    target_compile_options(bl2_crypto_hw
-        PRIVATE
-            ${BL2_COMPILER_CP_FLAG}
-    )
-
-    target_compile_options(${CC312_LIB_PREFIX}cc312_cdmpu
-        INTERFACE
-            ${BL2_COMPILER_CP_FLAG}
-    )
-
     unset(CC312_LIB_PREFIX)
     unset(CC312_PLATFORM_DEPENDENCY)
 
