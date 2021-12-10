@@ -222,6 +222,12 @@ if(BL1 AND PLATFORM_DEFAULT_BL1)
             tfm_fih_implementation
             tfm_fih_headers
             $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:bl1_crypto_hw>
+            tfm_boot_status
+    )
+
+    target_compile_definitions(platform_bl1
+        PUBLIC
+            $<$<AND:$<BOOL:${TFM_BOOT_STORE_MEASUREMENTS}>,$<BOOL:${TFM_PARTITION_MEASURED_BOOT}>>:MEASURED_BOOT_API>
     )
 
 endif()
