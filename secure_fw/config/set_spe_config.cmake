@@ -13,7 +13,7 @@ include(${TFM_TOP_SOURCE_DIR}/config/module_set_common_config.cmake)
 
 include(${TFM_TOP_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake)
 
-tfm_module_set_common_config()
+tfm_module_set_common_config("SPE")
 
 # Load MCUboot specific default.cmake
 if (BL2)
