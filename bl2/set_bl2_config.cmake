@@ -13,7 +13,7 @@ if(NOT TFM_CODE_SHARING)
     # If the sequence is updated here the docs must also be updated.
     include(${TFM_TOP_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake)
 
-    tfm_module_set_common_config()
+    tfm_module_set_common_config("BL")
 
     # Load defaults, setting options not already set
     include(${TFM_TOP_SOURCE_DIR}/config/config_default.cmake)

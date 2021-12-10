@@ -86,11 +86,6 @@ target_compile_definitions(platform_s
         $<$<BOOL:${PLATFORM_DEFAULT_OTP_WRITEABLE}>:OTP_WRITEABLE>
 )
 
-target_compile_options(platform_s
-    PUBLIC
-        ${COMPILER_CP_FLAG}
-)
-
 #========================= Platform region defs ===============================#
 
 #TODO maybe just link the other platforms to this
