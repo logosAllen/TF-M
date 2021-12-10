@@ -51,7 +51,11 @@ endif()
 list(APPEND CMAKE_MODULE_PATH ${TFM_TOP_SOURCE_DIR}/cmake)
 
 # Common configurations shared by modules.
-macro(tfm_module_set_common_config)
+# BUILD_MODULE: specify the current module currently in build
+#     - SPE:   TF-M SPE build
+#     - NSPE:  Non-secure side build
+#     - BL:    Bootloader build
+macro(tfm_module_set_common_config BUILD_MODULE)
 
 # The Configuration sequence is captured in the documentation, in
 # docs/getting_started/tfm_build_instructions.rst under Cmake Configuration. If
@@ -59,6 +63,13 @@ macro(tfm_module_set_common_config)
 
     set(CONFIG_PATH ${TFM_TOP_SOURCE_DIR}/config)
     set(PLATFORM_DIR ${TFM_TOP_SOURCE_DIR}/platform)
+
+    set(CURRENT_BUILD_MODULE ${BUILD_MODULE})
+    if ((NOT CURRENT_BUILD_MODULE STREQUAL "SPE") AND
+        (NOT CURRENT_BUILD_MODULE STREQUAL "NSPE") AND
+        (NOT CURRENT_BUILD_MODULE STREQUAL "BL"))
+        message(FATAL_ERROR "Invalid current module in build.")
+    endif()
 
     # Load extra config
     if (TFM_EXTRA_CONFIG_PATH)
