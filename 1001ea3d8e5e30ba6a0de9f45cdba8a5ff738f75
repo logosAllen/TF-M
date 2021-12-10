@@ -16,6 +16,24 @@
       "message": "LGTM\n\nJust out of curiosity, does cppcheck does not allow initializing variables? ",
       "revId": "1001ea3d8e5e30ba6a0de9f45cdba8a5ff738f75",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcca2802_ee444dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-10T11:38:32Z",
+      "side": 1,
+      "message": "cppcheck has a style check that throws something like this:\n\nstyle: Variable \u0027\u003cname_of_var\u003e\u0027 is assigned a value that is never used. [unreadVariable]\n\nand this style is enforced in the TF-M upstream cppchecks. It basically prompts you that is not necessary to initialise variables that are never read. It would not complain if the initialised value would be read somewhere. It might be a false positive when variables need to be initialised to special hardware values, but I don\u0027t think this affects our use case here.",
+      "parentUuid": "1bad1304_e83ef1e1",
+      "revId": "1001ea3d8e5e30ba6a0de9f45cdba8a5ff738f75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
