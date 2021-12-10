@@ -57,8 +57,3 @@ target_link_libraries(tfm_t_cose_s
         tfm_qcbor_s
         psa_interface
 )
-
-target_compile_options(tfm_t_cose_s
-    PUBLIC
-        ${COMPILER_CP_FLAG}
-)

@@ -103,11 +103,6 @@ target_compile_definitions(tfm_spm
         CONFIG_TFM_SPE_FP=${CONFIG_TFM_SPE_FP}
 )
 
-target_compile_options(tfm_spm
-    PUBLIC
-        ${COMPILER_CP_FLAG}
-)
-
 # The veneers give warnings about not being properly declared so they get hidden
 # to not overshadow _real_ warnings.
 set_source_files_properties(tfm_secure_api.c
