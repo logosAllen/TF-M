@@ -27,8 +27,3 @@ target_link_libraries(tfm_qcbor_s
         tfm_attestation_defs
         tfm_t_cose_defs
 )
-
-target_compile_options(tfm_qcbor_s
-    PRIVATE
-        ${COMPILER_CP_FLAG}
-)
