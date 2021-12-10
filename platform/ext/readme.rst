@@ -68,8 +68,9 @@ target_cfg.h
 This file is expected to define the following macros respectively.
 
 - ``TFM_DRIVER_STDIO`` - This macro should expand to a structure of type
-  ``ARM_DRIVER_USART``. TFM redirects its standard input and output to this
-  instance of USART.
+  ``ARM_DRIVER_USART``. TFM and BL2 redirects its standard input and output to
+  this instance of USART.
+  Can be left undefined if the platform does not include an USART driver.
 - ``NS_DRIVER_STDIO`` - This macro should expand to a structure of type
   ``ARM_DRIVER_USART``. Non-Secure application redirects its standard input and
   output to this instance of USART.
