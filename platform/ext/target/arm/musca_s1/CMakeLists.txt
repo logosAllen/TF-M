@@ -173,9 +173,4 @@ if(BL_BUILD)
             ${MCUBOOT_PATH}/boot/bootutil/include # for fault_injection_hardening.h only
             ${BL2_BINARY_DIR}/ext/mcuboot # for mcuboot_config.h only
     )
-
-    target_compile_options(platform_bl2
-        PRIVATE
-            ${BL2_COMPILER_CP_FLAG}
-    )
 endif()
