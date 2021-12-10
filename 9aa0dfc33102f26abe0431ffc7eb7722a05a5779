@@ -51,6 +51,24 @@
       "parentUuid": "be1750f9_e9835a52",
       "revId": "9aa0dfc33102f26abe0431ffc7eb7722a05a5779",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd8956c_a8d41250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-10T02:22:50Z",
+      "side": 1,
+      "message": "The tfm_spm_hal_* APIs are for Library Model. They should be kept.\nWe are planning to deprecate the library model so these are some preparation works for easy deprecation.",
+      "parentUuid": "170091db_214e9502",
+      "revId": "9aa0dfc33102f26abe0431ffc7eb7722a05a5779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
