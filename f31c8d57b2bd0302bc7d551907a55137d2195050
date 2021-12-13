@@ -33,6 +33,24 @@
       "message": "Can you please check if AN522 needs update?\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/commit/?id\u003d6cff1458145445d16d8310191f7aede3778155ec",
       "revId": "f31c8d57b2bd0302bc7d551907a55137d2195050",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe6fea6_6aa3d8ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-13T09:55:15Z",
+      "side": 1,
+      "message": "Yeah, the latest PS is just to cover more platforms, including AN552",
+      "parentUuid": "b43d33e1_00e98525",
+      "revId": "f31c8d57b2bd0302bc7d551907a55137d2195050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
