@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e085010_a550d06b",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-13T06:19:47Z",
+      "side": 1,
+      "message": "The Idle Partition does not really handle any signals.\nSo it\u0027s a dummy signal.\nIt calls psa_wait() to trigger potential scheduling only.",
+      "parentUuid": "9839b010_f319a1f1",
+      "range": {
+        "startLine": 118,
+        "startChar": 24,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "81034b5bb0d39c8780160bdd0d0e62f7abe8dfce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16b3a844_15f3399b",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 1
@@ -108,6 +132,30 @@
       "writtenOn": "2021-12-06T09:28:27Z",
       "side": 1,
       "message": "0x1 stands for?",
+      "range": {
+        "startLine": 119,
+        "startChar": 37,
+        "endLine": 119,
+        "endChar": 40
+      },
+      "revId": "81034b5bb0d39c8780160bdd0d0e62f7abe8dfce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4233dcc0_4defcf84",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-13T06:19:47Z",
+      "side": 1,
+      "message": "Just a dummy value.",
+      "parentUuid": "16b3a844_15f3399b",
       "range": {
         "startLine": 119,
         "startChar": 37,
