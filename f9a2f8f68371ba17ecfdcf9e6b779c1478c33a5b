@@ -70,6 +70,24 @@
       "parentUuid": "77207f8d_308660cc",
       "revId": "f9a2f8f68371ba17ecfdcf9e6b779c1478c33a5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4c1946_79a89ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2021-12-13T12:20:28Z",
+      "side": 1,
+      "message": "Thank you David and Kevin.\n\nI\u0027ve removed the original changes. I would have abandoned this PR but there wasn\u0027t any build time information available in order to correctly exclude the stdio_init flag from the platform code. I\u0027ve added the TFM_SPM_LOG_RAW_ENABLED as compile-time flag.\n\nTaking this into use here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12980/2\n\nThe uart_stdout.c file can be completely removed from the build when TFM_SPM_LOG_RAW_ENABLED is false if all platforms exclude the call to stdio_init as well I think. But I don\u0027t want to change the other platforms as I\u0027m not 100% sure that this wouldn\u0027t affect the platforms in other ways.",
+      "parentUuid": "8e964419_ec25115f",
+      "revId": "f9a2f8f68371ba17ecfdcf9e6b779c1478c33a5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
