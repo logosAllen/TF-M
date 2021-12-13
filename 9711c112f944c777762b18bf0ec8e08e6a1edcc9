@@ -176,6 +176,23 @@
       "parentUuid": "77508684_5a7767f4",
       "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ceebdc1_10cdf7ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-12-13T12:47:51Z",
+      "side": 1,
+      "message": "There are controversial needs in logging messaging but is good to have control over it. Can we merge this configuration with default to ON? In a separate patch let\u0027s eliminate (semi) repetitive messages.",
+      "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
