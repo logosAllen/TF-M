@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ed11afc_bdb1a27b",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-13T09:36:44Z",
+      "side": 1,
+      "message": "This is to address one question from the mailing list.\nSomeone asked where should this function be put.\nIt is unclear to the audience, better to clarify here.",
+      "parentUuid": "36c4dd1b_0177b0d1",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 31
+      },
+      "revId": "a5637ee4b20108e4e1c08ef104244bf126bf2083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c62b6dae_b8ffaf27",
         "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
         "patchSetId": 2
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9438b4b5_9f8089db",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-13T09:36:44Z",
+      "side": 1,
+      "message": "Right, didn\u0027t mention that the information is recommended to save as global static variables.\nProbably should clarify at line #273",
+      "parentUuid": "c62b6dae_b8ffaf27",
+      "range": {
+        "startLine": 338,
+        "startChar": 38,
+        "endLine": 339,
+        "endChar": 59
+      },
+      "revId": "a5637ee4b20108e4e1c08ef104244bf126bf2083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e0b1b23_12f103b1",
         "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2021-12-13T08:32:17Z",
       "side": 1,
       "message": "So which one is the interrupt information? Both of them?",
+      "range": {
+        "startLine": 347,
+        "startChar": 27,
+        "endLine": 347,
+        "endChar": 38
+      },
+      "revId": "a5637ee4b20108e4e1c08ef104244bf126bf2083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f2e218_caf6b988",
+        "filename": "docs/integration_guide/tfm_secure_irq_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-13T09:36:44Z",
+      "side": 1,
+      "message": "Yes, both.",
+      "parentUuid": "2e0b1b23_12f103b1",
       "range": {
         "startLine": 347,
         "startChar": 27,
