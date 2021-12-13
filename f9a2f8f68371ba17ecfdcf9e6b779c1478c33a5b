@@ -34,6 +34,24 @@
       "parentUuid": "8177a2bc_60d66ea9",
       "revId": "f9a2f8f68371ba17ecfdcf9e6b779c1478c33a5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77207f8d_308660cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-13T09:57:44Z",
+      "side": 1,
+      "message": "I think this should be the better way - to set the log levels to TFM_SPM_LOG_LEVEL_SILENCE and TFM_PARTITION_LOG_LEVEL_SILENCE",
+      "parentUuid": "8177a2bc_60d66ea9",
+      "revId": "f9a2f8f68371ba17ecfdcf9e6b779c1478c33a5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
