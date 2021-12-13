@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8177a2bc_60d66ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-13T03:11:08Z",
+      "side": 1,
+      "message": "Can it save more to disable the entire logging stack? The SPM and SP logging may still be built when TFM_DRIVER_STDIO is undefined. They just call empty sdtio_xxx() but their code still occupies in flash.\n\nDoes it make sense to set TFM_SPM_LOG_LEVEL and TFM_PARTITION_LOG_LEVEL as silence in platform config file, to get rid of the whole logging stack if the platform prefers to exclude it? Or add a config to inform TF-M to disable the two configs.\nAnother benefit of this alternative is that it just modifies the CMake file. You only need to toggle the config, to try or disable logging, without touching C code.",
+      "revId": "f9a2f8f68371ba17ecfdcf9e6b779c1478c33a5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
