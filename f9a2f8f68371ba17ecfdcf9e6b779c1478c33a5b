@@ -16,6 +16,24 @@
       "message": "Can it save more to disable the entire logging stack? The SPM and SP logging may still be built when TFM_DRIVER_STDIO is undefined. They just call empty sdtio_xxx() but their code still occupies in flash.\n\nDoes it make sense to set TFM_SPM_LOG_LEVEL and TFM_PARTITION_LOG_LEVEL as silence in platform config file, to get rid of the whole logging stack if the platform prefers to exclude it? Or add a config to inform TF-M to disable the two configs.\nAnother benefit of this alternative is that it just modifies the CMake file. You only need to toggle the config, to try or disable logging, without touching C code.",
       "revId": "f9a2f8f68371ba17ecfdcf9e6b779c1478c33a5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6607de59_475a1c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2021-12-13T09:55:54Z",
+      "side": 1,
+      "message": "Yes, disabling the entire logging stack should be done in addition.\nWe have been using the SECURE_UART1 config to exclude the uart driver from the platform build. However looking more closely into the configuration of the settings you mentioned it appears that excluding the uart driver based on TFM_SPM_LOG_RAW_ENABLED would have been more appropriate.\nThat and wrapping the call to stdio_init with TFM_SPM_LOG_RAW_ENABLED would exclude all uart driver code and logging when both logging configurations are set to silence.\n\nThis would leave the SECURE_UART1 setting to only toggle if the UART instance should be configured as secure or non-secure. A setting that only makes sense once the logging has been disabled.\n\nNote that TFM_SPM_LOG_RAW_ENABLED is not a config.\nDoes it make sense to add a config for enabling logging instead of requiring all log levels to be set to silence instead?",
+      "parentUuid": "8177a2bc_60d66ea9",
+      "revId": "f9a2f8f68371ba17ecfdcf9e6b779c1478c33a5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
