@@ -8,7 +8,6 @@
 #include "compiler_ext_defs.h"
 #include "security_defs.h"
 #include "tfm_arch.h"
-#include "tfm_core_utils.h"
 #include "utilities.h"
 
 __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
@@ -35,7 +34,7 @@ void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uintptr_t ret_code)
 }
 
 /* Caution: Keep 'uint32_t' always for collecting thread return values! */
-__attribute__((naked)) uint32_t tfm_arch_trigger_pendsv(void)
+__naked uint32_t tfm_arch_trigger_pendsv(void)
 {
     __ASM volatile(
 #ifndef __ICCARM__
@@ -47,6 +46,67 @@ __attribute__((naked)) uint32_t tfm_arch_trigger_pendsv(void)
         "dsb     #0xf                                  \n"
         "isb                                           \n"
         "bx      lr                                    \n"
+    );
+}
+
+__naked void *arm_m_memcpy_asm(void *dest, const void *src, size_t n)
+{
+    __asm volatile(
+#ifndef __ICCARM__
+        ".syntax unified                               \n"
+#endif
+        "   movs  r3, r0                               \n"
+        "   orrs  r3, r1                               \n"
+        "   orrs  r3, r2                               \n"
+        "   mov   r12, r0                              \n"
+        "   movs  r0, #3                               \n"
+        "   ands  r3, r0                               \n"
+        "   mov   r0, r12                              \n"
+        "   bne   __arch_native_unaligned_copy_loop    \n"
+        "__arch_native_aligned_copy_loop:              \n"
+        "   subs  r2, #4                               \n"
+        "   blt   __arch_native_copy_exit              \n"
+        "   ldr   r3, [r1, r2]                         \n"
+        "   str   r3, [r0, r2]                         \n"
+        "   b     __arch_native_aligned_copy_loop      \n"
+        "__arch_native_unaligned_copy_loop:            \n"
+        "   subs  r2, #1                               \n"
+        "   blt   __arch_native_copy_exit              \n"
+        "   ldrb  r3, [r1, r2]                         \n"
+        "   strb  r3, [r0, r2]                         \n"
+        "   b __arch_native_unaligned_copy_loop        \n"
+        "__arch_native_copy_exit:                      \n"
+        "   bx    lr                                   \n"
+    );
+}
+
+__naked void *arm_m_memset_asm(void *s, int c, size_t n)
+{
+    __asm volatile(
+#ifndef __ICCARM__
+        ".syntax unified                               \n"
+#endif
+        "   ldr   r3, =0x1010101                       \n"
+        "   muls  r1, r3                               \n"
+        "   mov   r12, r0                              \n"
+        "   movs  r3, r0                               \n"
+        "   orrs  r3, r2                               \n"
+        "   movs  r0, #3                               \n"
+        "   ands  r3, r0                               \n"
+        "   mov   r0, r12                              \n"
+        "   bne   __arch_native_unaligned_set_loop     \n"
+        "__arch_native_aligned_set_loop:               \n"
+        "   subs  r2, #4                               \n"
+        "   blt   __arch_native_set_exit               \n"
+        "   str   r1, [r0, r2]                         \n"
+        "   b     __arch_native_aligned_set_loop       \n"
+        "__arch_native_unaligned_set_loop:             \n"
+        "   subs  r2, #1                               \n"
+        "   blt   __arch_native_set_exit               \n"
+        "   strb  r1, [r0, r2]                         \n"
+        "   b __arch_native_unaligned_copy_loop        \n"
+        "__arch_native_set_exit:                       \n"
+        "   bx    lr                                   \n"
     );
 }
 

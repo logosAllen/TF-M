@@ -41,4 +41,10 @@ void tfm_core_panic(void);
 #define STRINGIFY_EXPAND(x) #x
 #define M2S(m) STRINGIFY_EXPAND(m)
 
+/* Runtime memory operations forwarding */
+#include "tfm_arch.h"
+
+#define spm_memcpy arm_m_memcpy_asm
+#define spm_memset arm_m_memset_asm
+
 #endif /* __TFM_UTILS_H__ */

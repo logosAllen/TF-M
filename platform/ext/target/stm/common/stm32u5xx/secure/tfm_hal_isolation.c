@@ -16,7 +16,6 @@
 #include "tfm_plat_defs.h"
 #include "region_defs.h"
 #include "tfm_peripherals_def.h"
-#include "tfm_core_utils.h"
 #include "load/partition_defs.h"
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
