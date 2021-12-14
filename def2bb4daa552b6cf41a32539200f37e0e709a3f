@@ -16,6 +16,23 @@
       "message": "Manually verified with test cases: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/13019\nAnd the stagging CI has passed https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/267/",
       "revId": "def2bb4daa552b6cf41a32539200f37e0e709a3f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3200c0e9_8bf7d58d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-14T03:35:17Z",
+      "side": 1,
+      "message": "Give +1 but mark it -1 to prevent merging it before test case is also approved.",
+      "revId": "def2bb4daa552b6cf41a32539200f37e0e709a3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
