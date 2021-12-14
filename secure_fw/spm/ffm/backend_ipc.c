@@ -52,7 +52,7 @@ static psa_status_t ipc_messaging(struct service_t *service,
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
 
     if (!msg || !service || !service->p_ldinf || !service->partition) {
-        tfm_core_panic();
+        return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
     p_owner = service->partition;
