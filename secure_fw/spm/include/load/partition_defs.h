@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -26,6 +26,7 @@
  * bit 7-0: priority
  * bit 8: 1 - PSA_ROT, 0 - APP_ROT
  * bit 9: 1 - IPC model, 0 - SFN model
+ * bit 10: 1 - Asynchronous model
  */
 #define PARTITION_PRI_HIGHEST                   (0x0)
 #define PARTITION_PRI_HIGH                      (0xF)
@@ -36,6 +37,7 @@
 
 #define PARTITION_MODEL_PSA_ROT                 (1U << 8)
 #define PARTITION_MODEL_IPC                     (1U << 9)
+#define PARTITION_MODEL_ASYNC                   (1U << 10)
 
 #define PARTITION_PRIORITY(flag)                ((flag) & PARTITION_PRI_MASK)
 #define TO_THREAD_PRIORITY(x)                   (x)
