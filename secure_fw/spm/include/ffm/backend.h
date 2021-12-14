@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -33,7 +33,8 @@ struct backend_ops_t {
 
     /* Runtime model-specific message handling mechanism. */
     psa_status_t (*messaging)(struct service_t *p_serv,
-                              struct tfm_msg_body_t *p_msg);
+                              struct tfm_msg_body_t *p_msg,
+                              struct tfm_conn_handle_t *conn_handle);
 
     /*
      * Runtime model-specific message replying.

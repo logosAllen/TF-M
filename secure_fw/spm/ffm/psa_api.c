@@ -6,6 +6,7 @@
  */
 
 #include <stdint.h>
+#include "async_api.h"
 #include "bitops.h"
 #include "critical_section.h"
 #include "psa/lifecycle.h"
@@ -199,7 +200,7 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
     tfm_spm_fill_msg(msg, service, handle, PSA_IPC_CONNECT,
                      client_id, NULL, 0, NULL, 0, NULL);
 
-    return backend_instance.messaging(service, msg);
+    return backend_instance.messaging(service, msg, connect_handle);
 }
 
 psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
@@ -285,19 +286,9 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
-        /*
-         * It is a PROGRAMMER ERROR if the connection is currently
-         * handling a request.
-         */
-        if (conn_handle->status == TFM_HANDLE_STATUS_ACTIVE) {
-            return PSA_ERROR_PROGRAMMER_ERROR;
-        }
-
-        /*
-         * Return PSA_ERROR_PROGRAMMER_ERROR immediately for the connection
-         * has been terminated by the RoT Service.
-         */
-        if (conn_handle->status == TFM_HANDLE_STATUS_CONNECT_ERROR) {
+        /* It is a PROGRAMMER ERROR if the request has not finished. */
+        if (conn_handle->status == TFM_HANDLE_STATUS_DELIVERED ||
+            conn_handle->status == TFM_HANDLE_STATUS_RETRIEVED) {
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
@@ -385,7 +376,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
     tfm_spm_fill_msg(msg, service, handle, type, client_id,
                      invecs, in_num, outvecs, out_num, outptr);
 
-    return backend_instance.messaging(service, msg);
+    return backend_instance.messaging(service, msg, conn_handle);
 }
 
 psa_status_t tfm_spm_client_psa_close(psa_handle_t handle)
@@ -429,7 +420,7 @@ psa_status_t tfm_spm_client_psa_close(psa_handle_t handle)
      * It is a PROGRAMMER ERROR if the connection is currently handling a
      * request.
      */
-    if (conn_handle->status == TFM_HANDLE_STATUS_ACTIVE) {
+    if (conn_handle->status == TFM_HANDLE_STATUS_RETRIEVED) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
@@ -437,7 +428,7 @@ psa_status_t tfm_spm_client_psa_close(psa_handle_t handle)
     tfm_spm_fill_msg(msg, service, handle, PSA_IPC_DISCONNECT, client_id,
                      NULL, 0, NULL, 0, NULL);
 
-    return backend_instance.messaging(service, msg);
+    return backend_instance.messaging(service, msg, conn_handle);
 }
 
 /* PSA Partition API function body */
@@ -538,7 +529,7 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
 
     (TO_CONTAINER(tmp_msg,
                   struct tfm_conn_handle_t,
-                  internal_msg))->status = TFM_HANDLE_STATUS_ACTIVE;
+                  internal_msg))->status = TFM_HANDLE_STATUS_RETRIEVED;
 
     spm_memcpy(msg, &tmp_msg->msg, sizeof(psa_msg_t));
 
@@ -807,27 +798,34 @@ int32_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
          * input status is PSA_SUCCESS. Others return values are based on the
          * input status.
          */
+        conn_handle->status = TFM_HANDLE_STATUS_REPLIED;
         if (status == PSA_SUCCESS) {
             ret = msg_handle;
         } else if (status == PSA_ERROR_CONNECTION_REFUSED) {
             /* Refuse the client connection, indicating a permanent error. */
-            tfm_spm_free_conn_handle(service, conn_handle);
             ret = PSA_ERROR_CONNECTION_REFUSED;
+            if (!(GET_CLIENT_FLAGS(msg) & PARTITION_MODEL_ASYNC)) {
+                conn_handle->status = TFM_HANDLE_STATUS_TO_FREE;
+            }
         } else if (status == PSA_ERROR_CONNECTION_BUSY) {
             /* Fail the client connection, indicating a transient error. */
             ret = PSA_ERROR_CONNECTION_BUSY;
         } else {
-            tfm_core_panic();
+            ret = PSA_ERROR_PROGRAMMER_ERROR;
         }
         break;
     case PSA_IPC_DISCONNECT:
         /* Service handle is not used anymore */
-        tfm_spm_free_conn_handle(service, conn_handle);
-
-        /*
-         * If the message type is PSA_IPC_DISCONNECT, then the status code is
-         * ignored
-         */
+        if (status == PSA_SUCCESS) {
+            ret = PSA_SUCCESS;
+            if (GET_CLIENT_FLAGS(msg) & PARTITION_MODEL_ASYNC) {
+                conn_handle->status = TFM_HANDLE_STATUS_FREE_AFTER_POLL;
+            } else {
+                conn_handle->status = TFM_HANDLE_STATUS_TO_FREE;
+            }
+        } else {
+            ret = PSA_ERROR_PROGRAMMER_ERROR;
+        }
         break;
     default:
         if (msg->msg.type >= PSA_IPC_CALL) {
@@ -864,7 +862,13 @@ int32_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
              */
             update_caller_outvec_len(msg);
             if (SERVICE_IS_STATELESS(service->p_ldinf->flags)) {
-                tfm_spm_free_conn_handle(service, conn_handle);
+                if (GET_CLIENT_FLAGS(msg) & PARTITION_MODEL_ASYNC) {
+                    conn_handle->status = TFM_HANDLE_STATUS_FREE_AFTER_POLL;
+                } else {
+                    conn_handle->status = TFM_HANDLE_STATUS_TO_FREE;
+                }
+            } else {
+                conn_handle->status = TFM_HANDLE_STATUS_REPLIED;
             }
         } else {
             tfm_core_panic();
@@ -876,13 +880,9 @@ int32_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
          * If the source of the programmer error is a Secure Partition, the SPM
          * must panic the Secure Partition in response to a PROGRAMMER ERROR.
          */
-        if (TFM_CLIENT_ID_IS_NS(msg->msg.client_id)) {
-            conn_handle->status = TFM_HANDLE_STATUS_CONNECT_ERROR;
-        } else {
+        if (!TFM_CLIENT_ID_IS_NS(msg->msg.client_id)) {
             tfm_core_panic();
         }
-    } else {
-        conn_handle->status = TFM_HANDLE_STATUS_IDLE;
     }
 
     /*
@@ -893,6 +893,10 @@ int32_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
     CRITICAL_SECTION_ENTER(cs_assert);
     ret = backend_instance.replying(msg, ret);
     CRITICAL_SECTION_LEAVE(cs_assert);
+
+    if (conn_handle->status == TFM_HANDLE_STATUS_TO_FREE) {
+        tfm_spm_free_conn_handle(conn_handle);
+    }
 
     return ret;
 }

@@ -36,12 +36,14 @@ static uintptr_t spm_stack_base;
  * current component state and activate the next component.
  */
 static psa_status_t sfn_messaging(struct service_t *service,
-                                  struct tfm_msg_body_t *msg)
+                                  struct tfm_msg_body_t *msg,
+                                  struct tfm_conn_handle_t *conn_handle)
 {
     struct partition_t *p_target;
     psa_status_t status;
 
-    if (!msg || !service || !service->p_ldinf || !service->partition) {
+    if (!msg || !service || !conn_handle ||
+        !service->p_ldinf || !service->partition) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
@@ -63,6 +65,7 @@ static psa_status_t sfn_messaging(struct service_t *service,
     }
 
     status = ((service_fn_t)service->p_ldinf->sfn)(&msg->msg);
+    conn_handle->status = TFM_HANDLE_STATUS_DELIVERED;
 
     return status;
 }

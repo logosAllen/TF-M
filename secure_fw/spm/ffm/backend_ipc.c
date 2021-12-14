@@ -7,6 +7,7 @@
  */
 
 #include <stdint.h>
+#include "async_api.h"
 #include "critical_section.h"
 #include "compiler_ext_defs.h"
 #include "spm_ipc.h"
@@ -46,13 +47,15 @@ struct context_ctrl_t *p_spm_thread_context;
  * current thread and trigger scheduler.
  */
 static psa_status_t ipc_messaging(struct service_t *service,
-                                  struct tfm_msg_body_t *msg)
+                                  struct tfm_msg_body_t *msg,
+                                  struct tfm_conn_handle_t *conn_handle)
 {
     struct partition_t *p_owner = NULL;
     psa_signal_t signal = 0;
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
 
-    if (!msg || !service || !service->p_ldinf || !service->partition) {
+    if (!msg || !service || !conn_handle ||
+        !service->p_ldinf || !service->partition) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
@@ -81,6 +84,9 @@ static psa_status_t ipc_messaging(struct service_t *service,
     if (!is_tfm_rpc_msg(msg)) {
         thrd_wait_on(&msg->ack_evnt, CURRENT_THREAD);
     }
+
+    /* Update the handle status. */
+    conn_handle->status = TFM_HANDLE_STATUS_DELIVERED;
 
     return PSA_SUCCESS;
 }
