@@ -52,6 +52,24 @@
       "parentUuid": "c8a8f703_8e0e8ea8",
       "revId": "f1a2527b646af7d8d6d5778c216ec55c9ce8d0ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ae1d38_e898b7bd",
+        "filename": "secure_fw/spm/ffm/interrupt.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-14T07:33:42Z",
+      "side": 1,
+      "message": "Well, the \"svc_args\" should be \"Paramters\".\nThis function only takes two parameters.",
+      "parentUuid": "06e01272_25ae7c69",
+      "revId": "f1a2527b646af7d8d6d5778c216ec55c9ce8d0ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
