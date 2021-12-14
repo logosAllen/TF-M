@@ -47,6 +47,11 @@ void tfm_arch_trigger_exc_return(uint32_t exc_return);
  *
  * \return               Does not return
  */
-void tfm_sfn_completion(enum tfm_status_e res, uint32_t exc_return, uintptr_t msp);
+void tfm_sfn_completion(enum tfm_status_e res, uint32_t exc_return,
+                        uintptr_t msp);
+
+/* Memory set/copy optimized with assembly. */
+void *arm_m_memcpy_asm(void *dest, const void *src, size_t n);
+void *arm_m_memset_asm(void *s, int c, size_t n);
 
 #endif /* __ARCH_H__ */
