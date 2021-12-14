@@ -180,4 +180,9 @@ if(BL2)
             ${PLATFORM_DIR}/..
             native_drivers
     )
+
+    target_compile_options(platform_bl2
+        PRIVATE
+            ${BL2_COMPILER_CP_FLAG}
+    )
 endif()
