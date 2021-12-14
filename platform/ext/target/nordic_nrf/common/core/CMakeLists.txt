@@ -19,6 +19,25 @@ if (NOT NRF_BOARD_SELECTED)
         "Instead of '${TFM_PLATFORM}', choose e.g. '${hint}'.")
 endif()
 
+#========================= Platform dependencies ===============================#
+
+if (HAL_NORDIC_PATH STREQUAL "DOWNLOAD")
+    message(STATUS "Pulling Nordic HAL from ${HAL_NORDIC_REMOTE} @ ${HAL_NORDIC_VERSION}")
+    FetchContent_Declare(hal_nordic
+        GIT_REPOSITORY ${HAL_NORDIC_REMOTE}
+        GIT_TAG ${HAL_NORDIC_VERSION}
+        GIT_SHALLOW FALSE # Disable shallow fetch because version is a SHA.
+        GIT_PROGRESS TRUE
+        GIT_SUBMODULES ""
+    )
+
+    FetchContent_GetProperties(hal_nordic)
+    if(NOT hal_nordic_POPULATED)
+        FetchContent_Populate(hal_nordic)
+        set(HAL_NORDIC_PATH ${hal_nordic_SOURCE_DIR} CACHE PATH "Path to the Nordic HAL (or DOWNLOAD to fetch automatically)" FORCE)
+    endif()
+endif()
+
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
@@ -49,9 +68,9 @@ target_include_directories(platform_s
     PUBLIC
         .
         native_drivers
-        nrfx
-        nrfx/mdk
-        nrfx/drivers/include
+        ${HAL_NORDIC_PATH}/nrfx
+        ${HAL_NORDIC_PATH}/nrfx/mdk
+        ${HAL_NORDIC_PATH}/nrfx/drivers/include
         common
         ${PLATFORM_DIR}/..
         services/include
@@ -60,7 +79,7 @@ target_include_directories(platform_s
 target_sources(platform_s
     PRIVATE
         cmsis_drivers/Driver_Flash.c
-        nrfx/drivers/src/nrfx_nvmc.c
+        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_nvmc.c
         nrfx_glue.c
         native_drivers/mpu_armv8m_drv.c
         native_drivers/spu.c
@@ -89,7 +108,7 @@ if(TFM_SPM_LOG_RAW_ENABLED)
     target_sources(platform_s
         PRIVATE
             cmsis_drivers/Driver_USART.c
-            nrfx/drivers/src/nrfx_uarte.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
     )
 endif()
 
@@ -108,7 +127,7 @@ target_compile_definitions(platform_s
 target_sources(platform_ns
     PRIVATE
         cmsis_drivers/Driver_USART.c
-        nrfx/drivers/src/nrfx_uarte.c
+        ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
         nrfx_glue.c
         plat_test.c
 )
@@ -116,9 +135,9 @@ target_sources(platform_ns
 target_include_directories(platform_ns
     PUBLIC
         .
-        nrfx
-        nrfx/mdk
-        nrfx/drivers/include
+        ${HAL_NORDIC_PATH}/nrfx
+        ${HAL_NORDIC_PATH}/nrfx/mdk
+        ${HAL_NORDIC_PATH}/nrfx/drivers/include
         ${PLATFORM_DIR}/..
         services/include
     PRIVATE
@@ -138,17 +157,17 @@ if(BL2)
             boot_hal.c
             cmsis_drivers/Driver_Flash.c
             cmsis_drivers/Driver_USART.c
-            nrfx/drivers/src/nrfx_uarte.c
-            nrfx/drivers/src/nrfx_nvmc.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
+            ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_nvmc.c
             nrfx_glue.c
     )
 
     target_include_directories(platform_bl2
         PUBLIC
             .
-            nrfx
-            nrfx/mdk
-            nrfx/drivers/include
+            ${HAL_NORDIC_PATH}/nrfx
+            ${HAL_NORDIC_PATH}/nrfx/mdk
+            ${HAL_NORDIC_PATH}/nrfx/drivers/include
         PRIVATE
             ${PLATFORM_DIR}/..
     )
