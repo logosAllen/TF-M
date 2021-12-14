@@ -18,9 +18,13 @@
 #include "psa/service.h"
 #include "load/interrupt_defs.h"
 
-#define TFM_HANDLE_STATUS_IDLE          0
-#define TFM_HANDLE_STATUS_ACTIVE        1
-#define TFM_HANDLE_STATUS_CONNECT_ERROR 2
+#define TFM_HANDLE_STATUS_IDLE                      0
+#define TFM_HANDLE_STATUS_BUSY                      1
+#define TFM_HANDLE_STATUS_ACTIVE                    2
+#define TFM_HANDLE_STATUS_REPLIED                   3
+#define TFM_HANDLE_STATUS_REPLIED_STATELESS         4
+#define TFM_HANDLE_STATUS_CLOSE                     5
+#define TFM_HANDLE_STATUS_CONNECT_ERROR             6
 
 #define TFM_CONN_HANDLE_MAX_NUM         16
 
@@ -142,6 +146,7 @@ struct tfm_conn_handle_t {
                                          *  - non secure client endpoint id.
                                          */
     struct tfm_msg_body_t internal_msg; /* Internal message for message queue */
+    psa_status_t ret_status;            /* Store the return status for query */
     struct bi_list_node_t list;         /* list node                          */
 };
 
@@ -174,12 +179,14 @@ int32_t tfm_spm_partition_get_running_partition_id(void);
  *
  * \param[in] service       Target service context pointer
  * \param[in] client_id     Partition ID of the sender of the message
+ * \param[in] ret_status    Fill the defaul return status code
  *
  * \retval NULL             Create failed
  * \retval "Not NULL"       Service handle created
  */
 struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
-                                                     int32_t client_id);
+                                                     int32_t client_id,
+                                                     psa_status_t ret_status);
 
 /**
  * \brief                   Validate connection handle for client connect
@@ -197,7 +204,6 @@ int32_t tfm_spm_validate_conn_handle(
 /**
  * \brief                   Free connection handle which not used anymore.
  *
- * \param[in] service       Target service context pointer
  * \param[in] conn_handle   Connection handle created by
  *                          tfm_spm_create_conn_handle()
  *
@@ -205,8 +211,7 @@ int32_t tfm_spm_validate_conn_handle(
  * \retval SPM_ERROR_BAD_PARAMETERS  Bad parameters input
  * \retval "Does not return"  Panic for not find service by handle
  */
-int32_t tfm_spm_free_conn_handle(struct service_t *service,
-                                 struct tfm_conn_handle_t *conn_handle);
+int32_t tfm_spm_free_conn_handle(struct tfm_conn_handle_t *conn_handle);
 
 /******************** Partition management functions *************************/
 

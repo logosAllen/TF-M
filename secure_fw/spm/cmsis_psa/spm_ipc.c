@@ -132,7 +132,8 @@ struct tfm_conn_handle_t *tfm_spm_to_handle_instance(psa_handle_t user_handle)
 
 /* Service handle management functions */
 struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
-                                                     int32_t client_id)
+                                                     int32_t client_id,
+                                                     psa_status_t ret_status)
 {
     struct tfm_conn_handle_t *p_handle;
 
@@ -149,6 +150,7 @@ struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
     p_handle->internal_msg.service = service;
     p_handle->status = TFM_HANDLE_STATUS_IDLE;
     p_handle->client_id = client_id;
+    p_handle->ret_status = ret_status;
 
     /* Add handle node to list for next psa functions */
     BI_LIST_INSERT_BEFORE(&service->handle_list, &p_handle->list);
@@ -174,12 +176,10 @@ int32_t tfm_spm_validate_conn_handle(
     return SPM_SUCCESS;
 }
 
-int32_t tfm_spm_free_conn_handle(struct service_t *service,
-                                 struct tfm_conn_handle_t *conn_handle)
+int32_t tfm_spm_free_conn_handle(struct tfm_conn_handle_t *conn_handle)
 {
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
 
-    TFM_CORE_ASSERT(service);
     TFM_CORE_ASSERT(conn_handle != NULL);
 
     /* Clear magic as the handler is not used anymore */
