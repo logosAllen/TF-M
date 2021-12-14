@@ -18,9 +18,12 @@
 #include "psa/service.h"
 #include "load/interrupt_defs.h"
 
-#define TFM_HANDLE_STATUS_IDLE          0
-#define TFM_HANDLE_STATUS_ACTIVE        1
-#define TFM_HANDLE_STATUS_CONNECT_ERROR 2
+#define TFM_HANDLE_STATUS_IDLE                  0 /* Handle created */
+#define TFM_HANDLE_STATUS_BUSY                  1 /* Message put to service */
+#define TFM_HANDLE_STATUS_ACTIVE                2 /* Message get by service */
+#define TFM_HANDLE_STATUS_REPLIED               3 /* Connection-based service */
+#define TFM_HANDLE_STATUS_FREE                  4 /* Handle is to be freed */
+#define TFM_HANDLE_STATUS_FREE_AFTER_POLL       5 /* Free handle after poll */
 
 #define TFM_CONN_HANDLE_MAX_NUM         16
 
@@ -128,13 +131,7 @@ struct service_t {
 /* RoT connection handle list */
 struct tfm_conn_handle_t {
     void *rhandle;                      /* Reverse handle value              */
-    uint32_t status;                    /*
-                                         * Status of handle, three valid
-                                         * options:
-                                         * TFM_HANDLE_STATUS_ACTIVE,
-                                         * TFM_HANDLE_STATUS_IDLE and
-                                         * TFM_HANDLE_STATUS_CONNECT_ERROR
-                                         */
+    uint32_t status;                    /* Status of handle                  */
     int32_t client_id;                  /*
                                          * Partition ID of the sender of the
                                          * message:
@@ -142,7 +139,11 @@ struct tfm_conn_handle_t {
                                          *  - non secure client endpoint id.
                                          */
     struct tfm_msg_body_t internal_msg; /* Internal message for message queue */
-    struct bi_list_node_t list;         /* list node                          */
+    psa_status_t pending_retval;        /*
+                                         * Pending return value for async
+                                         * clients.
+                                         */
+    struct bi_list_node_t list;         /* list node */
 };
 
 enum tfm_memory_access_e {
@@ -197,7 +198,6 @@ int32_t tfm_spm_validate_conn_handle(
 /**
  * \brief                   Free connection handle which not used anymore.
  *
- * \param[in] service       Target service context pointer
  * \param[in] conn_handle   Connection handle created by
  *                          tfm_spm_create_conn_handle()
  *
@@ -205,8 +205,7 @@ int32_t tfm_spm_validate_conn_handle(
  * \retval SPM_ERROR_BAD_PARAMETERS  Bad parameters input
  * \retval "Does not return"  Panic for not find service by handle
  */
-int32_t tfm_spm_free_conn_handle(struct service_t *service,
-                                 struct tfm_conn_handle_t *conn_handle);
+int32_t tfm_spm_free_conn_handle(struct tfm_conn_handle_t *conn_handle);
 
 /******************** Partition management functions *************************/
 
