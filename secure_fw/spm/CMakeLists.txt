@@ -39,7 +39,6 @@ target_include_directories(tfm_spm
 target_sources(tfm_spm
     PRIVATE
         ffm/tfm_boot_data.c
-        ffm/tfm_core_utils.c
         ffm/utilities.c
         $<$<BOOL:${TFM_EXCEPTION_INFO_DUMP}>:cmsis_psa/exception_info.c>
         $<$<NOT:$<STREQUAL:${TFM_SPM_LOG_LEVEL},TFM_SPM_LOG_LEVEL_SILENCE>>:ffm/spm_log.c>

@@ -184,4 +184,8 @@ uint32_t tfm_arch_trigger_pendsv(void);
 uint32_t arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
                                uint32_t stk_base, uint32_t stk_limit);
 
+/* Memory set/copy optimized with assembly. */
+void *arm_m_memcpy_asm(void *dest, const void *src, size_t n);
+void *arm_m_memset_asm(void *s, int c, size_t n);
+
 #endif
