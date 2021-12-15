@@ -13,7 +13,6 @@
 
 /* TF-M internal partition ID */
 #define TFM_SP_NON_SECURE_ID                    (0)
-#define TFM_SP_IDLE_ID                          (1)
 #define INVALID_PARTITION_ID                    (~0U)
 
 /* Encode a magic number into version for validating partition info */
