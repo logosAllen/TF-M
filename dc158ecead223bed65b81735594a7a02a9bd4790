@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0e25d8_7e039cd2",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-15T03:00:23Z",
+      "side": 1,
+      "message": "Can I suggest to add a STM32i56 specific config check? It will called in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/CMakeLists.txt#n84.\n\nPutting config check in config.cmake might not work as expected. Those configurations are finalized after all the configs are performed but platform config.cmake is called at the very beginning of configuration flow. So probably some of those configurations are not set during this check.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 144
+      },
+      "revId": "dc158ecead223bed65b81735594a7a02a9bd4790",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
