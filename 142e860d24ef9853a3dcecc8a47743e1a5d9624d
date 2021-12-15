@@ -141,6 +141,24 @@
       "parentUuid": "b4646c0b_fc5f3792",
       "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35329510_61da3d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-12-15T09:16:04Z",
+      "side": 1,
+      "message": "While it builds with gnuarm it does not build with armclang for the following cmake line:\ncmake -GNinja -S .. -B . -DTFM_PLATFORM\u003darm/musca_b1/sse_200 \"-DTFM_TOOLCHAIN_FILE\u003d..\\toolchain_ARMCLANG.cmake\"  -DTEST_NS\u003dON -DTEST_S\u003dON -DCMAKE_BUILD_TYPE\u003dDebug -DBL2\u003dON -DTFM_ISOLATION_LEVEL\u003d3\n\nI get errors like:\nError: L6223E: Ambiguous selectors found for Driver_GFC100_EFlash.o(.text) from Exec regions ER_TFM_CODE and ER_EFLASH_DRIVER_RO.\nError: L6223E: Ambiguous selectors found for Driver_GFC100_EFlash.o(.text.ARM_Flash0_GetVersion) from Exec regions ER_TFM_CODE and ER_EFLASH_DRIVER_RO.\nError: L6223E: Ambiguous selectors found for Driver_GFC100_EFlash.o(.text.ARM_Flash0_GetCapabilities) from Exec regions ER_TFM_CODE and ER_EFLASH_DRIVER_RO.",
+      "parentUuid": "900e6b63_3a1a3c89",
+      "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
