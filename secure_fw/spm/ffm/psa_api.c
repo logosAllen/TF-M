@@ -99,6 +99,35 @@ void spm_handle_programmer_errors(psa_status_t status)
     }
 }
 
+psa_status_t tfm_spm_async_poll_status(psa_handle_t handle)
+{
+    struct tfm_conn_handle_t *conn_handle = NULL;
+    bool ns_caller = tfm_spm_is_ns_caller();
+    int32_t client_id = tfm_spm_get_client_id(ns_caller);
+    psa_status_t ret = PSA_SUCCESS;
+
+    conn_handle = tfm_spm_to_handle_instance(handle);
+
+    /* It is a PROGRAMMER ERROR if an invalid handle was passed. */
+    if (tfm_spm_validate_conn_handle(conn_handle, client_id)
+        != SPM_SUCCESS) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+
+    ret = conn_handle->ret_status;
+
+    if (conn_handle->status == TFM_HANDLE_STATUS_REPLIED) {
+        /* Handle may be used later. */
+        conn_handle->status = TFM_HANDLE_STATUS_IDLE;
+    } else if (conn_handle->status == TFM_HANDLE_STATUS_REPLIED_STATELESS ||
+               conn_handle->status == TFM_HANDLE_STATUS_CLOSE) {
+        /* Free the handle if no longer used. */
+        tfm_spm_free_conn_handle(conn_handle);
+    }
+
+    return ret;
+}
+
 uint32_t tfm_spm_get_lifecycle_state(void)
 {
     /*
@@ -213,9 +242,13 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
 
     status = backend_instance.messaging(service, msg);
 
-    /* Return handle for asynchronous client, status for other clients */
+    /* Return handle for asynchronous client, status for other clients. */
     if (status == PSA_SUCCESS) {
         connect_handle->status = TFM_HANDLE_STATUS_BUSY;
+        if (msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC) {
+            connect_handle->ret_status = TFM_STATUS_POLL_AGAIN;
+            return handle;
+        }
     }
 
     return status;
@@ -417,10 +450,12 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
 
     status = backend_instance.messaging(service, msg);
 
+    /* Return handle for asynchronous client, status for other clients. */
     if (status == PSA_SUCCESS) {
         conn_handle->status = TFM_HANDLE_STATUS_BUSY;
         if (msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC) {
             conn_handle->ret_status = TFM_STATUS_POLL_AGAIN;
+            return handle;
         } else {
             conn_handle->ret_status = PSA_SUCCESS;
         }
@@ -487,10 +522,12 @@ psa_status_t tfm_spm_client_psa_close(psa_handle_t handle)
 
     status = backend_instance.messaging(service, msg);
 
+    /* Return handle for asynchronous client, status for other clients. */
     if (status == PSA_SUCCESS) {
         conn_handle->status = TFM_HANDLE_STATUS_BUSY;
         if (partition->p_ldinf->flags & PARTITION_MODEL_ASYNC) {
             conn_handle->ret_status = TFM_STATUS_POLL_AGAIN;
+            return handle;
         } else {
             conn_handle->ret_status = PSA_SUCCESS;
         }
@@ -954,8 +991,10 @@ int32_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
         if (!TFM_CLIENT_ID_IS_NS(msg->msg.client_id)) {
             tfm_core_panic();
         }
-    } else {
-        conn_handle->status = TFM_HANDLE_STATUS_IDLE;
+    }
+
+    if (msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC) {
+        conn_handle->ret_status = ret;
     }
 
     /*

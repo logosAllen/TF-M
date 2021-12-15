@@ -736,9 +736,12 @@ void update_caller_outvec_len(struct tfm_msg_body_t *msg)
      */
     /*
      * If it is a NS request via RPC, the owner of this message is not set.
-     * Or if it is a SFN message, it does not have owner thread state either.
+     * If it is a SFN message, it does not have owner thread state.
+     * If it is a message from async partition, the owner thread state is
+     * invalid (always RUNNABLE).
      */
-    if ((!is_tfm_rpc_msg(msg)) && (msg->sfn_magic != TFM_MSG_MAGIC_SFN)) {
+    if ((!is_tfm_rpc_msg(msg)) && (msg->sfn_magic != TFM_MSG_MAGIC_SFN) &&
+                (!(msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC))) {
         TFM_CORE_ASSERT(msg->ack_evnt.owner->state == THRD_STATE_BLOCK);
     }
 

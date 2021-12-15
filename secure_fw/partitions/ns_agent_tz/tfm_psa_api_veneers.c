@@ -5,8 +5,7 @@
  *
  */
 
-#include <stdbool.h>
-#include <stdio.h>
+#include "async_api.h"
 #include "config_impl.h"
 #include "security_defs.h"
 #include "svc_num.h"
@@ -14,6 +13,7 @@
 #include "tfm_arch.h"
 #include "tfm_psa_call_pack.h"
 #include "tfm_secure_api.h"
+#include "psa/error.h"
 
 #ifdef CONFIG_TFM_PSA_API_THREAD_CALL
 #include "spm_ipc.h"
@@ -40,6 +40,25 @@
 #endif /* CONFIG_TFM_PSA_API_THREAD_CALL */
 
 #endif
+
+__used
+static psa_status_t tfm_ns_agent_idle(int32_t handle)
+{
+    psa_status_t ret;
+
+    /* Indicate handle is an error status code */
+    if (handle <= 0) {
+        return handle;
+    }
+
+    ret = tfm_spm_async_poll_status(handle);
+    while (ret == TFM_STATUS_POLL_AGAIN) {
+        __WFI();
+        ret = tfm_spm_async_poll_status(handle);
+    }
+
+    return ret;
+}
 
 __tfm_psa_secure_gateway_attributes__
 uint32_t tfm_psa_framework_version_veneer(void)
@@ -147,17 +166,17 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
         "   movs   r2, #0                                     \n"
         "   bl     spm_interface_thread_dispatcher            \n"
         "   pop    {r0-r3}                                    \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #elif defined(CONFIG_TFM_PSA_API_SFN_CALL)
         "   push   {r4, lr}                                   \n"
         "   bl     psa_connect_sfn                            \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #else
+        "   push   {r4, lr}                                   \n"
         "   svc    "M2S(TFM_SVC_PSA_CONNECT)"                 \n"
 #endif
-
+        "   bl     tfm_ns_agent_idle                          \n"
+        "   pop    {r1, r2}                                   \n"
+        "   mov    lr, r2                                     \n"
+        "   mov    r4, r1                                     \n"
         "   bxns   lr                                         \n"
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
         "reent_panic3:                                        \n"
@@ -194,17 +213,17 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
         "   movs   r2, #0                                     \n"
         "   bl     spm_interface_thread_dispatcher            \n"
         "   pop    {r0-r3}                                    \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #elif defined(CONFIG_TFM_PSA_API_SFN_CALL)
         "   push   {r4, lr}                                   \n"
         "   bl     psa_call_pack_sfn                          \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #else
+        "   push   {r4, lr}                                   \n"
         "   svc    "M2S(TFM_SVC_PSA_CALL)"                    \n"
 #endif
-
+        "   bl     tfm_ns_agent_idle                          \n"
+        "   pop    {r1, r2}                                   \n"
+        "   mov    lr, r2                                     \n"
+        "   mov    r4, r1                                     \n"
         "   bxns   lr                                         \n"
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
         "reent_panic4:                                        \n"
@@ -236,17 +255,17 @@ void tfm_psa_close_veneer(psa_handle_t handle)
         "   movs   r2, #0                                     \n"
         "   bl     spm_interface_thread_dispatcher            \n"
         "   pop    {r0-r3}                                    \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #elif defined(CONFIG_TFM_PSA_API_SFN_CALL)
         "   push   {r4, lr}                                   \n"
         "   bl     psa_close_sfn                              \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #else
+        "   push   {r4, lr}                                   \n"
         "   svc    "M2S(TFM_SVC_PSA_CLOSE)"                   \n"
 #endif
-
+        "   bl     tfm_ns_agent_idle                          \n"
+        "   pop    {r1, r2}                                   \n"
+        "   mov    lr, r2                                     \n"
+        "   mov    r4, r1                                     \n"
         "   bxns   lr                                         \n"
 #if !defined(__ARM_ARCH_8_1M_MAIN__)
         "reent_panic5:                                        \n"
