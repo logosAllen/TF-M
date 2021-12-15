@@ -105,6 +105,24 @@
       "parentUuid": "58abcf1a_90be7a3a",
       "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4646c0b_fc5f3792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-15T08:57:28Z",
+      "side": 1,
+      "message": "Yes, it only update the platforms using the common link script.\nOther platforms which use their own link script is out of our scope. It is up to the vendor themselves whether align their link script to the common one or still keep it as it is.",
+      "parentUuid": "42ceaa4a_c6bcce9f",
+      "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
