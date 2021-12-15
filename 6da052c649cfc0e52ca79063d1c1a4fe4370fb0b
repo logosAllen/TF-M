@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a64e3f_4b16545e",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-15T04:17:57Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "09886a82_f1cf5ce6",
+      "revId": "6da052c649cfc0e52ca79063d1c1a4fe4370fb0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7b21f82_013c0fa6",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-07T03:01:04Z",
       "side": 0,
       "message": "So where is startup section moved?",
+      "revId": "6da052c649cfc0e52ca79063d1c1a4fe4370fb0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70557c02_2a11a0e0",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-15T04:17:57Z",
+      "side": 0,
+      "message": "ER_TFM_CODE section.",
+      "parentUuid": "f7b21f82_013c0fa6",
       "revId": "6da052c649cfc0e52ca79063d1c1a4fe4370fb0b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }

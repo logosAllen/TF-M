@@ -41,6 +41,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f513f5df_eadae75c",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-15T04:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac2ec54_587a0ff8",
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e757ad9c_d39b38e0",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-15T04:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d517e8a_697db880",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34664af_43027433",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-12-07T03:01:04Z",
       "side": 1,
       "message": "Is CMSE_VENEER_REGION_SIZE used anywhere else?",
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398c5827_92dda6c5",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-15T04:17:57Z",
+      "side": 1,
+      "message": "No, it is only used in the VENEER memory in the link script.",
+      "parentUuid": "d34664af_43027433",
       "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -83,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8676e475_dd7be4f2",
+        "filename": "platform/ext/target/arm/corstone1000/Device/Source/gcc/startup_corstone1000_s.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-15T04:17:57Z",
+      "side": 1,
+      "message": "Add \"a\" attribute for the vectors section in startup.S file for\ngcc so that the vectos section can be kept in the .bin file.",
+      "parentUuid": "3d8fdec6_418f04ac",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e15f4e1_8e3923ee",
         "filename": "platform/ext/target/arm/mps2/an519/partition/region_defs.h",
         "patchSetId": 4
@@ -94,6 +178,30 @@
       "writtenOn": "2021-12-07T03:06:30Z",
       "side": 1,
       "message": "I\u0027m a bit concerned about this hard-coded value.\nMay I know how to get the size of vector table? By counting the number of handlers in startup file?\nCan we get CMSE_VENEER_REGION_START from linker script?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 43
+      },
+      "revId": "e1fd68c38e6f33a3aff9b9b567458abda7e8bb36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b9bced_49f1b276",
+        "filename": "platform/ext/target/arm/mps2/an519/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-15T04:17:57Z",
+      "side": 1,
+      "message": "The number of supported interrupts are fixed for each platform. So, the size of the vector table is fixed.\nThe linker script can output the Image$$.gnu.sgstubs$$Base symbol. But I think it would be better the define in it in the region_defs.h. The nonsecure builder can check whether the address of the veneer section is changed even without the .map information of the secure image.",
+      "parentUuid": "6e15f4e1_8e3923ee",
       "range": {
         "startLine": 109,
         "startChar": 0,
