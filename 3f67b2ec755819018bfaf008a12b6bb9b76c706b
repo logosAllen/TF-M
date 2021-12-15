@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eba8120_49fe7abe",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-15T03:52:02Z",
+      "side": 0,
+      "message": "If I understand correctly, spm_memset() can be removed because all the structure member will be explicitly set in following lines.\nImoo, it is a good practice to zero a new allocated object, even if it will be initialized later. New structure member might be added later. If this new member is not explicitly initialized, then a security risk may occur if no overall zero operation.",
+      "revId": "3f67b2ec755819018bfaf008a12b6bb9b76c706b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
