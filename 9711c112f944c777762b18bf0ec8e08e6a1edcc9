@@ -216,6 +216,30 @@
       },
       "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b80b78_4cb6c2e9",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-15T11:01:29Z",
+      "side": 1,
+      "message": "Maybe. But in CMake terminology \"Configuration\" is something that happens when CMake runs. And \"Build\" is something that happens after CMake has run and Make/Ninja has been invoked.\n\nSo we shouldn\u0027t use the word BUILD.",
+      "parentUuid": "3f612b78_3a637111",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 15
+      },
+      "revId": "9711c112f944c777762b18bf0ec8e08e6a1edcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
