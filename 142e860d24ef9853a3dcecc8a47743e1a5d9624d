@@ -51,6 +51,24 @@
       "parentUuid": "95e1958c_48f40dcf",
       "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210452e0_b6eef811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-15T08:34:44Z",
+      "side": 1,
+      "message": "I see, so a simple search is not enough.\n\nOne must search, and then determine which linker script is used for each symbol usage that shows up.\n\nHas this been done?\n\nThe -1 is to block merging until it is clear that this change has been done in a safe way.",
+      "parentUuid": "c700a15c_078badb2",
+      "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
