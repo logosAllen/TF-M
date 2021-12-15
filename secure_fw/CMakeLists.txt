@@ -31,7 +31,6 @@ add_subdirectory(partitions/psa_proxy)
 add_subdirectory(partitions/firmware_update)
 add_subdirectory(partitions/ns_agent_tz)
 add_subdirectory(partitions/ns_agent_mailbox)
-add_subdirectory(partitions/idle_partition)
 if (TFM_EXTRA_PARTITION_PATHS)
     set(POSTFIX 1)
 

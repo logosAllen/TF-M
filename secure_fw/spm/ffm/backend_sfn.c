@@ -95,8 +95,8 @@ void sfn_comp_init_assuredly(struct partition_t *p_pt, uint32_t service_set)
     THRD_SYNC_INIT(&p_pt->waitobj);
 
     /*
-     * Built-in partitions still have thread instances: NS Agent (TZ) and
-     * IDLE partition, and NS Agent (TZ) needs to be specific cared here.
+     * Built-in partitions still have thread instances: NS Agent (TZ), it
+     * needs to be specific cared here.
      */
     if (p_pldi->flags & PARTITION_MODEL_IPC) {
         THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
