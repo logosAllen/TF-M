@@ -77,7 +77,8 @@ static psa_status_t ipc_messaging(struct service_t *service,
      * thread.
      */
 
-    if (!is_tfm_rpc_msg(msg)) {
+    if (!is_tfm_rpc_msg(msg) &&
+        !(msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC)) {
         thrd_wait_on(&msg->ack_evnt, CURRENT_THREAD);
     }
 
@@ -88,7 +89,7 @@ static int32_t ipc_replying(struct tfm_msg_body_t *p_msg, int32_t status)
 {
     if (is_tfm_rpc_msg(p_msg)) {
         tfm_rpc_client_call_reply(p_msg, status);
-    } else {
+    } else if (!(p_msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC)) {
         thrd_wake_up(&p_msg->ack_evnt, status);
     }
 
@@ -117,6 +118,7 @@ static void ipc_comp_init_assuredly(struct partition_t *p_pt,
 
     if (p_pldi->pid == TFM_SP_NON_SECURE_ID) {
         p_param = (void *)tfm_spm_hal_get_ns_entry_point();
+        p_pt->waitobj.owner = &p_pt->thrd;
 
 #ifdef CONFIG_TFM_PSA_API_THREAD_CALL
         SPM_THREAD_CONTEXT = &p_pt->ctx_ctrl;

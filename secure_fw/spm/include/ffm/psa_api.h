@@ -27,6 +27,20 @@
 void spm_handle_programmer_errors(psa_status_t status);
 
 /**
+ * \brief This function gets the return status of handle for async partitions.
+ *
+ * \param[in] handle            Service handle of the connection.
+ *
+ * \retval PSA_SUCCESS              Indicate a success status.
+ * \retval TFM_STATUS_POLL_AGAIN    Indicate an idle state and poll again later.
+ * \retval Other error code         Following error codes can be retured:
+ * \arg                                 PSA_ERROR_PROGRAMMER_ERROR
+ * \arg                                 PSA_ERROR_CONNECTION_REFUSED
+ * \arg                                 PSA_ERROR_CONNECTION_BUSY
+ */
+psa_status_t tfm_spm_async_poll_status(psa_handle_t handle);
+
+/**
  * \brief This function get the current PSA RoT lifecycle state.
  *
  * \return state                The current security lifecycle state of the PSA
