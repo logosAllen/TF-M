@@ -87,6 +87,24 @@
       "parentUuid": "210452e0_b6eef811",
       "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ceaa4a_c6bcce9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-15T08:50:27Z",
+      "side": 1,
+      "message": "Ah, I see this patch is only to update the platforms using the commmon linker script.\n\nWhat is the plan for the other platforms?\n\nIs the intention that this be platform-specific, or that all platforms are eventually aligned at a later time?",
+      "parentUuid": "58abcf1a_90be7a3a",
+      "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
