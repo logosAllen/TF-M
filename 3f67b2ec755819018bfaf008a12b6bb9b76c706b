@@ -88,6 +88,24 @@
       "parentUuid": "a3d6266c_864a742c",
       "revId": "3f67b2ec755819018bfaf008a12b6bb9b76c706b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f48555f_e417751b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-15T06:54:08Z",
+      "side": 0,
+      "message": "In the usual cases, memset on a new object is a good programming habit, unless the program is really performance-sensitive and the object is maintained well.\n\nAbout this patch, there are some other points more important than the intention of this patch:\n\n- Client API is sync for the Clients, hence one handle object can contain only one message body, actually. Because when Client API returned to the client, the message is freed. This means internal_msg is unnecessary, we can use \u0027handle\u0027 to replace the internal_msg type. The message creating routine occupies most of the performance I believe.\n\nThis file is also doing the \u0027backend\u0027 operations, hence most of the functions here need to be moved into psa_api.c or backend_ipc.c.",
+      "parentUuid": "a3d6266c_864a742c",
+      "revId": "3f67b2ec755819018bfaf008a12b6bb9b76c706b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
