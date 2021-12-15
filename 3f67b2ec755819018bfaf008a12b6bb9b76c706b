@@ -106,6 +106,24 @@
       "parentUuid": "a3d6266c_864a742c",
       "revId": "3f67b2ec755819018bfaf008a12b6bb9b76c706b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fc058f_bc8d0064",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-15T07:10:00Z",
+      "side": 0,
+      "message": "Well, let\u0027s abandon this change and focus on the optimization on the spm_memset later.",
+      "parentUuid": "3f48555f_e417751b",
+      "revId": "3f67b2ec755819018bfaf008a12b6bb9b76c706b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
