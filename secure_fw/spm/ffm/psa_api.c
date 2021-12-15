@@ -885,6 +885,10 @@ int32_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
         }
     }
 
+    if (msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC) {
+        conn_handle->pending_retval = ret;
+    }
+
     /*
      * TODO: It can be optimized further by moving critical section protection
      * to mailbox. Also need to check implementation when secure context is

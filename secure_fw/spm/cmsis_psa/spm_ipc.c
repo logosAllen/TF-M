@@ -9,6 +9,7 @@
 #include <inttypes.h>
 #include <stdbool.h>
 #include "aapcs_local.h"
+#include "async_api.h"
 #include "bitops.h"
 #include "critical_section.h"
 #include "current.h"
@@ -484,6 +485,38 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
     }
 }
 
+psa_status_t tfm_spm_async_poll_status(psa_handle_t handle)
+{
+    struct tfm_conn_handle_t *conn_handle = NULL;
+    bool ns_caller = tfm_spm_is_ns_caller();
+    int32_t client_id = tfm_spm_get_client_id(ns_caller);
+    psa_status_t ret = PSA_SUCCESS;
+
+    conn_handle = tfm_spm_to_handle_instance(handle);
+
+    /*
+     * It is a PROGRAMMER ERROR if an invalid handle was passed.
+     * TODO: Record the client partition pointer into the handle, then the
+     * checking would be simple.
+     */
+    if (tfm_spm_validate_conn_handle(conn_handle, client_id)
+        != SPM_SUCCESS) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+
+    ret = conn_handle->pending_retval;
+
+    if (conn_handle->status == TFM_HANDLE_STATUS_REPLIED) {
+        /* Handle may be used later, do not free */
+        conn_handle->status = TFM_HANDLE_STATUS_IDLE;
+    } else if (conn_handle->status == TFM_HANDLE_STATUS_FREE_AFTER_POLL) {
+        /* Handle is no longer used, free it. */
+        tfm_spm_free_conn_handle(conn_handle);
+    }
+
+    return ret;
+}
+
 int32_t tfm_spm_partition_get_running_partition_id(void)
 {
     struct partition_t *partition;
@@ -718,9 +751,12 @@ void update_caller_outvec_len(struct tfm_msg_body_t *msg)
      */
     /*
      * If it is a NS request via RPC, the owner of this message is not set.
-     * Or if it is a SFN message, it does not have owner thread state either.
+     * If it is a SFN message, it does not have owner thread state.
+     * If it is a message from async partition, the owner thread state is
+     * invalid (always RUNNABLE).
      */
-    if ((!is_tfm_rpc_msg(msg)) && (msg->sfn_magic != TFM_MSG_MAGIC_SFN)) {
+    if ((!is_tfm_rpc_msg(msg)) && (msg->sfn_magic != TFM_MSG_MAGIC_SFN) &&
+                (!(msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC))) {
         TFM_CORE_ASSERT(msg->ack_evnt.owner->state == THRD_STATE_BLOCK);
     }
 

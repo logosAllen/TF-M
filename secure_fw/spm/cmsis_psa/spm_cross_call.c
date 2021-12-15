@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -43,13 +43,21 @@ void spm_interface_cross_dispatcher(uintptr_t fn_addr,
                                     uintptr_t frame_addr,
                                     uint32_t  switch_stack)
 {
+    int32_t ret;
+
     arch_non_preempt_call(fn_addr, frame_addr,
                           switch_stack ? SPM_THREAD_CONTEXT->sp : 0,
                           switch_stack ? SPM_THREAD_CONTEXT->sp_limit : 0);
 
     if (THRD_EXPECTING_SCHEDULE()) {
-        ((struct cross_call_abi_frame_t *)frame_addr)->a0 =
-                                        tfm_arch_trigger_pendsv();
+        ret = tfm_arch_trigger_pendsv();
+        /*
+         * Returning from spm to ns agent (the only async partition) will not
+         * switch stack.
+         */
+        if (switch_stack) {
+            ((struct cross_call_abi_frame_t *)frame_addr)->a0 = ret;
+        }
     }
 
     spm_handle_programmer_errors(

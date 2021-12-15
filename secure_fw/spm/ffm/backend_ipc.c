@@ -81,12 +81,21 @@ static psa_status_t ipc_messaging(struct service_t *service,
      * thread.
      */
 
-    if (!is_tfm_rpc_msg(msg)) {
+    if (!is_tfm_rpc_msg(msg) &&
+        !(msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC)) {
         thrd_wait_on(&msg->ack_evnt, CURRENT_THREAD);
     }
 
     /* Update the handle status. */
     conn_handle->status = TFM_HANDLE_STATUS_DELIVERED;
+
+    /* Return handle for asynchronous client, status for other clients. */
+    if (GET_CLIENT_FLAGS(msg) & PARTITION_MODEL_ASYNC) {
+        conn_handle->pending_retval = TFM_STATUS_POLL_AGAIN;
+        return msg->msg.handle;
+    } else {
+        conn_handle->pending_retval = PSA_SUCCESS;
+    }
 
     return PSA_SUCCESS;
 }
@@ -95,7 +104,7 @@ static int32_t ipc_replying(struct tfm_msg_body_t *p_msg, int32_t status)
 {
     if (is_tfm_rpc_msg(p_msg)) {
         tfm_rpc_client_call_reply(p_msg, status);
-    } else {
+    } else if (!(p_msg->p_client->p_ldinf->flags & PARTITION_MODEL_ASYNC)) {
         thrd_wake_up(&p_msg->ack_evnt, status);
     }
 
@@ -124,6 +133,7 @@ static void ipc_comp_init_assuredly(struct partition_t *p_pt,
 
     if (p_pldi->pid == TFM_SP_NON_SECURE_ID) {
         p_param = (void *)tfm_hal_get_ns_entry_point();
+        p_pt->waitobj.owner = &p_pt->thrd;
 
 #ifdef CONFIG_TFM_PSA_API_CROSS_CALL
 #ifndef TFM_MULTI_CORE_TOPOLOGY

@@ -1,12 +1,11 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
-#include <stdbool.h>
-#include <stdio.h>
+#include "async_api.h"
 #include "config_impl.h"
 #include "security_defs.h"
 #include "svc_num.h"
@@ -14,10 +13,11 @@
 #include "tfm_arch.h"
 #include "tfm_psa_call_pack.h"
 #include "tfm_secure_api.h"
+#include "ffm/psa_api.h"
+#include "psa/error.h"
 
 #ifdef CONFIG_TFM_PSA_API_CROSS_CALL
 #include "spm_ipc.h"
-#include "ffm/psa_api.h"
 #endif
 
 /*
@@ -48,6 +48,8 @@
 #pragma required = spm_interface_cross_dispatcher
 
 #endif /* CONFIG_TFM_PSA_API_CROSS_CALL */
+
+#pragma required = tfm_async_wait_reply
 
 #endif
 
@@ -162,16 +164,17 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
         "   movs   r2, #0                                     \n"
         "   bl     spm_interface_cross_dispatcher             \n"
         "   pop    {r0-r3}                                    \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #elif defined(CONFIG_TFM_PSA_API_SFN_CALL)
         "   push   {r4, lr}                                   \n"
         "   bl     psa_connect_sfn                            \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #else
+        "   push   {r4, lr}                                   \n"
         "   svc    "M2S(TFM_SVC_PSA_CONNECT)"                 \n"
 #endif
+        "   bl     tfm_async_wait_reply                       \n"
+        "   pop    {r1, r2}                                   \n"
+        "   mov    lr, r2                                     \n"
+        "   mov    r4, r1                                     \n"
         "   pop    {r2, r3}                                   \n"
         "   msr    control, r3                                \n"
         "   bxns   lr                                         \n"
@@ -213,16 +216,17 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
         "   movs   r2, #0                                     \n"
         "   bl     spm_interface_cross_dispatcher             \n"
         "   pop    {r0-r3}                                    \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #elif defined(CONFIG_TFM_PSA_API_SFN_CALL)
         "   push   {r4, lr}                                   \n"
         "   bl     psa_call_pack_sfn                          \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #else
+        "   push   {r4, lr}                                   \n"
         "   svc    "M2S(TFM_SVC_PSA_CALL)"                    \n"
 #endif
+        "   bl     tfm_async_wait_reply                       \n"
+        "   pop    {r1, r2}                                   \n"
+        "   mov    lr, r2                                     \n"
+        "   mov    r4, r1                                     \n"
         "   pop    {r2, r3}                                   \n"
         "   msr    control, r3                                \n"
         "   bxns   lr                                         \n"
@@ -257,16 +261,17 @@ void tfm_psa_close_veneer(psa_handle_t handle)
         "   movs   r2, #0                                     \n"
         "   bl     spm_interface_cross_dispatcher             \n"
         "   pop    {r0-r3}                                    \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #elif defined(CONFIG_TFM_PSA_API_SFN_CALL)
         "   push   {r4, lr}                                   \n"
         "   bl     psa_close_sfn                              \n"
-        "   pop    {r2, r3}                                   \n"
-        "   mov    lr, r3                                     \n"
 #else
+        "   push   {r4, lr}                                   \n"
         "   svc    "M2S(TFM_SVC_PSA_CLOSE)"                   \n"
 #endif
+        "   bl     tfm_async_wait_reply                       \n"
+        "   pop    {r1, r2}                                   \n"
+        "   mov    lr, r2                                     \n"
+        "   mov    r4, r1                                     \n"
         "   pop    {r2, r3}                                   \n"
         "   msr    control, r3                                \n"
         "   bxns   lr                                         \n"
