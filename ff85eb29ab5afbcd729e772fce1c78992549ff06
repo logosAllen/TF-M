@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c259ed_675fa241",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-16T09:57:41Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment saying it must be off because version is a SHA.",
+      "revId": "ff85eb29ab5afbcd729e772fce1c78992549ff06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e274262_91e0fb7c",
+        "filename": "platform/ext/target/nordic_nrf/common/core/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-16T09:57:41Z",
+      "side": 1,
+      "message": "Let\u0027s put HAL_NORDIC_REMOTE here as well.\n\nThen the SHA and the repo will be declared at the same place so it will be easier to identify what code is being downloaded.\n\nAlso, at some point, someone is going to want to use a fork.",
+      "revId": "ff85eb29ab5afbcd729e772fce1c78992549ff06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
