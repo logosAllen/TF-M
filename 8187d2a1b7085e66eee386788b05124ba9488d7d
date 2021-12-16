@@ -33,6 +33,24 @@
       "message": "Looks like this doesn\u0027t build with armclang:\n.../trusted-firmware-m/secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c:131:6: error: invalid operand for instruction\n    \"MRS     r3, PSPLIM                     \\n\"\n     ^\n\u003cinline asm\u003e:5:13: note: instantiated into assembly here\nMRS     r3, PSPLIM\n            ^\n1 error generated.\n",
       "revId": "8187d2a1b7085e66eee386788b05124ba9488d7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88047b9b_3131ac9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-16T02:15:45Z",
+      "side": 1,
+      "message": "Ah, sorry, the v6m does not have psplim.",
+      "parentUuid": "2e3c284e_700ea4ae",
+      "revId": "8187d2a1b7085e66eee386788b05124ba9488d7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
