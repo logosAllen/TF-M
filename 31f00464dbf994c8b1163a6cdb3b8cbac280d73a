@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b9461f_64c85aa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-16T09:44:55Z",
+      "side": 1,
+      "message": "what\u0027s this \"a\" attribute is about?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27939863_78071bf4",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-16T09:44:55Z",
+      "side": 1,
+      "message": "It is possible to just use \"+0\"?",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f8fefe_4fc76dc9",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-16T09:44:55Z",
+      "side": 1,
+      "message": "Over 80 characters.",
+      "range": {
+        "startLine": 36,
+        "startChar": 80,
+        "endLine": 36,
+        "endChar": 83
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618802b3_ecc88c37",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-16T09:44:55Z",
+      "side": 1,
+      "message": "Where are they, if not specified here?",
+      "range": {
+        "startLine": 44,
+        "startChar": 9,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1709ab8b_80bf2cf3",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-16T09:44:55Z",
+      "side": 1,
+      "message": "The　veneer section has the same permission as PT_RO.\nWhat\u0027s the problem if this was not moved here?",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
