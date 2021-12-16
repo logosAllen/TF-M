@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26ed137_b4cd340f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-16T01:30:42Z",
+      "side": 1,
+      "message": "I *think* this should have been done as part of c2521f712, when ns_agent was moved from using PSP to its own stack.\nRegardless, without this patch we allocate memory for spm_stack_local, set spm_thread_context to reference it and set p_spm_thread_context to point to that, and then in ipc_comp_init_assuredly() we overwrite SPM_THREAD_CONTEXT (which is p_spm_thread_context).",
+      "revId": "45a665d5a6ea2422ae0e4b334231918e87d94bff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
