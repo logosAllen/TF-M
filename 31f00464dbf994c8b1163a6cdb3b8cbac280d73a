@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c5b6629_ca982ddc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-16T13:04:11Z",
+      "side": 1,
+      "message": "\"a\" indicates the section is allocable in elf file.",
+      "parentUuid": "21b9461f_64c85aa7",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27939863_78071bf4",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct",
         "patchSetId": 14
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "415472ab_f894154c",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-16T13:04:11Z",
+      "side": 1,
+      "message": "No, the size of RESET section is not equal to S_CODE_VECTOR_TABLE_SIZE on some platforms. The reason is that the vector table does not cover all the interrupt handlers the platform supports.",
+      "parentUuid": "27939863_78071bf4",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10f8fefe_4fc76dc9",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct",
         "patchSetId": 14
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-16T09:44:55Z",
       "side": 1,
       "message": "Over 80 characters.",
+      "range": {
+        "startLine": 36,
+        "startChar": 80,
+        "endLine": 36,
+        "endChar": 83
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d0496b_30515e86",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-16T13:04:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10f8fefe_4fc76dc9",
       "range": {
         "startLine": 36,
         "startChar": 80,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1b03bca_30f12470",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-16T13:04:11Z",
+      "side": 1,
+      "message": "TFM_UNPRIV_CODE +0 ALIGN 32 {\n        *(SFN)\n        * (+RO)\n    }",
+      "parentUuid": "618802b3_ecc88c37",
+      "range": {
+        "startLine": 44,
+        "startChar": 9,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1709ab8b_80bf2cf3",
         "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
         "patchSetId": 14
@@ -106,6 +202,30 @@
       "writtenOn": "2021-12-16T09:44:55Z",
       "side": 1,
       "message": "The　veneer section has the same permission as PT_RO.\nWhat\u0027s the problem if this was not moved here?",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a735693_73917ef8",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-16T13:04:11Z",
+      "side": 1,
+      "message": "MPU region overlay will happen.",
+      "parentUuid": "1709ab8b_80bf2cf3",
       "range": {
         "startLine": 53,
         "startChar": 4,
