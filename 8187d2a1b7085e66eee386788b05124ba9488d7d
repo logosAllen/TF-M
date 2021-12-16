@@ -16,6 +16,23 @@
       "message": "This patch applies a stable way to ensure the synchonronization operations, which affects the performance a bit. Can be merged but need an update to change the modeling.\n\nWait for test result from platform owners.",
       "revId": "8187d2a1b7085e66eee386788b05124ba9488d7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3c284e_700ea4ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-16T01:03:28Z",
+      "side": 1,
+      "message": "Looks like this doesn\u0027t build with armclang:\n.../trusted-firmware-m/secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c:131:6: error: invalid operand for instruction\n    \"MRS     r3, PSPLIM                     \\n\"\n     ^\n\u003cinline asm\u003e:5:13: note: instantiated into assembly here\nMRS     r3, PSPLIM\n            ^\n1 error generated.\n",
+      "revId": "8187d2a1b7085e66eee386788b05124ba9488d7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
