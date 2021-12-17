@@ -42,6 +42,12 @@ void tfm_plat_test_secure_timer_start(void)
     );
 }
 
+void tfm_plat_test_secure_timer_clear_intr(void) {
+    Cy_TCPWM_ClearInterrupt(CY_TCPWM0_TIMER0_DEV_S.tcpwm_base,
+                            CY_TCPWM0_TIMER0_DEV_S.tcpwm_counter_num,
+                            CY_TCPWM0_TIMER0_DEV_S.tcpwm_config->interruptSources);
+}
+
 void tfm_plat_test_secure_timer_stop(void)
 {
     Cy_TCPWM_Counter_Disable(
