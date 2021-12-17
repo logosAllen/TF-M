@@ -303,6 +303,24 @@
       "parentUuid": "f1144749_bb3d75b1",
       "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced9b417_1d8aee09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-12-17T13:14:14Z",
+      "side": 1,
+      "message": "cmake -G\"Unix Makefiles\" -S .. -B . -DTFM_PLATFORM\u003darm/musca_b1/sse_200 \"-DTFM_TOOLCHAIN_FILE\u003d..\\toolchain_ARMCLANG.cmake\"  -DTEST_NS\u003dON -DTEST_S\u003dON -DCMAKE_BUILD_TYPE\u003dDebug -DBL2\u003dON -DTFM_ISOLATION_LEVEL\u003d3\n\nresults in:\n...\n[ 38%] Building C object test/CMakeFiles/tfm_test_suite_crypto_s.dir/__/__/__/__/__/platform/ext/common/tfm_hal_sp_logdev_periph.o\n[ 38%] Linking C static library libtfm_test_suite_crypto_s.a\n[ 38%] Built target tfm_test_suite_crypto_s\n[ 38%] Building C object platform/CMakeFiles/platform_s.dir/ext/target/arm/musca_b1/common/CMSIS_Driver/Driver_QSPI_Flash.o\narmclang: error: no input files\nmake[2]: *** [platform/CMakeFiles/platform_s.dir/ext/target/arm/musca_b1/common/CMSIS_Driver/Driver_QSPI_Flash.o] Fel 1\nmake[1]: *** [platform/CMakeFiles/platform_s.dir/all] Fel 2\nmake: *** [all] Fel 2\n\nIf I instead use:\ncmake -GNinja -S .. -B . -DTFM_PLATFORM\u003darm/musca_b1/sse_200 \"-DTFM_TOOLCHAIN_FILE\u003d..\\toolchain_ARMCLANG.cmake\"  -DTEST_NS\u003dON -DTEST_S\u003dON -DCMAKE_BUILD_TYPE\u003dDebug -DBL2\u003dON -DTFM_ISOLATION_LEVEL\u003d3\n\n...\nGenerating D:\\Projects\\tf-m5\\trusted-firmware-m\\armclang\\generated\\platform/ext/common/gcc/tfm_isolation_l3.ld\nGenerating D:\\Projects\\tf-m5\\trusted-firmware-m\\armclang\\generated\\platform/ext/common/iar/tfm_isolation_l3.icf\nGeneration of files done\n[399/1388] Building C object secure_fw/partitions/firmware...__/lib/ext/mcuboot-src/boot/bootutil/src/bootutil_public.o\nD:/Projects/tf-m5/trusted-firmware-m/armclang/lib/ext/mcuboot-src/boot/bootutil/src/bootutil_public.c:159:1: warning: unused function \u0027boot_swap_size_off\u0027 [-Wunused-function]\nboot_swap_size_off(const struct flash_area *fap)\n^\n1 warning generated.\n[453/1388] Building C object bl2/ext/mcuboot/bootutil/CMakeFiles/bootutil.dir/src/bootutil_public.o\nD:/Projects/tf-m5/trusted-firmware-m/armclang/lib/ext/mcuboot-src/boot/bootutil/src/bootutil_public.c:159:1: warning: unused function \u0027boot_swap_size_off\u0027 [-Wunused-function]\nboot_swap_size_off(const struct flash_area *fap)\n^\n1 warning generated.\n[1131/1388] Linking C executable bin\\bl2.axf\nProgram Size: Code\u003d54612 RO-data\u003d4256 RW-data\u003d84 ZI-data\u003d22344\n[1260/1388] Linking C executable bin\\tfm_s.axf\nFAILED: bin/tfm_s.axf\ncmd.exe /C \"cd . \u0026\u0026 D:\\apps\\Keil_v5\\ARM\\ARMCLANG\\bin\\armlink.exe --cpu\u003dcortex-m33 --info\u003dsummarysizes,sizes,totals,unused,veneers --strict --symbols --xref --diag_suppress\u003d6312 --diag_suppress\u003d6314 --diag_suppress\u003d6304 --diag_suppress\u003d6329 --fpu\u003dsoftvfp --entry\u003dReset_Handler --map --import_cmse_lib_out\u003dD:/Projects/tf-m5/trusted-firmware-m/armclang/secure_fw/s_veneers.o --scatter\u003dD:/Projects/tf-m5/trusted-firmware-m/armclang/platform/target/CMakeFiles/tfm_s_scatter.dir/./__/__/generated/platform/ext/common/armclang/tfm_isolation_l3.o  --via\u003dCMakeFiles\\tfm_s.rsp -o bin\\tfm_s.axf  --list\u003dbin\\tfm_s.axf.map \u0026\u0026 cd .\"\nError: L6220E: Load region LR_CODE size (391276 bytes) exceeds limit (390144 bytes). Region contains 1847 bytes of padding and 0 bytes of veneers (total 1847 bytes of linker generated content).\nFinished: 0 information, 0 warning and 1 error messages.\nninja: build stopped: subcommand failed.",
+      "parentUuid": "d44a704a_e1d3e94f",
+      "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
