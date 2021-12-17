@@ -52,6 +52,29 @@
       "parentUuid": "6e505a40_9b77073e",
       "revId": "26020dd172c6e89eda7649ee303061dbe1b88d53",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6876646_b638c6a6",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-17T05:20:38Z",
+      "side": 1,
+      "message": "What\u0027s different between FIXED and the default ABSOLUTE?",
+      "range": {
+        "startLine": 32,
+        "startChar": 39,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "26020dd172c6e89eda7649ee303061dbe1b88d53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
