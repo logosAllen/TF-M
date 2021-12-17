@@ -16,6 +16,24 @@
       "message": "Sorry, I dont think this patch is necessary. In general, when Trustzone is there, we can estimate two user scenarios:\n\n- The SPE is built with NSPE together everytime. In this case, developer can define the S_CODE_SIZE to a proper size to reduce the storage size used. The wasted size can be fine-tuned by changing the SPE size.\n- There are requirements that SPE and NSPE can update individually. In this case, the S_CODE_SIZE is decided, with extra space reserved for the future update, and VENEER size needs to be fixed at one position. In this case, both the S_CODE_SIZE is decided, and veneer size won\u0027t change. Putting them into TWO load regions makes generating two standalone binaries possible, for example, tfm_s.bin and nsc.bin. We did not do that is because we are doing things in a simple way, and we think the scenario 1 is the common case hence we just generate one binary. It is easy to use fromelf or objcopy with -j/-R to generate different binaries.\n\nI think if you want to reduce the tfm_s.bin, you need to check the way how the whole image is combined, signed and converted into hex, and provide the functionality in the build system to showcase how multiple binaries are generated and being fine-tuned.\n\nThe existing section design is ideal enough, but the binary output is designed straight:\n.axf\n+---------------+\n| S             | (This area should be generated into an s.bin).\n+---------------+\n| NSC           | (This area should be generated into a nsc.bin).\n+---------------+\n",
       "revId": "26020dd172c6e89eda7649ee303061dbe1b88d53",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e505a40_9b77073e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-17T02:52:55Z",
+      "side": 1,
+      "message": "In case 1, the code size of tfm is unknown until the image build has been finished. So the S_CODE_SIZE is cannot be set before the build. Maybe we can adjust it manually after tries but I do not think it is a good way.\nIn case 2, yes, we can separate the image into several .bin files. But the execute address of the veneer symbols are fixed in the original .axf file. So I think it does not make much different on the flash the secure image costs in the case of separate .bin files.",
+      "parentUuid": "b0ee96d5_9bb48400",
+      "revId": "26020dd172c6e89eda7649ee303061dbe1b88d53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
