@@ -16,6 +16,23 @@
       "message": "Corstone 1000 build is blocked by openAMP repo fetch failure.\nTry it again",
       "revId": "416385fddefc2827236aad22d904006f887f8c02",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2b31a7_76410e35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-17T09:11:54Z",
+      "side": 1,
+      "message": "Satish, Gabor, it looks like CI fails to download from openAMP repo. Please try it later.",
+      "revId": "416385fddefc2827236aad22d904006f887f8c02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
