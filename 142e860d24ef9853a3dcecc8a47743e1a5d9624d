@@ -285,6 +285,24 @@
       "parentUuid": "b76557bb_5c557d85",
       "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44a704a_e1d3e94f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-17T10:09:28Z",
+      "side": 1,
+      "message": "Hi Thomas,\nI used this command:\ncmake -S . -B sse_200 -DTFM_PLATFORM\u003darm/musca_b1/sse_200 -DTEST_NS\u003dON -DTEST_S\u003dON -DCMAKE_BUILD_TYPE\u003dRelWithDebInfo -DBL2\u003dON -DTFM_ISOLATION_LEVEL\u003d3 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_ARMCLANG.cmake\nThe version of armclang I used is (Component: ARM Compiler 6.16\nTool: armclang [5dfeab00]\n).\nThe build passed while the test failed on \"TFM_S_CRYPTO_TEST_1040\". It is also a memory management fault. I analysed the fault, it is caused by the same issue described in https://tf-m-user-guide.trustedfirmware.org/docs/releases/1.5.0.html#known-issues. The compiler generated a \"0x1A056BC2 : STRBT    r6,[r1,#3]\" instruction. So memory manage fault happened even thougt PE is in privileged state.\nI used Unix makefile cmake generator. But I do not think the build system should impact the image size. Or can you try build with makefile cmake generator?",
+      "parentUuid": "f1144749_bb3d75b1",
+      "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

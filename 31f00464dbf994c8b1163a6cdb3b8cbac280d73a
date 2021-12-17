@@ -306,6 +306,30 @@
       },
       "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf171614_6012a82e",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-17T10:09:28Z",
+      "side": 1,
+      "message": "Make sense to me.",
+      "parentUuid": "ee784083_5a069fc8",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
