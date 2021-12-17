@@ -234,6 +234,30 @@
       },
       "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0e130c_3ce75dcc",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-17T03:42:03Z",
+      "side": 1,
+      "message": "I see.\nSo my point is the PT_RO MPU region has the same permissions as ER_VENEER.\nYou can keep the PT_RO at the beginning and the PT_RO covers the ER_VENEER region and you remove the MPU region of ER_VENEER.\nAnd here you go. You can even save an MPU region.",
+      "parentUuid": "0a735693_73917ef8",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "31f00464dbf994c8b1163a6cdb3b8cbac280d73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
