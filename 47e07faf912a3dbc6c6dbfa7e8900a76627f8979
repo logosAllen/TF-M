@@ -46,6 +46,30 @@
       },
       "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0cab9b_caa80eb1",
+        "filename": "platform/ext/target/arm/mps2/an519/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-17T07:33:24Z",
+      "side": 1,
+      "message": "A bit confusing by the comment.\nAre you suggesting that Armv8-M baseline doesn\u0027t support FLIH but AN519 has some platform specific implementation to turn it on?",
+      "parentUuid": "ad7a049d_dc7ec2b5",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
