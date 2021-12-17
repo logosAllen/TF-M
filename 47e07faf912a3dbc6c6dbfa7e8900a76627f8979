@@ -70,6 +70,30 @@
       },
       "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1cfbc29_911ddf4f",
+        "filename": "platform/ext/target/arm/mps2/an519/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-17T07:47:24Z",
+      "side": 1,
+      "message": "Should be:\nThis is meaningful because the FLIH has arch-specific implementations and currently v8m baseline is not covered *by CI*.",
+      "parentUuid": "7b0cab9b_caa80eb1",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
