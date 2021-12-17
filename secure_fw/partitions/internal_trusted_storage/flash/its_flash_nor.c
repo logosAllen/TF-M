@@ -10,6 +10,11 @@
 
 #include "flash_fs/its_flash_fs.h"
 #include "driver/Driver_Flash.h"
+#include "tfm_memory_utils.h"
+
+/* data_width of flash. */
+uint8_t static data_width;
+int temp_working_variable = 10;
 
 /**
  * \brief Gets physical address of the given block ID.
@@ -29,6 +34,18 @@ static uint32_t get_phys_address(const struct its_flash_fs_config_t *cfg,
 static psa_status_t its_flash_nor_init(const struct its_flash_fs_config_t *cfg)
 {
     int32_t err;
+    ARM_FLASH_CAPABILITIES DriverCapabilities;
+    temp_working_variable = 10;
+    /* Valid entries for data item width */
+    uint32_t data_width_byte[] = {
+        sizeof(uint8_t),
+        sizeof(uint16_t),
+        sizeof(uint32_t),
+    };
+
+    DriverCapabilities =
+                    ((ARM_DRIVER_FLASH *)cfg->flash_dev)->GetCapabilities();
+    data_width = data_width_byte[DriverCapabilities.data_width];
 
     err = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->Initialize(NULL);
     if (err != ARM_DRIVER_OK) {
@@ -38,21 +55,146 @@ static psa_status_t its_flash_nor_init(const struct its_flash_fs_config_t *cfg)
     return PSA_SUCCESS;
 }
 
-static psa_status_t its_flash_nor_read(const struct its_flash_fs_config_t *cfg,
-                                       uint32_t block_id, uint8_t *buff,
-                                       size_t offset, size_t size)
+static psa_status_t flash_read_unaligned(
+                                    const struct its_flash_fs_config_t *cfg,
+                                    uint32_t addr, uint8_t *buff, size_t size)
 {
-    int32_t err;
-    uint32_t addr = get_phys_address(cfg, block_id, offset);
+    uint32_t remaining_len, read_length = 0;
+    uint32_t aligned_addr;
+    uint32_t item_number;
+    remaining_len = size;
+    /* The max size of flash data_width is 4 bytes. */
+    uint8_t temp_buffer[sizeof(uint32_t)];
+    int ret;
 
-    err = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ReadData(addr, buff, size);
-    if (err != ARM_DRIVER_OK) {
-        return PSA_ERROR_STORAGE_FAILURE;
+    /*
+     * CMSIS ARM_FLASH_ReadData API requires the `addr` data type size
+     * aligned. Data type size is specified by the data_width in
+     * ARM_FLASH_CAPABILITIES.
+     */
+    aligned_addr = (addr / data_width) * data_width;
+
+    /* Read the first data_width bytes data if `addr` is not aligned. */
+    if (aligned_addr != addr) {
+        ret = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ReadData(aligned_addr,
+                                                             temp_buffer, 1);
+        if (ret < 0) {
+            return PSA_ERROR_STORAGE_FAILURE;
+        }
+
+        /* Record how many target data have been read. */
+        read_length = ((addr - aligned_addr + size >= data_width) ?
+         (data_width - (addr - aligned_addr)) : size);
+
+        /* Copy the read data. */
+        tfm_memcpy(buff, temp_buffer + addr - aligned_addr, read_length);
+        remaining_len -= read_length;
+    }
+
+    /*
+        * The `cnt` parameter in CMSIS ARM_FLASH_ReadData indicates number of
+        * data items to read.
+        */
+    if (remaining_len) {
+        item_number = remaining_len / data_width;
+        if (item_number) {
+            ret = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ReadData(
+                                                addr + read_length,
+                                                (uint8_t *)buff + read_length,
+                                                item_number);
+            if (ret < 0) {
+                return PSA_ERROR_STORAGE_FAILURE;
+            }
+            read_length += item_number * data_width;
+            remaining_len -= item_number * data_width;
+        }
+    }
+
+    /* Read the last data item if there is still remaing data. */
+    if (remaining_len) {
+        ret = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ReadData(
+                                                            addr + read_length,
+                                                            temp_buffer, 1);
+        if (ret < 0) {
+            return PSA_ERROR_STORAGE_FAILURE;
+        }
+        /* Copy the read data. */
+        tfm_memcpy(buff + read_length, temp_buffer, remaining_len);
     }
 
     return PSA_SUCCESS;
 }
+static psa_status_t its_flash_nor_read(const struct its_flash_fs_config_t *cfg,
+                                       uint32_t block_id, uint8_t *buff,
+                                       size_t offset, size_t size)
+{
+    uint32_t addr;
 
+    if (size == 0) {
+        return PSA_SUCCESS;
+    }
+    addr = get_phys_address(cfg, block_id, offset);
+    return flash_read_unaligned(cfg, addr, buff, size);
+}
+
+#if 1
+static psa_status_t its_flash_nor_write(const struct its_flash_fs_config_t *cfg,
+                                        uint32_t block_id, const uint8_t *buff,
+                                        size_t offset, size_t size)
+{
+    int32_t err;
+    size_t programmed_size, remaining_size;
+    uint8_t temp_buff[sizeof(uint32_t)];
+
+    uint32_t addr = get_phys_address(cfg, block_id, offset);
+
+    /* addr and size has been ensured to be program_unit aligned by the upper layer. */
+    if (cfg->program_unit % data_width == 0) {
+        err = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ProgramData(
+                                                    addr,
+                                                    buff, size / data_width);
+        if (err < 0) {
+            return PSA_ERROR_STORAGE_FAILURE;
+        }
+        return PSA_SUCCESS;
+    }
+    programmed_size = 0;
+    remaining_size = size;
+
+    /* 
+     * program_unit is smaller than data_width.
+     * Program the data to data_width aligned.
+     */
+    err = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ProgramData(
+                                            addr,
+                                            buff, size / data_width);
+    if (err < 0) {
+        return PSA_ERROR_STORAGE_FAILURE;
+    }
+    programmed_size = (size / data_width) * data_width;
+    remaining_size = size - programmed_size;
+    if (remaining_size) {
+        /* Read data_width bytes from flash. */
+        err = flash_read_unaligned(cfg, addr + programmed_size,
+                                   temp_buff, data_width);
+        if (err < 0) {
+            return PSA_ERROR_STORAGE_FAILURE;
+        }
+
+        /* Overwrite the temp_buff with the remaining data. */
+        tfm_memcpy(temp_buff, buff + programmed_size, remaining_size);
+
+        /* Program the last data_width bytes. */
+        err = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ProgramData(
+                                        addr + programmed_size, temp_buff, 1);
+        if (err < 0) {
+            return PSA_ERROR_STORAGE_FAILURE;
+        }
+    }
+    return PSA_SUCCESS;
+}
+#endif
+#if 0
 static psa_status_t its_flash_nor_write(const struct its_flash_fs_config_t *cfg,
                                         uint32_t block_id, const uint8_t *buff,
                                         size_t offset, size_t size)
@@ -67,7 +209,7 @@ static psa_status_t its_flash_nor_write(const struct its_flash_fs_config_t *cfg,
 
     return PSA_SUCCESS;
 }
-
+#endif
 static psa_status_t its_flash_nor_flush(const struct its_flash_fs_config_t *cfg,
                                         uint32_t block_id)
 {

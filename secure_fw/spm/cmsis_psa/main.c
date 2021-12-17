@@ -127,7 +127,6 @@ static fih_int tfm_core_init(void)
 int main(void)
 {
     fih_int fih_rc = FIH_FAILURE;
-
     /* set Main Stack Pointer limit */
     tfm_arch_set_msplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK,
                                                                    $$ZI$$Base));

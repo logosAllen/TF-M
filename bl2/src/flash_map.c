@@ -90,10 +90,11 @@ void flash_area_close(const struct flash_area *area)
 int flash_area_read(const struct flash_area *area, uint32_t off, void *dst,
                     uint32_t len)
 {
-    uint32_t remaining_len;
+    uint32_t remaining_len, read_length;
     uint32_t aligned_off;
+    uint32_t item_number;
     uint8_t temp_buffer[sizeof(uint32_t)];
-    uint8_t align_unit, i = 0;
+    uint8_t data_width, i = 0, j;
     int ret = 0;
 
     /* Valid entries for data item width */
@@ -115,30 +116,55 @@ int flash_area_read(const struct flash_area *area, uint32_t off, void *dst,
      * Data type size is specified by the data_width in ARM_FLASH_CAPABILITIES.
      */
     DriverCapabilities = DRV_FLASH_AREA(area)->GetCapabilities();
-    align_unit = data_width_byte[DriverCapabilities.data_width];
-    aligned_off = FLOOR_ALIGN(off, align_unit);
+    data_width = data_width_byte[DriverCapabilities.data_width];
+    aligned_off = FLOOR_ALIGN(off, data_width);
 
-    /* Read the first align_unit long data if `off` is not aligned. */
+    /* Read the first data_width long data if `off` is not aligned. */
     if (aligned_off != off) {
         ret = DRV_FLASH_AREA(area)->ReadData(area->fa_off + aligned_off,
                                              temp_buffer,
-                                             align_unit);
+                                             1);
         if (ret < 0) {
             return ret;
         }
 
+        /* Record how many target data have been read. */
+        read_length = ((off - aligned_off + len >= data_width) ?
+         (data_width - (off - aligned_off)) : len);
+
         /* Copy the read data from off. */
-        for (i = 0; i + off - aligned_off < align_unit; i++) {
+        for (i = 0; i < read_length; i++) {
             ((uint8_t *)dst)[i] = temp_buffer[i + off - aligned_off];
         }
-        remaining_len -= align_unit - (off - aligned_off);
+        remaining_len -= read_length;
     }
 
-    /* CMSIS ARM_FLASH_ReadData does not require the alignment of `cnt`.*/
+    /* The `cnt` parameter in CMSIS ARM_FLASH_ReadData indicates number of data
+     * items to read.
+     */
     if (remaining_len) {
-        ret = DRV_FLASH_AREA(area)->ReadData(area->fa_off + off + i,
-                                             (uint8_t *)dst + i,
-                                             remaining_len);
+        item_number = remaining_len / data_width;
+        if (item_number) {
+            ret = DRV_FLASH_AREA(area)->ReadData(area->fa_off + off + i,
+                                                (uint8_t *)dst + i,
+                                                item_number);
+            if (ret < 0) {
+                return ret;
+            }
+            remaining_len -= item_number * data_width;
+        }
+    }
+    if (remaining_len) {
+        ret = DRV_FLASH_AREA(area)->ReadData(
+                            area->fa_off + off + i + item_number * data_width,
+                            temp_buffer,
+                            1);
+        if (ret < 0) {
+            return ret;
+        }
+        for (j = 0; j < remaining_len; j++) {
+            ((uint8_t *)dst)[i + item_number * data_width + j] = temp_buffer[j];
+        }
     }
 
     /* CMSIS ARM_FLASH_ReadData can return the number of data items read or
@@ -157,13 +183,24 @@ int flash_area_read(const struct flash_area *area, uint32_t off, void *dst,
 int flash_area_write(const struct flash_area *area, uint32_t off,
                      const void *src, uint32_t len)
 {
-    uint8_t add_padding[FLASH_PROGRAM_UNIT];
+    uint8_t add_padding[(FLASH_PROGRAM_UNIT >= 4 ? FLASH_PROGRAM_UNIT : 4)];
+#if 0
 #if (FLASH_PROGRAM_UNIT == 1)
     uint8_t len_padding[FLASH_PROGRAM_UNIT]; /* zero sized arrayas are illegal C */
 #else
     uint8_t len_padding[FLASH_PROGRAM_UNIT - 1];
 #endif
-
+#endif
+    uint8_t len_padding[(FLASH_PROGRAM_UNIT >= 4 ? FLASH_PROGRAM_UNIT : 4)];
+    /* Valid entries for data item width */
+    uint32_t data_width_byte[] = {
+        sizeof(uint8_t),
+        sizeof(uint16_t),
+        sizeof(uint32_t),
+    };
+    ARM_FLASH_CAPABILITIES DriverCapabilities;
+    uint8_t data_width;
+    uint32_t align_unit;
     /* The PROGRAM_UNIT aligned value of `off` */
     uint32_t aligned_off;
 
@@ -190,12 +227,26 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
 
     BOOT_LOG_DBG("write area=%d, off=%#x, len=%#x", area->fa_id, off, len);
 
-    /* Align the target address. The area->fa_off should already be aligned. */
-    aligned_off = FLOOR_ALIGN(off, FLASH_PROGRAM_UNIT);
-    add_padding_size = off - aligned_off;
     if (!is_range_valid(area, off, len)) {
         return -1;
     }
+
+    DriverCapabilities = DRV_FLASH_AREA(area)->GetCapabilities();
+    data_width = data_width_byte[DriverCapabilities.data_width];
+
+    /* 
+     * data_width can be 1 byte, 2 bytes, and 4 bytes. FLASH_PROGRAM_UNIT can be
+     * any value which is a power of 2. ARM_Flash_ProgramData API requires data
+     * size to be a multiple of program_unit while the `cnt` parameter indicates
+     * number of data items to program. So the smallest program bytes is the
+     * larger one of the data_width and FLASH_PROGRAM_UNIT.
+     */
+    align_unit =
+            (FLASH_PROGRAM_UNIT >= data_width ? FLASH_PROGRAM_UNIT: data_width);
+
+    /* Align the target address. The area->fa_off should already be aligned. */
+    aligned_off = FLOOR_ALIGN(off, FLASH_PROGRAM_UNIT);
+    add_padding_size = off - aligned_off;
 
     /* Read the bytes from aligned_off to off. */
     if (flash_area_read(area, aligned_off, add_padding, add_padding_size)) {
@@ -203,7 +254,7 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
     }
 
     /* Align the write size */
-    aligned_len = CEILING_ALIGN(len + add_padding_size, FLASH_PROGRAM_UNIT);
+    aligned_len = CEILING_ALIGN(len + add_padding_size, align_unit);
     len_padding_size = aligned_len - len - add_padding_size;
     if (!is_range_valid(area, aligned_off, aligned_len)) {
         return -1;
@@ -215,19 +266,19 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
         return -1;
     }
 
-    /* Program the first FLASH_PROGRAM_UNIT. */
+    /* Program the first align_unit. */
     if (add_padding_size) {
         /* Fill the first program unit bytes with data from src. */
         for (i = add_padding_size, src_written_idx = 0;
-             i < FLASH_PROGRAM_UNIT && src_written_idx < len;
+             i < align_unit && src_written_idx < len;
              i++, src_written_idx++) {
             add_padding[i] = ((uint8_t *)src)[src_written_idx];
         }
         if (src_written_idx == len) {
-            /* aligned_len equals to FLASH_PROGRAM_UNIT in this case.
+            /* aligned_len equals to align_unit in this case.
              * Fill the len_padding_size datas into add_padding.
              */
-            for (k = 0; i < FLASH_PROGRAM_UNIT && k < len_padding_size;
+            for (k = 0; i < align_unit && k < len_padding_size;
                  i++, k++) {
                 add_padding[i] = len_padding[k];
             }
@@ -236,13 +287,13 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
             }
         }
 
-        /* Check the first program unit bytes are all filled. */
+        /* Check the first align_unit bytes are all filled. */
         if (i != FLASH_PROGRAM_UNIT) {
             return -1;
         }
         if (DRV_FLASH_AREA(area)->ProgramData(area->fa_off + aligned_off,
                                               add_padding,
-                                              FLASH_PROGRAM_UNIT)) {
+                                              align_unit / data_width)) {
             return -1;
         }
     }
@@ -250,7 +301,7 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
     /* 'src_written_idx' indicates the number of the src data which has already
      * been programed into flash. 'src_written_idx' equals to 'len' means that
      * all the data in src has been programmed and aligned_len equals to
-     * FLASH_PROGRAM_UNIT. This case has been handled above.
+     * align_unit. This case has been handled above.
      * 'src_written_idx' less than 'len' means that not all the data in src has
      * been programmed.
      */
@@ -258,12 +309,12 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
         /* Program from the first aligned bytes(src_written_idx) to the last
          * aligned bytes in src.
          */
-        write_size = FLOOR_ALIGN(len - src_written_idx, FLASH_PROGRAM_UNIT);
+        write_size = FLOOR_ALIGN(len - src_written_idx, align_unit);
         if (write_size > 0) {
             if (DRV_FLASH_AREA(area)->ProgramData(
                                            area->fa_off + off + src_written_idx,
                                            src,
-                                           write_size)) {
+                                           write_size / data_width)) {
                 return -1;
             }
             src_written_idx += write_size;
@@ -273,7 +324,7 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
         /* Program the last program unit data into flash. */
         if (len_padding_size) {
             /* Copy the last unaligned bytes in src to add_padding. */
-            for (i = 0; i < FLASH_PROGRAM_UNIT && src_written_idx < len;
+            for (i = 0; i < align_unit && src_written_idx < len;
                  i++, src_written_idx++) {
                 add_padding[i] = ((uint8_t *)src)[src_written_idx];
             }
@@ -282,20 +333,20 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
                 return -1;
             }
             /* Copy the len_padding_size bytes in len_padding to add_padding. */
-            for (k = 0; i < FLASH_PROGRAM_UNIT && k < len_padding_size;
+            for (k = 0; i < align_unit && k < len_padding_size;
                  i++, k++) {
                 add_padding[i] = len_padding[k];
             }
             write_size = add_padding_size + last_unit_start_off +
-                         FLASH_PROGRAM_UNIT;
-            if (i != FLASH_PROGRAM_UNIT || k != len_padding_size ||
+                         align_unit;
+            if (i != align_unit || k != len_padding_size ||
                 aligned_len != write_size) {
                 return -1;
             }
             if (DRV_FLASH_AREA(area)->ProgramData(
                                 area->fa_off + off + last_unit_start_off,
                                 add_padding,
-                                FLASH_PROGRAM_UNIT)) {
+                                align_unit / data_width)) {
                 return -1;
             }
         }

@@ -193,6 +193,13 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
     uint32_t start_addr = FLASH0_DEV->memory_base + addr;
     int32_t rc = 0;
 
+    /* CMSIS ARM_FLASH_ReadData API requires the `addr` data type size aligned.
+     * Data type size is specified by the data_width in ARM_FLASH_CAPABILITIES.
+     */
+    if (addr % data_width_byte[DriverCapabilities.data_width] != 0) {
+        return ARM_DRIVER_ERROR_PARAMETER;
+    }
+
     /* Conversion between data items and bytes */
     cnt *= data_width_byte[DriverCapabilities.data_width];
 
@@ -211,15 +218,17 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
     return cnt;
 }
 
+extern int temp_working_variable;
 static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
                                      uint32_t cnt)
 {
     uint32_t start_addr = FLASH0_DEV->memory_base + addr;
     int32_t rc = 0;
-
-    /* Conversion between data items and bytes */
-    cnt *= data_width_byte[DriverCapabilities.data_width];
-
+    if (temp_working_variable != 1)
+    {
+        /* Conversion between data items and bytes */
+        cnt *= data_width_byte[DriverCapabilities.data_width];
+    }
     /* Check flash memory boundaries and alignment with minimal write size */
     rc  = is_range_valid(FLASH0_DEV, addr + cnt);
     rc |= is_write_aligned(FLASH0_DEV, addr);
@@ -231,16 +240,20 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
     /* Check if the flash area to write the data was erased previously */
     rc = is_flash_ready_to_write((const uint8_t*)start_addr, cnt);
     if (rc != 0) {
+        __asm(" b . \n");
         return ARM_DRIVER_ERROR;
     }
 
     /* Flash interface just emulated over SRAM, use memcpy */
     memcpy((void *)start_addr, data, cnt);
+    if (temp_working_variable != 1){
+        /* Conversion between bytes and data items */
+        cnt /= data_width_byte[DriverCapabilities.data_width];
 
-    /* Conversion between bytes and data items */
-    cnt /= data_width_byte[DriverCapabilities.data_width];
-
-    return cnt;
+        return cnt;
+    } else {
+        return ARM_DRIVER_OK;
+    }
 }
 
 static int32_t ARM_Flash_EraseSector(uint32_t addr)
