@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "18cd7df5_3959312e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-17T08:05:30Z",
+      "side": 1,
+      "message": "PS is used for both internal and external flash. So this commit message is OK.",
+      "parentUuid": "5a506d83_a6f1faff",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de5b40c4_aa4f719d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-21T06:13:17Z",
       "side": 1,
       "message": "Better to follow 80 chars limit",
+      "range": {
+        "startLine": 10,
+        "startChar": 79,
+        "endLine": 10,
+        "endChar": 86
+      },
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a3fc65_25f4293b",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-17T08:05:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b67d5da1_d3294e6d",
       "range": {
         "startLine": 10,
         "startChar": 79,
@@ -256,6 +304,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d981e98_e071c2bd",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-17T08:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3e1c01e_5e1f8e68",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8908a89_97c635d4",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-17T08:05:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e59b6453_cebc7ea6",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6641c32_a272e1f0",
         "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
         "patchSetId": 1
@@ -267,6 +363,30 @@
       "writtenOn": "2021-10-20T15:53:15Z",
       "side": 1,
       "message": "Again, maybe remove this part",
+      "range": {
+        "startLine": 148,
+        "startChar": 55,
+        "endLine": 149,
+        "endChar": 14
+      },
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f547354d_f96e0d0a",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-17T08:05:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6641c32_a272e1f0",
       "range": {
         "startLine": 148,
         "startChar": 55,
@@ -290,6 +410,30 @@
       "writtenOn": "2021-10-20T15:53:15Z",
       "side": 1,
       "message": "If you want to avoid saying that PS always uses external flash, you need to remove this part, too",
+      "range": {
+        "startLine": 152,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 6
+      },
+      "revId": "a07efb0bfd13b3ce591e00b563c418bd0a3491c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145b4536_56ddc992",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-12-17T08:05:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45700ec3_7c98b5f5",
       "range": {
         "startLine": 152,
         "startChar": 28,
