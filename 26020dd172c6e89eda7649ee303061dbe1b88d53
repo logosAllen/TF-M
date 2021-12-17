@@ -34,6 +34,24 @@
       "parentUuid": "b0ee96d5_9bb48400",
       "revId": "26020dd172c6e89eda7649ee303061dbe1b88d53",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca414bc7_ecfd6f5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-17T03:27:56Z",
+      "side": 1,
+      "message": "Imoo, this change won\u0027t affect the code size. It neither removes the reserved NS/S image area. Those definitions of image size limitation still exist to protect other regions from overlapped by increasing images.\n\nIf I understand correctly, this change actually decreases the binary size. Therefore, it can optimize the cost of transferring images via networking and decrease the power consumption.",
+      "parentUuid": "6e505a40_9b77073e",
+      "revId": "26020dd172c6e89eda7649ee303061dbe1b88d53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
