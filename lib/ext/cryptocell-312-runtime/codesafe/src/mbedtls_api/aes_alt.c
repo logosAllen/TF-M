@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 #include <stdio.h>
+#include "mbedtls/build_info.h"
 #include "mbedtls/aes_alt.h"
 
 #if defined(MBEDTLS_AES_C) && defined (MBEDTLS_AES_ALT)
