@@ -94,6 +94,30 @@
       },
       "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6623759_77956236",
+        "filename": "platform/ext/target/arm/mps2/an519/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-17T08:45:21Z",
+      "side": 1,
+      "message": "by CI or by LAVA?",
+      "parentUuid": "c1cfbc29_911ddf4f",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
