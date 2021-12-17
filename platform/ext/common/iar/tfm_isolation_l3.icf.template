@@ -31,9 +31,20 @@
 define block PT_RO_START with alignment = 32, size = 0 { };
 define block PT_RO_END with alignment = 32, size = 0 { };
 
+define block ER_VENEER with alignment = 0x20 {section Veneer$$CMSE};
 
-define block ER_TFM_CODE with fixed order, alignment = 8 {
-    readonly section .intvec,
+define block VENEER_ALIGN with alignment = 32, size = 0 { };
+
+define block ER_VECT with alignment = 32 {
+    readonly section .intvec
+};
+
+define block LR_VECT with fixed order {
+block PT_RO_START,
+block ER_VECT
+};
+
+define block ER_TFM_CODE with fixed order, alignment = 32 {
     rw section .textrw object *.o,
     ro section .text  object *libplatform_s*,
     ro section .rodata object *libplatform_s*,
@@ -148,7 +159,8 @@ define block PT_SRAM_WATERMARK with alignment = 32, size = 0 { };
 
 /* Define Flash content */
 define block LR_CODE with fixed order {
-    block PT_RO_START,
+    block ER_VENEER,
+    block VENEER_ALIGN,
     block ER_TFM_CODE,
     block TFM_SP_LOAD_LIST,
     /**** PSA RoT CODE + RO-data starts here */
@@ -183,9 +195,12 @@ if (isdefinedsymbol(__USE_DLIB_PERTHREAD))
     initialize by copy { section __DLIB_PERTHREAD };
 }
 
-
 /* Place Flash content */
-place at address S_CODE_START         { block LR_CODE };
+place at address S_CODE_START  {
+    block LR_VECT
+};
+
+place at address CMSE_VENEER_REGION_START         { block LR_CODE };
 /* Define RAM content */
 define block DATA with fixed order {
     /**** Base address of secure data area */
@@ -226,8 +241,7 @@ define block DATA with fixed order {
 
 place at address S_DATA_START          { block DATA };
 
-define block LR_VENEER with alignment = 0x20, size = CMSE_VENEER_REGION_SIZE {section Veneer$$CMSE};
-place at address CMSE_VENEER_REGION_START {block LR_VENEER};
+
 
     /* Reserved place for NS application.
      * No code will be placed here, just address of this region is used in the

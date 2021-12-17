@@ -19,8 +19,21 @@
 
 #include "region_defs.h"
 
+define block ER_VECT with alignment = 32 {
+    readonly section .intvec
+};
+
+#ifndef TFM_MULTI_CORE_TOPOLOGY
+    /*
+     * Place the CMSE Veneers (containing the SG instruction) in a separate
+     * 32 bytes aligned region so that the SAU can be programmed to
+     * just set this region as Non-Secure Callable.
+     */
+define block ER_VENEER with alignment = 0x20 {section Veneer$$CMSE};
+define block VENEER_ALIGN with alignment = 32, size = 0 { };
+#endif
+
 define block ER_TFM_CODE with fixed order, alignment = 8, maximum size = S_CODE_SIZE {
-       readonly section .intvec,
 #ifndef S_RAM_CODE_START
        rw section .textrw object *.o,           /* place __ramfunc in ROM if no TFM_RAM_CODE block */
 #endif
@@ -217,6 +230,12 @@ place at address S_RAM_CODE_START      { block TFM_RAM_CODE };
 define block SRAM_WATERMARK with size = 0 { };
 
 define block LR_CODE with fixed order {
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+       block LR_VECT
+#else
+       block ER_VENEER,
+       block VENEER_ALIGN,
+#endif
        block ER_TFM_CODE,
        block TFM_UNPRIV_CODE,
 
@@ -258,9 +277,12 @@ if (isdefinedsymbol(__USE_DLIB_PERTHREAD))
   // Required in a multi-threaded application
   initialize by copy { section __DLIB_PERTHREAD };
 }
-
+#ifdef TFM_MULTI_CORE_TOPOLOGY
 place at address S_CODE_START         { block LR_CODE };
-
+#else
+place at address S_CODE_START         { block ER_VECT };
+place at address CMSE_VENEER_REGION_START         { block LR_CODE };
+#endif
 define block DATA with fixed order {
     /**** Base address of secure data area */
    block  TFM_SECURE_DATA_START,
@@ -369,15 +391,6 @@ place at address S_DATA_START          { block DATA };
 place at address S_DATA_PRIV_START     { block PRIV_DATA };
 #endif
 
-#ifndef TFM_MULTI_CORE_TOPOLOGY
-    /*
-     * Place the CMSE Veneers (containing the SG instruction) in a separate
-     * 32 bytes aligned region so that the SAU can be programmed to
-     * just set this region as Non-Secure Callable.
-     */
-define block LR_VENEER with alignment = 0x20, size = CMSE_VENEER_REGION_SIZE {section Veneer$$CMSE};
-place at address CMSE_VENEER_REGION_START {block LR_VENEER};
-#endif
 
     /* Reserved place for NS application.
      * No code will be placed here, just address of this region is used in the
