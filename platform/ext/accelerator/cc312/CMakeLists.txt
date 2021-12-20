@@ -10,7 +10,7 @@ cmake_policy(SET CMP0079 NEW)
 cmake_policy(SET CMP0076 NEW)
 
 if(NOT DEFINED CC312_PATH)
-    set(CC312_PATH ../../../../lib/ext/cryptocell-312-runtime CACHE PATH "Path to CC312 lib")
+    set(CC312_PATH ${TFM_TOP_SOURCE_DIR}/lib/ext/cryptocell-312-runtime CACHE PATH "Path to CC312 lib")
 endif()
 
 if(BL_BUILD)
