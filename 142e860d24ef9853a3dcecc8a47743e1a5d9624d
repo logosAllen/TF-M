@@ -321,6 +321,24 @@
       "parentUuid": "d44a704a_e1d3e94f",
       "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca8b27d_7ad8c282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-20T02:21:13Z",
+      "side": 1,
+      "message": "I Thomas,\nI run\n\"cmake -G\"Unix Makefiles\" -S . -B cmake_build -DTFM_PLATFORM\u003darm/musca_b1/sse_200 \"-DTFM_TOOLCHAIN_FILE\u003dtoolchain_ARMCLANG.cmake\"  -DTEST_NS\u003dON -DTEST_S\u003dON -DCMAKE_BUILD_TYPE\u003dDebug -DBL2\u003dON -DTFM_ISOLATION_LEVEL\u003d3\n\"\nwith ARM Compiler 6.16. I got this error:\n\"\nError: L6220E: Load region LR_CODE size (391372 bytes) exceeds limit (390144 bytes). Region contains 1847 bytes of padding and 0 bytes of veneers (total 1847 bytes of linker generated content).\nFinished: 0 information, 0 warning and 1 error messages.\nsecure_fw/CMakeFiles/tfm_s.dir/build.make:518: recipe for target \u0027bin/tfm_s.axf\u0027 failed\nmake[2]: *** [bin/tfm_s.axf] Error 1\nCMakeFiles/Makefile2:2186: recipe for target \u0027secure_fw/CMakeFiles/tfm_s.dir/all\u0027 failed\nmake[1]: *** [secure_fw/CMakeFiles/tfm_s.dir/all] Error 2\nMakefile:136: recipe for target \u0027all\u0027 failed\n\".\nSorry, I cannot reproduce the error you reported with \"Unix Makefiles\".\nThe code oversize issue is not caused by this patch. This issue also exists on the master branch. This is a known issue. And this configuration is disabled in the nightly CI job.",
+      "parentUuid": "ced9b417_1d8aee09",
+      "revId": "142e860d24ef9853a3dcecc8a47743e1a5d9624d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
