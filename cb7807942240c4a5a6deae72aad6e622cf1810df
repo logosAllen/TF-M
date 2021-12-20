@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d901f515_512a09ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-12-20T12:47:34Z",
+      "side": 1,
+      "message": "This patch implements the IAR parts of the new flash layout.\n\nIt also adds a few missing sections as well as cleans out some old crud.\n\nHave tested on musca_s1, musca_b1, psoc64, lpcxpresso55s69 with isolation level 2 and musca_b1 with isolation level 3.",
+      "revId": "cb7807942240c4a5a6deae72aad6e622cf1810df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
