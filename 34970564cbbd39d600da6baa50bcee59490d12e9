@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8391b12a_eb88ab57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-20T09:15:51Z",
+      "side": 1,
+      "message": "With:\n```\ncmake -DTFM_PLATFORM\u003dlairdconnectivity/bl5340_dvk_cpuapp -GNinja -DTFM_TOOLCHAIN_FILE\u003d../toolchain_GNUARM.cmake -DTEST_S\u003don -DTEST_NS\u003don\n```\nFails with:\n```\n-- ----------- Display storage configuration - stop -------------\n-- Configuring done\nCMake Error at platform/CMakeLists.txt:22 (add_library):\n  Cannot find source file:\n\n    /tmp/trusted-firmware-m/platform/ext/target/lairdconnectivity/common/core/DOWNLOAD/nrfx/drivers/src/nrfx_uarte.c\n\n  Tried extensions .c .C .c++ .cc .cpp .cxx .cu .mpp .m .M .mm .ixx .cppm .h\n  .hh .h++ .hm .hpp .hxx .in .txx .f .F .for .f77 .f90 .f95 .f03 .hip .ispc\n\n\nCMake Error at platform/CMakeLists.txt:11 (add_library):\n  Cannot find source file:\n\n    /tmp/trusted-firmware-m/platform/ext/target/lairdconnectivity/common/core/DOWNLOAD/nrfx/drivers/src/nrfx_nvmc.c\n\n  Tried extensions .c .C .c++ .cc .cpp .cxx .cu .mpp .m .M .mm .ixx .cppm .h\n  .hh .h++ .hm .hpp .hxx .in .txx .f .F .for .f77 .f90 .f95 .f03 .hip .ispc\n\n\nCMake Error at platform/CMakeLists.txt:22 (add_library):\n  No SOURCES given to target: platform_bl2\n\n\nCMake Error at platform/CMakeLists.txt:18 (add_library):\n  No SOURCES given to target: platform_ns\n```",
+      "revId": "34970564cbbd39d600da6baa50bcee59490d12e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
