@@ -10,8 +10,8 @@ install(DIRECTORY ${CMAKE_BINARY_DIR}/bin/
         DESTINATION ${TFM_INSTALL_PATH}/outputs
 )
 
-set(INTERFACE_INC_DIR ${CMAKE_SOURCE_DIR}/interface/include)
-set(INTERFACE_SRC_DIR ${CMAKE_SOURCE_DIR}/interface/src)
+set(INTERFACE_INC_DIR ${TFM_TOP_SOURCE_DIR}/interface/include)
+set(INTERFACE_SRC_DIR ${TFM_TOP_SOURCE_DIR}/interface/src)
 
 set(INSTALL_INTERFACE_INC_DIR    ${TFM_INSTALL_PATH}/interface/include)
 set(INSTALL_INTERFACE_SRC_DIR    ${TFM_INSTALL_PATH}/interface/src)
