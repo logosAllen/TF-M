@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae60b9d_44c9b23b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-20T14:01:21Z",
+      "side": 1,
+      "message": "This cherry-picks from master. Approve and merge on feature branch to unblock upstream work. The review on master will proceed in parallel. Eventually, any additional change on master will be merge back in the feature branch before the branch is finally merged back into master and then closed.",
+      "revId": "dfceedd587fcb524cc0b7bcb36baa7bd2b2c49b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
