@@ -52,6 +52,24 @@
       "parentUuid": "d1782ab3_44fffa5f",
       "revId": "82f45ee1fe7fb089c15827a148ce10c463ac7393",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6fa2da_2b8add89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-20T09:02:17Z",
+      "side": 1,
+      "message": "This passes the TF-M regression with updated tf-m-tests patch (https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/12609) not yet merged as breaks 3.0.0. So they both need to be merged at the same time to pass regression.\n\nRegarding PSA ACK, I have not tested it, but mbed TLS release process should have tested it. If that is required, I will have it a go on AN521.",
+      "parentUuid": "4ffa55af_da8715ca",
+      "revId": "82f45ee1fe7fb089c15827a148ce10c463ac7393",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
