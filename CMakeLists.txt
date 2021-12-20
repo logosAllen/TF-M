@@ -18,6 +18,13 @@ if (IS_ABSOLUTE "${TFM_PLATFORM}")
     set(TFM_PLATFORM "${TFM_PLATFORM_RELATIVE_PATH}" CACHE STRING "Target platform set as an absolute path." FORCE)
 endif()
 
+# top-level source directory points to the current root directory, for various
+# build module to locate other modules under the root directory.
+set(TFM_TOP_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+# Some platforms install files into root binary directory.
+# Keep them in the root for backward compatibility.
+set(TFM_TOP_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR})
+
 # Some compiler flags depend on the CPU / platform config. This include should
 # be run before the toolchain file so the compiler can be configured properly.
 if (NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake)
