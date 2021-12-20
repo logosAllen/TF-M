@@ -111,7 +111,7 @@ target_compile_definitions(bl1_main
 # Configurations based on bl2/CMakeLists.txt
 
 # Many files are reused form TF-M's bl2 directory
-set(BL2_SOURCE ${CMAKE_SOURCE_DIR}/bl2)
+set(BL2_SOURCE ${TFM_TOP_SOURCE_DIR}/bl2)
 
 target_sources(bl1_main
     PRIVATE
