@@ -51,6 +51,24 @@
       "message": "LGTM while imoo, ",
       "revId": "c0bd75a3f36a4abc46d35bb4cd364253f893fa30",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3b3b00_5bdc2d0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-20T03:18:35Z",
+      "side": 1,
+      "message": "Sorry for submitting message by mistake.\n\nLGTM. It might be off-topic while imoo the difficulties to support NSID ext in mulit-core are mainly about NS implementation: how to fetch current running NS ID while constructing the mailbox message. It may require some mailbox func to run in privileged mode.",
+      "parentUuid": "94c341b7_a36f8c59",
+      "revId": "c0bd75a3f36a4abc46d35bb4cd364253f893fa30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
