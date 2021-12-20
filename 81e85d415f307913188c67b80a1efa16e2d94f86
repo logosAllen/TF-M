@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffaf1aa7_a5e7cec8",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-20T09:40:32Z",
+      "side": 1,
+      "message": "We can use status to represent the handle in the messaging API:\n\n\u003e\u003d 0 the correct return value, it can be useful for caller API:\n\nif it is connect: if (part \u0026 ASYNC) return (handle)status; else return status\n\nviceversa.",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 11
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c97be5f_3079f1c7",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-20T09:40:32Z",
+      "side": 1,
+      "message": "With the above comment this part can be simplified.",
+      "range": {
+        "startLine": 206,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 15
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a35e1db_313adeaa",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-20T09:40:32Z",
+      "side": 1,
+      "message": "Need to allow that the Async client call psa_call after it has been replied. Other wise just return a \u0027AGAIN\u0027 or something.",
+      "range": {
+        "startLine": 306,
+        "startChar": 12,
+        "endLine": 306,
+        "endChar": 23
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f238a33_926f37be",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-20T09:40:32Z",
+      "side": 1,
+      "message": "The psa_reply needs to be refined before this patch.\n\nThere needs to be a flag or statue to indicate the handle can be freed after the backend messaging.",
+      "range": {
+        "startLine": 803,
+        "startChar": 8,
+        "endLine": 803,
+        "endChar": 35
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
