@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0619089_81d07960",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-20T09:54:58Z",
+      "side": 1,
+      "message": "I was thinking that \u0027wfi\u0027 is actually a very low level instruction, hence it is not suitable to put inside an application. Let\u0027s investigate the possibility to put it inside SPM.",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8de525_6a2a5cab",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-20T09:54:58Z",
+      "side": 1,
+      "message": "I was thinking to add a cached flag inside the partition runtime object to save such 3 level dereference, which costs much. The runtime value is assigned while loading:\n\npartition-\u003eflags \u003d partition-\u003eldinf-\u003eflags;",
+      "range": {
+        "startLine": 742,
+        "startChar": 43,
+        "endLine": 742,
+        "endChar": 49
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
