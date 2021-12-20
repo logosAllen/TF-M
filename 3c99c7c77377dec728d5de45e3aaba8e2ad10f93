@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdd1c8a_a3fdcbbc",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-20T18:21:31Z",
+      "side": 1,
+      "message": "typo \"hybrid\"",
+      "range": {
+        "startLine": 59,
+        "startChar": 113,
+        "endLine": 59,
+        "endChar": 119
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ff7190_34a42bff",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-20T18:21:31Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 61,
+        "startChar": 110,
+        "endLine": 61,
+        "endChar": 116
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0288c60_a2140fd1",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-20T18:21:31Z",
+      "side": 1,
+      "message": "I know you didn\u0027t introduce it, but this should be \"unprivileged\".",
+      "range": {
+        "startLine": 276,
+        "startChar": 36,
+        "endLine": 276,
+        "endChar": 47
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
