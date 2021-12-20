@@ -118,6 +118,30 @@
       },
       "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa6769f_2305f2c8",
+        "filename": "platform/ext/target/arm/mps2/an519/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-20T03:01:12Z",
+      "side": 1,
+      "message": "Both build and LAVA test in CI.",
+      "parentUuid": "a6623759_77956236",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
