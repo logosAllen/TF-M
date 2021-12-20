@@ -16,6 +16,24 @@
       "message": "Is this patch still needed? I noticed that the https://github.com/mcu-tools/mcuboot/pull/1217 has been merged.",
       "revId": "c1a753c14c09d68560c0cd2aaec10d8ed29720bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72c08c7_622b0b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-20T08:25:33Z",
+      "side": 1,
+      "message": "Ok I  shall update the patchset without mcuboot patches, and move the selected mcuboot version",
+      "parentUuid": "05e989f9_0cd625d1",
+      "revId": "c1a753c14c09d68560c0cd2aaec10d8ed29720bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
