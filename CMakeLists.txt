@@ -18,6 +18,8 @@ if (IS_ABSOLUTE "${TFM_PLATFORM}")
     set(TFM_PLATFORM "${TFM_PLATFORM_RELATIVE_PATH}" CACHE STRING "Target platform set as an absolute path." FORCE)
 endif()
 
+set(TFM_TOP_SOURCE_DIR ${CMAKE_SOURCE_DIR})
+
 # Some compiler flags depend on the CPU / platform config. This include should
 # be run before the toolchain file so the compiler can be configured properly.
 if (NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake)
