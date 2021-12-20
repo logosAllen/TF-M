@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5f1017_be041075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-20T09:00:55Z",
+      "side": 1,
+      "message": "I\u0027ve tried with that branch but I did still see the same issue when trying to load from QSPI, however I then built a version with flash map debugging enabled and it worked, I removed the debug and built again and it worked, so I\u0027m not sure what the cause of that issue is but it does seem to be working when I try it now. The board was previously used for zephyr development with an application which uses the QSPI flash in quad mode so it\u0027s not the quad enable bit. Marking as resolved",
+      "parentUuid": "bf8bbe3b_c726c130",
+      "revId": "c277761674ff97d66c3351d3e335e714cc42ffb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13b03a3e_4ea0d137",
