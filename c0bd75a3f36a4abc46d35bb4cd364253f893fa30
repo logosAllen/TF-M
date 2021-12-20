@@ -16,6 +16,41 @@
       "message": "Not sure whether client ID identity is required for multi-core in the future. \"isolation of application tasks into the SPE resources that each task uses\" is mentioned by the FF spec anyway.",
       "revId": "c0bd75a3f36a4abc46d35bb4cd364253f893fa30",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df11fdc3_7c248e7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-20T03:02:45Z",
+      "side": 1,
+      "message": "The NS isolation is optional if I read PSA spec correctly.\nThis patch actually simplifies the check between multi-core and NSID. If later multi-core supports NSID ext, it will just require to remove the invalid check.",
+      "parentUuid": "c288e40c_680a72ca",
+      "revId": "c0bd75a3f36a4abc46d35bb4cd364253f893fa30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c341b7_a36f8c59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-20T03:02:45Z",
+      "side": 1,
+      "message": "LGTM while imoo, ",
+      "revId": "c0bd75a3f36a4abc46d35bb4cd364253f893fa30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
