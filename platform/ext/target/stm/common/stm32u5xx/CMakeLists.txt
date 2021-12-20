@@ -164,7 +164,7 @@ if(BL_BUILD)
             ${CMAKE_CURRENT_SOURCE_DIR}/hal/Inc
             ${MCUBOOT_PATH}/boot/bootutil/include
             $<TARGET_PROPERTY:bl2,BINARY_DIR>/ext/mcuboot
-            ${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/include
+            ${TFM_TOP_SOURCE_DIR}/bl2/ext/mcuboot/include
             ${CMAKE_CURRENT_SOURCE_DIR}/bl2
     )
 

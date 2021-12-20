@@ -111,7 +111,7 @@ target_compile_definitions(bl1_main
 # Configurations based on bl2/CMakeLists.txt
 
 # Many files are reused form TF-M's bl2 directory
-set(BL2_SOURCE ${CMAKE_SOURCE_DIR}/bl2)
+set(BL2_SOURCE ${TFM_TOP_SOURCE_DIR}/bl2)
 
 target_sources(bl1_main
     PRIVATE
@@ -198,7 +198,6 @@ target_sources(bl1_main
 target_link_libraries(bl1_main
     PRIVATE
         bl2_hal
-        tfm_arch
 )
 
 target_compile_definitions(bl1_main
@@ -225,8 +224,8 @@ target_compile_definitions(bl1_main
 target_include_directories(bl1_main
     PRIVATE
         $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${PLATFORM_DIR}/ext/accelerator/cc312>
-        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/shared/include/mbedtls>
-        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/shared/include/crypto_api/cc3x>
+        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${TFM_TOP_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/shared/include/mbedtls>
+        $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${TFM_TOP_SOURCE_DIR}/lib/ext/cryptocell-312-runtime/shared/include/crypto_api/cc3x>
 )
 
 # Configurations based on platform level cmake files
