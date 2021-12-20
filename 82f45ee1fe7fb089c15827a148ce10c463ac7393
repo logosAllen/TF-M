@@ -16,6 +16,24 @@
       "message": "Block this patch a bit to make sure TF-M fully migrates to Mbed TLS 3.1.0.",
       "revId": "82f45ee1fe7fb089c15827a148ce10c463ac7393",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1782ab3_44fffa5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2021-12-20T08:41:55Z",
+      "side": 1,
+      "message": "Hi David, this patch itself is all that is required to enable mbed TLS 3.1.0 in TF-M. The AEAD multipart patch (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/11825) can be cherry picked from feature-cc-psa-crypto-drivers after this is merged to enable additional AEAD multipart APIs. If you want to enable AEAD multipart at the same time as moving to mbed TLS 3.1.0, please do cherry-pick it from feature-cc-psa-crypto-drivers as soon as you need. But this patch in particular blocks upstream integration, so please try to merge it. Thanks, Antonio",
+      "parentUuid": "ebdb6c45_f1f5185b",
+      "revId": "82f45ee1fe7fb089c15827a148ce10c463ac7393",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
