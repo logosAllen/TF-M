@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ce5e40_71f61e8e",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-21T03:52:37Z",
+      "side": 1,
+      "message": "outside tree or out of tree?",
+      "range": {
+        "startLine": 163,
+        "startChar": 23,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "revId": "cb319a188d8418e39cc40dd1cb56cb23e756da4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a105c5ca_f645046b",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-21T03:52:37Z",
+      "side": 1,
+      "message": "Probably is it better to define a list to collect those symbols? So BL2 and secure fw CMake can share this list.\nOtherwise, it may cost a bit to make sure the two lists are aligned.",
+      "revId": "cb319a188d8418e39cc40dd1cb56cb23e756da4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
