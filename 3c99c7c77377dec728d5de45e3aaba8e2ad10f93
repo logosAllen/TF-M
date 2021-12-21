@@ -3,6 +3,167 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81b12def_03190a3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Please address which compiler supported.",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faba1f6e_540ab197",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Integer Vector Extension (MVE-I)",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba0deae_22fa04a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "hybrid",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bef1843_f3aeba84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Floating-point Vector Extension (MVE-F)",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680edb7f_ac7c2af4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fd3742_4351cc0a",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Seems problem here, please verify below.\ntfm_invalid_config((CONFIG_TFM_SPE_FP STREQUAL \"0\" OR CONFIG_TFM_SPE_MVE STREQUAL \"0\" OR CONFIG_TFM_SPE_MVE_FP STREQUAL \"0\") AND CONFIG_TFM_LAZY_STACKING_SPE)",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 158
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538ff06c_8750feb4",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Is CONFIG_TFM_SPE_FP also need to be defined mandatory if user want to enable MVE?",
+      "range": {
+        "startLine": 72,
+        "startChar": 104,
+        "endLine": 72,
+        "endChar": 149
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dcdd1c8a_a3fdcbbc",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
@@ -26,6 +187,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1085cfa6_7fada0da",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Is this for MVE-I?",
+      "range": {
+        "startLine": 59,
+        "startChar": 94,
+        "endLine": 59,
+        "endChar": 97
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77ff7190_34a42bff",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
@@ -42,6 +226,52 @@
         "startChar": 110,
         "endLine": 61,
         "endChar": 116
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02aabd9b_1e4c1126",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Whether this \"defined(__ARM_FEATURE_MVE) \u0026\u0026 (__ARM_FEATURE_MVE \u003e\u003d 1U)\" check is redundant? Since line 266 already check this.",
+      "range": {
+        "startLine": 272,
+        "startChar": 5,
+        "endLine": 272,
+        "endChar": 60
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5f38cd_6ef74363",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Please confirm CPACR setting in platform/ext/target/arm/mps3/an547/device/source/system_core_init.c.\nSeems duplicate setting.",
+      "range": {
+        "startLine": 274,
+        "startChar": 31,
+        "endLine": 274,
+        "endChar": 75
       },
       "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -88,6 +318,75 @@
         "startChar": 75,
         "endLine": 298,
         "endChar": 85
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8bd18fe_788872a9",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Remove bash color setting.",
+      "range": {
+        "startLine": 113,
+        "startChar": 44,
+        "endLine": 113,
+        "endChar": 51
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec93565_7e5498df",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 121,
+        "startChar": 45,
+        "endLine": 121,
+        "endChar": 52
+      },
+      "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf36f47c_b68ef945",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:43:12Z",
+      "side": 1,
+      "message": "If armclang is not supported, whether need to touch this file?",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 60
       },
       "revId": "3c99c7c77377dec728d5de45e3aaba8e2ad10f93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
