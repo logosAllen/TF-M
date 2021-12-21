@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25ae190_8c3933a1",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-21T02:56:02Z",
+      "side": 1,
+      "message": "Let the \"messaging\" API return handle/status directly?",
+      "parentUuid": "ffaf1aa7_a5e7cec8",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 11
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c97be5f_3079f1c7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-20T09:40:32Z",
       "side": 1,
       "message": "With the above comment this part can be simplified.",
+      "range": {
+        "startLine": 206,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 15
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab94f953_0b821b5c",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-21T02:56:02Z",
+      "side": 1,
+      "message": "Do you mean moving these part into massaging API?",
+      "parentUuid": "9c97be5f_3079f1c7",
       "range": {
         "startLine": 206,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87f405b_acd470f5",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-21T02:56:02Z",
+      "side": 1,
+      "message": "\"Otherwise\" means which condition?",
+      "parentUuid": "9a35e1db_313adeaa",
+      "range": {
+        "startLine": 306,
+        "startChar": 12,
+        "endLine": 306,
+        "endChar": 23
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f238a33_926f37be",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-20T09:40:32Z",
       "side": 1,
       "message": "The psa_reply needs to be refined before this patch.\n\nThere needs to be a flag or statue to indicate the handle can be freed after the backend messaging.",
+      "range": {
+        "startLine": 803,
+        "startChar": 8,
+        "endLine": 803,
+        "endChar": 35
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d20c08_bae3f587",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-21T02:56:02Z",
+      "side": 1,
+      "message": "Yeah, there is a status \"TFM_HANDLE_STATUS_FREE\" for that.",
+      "parentUuid": "2f238a33_926f37be",
       "range": {
         "startLine": 803,
         "startChar": 8,
