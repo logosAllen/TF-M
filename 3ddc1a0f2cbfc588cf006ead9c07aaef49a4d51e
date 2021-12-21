@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25685fb_a54dc443",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-21T02:58:18Z",
+      "side": 1,
+      "message": "Ack, NS Agent is a PROT.",
+      "parentUuid": "d0619089_81d07960",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a8de525_6a2a5cab",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-20T09:54:58Z",
       "side": 1,
       "message": "I was thinking to add a cached flag inside the partition runtime object to save such 3 level dereference, which costs much. The runtime value is assigned while loading:\n\npartition-\u003eflags \u003d partition-\u003eldinf-\u003eflags;",
+      "range": {
+        "startLine": 742,
+        "startChar": 43,
+        "endLine": 742,
+        "endChar": 49
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92aa8bf_2cc5baf9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-21T02:58:18Z",
+      "side": 1,
+      "message": "Copy the flags from load info to partition_t structure at booting up?",
+      "parentUuid": "7a8de525_6a2a5cab",
       "range": {
         "startLine": 742,
         "startChar": 43,
