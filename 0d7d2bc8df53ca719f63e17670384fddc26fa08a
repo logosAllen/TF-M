@@ -545,6 +545,30 @@
       },
       "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2b4ca3_9ba63b71",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T18:08:47Z",
+      "side": 1,
+      "message": "since bootutil_priv.h is included by this file, and this file has been modified: \nfollowing definition extern const union boot_img_magic_t boot_img_magic;\nBOOT_MAGIC_ARR_SZ is not defined anymore in mcuboot\n\u003d\u003e some minimum changes must be done",
+      "parentUuid": "a8f7e316_94da0561",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
