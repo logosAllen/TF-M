@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b861f76_70f9e3ef",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T09:46:04Z",
+      "side": 1,
+      "message": "I noticed that in MCUboot, it seems to support 32 bytes. So better define MCUBOOT_BOOT_MAX_ALIGN for all values. This configure file is used by all the platforms.\n#define MCUBOOT_BOOT_MAX_ALIGN @MCUBOOT_ALIGN_VAL@ should be more reasonable.",
+      "parentUuid": "917855ed_92d57678",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc9f1ab2_cf9c2c4a",
         "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
         "patchSetId": 15
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Since mcuboot is compiled with a single flag BOOT_MAX_ALIGN, the maximum alignment is fixed for all slots. (secure and non secure), and need to be used for all images.",
       "parentUuid": "fc9f1ab2_cf9c2c4a",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1589bc_c698776f",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T09:46:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a8ae664_0601b15a",
       "range": {
         "startLine": 20,
         "startChar": 4,
@@ -132,6 +174,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ffb39eb_a77db77e",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T09:46:04Z",
+      "side": 1,
+      "message": "Is \u002716\u0027 bytes support newly added in the imgtool.py? If so, add the https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/bl2/ext/mcuboot/scripts/requirements.txt#n5\nAlso, if 32 bytes is also supported, please also add the 32 bytes choice.",
+      "parentUuid": "6941d5cc_7b3fbeff",
+      "range": {
+        "startLine": 82,
+        "startChar": 65,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "093c6f10_f7372f7a",
         "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
         "patchSetId": 15
@@ -179,6 +245,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f50332b_90f25da3",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T09:46:04Z",
+      "side": 1,
+      "message": "Yes, I understand the purpose. But there is no need to list two branches when the code can be shared.\nPass the default value can avoid the if else.",
+      "parentUuid": "0a4361ba_9daeaa64",
+      "range": {
+        "startLine": 116,
+        "startChar": 30,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ffac8b6_e25b7424",
         "filename": "config/config_default.cmake",
         "patchSetId": 15
@@ -208,6 +298,24 @@
       "side": 1,
       "message": "Ok.. please, can you point me to the doc explaining how to perform the CI test.",
       "parentUuid": "7ffac8b6_e25b7424",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794e4f69_d9b92e6b",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T09:46:04Z",
+      "side": 1,
+      "message": "I do not think you have the permission. I can help on it later.",
+      "parentUuid": "8c5f8ec3_a1b01e89",
       "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -249,6 +357,30 @@
       "side": 1,
       "message": "Can you confirm that you want this  isolation to support bl2  other than mcuboot ?",
       "parentUuid": "63e85e6b_5a7d4b13",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e17596_d3fd49cc",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T09:46:04Z",
+      "side": 1,
+      "message": "This file implementation is exactly for MCUboot. But I do not want to update the implementation when MCUboot changes. FWU does not care about the structure of the boot magic.",
+      "parentUuid": "02dcc93e_7dd9e7b1",
       "range": {
         "startLine": 311,
         "startChar": 4,
