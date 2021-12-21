@@ -56,6 +56,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23e89d54_2fd7ab7b",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T10:59:36Z",
+      "side": 1,
+      "message": "With a default value to 8",
+      "parentUuid": "0b861f76_70f9e3ef",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dea455_c2518f6f",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T10:59:36Z",
+      "side": 1,
+      "message": "Ok, let\u0027support 32 bytes, and MCUBOOT_ALIGN_VAL is set to 8 by default so that default value implementing same behaviour as before is set.",
+      "parentUuid": "0b861f76_70f9e3ef",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc9f1ab2_cf9c2c4a",
         "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
         "patchSetId": 15
@@ -198,6 +234,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23fa61b4_6bae82f2",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T10:59:36Z",
+      "side": 1,
+      "message": "align 32 is not supported in 1.7.2 and 1.7.2 is the latest version available",
+      "parentUuid": "6ffb39eb_a77db77e",
+      "range": {
+        "startLine": 82,
+        "startChar": 65,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75491952_727782d5",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T10:59:36Z",
+      "side": 1,
+      "message": "With pip,  1.7.2 imgtool version is available: 1.7.2 does not support  32 bytes for align, and does not have the option max align. We need to update imgtool compononent. With implementation with 2 branch in wrapper.py, only the platform with alignment of 16 or 32 bytes need imgtool update ...",
+      "parentUuid": "6ffb39eb_a77db77e",
+      "range": {
+        "startLine": 82,
+        "startChar": 65,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "093c6f10_f7372f7a",
         "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
         "patchSetId": 15
@@ -257,6 +341,30 @@
       "side": 1,
       "message": "Yes, I understand the purpose. But there is no need to list two branches when the code can be shared.\nPass the default value can avoid the if else.",
       "parentUuid": "0a4361ba_9daeaa64",
+      "range": {
+        "startLine": 116,
+        "startChar": 30,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08e1ec99_8b3cbb97",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T10:59:36Z",
+      "side": 1,
+      "message": "It can be done, if user works with imgtool from pip , it will not work for all boards till imgtool in pip got updated",
+      "parentUuid": "4f50332b_90f25da3",
       "range": {
         "startLine": 116,
         "startChar": 30,
@@ -381,6 +489,54 @@
       "side": 1,
       "message": "This file implementation is exactly for MCUboot. But I do not want to update the implementation when MCUboot changes. FWU does not care about the structure of the boot magic.",
       "parentUuid": "02dcc93e_7dd9e7b1",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f7e316_94da0561",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T10:59:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27e17596_d3fd49cc",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379e302f_7dde615d",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T10:59:36Z",
+      "side": 1,
+      "message": "understood.",
+      "parentUuid": "27e17596_d3fd49cc",
       "range": {
         "startLine": 311,
         "startChar": 4,
