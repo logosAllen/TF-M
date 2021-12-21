@@ -103,6 +103,24 @@
       "message": "Looks good, it is reasonable to remove the preprocessor.\n\nBelow comment is not for this patch, but for @Xinyu:\n\nThe way putting \u0027tfm_nspm_ctx_init\u0027 here is not rational.\n\nNon-secure client ID and context management can belong to an SFN service, then we don\u0027t need to special hack inside SPM. The relationship is:\n\nTZ NS Agent (lowest priority IPC) depends on Secure Context Management (SFN).\n\nWhen init, TZ NS Agent calls into a service in SCM, SCM then initial NS Agent contexts (based on configurations), and then set NSVTOR, NSMSP, NS_Entry to NS Agent init, NS Agent init did necessary cleanup and then blxns NS Entry (We dont apply cmse here because it is signal journey, which leaves an FNC_RETURN in the stack).\n",
       "revId": "c0bd75a3f36a4abc46d35bb4cd364253f893fa30",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe7b8d5_cdf96efe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T03:04:27Z",
+      "side": 1,
+      "message": "Hi Ken,\nI created the patch for calling the \u0027tfm_nspm_ctx_init\u0027. Your explanation sounds reasonable to me. Let\u0027s discuss it offline.",
+      "parentUuid": "d7437196_701d7a78",
+      "revId": "c0bd75a3f36a4abc46d35bb4cd364253f893fa30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
