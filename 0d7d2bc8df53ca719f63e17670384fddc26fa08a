@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab3a91f_9f474fe8",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T03:54:35Z",
+      "side": 1,
+      "message": "Why handle the case of ALIGN_VAL\u003d\u003d16 specially?",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093c6f10_f7372f7a",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T03:54:35Z",
+      "side": 1,
+      "message": "Why not use \u0027align\u0027 argument directly?\nAlso, the if else can be avoided by assigning \u0027align\u0027 option a default value at line 82.",
+      "range": {
+        "startLine": 116,
+        "startChar": 30,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffac8b6_e25b7424",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T03:54:35Z",
+      "side": 1,
+      "message": "Please run a staging CI test based on this MCUboot version.",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e85e6b_5a7d4b13",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T03:54:35Z",
+      "side": 1,
+      "message": "I would prefer to define it as\nuint8_t boot_magic[BOOT_MAGIC_SZ]\nFWU does not care about the structure of the boot_magic and also in this way, it can isolation TFM with the implementation of the union boot_img_magic_t.",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
