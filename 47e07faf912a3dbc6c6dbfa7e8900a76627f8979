@@ -142,6 +142,30 @@
       },
       "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ad93f1_37ff2d8d",
+        "filename": "platform/ext/target/arm/mps2/an519/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-21T06:51:23Z",
+      "side": 1,
+      "message": "Sorry. The comment in the code is very clear to me but your comment implies that we shall pay attention to something special.\nAFAIK, an519 is covered by CI. No sure why it is highlight here.",
+      "parentUuid": "0aa6769f_2305f2c8",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "47e07faf912a3dbc6c6dbfa7e8900a76627f8979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
