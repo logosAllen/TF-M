@@ -50,6 +50,23 @@
       "message": "Hi Thomas, hope you don\u0027t mind, I add Ken and myself back in the reviewer list, we can get notification and merge the patch when it is ready. 😊",
       "revId": "cb7807942240c4a5a6deae72aad6e622cf1810df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "857223dd_a2f9fb50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-21T03:57:47Z",
+      "side": 1,
+      "message": "Looks good to me. I am OK to merge it as long as this patch is verified on all the platforms that support IAR compiler.",
+      "revId": "cb7807942240c4a5a6deae72aad6e622cf1810df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
