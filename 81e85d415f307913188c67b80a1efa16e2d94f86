@@ -3,6 +3,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33896826_d2a8f651",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-21T08:22:32Z",
+      "side": 1,
+      "message": "the current state of the service handle,",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0f3812_86b3f820",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-21T08:22:32Z",
+      "side": 1,
+      "message": "handle status definitions",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6555e507_41fcc871",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-21T08:22:32Z",
+      "side": 1,
+      "message": "sent",
+      "range": {
+        "startLine": 22,
+        "startChar": 61,
+        "endLine": 22,
+        "endChar": 65
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c42e85_5019ad7e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-21T08:22:32Z",
+      "side": 1,
+      "message": "received",
+      "range": {
+        "startLine": 23,
+        "startChar": 61,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc3682b_83942da6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-21T08:22:32Z",
+      "side": 1,
+      "message": "and reply what?",
+      "range": {
+        "startLine": 24,
+        "startChar": 77,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffaf1aa7_a5e7cec8",
         "filename": "secure_fw/spm/ffm/psa_api.c",
         "patchSetId": 2
