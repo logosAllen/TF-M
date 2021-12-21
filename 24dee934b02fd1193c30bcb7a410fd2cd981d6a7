@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d01bd9_4b373b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2021-12-21T08:51:00Z",
+      "side": 1,
+      "message": "Please check CPACR seeting in platform/ext/target/arm/mps3/an547/device/source/system_core_init.c, whether duplicate with the setting in tfm_arch_config_extensions().",
+      "revId": "24dee934b02fd1193c30bcb7a410fd2cd981d6a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
