@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "917855ed_92d57678",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T08:58:26Z",
+      "side": 1,
+      "message": "MCUBOOT_MAX_ALIGN has been added to support alignment larger than 8 bytes, to keep the same implementation for platform not requiring alignment larger than 8 bytes, MCUBOOT_BOOT_MAX_ALIGN  does not need to be defined. I selected 16 because stm/b_u585i_iot02a needs this value, and it is possible to validate this option on this platform.",
+      "parentUuid": "dab3a91f_9f474fe8",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc9f1ab2_cf9c2c4a",
         "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
         "patchSetId": 15
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-21T04:13:46Z",
       "side": 1,
       "message": "I am wondering whether the secure image and the nonsecure image can have different align value.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8ae664_0601b15a",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T08:58:26Z",
+      "side": 1,
+      "message": "Since mcuboot is compiled with a single flag BOOT_MAX_ALIGN, the maximum alignment is fixed for all slots. (secure and non secure), and need to be used for all images.",
+      "parentUuid": "fc9f1ab2_cf9c2c4a",
       "range": {
         "startLine": 20,
         "startChar": 4,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6941d5cc_7b3fbeff",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T08:58:26Z",
+      "side": 1,
+      "message": "the documentation has not been correctly updated, but imgtool.py supports align\u003d16  option.",
+      "parentUuid": "6ba96814_f4d2e308",
+      "range": {
+        "startLine": 82,
+        "startChar": 65,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "093c6f10_f7372f7a",
         "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
         "patchSetId": 15
@@ -77,6 +143,30 @@
       "writtenOn": "2021-12-21T03:54:35Z",
       "side": 1,
       "message": "Why not use \u0027align\u0027 argument directly?\nAlso, the if else can be avoided by assigning \u0027align\u0027 option a default value at line 82.",
+      "range": {
+        "startLine": 116,
+        "startChar": 30,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4361ba_9daeaa64",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T08:58:26Z",
+      "side": 1,
+      "message": "max_align has been added to support align larger than 8 bytes(this parameter is optional), for alignment lower or equal to 8 (no need to add this option), the same behaviour as before is used by default.",
+      "parentUuid": "093c6f10_f7372f7a",
       "range": {
         "startLine": 116,
         "startChar": 30,
@@ -106,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c5f8ec3_a1b01e89",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T08:58:26Z",
+      "side": 1,
+      "message": "Ok.. please, can you point me to the doc explaining how to perform the CI test.",
+      "parentUuid": "7ffac8b6_e25b7424",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63e85e6b_5a7d4b13",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 15
@@ -117,6 +225,30 @@
       "writtenOn": "2021-12-21T03:54:35Z",
       "side": 1,
       "message": "I would prefer to define it as\nuint8_t boot_magic[BOOT_MAGIC_SZ]\nFWU does not care about the structure of the boot_magic and also in this way, it can isolation TFM with the implementation of the union boot_img_magic_t.",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02dcc93e_7dd9e7b1",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-21T08:58:26Z",
+      "side": 1,
+      "message": "Can you confirm that you want this  isolation to support bl2  other than mcuboot ?",
+      "parentUuid": "63e85e6b_5a7d4b13",
       "range": {
         "startLine": 311,
         "startChar": 4,
