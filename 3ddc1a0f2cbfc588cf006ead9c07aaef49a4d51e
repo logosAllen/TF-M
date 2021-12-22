@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401d8a0e_1373f682",
+        "filename": "secure_fw/partitions/idle_partition/idle_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-22T02:56:00Z",
+      "side": 0,
+      "message": "Please add this logic block into ns agent partition to protect the ns agent from jumping out of WFI()",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
