@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdf2a66c_d5ebfa0e",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-22T08:59:40Z",
+      "side": 1,
+      "message": "With your proposal the imgtool will be executed with align\u003d8 for all platform by default but previously align was 1, so the behaviour is modified.",
+      "parentUuid": "07762788_613ea7f3",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc9f1ab2_cf9c2c4a",
         "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
         "patchSetId": 15
@@ -312,6 +330,30 @@
       "side": 1,
       "message": "1.7.2 is not the latest version. Check https://pypi.org/project/imgtool/#history\nThe latest 1.8.0 should have supported the alignment of 16 and 32. Please check it.",
       "parentUuid": "75491952_727782d5",
+      "range": {
+        "startLine": 82,
+        "startChar": 65,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db38a098_05f1d613",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-22T08:59:40Z",
+      "side": 1,
+      "message": "Since the fix has been merged after 1.8.0, the version 1.8.0 does have max_align, and align support is up to 16. We need to wait for another update, can we ask or do an update ?",
+      "parentUuid": "c8a9760e_1abbe1a6",
       "range": {
         "startLine": 82,
         "startChar": 65,
@@ -627,6 +669,30 @@
       "side": 1,
       "message": "You can define it like:\nuint8_t boot_magic[BOOT_MAGIC_SZ]",
       "parentUuid": "9e2b4ca3_9ba63b71",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2043505_04370399",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-12-22T08:59:40Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "b5ddd842_acf59d15",
       "range": {
         "startLine": 311,
         "startChar": 4,
