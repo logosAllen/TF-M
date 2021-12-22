@@ -69,6 +69,24 @@
       "parentUuid": "d8eae448_adfdf62f",
       "revId": "57866182edd5f66bcd5333503f28e72c88774408",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355d692e_e4cd2ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2021-12-22T09:41:31Z",
+      "side": 1,
+      "message": "\u003e think it is easier to fill the interrupt table correctly in assembly/C \n\u003e startup, rather then count them by hand, and calculate the 32 byte alignment.\nVector table size is known, no \"hand\" calculation is needed.\nOnly first/used part of the interrupt handlers is defined in the vector table. This is is common approach, and it is not easy to change it.",
+      "parentUuid": "8c4888bf_24213243",
+      "revId": "57866182edd5f66bcd5333503f28e72c88774408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
