@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07762788_613ea7f3",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-22T02:58:15Z",
+      "side": 1,
+      "message": "Sorry,\nnn cmake file, you defined\nset(MCUBOOT_ALIGN_VAL                   1           CACHE STRING    \"align option for mcuboot and build image with imgtool [1, 2, 4, 8, 16, 32]\")\n. So the default value of MCUBOOT_ALIGN_VAL is 1. And here, if MCUBOOT_ALIGN_VAL \u003c 16, then the alignment value changed from 1 to 8.\nThis is not reasonable. I checked the default align value, it is 8 both on MCUboot source code and imgtool. See https://github.com/mcu-tools/mcuboot/blob/main/scripts/imgtool/image.py#L158 and https://github.com/mcu-tools/mcuboot/blob/main/boot/bootutil/include/bootutil/bootutil_public.h#L92.\nSo you can simpiler define the default value of the cmake cache entry MCUBOOT_ALIGN_VAL to 8 and convert MCUBOOT_ALIGN_VAL to MCUBOOT_BOOT_MAX_ALIGN directly:\n#define MCUBOOT_BOOT_MAX_ALIGN @MCUBOOT_ALIGN_VAL@\nNo need to define another macro and check its value here.",
+      "parentUuid": "92dea455_c2518f6f",
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc9f1ab2_cf9c2c4a",
         "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
         "patchSetId": 15
@@ -270,6 +288,30 @@
       "side": 1,
       "message": "With pip,  1.7.2 imgtool version is available: 1.7.2 does not support  32 bytes for align, and does not have the option max align. We need to update imgtool compononent. With implementation with 2 branch in wrapper.py, only the platform with alignment of 16 or 32 bytes need imgtool update ...",
       "parentUuid": "6ffb39eb_a77db77e",
+      "range": {
+        "startLine": 82,
+        "startChar": 65,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a9760e_1abbe1a6",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-22T02:58:15Z",
+      "side": 1,
+      "message": "1.7.2 is not the latest version. Check https://pypi.org/project/imgtool/#history\nThe latest 1.8.0 should have supported the alignment of 16 and 32. Please check it.",
+      "parentUuid": "75491952_727782d5",
       "range": {
         "startLine": 82,
         "startChar": 65,
@@ -561,6 +603,30 @@
       "side": 1,
       "message": "since bootutil_priv.h is included by this file, and this file has been modified: \nfollowing definition extern const union boot_img_magic_t boot_img_magic;\nBOOT_MAGIC_ARR_SZ is not defined anymore in mcuboot\n\u003d\u003e some minimum changes must be done",
       "parentUuid": "a8f7e316_94da0561",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "0d7d2bc8df53ca719f63e17670384fddc26fa08a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ddd842_acf59d15",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-22T02:58:15Z",
+      "side": 1,
+      "message": "You can define it like:\nuint8_t boot_magic[BOOT_MAGIC_SZ]",
+      "parentUuid": "9e2b4ca3_9ba63b71",
       "range": {
         "startLine": 311,
         "startChar": 4,
