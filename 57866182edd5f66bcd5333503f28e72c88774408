@@ -87,6 +87,24 @@
       "parentUuid": "8c4888bf_24213243",
       "revId": "57866182edd5f66bcd5333503f28e72c88774408",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3b2c50_41a748b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-22T12:46:44Z",
+      "side": 1,
+      "message": "Hi, Mark,\n1. I do not think it is a good approach to define add note \" if SPE-only update is required please take extra care to fill the interrupt table correctly\". Adding implied coding rules is not a good coding style.\n2. Nonsecure user should check whether the veneer address is changed after the secure image is updated. So the nonsecure user should know the address of veneer symbol.",
+      "parentUuid": "355d692e_e4cd2ca3",
+      "revId": "57866182edd5f66bcd5333503f28e72c88774408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
