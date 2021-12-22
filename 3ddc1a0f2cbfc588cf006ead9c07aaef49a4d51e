@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb1fa4f_a41e5ca8",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-22T03:19:48Z",
+      "side": 1,
+      "message": "Status argument? The \"handle\" is either a status code (\u003c\u003d0) or a valid handle(\u003e0).",
+      "parentUuid": "a97969f4_dd7bf149",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64111ffd_7e564e6d",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-22T03:19:48Z",
+      "side": 1,
+      "message": "\u003c\u003d0 means it is a status code.",
+      "parentUuid": "80313b30_deaf7951",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2132deb7_271bcd47",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-22T02:54:22Z",
       "side": 1,
       "message": "Suggest to rename the macro as TFM_STATUS_UNFINISHED.",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 39
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1aa45c_a69947ff",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-22T03:19:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2132deb7_271bcd47",
       "range": {
         "startLine": 69,
         "startChar": 18,
@@ -140,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b4275f_d5d345ed",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-22T03:19:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "54664759_04411081",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a8de525_6a2a5cab",
@@ -210,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25aa447_acafcf0a",
+        "filename": "secure_fw/spm/cmsis_psa/spm_thread_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-22T03:19:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "470e0155_335e5200",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bb489e_71e020c9",
@@ -223,6 +343,30 @@
       "writtenOn": "2021-12-22T02:54:22Z",
       "side": 1,
       "message": "Can you replace those check with a macro? It exploits too much details.",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05aa1552_341738e7",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-22T03:19:48Z",
+      "side": 1,
+      "message": "yeah it is ugly",
+      "parentUuid": "54bb489e_71e020c9",
       "range": {
         "startLine": 81,
         "startChar": 8,
@@ -256,6 +400,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7defa7e6_129cbdbe",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-22T03:19:48Z",
+      "side": 1,
+      "message": "If setting it to \"NULL\", it will be recognized and processed as a rpc message.\nSee \"is_tfm_rpc_msg()\" definition.",
+      "parentUuid": "7f4877bb_1678fc77",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 42
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00f17762_9d691a39",
@@ -269,6 +437,30 @@
       "writtenOn": "2021-12-22T02:54:22Z",
       "side": 1,
       "message": "I\u0027m wondering why not let other funcs to set handle status and free handle.\nThis poll_status() supposes to return status only.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414bea83_ca65d210",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-22T03:19:48Z",
+      "side": 1,
+      "message": "The handle can only be freed after the status has been polled.",
+      "parentUuid": "00f17762_9d691a39",
       "range": {
         "startLine": 119,
         "startChar": 0,
