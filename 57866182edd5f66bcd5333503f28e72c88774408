@@ -33,6 +33,24 @@
       "message": "Why is it needed to explicitly define S_CODE_VECTOR_TABLE_SIZE_32_BYTES_ALIGNED? Is not it enough to put it after the vectors in the linker script like in the first patchsets?\nSPE standalone update still works, only the vector table must be unchanged in the startup files. And it is generally a good idea to fill the whole vector table even with the unused interrupts.\n(I am against this macro, but AN552\u0027s region_defs.h is not updated.)\n",
       "revId": "57866182edd5f66bcd5333503f28e72c88774408",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8eae448_adfdf62f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-22T02:15:46Z",
+      "side": 1,
+      "message": "Hi Mark,\nYes, puting the veneer section right after the vector table should work and is a simpler implementation.\nI added the macro for two reasons:\n1. Not all the interrupt handlers are listed in the vector table. And we should reserve space for it. So that the start of the veneer symbols does not change even if the new interrupt handlers are added later.\n2. A macro definition is more clear for the nonsecure developer than a linker-generated symbol like Image$$ER_VENEER$$Base. In the real development, the nonsecure developer may not know the value of the nonsecure symbol at all. By checking the macro CMSE_VENEER_REGION_START , it is very easy for the nonsecure developer to know the address of the veneer symbol and whether the veneer section has been reallocated to another address.",
+      "parentUuid": "e4e30a2a_d6dbbafb",
+      "revId": "57866182edd5f66bcd5333503f28e72c88774408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
