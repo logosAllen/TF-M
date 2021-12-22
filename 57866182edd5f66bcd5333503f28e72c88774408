@@ -51,6 +51,24 @@
       "parentUuid": "e4e30a2a_d6dbbafb",
       "revId": "57866182edd5f66bcd5333503f28e72c88774408",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4888bf_24213243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-12-22T08:59:30Z",
+      "side": 1,
+      "message": "I see, my thoughts:\n1. I think it is easier to fill the interrupt table correctly in assembly/C startup, rather then count them by hand, and calculate the 32 byte alignment. And if the interrupt table is filled this is redundant, so I would not add another task for platform supporters.\nI would add a note somewhere that if SPE-only update is required please take extra care to fill the interrupt table correctly. If someone planning to this will take special care anyhow, as bricking a device on the field hurts.\n2. If the NS developer needs this start address (actually I cannot imagine such a case) I would crate this macro as a post build step rather than adding by hand.",
+      "parentUuid": "d8eae448_adfdf62f",
+      "revId": "57866182edd5f66bcd5333503f28e72c88774408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
