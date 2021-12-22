@@ -22,6 +22,30 @@
       },
       "revId": "c463a538aa9d73897b85d2049ffb12f10656653c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f2b428_8bf9b4cd",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-22T02:53:24Z",
+      "side": 1,
+      "message": "I think so, removed.",
+      "parentUuid": "41a4eaab_7f492daa",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "c463a538aa9d73897b85d2049ffb12f10656653c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
