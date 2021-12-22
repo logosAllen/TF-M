@@ -97,6 +97,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42c20970_8e53dd5f",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-22T08:49:53Z",
+      "side": 1,
+      "message": "Can we use \"WFE\" event and send an event at the service side for solving this?\n@Ken @DH @Kevin",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2132deb7_271bcd47",
         "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
         "patchSetId": 2
