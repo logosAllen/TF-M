@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a97969f4_dd7bf149",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-22T02:54:22Z",
+      "side": 1,
+      "message": "Actually I\u0027d prefer a dedicated argument for status.",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80313b30_deaf7951",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-22T02:54:22Z",
+      "side": 1,
+      "message": "Can the macro HANDLE_IS_INVALIDE() be used here?",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2132deb7_271bcd47",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-22T02:54:22Z",
+      "side": 1,
+      "message": "Suggest to rename the macro as TFM_STATUS_UNFINISHED.",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 39
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0619089_81d07960",
         "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
         "patchSetId": 2
@@ -50,6 +119,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54664759_04411081",
+        "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-22T02:54:22Z",
+      "side": 1,
+      "message": "Why not\n\n    while (1) {\n        ret \u003d tfm_spm_async_poll_status(handle);\n        if (ret \u003d\u003d TFM_STATUS_POLL_AGAIN) {\n            __WFI();\n        } else {\n            break;\n        }\n    }",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a8de525_6a2a5cab",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 2
@@ -90,6 +182,98 @@
         "startChar": 43,
         "endLine": 742,
         "endChar": 49
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470e0155_335e5200",
+        "filename": "secure_fw/spm/cmsis_psa/spm_thread_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-22T02:54:22Z",
+      "side": 1,
+      "message": "The comment is not aligned with the conditional check.\nProbably it shall be rephrased like:\n\n    Unnecessary to switch stack, such as ...\n\nBesides, unnecessary to mention \"the only async partition\" in case more async partition is implemented.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bb489e_71e020c9",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-22T02:54:22Z",
+      "side": 1,
+      "message": "Can you replace those check with a macro? It exploits too much details.",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4877bb_1678fc77",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-22T02:54:22Z",
+      "side": 1,
+      "message": "What\u0027s the purpose?",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 42
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f17762_9d691a39",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-22T02:54:22Z",
+      "side": 1,
+      "message": "I\u0027m wondering why not let other funcs to set handle status and free handle.\nThis poll_status() supposes to return status only.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 5
       },
       "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
