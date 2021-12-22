@@ -80,6 +80,7 @@ const struct flash_area flash_map[] = {
         .fa_size = FLASH_AREA_3_SIZE,
     },
 #endif
+#if defined(MCUBOOT_SWAP) || defined(MCUBOOT_SWAP_USING_SCRATCH)
     {
         .fa_id = FLASH_AREA_SCRATCH_ID,
         .fa_device_id = FLASH_DEVICE_ID_SCRATCH,
@@ -87,6 +88,7 @@ const struct flash_area flash_map[] = {
         .fa_off = FLASH_AREA_SCRATCH_OFFSET,
         .fa_size = FLASH_AREA_SCRATCH_SIZE,
     },
+#endif
 };
 
 const int flash_map_entry_num = ARRAY_SIZE(flash_map);
