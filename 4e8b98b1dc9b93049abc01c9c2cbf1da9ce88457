@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d94103_94c8d181",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-12-23T11:25:05Z",
+      "side": 1,
+      "message": "Not sure if SWAP_USING_SCRATCH intended to be here because the change is inconsistent with the commit message.",
+      "range": {
+        "startLine": 24,
+        "startChar": 82,
+        "endLine": 24,
+        "endChar": 100
+      },
+      "revId": "4e8b98b1dc9b93049abc01c9c2cbf1da9ce88457",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
