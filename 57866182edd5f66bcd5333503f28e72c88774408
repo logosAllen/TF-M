@@ -105,6 +105,24 @@
       "parentUuid": "355d692e_e4cd2ca3",
       "revId": "57866182edd5f66bcd5333503f28e72c88774408",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8fb5fba_b8e4f2d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-23T07:51:01Z",
+      "side": 1,
+      "message": "Think it again.\nI think the secure should export the s_veneers.o to the nonsecure. Only checking the start address of veneer symbols is not enough to decide whether the nonsecure image should be rebuilt. After link, the address of the veneer symbols can be checked by reading the s_veneers.o like:\narm-none-eabi-objdump -t install/interface/lib/s_veneers.o\n\nBut asking the vendor to list all the handlers is not reasonable. To make a balance, I think we should keep the #define S_CODE_VECTOR_TABLE_SIZE    (0x1F4) and remove the S_CODE_VECTOR_TABLE_SIZE_32_BYTES_ALIGNED and CMSE_VENEER_REGION_START.",
+      "parentUuid": "ec3b2c50_41a748b5",
+      "revId": "57866182edd5f66bcd5333503f28e72c88774408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
