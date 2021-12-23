@@ -185,6 +185,9 @@ try:
 
     git_hash_latest = check_output("git rev-parse HEAD", encoding = 'UTF-8')
 
+    print(">>>>> GIT hash: {}".format(git_hash))
+    print(">> Latest hash: {}".format(git_hash_latest))
+
     git_hash_latest = vlrex.search(git_hash_latest).group('GIT_HASH_LATEST')
 
     if git_hash != git_hash_latest:
