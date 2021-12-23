@@ -70,6 +70,30 @@
       },
       "revId": "75d46e7d791702715a1bbe2b2fc0aeec7e5996ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc6eca8_30a29516",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-23T17:08:24Z",
+      "side": 1,
+      "message": "This patch was merged on the 14th of December (your commit 8849b6a8 was merged on the 7th of December, but I missed making that change to this one at that time).\n\nThere is a follow-on patch at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12311 that (in part) gets rid of the dummy service. I\u0027d prefer to get that one merged rather than add another intermediate patch.",
+      "parentUuid": "b2335118_12ab5c3f",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "75d46e7d791702715a1bbe2b2fc0aeec7e5996ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
