@@ -123,6 +123,23 @@
       "parentUuid": "ec3b2c50_41a748b5",
       "revId": "57866182edd5f66bcd5333503f28e72c88774408",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715601ea_9e51beaf",
+        "filename": "platform/ext/target/arm/mps3/an547/device/source/startup_an547_s.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2021-12-23T08:29:01Z",
+      "side": 1,
+      "message": "Could you do it for NS and BL2 startup as well?",
+      "revId": "57866182edd5f66bcd5333503f28e72c88774408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
