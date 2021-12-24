@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cf2612_d6c8a52d",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-24T17:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d0c95e1_ba91992f",
+      "range": {
+        "startLine": 46,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "be8aea2b43939a3aad4c7a952401a1e9437072f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "757da925_5487d5bd",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-24T05:37:10Z",
       "side": 1,
       "message": "Shall it be combined into mailbox partition?",
+      "range": {
+        "startLine": 48,
+        "startChar": 55,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "be8aea2b43939a3aad4c7a952401a1e9437072f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c257e5_239e3800",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-12-24T17:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "757da925_5487d5bd",
       "range": {
         "startLine": 48,
         "startChar": 55,
