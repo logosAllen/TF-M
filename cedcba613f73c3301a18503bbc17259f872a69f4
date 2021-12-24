@@ -134,6 +134,30 @@
       },
       "revId": "cedcba613f73c3301a18503bbc17259f872a69f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90047e59_1450c958",
+        "filename": "secure_fw/spm/include/async_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-24T08:49:57Z",
+      "side": 1,
+      "message": "What if it is one of the handle statuses and handle status is bit-represented?",
+      "parentUuid": "827c137d_bd00611d",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "cedcba613f73c3301a18503bbc17259f872a69f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
