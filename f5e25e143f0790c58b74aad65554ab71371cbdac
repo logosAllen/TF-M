@@ -140,6 +140,29 @@
       },
       "revId": "f5e25e143f0790c58b74aad65554ab71371cbdac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f5ef76_eac20570",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-24T06:34:39Z",
+      "side": 1,
+      "message": "I see \"some\" here refers to the three client APIs. Please make clear.\nAnd would there be any \"problems\" returning error codes to caller insteand of panic()?",
+      "range": {
+        "startLine": 15,
+        "startChar": 10,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "f5e25e143f0790c58b74aad65554ab71371cbdac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
