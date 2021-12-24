@@ -16,6 +16,24 @@
       "message": "Going toward decoupling TF-M and NS side, TF-M config shall not carry NS options, including tests. ",
       "revId": "21bc5ab9faab901cf9dd3047d5b8ef61ffee81ff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5aeb1e3_7593707d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-24T08:20:38Z",
+      "side": 1,
+      "message": "I\u0027m also hesitating while extracting this top-level config.\nThose top-level or shared 3rd-party repo shall be configured and fetched in the top-level CMakeLists. Otherwise, the repo will be fetched (again) in each module build.\n\nI was thinking over different options. An alternative is to put NS flag in top-level config but leave NS repo details in lib/ext/tf-m-tests/fetch_repo_config.cmake as it is. Other modules, such PSA Arch tests can be done as the same.\n\nEventually I decide to collect all the repo configurations details in the top-level config. The idea is: the core asset of TF-M is the secure firmware (folder secure_fw). The top-level CMakeLists and config are an example of building TF-M secure firmware, with bootloader and regression tests.\nUsers are replace this top-level CMakelists and config, with their own project build script and configurations, to integrate TF-M build into their whole build process.",
+      "parentUuid": "da16da1f_c7b55d41",
+      "revId": "21bc5ab9faab901cf9dd3047d5b8ef61ffee81ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
