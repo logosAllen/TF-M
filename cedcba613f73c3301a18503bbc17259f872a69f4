@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bddcb84_0bb0e406",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-24T06:29:59Z",
+      "side": 0,
+      "message": "Can I suggest to even get rid of this API.\nIt does not have any value to me.",
+      "range": {
+        "startLine": 195,
+        "startChar": 10,
+        "endLine": 195,
+        "endChar": 49
+      },
+      "revId": "cedcba613f73c3301a18503bbc17259f872a69f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
