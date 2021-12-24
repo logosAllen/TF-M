@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b99303a_84a42f00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-24T08:50:13Z",
+      "side": 1,
+      "message": "machenism",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "3ddc1a0f2cbfc588cf006ead9c07aaef49a4d51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a97969f4_dd7bf149",
         "filename": "secure_fw/partitions/ns_agent_tz/tfm_psa_api_veneers.c",
         "patchSetId": 2
