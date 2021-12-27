@@ -13,12 +13,9 @@
 
 #define psa_framework_version    psa_framework_version_svc
 #define psa_version              psa_version_svc
-#define psa_connect              psa_connect_svc
 #define tfm_psa_call_pack        tfm_psa_call_pack_svc
-#define psa_close                psa_close_svc
 #define psa_wait                 psa_wait_svc
 #define psa_get                  psa_get_svc
-#define psa_set_rhandle          psa_set_rhandle_svc
 #define psa_read                 psa_read_svc
 #define psa_skip                 psa_skip_svc
 #define psa_write                psa_write_svc
@@ -31,17 +28,20 @@
 #define psa_irq_disable          psa_irq_disable_svc
 #define psa_reset_signal         psa_reset_signal_svc
 #define psa_rot_lifecycle_state  psa_rot_lifecycle_state_svc
+/* Following PSA APIs are only needed by connection-based services */
+#if defined(CONNECTION_BASED_SERVICE_EXIST)
+#define psa_connect              psa_connect_svc
+#define psa_close                psa_close_svc
+#define psa_set_rhandle          psa_set_rhandle_svc
+#endif /* CONNECTION_BASED_SERVICE_EXIST */
 
 #elif defined(CONFIG_TFM_PSA_API_THREAD_CALL)
 
 #define psa_framework_version    psa_framework_version_thread
 #define psa_version              psa_version_thread
-#define psa_connect              psa_connect_thread
 #define tfm_psa_call_pack        tfm_psa_call_pack_thread
-#define psa_close                psa_close_thread
 #define psa_wait                 psa_wait_thread
 #define psa_get                  psa_get_thread
-#define psa_set_rhandle          psa_set_rhandle_thread
 #define psa_read                 psa_read_thread
 #define psa_skip                 psa_skip_thread
 #define psa_write                psa_write_thread
@@ -54,6 +54,12 @@
 #define psa_irq_disable          psa_irq_disable_thread
 #define psa_reset_signal         psa_reset_signal_thread
 #define psa_rot_lifecycle_state  psa_rot_lifecycle_state_thread
+/* Following PSA APIs are only needed by connection-based services */
+#if defined(CONNECTION_BASED_SERVICE_EXIST)
+#define psa_connect              psa_connect_thread
+#define psa_close                psa_close_thread
+#define psa_set_rhandle          psa_set_rhandle_thread
+#endif /* CONNECTION_BASED_SERVICE_EXIST */
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
 #define psa_map_invec            psa_map_invec_thread
@@ -66,14 +72,17 @@
 
 #define psa_framework_version    psa_framework_version_sfn
 #define psa_version              psa_version_sfn
-#define psa_connect              psa_connect_sfn
 #define tfm_psa_call_pack        psa_call_pack_sfn
-#define psa_close                psa_close_sfn
 #define psa_wait                 psa_wait_sfn
 #define psa_read                 psa_read_sfn
 #define psa_skip                 psa_skip_sfn
 #define psa_write                psa_write_sfn
 #define psa_panic                psa_panic_sfn
+/* Following PSA APIs are only needed by connection-based services */
+#if defined(CONNECTION_BASED_SERVICE_EXIST)
+#define psa_connect              psa_connect_sfn
+#define psa_close                psa_close_sfn
+#endif /* CONNECTION_BASED_SERVICE_EXIST */
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
 #define psa_map_invec            psa_map_invec_sfn

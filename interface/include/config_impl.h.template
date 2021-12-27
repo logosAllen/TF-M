@@ -67,6 +67,11 @@
 #error "Invalid partition number input, check configurations."
 {% endif %}
 
+{% if connection_based_num > 0 %}
+/* Connection-based services exist */
+#define CONNECTION_BASED_SERVICE_EXIST
+{% endif %}
+
 #if (CONFIG_TFM_SPE_FP > 0) && (CONFIG_TFM_SPM_BACKEND_SFN == 1)
 #error "FP is not supported for SFN model."
 #endif

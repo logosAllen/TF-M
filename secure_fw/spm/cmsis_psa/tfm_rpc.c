@@ -47,13 +47,6 @@ uint32_t tfm_rpc_psa_version(const struct client_call_params_t *params)
     return tfm_spm_client_psa_version(params->sid);
 }
 
-psa_status_t tfm_rpc_psa_connect(const struct client_call_params_t *params)
-{
-    TFM_CORE_ASSERT(params != NULL);
-
-    return tfm_spm_client_psa_connect(params->sid, params->version);
-}
-
 psa_status_t tfm_rpc_psa_call(const struct client_call_params_t *params)
 {
     TFM_CORE_ASSERT(params != NULL);
@@ -65,12 +58,24 @@ psa_status_t tfm_rpc_psa_call(const struct client_call_params_t *params)
                                    params->in_vec, params->out_vec);
 }
 
+/* Following PSA APIs are only needed by connection-based services */
+#if defined(CONNECTION_BASED_SERVICE_EXIST)
+
+psa_status_t tfm_rpc_psa_connect(const struct client_call_params_t *params)
+{
+    TFM_CORE_ASSERT(params != NULL);
+
+    return tfm_spm_client_psa_connect(params->sid, params->version);
+}
+
 void tfm_rpc_psa_close(const struct client_call_params_t *params)
 {
     TFM_CORE_ASSERT(params != NULL);
 
     tfm_spm_client_psa_close(params->handle);
 }
+
+#endif /* CONNECTION_BASED_SERVICE_EXIST */
 
 int32_t tfm_rpc_register_ops(const struct tfm_rpc_ops_t *ops_ptr)
 {

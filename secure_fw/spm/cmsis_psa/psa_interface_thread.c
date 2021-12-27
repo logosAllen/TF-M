@@ -71,21 +71,6 @@ uint32_t psa_version_thread(uint32_t sid)
 
 __naked
 __section(".psa_interface_thread_call")
-psa_handle_t psa_connect_thread(uint32_t sid, uint32_t version)
-{
-    __asm volatile(
-#if !defined(__ICCARM__)
-        ".syntax unified                                    \n"
-#endif
-        "push   {r0-r4, lr}                                 \n"
-        "ldr    r0, =tfm_spm_client_psa_connect             \n"
-        "mov    r1, sp                                      \n"
-        "b      psa_interface_unified_abi                   \n"
-    );
-}
-
-__naked
-__section(".psa_interface_thread_call")
 psa_status_t tfm_psa_call_pack_thread(psa_handle_t handle,
                                               uint32_t ctrl_param,
                                               const psa_invec *in_vec,
@@ -97,21 +82,6 @@ psa_status_t tfm_psa_call_pack_thread(psa_handle_t handle,
 #endif
         "push   {r0-r4, lr}                                 \n"
         "ldr    r0, =tfm_spm_client_psa_call                \n"
-        "mov    r1, sp                                      \n"
-        "b      psa_interface_unified_abi                   \n"
-    );
-}
-
-__naked
-__section(".psa_interface_thread_call")
-void psa_close_thread(psa_handle_t handle)
-{
-    __asm volatile(
-#if !defined(__ICCARM__)
-        ".syntax unified                                    \n"
-#endif
-        "push   {r0-r4, lr}                                 \n"
-        "ldr    r0, =tfm_spm_client_psa_close               \n"
         "mov    r1, sp                                      \n"
         "b      psa_interface_unified_abi                   \n"
     );
@@ -143,21 +113,6 @@ psa_status_t psa_get_thread(psa_signal_t signal, psa_msg_t *msg)
 #endif
         "push   {r0-r4, lr}                                 \n"
         "ldr    r0, =tfm_spm_partition_psa_get              \n"
-        "mov    r1, sp                                      \n"
-        "b      psa_interface_unified_abi                   \n"
-    );
-}
-
-__naked
-__section(".psa_interface_thread_call")
-void psa_set_rhandle_thread(psa_handle_t msg_handle, void *rhandle)
-{
-    __asm volatile(
-#if !defined(__ICCARM__)
-        ".syntax unified                                    \n"
-#endif
-        "push   {r0-r4, lr}                                 \n"
-        "ldr    r0, =tfm_spm_partition_psa_set_rhandle      \n"
         "mov    r1, sp                                      \n"
         "b      psa_interface_unified_abi                   \n"
     );
@@ -345,6 +300,56 @@ uint32_t psa_rot_lifecycle_state_thread(void)
         "b      psa_interface_unified_abi                   \n"
     );
 }
+
+/* Following PSA APIs are only needed by connection-based services */
+#if defined(CONNECTION_BASED_SERVICE_EXIST)
+
+__naked
+__section(".psa_interface_thread_call")
+psa_handle_t psa_connect_thread(uint32_t sid, uint32_t version)
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                                    \n"
+#endif
+        "push   {r0-r4, lr}                                 \n"
+        "ldr    r0, =tfm_spm_client_psa_connect             \n"
+        "mov    r1, sp                                      \n"
+        "b      psa_interface_unified_abi                   \n"
+    );
+}
+
+__naked
+__section(".psa_interface_thread_call")
+void psa_close_thread(psa_handle_t handle)
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                                    \n"
+#endif
+        "push   {r0-r4, lr}                                 \n"
+        "ldr    r0, =tfm_spm_client_psa_close               \n"
+        "mov    r1, sp                                      \n"
+        "b      psa_interface_unified_abi                   \n"
+    );
+}
+
+__naked
+__section(".psa_interface_thread_call")
+void psa_set_rhandle_thread(psa_handle_t msg_handle, void *rhandle)
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                                    \n"
+#endif
+        "push   {r0-r4, lr}                                 \n"
+        "ldr    r0, =tfm_spm_partition_psa_set_rhandle      \n"
+        "mov    r1, sp                                      \n"
+        "b      psa_interface_unified_abi                   \n"
+    );
+}
+
+#endif /* CONNECTION_BASED_SERVICE_EXIST */
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
 

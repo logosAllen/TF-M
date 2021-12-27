@@ -141,6 +141,7 @@ def process_partition_manifests(manifest_lists):
 
     partition_list = []
     all_manifests = []
+    connection_based_num = 0
     ipc_partition_num = 0
     sfn_partition_num = 0
     pid_list = []
@@ -218,6 +219,12 @@ def process_partition_manifests(manifest_lists):
             else:
                 ipc_partition_num += 1
 
+        for service in manifest.get('services', []):
+            if 'connection_based' not in service.keys():
+                connection_based_num += 1
+            elif service['connection_based']:
+                connection_based_num += 1
+
         manifest_out_basename = os.path.splitext(os.path.basename(manifest_path))[0]
 
         if 'output_path' in manifest_item:
@@ -249,6 +256,7 @@ def process_partition_manifests(manifest_lists):
         pid_list.append(pid)
 
     context['partitions'] = partition_list
+    context['connection_based_num'] = connection_based_num
     context['ipc_partition_num'] = ipc_partition_num
     context['sfn_partition_num'] = sfn_partition_num
 

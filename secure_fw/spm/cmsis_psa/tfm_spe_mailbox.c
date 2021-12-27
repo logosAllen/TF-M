@@ -39,11 +39,6 @@ static int32_t tfm_mailbox_dispatch(uint32_t call_type,
         spm_params.sid = params->psa_version_params.sid;
         *psa_ret = tfm_rpc_psa_version(&spm_params);
         return MAILBOX_SUCCESS;
-    case MAILBOX_PSA_CONNECT:
-        spm_params.sid = params->psa_connect_params.sid;
-        spm_params.version = params->psa_connect_params.version;
-        *psa_ret = tfm_rpc_psa_connect(&spm_params);
-        return MAILBOX_SUCCESS;
     case MAILBOX_PSA_CALL:
         spm_params.handle = params->psa_call_params.handle;
         spm_params.type = params->psa_call_params.type;
@@ -53,10 +48,18 @@ static int32_t tfm_mailbox_dispatch(uint32_t call_type,
         spm_params.out_len = params->psa_call_params.out_len;
         *psa_ret = tfm_rpc_psa_call(&spm_params);
         return MAILBOX_SUCCESS;
+/* Following cases are only needed by connection-based services */
+#if defined(CONNECTION_BASED_SERVICE_EXIST)
+    case MAILBOX_PSA_CONNECT:
+        spm_params.sid = params->psa_connect_params.sid;
+        spm_params.version = params->psa_connect_params.version;
+        *psa_ret = tfm_rpc_psa_connect(&spm_params);
+        return MAILBOX_SUCCESS;
     case MAILBOX_PSA_CLOSE:
         spm_params.handle = params->psa_close_params.handle;
         tfm_rpc_psa_close(&spm_params);
         return MAILBOX_SUCCESS;
+#endif /* CONNECTION_BASED_SERVICE_EXIST */
     default:
         return MAILBOX_INVAL_PARAMS;
     }
