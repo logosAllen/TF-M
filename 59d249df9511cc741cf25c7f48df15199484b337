@@ -16,6 +16,23 @@
       "message": "Sorry, merged by mistake. I will track the follow up status of this patch.",
       "revId": "59d249df9511cc741cf25c7f48df15199484b337",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82916d4f_dc114905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-27T08:04:37Z",
+      "side": 1,
+      "message": "@Thomas, Can you create a new patch to update the IAR link script? I made some changes to the link script after your review https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12620/17..23",
+      "revId": "59d249df9511cc741cf25c7f48df15199484b337",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
