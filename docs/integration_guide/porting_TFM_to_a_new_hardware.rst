@@ -409,10 +409,6 @@ CMSIS_Driver/Driver_Flash.c:
     Refer to the CMSIS `FLASH <https://www.keil.com/pack/doc/CMSIS/Driver/html/group__flash__interface__gr.html>`_
     documentation.
 
-    Note: there is a known misalignment with the current CMSIS Flash interface
-    in TF-M. Currently TF-M expects and returns the size whereas CMSIS Flash
-    specifies the number of elements.
-
 CMSIS_Driver/Driver_USART.c:
 ----------------------------
 
