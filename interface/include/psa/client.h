@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -109,26 +109,6 @@ uint32_t psa_framework_version(void);
 uint32_t psa_version(uint32_t sid);
 
 /**
- * \brief Connect to an RoT Service by its SID.
- *
- * \param[in] sid               ID of the RoT Service to connect to.
- * \param[in] version           Requested version of the RoT Service.
- *
- * \retval > 0                  A handle for the connection.
- * \retval PSA_ERROR_CONNECTION_REFUSED The SPM or RoT Service has refused the
- *                              connection.
- * \retval PSA_ERROR_CONNECTION_BUSY The SPM or RoT Service cannot make the
- *                              connection at the moment.
- * \retval "PROGRAMMER ERROR"   The call is a PROGRAMMER ERROR if one or more
- *                              of the following are true:
- * \arg                           The RoT Service ID is not present.
- * \arg                           The RoT Service version is not supported.
- * \arg                           The caller is not allowed to access the RoT
- *                                service.
- */
-psa_handle_t psa_connect(uint32_t sid, uint32_t version);
-
-/**
  * \brief Call an RoT Service on an established connection.
  *
  * \note  FF-M 1.0 proposes 6 parameters for psa_call but the secure gateway ABI
@@ -166,6 +146,29 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type,
                       psa_outvec *out_vec,
                       size_t out_len);
 
+/* Following PSA APIs are only needed by connection-based services */
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
+
+/**
+ * \brief Connect to an RoT Service by its SID.
+ *
+ * \param[in] sid               ID of the RoT Service to connect to.
+ * \param[in] version           Requested version of the RoT Service.
+ *
+ * \retval > 0                  A handle for the connection.
+ * \retval PSA_ERROR_CONNECTION_REFUSED The SPM or RoT Service has refused the
+ *                              connection.
+ * \retval PSA_ERROR_CONNECTION_BUSY The SPM or RoT Service cannot make the
+ *                              connection at the moment.
+ * \retval "PROGRAMMER ERROR"   The call is a PROGRAMMER ERROR if one or more
+ *                              of the following are true:
+ * \arg                           The RoT Service ID is not present.
+ * \arg                           The RoT Service version is not supported.
+ * \arg                           The caller is not allowed to access the RoT
+ *                                service.
+ */
+psa_handle_t psa_connect(uint32_t sid, uint32_t version);
+
 /**
  * \brief Close a connection to an RoT Service.
  *
@@ -181,6 +184,8 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type,
  *                                request.
  */
 void psa_close(psa_handle_t handle);
+
+#endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API */
 
 #ifdef __cplusplus
 }
