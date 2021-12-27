@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -71,25 +71,6 @@ uint32_t psa_version(uint32_t sid)
     return version;
 }
 
-psa_handle_t psa_connect(uint32_t sid, uint32_t version)
-{
-    struct psa_client_params_t params;
-    psa_handle_t psa_handle;
-    int32_t ret;
-
-    params.psa_connect_params.sid = sid;
-    params.psa_connect_params.version = version;
-
-    ret = tfm_ns_mailbox_client_call(MAILBOX_PSA_CONNECT, &params,
-                                     NON_SECURE_CLIENT_ID,
-                                     (int32_t *)&psa_handle);
-    if (ret != MAILBOX_SUCCESS) {
-        psa_handle = PSA_NULL_HANDLE;
-    }
-
-    return psa_handle;
-}
-
 psa_status_t psa_call(psa_handle_t handle, int32_t type,
                       const psa_invec *in_vec, size_t in_len,
                       psa_outvec *out_vec, size_t out_len)
@@ -115,6 +96,28 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type,
     return status;
 }
 
+/* Following PSA APIs are only needed by connection-based services */
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
+
+psa_handle_t psa_connect(uint32_t sid, uint32_t version)
+{
+    struct psa_client_params_t params;
+    psa_handle_t psa_handle;
+    int32_t ret;
+
+    params.psa_connect_params.sid = sid;
+    params.psa_connect_params.version = version;
+
+    ret = tfm_ns_mailbox_client_call(MAILBOX_PSA_CONNECT, &params,
+                                     NON_SECURE_CLIENT_ID,
+                                     (int32_t *)&psa_handle);
+    if (ret != MAILBOX_SUCCESS) {
+        psa_handle = PSA_NULL_HANDLE;
+    }
+
+    return psa_handle;
+}
+
 void psa_close(psa_handle_t handle)
 {
     struct psa_client_params_t params;
@@ -125,3 +128,5 @@ void psa_close(psa_handle_t handle)
     (void)tfm_ns_mailbox_client_call(MAILBOX_PSA_CLOSE, &params,
                                      NON_SECURE_CLIENT_ID, &reply);
 }
+
+#endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API */
