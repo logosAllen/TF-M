@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -100,16 +100,6 @@ uint32_t tfm_psa_framework_version_veneer(void);
 uint32_t tfm_psa_version_veneer(uint32_t sid);
 
 /**
- * \brief Connect to secure function.
- *
- * \param[in] sid               ID of secure service.
- * \param[in] version           Version of SF requested by client.
- *
- * \return Returns handle to connection.
- */
-psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version);
-
-/**
  * \brief Call a secure function referenced by a connection handle.
  *
  * \param[in] handle            Handle to connection.
@@ -125,12 +115,27 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
                                  const psa_invec *in_vec,
                                  psa_outvec *out_vec);
 
+/* Following veneers are only needed by connection-based services */
+#if defined(CONFIG_TFM_CONNECTION_BASED_SERVICE_API)
+
+/**
+ * \brief Connect to secure function.
+ *
+ * \param[in] sid               ID of secure service.
+ * \param[in] version           Version of SF requested by client.
+ *
+ * \return Returns handle to connection.
+ */
+psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version);
+
 /**
  * \brief Close connection to secure function referenced by a connection handle.
  *
  * \param[in] handle            Handle to connection
  */
 void tfm_psa_close_veneer(psa_handle_t handle);
+
+#endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API */
 
 /***************** End Secure function declarations ***************************/
 

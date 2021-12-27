@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -17,6 +17,8 @@
  * configuration-specific settings.
  */
 
+#include "config_impl.h"
+
 /*
  * A customized flag indicating SPE build. Systems like CMSIS may use
  * 'DOMAIN_NS' as the indicator. As NSPE is not guaranteed to be
@@ -25,7 +27,6 @@
 #if defined(CONFIG_TFM_BUILDING_SPE)
 
 /* SPE has specific configurations. */
-#include "config_impl.h"
 #include "psa_interface_redirect.h"
 
 #endif
