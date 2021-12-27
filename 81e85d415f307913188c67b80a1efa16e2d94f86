@@ -568,6 +568,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ee91eb_d6b2d53e",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-27T08:39:35Z",
+      "side": 1,
+      "message": "I can\u0027t remember either.\nI guess what I meant was:\nIn SFN backend TF-M, if some partition called psa_wait(), it trigger\u0027s the scheduler to switch to NS agent. Because the messaging function here has not returned and the status is not set, NS Agent could not get the right status.\nBut...SFN backend has only one thread, I think the above would never happen.",
+      "parentUuid": "b9bef9e7_c114154d",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 11
+      },
+      "revId": "81e85d415f307913188c67b80a1efa16e2d94f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c97be5f_3079f1c7",
