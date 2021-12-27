@@ -64,6 +64,23 @@
 /* Driver version */
 #define ARM_FLASH_DRV_VERSION    ARM_DRIVER_VERSION_MAJOR_MINOR(1, 0)
 
+/**
+ * Data width values for ARM_FLASH_CAPABILITIES::data_width
+ * \ref ARM_FLASH_CAPABILITIES
+ */
+ enum {
+    DATA_WIDTH_8BIT   = 0u,
+    DATA_WIDTH_16BIT,
+    DATA_WIDTH_32BIT,
+    DATA_WIDTH_ENUM_SIZE
+};
+
+static const uint32_t data_width_byte[DATA_WIDTH_ENUM_SIZE] = {
+    sizeof(uint8_t),
+    sizeof(uint16_t),
+    sizeof(uint32_t),
+};
+
 /* ARM FLASH device structure */
 struct arm_flash_dev_t {
     const uint32_t memory_base;   /*!< FLASH memory base address */
@@ -181,6 +198,9 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
 {
     static uint32_t status;
 
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
+
     /* Check Flash memory boundaries */
     status = is_range_valid(FLASH0_DEV, addr + cnt);
     if(status != kStatus_Success) {
@@ -205,6 +225,8 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data, uint32_t c
 {
     static uint32_t status;
     uint32_t failedAddress, failedData;
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
 
     /* Check Flash memory boundaries */
     status = is_range_valid(FLASH0_DEV, addr);
