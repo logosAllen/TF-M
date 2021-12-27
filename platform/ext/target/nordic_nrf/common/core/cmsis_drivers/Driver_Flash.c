@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2018 Arm Limited. All rights reserved.
+ * Copyright (c) 2013-2021 Arm Limited. All rights reserved.
  * Copyright (c) 2020 Nordic Semiconductor ASA. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
@@ -40,6 +40,12 @@ static const ARM_FLASH_CAPABILITIES DriverCapabilities = {
     .event_ready = 0,
     .data_width  = 2, /* 32-bit */
     .erase_chip  = 1
+};
+
+static const uint32_t data_width_byte[] = {
+    sizeof(uint8_t),
+    sizeof(uint16_t),
+    sizeof(uint32_t),
 };
 
 static ARM_FLASH_INFO FlashInfo = {
@@ -104,6 +110,8 @@ static int32_t ARM_Flash_PowerControl(ARM_POWER_STATE state)
 
 static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
 {
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
     if (!is_range_valid(addr, cnt)) {
         return ARM_DRIVER_ERROR_PARAMETER;
     }
@@ -115,6 +123,9 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
 static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
                                      uint32_t cnt)
 {
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
+
     /* Only aligned writes of full 32-bit words are allowed. */
     if ((addr % sizeof(uint32_t)) || (cnt % sizeof(uint32_t))) {
         return ARM_DRIVER_ERROR_PARAMETER;
