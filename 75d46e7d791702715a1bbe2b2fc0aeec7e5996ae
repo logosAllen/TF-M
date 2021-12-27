@@ -94,6 +94,30 @@
       },
       "revId": "75d46e7d791702715a1bbe2b2fc0aeec7e5996ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d75be04_62563111",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-27T02:43:37Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t notice that patch.\nSince I have fixed the conflicts.\nIt\u0027s OK not having another patch.\n\nOops, didn\u0027t send this.",
+      "parentUuid": "ccc6eca8_30a29516",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "75d46e7d791702715a1bbe2b2fc0aeec7e5996ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
