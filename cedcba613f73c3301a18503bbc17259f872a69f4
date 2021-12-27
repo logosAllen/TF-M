@@ -158,6 +158,30 @@
       },
       "revId": "cedcba613f73c3301a18503bbc17259f872a69f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5a5001_2f830f69",
+        "filename": "secure_fw/spm/include/async_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-12-27T02:51:57Z",
+      "side": 1,
+      "message": "Handle statuses are changing during PSA requests. But the client needs to keep the \"TFM_STATUS_POLL_AGAIN\" status until PSA requests are finished. So it should not be used as the handle status.",
+      "parentUuid": "90047e59_1450c958",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "cedcba613f73c3301a18503bbc17259f872a69f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
