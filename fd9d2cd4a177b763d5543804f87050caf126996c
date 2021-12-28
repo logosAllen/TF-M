@@ -16,6 +16,23 @@
       "message": "My IAR is outdated which is not the latest, hence I could not verify it now. Please other people do this if they could. Thanks.",
       "revId": "fd9d2cd4a177b763d5543804f87050caf126996c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36550b43_56dd5e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-28T07:23:20Z",
+      "side": 1,
+      "message": "Well, updated toolchain version and verify passed on:\n\nAN521 + isolation level 3 build and run.\nAN547 + isolation level 1 build and run.\nMUSCA_S1 build.",
+      "revId": "fd9d2cd4a177b763d5543804f87050caf126996c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
