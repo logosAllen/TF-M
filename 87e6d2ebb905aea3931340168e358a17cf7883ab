@@ -22,6 +22,30 @@
       },
       "revId": "87e6d2ebb905aea3931340168e358a17cf7883ab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f6eda29_29654189",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-12-28T11:05:23Z",
+      "side": 0,
+      "message": "Sorry, can\u0027t remember why I removed this, it may not have worked as expected.\nWhat platforms are affected by this so I can verify that it works?\nWhile I\u0027m currently on vacation, I\u0027ll have a look at it, either today or tomorrow.",
+      "parentUuid": "4efd7480_37b76c57",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "87e6d2ebb905aea3931340168e358a17cf7883ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
