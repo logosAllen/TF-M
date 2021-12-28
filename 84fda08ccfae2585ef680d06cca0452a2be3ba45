@@ -16,6 +16,23 @@
       "message": "The CI failed for the ST platform flash driver has not been updated.",
       "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05eaef5_3d5de82b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-28T09:17:07Z",
+      "side": 1,
+      "message": "Hi partners,\nCan you help update the flash driver on your platform just like https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13295/3/platform/ext/target/arm/mps3/corstone_polaris/cmsis_drivers/Driver_Flash.c?\n\nThanks!",
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
