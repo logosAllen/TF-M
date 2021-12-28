@@ -16,6 +16,184 @@
       "message": "The SPM change is acceptable, Other sources please test engineer to take a look.",
       "revId": "d14def134220aeead7fce21739011869ae25466b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e267074_42c2cb43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-28T08:03:48Z",
+      "side": 1,
+      "message": "The configuration can be simplified further. Some configuration shall be moved to tf-m-tests.\nSuggest to refine logic of setting NSPE and SPE FP API.",
+      "revId": "d14def134220aeead7fce21739011869ae25466b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3274b0_5cfb8289",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-28T08:03:48Z",
+      "side": 1,
+      "message": "Why not jsut CONFIG_TFM_SPE_FP STREQUAL CONFIG_TFM_NSPE_FP",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 97
+      },
+      "revId": "d14def134220aeead7fce21739011869ae25466b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89adc80b_e0a8a76d",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-28T08:03:48Z",
+      "side": 1,
+      "message": "If CONFIG_TFM_SPE_FP shall always equals to CONFIG_TFM_NSPE_FP, what about combing them into a single config?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "d14def134220aeead7fce21739011869ae25466b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27083da1_774ee669",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-28T08:03:48Z",
+      "side": 1,
+      "message": "Please move this config to tf-m-tests test config.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "d14def134220aeead7fce21739011869ae25466b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79fde4b_4e14d3a3",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/system_core_init_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-28T08:03:48Z",
+      "side": 1,
+      "message": "It shall be implemented as a common weak ns platform init function.\nBetter to put it into tf-m-test side.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "d14def134220aeead7fce21739011869ae25466b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78828ee_fab03150",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/system_core_init_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-28T08:03:48Z",
+      "side": 1,
+      "message": "Unnecessary to copy the entire system_core_init.c. Better to keep the common part between NS and S. Otherwise it costs additional effort to update two copies while changing init code.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "d14def134220aeead7fce21739011869ae25466b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896a55bf_c723e3e3",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-28T08:03:48Z",
+      "side": 1,
+      "message": "Those checks are unnecessary if they have been implemented in config_check.cmake.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 93
+      },
+      "revId": "d14def134220aeead7fce21739011869ae25466b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46b07e1_e1761978",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-28T08:03:48Z",
+      "side": 1,
+      "message": "Why setting those flags twice if TEST_CONFIG_NSPE_FP and CONFIG_TFM_SPE_FP are the same?\nIf CONFIG_TFM_SPE_FP and TEST_CONFIG_NSPE_FP are different, the later block will override the previous one.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "d14def134220aeead7fce21739011869ae25466b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
