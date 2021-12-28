@@ -16,6 +16,24 @@
       "message": "It is a good check and hint. I need more thinking on the upcoming designs, and it is okay to merge it as a hint in the code.\n\nOthers please review on it and think about the corner case:\n\nIs there any case that the check would fail? What about the call from FLIH?",
       "revId": "7a187d8cdb31a468e66a8b9b2fe629f1b85829e9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f4c884_d81949fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-28T05:39:17Z",
+      "side": 1,
+      "message": "The purpose is right to prevent PSA APIs calls from FLIH.",
+      "parentUuid": "15bacae9_b4f7a180",
+      "revId": "7a187d8cdb31a468e66a8b9b2fe629f1b85829e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
