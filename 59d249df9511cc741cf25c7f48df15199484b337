@@ -33,6 +33,24 @@
       "message": "@Thomas, Can you create a new patch to update the IAR link script? I made some changes to the link script after your review https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12620/17..23",
       "revId": "59d249df9511cc741cf25c7f48df15199484b337",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19f810d_c1f6327d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-28T05:32:21Z",
+      "side": 1,
+      "message": "I can try to cherry-pick this one.",
+      "parentUuid": "82916d4f_dc114905",
+      "revId": "59d249df9511cc741cf25c7f48df15199484b337",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
