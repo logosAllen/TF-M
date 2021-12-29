@@ -34,6 +34,24 @@
       "parentUuid": "01ae8cc1_ec241000",
       "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ebe7f6_c735eb4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-29T08:30:46Z",
+      "side": 1,
+      "message": "Changing mcuboot debug from the cmake command no longer seems to work, it needs to be added to the board\u0027s cmake file, which isn\u0027t very friendly (might have been made in a previous change to this), but with that hack added the failure is:\n```\n[DBG] area 5\n[DBG] erasing scratch area\n[DBG] erase area\u003d5, off\u003d0, len\u003d0x8000\n[DBG] initializing status; fa_id\u003d5\n[DBG] area 3\n[DBG] read area\u003d3, off\u003d0x8fff0, len\u003d0x10\n[DBG] read area\u003d3, off\u003d0x8ffd8, len\u003d0x1\n[DBG] read area\u003d3, off\u003d0x8ffe0, len\u003d0x1\n[DBG] read area\u003d3, off\u003d0x8ffe8, len\u003d0x1\n[DBG] writing swap_info; fa_id\u003d5 off\u003d0x7fd8 (0xeffd8), swap_type\u003d0x2 image_num\u003d0x0\n[DBG] write area\u003d5, off\u003d0x7fd8, len\u003d0x4\n[DBG] read area\u003d5, off\u003d0x7fd8, len\u003d0\n[DBG] read area\u003d5, off\u003d0x7fdc, len\u003d0\nassertion \"rc \u003d\u003d 0\" failed: file \"/tmp/aa/trusted-firmware-m/_AA/lib/ext/mcuboot-src/boot/bootutil/src/swap_misc.c\", line 105,\n```",
+      "parentUuid": "d00b6c4d_aefcfb4b",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
