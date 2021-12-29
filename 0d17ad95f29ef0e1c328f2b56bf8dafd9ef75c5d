@@ -52,6 +52,24 @@
       "parentUuid": "d00b6c4d_aefcfb4b",
       "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d554f6e7_268bfd11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-29T09:38:18Z",
+      "side": 1,
+      "message": "Bit surprised and worried these changes work on any board in the TF-M given bl2/ext/mcuboot/flash_map_extended.c and bl2/src/flash_map.c have not been updated and will fail when the new \"cnt\" value is returned from a flash program or flash read, it will also pointlessly read 0 bytes from the flash twice. https://pastebin.com/67zivHNJ has a debug diff that I used to get things to work on our board.",
+      "parentUuid": "c6ebe7f6_c735eb4f",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
