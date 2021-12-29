@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "40166a05_6b4a7411",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-29T06:24:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c44486e_4ca85ccf",
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ef362410_14fc02f0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -77,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "278a4856_cf734270",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-29T06:24:27Z",
+      "side": 1,
+      "message": "\"area-\u003efa_off\" does not equal to \"off\". \"area-\u003efa_off\" is the base of the area while \"off\" indicates the offset of the target read address to \"area-\u003efa_off\".",
+      "parentUuid": "3779be0e_8bbb5348",
+      "range": {
+        "startLine": 124,
+        "startChar": 45,
+        "endLine": 124,
+        "endChar": 57
+      },
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "198a10ea_1924c74d",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 3
@@ -88,6 +130,30 @@
       "writtenOn": "2021-12-29T03:38:17Z",
       "side": 1,
       "message": "if data_width \u003e 4, can temp_buffer be overflowed?",
+      "range": {
+        "startLine": 125,
+        "startChar": 45,
+        "endLine": 125,
+        "endChar": 56
+      },
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9214d83_3b27309d",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-29T06:24:27Z",
+      "side": 1,
+      "message": "The maximum size of data_width is 4 bytes according to the CMSIS flash definition. See https://www.keil.com/pack/doc/CMSIS/Driver/html/group__flash__interface__gr.html#a04c173610dd0a545ecae308e342aafb0.\nI will add some comments.",
+      "parentUuid": "198a10ea_1924c74d",
       "range": {
         "startLine": 125,
         "startChar": 45,
@@ -121,6 +187,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb5a534_a516b02d",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-29T06:24:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c01a73fe_3dd49828",
+      "range": {
+        "startLine": 132,
+        "startChar": 22,
+        "endLine": 133,
+        "endChar": 50
+      },
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ba087c5_c8a196c7",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-12-29T03:38:17Z",
       "side": 1,
       "message": "Have you double check this change with platform team?",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ace16a_e6512ab0",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-29T06:24:27Z",
+      "side": 1,
+      "message": "Yes. I have discussed it with @Mark Horvath and we agreed that data_width should be 1 byte on AN521.",
+      "parentUuid": "3ba087c5_c8a196c7",
       "range": {
         "startLine": 74,
         "startChar": 4,
