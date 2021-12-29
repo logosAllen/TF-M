@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ae8cc1_ec241000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-29T08:01:41Z",
+      "side": 1,
+      "message": "Applied suggested change to our target board and it kills it entirely, no debug output at start up what so ever, firmware never boots. I don\u0027t have an endless amount of time to spend on a while goose chase searching for the source of this issue, everything worked perfectly prior to this change. Trace:\n```\n#0  0x0000ba8c in _exit ()\n#1  0x0000b3a2 in abort ()\n#2  0x0000a91c in __assert_func ()\n#3  0x0000284a in swap_status_init (state\u003d0x200024b0 \u003cboot_data\u003e, fap\u003d0xbaf4 \u003cflash_map+64\u003e, bs\u003d0x2000637c)\n    at /tmp/aa/trusted-firmware-m/_AA/lib/ext/mcuboot-src/boot/bootutil/src/swap_misc.c:105\n#4  0x000031c0 in boot_swap_sectors (idx\u003d63, sz\u003d32768, state\u003d0x200024b0 \u003cboot_data\u003e, bs\u003d0x2000637c)\n    at /tmp/aa/trusted-firmware-m/_AA/lib/ext/mcuboot-src/boot/bootutil/src/swap_scratch.c:552\n#5  0x000035ee in swap_run (state\u003d0x200024b0 \u003cboot_data\u003e, bs\u003d0x2000637c, copy_size\u003d287869)\n    at /tmp/aa/trusted-firmware-m/_AA/lib/ext/mcuboot-src/boot/bootutil/src/swap_scratch.c:723\n#6  0x00001ae8 in boot_swap_image (state\u003d0x200024b0 \u003cboot_data\u003e, bs\u003d0x2000637c)\n    at /tmp/aa/trusted-firmware-m/_AA/lib/ext/mcuboot-src/boot/bootutil/src/loader.c:1287\n#7  0x00001d76 in boot_perform_update (state\u003d0x200024b0 \u003cboot_data\u003e, bs\u003d0x2000637c)\n    at /tmp/aa/trusted-firmware-m/_AA/lib/ext/mcuboot-src/boot/bootutil/src/loader.c:1493\n#8  0x000023cc in context_boot_go (state\u003d0x200024b0 \u003cboot_data\u003e, rsp\u003d0x200063d4)\n    at /tmp/aa/trusted-firmware-m/_AA/lib/ext/mcuboot-src/boot/bootutil/src/loader.c:1990\n#9  0x0000259e in boot_go (rsp\u003d0x200063d4) at /tmp/aa/trusted-firmware-m/_AA/lib/ext/mcuboot-src/boot/bootutil/src/loader.c:3142\n#10 0x00000bb0 in main () at /tmp/aa/trusted-firmware-m/bl2/ext/mcuboot/bl2_main.c:131\n```",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
