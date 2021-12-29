@@ -22,6 +22,23 @@
       },
       "revId": "ae646ecdaf2e1df5922672b999b0153e1723e5c8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b12bc6a_d22dd22d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-29T03:07:35Z",
+      "side": 1,
+      "message": "Imho, cross call is very confusing to me.\nThe naming of a scheme shall describe the fundamental and high-level behavior. \"thread call\" is more clearly, from my very own point of view, to describe that the call routine is executed in thread mode, which is different from others via SVC call.\n\"cross call\", on the other hand, doesn\u0027t describe the routine well, to the users. Users usually don\u0027t care about those details of crossing caller and callee stack and sealing.\n\nI don\u0027t want to block this patch if the renaming is very significant to SPM change. But from my perspective, I\u0027d prefer \"thread call\". Besides, it has been already widely broadcasted in TF-M community and understood/recognized.",
+      "revId": "ae646ecdaf2e1df5922672b999b0153e1723e5c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
