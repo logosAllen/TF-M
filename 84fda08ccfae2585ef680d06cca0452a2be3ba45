@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c44486e_4ca85ccf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-29T03:38:17Z",
+      "side": 1,
+      "message": "Please specify more details of what are aligned.",
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ef362410_14fc02f0",
@@ -31,6 +48,98 @@
       "writtenOn": "2021-12-28T09:17:07Z",
       "side": 1,
       "message": "Hi partners,\nCan you help update the flash driver on your platform just like https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13295/3/platform/ext/target/arm/mps3/corstone_polaris/cmsis_drivers/Driver_Flash.c?\n\nThanks!",
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3779be0e_8bbb5348",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-29T03:38:17Z",
+      "side": 1,
+      "message": "does \"area-\u003efa_off\" equal to \"off\"?",
+      "range": {
+        "startLine": 124,
+        "startChar": 45,
+        "endLine": 124,
+        "endChar": 57
+      },
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198a10ea_1924c74d",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-29T03:38:17Z",
+      "side": 1,
+      "message": "if data_width \u003e 4, can temp_buffer be overflowed?",
+      "range": {
+        "startLine": 125,
+        "startChar": 45,
+        "endLine": 125,
+        "endChar": 56
+      },
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01a73fe_3dd49828",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-29T03:38:17Z",
+      "side": 1,
+      "message": "Suggest to remove unnecessary (). Fewer () can be more readable.\n\n    read_length \u003d off - aligned_off + len \u003e\u003d data_width ?\n                  data_width - (off - aligned_off) : len;",
+      "range": {
+        "startLine": 132,
+        "startChar": 22,
+        "endLine": 133,
+        "endChar": 50
+      },
+      "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba087c5_c8a196c7",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-12-29T03:38:17Z",
+      "side": 1,
+      "message": "Have you double check this change with platform team?",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 5
+      },
       "revId": "84fda08ccfae2585ef680d06cca0452a2be3ba45",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
