@@ -123,6 +123,160 @@
       "parentUuid": "44ce614d_4d02bd77",
       "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6477c9d_895aa10d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:20:08Z",
+      "side": 1,
+      "message": "Right I\u0027d forgotten how to use gerrit, all fixed now.",
+      "parentUuid": "44ce614d_4d02bd77",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beca5c1b_001a322f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:20:08Z",
+      "side": 1,
+      "message": "Have you grep\u0027d through every use of ReadData and ProgramData to ensure that they all now change if the value is less than 0 rather than if the value is set?",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cdb7c64_1ff7a124",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:20:08Z",
+      "side": 1,
+      "message": "programdata returns cnt, so this will falsely fail",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f400e57_b2947bf8",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:20:08Z",
+      "side": 1,
+      "message": "as above",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8656c135_d0502439",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:20:08Z",
+      "side": 1,
+      "message": "as above",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2677a02_ea77ab8f",
+        "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:20:08Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this return cnt?",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93be42c3_57ba23e6",
+        "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:20:08Z",
+      "side": 1,
+      "message": "as above",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b71c0b2_b8aa4eb6",
+        "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:20:08Z",
+      "side": 1,
+      "message": "as above",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db93aa33_24eefc3b",
+        "filename": "platform/ext/target/cypress/psoc64/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:20:08Z",
+      "side": 1,
+      "message": "Why is there a mismatch between some returning ARM_DRIVER_OK and the number of units read?",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
