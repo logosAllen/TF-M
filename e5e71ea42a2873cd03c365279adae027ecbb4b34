@@ -230,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b51fa348_f9f9a8e4",
+        "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-30T09:26:12Z",
+      "side": 1,
+      "message": "See the definition of the CMSIS defined Flash API. \nhttps://www.keil.com/pack/doc/CMSIS/Driver/html/group__flash__interface__gr.html#ga947f24ea4042093fdb5605a68ae74f9d\nReturns\nnumber of data items programmed or Status Error Codes",
+      "parentUuid": "c2677a02_ea77ab8f",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93be42c3_57ba23e6",
         "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
         "patchSetId": 6
