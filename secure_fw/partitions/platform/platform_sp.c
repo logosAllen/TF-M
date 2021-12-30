@@ -8,11 +8,14 @@
 #include "platform_sp.h"
 
 #include "tfm_platform_system.h"
-#include "tfm_plat_nv_counters.h"
 #include "load/partition_defs.h"
 #include "psa_manifest/pid.h"
 
+#if !defined(TFM_PLATFORM_MODULE_NV_COUNTER_DISABELD)
+#include "tfm_plat_nv_counters.h"
+
 #define NV_COUNTER_ID_SIZE  sizeof(enum tfm_nv_counter_t)
+#endif /* !defined(TFM_PLATFORM_MODULE_NV_COUNTER_DISABELD) */
 
 #ifdef TFM_PSA_API
 #include "psa/client.h"
@@ -104,6 +107,9 @@ enum tfm_platform_err_t
 platform_sp_nv_counter_read(psa_invec  *in_vec,  uint32_t num_invec,
                             psa_outvec *out_vec, uint32_t num_outvec)
 {
+#ifdef TFM_PLATFORM_NV_COUNTER_MODULE_DISABLED
+    return PSA_ERROR_NOT_SUPPORTED;
+#else
     enum tfm_plat_err_t err;
     enum tfm_nv_counter_t counter_id;
     uint32_t counter_size;
@@ -135,12 +141,16 @@ platform_sp_nv_counter_read(psa_invec  *in_vec,  uint32_t num_invec,
     }
 
     return TFM_PLATFORM_ERR_SUCCESS;
+#endif /* TFM_PLATFORM_NV_COUNTER_MODULE_DISABLED */
 }
 
 enum tfm_platform_err_t
 platform_sp_nv_counter_increment(psa_invec  *in_vec,  uint32_t num_invec,
                                  psa_outvec *out_vec, uint32_t num_outvec)
 {
+#ifdef TFM_PLATFORM_NV_COUNTER_MODULE_DISABLED
+    return PSA_ERROR_NOT_SUPPORTED;
+#else
     enum tfm_plat_err_t err;
     enum tfm_nv_counter_t counter_id;
     int32_t client_id, status;
@@ -170,6 +180,7 @@ platform_sp_nv_counter_increment(psa_invec  *in_vec,  uint32_t num_invec,
     }
 
     return TFM_PLATFORM_ERR_SUCCESS;
+#endif /* TFM_PLATFORM_NV_COUNTER_MODULE_DISABLED */
 }
 
 #else /* TFM_PSA_API */
@@ -181,6 +192,7 @@ static psa_status_t platform_sp_system_reset_psa_api(const psa_msg_t *msg)
     return platform_sp_system_reset();
 }
 
+#if !defined(TFM_PLATFORM_MODULE_NV_COUNTER_DISABELD)
 static psa_status_t platform_sp_nv_read_psa_api(const psa_msg_t *msg)
 {
     enum tfm_plat_err_t err = TFM_PLAT_ERR_SYSTEM_ERR;
@@ -274,6 +286,7 @@ static psa_status_t platform_sp_nv_increment_psa_api(const psa_msg_t *msg)
 
     return TFM_PLATFORM_ERR_SUCCESS;
 }
+#endif /* !defined(TFM_PLATFORM_MODULE_NV_COUNTER_DISABELD)*/
 
 static psa_status_t platform_sp_ioctl_psa_api(const psa_msg_t *msg)
 {
@@ -343,10 +356,12 @@ static psa_status_t platform_sp_ioctl_psa_api(const psa_msg_t *msg)
 psa_status_t tfm_platform_service_sfn(const psa_msg_t *msg)
 {
     switch (msg->type) {
+#ifndef TFM_PLATFORM_MODULE_NV_COUNTER_DISABELD
     case TFM_PLATFORM_API_ID_NV_READ:
         return platform_sp_nv_read_psa_api(msg);
     case TFM_PLATFORM_API_ID_NV_INCREMENT:
         return platform_sp_nv_increment_psa_api(msg);
+#endif /* TFM_PLATFORM_MODULE_NV_COUNTER_DISABELD */
     case TFM_PLATFORM_API_ID_SYSTEM_RESET:
         return platform_sp_system_reset_psa_api(msg);
     case TFM_PLATFORM_API_ID_IOCTL:
@@ -361,6 +376,8 @@ psa_status_t tfm_platform_service_sfn(const psa_msg_t *msg)
 
 psa_status_t platform_sp_init(void)
 {
+#if !defined(TFM_PLATFORM_MODULE_NV_COUNTER_DISABELD)
+
     /* Initialise the non-volatile counters */
     enum tfm_plat_err_t err;
 
@@ -368,6 +385,7 @@ psa_status_t platform_sp_init(void)
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return PSA_ERROR_HARDWARE_FAILURE;
     }
+#endif /* TFM_PLATFORM_MODULE_NV_COUNTER_DISABELD */
 
     return PSA_SUCCESS;
 }
