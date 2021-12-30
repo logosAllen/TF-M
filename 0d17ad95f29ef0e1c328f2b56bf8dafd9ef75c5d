@@ -70,6 +70,24 @@
       "parentUuid": "c6ebe7f6_c735eb4f",
       "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d810316_16f3dade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-30T02:08:49Z",
+      "side": 1,
+      "message": "You can check http://ci.trustedfirmware.org/job/tf-m-static/3285/ to check which platform is verified by CI!\nThe file bl2/src/flash_map.c has been updated in this patch.\nIn bl2/ext/mcuboot/flash_map_extended.c, only the `flash_area_read_is_empty` interface calls the flash read interface. But `flash_area_read_is_empty` has been droped in v1.8.0(mcuboot version TF-M uses). So even though I forgot to remove this API, it should do not matter.",
+      "parentUuid": "d554f6e7_268bfd11",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
