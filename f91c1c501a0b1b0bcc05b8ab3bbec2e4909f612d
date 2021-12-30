@@ -16,6 +16,29 @@
       "message": "Please check my comments.",
       "revId": "f91c1c501a0b1b0bcc05b8ab3bbec2e4909f612d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17edc981_4833c9c9",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-30T07:23:48Z",
+      "side": 1,
+      "message": "Disable NS change is a safe setting, which is good. But as we did not know the details, please remove the comments from 285 to 289, just say:\n\nLet SPE decide the S/NS shared setting (LSPEN and CLRONRET) to avoid the possible side-path brought by flexibility.",
+      "range": {
+        "startLine": 295,
+        "startChar": 20,
+        "endLine": 295,
+        "endChar": 40
+      },
+      "revId": "f91c1c501a0b1b0bcc05b8ab3bbec2e4909f612d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
