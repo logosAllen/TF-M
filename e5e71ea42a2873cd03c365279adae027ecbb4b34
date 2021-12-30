@@ -52,6 +52,24 @@
       "parentUuid": "eb60b2d8_c39d1f31",
       "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ce614d_4d02bd77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T09:06:57Z",
+      "side": 1,
+      "message": "I had my changes and tried pushing to master and got\n```\nBranch \u0027master\u0027 set up to track remote branch \u0027master\u0027 from \u0027origin\u0027.\nEverything up-to-date\n```\nMy change was on top of this change, I\u0027m pretty sure this is how I\u0027ve submitted patches to gerrit before (this is the only time I\u0027ve used gerrit), however nothing appeared in my outgoing list. So then I tried follow up, which seemed to be accepted but nothing happened there, so I tried updating the base change since I was working on patch set 5 not 6 and going to patch set 6 has now caused a merge failure on my side because the files I\u0027ve edited were edited in patch set 6.",
+      "parentUuid": "eb60b2d8_c39d1f31",
+      "revId": "e5e71ea42a2873cd03c365279adae027ecbb4b34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
