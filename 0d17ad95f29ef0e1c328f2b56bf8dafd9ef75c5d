@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e93016a7_d30455a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-30T08:08:29Z",
+      "side": 1,
+      "message": "The default image upgrade strategy is overwrite. And in this strategy, BL2 does not write the trailer, so the flash_area_write API is not called. That\u0027s the reason.",
+      "parentUuid": "47a8c5ce_fb3383ba",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03f7c56d_139b07c7",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 4
@@ -177,6 +195,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5d9db2_cc73d6db",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-30T08:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0320220b_d4eaffa3",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c11cff7_81d20a11",
@@ -194,6 +230,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8127bf41_71fb074c",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-30T08:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c11cff7_81d20a11",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63623283_3c8efdf0",
@@ -207,6 +261,24 @@
       "writtenOn": "2021-12-30T07:31:17Z",
       "side": 1,
       "message": "as above",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc6db78_d9003ab5",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-30T08:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63623283_3c8efdf0",
       "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
