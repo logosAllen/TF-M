@@ -106,6 +106,109 @@
       "parentUuid": "3d810316_16f3dade",
       "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a8c5ce_fb3383ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T07:31:17Z",
+      "side": 1,
+      "message": "The issues are all related to this patch, given the file you said to use to update other drivers I can\u0027t see how this hasn\u0027t failed on that platform. https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13295/3/platform/ext/target/arm/mps3/corstone_polaris/cmsis_drivers/Driver_Flash.c#250 returns a non-zero result, therefore where I\u0027ve marked above in here WILL fail because it no longer returns 0 which was the exact issue I was seeing.",
+      "parentUuid": "ed35032a_f9aea545",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f7c56d_139b07c7",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T07:31:17Z",
+      "side": 1,
+      "message": "Pointless read if add_padding_size is 0",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d433246_46e9e4a5",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T07:31:17Z",
+      "side": 1,
+      "message": "Pointless read if len_padding_size is 0",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0320220b_d4eaffa3",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T07:31:17Z",
+      "side": 1,
+      "message": "As below",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c11cff7_81d20a11",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T07:31:17Z",
+      "side": 1,
+      "message": "fails because it now returns cnt which is \u003e 0",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63623283_3c8efdf0",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2021-12-30T07:31:17Z",
+      "side": 1,
+      "message": "as above",
+      "revId": "0d17ad95f29ef0e1c328f2b56bf8dafd9ef75c5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
