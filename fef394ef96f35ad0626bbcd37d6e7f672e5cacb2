@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abb4c30_ce36e720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-31T07:41:21Z",
+      "side": 1,
+      "message": "Missing change for\ntfm_psa_ns_api.c\ntfm_psa_api_veneers.c\ntfm_multi_core_psa_ns_api.c?",
+      "revId": "fef394ef96f35ad0626bbcd37d6e7f672e5cacb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2134dd8_2774dab8",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-31T07:41:21Z",
+      "side": 1,
+      "message": "CONFIG_TFM_HAS_CONNECTION_BASED_SRV/SERVICE sounds better to me.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 38
+      },
+      "revId": "fef394ef96f35ad0626bbcd37d6e7f672e5cacb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5e7eee_6a5df667",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-31T07:41:21Z",
+      "side": 1,
+      "message": "Missing moving those two API together with set_rhandle?",
+      "range": {
+        "startLine": 335,
+        "startChar": 13,
+        "endLine": 335,
+        "endChar": 39
+      },
+      "revId": "fef394ef96f35ad0626bbcd37d6e7f672e5cacb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad052ca9_a0bf7f0c",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-31T07:41:21Z",
+      "side": 1,
+      "message": "Good check. I\u0027m just wondering if and how this can be put into manifest_validation to save a for-loop.",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 226,
+        "endChar": 41
+      },
+      "revId": "fef394ef96f35ad0626bbcd37d6e7f672e5cacb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ceb153_5362d53a",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-12-31T07:41:21Z",
+      "side": 1,
+      "message": "Let\u0027s create a partition_statistics dictionary for these numbers.\nI mean the ipc_partition_num, sfn_partition_num, connection_base_srv_num.\nI\u0027d suggest to create a dedicated patch for this change.",
+      "range": {
+        "startLine": 259,
+        "startChar": 13,
+        "endLine": 259,
+        "endChar": 33
+      },
+      "revId": "fef394ef96f35ad0626bbcd37d6e7f672e5cacb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
