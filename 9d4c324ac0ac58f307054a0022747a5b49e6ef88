@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7990f44_c99dc012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-01T03:24:42Z",
+      "side": 1,
+      "message": "This file is going to be used in these two places:\n\n- Returnn current and next control words to PendSV scheduler (Applied).\n- Return stack and stack-limit to the \u0027cross call\u0027 for switching the both (On the way).",
+      "revId": "9d4c324ac0ac58f307054a0022747a5b49e6ef88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
