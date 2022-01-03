@@ -16,6 +16,23 @@
       "message": "Adding for comment on nordic changes",
       "revId": "01ff8eb055eb1afd188c38b2258e501f6a617ac5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edf51bf_7245c923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-01-03T09:53:43Z",
+      "side": 1,
+      "message": "Thank you for the nrf91 fix. I\u0027ve run the nrf91 tests and everything looks good.\nCould make it a separate commit? Makes it easier to cherry-pick the changes if needed.\n",
+      "revId": "01ff8eb055eb1afd188c38b2258e501f6a617ac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
