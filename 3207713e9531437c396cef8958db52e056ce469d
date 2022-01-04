@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e9dabf_3aff0b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-04T03:44:56Z",
+      "side": 1,
+      "message": "- Because it will be used in multiple places, it will be convenient that each source includes a header file and then use the type and macro.\n\n- It is arm-specific which is out of general call convention. Hence a specific file is needed.",
+      "parentUuid": "ca92e8a5_65d60992",
+      "revId": "3207713e9531437c396cef8958db52e056ce469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3ed36a3_f41fdcf5",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-04T03:04:05Z",
       "side": 1,
       "message": "So why not aapcs_tfm ? :)",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "3207713e9531437c396cef8958db52e056ce469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0563c8a7_633d7673",
+        "filename": "secure_fw/spm/include/aapcs_local.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-04T03:44:56Z",
+      "side": 1,
+      "message": "tfm is not a beautiful combination, even fm, tf look nicer than tfm. And tfm is abused everywhere in source now.",
+      "parentUuid": "b3ed36a3_f41fdcf5",
       "range": {
         "startLine": 16,
         "startChar": 20,
@@ -112,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72b1d570_821057e5",
+        "filename": "secure_fw/spm/include/aapcs_local.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-04T03:44:56Z",
+      "side": 1,
+      "message": "This word is picked from AAPCS spec, let\u0027s just use a similiar description.",
+      "parentUuid": "1c8d4c6a_01b62035",
+      "range": {
+        "startLine": 25,
+        "startChar": 54,
+        "endLine": 25,
+        "endChar": 66
+      },
+      "revId": "3207713e9531437c396cef8958db52e056ce469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "295dc6d4_e35360c9",
         "filename": "secure_fw/spm/include/aapcs_local.h",
         "patchSetId": 3
@@ -123,6 +189,30 @@
       "writtenOn": "2022-01-04T03:04:05Z",
       "side": 1,
       "message": "u64_in_u32_regs_t",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "3207713e9531437c396cef8958db52e056ce469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fede72d2_00fbc0e1",
+        "filename": "secure_fw/spm/include/aapcs_local.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-04T03:44:56Z",
+      "side": 1,
+      "message": "hmmm, well, as this is private file.",
+      "parentUuid": "295dc6d4_e35360c9",
       "range": {
         "startLine": 37,
         "startChar": 6,
@@ -158,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4595b8ae_3203a132",
+        "filename": "secure_fw/spm/include/aapcs_local.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-04T03:44:56Z",
+      "side": 1,
+      "message": "If it is 32 bits aligned then it is all fine here.\n\nAnd this will involve a toolchain specific keyword, let me check if we have defined it already in compiler_ext_defs.h",
+      "parentUuid": "84f72b71_dbd2f7a6",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "3207713e9531437c396cef8958db52e056ce469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3948d47_68788d9c",
         "filename": "secure_fw/spm/include/aapcs_local.h",
         "patchSetId": 3
@@ -181,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df1e090b_945a03ee",
+        "filename": "secure_fw/spm/include/aapcs_local.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-04T03:44:56Z",
+      "side": 1,
+      "message": "hmmm, well, as this is private file.",
+      "parentUuid": "c3948d47_68788d9c",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "3207713e9531437c396cef8958db52e056ce469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36e58a52_c9684384",
         "filename": "secure_fw/spm/include/aapcs_local.h",
         "patchSetId": 3
@@ -192,6 +330,30 @@
       "writtenOn": "2022-01-04T03:04:05Z",
       "side": 1,
       "message": "u64_val ?",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "3207713e9531437c396cef8958db52e056ce469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beef8bfd_f8dc7f7f",
+        "filename": "secure_fw/spm/include/aapcs_local.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-04T03:44:56Z",
+      "side": 1,
+      "message": "hmmmm, u64 may clash with some customzied types... u64_val is okay.",
+      "parentUuid": "36e58a52_c9684384",
       "range": {
         "startLine": 43,
         "startChar": 20,
