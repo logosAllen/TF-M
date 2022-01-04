@@ -51,6 +51,23 @@ static ARM_FLASH_INFO FlashInfo = {
     .erased_value = 0xFF
 };
 
+/**
+ * Data width values for ARM_FLASH_CAPABILITIES::data_width
+ * \ref ARM_FLASH_CAPABILITIES
+ */
+enum {
+    DATA_WIDTH_8BIT = 0u,
+    DATA_WIDTH_16BIT,
+    DATA_WIDTH_32BIT,
+    DATA_WIDTH_ENUM_SIZE
+};
+
+static const uint32_t data_width_byte[DATA_WIDTH_ENUM_SIZE] = {
+    sizeof(uint8_t),
+    sizeof(uint16_t),
+    sizeof(uint32_t),
+};
+
 static bool is_range_valid(uint32_t addr, uint32_t cnt)
 {
     uint32_t start_offset = (addr - FLASH_BASE_ADDRESS);
@@ -104,17 +121,25 @@ static int32_t ARM_Flash_PowerControl(ARM_POWER_STATE state)
 
 static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
 {
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
+
     if (!is_range_valid(addr, cnt)) {
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
     memcpy(data, (const void *)addr, cnt);
-    return ARM_DRIVER_OK;
+
+    /* Conversion between bytes and data items */
+    return (cnt / data_width_byte[DriverCapabilities.data_width]);
 }
 
 static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
                                      uint32_t cnt)
 {
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
+
     /* Only aligned writes of full 32-bit words are allowed. */
     if ((addr % sizeof(uint32_t)) || (cnt % sizeof(uint32_t))) {
         return ARM_DRIVER_ERROR_PARAMETER;
@@ -127,7 +152,8 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
     uint32_t word_cnt = cnt / sizeof(uint32_t);
     nrfx_nvmc_words_write(addr, data, word_cnt);
 
-    return ARM_DRIVER_OK;
+    /* Conversion between bytes and data items */
+    return (cnt / data_width_byte[DriverCapabilities.data_width]);
 }
 
 static int32_t ARM_Flash_EraseSector(uint32_t addr)
@@ -151,6 +177,7 @@ static ARM_FLASH_STATUS ARM_Flash_GetStatus(void)
     ARM_FLASH_STATUS status = {
         .busy = !nrfx_nvmc_write_done_check()
     };
+
     return status;
 }
 
