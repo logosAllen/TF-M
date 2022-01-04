@@ -54,6 +54,23 @@ static ARM_FLASH_INFO FlashInfo = {
     .erased_value = 0xFF
 };
 
+/**
+ * Data width values for ARM_FLASH_CAPABILITIES::data_width
+ * \ref ARM_FLASH_CAPABILITIES
+ */
+enum {
+    DATA_WIDTH_8BIT = 0u,
+    DATA_WIDTH_16BIT,
+    DATA_WIDTH_32BIT,
+    DATA_WIDTH_ENUM_SIZE
+};
+
+static const uint32_t data_width_byte[DATA_WIDTH_ENUM_SIZE] = {
+    sizeof(uint8_t),
+    sizeof(uint16_t),
+    sizeof(uint32_t),
+};
+
 static const nrfx_qspi_config_t pQSPIConf = NRFX_QSPI_DEFAULT_CONFIG(RTE_QSPI0_SCL_PIN,
                                                                      RTE_QSPI0_CSN_PIN,
                                                                      RTE_QSPI0_IO0_PIN,
@@ -138,6 +155,9 @@ static int32_t ARM_QSPI_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
     uint32_t data_index = 0;
     uint8_t *buffer = (uint8_t *)data;
 
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
+
     if ((addr % QSPI_READ_SIZE_ALIGNMENT) != 0)
     {
         /* Read beginning part prior to requested data which is before the word boundary */
@@ -184,13 +204,17 @@ static int32_t ARM_QSPI_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
         cnt -= save_size;
     }
 
-    return ARM_DRIVER_OK;
+    /* Conversion between bytes and data items */
+    return (cnt / data_width_byte[DriverCapabilities.data_width]);
 }
 
 static int32_t ARM_QSPI_Flash_ProgramData(uint32_t addr, const void *data,
                                      uint32_t cnt)
 {
     uint32_t err;
+
+    /* Conversion between data items and bytes */
+    cnt *= data_width_byte[DriverCapabilities.data_width];
 
     /* Only aligned writes of full 32-bit words are allowed. */
     if ((addr % sizeof(uint32_t)) || (cnt % sizeof(uint32_t))) {
@@ -218,7 +242,8 @@ static int32_t ARM_QSPI_Flash_ProgramData(uint32_t addr, const void *data,
         return ARM_DRIVER_ERROR;
     }
 
-    return ARM_DRIVER_OK;
+    /* Conversion between bytes and data items */
+    return (cnt / data_width_byte[DriverCapabilities.data_width]);
 }
 
 static int32_t ARM_QSPI_Flash_EraseSector(uint32_t addr)
