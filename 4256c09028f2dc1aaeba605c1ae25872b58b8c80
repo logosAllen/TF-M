@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6344377b_88c02795",
+        "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Add $\u003cNOT:$\u003cBOOL:${TEST_NS_FPU}\u003e\u003e before line 117 to resolve potential conflict.",
+      "parentUuid": "179eb3dc_8d04272f",
+      "range": {
+        "startLine": 131,
+        "startChar": 61,
+        "endLine": 131,
+        "endChar": 72
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db5f8728_444fa185",
         "filename": "platform/ext/target/arm/musca_s1/Device/Source/gcc/startup_cmsdk_musca_ns.S",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-31T08:54:50Z",
       "side": 1,
       "message": "Is this a workround for the issue where the weak handlers could not be overriden?",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 6
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17edddb6_263eee2f",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/gcc/startup_cmsdk_musca_ns.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "No, I need to check FP registers by C function. It is convenient to do this in C code rather than .s code. For C code, only one code base needs, for assemble, there are 3 code base need for different compiler.",
+      "parentUuid": "db5f8728_444fa185",
       "range": {
         "startLine": 264,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d80e623_2f390681",
+        "filename": "platform/ext/target/arm/musca_s1/mmio_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "fb499015_7bb8f304",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fda8a799_2ce06877",
         "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-31T08:54:50Z",
       "side": 1,
       "message": "This is not necessary.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698b5e42_02f0a7bb",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "fda8a799_2ce06877",
       "range": {
         "startLine": 18,
         "startChar": 2,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "975fc876_d96265de",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "60a5ed26_968d37fe",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d029f23a_192a3eec",
         "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
         "patchSetId": 1
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69018dc6_fd41ffe0",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "d029f23a_192a3eec",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0754e4d8_f7934562",
         "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
         "patchSetId": 1
@@ -152,6 +296,24 @@
       "writtenOn": "2021-12-31T08:54:50Z",
       "side": 1,
       "message": "Please add some comments on what the code is doing. I believe this is reading the FP regs?",
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96eaf651_75cc5fc5",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "0754e4d8_f7934562",
       "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -204,6 +366,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57421c24_2b18fe8c",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "68f6b306_6c94fa4d",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90bb455e_65af9243",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "It is a help counter to show entrance of ISR.",
+      "parentUuid": "a3237c5d_c7bc4f39",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "742e64eb_a71893d7",
         "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
         "patchSetId": 1
@@ -215,6 +425,30 @@
       "writtenOn": "2021-12-31T08:54:50Z",
       "side": 1,
       "message": "Can I suggest to define this value with a descriptive name?",
+      "range": {
+        "startLine": 59,
+        "startChar": 56,
+        "endLine": 59,
+        "endChar": 66
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6dfa834_b7654555",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Add macro RELOAD_VALUE_FP_REGS_INVALIDATED",
+      "parentUuid": "742e64eb_a71893d7",
       "range": {
         "startLine": 59,
         "startChar": 56,
@@ -250,6 +484,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d131613_9c3439cf",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Add macro RELOAD_VALUE_FP_REGS_NOT_INVALIDATED",
+      "parentUuid": "2d1a6aa2_b7f3e667",
+      "range": {
+        "startLine": 61,
+        "startChar": 56,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66213736_b2b31f91",
         "filename": "platform/ext/target/arm/musca_s1/plat_test.c",
         "patchSetId": 1
@@ -261,6 +519,30 @@
       "writtenOn": "2021-12-31T08:54:50Z",
       "side": 1,
       "message": "Please organise secure_timer together.",
+      "range": {
+        "startLine": 51,
+        "startChar": 19,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a88b5aa_2318c495",
+        "filename": "platform/ext/target/arm/musca_s1/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Re-org all secure timer functions together.",
+      "parentUuid": "66213736_b2b31f91",
       "range": {
         "startLine": 51,
         "startChar": 19,
@@ -296,6 +578,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34963335_93b9e6ef",
+        "filename": "platform/ext/target/arm/musca_s1/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Moved.",
+      "parentUuid": "f6eccf39_7022019b",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfa7d412_89c0760d",
         "filename": "platform/ext/target/arm/musca_s1/target_cfg.c",
         "patchSetId": 1
@@ -307,6 +613,30 @@
       "writtenOn": "2021-12-31T08:54:50Z",
       "side": 1,
       "message": "What does DO_NOT_CONFIGURE mean?",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a044b4_143ffd7e",
+        "filename": "platform/ext/target/arm/musca_s1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "this is special set for musca_s1 board",
+      "parentUuid": "cfa7d412_89c0760d",
       "range": {
         "startLine": 125,
         "startChar": 8,
@@ -342,6 +672,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f530612c_c0e82059",
+        "filename": "platform/ext/target/arm/musca_s1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "c8873a76_ef9c00a6",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 2
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1647b644_4908ecce",
         "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
         "patchSetId": 1
@@ -353,6 +707,30 @@
       "writtenOn": "2021-12-31T08:54:50Z",
       "side": 1,
       "message": "fp_regs?",
+      "range": {
+        "startLine": 67,
+        "startChar": 42,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b411095_3202f5bd",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Changed",
+      "parentUuid": "1647b644_4908ecce",
       "range": {
         "startLine": 67,
         "startChar": 42,
@@ -388,6 +766,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b44e0b5e_12889c33",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "It is a help counter to show entrance of ISR.",
+      "parentUuid": "36790085_1be175c8",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ceec7213_1f4c699c",
         "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
         "patchSetId": 1
@@ -411,6 +813,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9ece15f_5dfe9e94",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "ceec7213_1f4c699c",
+      "range": {
+        "startLine": 149,
+        "startChar": 14,
+        "endLine": 149,
+        "endChar": 18
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e69106d3_44766230",
         "filename": "platform/include/tfm_plat_test.h",
         "patchSetId": 1
@@ -422,6 +848,30 @@
       "writtenOn": "2021-12-31T08:54:50Z",
       "side": 1,
       "message": "Please orgnise the secure_timer together.",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 48
+      },
+      "revId": "4256c09028f2dc1aaeba605c1ae25872b58b8c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50916e50_c1dc748f",
+        "filename": "platform/include/tfm_plat_test.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-04T07:52:05Z",
+      "side": 1,
+      "message": "Re-org all secure timer function together.",
+      "parentUuid": "e69106d3_44766230",
       "range": {
         "startLine": 75,
         "startChar": 5,
