@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4d11e3_936ea001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-05T10:28:20Z",
+      "side": 1,
+      "message": "The patch looks good to me, although I am not really sure why the CI is complaining. It seems it can\u0027t apply the patches on the fly to mbed TLS, but locally I can apply them without issues.",
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
