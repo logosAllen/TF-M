@@ -16,6 +16,23 @@
       "message": "Regression verified with staging CI by @Xinyu, one failure identified and fixed in PS7.\nPSA ACK verified manually by @Summer, no issues strictly related to this patch.",
       "revId": "8da69d0d0297ba5e03693428c39807dd0215c34f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b176064_b81f8f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-05T09:05:12Z",
+      "side": 1,
+      "message": "Hi Antonio,\nCould you rebase your patch to this patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13351? then you don\u0027t need to modify tfm test code.",
+      "revId": "8da69d0d0297ba5e03693428c39807dd0215c34f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
