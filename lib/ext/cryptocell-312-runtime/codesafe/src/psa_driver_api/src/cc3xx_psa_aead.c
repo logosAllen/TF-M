@@ -197,102 +197,6 @@ static psa_status_t aead_setup(
  *
  *  @{
  */
-psa_status_t
-cc3xx_aead_encrypt(const psa_key_attributes_t *attributes,
-                   const uint8_t *key_buffer, size_t key_buffer_size,
-                   psa_algorithm_t alg, const uint8_t *nonce,
-                   size_t nonce_length, const uint8_t *additional_data,
-                   size_t additional_data_length, const uint8_t *plaintext,
-                   size_t plaintext_length, uint8_t *ciphertext,
-                   size_t ciphertext_size, size_t *ciphertext_length)
-{
-    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
-    psa_algorithm_t ref_alg;
-
-    /* Validate the algorithm first */
-    status = check_alg(alg, &ref_alg);
-    if (status != PSA_SUCCESS) {
-        return status;
-    }
-
-    switch (ref_alg) {
-    case PSA_ALG_CCM:
-        status = cc3xx_encrypt_ccm(
-            attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
-            additional_data, additional_data_length, plaintext,
-            plaintext_length, ciphertext, ciphertext_size, ciphertext_length);
-        break;
-
-    case PSA_ALG_GCM:
-        status = cc3xx_gcm_encrypt(
-            attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
-            additional_data, additional_data_length, plaintext,
-            plaintext_length, ciphertext, ciphertext_size, ciphertext_length);
-        break;
-
-    case PSA_ALG_CHACHA20_POLY1305:
-        status = cc3xx_encrypt_chacha20_poly1305(
-            attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
-            additional_data, additional_data_length, plaintext,
-            plaintext_length, ciphertext, ciphertext_size, ciphertext_length);
-        break;
-
-    default:
-        status = PSA_ERROR_NOT_SUPPORTED;
-        break;
-    }
-
-    return status;
-}
-
-psa_status_t cc3xx_aead_decrypt(
-        const psa_key_attributes_t *attributes,
-        const uint8_t *key_buffer, size_t key_buffer_size,
-        psa_algorithm_t alg,
-        const uint8_t *nonce, size_t nonce_length,
-        const uint8_t *additional_data, size_t additional_data_length,
-        const uint8_t *ciphertext, size_t ciphertext_length,
-        uint8_t *plaintext, size_t plaintext_size, size_t *plaintext_length)
-{
-    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
-    psa_algorithm_t ref_alg;
-
-    /* Validate the algorithm first */
-    status = check_alg(alg, &ref_alg);
-    if (status != PSA_SUCCESS) {
-        return status;
-    }
-
-    switch (ref_alg) {
-    case PSA_ALG_CCM:
-        status = cc3xx_decrypt_ccm(
-            attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
-            additional_data, additional_data_length, ciphertext,
-            ciphertext_length, plaintext, plaintext_size, plaintext_length);
-        break;
-
-    case PSA_ALG_GCM:
-        status = cc3xx_gcm_decrypt(
-            attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
-            additional_data, additional_data_length, ciphertext,
-            ciphertext_length, plaintext, plaintext_size, plaintext_length);
-        break;
-
-    case PSA_ALG_CHACHA20_POLY1305:
-        status = cc3xx_decrypt_chacha20_poly1305(
-            attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length,
-            additional_data, additional_data_length, ciphertext,
-            ciphertext_length, plaintext, plaintext_size, plaintext_length);
-        break;
-
-    default:
-        status = PSA_ERROR_NOT_SUPPORTED;
-        break;
-    }
-
-    return status;
-}
-
 psa_status_t cc3xx_aead_encrypt_setup(
         cc3xx_aead_operation_t *operation,
         const psa_key_attributes_t *attributes,
@@ -537,7 +441,6 @@ psa_status_t cc3xx_aead_finish(
 
     (void)ciphertext;
     (void)ciphertext_size;
-    *ciphertext_length = 0;
 
     switch (operation->key_type) {
     case PSA_KEY_TYPE_AES:
@@ -596,7 +499,6 @@ psa_status_t cc3xx_aead_verify(
 
     (void)plaintext;
     (void)plaintext_size;
-    *plaintext_length = 0;
 
     switch (operation->key_type) {
     case PSA_KEY_TYPE_AES:
@@ -669,4 +571,180 @@ psa_status_t cc3xx_aead_abort(cc3xx_aead_operation_t *operation)
 
     return PSA_SUCCESS;
 }
+
+psa_status_t cc3xx_aead_encrypt(
+        const psa_key_attributes_t *attributes,
+        const uint8_t *key_buffer, size_t key_buffer_size,
+        psa_algorithm_t alg,
+        const uint8_t *nonce, size_t nonce_length,
+        const uint8_t *additional_data, size_t additional_data_length,
+        const uint8_t *plaintext, size_t plaintext_length,
+        uint8_t *ciphertext, size_t ciphertext_size, size_t *ciphertext_length)
+{
+    psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
+    cc3xx_aead_operation_t operation = {0};
+    size_t tag_size = PSA_AEAD_TAG_LENGTH(
+            psa_get_key_type(attributes),
+            psa_get_key_bits(attributes),
+            alg);
+    size_t tag_length = 0;
+
+    uint8_t *tag = ciphertext + plaintext_length;
+
+    if ( (ret = cc3xx_aead_encrypt_setup(
+            &operation,
+            attributes,
+            key_buffer,
+            key_buffer_size,
+            alg) )
+        != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_set_lengths(
+            &operation,
+            additional_data_length,
+            plaintext_length) )
+        != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_set_nonce(
+            &operation,
+            nonce,
+            nonce_length) )
+        != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_update_ad(
+            &operation,
+            additional_data,
+            additional_data_length) )
+        != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_update(
+            &operation,
+            plaintext,
+            plaintext_length,
+            ciphertext,
+            ciphertext_size,
+            ciphertext_length) )
+            != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_finish(
+            &operation,
+            ciphertext,
+            ciphertext_size,
+            ciphertext_length,
+            tag,
+            tag_size,
+            &tag_length) )
+        != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    *ciphertext_length = plaintext_length + tag_length;
+
+    ret = cc3xx_aead_abort(&operation);
+
+    return ret;
+}
+
+psa_status_t cc3xx_aead_decrypt(
+        const psa_key_attributes_t *attributes,
+        const uint8_t *key_buffer, size_t key_buffer_size,
+        psa_algorithm_t alg,
+        const uint8_t *nonce, size_t nonce_length,
+        const uint8_t *additional_data, size_t additional_data_length,
+        const uint8_t *ciphertext, size_t ciphertext_length,
+        uint8_t *plaintext, size_t plaintext_size, size_t *plaintext_length)
+{
+    psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
+    cc3xx_aead_operation_t operation = {0};
+    size_t tag_size = PSA_AEAD_TAG_LENGTH(
+            psa_get_key_type(attributes),
+            psa_get_key_bits(attributes),
+            alg);
+
+    size_t ciphertext_length_without_tag = ciphertext_length - tag_size;
+    const uint8_t *tag = ciphertext + ciphertext_length_without_tag;
+
+    if ( (ret = cc3xx_aead_decrypt_setup(
+            &operation,
+            attributes,
+            key_buffer,
+            key_buffer_size,
+            alg) )
+         != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_set_lengths(
+            &operation,
+            additional_data_length,
+            ciphertext_length_without_tag) )
+         != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_set_nonce(
+            &operation,
+            nonce,
+            nonce_length) )
+         != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_update_ad(
+            &operation,
+            additional_data,
+            additional_data_length) )
+         != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_update(
+            &operation,
+            ciphertext,
+            ciphertext_length_without_tag,
+            plaintext,
+            plaintext_size,
+            plaintext_length) )
+         != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    if ( (ret = cc3xx_aead_verify(
+            &operation,
+            plaintext,
+            plaintext_size,
+            plaintext_length,
+            tag,
+            tag_size) )
+         != PSA_SUCCESS) {
+        cc3xx_aead_abort(&operation);
+        return ret;
+    }
+
+    ret = cc3xx_aead_abort(&operation);
+
+    return ret;
+}
+
 /** @} */ // end of psa_aead

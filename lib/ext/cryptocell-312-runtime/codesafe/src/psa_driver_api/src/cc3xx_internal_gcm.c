@@ -112,92 +112,6 @@ static psa_status_t gcm_calc_h(AesGcmContext_t *context)
     return PSA_SUCCESS;
 }
 
-static psa_status_t gcm_init(AesGcmContext_t *context,
-                             cryptoDirection_t direction, const uint8_t *pIv,
-                             size_t ivSize, const uint8_t *pAad, size_t aadSize,
-                             const uint8_t *pDataIn, size_t dataSize,
-                             const uint8_t *pDataOut, const uint8_t *pTag,
-                             size_t tagSize)
-{
-    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
-
-    /* Check the Encrypt / Decrypt flag validity */
-    if (CRYPTO_DIRECTION_NUM_OF_ENC_MODES <= direction) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* Check the data in size validity */
-    if (CC3XX_AESGCM_DATA_IN_MAX_SIZE_BYTES < dataSize) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    if (0 != dataSize) {
-        /* Check dataIn pointer */
-        if (NULL == pDataIn) {
-            return PSA_ERROR_INVALID_ARGUMENT;
-        }
-
-        /* Check dataOut pointer */
-        if (NULL == pDataOut) {
-            return PSA_ERROR_INVALID_ARGUMENT;
-        }
-    }
-
-    /* Check the IV size validity */
-    if ((CC3XX_AESGCM_IV_MAX_SIZE_BYTES < ivSize) || (0 == ivSize)) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* Check iv pointer */
-    if (NULL == pIv) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* Check the AAD size validity */
-    if (CC3XX_AESGCM_AAD_MAX_SIZE_BYTES < aadSize) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* Check aad pointer */
-    if ((NULL == pAad) && (aadSize != 0)) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* Check the Tag size validity */
-    if ((CC3XX_AESGCM_TAG_SIZE_4_BYTES != tagSize) &&
-        (CC3XX_AESGCM_TAG_SIZE_8_BYTES != tagSize) &&
-        (CC3XX_AESGCM_TAG_SIZE_12_BYTES != tagSize) &&
-        (CC3XX_AESGCM_TAG_SIZE_13_BYTES != tagSize) &&
-        (CC3XX_AESGCM_TAG_SIZE_14_BYTES != tagSize) &&
-        (CC3XX_AESGCM_TAG_SIZE_15_BYTES != tagSize) &&
-        (CC3XX_AESGCM_TAG_SIZE_16_BYTES != tagSize)) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* Check Tag pointer */
-    if (NULL == pTag) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* Set direction of operation: enc./dec. */
-    context->dir = direction;
-    context->dataSize = dataSize;
-    context->ivSize = ivSize;
-    context->aadSize = aadSize;
-    context->tagSize = tagSize;
-
-    /******************************************************/
-    /***                Calculate H                     ***/
-    /******************************************************/
-    status = gcm_calc_h(context);
-    if (status != PSA_SUCCESS) {
-        CC_PAL_LOG_ERR("calculating H failed with error code %d\n", status);
-        return status;
-    }
-
-    return status;
-}
-
 static psa_status_t gcm_process_j0(AesGcmContext_t *context, const uint8_t *pIv)
 {
     drvError_t rc = 0;
@@ -419,166 +333,6 @@ static psa_status_t gcm_finish(AesGcmContext_t *context, uint8_t *pTag)
     return status;
 }
 
-/* TODO: Figure out best strategy for cc310 vs cc312 */
-static psa_status_t gcm_crypt_and_tag(
-    cryptoDirection_t direction, const psa_key_attributes_t *attributes,
-    const uint8_t *key_buffer, size_t key_buffer_size, psa_algorithm_t alg,
-    const uint8_t *nonce, size_t nonce_length, const uint8_t *additional_data,
-    size_t additional_data_length, uint8_t *tag, size_t tag_length,
-    const uint8_t *input, size_t input_length, uint8_t *output,
-    size_t *output_length)
-{
-    psa_status_t status = PSA_ERROR_NOT_SUPPORTED;
-    keySizeId_t temp_keySizeId;
-
-    /* TODO: Do we want this on the stack? */
-    AesGcmContext_t context;
-    cc3xx_gcm_init(&context);
-
-    status = gcm_setkey(&context,
-                        key_buffer, PSA_BYTES_TO_BITS(key_buffer_size),
-                        direction);
-    if (status != PSA_SUCCESS) {
-        goto cleanup;
-    }
-
-    /* Aes-GCM Initialization function */
-    status = gcm_init(&context, direction, nonce, nonce_length, additional_data,
-                      additional_data_length, input, input_length, output, tag,
-                      tag_length);
-
-    if (status != PSA_SUCCESS) {
-        goto cleanup;
-    }
-
-    /* Aes-GCM Process J0 function */
-    status = gcm_process_j0(&context, nonce);
-    if (status != PSA_SUCCESS) {
-        goto cleanup;
-    }
-
-    /* Aes-GCM Process AAD function */
-    status = gcm_process_aad(&context, additional_data);
-    if (status != PSA_SUCCESS) {
-        goto cleanup;
-    }
-
-    /* Aes-GCM Process Cipher function */
-    status = gcm_process_cipher(&context, context.dataSize, input, output);
-    if (status != PSA_SUCCESS) {
-        goto cleanup;
-    }
-
-    /* Aes-GCM Process LenA||LenC function */
-    status = gcm_process_lenA_lenC(&context);
-    if (status != PSA_SUCCESS) {
-        goto cleanup;
-    }
-
-    status = gcm_finish(&context, tag);
-    if (status != PSA_SUCCESS) {
-        goto cleanup;
-    }
-
-    /* TODO: Is there any more "correct" place to put this? */
-    if (CRYPTO_DIRECTION_ENCRYPT == context.dir) {
-        /* Ciphertext length should include tag */
-        *output_length = input_length + tag_length;
-    } else {
-        /* Plaintext length should not include tag */
-        *output_length = input_length;
-    }
-
-cleanup:
-    if ((CRYPTO_DIRECTION_DECRYPT == context.dir) && (status != PSA_SUCCESS)) {
-        CC_PalMemSetZero(output, context.dataSize);
-    }
-
-    /* Clear working context, except for keyBuf and keySizeId*/
-    temp_keySizeId = context.keySizeId;
-    /* Key is the first thing in the context, erase the rest*/
-    CC_PalMemSetZero(context.H,
-                     (sizeof(AesGcmContext_t) - offsetof(AesGcmContext_t, H)));
-    /* copy back the key size */
-    context.keySizeId = temp_keySizeId;
-
-    /* TODO: We simply clear the context here, so is the above work necessary?
-     */
-    cc3xx_gcm_free(&context);
-
-    return status;
-}
-
-/* TODO: Figure out best strategy for cc310 vs cc312 */
-
-/** \defgroup internal_gcm Internal GCM functions
- *
- *  Internal functions used by the driver to perform AEAD using AES-GCM mode
- *
- *  @{
- */
-psa_status_t cc3xx_gcm_encrypt(
-    const psa_key_attributes_t *attributes, const uint8_t *key_buffer,
-    size_t key_buffer_size, psa_algorithm_t alg, const uint8_t *nonce,
-    size_t nonce_length, const uint8_t *additional_data,
-    size_t additional_data_length, const uint8_t *plaintext,
-    size_t plaintext_length, uint8_t *ciphertext, size_t ciphertext_size,
-    size_t *ciphertext_length)
-{
-    psa_status_t status = PSA_ERROR_NOT_SUPPORTED;
-
-    psa_key_type_t key_type = psa_get_key_type(attributes);
-    psa_key_bits_t key_bits = psa_get_key_bits(attributes);
-    psa_algorithm_t key_alg = psa_get_key_algorithm(attributes);
-
-    size_t tag_length = PSA_AEAD_TAG_LENGTH(key_type, key_bits, key_alg);
-
-    /*
-     * The ciphertext will be of the same length as the plaintext input,
-     * and the tag will be placed after that.
-     */
-    uint8_t *tag = ciphertext + plaintext_length;
-
-    status = gcm_crypt_and_tag(
-        CRYPTO_DIRECTION_ENCRYPT, attributes, key_buffer, key_buffer_size, alg,
-        nonce, nonce_length, additional_data, additional_data_length, tag,
-        tag_length, plaintext, plaintext_length, ciphertext, ciphertext_length);
-
-    return status;
-}
-
-psa_status_t cc3xx_gcm_decrypt(
-    const psa_key_attributes_t *attributes, const uint8_t *key_buffer,
-    size_t key_buffer_size, psa_algorithm_t alg, const uint8_t *nonce,
-    size_t nonce_length, const uint8_t *additional_data,
-    size_t additional_data_length, const uint8_t *ciphertext,
-    size_t ciphertext_length, uint8_t *plaintext, size_t plaintext_size,
-    size_t *plaintext_length)
-{
-    psa_status_t status = PSA_ERROR_NOT_SUPPORTED;
-
-    uint8_t local_tag_buffer[PSA_AEAD_TAG_MAX_SIZE];
-
-    psa_key_type_t key_type = psa_get_key_type(attributes);
-    psa_key_bits_t key_bits = psa_get_key_bits(attributes);
-    psa_algorithm_t key_alg = psa_get_key_algorithm(attributes);
-
-    size_t tag_length = PSA_AEAD_TAG_LENGTH(key_type, key_bits, key_alg);
-
-    size_t ciphertext_length_without_tag = ciphertext_length - tag_length;
-    const uint8_t *tag = ciphertext + ciphertext_length_without_tag;
-
-    CC_PalMemCopy(local_tag_buffer, tag, tag_length);
-
-    status = gcm_crypt_and_tag(
-        CRYPTO_DIRECTION_DECRYPT, attributes, key_buffer, key_buffer_size, alg,
-        nonce, nonce_length, additional_data, additional_data_length,
-        local_tag_buffer, tag_length, ciphertext, ciphertext_length_without_tag,
-        plaintext, plaintext_length);
-
-    return status;
-}
-
 void cc3xx_gcm_init(AesGcmContext_t *ctx)
 {
     if (NULL == ctx) {
@@ -701,9 +455,21 @@ psa_status_t cc3xx_gcm_update(
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 
-    if (NULL == ctx || NULL == input || NULL == output) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
+    if (NULL == ctx) {
+        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
         return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    if (0 != size) {
+        if (NULL == input) {
+            CC_PAL_LOG_ERR("input cannot NULL when size is non-zero\n");
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+
+        if (NULL == output) {
+            CC_PAL_LOG_ERR("output cannot NULL when size is non-zero\n");
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
     }
 
     ret = gcm_process_cipher(ctx, size, input, output);
