@@ -69,6 +69,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae77ed89_eb463cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-05T14:41:25Z",
+      "side": 1,
+      "message": "Just to conclude, this needs to be changed in the yaml file which lists the depedencies here, similarly to how it was done in 3.0.0:\n\nhttps://git.trustedfirmware.org/ci/tf-m-job-configs.git/commit/?id\u003ddbcdf65fb992fe1fe51e45cda94d219653df52b4",
+      "parentUuid": "6ac46c74_d414c6ca",
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e451a8ce_e13e72ba",
