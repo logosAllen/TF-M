@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "348b7725_fc655bfd",
+        "filename": "platform/ext/target/arm/musca_b1/secure_enclave/tfm_interrupts.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-05T17:40:40Z",
+      "side": 1,
+      "message": "This patch doesn\u0027t remove any such code for this platform (or indeed any platform), so I believe the answer is \"no\". I have only tested PSoC64, though.",
+      "parentUuid": "db96e5b8_a5479b3e",
+      "revId": "b626c11c5640f5b846f2db352cd50895818a198d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a1d8bf8_feffec88",
         "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
         "patchSetId": 15
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-05T09:23:28Z",
       "side": 1,
       "message": "Perhaps this can be removed?",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "b626c11c5640f5b846f2db352cd50895818a198d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8770da2_82a99174",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-05T17:40:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a1d8bf8_feffec88",
       "range": {
         "startLine": 16,
         "startChar": 2,
@@ -71,6 +113,30 @@
       "writtenOn": "2022-01-05T09:23:28Z",
       "side": 1,
       "message": "Does this device have a MMIO Region?",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "b626c11c5640f5b846f2db352cd50895818a198d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80914b97_a8f60b24",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-05T17:40:40Z",
+      "side": 1,
+      "message": "The partition doesn\u0027t access any peripherals, but does access the NS mailbox in NS memory space. My understanding is that that should be ok for an NS agent partition.\nI\u0027m hoping that somebody can verify that this patch doesn\u0027t break level 3 isolation.",
+      "parentUuid": "6e00e9dc_90dd951d",
       "range": {
         "startLine": 19,
         "startChar": 17,
