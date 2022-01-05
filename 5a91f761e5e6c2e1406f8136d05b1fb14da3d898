@@ -16,6 +16,138 @@
       "message": "The patch looks good to me, although I am not really sure why the CI is complaining. It seems it can\u0027t apply the patches on the fly to mbed TLS, but locally I can apply them without issues.",
       "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16dd3880_e2521fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-05T12:22:29Z",
+      "side": 1,
+      "message": "Few minor style comments to keep checkpatch happy. Still not sure why this fails in the CI in the stage which applies the patches, as locally it works correctly.",
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e451a8ce_e13e72ba",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-05T12:22:29Z",
+      "side": 1,
+      "message": "static inline void psa_extend_key_usage_flags(psa_key_usage_t *usage_flags)\n{\n    if (*usage_flags \u0026 PSA_KEY_USAGE_SIGN_HASH)\n        *usage_flags |\u003d PSA_KEY_USAGE_SIGN_MESSAGE;\n\n    if (*usage_flags \u0026 PSA_KEY_USAGE_VERIFY_HASH)\n        *usage_flags |\u003d PSA_KEY_USAGE_VERIFY_MESSAGE;\n}\n\nshould avoid un-needed spaces to keep checkpatch happy",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 1
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a3227a_edfa4bea",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-05T12:22:29Z",
+      "side": 1,
+      "message": "psa_extend_key_usage_flags(\u0026usage_flags);\n\nshould remove un-needed spaces also here",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 47
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334ce9d9_5b41139b",
+        "filename": "interface/include/psa/crypto_values.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-05T12:22:29Z",
+      "side": 1,
+      "message": "/** Key for a cipher, AEAD or MAC algorithm based on the\n * ARIA block cipher.\n */\n\nshould use the trailing */ on a separate line for checkpatch to be happy",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 24
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c5fecd_d42b2e3f",
+        "filename": "interface/include/psa/crypto_values.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-05T12:22:29Z",
+      "side": 1,
+      "message": "/** Key for a cipher, AEAD or MAC algorithm based on the\n * Camellia block cipher.\n */\n\nBetter to put the trailing */ on a separate line to follow checkpatch rules",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 28
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f36d7cf_82c80f6a",
+        "filename": "interface/include/psa/crypto_values.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-05T12:22:29Z",
+      "side": 1,
+      "message": "(PSA_ALG_IS_SIGN_HASH(alg) || (alg) \u003d\u003d PSA_ALG_PURE_EDDSA)\n\nneed to avoid un-needed space before closing parenthesis",
+      "range": {
+        "startLine": 1631,
+        "startChar": 4,
+        "endLine": 1631,
+        "endChar": 63
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
