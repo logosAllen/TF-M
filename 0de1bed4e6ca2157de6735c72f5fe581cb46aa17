@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52cb310f_413bb2cd",
+        "filename": "platform/ext/target/lairdconnectivity/common/core/cmsis_drivers/Driver_QSPI.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-01-06T12:50:01Z",
+      "side": 1,
+      "message": "(cnt % sizeof(uint32_t)) can be removed here, cnt is always a multiple of 4.",
+      "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09135b9b_71b04fd8",
+        "filename": "platform/ext/target/nordic_nrf/common/core/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-01-06T12:50:01Z",
+      "side": 1,
+      "message": "We could use this for DriverCapabilities.data_width which is currently hardcoded.\n.data_width  \u003d 2, /* 32-bit */\n\nCould also update FlashInfo.page_size/program_unit to sizeof(uint32_t) since we use that consistenly in other places.",
+      "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a6e297_b2e27624",
+        "filename": "platform/ext/target/nordic_nrf/common/core/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-01-06T12:50:01Z",
+      "side": 1,
+      "message": "(cnt % sizeof(uint32))\nThis check is always true since the input value now is number of data_width, not bytes.",
+      "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "432fc0aa_81379fe8",
+        "filename": "platform/ext/target/nordic_nrf/common/core/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-01-06T12:50:01Z",
+      "side": 1,
+      "message": "It would seems more useful to keep cnt at its original valueand instead introduce a local variable for number of bytes. We divide it down again twice now.\n\nuint32_t num_bytes \u003d cnt * data_width_byte[DriverCapabilities.data_width];\n...\nif (!is_range_valid(addr, num_bytes))\n...\nnrfx_nvmc_words_write(addr, data, cnt);\n\nreturn cnt;\n\nAnd similar for ReadData just to be consistent in this file.",
+      "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
