@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5f214c_dea79c02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-06T05:07:00Z",
+      "side": 1,
+      "message": "The refactor itself looks good.\n\nAnd I noticied that it is very depending on toolchains, hence please do not make it a common feature for generic TF-M users.",
+      "revId": "f766f598b01b7961676a00725e1ba9e08fd80ab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
