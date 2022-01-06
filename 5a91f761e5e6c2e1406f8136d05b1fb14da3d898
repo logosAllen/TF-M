@@ -104,6 +104,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ca96e1_f4d53547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-06T03:16:38Z",
+      "side": 1,
+      "message": "Hi Antonio,\n\nThanks for advice!\nThis patch need to test with this patch https://review.trustedfirmware.org/c/ci/tf-m-job-configs/+/13353, need xinyu\u0027s help to trigger ci to verify it.",
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e451a8ce_e13e72ba",
@@ -117,6 +134,30 @@
       "writtenOn": "2022-01-05T12:22:29Z",
       "side": 1,
       "message": "static inline void psa_extend_key_usage_flags(psa_key_usage_t *usage_flags)\n{\n    if (*usage_flags \u0026 PSA_KEY_USAGE_SIGN_HASH)\n        *usage_flags |\u003d PSA_KEY_USAGE_SIGN_MESSAGE;\n\n    if (*usage_flags \u0026 PSA_KEY_USAGE_VERIFY_HASH)\n        *usage_flags |\u003d PSA_KEY_USAGE_VERIFY_MESSAGE;\n}\n\nshould avoid un-needed spaces to keep checkpatch happy",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 1
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab6b77e_c3bdf112",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-06T03:16:38Z",
+      "side": 1,
+      "message": "thanks for pointing",
+      "parentUuid": "e451a8ce_e13e72ba",
       "range": {
         "startLine": 166,
         "startChar": 0,
@@ -150,6 +191,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39301a2f_2db468ae",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-06T03:16:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42a3227a_edfa4bea",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 47
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "334ce9d9_5b41139b",
@@ -163,6 +228,30 @@
       "writtenOn": "2022-01-05T12:22:29Z",
       "side": 1,
       "message": "/** Key for a cipher, AEAD or MAC algorithm based on the\n * ARIA block cipher.\n */\n\nshould use the trailing */ on a separate line for checkpatch to be happy",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 24
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61748add_0286d792",
+        "filename": "interface/include/psa/crypto_values.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-06T03:16:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "334ce9d9_5b41139b",
       "range": {
         "startLine": 460,
         "startChar": 0,
@@ -196,6 +285,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d7f412_e429c150",
+        "filename": "interface/include/psa/crypto_values.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-06T03:16:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0c5fecd_d42b2e3f",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 28
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f36d7cf_82c80f6a",
@@ -209,6 +322,30 @@
       "writtenOn": "2022-01-05T12:22:29Z",
       "side": 1,
       "message": "(PSA_ALG_IS_SIGN_HASH(alg) || (alg) \u003d\u003d PSA_ALG_PURE_EDDSA)\n\nneed to avoid un-needed space before closing parenthesis",
+      "range": {
+        "startLine": 1631,
+        "startChar": 4,
+        "endLine": 1631,
+        "endChar": 63
+      },
+      "revId": "5a91f761e5e6c2e1406f8136d05b1fb14da3d898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d8d110_34599e3c",
+        "filename": "interface/include/psa/crypto_values.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-06T03:16:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f36d7cf_82c80f6a",
       "range": {
         "startLine": 1631,
         "startChar": 4,
