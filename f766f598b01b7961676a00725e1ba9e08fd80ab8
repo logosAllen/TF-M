@@ -16,6 +16,24 @@
       "message": "The refactor itself looks good.\n\nAnd I noticied that it is very depending on toolchains, hence please do not make it a common feature for generic TF-M users.",
       "revId": "f766f598b01b7961676a00725e1ba9e08fd80ab8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0220a8f_6d39f8c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-01-06T09:23:43Z",
+      "side": 1,
+      "message": "The TFM_CODE_SHARING (between mcuboot and crypto service) won\u0027t ever be default I think.\n\nBL1 requires code sharing, but will only be enabled on certain platforms. The only toolchain issue is actually for ARMClang, since it requires arm-none-eabi-objcopy, but currently CS1000 is the only platform using BL1 and I think it only works with gcc.",
+      "parentUuid": "3b5f214c_dea79c02",
+      "revId": "f766f598b01b7961676a00725e1ba9e08fd80ab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
