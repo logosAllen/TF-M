@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a674fb_7e3578ea",
+        "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-07T01:49:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5c55362_37a2300d",
+      "range": {
+        "startLine": 161,
+        "startChar": 58,
+        "endLine": 161,
+        "endChar": 62
+      },
+      "revId": "75978e418c16d3c657dae0f1fc69d8dce2bb7b69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f9bf2b_e7db5e28",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5f7d555_f761b4de",
+        "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-07T01:49:56Z",
+      "side": 1,
+      "message": "https://www.keil.com/pack/doc/CMSIS/Driver/html/group__flash__interface__gr.html#ga223138342383219896ed7e255faeb99a describes the returns as:\nReturns\nnumber of data items read or Status Error Codes.\n\nSo I think returning the number of reads or returning the status error code should both be OK.",
+      "parentUuid": "19f9bf2b_e7db5e28",
+      "range": {
+        "startLine": 251,
+        "startChar": 37,
+        "endLine": 251,
+        "endChar": 61
+      },
+      "revId": "75978e418c16d3c657dae0f1fc69d8dce2bb7b69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6975380_963fe980",
         "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
         "patchSetId": 11
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-06T08:42:36Z",
       "side": 1,
       "message": "Please remove trailing spaces",
+      "range": {
+        "startLine": 265,
+        "startChar": 58,
+        "endLine": 265,
+        "endChar": 62
+      },
+      "revId": "75978e418c16d3c657dae0f1fc69d8dce2bb7b69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "357b2c2f_356fd57e",
+        "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-07T01:49:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d6975380_963fe980",
       "range": {
         "startLine": 265,
         "startChar": 58,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c69cc2f_fbc337b6",
+        "filename": "platform/ext/target/arm/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-07T01:49:56Z",
+      "side": 1,
+      "message": "https://www.keil.com/pack/doc/CMSIS/Driver/html/group__flash__interface__gr.html#ga223138342383219896ed7e255faeb99a describes the returns as:\nReturns\nnumber of data items read or Status Error Codes.\n\nSo I think returning the number of reads or returning the status error code should both be OK.",
+      "parentUuid": "d7a7bc12_22c3d553",
+      "range": {
+        "startLine": 197,
+        "startChar": 11,
+        "endLine": 197,
+        "endChar": 24
+      },
+      "revId": "75978e418c16d3c657dae0f1fc69d8dce2bb7b69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a355792_63930448",
         "filename": "platform/ext/target/arm/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
         "patchSetId": 11
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "970080fc_1cd1e100",
+        "filename": "platform/ext/target/arm/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-07T01:49:56Z",
+      "side": 1,
+      "message": "https://www.keil.com/pack/doc/CMSIS/Driver/html/group__flash__interface__gr.html#ga947f24ea4042093fdb5605a68ae74f9d describes the returns as:\nReturns\nnumber of data items programmed or Status Error Codes\n\nSo I think returning the number of programmed or returning the status error code should both be OK.",
+      "parentUuid": "8a355792_63930448",
+      "range": {
+        "startLine": 249,
+        "startChar": 11,
+        "endLine": 249,
+        "endChar": 24
+      },
+      "revId": "75978e418c16d3c657dae0f1fc69d8dce2bb7b69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7318c79_64512f71",
         "filename": "platform/ext/target/arm/musca_s1/CMSIS_Driver/Driver_QSPI_Flash.c",
         "patchSetId": 11
@@ -146,6 +266,30 @@
       "writtenOn": "2022-01-06T08:42:36Z",
       "side": 1,
       "message": "Should return number of read items. Same for write below.",
+      "range": {
+        "startLine": 234,
+        "startChar": 11,
+        "endLine": 234,
+        "endChar": 24
+      },
+      "revId": "75978e418c16d3c657dae0f1fc69d8dce2bb7b69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3f7001_0794ec53",
+        "filename": "platform/ext/target/arm/musca_s1/CMSIS_Driver/Driver_QSPI_Flash.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-07T01:49:56Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "f7318c79_64512f71",
       "range": {
         "startLine": 234,
         "startChar": 11,
