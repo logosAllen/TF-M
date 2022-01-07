@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  * Copyright (c) 2021, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -150,9 +150,6 @@ struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
     p_handle->internal_msg.service = service;
     p_handle->status = TFM_HANDLE_STATUS_IDLE;
     p_handle->client_id = client_id;
-
-    /* Add handle node to list for next psa functions */
-    BI_LIST_INSERT_BEFORE(&service->handle_list, &p_handle->list);
 
     return p_handle;
 }
