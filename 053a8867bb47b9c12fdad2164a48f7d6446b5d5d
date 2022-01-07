@@ -33,6 +33,24 @@
       "message": "Is this right? I\u0027m not a python expert, but this looks like \"if tfm_def_tfm_version is defined, overwrite it\", which seems odd",
       "revId": "053a8867bb47b9c12fdad2164a48f7d6446b5d5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b429e63_0838a370",
+        "filename": "tools/documentation/tfm_cmake_defaults.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-01-07T09:47:51Z",
+      "side": 1,
+      "message": "This is a temporal code for debug only (in a very odd way). Original code worked fine in local environment but generates an exception in CI.",
+      "parentUuid": "336b18e0_2ed1c173",
+      "revId": "053a8867bb47b9c12fdad2164a48f7d6446b5d5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
