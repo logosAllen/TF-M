@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92fcd9e7_3a699369",
+        "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-01-10T09:35:28Z",
+      "side": 1,
+      "message": "From the link above:\n\"When the operation is blocking (typical for memory mapped Flash) then the function returns after the data is read and returns the number of data items read.\"\nSo I think when the current ARM_DRIVER_OK is a general OK status, for read and write, count should be returned.\n\nAlso, there is now inconsistency as some drivers (eg. of an547) it returns count.",
+      "parentUuid": "d5f7d555_f761b4de",
+      "range": {
+        "startLine": 251,
+        "startChar": 37,
+        "endLine": 251,
+        "endChar": 61
+      },
+      "revId": "75978e418c16d3c657dae0f1fc69d8dce2bb7b69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6975380_963fe980",
         "filename": "platform/ext/target/arm/mps3/an552/cmsis_drivers/Driver_Flash.c",
         "patchSetId": 11
