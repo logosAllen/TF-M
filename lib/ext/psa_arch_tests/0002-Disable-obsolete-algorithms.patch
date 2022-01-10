@@ -1,7 +1,7 @@
-From 2806bec1cca4ead8ae2deb0c5cfa09b1037dc944 Mon Sep 17 00:00:00 2001
+From 28538a6cee5d20dbe5331cce93f6c2e9e844c857 Mon Sep 17 00:00:00 2001
 From: Summer Qin <summer.qin@arm.com>
 Date: Fri, 10 Jun 2022 10:13:43 +0800
-Subject: [PATCH 2/2] Disable obsolete algorithms
+Subject: [PATCH 2/3] Disable obsolete algorithms
 
 curves of size <255 are obsolete algorithms, should be disabled.
 
