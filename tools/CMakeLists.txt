@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -145,4 +145,6 @@ execute_process(
 
 if(NOT RET EQUAL 0)
     message(FATAL_ERROR "File generation failed")
+else()
+    include(${CMAKE_BINARY_DIR}/generated/tools/config.cmake)
 endif()
