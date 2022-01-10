@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -19,10 +19,14 @@ except ImportError as e:
     print ('pip install PyYAML')
     exit(1)
 
-donotedit_warning = \
+donotedit_warning_c = \
                     '/*********** ' + \
                     'WARNING: This is an auto-generated file. Do not edit!' + \
                     ' ***********/'
+donotedit_warning_cmake = \
+                    '############' + \
+                    'WARNING: This is an auto-generated file. Do not edit!' + \
+                    ' #######'
 
 TFM_ROOT_DIR = os.path.join(sys.path[0], '..')
 OUT_DIR = None # The root directory that files are generated to
@@ -267,7 +271,7 @@ def gen_per_partition_files(context):
     """
 
     utilities = {}
-    utilities['donotedit_warning'] = donotedit_warning
+    utilities['donotedit_warning'] = donotedit_warning_c
 
     partition_context = {}
     partition_context['utilities'] = utilities
@@ -336,7 +340,12 @@ def gen_summary_files(context, gen_file_lists):
         manifest_out_file = os.path.join(OUT_DIR, manifest_out_file)
 
         print ('Generating ' + manifest_out_file)
-
+        utilities = {}
+        if manifest_out_file.endswith('.cmake'):
+            utilities['donotedit_warning'] = donotedit_warning_cmake
+        else:
+            utilities['donotedit_warning'] = donotedit_warning_c
+        context['utilities'] = utilities
         outfile_path = os.path.dirname(manifest_out_file)
         if not os.path.exists(outfile_path):
             os.makedirs(outfile_path)
@@ -528,7 +537,7 @@ def main():
     context = process_partition_manifests(manifest_lists)
 
     utilities = {}
-    utilities['donotedit_warning'] = donotedit_warning
+    utilities['donotedit_warning'] = donotedit_warning_cmake
 
     context['utilities'] = utilities
 
