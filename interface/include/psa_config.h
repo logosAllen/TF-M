@@ -22,7 +22,7 @@
  * 'DOMAIN_NS' as the indicator. As NSPE is not guaranteed to be
  * CMSIS compatible, a customized flag provides availability.
  */
-#if defined(CONFIG_TFM_BUILDING_SPE)
+#if defined(S_BUILD)
 
 /* SPE has specific configurations. */
 #include "config_impl.h"

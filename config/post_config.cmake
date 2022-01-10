@@ -15,6 +15,7 @@ target_compile_definitions(tfm_config
     INTERFACE
         $<$<STREQUAL:${TEST_PSA_API},CRYPTO>:PSA_API_TEST_CRYPTO>
         $<$<STREQUAL:${TEST_PSA_API},IPC>:PSA_API_TEST_IPC>
+        $<$<BOOL:${S_BUILD}>:S_BUILD>
 )
 
 # Set user defined TF-M config header file
