@@ -34,6 +34,17 @@ endif()
 
 #workaround for arch-test
 if (TEST_PSA_API STREQUAL IPC)
+    if(NOT PSA_INCLUDE_PATHS)
+        set(PSA_INCLUDE_PATHS ${TFM_TOP_SOURCE_DIR}/interface/include
+                              ${CMAKE_BINARY_DIR}/generated/api-tests/platform/manifests/
+                              ${CMAKE_BINARY_DIR}/generated/interface/include
+        )
+    endif()
+    # In theory, PSA Arch test SPE part shall be separated and built only here.
+    # But NSPE and SPE builds are mixed in Arch test. Therefore, run the whole
+    # PSA Arch test.
+    include(${TFM_APP_PATH}/psa_arch_tests/psa_arch_tests.cmake)
+
     target_include_directories(tfm_partitions INTERFACE ${CMAKE_BINARY_DIR}/generated/api-tests/platform/manifests)
     target_sources(tfm_psa_rot_partition_driver_partition PRIVATE
         ${CMAKE_BINARY_DIR}/generated/api-tests/platform/manifests/auto_generated/intermedia_driver_partition_psa.c)
