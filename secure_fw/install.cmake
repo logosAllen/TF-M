@@ -249,12 +249,15 @@ if(TEST_NS_AUDIT)
             FILES_MATCHING PATTERN "*.h")
 endif()
 
-################# Export shared repo paths already downloaded ##################
-
-configure_file(${TFM_ROOT_SOURCE_DIR}/cmake/shared_repo_path.cmake.in
-               ${CMAKE_CURRENT_BINARY_DIR}/shared_repo_path.cmake)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/shared_repo_path.cmake
-        DESTINATION ${TFM_INSTALL_PATH})
+if (TEST_PSA_API STREQUAL IPC)
+    install(FILES       ${INTERFACE_INC_DIR}/psa/service.h
+                        ${INTERFACE_INC_DIR}/psa/lifecycle.h
+            DESTINATION ${INSTALL_INTERFACE_INC_DIR}/psa)
+    install(FILES       ${CMAKE_BINARY_DIR}/generated/interface/include/psa_manifest/pid.h
+            DESTINATION ${INSTALL_INTERFACE_INC_DIR}/psa_manifest)
+    install(DIRECTORY   ${CMAKE_BINARY_DIR}/generated/api-tests/platform/manifests/psa_manifest
+            DESTINATION ${INSTALL_INTERFACE_INC_DIR}/)
+endif()
 
 ##################### Platform-specific installation ###########################
 
