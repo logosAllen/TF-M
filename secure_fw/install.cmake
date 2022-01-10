@@ -173,5 +173,17 @@ endif()
 
 include(${TFM_SOURCE_DIR}/lib/ext/tf-m-tests/install.cmake)
 
+############################# PSA Arch test install #####################################
+
+if(TEST_PSA_API STREQUAL IPC)
+    install(FILES       ${INTERFACE_INC_DIR}/psa/service.h
+                        ${INTERFACE_INC_DIR}/psa/lifecycle.h
+            DESTINATION ${INSTALL_INTERFACE_INC_DIR}/psa)
+    install(FILES       ${CMAKE_BINARY_DIR}/generated/interface/include/psa_manifest/pid.h
+            DESTINATION ${INSTALL_INTERFACE_INC_DIR}/psa_manifest)
+    install(DIRECTORY   ${CMAKE_BINARY_DIR}/generated/api-tests/platform/manifests/psa_manifest
+            DESTINATION ${INSTALL_INTERFACE_INC_DIR}/)
+endif()
+
 ##################### Platform-specific installation ###########################
 include(${TARGET_PLATFORM_PATH}/install.cmake OPTIONAL)
