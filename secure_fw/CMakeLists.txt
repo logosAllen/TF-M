@@ -233,6 +233,18 @@ if (TFM_CODE_SHARING)
 
 endif()
 
+######################### PSA Arch test secure build ###########################
+
+# Workaround for PSA Arch test
+# In theory, PSA Arch test shall be separated into NS and S part as well. Only S part shall be built
+# here.
+# However non-secure and secure builds are mixed in PSA Arch test. It is too difficult to separate
+# PSA Arch test build.
+# Run the whole PSA Arch test build here but only perform the secure specific settings.
+if(TEST_PSA_API AND NOT PSA_ARCH_TESTS_BINARY_PATH)
+    include(${TFM_TEST_REPO_PATH}/lib/ext/psa_arch_tests/secure.cmake)
+endif()
+
 ############################ Config Check ######################################
 
 include(${TFM_SOURCE_DIR}/config/check_config.cmake)
