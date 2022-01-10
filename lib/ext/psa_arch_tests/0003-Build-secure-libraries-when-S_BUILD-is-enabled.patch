@@ -1,0 +1,51 @@
+From 1efd859aef913f00d88a829408fd8787195aac26 Mon Sep 17 00:00:00 2001
+From: David Hu <david.hu@arm.com>
+Date: Thu, 16 Mar 2023 14:37:03 +0800
+Subject: [PATCH 3/3] Build secure libraries when S_BUILD is enabled
+
+When S_BUILD is enabled via TF-M, build secure libraries.
+Otherwise, skip building secure libraries.
+
+Some header files only take effect while building TF-M SPE. If PSA arch
+tests secure libraries are built during NS build, those header files are
+unavailable and therefore secure library build will fail.
+
+Signed-off-by: David Hu <david.hu@arm.com>
+---
+ api-tests/CMakeLists.txt | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/api-tests/CMakeLists.txt b/api-tests/CMakeLists.txt
+index 618a775..428b65d 100644
+--- a/api-tests/CMakeLists.txt
++++ b/api-tests/CMakeLists.txt
+@@ -652,7 +652,7 @@ include(${PSA_ROOT_DIR}/platform/targets/${TARGET}/target.cmake)
+ include(${PSA_ROOT_DIR}/val/val_nspe.cmake)
+ # Build test
+ include(${PSA_SUITE_DIR}/suite.cmake)
+-if(${SUITE} STREQUAL "IPC")
++if(${SUITE} STREQUAL "IPC" AND S_BUILD)
+ # Build SPE LIB
+ include(${PSA_ROOT_DIR}/val/val_spe.cmake)
+ endif()
+@@ -662,7 +662,7 @@ add_dependencies(${PSA_TARGET_GENERATE_DATABASE_POST}	${PSA_TARGET_GENERATE_DATA
+ add_dependencies(${PSA_TARGET_PAL_NSPE_LIB} 		${PSA_TARGET_GENERATE_DATABASE_POST})
+ add_dependencies(${PSA_TARGET_VAL_NSPE_LIB}		${PSA_TARGET_PAL_NSPE_LIB})
+ add_dependencies(${PSA_TARGET_TEST_COMBINE_LIB}		${PSA_TARGET_VAL_NSPE_LIB})
+-if(${SUITE} STREQUAL "IPC")
++if(${SUITE} STREQUAL "IPC" AND S_BUILD)
+ add_dependencies(${PSA_TARGET_DRIVER_PARTITION_LIB}	${PSA_TARGET_TEST_COMBINE_LIB})
+ add_dependencies(${PSA_TARGET_CLIENT_PARTITION_LIB}	${PSA_TARGET_DRIVER_PARTITION_LIB})
+ add_dependencies(${PSA_TARGET_SERVER_PARTITION_LIB}	${PSA_TARGET_CLIENT_PARTITION_LIB})
+@@ -676,7 +676,7 @@ endforeach()
+ set_property(TARGET ${PSA_TARGET_VAL_NSPE_LIB}          PROPERTY ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/val)
+ set_property(TARGET ${PSA_TARGET_PAL_NSPE_LIB}          PROPERTY ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/platform)
+ set_property(TARGET ${PSA_TARGET_TEST_COMBINE_LIB}      PROPERTY ARCHIVE_OUTPUT_DIRECTORY ${PSA_SUITE_OUT_DIR})
+-if(${SUITE} STREQUAL "IPC")
++if(${SUITE} STREQUAL "IPC" AND S_BUILD)
+ set_property(TARGET ${PSA_TARGET_DRIVER_PARTITION_LIB}  PROPERTY ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/partition)
+ set_property(TARGET ${PSA_TARGET_CLIENT_PARTITION_LIB}  PROPERTY ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/partition)
+ set_property(TARGET ${PSA_TARGET_SERVER_PARTITION_LIB}  PROPERTY ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/partition)
+-- 
+2.25.1
+
