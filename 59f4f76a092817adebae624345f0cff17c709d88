@@ -63,6 +63,30 @@
       },
       "revId": "59f4f76a092817adebae624345f0cff17c709d88",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6cb0185_bbb9ed83",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-10T09:13:46Z",
+      "side": 1,
+      "message": "But if you check https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/master/config/config_default.cmake#46 :)",
+      "parentUuid": "41a41213_ad621ddf",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "59f4f76a092817adebae624345f0cff17c709d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
