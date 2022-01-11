@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d120f1c_7583e40b",
+        "filename": "docs/security/threat_models/generic_threat_model.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T07:38:32Z",
+      "side": 1,
+      "message": "Can you make it more clear or more accurate about \"secure FP context in partitions\"?\nDo you mean secure FP context belonging to a secure partition?\n\"in partition\" is a bit vague.",
+      "range": {
+        "startLine": 891,
+        "startChar": 49,
+        "endLine": 892,
+        "endChar": 30
+      },
+      "revId": "04cdbff1e2201483cf3af2b156a43f6c001adbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3187a035_e878a95b",
+        "filename": "docs/security/threat_models/generic_threat_model.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T07:38:32Z",
+      "side": 1,
+      "message": "Who does \"its\" mean?",
+      "range": {
+        "startLine": 892,
+        "startChar": 48,
+        "endLine": 892,
+        "endChar": 51
+      },
+      "revId": "04cdbff1e2201483cf3af2b156a43f6c001adbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f7a94b_7d8ea976",
+        "filename": "docs/security/threat_models/generic_threat_model.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T07:38:32Z",
+      "side": 1,
+      "message": "Probably specify the change of FPU. For example update details to align FP support in NSPE.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 14,
+        "endLine": 1137,
+        "endChar": 28
+      },
+      "revId": "04cdbff1e2201483cf3af2b156a43f6c001adbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
