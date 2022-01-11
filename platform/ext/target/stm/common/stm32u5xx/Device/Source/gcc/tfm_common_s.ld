@@ -167,16 +167,12 @@ SECTIONS
     Image$$ER_INITIAL_PSP_SEAL$$ZI$$Base = ADDR(.psp_stack_seal_res);
     Image$$ER_INITIAL_PSP_SEAL$$ZI$$Limit = ADDR(.psp_stack_seal_res) + SIZEOF(.psp_stack_seal_res);
 # endif
-#if defined(TFM_SP_META_PTR_ENABLE)
-    .TFM_SP_META_PTR : ALIGN(32)
+   .dummy_empty :
     {
-        *(SP_META_PTR_SPRTL_INST)
+        . += 0x0;
     } > RAM
-    Image$$TFM_SP_META_PTR$$RW$$Base = ADDR(.TFM_SP_META_PTR);
-    Image$$TFM_SP_META_PTR$$RW$$Limit = ADDR(.TFM_SP_META_PTR) + SIZEOF(.TFM_SP_META_PTR);
-#endif
 /**** APPLICATION RoT DATA start here */
-    Image$$TFM_APP_RW_STACK_START$$Base = .;
+    Image$$TFM_APP_RW_STACK_START$$Base = ADDR(.dummy_empty);
 
     .TFM_APP_ROT_LINKER_DATA : ALIGN(32)
     {
@@ -202,6 +198,14 @@ SECTIONS
 
     /**** APPLICATION RoT DATA end here */
     Image$$TFM_APP_RW_STACK_END$$Base = .;
+#if defined(TFM_SP_META_PTR_ENABLE)
+    .TFM_SP_META_PTR : ALIGN(32)
+    {
+        *(SP_META_PTR_SPRTL_INST)
+    } > RAM
+    Image$$TFM_SP_META_PTR$$RW$$Base = ADDR(.TFM_SP_META_PTR);
+    Image$$TFM_SP_META_PTR$$RW$$Limit = ADDR(.TFM_SP_META_PTR) + SIZEOF(.TFM_SP_META_PTR);
+#endif
 #ifdef CODE_SHARING
     /* The code sharing between bootloader and runtime requires to share the
      * global variables.
