@@ -16,6 +16,24 @@
       "message": "@xinyu Could you help us verify this patch on CI together with patch https://review.trustedfirmware.org/c/ci/tf-m-job-configs/+/13353 ?",
       "revId": "97daaafc148828789711769a272fbaab7600322a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc947a9e_8e674c0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-11T05:26:13Z",
+      "side": 1,
+      "message": "Thanks for xinyu help!\nCI is passed here: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/298/",
+      "parentUuid": "ada50372_00cf934c",
+      "revId": "97daaafc148828789711769a272fbaab7600322a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
