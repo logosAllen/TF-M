@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01487991_667cb841",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-11T10:47:15Z",
+      "side": 1,
+      "message": "Thanks for pointing to this. I will have a look.",
+      "parentUuid": "2176eb6f_27b46464",
+      "revId": "1cbbfa12ac4cf76cb8942c9b71f9c2a4ab4f2b95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79f6e3d1_256ff6e8",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-11T03:32:37Z",
       "side": 1,
       "message": "I\u0027d suggest to return the error as well.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 5
+      },
+      "revId": "1cbbfa12ac4cf76cb8942c9b71f9c2a4ab4f2b95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9260b345_f8ff0d73",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-11T10:47:15Z",
+      "side": 1,
+      "message": "This mimics the behaviour of all the other abort functions for multipart APIs, i.e. tfm_crypto_cipher_abort() and others.\n\nThe rationale is that the abort functions can be called multiple times and all the calls after the first are safe:\n\n\"\n * In particular, calling psa_aead_abort() after the operation has been\n * terminated by a call to psa_aead_abort(), psa_aead_finish() or\n * psa_aead_verify() is safe and has no effect.\n\"\n\nSo we need to make sure that in these cases where the operation has been already aborted (i.e. it does not exist anymore), we still return PSA_SUCCESS.",
+      "parentUuid": "79f6e3d1_256ff6e8",
       "range": {
         "startLine": 251,
         "startChar": 0,
