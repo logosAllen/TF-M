@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2176eb6f_27b46464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T03:32:37Z",
+      "side": 1,
+      "message": "Please take a look at https://tf-m-user-guide.trustedfirmware.org/docs/security/security_advisories/crypto_multi_part_ops_abort_fail.html.\nImoo, some release steps in update()/finish()/set() shall be removed.\n\nSee the patch https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/commit/?id\u003d7e2e523a1c4e9ac7b9cc4fd551831f7639ed5ff9.",
+      "revId": "1cbbfa12ac4cf76cb8942c9b71f9c2a4ab4f2b95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f6e3d1_256ff6e8",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T03:32:37Z",
+      "side": 1,
+      "message": "I\u0027d suggest to return the error as well.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 5
+      },
+      "revId": "1cbbfa12ac4cf76cb8942c9b71f9c2a4ab4f2b95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
