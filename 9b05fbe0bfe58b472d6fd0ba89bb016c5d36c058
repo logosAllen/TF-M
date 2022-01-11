@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b4b4de2_1bb836d7",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-11T08:12:54Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "d1872864_5c83ceb9",
+      "range": {
+        "startLine": 14,
+        "startChar": 41,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "9b05fbe0bfe58b472d6fd0ba89bb016c5d36c058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de685858_6a5187d0",
         "filename": "docs/integration_guide/tfm_fpu_support.rst",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-11T07:32:34Z",
       "side": 1,
       "message": "not sure about which is handled by \"handle this\".\nProbably it may be rephrased a bit to highlight the key information:\n\n\"Furthermore, both sides shall set up CPACR individually when FPU is used.\"",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "9b05fbe0bfe58b472d6fd0ba89bb016c5d36c058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9350fc_26d4f37b",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-11T08:12:54Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "de685858_6a5187d0",
       "range": {
         "startLine": 32,
         "startChar": 19,
@@ -95,6 +143,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a86bcde9_f3c9112d",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-11T08:12:54Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "bc3f6c25_d049cf32",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "9b05fbe0bfe58b472d6fd0ba89bb016c5d36c058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee73e6bd_b691e0dd",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-11T08:12:54Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "6f377e78_8cd7f0dd",
+      "range": {
+        "startLine": 33,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 71
+      },
+      "revId": "9b05fbe0bfe58b472d6fd0ba89bb016c5d36c058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9bc62cb_69459633",
         "filename": "docs/integration_guide/tfm_fpu_support.rst",
         "patchSetId": 6
@@ -106,6 +202,30 @@
       "writtenOn": "2022-01-11T07:32:34Z",
       "side": 1,
       "message": "Since both S and NS shall use the same ABI type, it may be just necessary to hightlight that all the libraries shall be built with CP flags.\n\n\"All those libraries shall be built with ``COMPLIER_CP_FLAG``.\"",
+      "range": {
+        "startLine": 37,
+        "startChar": 60,
+        "endLine": 39,
+        "endChar": 65
+      },
+      "revId": "9b05fbe0bfe58b472d6fd0ba89bb016c5d36c058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84d34d8_aaf3b4e3",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-11T08:12:54Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "d9bc62cb_69459633",
       "range": {
         "startLine": 37,
         "startChar": 60,
