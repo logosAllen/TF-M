@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd956460_f258a674",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T07:16:12Z",
+      "side": 1,
+      "message": "nit: shall or must.\n\nshould \u003d\u003d can\nshall \u003d\u003d must",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "1344209ce2ba9119400a47e0ae98ea1df6d1b993",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fb816911_5ca10ff3",
@@ -14,6 +37,92 @@
       "writtenOn": "2022-01-11T06:59:51Z",
       "side": 1,
       "message": "Basically fine. Tend to merge this one. Put +1 for reminder to other reviewers.",
+      "revId": "1344209ce2ba9119400a47e0ae98ea1df6d1b993",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865c4d9e_2e8fb6e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T07:16:12Z",
+      "side": 1,
+      "message": "Some minor comments otherwise it looks good to me",
+      "revId": "1344209ce2ba9119400a47e0ae98ea1df6d1b993",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55fd78d8_790df673",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T07:16:12Z",
+      "side": 1,
+      "message": "I guess it may be simplified as if(NOT ret)",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "1344209ce2ba9119400a47e0ae98ea1df6d1b993",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e817fe_d0fed8b9",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T07:16:12Z",
+      "side": 1,
+      "message": "The detailed error doesn\u0027t matter as line 25 specifies the fatal error.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "1344209ce2ba9119400a47e0ae98ea1df6d1b993",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15169597_89888106",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-11T07:16:12Z",
+      "side": 1,
+      "message": "line 27 shall be moved after line 21.\n.s shall be removed as well no matter success or not.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 58
+      },
       "revId": "1344209ce2ba9119400a47e0ae98ea1df6d1b993",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
