@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd78276d_12d48b28",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-11T17:22:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4eba21eb_860dcc49",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "52b8ccaaa25da257a07e9f796dc6f7efbc711701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39139579_73d9921a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-11T03:59:06Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 1
+      },
+      "revId": "52b8ccaaa25da257a07e9f796dc6f7efbc711701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fb9b73_91aaed3c",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-11T17:22:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39139579_73d9921a",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3dfce65_e271c59a",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-11T17:22:24Z",
+      "side": 1,
+      "message": "I really need to spend the time to set up my editor to use the right indentation on the right projects...",
+      "parentUuid": "1d8f21d6_9b9d26e4",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
+      },
+      "revId": "52b8ccaaa25da257a07e9f796dc6f7efbc711701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "835ba718_9acf508e",
         "filename": "platform/ext/target/cypress/psoc64/config.cmake",
         "patchSetId": 1
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-11T03:59:06Z",
       "side": 1,
       "message": "Can you please align those two lines with others?",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "52b8ccaaa25da257a07e9f796dc6f7efbc711701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cb6aef_cb4059d3",
+        "filename": "platform/ext/target/cypress/psoc64/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-11T17:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "835ba718_9acf508e",
       "range": {
         "startLine": 20,
         "startChar": 40,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d59eb6d_61ef8bc8",
+        "filename": "platform/ext/target/cypress/psoc64/libs/mtb-pdl-cat1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-11T17:22:24Z",
+      "side": 1,
+      "message": "I haven\u0027t experimented. This is the same as in lib/ext/mbedcrypto/CMakeLists.txt and lib/ext/psa_arch_tests/CMakeLists.txt",
+      "parentUuid": "b4f5fdd4_4fc0315a",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 64
+      },
+      "revId": "52b8ccaaa25da257a07e9f796dc6f7efbc711701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2541c8b2_b88f4682",
         "filename": "platform/ext/target/cypress/psoc64/libs/mtb-pdl-cat1/CMakeLists.txt",
         "patchSetId": 1
@@ -146,6 +266,30 @@
       "writtenOn": "2022-01-11T03:59:06Z",
       "side": 1,
       "message": "suggest ${PLATFORM_DIR}/ext/target/psoc64\n\nPLATFORM_DIR can be more flexible in case platform folder location is changed.\n\"posc64\" is more specific in case TFM_PLATFORM definition changes.",
+      "range": {
+        "startLine": 62,
+        "startChar": 28,
+        "endLine": 62,
+        "endChar": 83
+      },
+      "revId": "52b8ccaaa25da257a07e9f796dc6f7efbc711701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1652e191_dc2d2c51",
+        "filename": "platform/ext/target/cypress/psoc64/libs/mtb-pdl-cat1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-11T17:22:24Z",
+      "side": 1,
+      "message": "Yes, I like PLATFORM_DIR here. Thanks. Not as keen on hard-coding the platform name. As it stands this file could be used for other platforms that use the library",
+      "parentUuid": "2541c8b2_b88f4682",
       "range": {
         "startLine": 62,
         "startChar": 28,
@@ -169,6 +313,30 @@
       "writtenOn": "2022-01-11T03:59:06Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 1
+      },
+      "revId": "52b8ccaaa25da257a07e9f796dc6f7efbc711701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75bdab94_9deda48e",
+        "filename": "platform/ext/target/cypress/psoc64/libs/p64_utils/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-11T17:22:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0a83e40_a0facddc",
       "range": {
         "startLine": 84,
         "startChar": 0,
