@@ -87,6 +87,13 @@ target_link_libraries(tfm_spm
         tfm_fih
         tfm_sprt
 )
+if(TFM_PSA_API)
+    if(CONFIG_TFM_SPM_BACKEND_SFN)
+        set(TFM_CONFIG_TFM_CONN_HANDLE_MAX_NUM             2          CACHE STRING    "The maximal number of secure services that are connected or requested at the same time")
+    else()
+        set(TFM_CONFIG_TFM_CONN_HANDLE_MAX_NUM             16         CACHE STRING    "The maximal number of secure services that are connected or requested at the same time")
+    endif()
+endif()
 
 target_compile_definitions(tfm_spm
     PRIVATE
@@ -96,6 +103,8 @@ target_compile_definitions(tfm_spm
         $<$<BOOL:${TFM_NS_MANAGE_NSID}>:TFM_NS_MANAGE_NSID>
         $<$<BOOL:${CONFIG_TFM_SPM_BACKEND_IPC}>:CONFIG_TFM_SPM_BACKEND_IPC>
         $<$<BOOL:${CONFIG_TFM_SPM_BACKEND_SFN}>:CONFIG_TFM_SPM_BACKEND_SFN>
+        $<$<BOOL:${TFM_PSA_API}>:TFM_CONN_HANDLE_MAX_NUM=${TFM_CONFIG_TFM_CONN_HANDLE_MAX_NUM}>
+
         # CONFIG_TFM_FP
         $<$<STREQUAL:${CONFIG_TFM_FP},hard>:CONFIG_TFM_FP=2>
         $<$<STREQUAL:${CONFIG_TFM_FP},soft>:CONFIG_TFM_FP=0>

@@ -41,6 +41,10 @@
 #include "load/spm_load_api.h"
 #include "tfm_nspm.h"
 
+#if !(defined TFM_CONN_HANDLE_MAX_NUM) || (TFM_CONN_HANDLE_MAX_NUM == 0)
+#error "TFM_CONN_HANDLE_MAX_NUM must be defined and not zero."
+#endif
+
 /* Partition and service runtime data list head/runtime data table */
 static struct service_head_t services_listhead;
 struct service_t *stateless_services_ref_tbl[STATIC_HANDLE_NUM_LIMIT];
