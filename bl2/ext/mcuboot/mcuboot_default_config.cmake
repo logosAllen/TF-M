@@ -7,7 +7,7 @@
 
 ########################## MCUBoot #############################################
 
-set(TEST_BL2                            OFF         CACHE BOOL      "Whether to build bl2 tests")
+set(TEST_BL2                            ON          CACHE BOOL      "Whether to build bl2 tests")
 
 set(DEFAULT_MCUBOOT_SECURITY_COUNTERS   ON          CACHE BOOL      "Whether to use the default security counter configuration defined by TF-M project")
 set(DEFAULT_MCUBOOT_FLASH_MAP           ON          CACHE BOOL      "Whether to use the default flash map defined by TF-M project")
