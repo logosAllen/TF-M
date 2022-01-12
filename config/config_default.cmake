@@ -15,7 +15,7 @@ set(NS                                  ON          CACHE BOOL      "Whether to 
 set(TEST_S                              OFF         CACHE BOOL      "Whether to build S regression tests")
 set(TEST_NS                             OFF         CACHE BOOL      "Whether to build NS regression tests")
 set(TEST_PSA_API                        ""          CACHE STRING    "Which (if any) of the PSA API tests should be compiled")
-set(TEST_BL2                            OFF         CACHE BOOL      "Whether to build bl2 tests")
+set(TEST_BL2                            ON         CACHE BOOL      "Whether to build bl2 tests")
 
 # TFM_LIB_MODEL is the only user configuration for Library Model selection.
 # TFM_PSA_API becomes an internal variable. Please do NOT use it in build command line.
