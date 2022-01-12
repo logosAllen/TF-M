@@ -50,6 +50,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd625c2c_4586c857",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-12T05:45:57Z",
+      "side": 1,
+      "message": "Extra blank line.",
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a27440_bda7a41e",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-12T05:45:57Z",
+      "side": 1,
+      "message": "I\u0027m wondering if this include can be done under secure_fw CMakeLists.txt.\nIt can be more clear and those CONFIG_TFM_SPM_XXX can be set under SPM without PARENT_SCOPE.",
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ffecd3_7b620b12",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-12T05:45:57Z",
+      "side": 1,
+      "message": "There might be various config files later for different purposes. Better to specify the names.",
+      "range": {
+        "startLine": 147,
+        "startChar": 48,
+        "endLine": 147,
+        "endChar": 54
+      },
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "865a50c6_2c250802",
         "filename": "tools/config.cmake.template",
         "patchSetId": 6
@@ -172,6 +229,29 @@
         "startChar": 4,
         "endLine": 13,
         "endChar": 6
+      },
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86eb84dc_c8ba754d",
+        "filename": "tools/tfm_generated_file_list.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-12T05:45:57Z",
+      "side": 1,
+      "message": "This cmake file is used only for build. It won\u0027t be exported to non-secure or for further use. So imo, unnecessary to explicitly list it here.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 38
       },
       "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
