@@ -22,8 +22,6 @@
 #define TFM_HANDLE_STATUS_ACTIVE        1
 #define TFM_HANDLE_STATUS_CONNECT_ERROR 2
 
-#define TFM_CONN_HANDLE_MAX_NUM         16
-
 /* Privileged definitions for partition thread mode */
 #define TFM_PARTITION_UNPRIVILEGED_MODE         (0U)
 #define TFM_PARTITION_PRIVILEGED_MODE           (1U)
@@ -74,6 +72,10 @@ struct tfm_msg_body_t {
     union {
         struct sync_obj_t ack_evnt;    /* IPC - Ack response event       */
         uint32_t sfn_magic;            /* SFN - Indicate a SFN message   */
+                                       /*
+                                        * TODO: 'sfn_magic' is not needed in
+                                        * SFN model.
+                                        */
     };
     psa_msg_t msg;                     /* PSA message body               */
     psa_invec invec[PSA_MAX_IOVEC];    /* Put in/out vectors in msg body */
@@ -93,6 +95,10 @@ struct tfm_msg_body_t {
     uint32_t iovec_status;             /* MM-IOVEC status                */
 #endif
     struct bi_list_node_t msg_node;    /* For list operators             */
+                                       /*
+                                        * TODO: 'msg_node' is not needed in SFN
+                                        * model.
+                                        */
 };
 
 /* Partition runtime type */
