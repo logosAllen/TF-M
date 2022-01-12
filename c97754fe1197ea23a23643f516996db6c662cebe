@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57bedaf4_908db76a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-12T05:28:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "796bf87c_affe98bf",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 77
+      },
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "865a50c6_2c250802",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-01-12T02:48:54Z",
       "side": 1,
       "message": "There are already many config.cmake files.\nHow about still use the config_impl.cmake?",
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d48a4e_6b85e8fe",
+        "filename": "tools/config.cmake.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-12T05:28:13Z",
+      "side": 1,
+      "message": "config_impl.h is still kept. Some definitions is only needed in the c code and is not needed in cmake build system. I kept that kind of definition in the original config_impl.h. config.cmake only is filled with the definitions needed by cmake.\nMaybe we can rename the config.cmake to like config_impl.cmake. How do you think about?",
+      "parentUuid": "865a50c6_2c250802",
       "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a1872b_ad220771",
+        "filename": "tools/config.cmake.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-12T05:28:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2654351c_a90a39be",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 2
+      },
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad182cd4_6451aea1",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-01-12T02:48:54Z",
       "side": 1,
       "message": "Suggest adding more blank lines for easier reading.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb6700f_32696c21",
+        "filename": "tools/config.cmake.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-12T05:28:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad182cd4_6451aea1",
       "range": {
         "startLine": 13,
         "startChar": 4,
@@ -123,6 +213,48 @@
         "endLine": 26,
         "endChar": 24
       },
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e1a493_6b009df0",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-12T05:28:13Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "70d035c6_ccf35f16",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1733d8b_35dc188b",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-12T05:28:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eae54464_ee15daef",
       "revId": "c97754fe1197ea23a23643f516996db6c662cebe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
