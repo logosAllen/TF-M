@@ -16,6 +16,46 @@
       "message": "Please check my comment.",
       "revId": "a6c4267fa0961e2461febfe49abeaed730aac16c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881bc0e8_c589668f",
+        "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-12T05:53:15Z",
+      "side": 1,
+      "message": "Don\u0027t you need an \"AND\"?\nBTW, plat_test.c should have nothing to do with the Platform Partition.\nYou should be able to ignore it.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 75
+      },
+      "revId": "a6c4267fa0961e2461febfe49abeaed730aac16c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f16312_6f115011",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-12T05:53:15Z",
+      "side": 1,
+      "message": "Unnecessary blank line here.",
+      "revId": "a6c4267fa0961e2461febfe49abeaed730aac16c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
