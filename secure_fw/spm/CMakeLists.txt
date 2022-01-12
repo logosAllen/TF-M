@@ -96,6 +96,13 @@ if (TEST_PSA_API STREQUAL IPC)
         ${CMAKE_BINARY_DIR}/generated/api-tests/platform/manifests/auto_generated/load_info_server_partition_psa.c
     )
 endif()
+if(TFM_PSA_API)
+    if(CONFIG_TFM_SPM_BACKEND_SFN)
+        set(TFM_CONN_HANDLE_MAX_NUM             2          CACHE STRING    "The maximal number of currently running partitions")
+    else()
+        set(TFM_CONN_HANDLE_MAX_NUM             16           CACHE STRING    "The maximal number of currently running partitions")
+    endif()
+endif()
 
 target_link_libraries(tfm_spm
     PUBLIC
@@ -121,6 +128,8 @@ target_compile_definitions(tfm_spm
         $<$<BOOL:${TFM_NS_MANAGE_NSID}>:TFM_NS_MANAGE_NSID>
         $<$<BOOL:${CONFIG_TFM_SPM_BACKEND_IPC}>:CONFIG_TFM_SPM_BACKEND_IPC>
         $<$<BOOL:${CONFIG_TFM_SPM_BACKEND_SFN}>:CONFIG_TFM_SPM_BACKEND_SFN>
+        $<$<BOOL:${TFM_PSA_API}>:TFM_CONN_HANDLE_MAX_NUM=${TFM_CONN_HANDLE_MAX_NUM}>
+
         # CONFIG_TFM_FP
         $<$<STREQUAL:${CONFIG_TFM_FP},hard>:CONFIG_TFM_FP=2>
         $<$<STREQUAL:${CONFIG_TFM_FP},soft>:CONFIG_TFM_FP=0>
