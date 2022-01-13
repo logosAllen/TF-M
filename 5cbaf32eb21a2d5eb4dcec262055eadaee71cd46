@@ -51,6 +51,24 @@
       "parentUuid": "ee588144_f10b9887",
       "revId": "5cbaf32eb21a2d5eb4dcec262055eadaee71cd46",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3101e078_792c1243",
+        "filename": "secure_fw/partitions/crypto/crypto_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-13T18:29:35Z",
+      "side": 1,
+      "message": "Yes, exactly. For the first call the handle must be equal to the invalid value. Then, if a multiple alloc is called without finishing the existing operation, that means that it\u0027s called out of sequence, hence the bad state.",
+      "parentUuid": "c0c95eba_83a2b14a",
+      "revId": "5cbaf32eb21a2d5eb4dcec262055eadaee71cd46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
