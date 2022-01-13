@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee588144_f10b9887",
+        "filename": "secure_fw/partitions/crypto/crypto_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2022-01-13T18:22:36Z",
+      "side": 1,
+      "message": "I understand the logic behind returning `PSA_ERROR_BAD_STATE`: the docs recommend returning that error in cases where multipart operations are called out of sequence, which is what is happening here. However, I\u0027m confused as to why this function originally returned only `PSA_ERROR_INVALID_HANDLE` if the handle is not equal to `TFM_CRYPTO_INVALID_HANDLE`, i.e., it is valid?",
+      "revId": "5cbaf32eb21a2d5eb4dcec262055eadaee71cd46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
