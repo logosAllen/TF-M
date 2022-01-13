@@ -55,6 +55,8 @@ set(TFM_EXCEPTION_INFO_DUMP             OFF         CACHE BOOL      "On fatal er
 set(CONFIG_TFM_SPE_FP                   0           CACHE STRING    "FP ABI type in SPE: 0-software, 1-hybird, 2-hardware")
 set(CONFIG_TFM_LAZY_STACKING_SPE        OFF         CACHE BOOL      "Disable lazy stacking from SPE")
 
+set(TFM_STACK_WATERMARKS                OFF         CACHE BOOL      "Whether to pre-fill partition stacks with a set value to help determine stack usage")
+
 ############################ Platform ##########################################
 
 set(TFM_MULTI_CORE_TOPOLOGY             OFF         CACHE BOOL      "Whether to build for a dual-cpu architecture")

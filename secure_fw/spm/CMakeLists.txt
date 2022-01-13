@@ -119,6 +119,8 @@ target_compile_definitions(tfm_spm
         CONFIG_TFM_SPE_FP=${CONFIG_TFM_SPE_FP}
         $<$<BOOL:${CONFIG_TFM_SPM_BACKEND_IPC}>:CONFIG_TFM_SPM_BACKEND_IPC>
         $<$<BOOL:${CONFIG_TFM_SPM_BACKEND_SFN}>:CONFIG_TFM_SPM_BACKEND_SFN>
+        $<$<BOOL:${TFM_STACK_WATERMARKS}>:TFM_STACK_WATERMARKS>
+        $<$<BOOL:${TFM_STACK_WATERMARKS}>:STACK_WATERMARK_VAL=0xdeadbeef>
 )
 
 target_compile_options(tfm_spm

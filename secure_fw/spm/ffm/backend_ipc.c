@@ -126,12 +126,51 @@ static void ipc_comp_init_assuredly(struct partition_t *p_pt,
 #endif
 
     }
+#ifdef TFM_STACK_WATERMARKS
+    for (int i=0; i < p_pldi->stack_size / 4; i++) {
+        *((uint32_t *)LOAD_ALLOCED_STACK_ADDR(p_pldi) + i) = STACK_WATERMARK_VAL;
+    }
+#endif
 
     thrd_start(&p_pt->thrd,
                POSITION_TO_ENTRY(p_pldi->entry, thrd_fn_t), p_param,
                LOAD_ALLOCED_STACK_ADDR(p_pldi),
                LOAD_ALLOCED_STACK_ADDR(p_pldi) + p_pldi->stack_size);
 }
+
+#ifdef TFM_STACK_WATERMARKS
+/* Returns the number of bytes of stack that have been used by the specified partition */
+static uint32_t used_stack(struct partition_t *p_pt)
+{
+    const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
+    uint32_t used_words = 0;
+
+    for (const uint32_t *p = LOAD_ALLOCED_STACK_ADDR(p_pldi);
+         p < LOAD_ALLOCED_STACK_ADDR(p_pldi) + p_pldi->stack_size;
+         p++) {
+        if (*p != STACK_WATERMARK_VAL) {
+            break;
+        }
+        used_words++;
+    }
+
+    return used_words * 4;
+}
+
+#include "tfm_spm_log.h"
+
+void dump_used_stacks(void)
+{
+    struct partition_t *p_pt;
+
+    SPMLOG_INFMSG("Used stack sizes report\r\n");
+    UNI_LIST_FOR_EACH(p_pt, PARTITION_LIST_ADDR) {
+        SPMLOG_INFMSGVAL("Partition id: ", p_pt->p_ldinf->pid);
+        SPMLOG_INFMSGVAL("    Stack bytes: ", p_pt->p_ldinf->stack_size);
+        SPMLOG_INFMSGVAL("    Stack bytes used: ", used_stack(p_pt));
+    }
+}
+#endif
 
 static uint32_t ipc_system_run(void)
 {
