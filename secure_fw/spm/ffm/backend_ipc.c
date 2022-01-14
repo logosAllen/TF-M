@@ -158,16 +158,18 @@ static uint32_t used_stack(struct partition_t *p_pt)
 }
 
 #include "tfm_spm_log.h"
+#define SPMLOG(x) tfm_hal_output_spm_log((x), sizeof(x))
+#define SPMLOG_VAL(x, y) spm_log_msgval((x), sizeof(x), y)
 
 void dump_used_stacks(void)
 {
     struct partition_t *p_pt;
 
-    SPMLOG_INFMSG("Used stack sizes report\r\n");
+    SPMLOG("Used stack sizes report\r\n");
     UNI_LIST_FOR_EACH(p_pt, PARTITION_LIST_ADDR) {
-        SPMLOG_INFMSGVAL("Partition id: ", p_pt->p_ldinf->pid);
-        SPMLOG_INFMSGVAL("    Stack bytes: ", p_pt->p_ldinf->stack_size);
-        SPMLOG_INFMSGVAL("    Stack bytes used: ", used_stack(p_pt));
+        SPMLOG_VAL("  Partition id: ", p_pt->p_ldinf->pid);
+        SPMLOG_VAL("    Stack bytes: ", p_pt->p_ldinf->stack_size);
+        SPMLOG_VAL("    Stack bytes used: ", used_stack(p_pt));
     }
 }
 #endif
