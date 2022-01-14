@@ -16,6 +16,40 @@
       "message": "The failure in the CI is due to the usage of the mbed TLS _ALT based APIs in some platforms (e.g. STM). The test needs to be updated to cover this corner case by the addition of this patch in the tests:\n\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/13484\n\nThe test needs to be merged first before the CI can be re-run successfully on this patch.",
       "revId": "cb5b226ca341b6a7069a9a79a52234f606611b32",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f57904f_b8ad37b6",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-14T08:05:56Z",
+      "side": 1,
+      "message": "Perhaps it might be more readable to collect TFM_PSA_API code together:\n\n#ifdef TFM_PSA_API\n    size_t out_len \u003d ARRAY_SIZE(out_vec);\n\n    if (ciphertext \u003d\u003d NULL || ciphertext_size \u003d\u003d 0) {\n        out_len--;\n    }\n    if ((out_len \u003d\u003d 3) \u0026\u0026 (ciphertext_length \u003d\u003d NULL)) {\n        return PSA_ERROR_INVALID_ARGUMENT;\n    }\n\n    status \u003d psa_call(TFM_CRYPTO_HANDLE, PSA_IPC_CALL,\n                      in_vec, ARRAY_SIZE(in_vec),\n                      out_vec, out_len);\n    if (status !\u003d PSA_SUCCESS) {\n        return status;\n    }\n\n    *tag_length \u003d out_vec[1].len;\n    \n    if (out_len \u003d\u003d 3) {\n        *ciphertext_length \u003d out_vec[2].len;\n    } else {\n        *ciphertext_length \u003d 0;\n    }\n#else\n    status \u003d API_DISPATCH(tfm_crypto_aead_finish,\n                          TFM_CRYPTO_AEAD_FINISH);\n    if (status !\u003d PSA_SUCCESS) {\n        return status;\n    }\n\n    *tag_length \u003d out_vec[1].len;\n    *ciphertext_length \u003d out_vec[2].len;\n#endif\n \n     return status;",
+      "revId": "cb5b226ca341b6a7069a9a79a52234f606611b32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "246e519e_69a6cee1",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-14T08:05:56Z",
+      "side": 1,
+      "message": "Does it make sense to continue filling output vector if aead_finish() fails?\nShall it return error code immediately?",
+      "revId": "cb5b226ca341b6a7069a9a79a52234f606611b32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

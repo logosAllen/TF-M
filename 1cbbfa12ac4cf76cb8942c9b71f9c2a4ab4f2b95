@@ -81,6 +81,30 @@
       },
       "revId": "1cbbfa12ac4cf76cb8942c9b71f9c2a4ab4f2b95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdafd307_24f6c147",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-14T08:05:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9260b345_f8ff0d73",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 5
+      },
+      "revId": "1cbbfa12ac4cf76cb8942c9b71f9c2a4ab4f2b95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
