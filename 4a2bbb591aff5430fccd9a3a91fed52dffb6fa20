@@ -16,6 +16,24 @@
       "message": "to test with CI , mcuboot version needs to be updated. Simultaneously, I push to set  a mcuboot 1.8.1\nversion, that will update imgtool pypi version. ",
       "revId": "4a2bbb591aff5430fccd9a3a91fed52dffb6fa20",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64688b7c_beb3e2ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-14T08:35:51Z",
+      "side": 1,
+      "message": "Hi Michel, upgrading MCUboot requires full tests against all the platforms. It requires all partners to participant in the tests. It will cost a lot.\n\nCan you please propose the upgrade in the mailing list or the tech forum and discuss the schedule?",
+      "parentUuid": "0a1f40e5_3c304471",
+      "revId": "4a2bbb591aff5430fccd9a3a91fed52dffb6fa20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
