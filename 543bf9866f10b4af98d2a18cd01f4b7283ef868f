@@ -22,6 +22,30 @@
       },
       "revId": "543bf9866f10b4af98d2a18cd01f4b7283ef868f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bf26d7_928a3221",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-14T06:10:40Z",
+      "side": 1,
+      "message": "For SFN interfaces, no.\nI have to admit this does not look nice.\nBut so far I couldn\u0027t figure out something else.",
+      "parentUuid": "4c3fc151_13a8d31a",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "543bf9866f10b4af98d2a18cd01f4b7283ef868f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
