@@ -16,6 +16,23 @@
       "message": "Staging CI passed: https://ci.staging.trustedfirmware.org/blue/organizations/jenkins/tf-m-nightly/detail/tf-m-nightly/264/pipeline/",
       "revId": "802f0f76563f557ffae635945b6153f8bfb0d4d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ef7a30_627c19a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-14T08:49:47Z",
+      "side": 1,
+      "message": "Per-patch CI fails due to docs issue. Other builds all succeed.",
+      "revId": "802f0f76563f557ffae635945b6153f8bfb0d4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
