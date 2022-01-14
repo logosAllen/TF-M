@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fa1551a_f3e597b3",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-14T06:20:25Z",
+      "side": 1,
+      "message": "Well, this aligns with the partition_load_info.template.",
+      "parentUuid": "450d45f8_d25f4499",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "dc1f6a10b24f4f0bf28d3e3bf56e75de530a0233",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87d298ca_49de19d4",
         "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-29T06:26:19Z",
       "side": 1,
       "message": "If there is only one service, is it necessary to define an array?",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "dc1f6a10b24f4f0bf28d3e3bf56e75de530a0233",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a37e437_8459453d",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-14T06:20:25Z",
+      "side": 1,
+      "message": "This has to be compatible with the static_load.c",
+      "parentUuid": "87d298ca_49de19d4",
       "range": {
         "startLine": 25,
         "startChar": 36,
