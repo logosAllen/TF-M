@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07bbb3e_87f6b90e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-15T00:14:21Z",
+      "side": 1,
+      "message": "CI is passing all jobs but the \"docs\" stage which is a known failure and can be ignored.\n\nhttps://ci.trustedfirmware.org/blue/organizations/jenkins/tf-m-build-and-test/detail/tf-m-build-and-test/3526/pipeline",
+      "revId": "62ef22746d2acc262155d95aa4bd7a571c3dd188",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
