@@ -33,6 +33,24 @@
       "message": "In the gcc version, the comment says that CMAKE_C_COMPILER_VERSION is not guaranteed to be defined. Is that also true here?",
       "revId": "9a91ec8639964cb136d32a42e2b113a13f5a7817",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e33da2_01053c09",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-15T13:05:58Z",
+      "side": 1,
+      "message": "I guess not. Besides, Armclang reload() is called after all configurations are settled. Therefore, the version variable is ready for check.",
+      "parentUuid": "11eeb574_ea4c59bb",
+      "revId": "9a91ec8639964cb136d32a42e2b113a13f5a7817",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
