@@ -33,6 +33,23 @@
       "message": "Verified on PSoC 64 locally with GNUARM, TEST_NS \u003d ON, TEST_S \u003d ON. ",
       "revId": "8674296888c943b15510776945a606cbeca36a3f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af6b8d0_081fb2ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-17T03:36:14Z",
+      "side": 1,
+      "message": "@Chris, can you pls take a look at this patch and its peer https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/13298?",
+      "revId": "8674296888c943b15510776945a606cbeca36a3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
