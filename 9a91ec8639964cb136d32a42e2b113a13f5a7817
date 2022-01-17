@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bbd0a7_33ccaaf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-17T02:04:13Z",
+      "side": 1,
+      "message": "CI failed due to docs build known issue.\nCI uses Armclang 7.3.1. I tested it locally and the check can capture Armclang 6.15. So both range boundary of Armclang check is verified.",
+      "parentUuid": "1fa91902_3afaf062",
+      "revId": "9a91ec8639964cb136d32a42e2b113a13f5a7817",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11eeb574_ea4c59bb",
