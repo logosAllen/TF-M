@@ -16,6 +16,178 @@
       "message": "Please check my comments.",
       "revId": "087c9f139937fe46bd58506911642238bc1854bd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbe3ca1_2dd10dd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-17T02:57:39Z",
+      "side": 1,
+      "message": "Does the CI failure need to be fixed?",
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2eb02b_310306ea",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/gcc/startup_cmsdk_musca_s.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-17T02:57:39Z",
+      "side": 1,
+      "message": "I believe this one was missed to be removed?",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 6
+      },
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a463d17_467b8edd",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-17T02:57:39Z",
+      "side": 1,
+      "message": "Nit: suggest to add new line between code blocks.",
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b98b5e_b82c4e57",
+        "filename": "platform/ext/target/arm/musca_s1/target_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-17T02:57:39Z",
+      "side": 1,
+      "message": "So both timer0 and timer1 is NS timer now?\nNo, it is set as Secure Timer in line #527.\nAnd looks like this NOT_CONFIGURE is only used by Library Model.\nI still don\u0027t understand what\u0027s this change for?\nDO_NOT_CONFIGURE means do not configure to Secure.\nSince this should be configured to Secure, why is it changed to DO_NOT_CONFIGURE.",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4affc5bc_02a9d17b",
+        "filename": "platform/ext/target/arm/musca_s1/target_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-17T02:57:39Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary.\nYou are defining a general timer 1 peripheral here.\nFPU TEST or not, does not affect the definition of the struct.\nYou might be referencing the tfm_peripheral_FF_TEST_UART_REGION below.\nBut that was specific to \"FF_TEST\" and I don\u0027t know they named it like that. Maybe in the FF test codes they have the tfm_peripheral_FF_TEST_UART_REGION.\nBut your timer1 is different, so I suggest to remove #ifdef TEST_NS_FPU",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ceab23_226defe2",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-17T02:57:39Z",
+      "side": 1,
+      "message": "Is this also for development purpose like the timer1_counter?",
+      "range": {
+        "startLine": 19,
+        "startChar": 18,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e18d3c_a8d6084a",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_peripherals_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-17T02:57:39Z",
+      "side": 1,
+      "message": "Uncessary to me as explained in the other file.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920cd6d5_13a4f18e",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_peripherals_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-17T02:57:39Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
