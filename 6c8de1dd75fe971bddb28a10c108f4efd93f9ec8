@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a7bc14_acef06b1",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-17T06:25:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "486cf9bc_62876678",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "6c8de1dd75fe971bddb28a10c108f4efd93f9ec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cabaab3_9a4b3c39",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-17T05:56:48Z",
       "side": 1,
       "message": "Nit: I think this can be removed.",
+      "range": {
+        "startLine": 22,
+        "startChar": 20,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "6c8de1dd75fe971bddb28a10c108f4efd93f9ec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ad3c84_dd8efa27",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-17T06:25:51Z",
+      "side": 1,
+      "message": "Python needs the line continuation. Otherwise, error will occur.",
+      "parentUuid": "3cabaab3_9a4b3c39",
       "range": {
         "startLine": 22,
         "startChar": 20,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "162afa88_f6bdc1d6",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-17T06:25:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14782015_5f660441",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 74
+      },
+      "revId": "6c8de1dd75fe971bddb28a10c108f4efd93f9ec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13141d16_93db7e29",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-17T05:56:48Z",
       "side": 1,
       "message": "I don\u0027t think you need this.\nThe \"context\" is built in main() and is passed here.",
+      "range": {
+        "startLine": 337,
+        "startChar": 8,
+        "endLine": 339,
+        "endChar": 40
+      },
+      "revId": "6c8de1dd75fe971bddb28a10c108f4efd93f9ec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f145380_bc022a3e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-17T06:25:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13141d16_93db7e29",
       "range": {
         "startLine": 337,
         "startChar": 8,
