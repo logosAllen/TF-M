@@ -91,8 +91,7 @@ void sfn_comp_init_assuredly(struct partition_t *p_pt, uint32_t service_set)
 
     p_pt->p_msg = NULL;
     p_pt->state = SFN_PARTITION_STATE_NOT_INITED;
-
-    THRD_SYNC_INIT(&p_pt->waitobj);
+    p_pt->p_waiting_on = NULL;
 
     /*
      * Built-in partitions still have thread instances: NS Agent (TZ) and

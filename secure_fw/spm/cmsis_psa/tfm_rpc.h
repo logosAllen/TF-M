@@ -180,7 +180,7 @@ __STATIC_INLINE bool is_tfm_rpc_msg(const struct tfm_msg_body_t *msg)
      * This condition check should be improved after TF-M non-secure client ID
      * management is implemented.
      */
-    if (msg && (msg->msg.client_id <= 0) && !msg->ack_evnt.owner) {
+    if (msg && (msg->msg.client_id <= 0) && !msg->p_client->p_waiting_on) {
         return true;
     }
 
