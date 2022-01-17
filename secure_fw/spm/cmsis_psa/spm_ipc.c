@@ -449,7 +449,6 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
     /* Clear message buffer before using it */
     spm_memset(&msg->msg, 0, sizeof(psa_msg_t));
 
-    THRD_SYNC_INIT(&msg->ack_evnt);
     msg->magic = TFM_MSG_MAGIC;
     msg->service = service;
     msg->p_client = GET_CURRENT_COMPONENT();
@@ -698,14 +697,6 @@ void update_caller_outvec_len(struct tfm_msg_body_t *msg)
      * FixeMe: abstract these part into dedicated functions to avoid
      * accessing thread context in psa layer
      */
-    /*
-     * If it is a NS request via RPC, the owner of this message is not set.
-     * Or if it is a SFN message, it does not have owner thread state either.
-     */
-    if ((!is_tfm_rpc_msg(msg)) && (msg->sfn_magic != TFM_MSG_MAGIC_SFN)) {
-        TFM_CORE_ASSERT(msg->ack_evnt.owner->state == THRD_STATE_BLOCK);
-    }
-
     for (i = 0; i < PSA_MAX_IOVEC; i++) {
         if (msg->msg.out_size[i] == 0) {
             continue;
@@ -731,10 +722,31 @@ void spm_assert_signal(void *p_pt, psa_signal_t signal)
     partition->signals_asserted |= signal;
 
     if (partition->signals_waiting & signal) {
-        thrd_wake_up(&partition->waitobj,
-                     partition->signals_asserted & partition->signals_waiting);
+        spm_partition_wake_up(
+                    partition,
+                    &partition->thrd,
+                    partition->signals_asserted & partition->signals_waiting);
+
         partition->signals_waiting &= ~signal;
     }
 
     CRITICAL_SECTION_LEAVE(cs_assert);
+}
+
+void spm_partition_wait_on(struct partition_t *p_ptn, void *p_wait_obj)
+{
+    TFM_CORE_ASSERT(p_ptn->p_waiting_on == NULL);
+
+    p_ptn->p_waiting_on = p_wait_obj;
+    thrd_set_state(&p_ptn->thrd, THRD_STATE_BLOCK);
+}
+
+void spm_partition_wake_up(struct partition_t *p_ptn,
+                           void *p_obj, uint32_t ret_val)
+{
+    if (p_ptn->p_waiting_on == p_obj) {
+        tfm_arch_set_context_ret_code(&p_ptn->ctx_ctrl, ret_val);
+        thrd_set_state(&p_ptn->thrd, THRD_STATE_RUNNABLE);
+        p_ptn->p_waiting_on = NULL;
+    }
 }
