@@ -122,6 +122,24 @@
       "parentUuid": "87b2f835_51f63657",
       "revId": "cb5b226ca341b6a7069a9a79a52234f606611b32",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89078527_69baadee",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-17T10:00:16Z",
+      "side": 1,
+      "message": "They are not sensitive parameters. In this particular case, out_vec[2].len is just the tag length which is a known quantity based on the algorithm chosen, while out_vec[1].len is the actual size of the remaining encrypted data, which is not sensitive. Also, it\u0027s worth noting that the handling of output parameters is already taken care of by the mbedcrypto side of the API (i.e. the backend), so the safest option is to let the backend decide and in the TF-M side of the API just propagate those value from the backend up to the caller like we\u0027re doing here.",
+      "parentUuid": "6ec726dd_092c2096",
+      "revId": "cb5b226ca341b6a7069a9a79a52234f606611b32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
