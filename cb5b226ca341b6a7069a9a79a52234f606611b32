@@ -104,6 +104,24 @@
       "parentUuid": "246e519e_69a6cee1",
       "revId": "cb5b226ca341b6a7069a9a79a52234f606611b32",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec726dd_092c2096",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-17T02:47:25Z",
+      "side": 1,
+      "message": "Ack. The out_vec[1]/[2].len is not sensitive information, right?",
+      "parentUuid": "87b2f835_51f63657",
+      "revId": "cb5b226ca341b6a7069a9a79a52234f606611b32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
