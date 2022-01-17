@@ -69,12 +69,8 @@
 /* Message struct to collect parameter from client */
 struct tfm_msg_body_t {
     int32_t magic;
-    struct partition_t *p_client;      /* Caller partition              */
-    struct service_t *service;         /* RoT service pointer           */
-    union {
-        struct sync_obj_t ack_evnt;    /* IPC - Ack response event       */
-        uint32_t sfn_magic;            /* SFN - Indicate a SFN message   */
-    };
+    struct partition_t *p_client;      /* Caller partition               */
+    struct service_t *service;         /* RoT service pointer            */
     psa_msg_t msg;                     /* PSA message body               */
     psa_invec invec[PSA_MAX_IOVEC];    /* Put in/out vectors in msg body */
     psa_outvec outvec[PSA_MAX_IOVEC];
@@ -105,7 +101,7 @@ struct partition_t {
     uint32_t                           signals_allowed;
     uint32_t                           signals_waiting;
     uint32_t                           signals_asserted;
-    struct sync_obj_t                  waitobj;
+    void                               *p_waiting_on;
     union {
         struct thread_t                thrd;            /* IPC model */
         uint32_t                       state;           /* SFN model */
@@ -443,6 +439,19 @@ void update_caller_outvec_len(struct tfm_msg_body_t *msg);
  * Assert a signal to given partition.
  */
 void spm_assert_signal(void *p_pt, psa_signal_t signal);
+
+/*
+ * Wait on one object, the object can be
+ * partition/thread/handle/internal_message.
+ */
+void spm_partition_wait_on(struct partition_t *p_ptn, void *p_wait_obj);
+
+/*
+ * Wake up the partition with a state-changed object. If the partition
+ * is waiting for this given object, set the given return result.
+ */
+void spm_partition_wake_up(struct partition_t *p_ptn,
+                           void *p_obj, uint32_t ret_val);
 
 #ifdef CONFIG_TFM_PSA_API_CROSS_CALL
 

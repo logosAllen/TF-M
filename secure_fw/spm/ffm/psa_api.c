@@ -479,7 +479,7 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
     }
 
     /*
-     * thrd_wait_on() blocks the caller thread if no signals are available.
+     * spm_partition_wait_on() blocks the caller thread if no avail signals.
      * In this case, the return value of this function is temporary set into
      * runtime context. After new signal(s) are available, the return value
      * is updated with the available signal(s) and blocked thread gets to run.
@@ -487,7 +487,7 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
     if (timeout == PSA_BLOCK &&
         (partition->signals_asserted & signal_mask) == 0) {
         partition->signals_waiting = signal_mask;
-        thrd_wait_on(&partition->waitobj, CURRENT_THREAD);
+        spm_partition_wait_on(partition, CURRENT_THREAD);
     }
 
     return partition->signals_asserted & signal_mask;

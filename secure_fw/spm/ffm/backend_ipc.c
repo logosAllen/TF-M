@@ -67,8 +67,11 @@ static psa_status_t ipc_messaging(struct service_t *service,
     p_owner->signals_asserted |= signal;
 
     if (p_owner->signals_waiting & signal) {
-        thrd_wake_up(&p_owner->waitobj,
-                     (p_owner->signals_asserted & p_owner->signals_waiting));
+        spm_partition_wake_up(
+                        p_owner,
+                        &p_owner->thrd,
+                        p_owner->signals_asserted & p_owner->signals_waiting);
+
         p_owner->signals_waiting &= ~signal;
     }
     CRITICAL_SECTION_LEAVE(cs_assert);
@@ -79,7 +82,7 @@ static psa_status_t ipc_messaging(struct service_t *service,
      */
 
     if (!is_tfm_rpc_msg(msg)) {
-        thrd_wait_on(&msg->ack_evnt, CURRENT_THREAD);
+        spm_partition_wait_on(msg->p_client, msg);
     }
 
     return PSA_SUCCESS;
@@ -90,7 +93,7 @@ static int32_t ipc_replying(struct tfm_msg_body_t *p_msg, int32_t status)
     if (is_tfm_rpc_msg(p_msg)) {
         tfm_rpc_client_call_reply(p_msg, status);
     } else {
-        thrd_wake_up(&p_msg->ack_evnt, status);
+        spm_partition_wake_up(p_msg->p_client, p_msg, status);
     }
 
     /*
@@ -109,8 +112,8 @@ static void ipc_comp_init_assuredly(struct partition_t *p_pt,
     void *p_param = NULL;
 
     p_pt->signals_allowed |= PSA_DOORBELL | service_setting;
+    p_pt->p_waiting_on = NULL;
 
-    THRD_SYNC_INIT(&p_pt->waitobj);
     BI_LIST_INIT_NODE(&p_pt->msg_list);
 
     THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
