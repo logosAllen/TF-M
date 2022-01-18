@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815555cb_e4860329",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-18T20:36:52Z",
+      "side": 1,
+      "message": "No need for a critical section here?",
+      "revId": "5cadd1ebc16705d1652232a116602574b4cdd8e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
