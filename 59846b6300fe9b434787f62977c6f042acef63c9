@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbc53730_340a9c34",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-18T09:26:18Z",
+      "side": 1,
+      "message": "Good point. The number of maxinum concurrently runing partitions is 2. I will change it to 2.",
+      "parentUuid": "af38673d_50361d20",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "59846b6300fe9b434787f62977c6f042acef63c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a4c81d1_ec6ac192",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-18T08:45:58Z",
       "side": 1,
       "message": "sfn_magic was added to indicate a message is for SFN service. It can be replaced by a flag.",
+      "range": {
+        "startLine": 80,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "59846b6300fe9b434787f62977c6f042acef63c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcc3254_64337bb9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-18T09:26:18Z",
+      "side": 1,
+      "message": "That\u0027s why I marked \"TODO\" here.",
+      "parentUuid": "4a4c81d1_ec6ac192",
       "range": {
         "startLine": 80,
         "startChar": 39,
