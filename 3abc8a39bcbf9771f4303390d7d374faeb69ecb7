@@ -22,6 +22,30 @@
       },
       "revId": "3abc8a39bcbf9771f4303390d7d374faeb69ecb7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7639246c_2e53e698",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_pools.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-18T09:46:55Z",
+      "side": 1,
+      "message": "line 96 checks data \u003c chunks_start. In line 89, chunks_start \u003d (uintptr_t)(pool-\u003echunks).\npool-\u003echunks is that start address of elements in pool. But the connect_handle start from the \"data\" field in struct tfm_pool_chunk_t. See https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/cmsis_psa/tfm_pools.c#n75\nSo the address of connect_handle should start from chunks_start + offsetof(struct tfm_pool_chunk_t, data).",
+      "parentUuid": "71783370_955228df",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 68
+      },
+      "revId": "3abc8a39bcbf9771f4303390d7d374faeb69ecb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
