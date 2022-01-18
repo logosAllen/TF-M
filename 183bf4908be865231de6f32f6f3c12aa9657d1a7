@@ -16,6 +16,23 @@
       "message": "Peer tf-m-tests patch: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/13518",
       "revId": "183bf4908be865231de6f32f6f3c12aa9657d1a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1b641a_5f49e14c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-18T07:09:37Z",
+      "side": 1,
+      "message": "Manually tested in the following combinations on AN521 in IPC model\n- TEST_BL2\u003d ON/OFF\n- TEST_NS\u003dON/OFF\n- TEST_S\u003dON/OFF\n- NS\u003dON/OFF",
+      "revId": "183bf4908be865231de6f32f6f3c12aa9657d1a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
