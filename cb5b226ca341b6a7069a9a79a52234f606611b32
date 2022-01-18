@@ -140,6 +140,24 @@
       "parentUuid": "6ec726dd_092c2096",
       "revId": "cb5b226ca341b6a7069a9a79a52234f606611b32",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608280d4_b6ed2d33",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-18T08:38:07Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "89078527_69baadee",
+      "revId": "cb5b226ca341b6a7069a9a79a52234f606611b32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
