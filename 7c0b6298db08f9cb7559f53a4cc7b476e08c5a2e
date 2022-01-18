@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbc9070_99f0c44f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-01-18T09:10:54Z",
+      "side": 1,
+      "message": "I\u0027ve had a look at the code that\u0027s failing for the FF tests, and it seems that it\u0027s a cmake block tagged with #workaround. Instead of putting in another workaround to fix the original workaround, I\u0027d prefer to spend at least a bit of time seeing if we can fix this by restructuring the cmake for FF tests first",
+      "revId": "7c0b6298db08f9cb7559f53a4cc7b476e08c5a2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
