@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e8ad6d9_7f878c24",
+        "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-18T03:25:06Z",
+      "side": 1,
+      "message": "If you search the APIs in plat_test.c, you would find they are only called by test codes.\nSo they are essentially platform test supports.\nI\u0027ve removed it for AN521, I believe it\u0027s the same for other platforms.",
+      "parentUuid": "f2a75773_8a720feb",
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7543f58_0f41130a",
         "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
         "patchSetId": 6
@@ -65,6 +83,30 @@
       "writtenOn": "2022-01-17T06:23:48Z",
       "side": 1,
       "message": "I\u0027m not sure if it is a good idea to put drivers into sprt.",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 73
+      },
+      "revId": "087c9f139937fe46bd58506911642238bc1854bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca567654_8f3effbc",
+        "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-18T03:25:06Z",
+      "side": 1,
+      "message": "It may be not.\nBut we don\u0027t have any driver Secure Partitions so far.\nAnd if the drivers have codes only (no data), putting them to SPRT for test purposes only is OK.\nWe did the same for SLIH/FLIH tests.",
+      "parentUuid": "b7543f58_0f41130a",
       "range": {
         "startLine": 130,
         "startChar": 8,
