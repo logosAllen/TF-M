@@ -33,6 +33,23 @@
       "message": "cppcheck failure is unrelated and due to issue on servers for compiler toolchain not found. This patch overall is good to be merged after assessing Summer comments and previous +1 from David.",
       "revId": "c26af639ed463b02d44180dab863176a3119ed8a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3993c0_e590b711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-01-18T13:14:43Z",
+      "side": 1,
+      "message": "Good to merge, Considering the past +1 from David Hu and known issue with cppcheck build in OpenCI. The same code passed cppcheck yesterday.",
+      "revId": "c26af639ed463b02d44180dab863176a3119ed8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
