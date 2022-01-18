@@ -33,7 +33,6 @@
 #include "tfm_rpc.h"
 #include "tfm_core_trustzone.h"
 #include "lists.h"
-#include "tfm_pools.h"
 #include "region.h"
 #include "psa_manifest/pid.h"
 #include "ffm/backend.h"
@@ -45,9 +44,17 @@
 #if defined(CONFIG_TFM_PARTITION_META)
 #include "tfm_hal_memory_symbols.h"
 #endif
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+#include "tfm_pools.h"
+
+/* Pools */
+TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct conn_handle_t),
+                 CONFIG_TFM_CONN_HANDLE_MAX_NUM);
 
 #if !(defined CONFIG_TFM_CONN_HANDLE_MAX_NUM) || (CONFIG_TFM_CONN_HANDLE_MAX_NUM == 0)
 #error "CONFIG_TFM_CONN_HANDLE_MAX_NUM must be defined and not zero."
+#endif
+
 #endif
 
 /* Partition and service runtime data list head/runtime data table */
@@ -59,13 +66,11 @@ struct service_t *stateless_services_ref_tbl[STATIC_HANDLE_NUM_LIMIT];
 static uintptr_t *partition_meta_indicator_pos = NULL;
 #endif
 
-/* Pools */
-TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct conn_handle_t),
-                 CONFIG_TFM_CONN_HANDLE_MAX_NUM);
-
 extern uint32_t scheduler_lock;
 
 /*********************** Connection handle conversion APIs *******************/
+
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
 
 #define CONVERSION_FACTOR_BITOFFSET    3
 #define CONVERSION_FACTOR_VALUE        (1 << CONVERSION_FACTOR_BITOFFSET)
@@ -75,19 +80,41 @@ extern uint32_t scheduler_lock;
 #if CONVERSION_FACTOR_VALUE > CONVERSION_FACTOR_VALUE_MAX
 #error "CONVERSION FACTOR OUT OF RANGE"
 #endif
+/*
+ * Max user handle value from handle pool after conversion. Max partition id
+ * is 6000, (USER_HANDLE_VALUE_POOL_LIMIT + 6000) must be less than 0x3FFFFFFF
+ * to avoid confliction with stateless handle.
+ */
+#define USER_HANDLE_VALUE_POOL_LIMIT                                        \
+    ((POOL_BUFFER_SIZE(conn_handle_pool) << CONVERSION_FACTOR_BITOFFSET) +  \
+     CLIENT_HANDLE_VALUE_MIN + CONVERSION_FACTOR_VALUE_MAX)
 
 static uint32_t loop_index;
+
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+
+/*
+ * Max user handle value from handle pool after conversion. Max partition id
+ * is 6000, (USER_HANDLE_VALUE_POOL_LIMIT + 6000) must be less than 0x3FFFFFFF
+ * to avoid confliction with stateless handle.
+ */
+#define USER_HANDLE_VALUE_POOL_LIMIT    0x20
+
+/* Partition pool address is used for validating static SFN handle. */
+REGION_DECLARE(Image$$, ER_PART_RT_POOL, $$ZI$$Base);
+REGION_DECLARE(Image$$, ER_PART_RT_POOL, $$ZI$$Limit);
+
+#endif
 
 /*
  * A handle instance psa_handle_t allocated inside SPM is actually a memory
  * address among the handle pool. Return this handle to the client directly
- * exposes information of secure memory address. In this case, converting the
- * handle into another value does not represent the memory address to avoid
- * exposing secure memory directly to clients.
+ * exposes information of secure memory address. In this case, the function
+ * converts the handle into another value does not represent the memory
+ * address to avoid exposing secure memory directly to clients.
  *
- * This function converts the handle instance into another value by scaling the
- * handle in pool offset, the converted value is named as a user handle.
- *
+ * 1. If the handle is allocated from handle pool, scale the handle in pool
+ * offset, convert it into an implicit unique value as the user handle.
  * The formula:
  *  user_handle = (handle_instance - POOL_START) * CONVERSION_FACTOR_VALUE +
  *                CLIENT_HANDLE_VALUE_MIN + loop_index
@@ -96,8 +123,13 @@ static uint32_t loop_index;
  *  exceed CONVERSION_FACTOR_VALUE_MAX.
  *
  *  handle_instance in RANGE[POOL_START, POOL_END]
- *  user_handle     in RANGE[CLIENT_HANDLE_VALUE_MIN, 0x3FFFFFFF]
+ *  user_handle     in RANGE[CLIENT_HANDLE_VALUE_MIN,
+ *                           USER_HANDLE_VALUE_POOL_LIMIT]
  *  loop_index      in RANGE[0, CONVERSION_FACTOR_VALUE - 1]
+ *
+ * 2. If the handle is a static address inside partition_t, add the partition
+ * id value from partition load info to USER_HANDLE_VALUE_POOL_LIMIT,
+ * to make the value unique.
  *
  *  note:
  *  loop_index is used to promise same handle instance is converted into
@@ -107,10 +139,18 @@ psa_handle_t tfm_spm_to_user_handle(struct conn_handle_t *handle_instance)
 {
     psa_handle_t user_handle;
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
     loop_index = (loop_index + 1) % CONVERSION_FACTOR_VALUE;
+    /* Handle instance is from handle pool. */
     user_handle = (psa_handle_t)((((uintptr_t)handle_instance -
                   (uintptr_t)conn_handle_pool) << CONVERSION_FACTOR_BITOFFSET) +
                   CLIENT_HANDLE_VALUE_MIN + loop_index);
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+    /* Handle instance is from partition runtime structure. */
+    user_handle = USER_HANDLE_VALUE_POOL_LIMIT +
+                  (TO_CONTAINER(handle_instance, struct partition_t,
+                  conn_handle))->p_ldinf->pid;
+#endif
 
     return user_handle;
 }
@@ -120,6 +160,7 @@ psa_handle_t tfm_spm_to_user_handle(struct conn_handle_t *handle_instance)
  * The converted value is validated before returning, an invalid handle instance
  * is returned as NULL.
  *
+ * 1. If the handle is allocated from handle pool.
  * The formula:
  *  handle_instance = ((user_handle - CLIENT_HANDLE_VALUE_MIN) /
  *                    CONVERSION_FACTOR_VALUE) + POOL_START
@@ -128,38 +169,64 @@ psa_handle_t tfm_spm_to_user_handle(struct conn_handle_t *handle_instance)
  *  exceed CONVERSION_FACTOR_VALUE_MAX.
  *
  *  handle_instance in RANGE[POOL_START, POOL_END]
- *  user_handle     in RANGE[CLIENT_HANDLE_VALUE_MIN, 0x3FFFFFFF]
+ *  user_handle     in RANGE[CLIENT_HANDLE_VALUE_MIN,
+ *                           USER_HANDLE_VALUE_POOL_LIMIT]
  *  loop_index      in RANGE[0, CONVERSION_FACTOR_VALUE - 1]
+ *
+ * 2. If the handle is a static address inside partition_t, subtract the
+ * USER_HANDLE_VALUE_POOL_LIMIT to get partition id value, and get the static
+ * connection handle instance from corresponding partition_t struct.
  */
 struct conn_handle_t *tfm_spm_to_handle_instance(psa_handle_t user_handle)
 {
-    struct conn_handle_t *handle_instance;
+    struct conn_handle_t *handle_instance = NULL;
 
     if (user_handle == PSA_NULL_HANDLE) {
         return NULL;
     }
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+    /* Handle is allocated from handle pool. */
     handle_instance = (struct conn_handle_t *)((((uintptr_t)user_handle -
                       CLIENT_HANDLE_VALUE_MIN) >> CONVERSION_FACTOR_BITOFFSET) +
                       (uintptr_t)conn_handle_pool);
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+    /* Handle resides in the partition runtime structure. */
+    struct partition_t *part = tfm_spm_get_partition_by_id(
+                                    user_handle - USER_HANDLE_VALUE_POOL_LIMIT);
+    if (!part) {
+        return NULL;
+    }
+    handle_instance = &(part->conn_handle);
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 
     return handle_instance;
 }
 
 /* Service handle management functions */
-struct conn_handle_t *tfm_spm_create_conn_handle(void)
+
+struct conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service)
 {
     struct conn_handle_t *p_handle;
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+    struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
+
+    CRITICAL_SECTION_ENTER(cs_assert);
     /* Get buffer for handle list structure from handle pool */
     p_handle = (struct conn_handle_t *)tfm_pool_alloc(conn_handle_pool);
+    CRITICAL_SECTION_LEAVE(cs_assert);
     if (!p_handle) {
         return NULL;
     }
 
-    spm_memset(p_handle, 0, sizeof(*p_handle));
+    (void)service;
 
-    p_handle->status = TFM_HANDLE_STATUS_IDLE;
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+    p_handle = &service->partition->conn_handle;
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
+
+    spm_memset(p_handle, 0, sizeof(*p_handle));
 
     return p_handle;
 }
@@ -168,10 +235,16 @@ struct conn_handle_t *tfm_spm_create_conn_handle(void)
 int32_t tfm_spm_validate_conn_handle(const struct conn_handle_t *conn_handle)
 {
     /* Check the handle address is valid */
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
     if (is_valid_chunk_data_in_pool(conn_handle_pool,
                                     (uint8_t *)conn_handle) != true) {
         return SPM_ERROR_GENERIC;
     }
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+    if (valid_handle_address_in_part_pool((uintptr_t)conn_handle) != true) {
+        return SPM_ERROR_GENERIC;
+    }
+#endif
 
     return SPM_SUCCESS;
 }
@@ -179,6 +252,7 @@ int32_t tfm_spm_validate_conn_handle(const struct conn_handle_t *conn_handle)
 
 int32_t tfm_spm_free_conn_handle(struct conn_handle_t *conn_handle)
 {
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
 
     TFM_CORE_ASSERT(conn_handle != NULL);
@@ -187,9 +261,33 @@ int32_t tfm_spm_free_conn_handle(struct conn_handle_t *conn_handle)
     /* Back handle buffer to pool */
     tfm_pool_free(conn_handle_pool, conn_handle);
     CRITICAL_SECTION_LEAVE(cs_assert);
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 
     return SPM_SUCCESS;
 }
+
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+bool valid_handle_address_in_part_pool(uintptr_t handle_addr)
+{
+    uintptr_t part_addr_start;
+    uintptr_t part_pool_start, part_pool_end;
+
+    part_pool_start = PART_REGION_ADDR(ER_PART_RT_POOL, $$ZI$$Base);
+    part_pool_end = PART_REGION_ADDR(ER_PART_RT_POOL, $$ZI$$Limit);
+
+    if (handle_addr < part_pool_start || handle_addr >= part_pool_end) {
+        return false;
+    }
+
+    part_addr_start = (uintptr_t)TO_CONTAINER(handle_addr,
+                                              struct partition_t, conn_handle);
+    if ((part_addr_start - part_pool_start) % sizeof(struct partition_t) != 0) {
+        return false;
+    }
+
+    return true;
+}
+#endif /* CONFIG_TFM_SPM_BACKEND_SFN == 1 */
 
 /* Partition management functions */
 
@@ -243,7 +341,7 @@ struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
     return NULL;
 }
 
-#if CONFIG_TFM_DOORBELL_API == 1
+#if CONFIG_TFM_DOORBELL_API == 1 || CONFIG_TFM_SPM_BACKEND_SFN == 1
 /**
  * \brief                   Get the partition context by partition ID.
  *
@@ -265,7 +363,7 @@ struct partition_t *tfm_spm_get_partition_by_id(int32_t partition_id)
 
     return NULL;
 }
-#endif /* CONFIG_TFM_DOORBELL_API == 1 */
+#endif /* CONFIG_TFM_DOORBELL_API == 1 || CONFIG_TFM_SPM_BACKEND_SFN == 1 */
 
 int32_t tfm_spm_check_client_version(struct service_t *service,
                                      uint32_t version)
@@ -518,10 +616,12 @@ uint32_t tfm_spm_init(void)
     fih_int fih_rc = FIH_FAILURE;
 #endif
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
     tfm_pool_init(conn_handle_pool,
                   POOL_BUFFER_SIZE(conn_handle_pool),
                   sizeof(struct conn_handle_t),
                   CONFIG_TFM_CONN_HANDLE_MAX_NUM);
+#endif
 
     UNI_LISI_INIT_NODE(PARTITION_LIST_ADDR, next);
     UNI_LISI_INIT_NODE(&services_listhead, next);
