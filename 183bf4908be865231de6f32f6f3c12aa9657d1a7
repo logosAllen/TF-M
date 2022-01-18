@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef12179_cca8a55a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-18T07:43:40Z",
+      "side": 1,
+      "message": "I think this should be kept.\nIt provides an option to replace the default log in the test repo.\nI think your point is that it is not dedicated for \"NS\" now.\nPerhaps it should be renamed, for example TEST_LOG_PATH?",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "183bf4908be865231de6f32f6f3c12aa9657d1a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "46719c0f_9f1f409d",
