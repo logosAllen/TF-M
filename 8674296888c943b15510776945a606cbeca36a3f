@@ -50,6 +50,23 @@
       "message": "@Chris, can you pls take a look at this patch and its peer https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/13298?",
       "revId": "8674296888c943b15510776945a606cbeca36a3f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5bb140d_8d84987f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-18T20:22:56Z",
+      "side": 1,
+      "message": "Looks reasonable to me. I might have split it into two patches (one to create the new header and a separate one for the spinlock stuff), but no big deal either way.",
+      "revId": "8674296888c943b15510776945a606cbeca36a3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
