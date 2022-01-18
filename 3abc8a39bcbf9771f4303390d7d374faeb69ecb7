@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71783370_955228df",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_pools.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-01-18T09:29:49Z",
+      "side": 1,
+      "message": "Hi, if I understand correctly, the \"chunks[]\" member in the pool instance is like this:\n[ tfm_pool_chunk_t | data[] ]  // chunk1\n[ tfm_pool_chunk_t | data[] ]  // chunk2\n[ tfm_pool_chunk_t | data[] ]  // chunk3\n...  // other chunks\n\nYou just set the chunk start to \"chunks_start + offsetof(struct tfm_pool_chunk_t, data)\", which is the start address of \"data[]\" in chunk1, but there are other \"tfm_pool_chunk_t\" in chunk2, chunk3...\n\nSeems that your change makes little influence on the check. And line #107 makes sure the pool chunk address is correctly aligned, I think it has covered your check already?",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 68
+      },
+      "revId": "3abc8a39bcbf9771f4303390d7d374faeb69ecb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
