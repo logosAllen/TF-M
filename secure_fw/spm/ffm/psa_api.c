@@ -147,13 +147,15 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
 {
     psa_invec invecs[PSA_MAX_IOVEC];
     psa_outvec outvecs[PSA_MAX_IOVEC];
-    struct conn_handle_t *conn_handle;
+    struct conn_handle_t *conn_handle = NULL;
     struct service_t *service;
     int i, j;
     int32_t client_id;
     uint32_t sid, version, index;
     uint32_t privileged;
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
+#endif
     bool ns_caller = tfm_spm_is_ns_caller();
     int32_t type = (int32_t)(int16_t)((ctrl_param & TYPE_MASK) >> TYPE_OFFSET);
     size_t in_num = (size_t)((ctrl_param & IN_LEN_MASK) >> IN_LEN_OFFSET);
@@ -203,9 +205,14 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
         CRITICAL_SECTION_ENTER(cs_assert);
         conn_handle = tfm_spm_create_conn_handle();
         CRITICAL_SECTION_LEAVE(cs_assert);
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+        conn_handle = &service->partition->conn_handle;
+        spm_memset(conn_handle, 0, sizeof(*conn_handle));
+#endif
 
         if (!conn_handle) {
             return PSA_ERROR_CONNECTION_BUSY;
@@ -329,7 +336,9 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
     int32_t client_id;
     psa_handle_t handle;
     bool ns_caller = tfm_spm_is_ns_caller();
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
+#endif
 
     /*
      * It is a PROGRAMMER ERROR if the RoT Service does not exist on the
@@ -363,6 +372,7 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
 
     client_id = tfm_spm_get_client_id(ns_caller);
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
     /*
      * Create connection handle here since it is possible to return the error
      * code to client when creation fails.
@@ -370,6 +380,11 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
     CRITICAL_SECTION_ENTER(cs_assert);
     connect_handle = tfm_spm_create_conn_handle();
     CRITICAL_SECTION_LEAVE(cs_assert);
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+    connect_handle = &service->partition->conn_handle;
+    spm_memset(connect_handle, 0, sizeof(*connect_handle));
+#endif
+
     if (!connect_handle) {
         return PSA_ERROR_CONNECTION_BUSY;
     }
@@ -766,7 +781,11 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
             ret = msg_handle;
         } else if (status == PSA_ERROR_CONNECTION_REFUSED) {
             /* Refuse the client connection, indicating a permanent error. */
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
             tfm_spm_free_conn_handle(service, hdl);
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+            hdl->magic = 0;
+#endif
             ret = PSA_ERROR_CONNECTION_REFUSED;
         } else if (status == PSA_ERROR_CONNECTION_BUSY) {
             /* Fail the client connection, indicating a transient error. */
@@ -776,8 +795,12 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
         }
         break;
     case PSA_IPC_DISCONNECT:
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
         /* Service handle is not used anymore */
         tfm_spm_free_conn_handle(service, hdl);
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+        hdl->magic = 0;
+#endif
 
         /*
          * If the message type is PSA_IPC_DISCONNECT, then the status code is
@@ -819,7 +842,11 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
              */
             update_caller_outvec_len(hdl);
             if (SERVICE_IS_STATELESS(service->p_ldinf->flags)) {
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
                 tfm_spm_free_conn_handle(service, hdl);
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+                hdl->magic = 0;
+#endif
             }
         } else {
             tfm_core_panic();

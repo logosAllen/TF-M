@@ -6,6 +6,7 @@
  */
 #include <limits.h>
 #include <stdint.h>
+#include "config_impl.h"
 #include "lists.h"
 #include "region.h"
 #include "region_defs.h"
@@ -198,3 +199,23 @@ void load_irqs_assuredly(struct partition_t *p_partition)
         p_irq_info++;
     }
 }
+
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+bool valid_handle_address_in_part_pool(uintptr_t handle_addr)
+{
+    uintptr_t part_addr_start;
+
+    part_pool_sa = PART_REGION_ADDR(ER_PART_RT_POOL, $$ZI$$Base);
+
+    if (handle_addr < part_pool_sa || handle_addr >= part_pool_ea) {
+        return false;
+    }
+
+    part_addr_start = handle_addr - offsetof(struct partition_t, conn_handle);
+    if ((part_addr_start - part_pool_sa) % sizeof(struct partition_t) != 0) {
+        return false;
+    }
+
+    return true;
+}
+#endif /* CONFIG_TFM_SPM_BACKEND_SFN == 1 */

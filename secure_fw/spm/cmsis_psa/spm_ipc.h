@@ -130,7 +130,11 @@ struct partition_t {
         struct thread_t                thrd;            /* IPC model */
         uint32_t                       state;           /* SFN model */
     };
-    struct conn_handle_t               *p_handles;
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+    struct conn_handle_t               *p_handles;      /* IPC handle list */
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+    struct conn_handle_t               conn_handle;     /* SFN conn handle */
+#endif
     struct partition_t                 *next;
 };
 
@@ -156,14 +160,6 @@ int32_t tfm_spm_partition_get_running_partition_id(void);
 /******************** Service handle management functions ********************/
 
 /**
- * \brief                   Create connection handle for client connect
- *
- * \retval NULL             Create failed
- * \retval "Not NULL"       Service handle created
- */
-struct conn_handle_t *tfm_spm_create_conn_handle(void);
-
-/**
  * \brief                   Validate connection handle for client connect
  *
  * \param[in] conn_handle   Handle to be validated
@@ -172,6 +168,15 @@ struct conn_handle_t *tfm_spm_create_conn_handle(void);
  * \retval SPM_ERROR_GENERIC  Invalid handle
  */
 int32_t tfm_spm_validate_conn_handle(const struct conn_handle_t *conn_handle);
+
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+/**
+ * \brief                   Create connection handle for client connect
+ *
+ * \retval NULL             Create failed
+ * \retval "Not NULL"       Service handle created
+ */
+struct conn_handle_t *tfm_spm_create_conn_handle(void);
 
 /**
  * \brief                   Free connection handle which not used anymore.
@@ -186,6 +191,7 @@ int32_t tfm_spm_validate_conn_handle(const struct conn_handle_t *conn_handle);
  */
 int32_t tfm_spm_free_conn_handle(struct service_t *service,
                                  struct conn_handle_t *conn_handle);
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 
 /******************** Partition management functions *************************/
 

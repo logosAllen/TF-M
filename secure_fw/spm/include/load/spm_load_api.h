@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -10,6 +10,7 @@
 #define __SPM_LOAD_API_H__
 
 #include "asset_defs.h"
+#include "config_impl.h"
 #include "interrupt_defs.h"
 #include "partition_defs.h"
 #include "service_defs.h"
@@ -83,5 +84,13 @@ uint32_t load_services_assuredly(struct partition_t *p_partition,
  * Any error within this API causes system to panic.
  */
 void load_irqs_assuredly(struct partition_t *p_partition);
+
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+/*
+ * Validate whether the handle_addr points to a valid handle struct inside
+ * the partiton_t struct.
+ */
+bool valid_handle_address_in_part_pool(uintptr_t handle_addr);
+#endif /* if CONFIG_TFM_SPM_BACKEND_SFN == 1 */
 
 #endif /* __SPM_LOAD_API_H__ */
