@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a87092_71dc9f68",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-01-19T10:50:35Z",
+      "side": 1,
+      "message": "How about make it \"const\" to save 12byte RAM. Moving this array to global namespace will let reuse and simplify code.",
+      "revId": "61c6829c2d26e9629c0981ebd64a0bde36f9418c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184073a6_72095f3c",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-01-19T10:50:35Z",
+      "side": 1,
+      "message": "Shall we protect the array from incorrect indexing (data_width \u003e 3)?",
+      "revId": "61c6829c2d26e9629c0981ebd64a0bde36f9418c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abca539_ffc2ac2c",
+        "filename": "platform/ext/target/arm/corstone1000/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-01-19T10:50:35Z",
+      "side": 1,
+      "message": "This structure repeats in many all flash drivers. Why not make it common?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "61c6829c2d26e9629c0981ebd64a0bde36f9418c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
