@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cfa721a_e8b56b75",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-19T09:30:29Z",
+      "side": 1,
+      "message": "I believe so.\nI don\u0027t think GET_CURRENT_COMPONENT() would return NULL.\nEven it did, any code does a (partition-\u003e) would cause an exception eventually.\nI believe it\u0027s safe to remove it.",
+      "parentUuid": "3edff53e_f6433998",
+      "range": {
+        "startLine": 344,
+        "startChar": 8,
+        "endLine": 346,
+        "endChar": 9
+      },
+      "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2117b7b_2ee7cb87",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 2
