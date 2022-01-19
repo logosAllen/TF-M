@@ -233,15 +233,12 @@ static void *tfm_spm_get_rhandle(struct service_t *service,
 struct tfm_msg_body_t *tfm_spm_get_msg_by_signal(struct partition_t *partition,
                                                  psa_signal_t signal)
 {
-    struct bi_list_node_t *node, *head;
-    struct tfm_msg_body_t *tmp_msg, *msg = NULL;
+    struct tfm_msg_body_t *prev_msg, *iter_msg, *ret_msg = NULL;
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
 
     TFM_CORE_ASSERT(partition);
 
-    head = &partition->msg_list;
-
-    if (BI_LIST_IS_EMPTY(head)) {
+    if (UNI_LIST_IS_EMPTY(partition, p_next_msg)) {
         return NULL;
     }
 
@@ -250,21 +247,28 @@ struct tfm_msg_body_t *tfm_spm_get_msg_by_signal(struct partition_t *partition,
      * partition mask until no remaining message. Search may be optimized.
      */
     CRITICAL_SECTION_ENTER(cs_assert);
-    BI_LIST_FOR_EACH(node, head) {
-        tmp_msg = TO_CONTAINER(node, struct tfm_msg_body_t, msg_node);
-        if (tmp_msg->service->p_ldinf->signal == signal && msg) {
-            CRITICAL_SECTION_LEAVE(cs_assert);
-            return msg;
-        } else if (tmp_msg->service->p_ldinf->signal == signal) {
-            msg = tmp_msg;
-            BI_LIST_REMOVE_NODE(node);
+    UNI_LIST_FOR_EACH_PREV(prev_msg, iter_msg, partition, p_next_msg) {
+        if (iter_msg->service->p_ldinf->signal == signal && ret_msg) {
+            goto list_multiple_hit_exit;
+        } else if (iter_msg->service->p_ldinf->signal == signal) {
+            struct tfm_msg_body_t **p_prevnext;
+
+            ret_msg = iter_msg;
+
+            if (prev_msg == NULL) {
+                p_prevnext = &UNI_LIST_NEXT_NODE(partition, p_next_msg);
+            } else {
+                p_prevnext = &UNI_LIST_NEXT_NODE(prev_msg, p_next_msg);
+            }
+            UNI_LIST_REMOVE_NODE_P_PREVNEXT(p_prevnext, iter_msg, p_next_msg);
         }
     }
 
     partition->signals_asserted &= ~signal;
+list_multiple_hit_exit:
     CRITICAL_SECTION_LEAVE(cs_assert);
 
-    return msg;
+    return ret_msg;
 }
 
 uint32_t tfm_spm_partition_get_privileged_mode(uint32_t partition_flags)
@@ -284,9 +288,9 @@ struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
 {
     struct service_t *p_prev, *p_curr;
 
-    UNI_LIST_FOR_EACH_PREV(p_prev, p_curr, &services_listhead) {
+    UNI_LIST_FOR_EACH_PREV(p_prev, p_curr, &services_listhead, next) {
         if (p_curr->p_ldinf->sid == sid) {
-            UNI_LIST_MOVE_AFTER(&services_listhead, p_prev, p_curr);
+            UNI_LIST_MOVE_AFTER(&services_listhead, p_prev, p_curr, next);
             return p_curr;
         }
     }
@@ -307,7 +311,7 @@ struct partition_t *tfm_spm_get_partition_by_id(int32_t partition_id)
 {
     struct partition_t *p_part;
 
-    UNI_LIST_FOR_EACH(p_part, PARTITION_LIST_ADDR) {
+    UNI_LIST_FOR_EACH(p_part, PARTITION_LIST_ADDR, next) {
         if (p_part->p_ldinf->pid == partition_id) {
             return p_part;
         }
@@ -599,8 +603,8 @@ uint32_t tfm_spm_init(void)
                   sizeof(struct tfm_conn_handle_t),
                   TFM_CONN_HANDLE_MAX_NUM);
 
-    UNI_LISI_INIT_HEAD(PARTITION_LIST_ADDR);
-    UNI_LISI_INIT_HEAD(&services_listhead);
+    UNI_LISI_INIT_NODE(PARTITION_LIST_ADDR, next);
+    UNI_LISI_INIT_NODE(&services_listhead, next);
 
     /* Init the nonsecure context. */
     tfm_nspm_ctx_init();
