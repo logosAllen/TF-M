@@ -51,6 +51,126 @@
       "parentUuid": "e1291fe2_e780999d",
       "revId": "f8286ad9a8528f78d546bb2c8c7ada1621921b9e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5ff89d_bade91d0",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-19T08:49:27Z",
+      "side": 1,
+      "message": "may I know why only add condition for cipher? how about others, like MAC?",
+      "range": {
+        "startLine": 1549,
+        "startChar": 0,
+        "endLine": 1551,
+        "endChar": 5
+      },
+      "revId": "f8286ad9a8528f78d546bb2c8c7ada1621921b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d51437_6dfbc450",
+        "filename": "lib/ext/cryptocell-312-runtime/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-19T08:49:27Z",
+      "side": 1,
+      "message": "2020-2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "f8286ad9a8528f78d546bb2c8c7ada1621921b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7417dc0e_b3db3f9e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_asn1_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-19T08:49:27Z",
+      "side": 1,
+      "message": "not correct, should be data and data_size",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "revId": "f8286ad9a8528f78d546bb2c8c7ada1621921b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4193c910_cac91ef8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_asn1_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-19T08:49:27Z",
+      "side": 1,
+      "message": "add a new line at the end of file",
+      "revId": "f8286ad9a8528f78d546bb2c8c7ada1621921b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec91b013_4e3063cd",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_ecc_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-19T08:49:27Z",
+      "side": 1,
+      "message": "add a new line at the end of the file",
+      "revId": "f8286ad9a8528f78d546bb2c8c7ada1621921b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac21c65_64034929",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_drbg_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-01-19T08:49:27Z",
+      "side": 1,
+      "message": "please add a license and copyright for this file",
+      "revId": "f8286ad9a8528f78d546bb2c8c7ada1621921b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
