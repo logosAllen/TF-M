@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include "array.h"
+#include "current.h"
 #include "tfm_boot_status.h"
 #include "region_defs.h"
 #include "tfm_memory_utils.h"
@@ -153,7 +154,6 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
                 tfm_spm_partition_get_running_partition_idx();
     uint32_t res;
 #else
-    struct partition_t *partition = NULL;
     uint32_t privileged;
 #endif
 
@@ -172,11 +172,8 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
         return;
     }
 #else
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
-    privileged = GET_PARTITION_PRIVILEGED_MODE(partition->p_ldinf);
+    privileged = GET_PARTITION_PRIVILEGED_MODE(
+                      ((struct partition_t *)GET_CURRENT_COMPONENT())->p_ldinf);
 
     if (tfm_memory_check(buf_start, buf_size, false, TFM_MEMORY_ACCESS_RW,
         privileged) != SPM_SUCCESS) {
