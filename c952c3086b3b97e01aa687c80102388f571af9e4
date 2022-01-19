@@ -16,6 +16,24 @@
       "message": "Can this patch be updated? Laird platform will fail after my patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13295/ is merged. As I said in the mailing list. I would like to merge my patch today.",
       "revId": "c952c3086b3b97e01aa687c80102388f571af9e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dbd1fd_93903919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2022-01-19T07:47:31Z",
+      "side": 1,
+      "message": "Why is our platform going to fail after your patch is applied?",
+      "parentUuid": "84d0ac8a_919e0ec4",
+      "revId": "c952c3086b3b97e01aa687c80102388f571af9e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
