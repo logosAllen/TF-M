@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dc0edf22_51f2c4f8",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-01-19T11:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2aea3e_20ae7c60",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "4ddc5fdb609adff1d9e1eb39660aac52c08c9ad1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46712f05_98940f2b",
         "filename": "interface/include/psa_config.h",
         "patchSetId": 4
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Then I believe the generated config_impl.h should be \"installed\" (install.cmake) as well.",
       "parentUuid": "46712f05_98940f2b",
+      "revId": "4ddc5fdb609adff1d9e1eb39660aac52c08c9ad1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e09bac_66f94128",
+        "filename": "interface/include/psa_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-01-19T11:25:07Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "4eb3c1f6_9bdbed8b",
       "revId": "4ddc5fdb609adff1d9e1eb39660aac52c08c9ad1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
