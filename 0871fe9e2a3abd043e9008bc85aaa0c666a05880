@@ -127,6 +127,30 @@
       },
       "revId": "0871fe9e2a3abd043e9008bc85aaa0c666a05880",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bcfa11_ce2fbdda",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-19T06:07:58Z",
+      "side": 1,
+      "message": "The FWU test case can be tested together with the BL2 test. But when FWU service is called by a nonsecure application instead of the FWU tests, the BL2 test can broken the FWU process. BL2 test is in bl2 image instead of tfm_s image. Adding a invalidation configuration check avoid \"BL2 tests to ever be used an a production device\".",
+      "parentUuid": "61e918e2_ca78d02a",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "0871fe9e2a3abd043e9008bc85aaa0c666a05880",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
