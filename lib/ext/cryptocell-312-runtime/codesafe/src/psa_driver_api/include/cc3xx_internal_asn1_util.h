@@ -175,4 +175,3 @@ psa_status_t cc3xx_asn1_get_int(unsigned char **p, const unsigned char *end, int
 }
 #endif
 #endif /* CC3XX_INTERNAL_ASN1_UTIL_H */
-

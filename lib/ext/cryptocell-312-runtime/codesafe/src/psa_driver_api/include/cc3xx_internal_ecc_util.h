@@ -113,4 +113,3 @@ psa_status_t cc3xx_ecc_psa_publ_to_cc_publ(CCEcpkiDomainID_t DomainId,
 }
 #endif
 #endif /* CC3XX_INTERNAL_ECC_UTIL_H */
-
