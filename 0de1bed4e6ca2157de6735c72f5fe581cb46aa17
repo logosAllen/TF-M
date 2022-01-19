@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "531679ab_602e17e8",
+        "filename": "platform/ext/target/lairdconnectivity/common/core/cmsis_drivers/Driver_QSPI.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2022-01-19T16:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52cb310f_413bb2cd",
+      "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09135b9b_71b04fd8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-06T12:50:01Z",
       "side": 1,
       "message": "We could use this for DriverCapabilities.data_width which is currently hardcoded.\n.data_width  \u003d 2, /* 32-bit */\n\nCould also update FlashInfo.page_size/program_unit to sizeof(uint32_t) since we use that consistenly in other places.",
+      "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1e0ab2_4a097218",
+        "filename": "platform/ext/target/nordic_nrf/common/core/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2022-01-19T16:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09135b9b_71b04fd8",
       "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05fd21c9_23a5d273",
+        "filename": "platform/ext/target/nordic_nrf/common/core/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2022-01-19T16:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a6e297_b2e27624",
+      "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "432fc0aa_81379fe8",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-01-06T12:50:01Z",
       "side": 1,
       "message": "It would seems more useful to keep cnt at its original valueand instead introduce a local variable for number of bytes. We divide it down again twice now.\n\nuint32_t num_bytes \u003d cnt * data_width_byte[DriverCapabilities.data_width];\n...\nif (!is_range_valid(addr, num_bytes))\n...\nnrfx_nvmc_words_write(addr, data, cnt);\n\nreturn cnt;\n\nAnd similar for ReadData just to be consistent in this file.",
+      "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d465481_334369b8",
+        "filename": "platform/ext/target/nordic_nrf/common/core/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2022-01-19T16:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "432fc0aa_81379fe8",
       "revId": "0de1bed4e6ca2157de6735c72f5fe581cb46aa17",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
