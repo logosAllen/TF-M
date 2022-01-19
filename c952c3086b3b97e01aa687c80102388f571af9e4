@@ -34,6 +34,24 @@
       "parentUuid": "84d0ac8a_919e0ec4",
       "revId": "c952c3086b3b97e01aa687c80102388f571af9e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8339b7da_d0b6c1ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-19T07:55:11Z",
+      "side": 1,
+      "message": "Hi Jaime, I cannot merge your patch until it get CR+1 from reviewers. So if I merge Sherry\u0027s patch now, Nordic and Laird platforms will still use previous API.\n\nCan you pls check Joakim\u0027s comment and see if it shall be updated?",
+      "parentUuid": "77dbd1fd_93903919",
+      "revId": "c952c3086b3b97e01aa687c80102388f571af9e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
