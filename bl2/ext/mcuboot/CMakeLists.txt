@@ -12,7 +12,10 @@ add_library(mcuboot_config INTERFACE)
 
 set(MCUBOOT_KEY_ENC "${MCUBOOT_PATH}/enc-rsa2048-pub.pem" CACHE FILEPATH "Path to key with which to encrypt binary")
 
-if (CONFIG_TFM_BOOT_STORE_MEASUREMENTS)
+# Add/process CBOR encoded measured boot data (MCUBOOT_MEASURED_BOOT) only if
+# the Measured Boot partition is not enabled (in which case it is not there
+# to gather and process the measurements).
+if (CONFIG_TFM_BOOT_STORE_MEASUREMENTS AND NOT TFM_PARTITION_MEASURED_BOOT)
     set(MCUBOOT_MEASURED_BOOT ON)
 endif()
 
