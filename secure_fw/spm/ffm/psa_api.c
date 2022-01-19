@@ -504,8 +504,7 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
     if (!partition) {
         tfm_core_panic();
     }
-    privileged = tfm_spm_partition_get_privileged_mode(
-        partition->p_ldinf->flags);
+    privileged = GET_PARTITION_PRIVILEGED_MODE(partition->p_ldinf);
 
     /*
      * Write the message to the service buffer. It is a fatal error if the
@@ -565,8 +564,7 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
     }
 
     partition = msg->service->partition;
-    privileged = tfm_spm_partition_get_privileged_mode(
-        partition->p_ldinf->flags);
+    privileged = GET_PARTITION_PRIVILEGED_MODE(partition->p_ldinf);
 
     /*
      * It is a fatal error if message handle does not refer to a request
@@ -696,8 +694,7 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
     }
 
     partition = msg->service->partition;
-    privileged = tfm_spm_partition_get_privileged_mode(
-        partition->p_ldinf->flags);
+    privileged = GET_PARTITION_PRIVILEGED_MODE(partition->p_ldinf);
 
     /*
      * It is a fatal error if message handle does not refer to a request
@@ -1066,8 +1063,7 @@ const void *tfm_spm_partition_psa_map_invec(psa_handle_t msg_handle,
     }
 
     partition = msg->service->partition;
-    privileged = tfm_spm_partition_get_privileged_mode(
-                                                     partition->p_ldinf->flags);
+    privileged = GET_PARTITION_PRIVILEGED_MODE(partition->p_ldinf);
 
     /*
      * It is a fatal error if MM-IOVEC has not been enabled for the RoT
@@ -1196,8 +1192,7 @@ void *tfm_spm_partition_psa_map_outvec(psa_handle_t msg_handle,
     }
 
     partition = msg->service->partition;
-    privileged = tfm_spm_partition_get_privileged_mode(
-                                                     partition->p_ldinf->flags);
+    privileged = GET_PARTITION_PRIVILEGED_MODE(partition->p_ldinf);
 
     /*
      * It is a fatal error if MM-IOVEC has not been enabled for the RoT
