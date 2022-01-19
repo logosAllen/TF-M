@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387a1155_a11c3f36",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-19T06:59:59Z",
+      "side": 1,
+      "message": "Can TFM_RAW_LOG_PATH and TFM_APP_PATH be removed then?",
+      "revId": "ed40a0cd5a450eb383b7366b6c021d8a9c69811c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b136040b_4d02e843",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-19T06:59:59Z",
+      "side": 1,
+      "message": "Perhaps those can be moved to tf-m-tests as well?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 81
+      },
+      "revId": "ed40a0cd5a450eb383b7366b6c021d8a9c69811c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
