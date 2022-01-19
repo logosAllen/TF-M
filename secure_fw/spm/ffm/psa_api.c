@@ -246,7 +246,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         }
     }
 
-    privileged = tfm_spm_get_caller_privilege_mode();
+    privileged = GET_CURRENT_PARTITION_PRIVILEGED_MODE();
 
     /*
      * Read client invecs from the wrap input vector. It is a PROGRAMMER ERROR
@@ -458,10 +458,7 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
      */
     timeout &= PSA_TIMEOUT_MASK;
 
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+    partition = GET_CURRENT_COMPONENT();
 
     /*
      * It is a PROGRAMMER ERROR if the signal_mask does not include any assigned
@@ -500,10 +497,8 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
         tfm_core_panic();
     }
 
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+    partition = GET_CURRENT_COMPONENT();
+
     privileged = GET_PARTITION_PRIVILEGED_MODE(partition->p_ldinf);
 
     /*
@@ -554,8 +549,7 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
 {
     size_t bytes;
     struct tfm_msg_body_t *msg = NULL;
-    uint32_t privileged;
-    struct partition_t *partition = NULL;
+    uint32_t priv_mode;
 
     /* It is a fatal error if message handle is invalid */
     msg = tfm_spm_get_msg_from_handle(msg_handle);
@@ -563,8 +557,7 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
         tfm_core_panic();
     }
 
-    partition = msg->service->partition;
-    privileged = GET_PARTITION_PRIVILEGED_MODE(partition->p_ldinf);
+    priv_mode = GET_PARTITION_PRIVILEGED_MODE(msg->service->partition->p_ldinf);
 
     /*
      * It is a fatal error if message handle does not refer to a request
@@ -604,7 +597,7 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
      * if the memory reference for buffer is invalid or not read-write.
      */
     if (tfm_memory_check(buffer, num_bytes, false,
-        TFM_MEMORY_ACCESS_RW, privileged) != SPM_SUCCESS) {
+        TFM_MEMORY_ACCESS_RW, priv_mode) != SPM_SUCCESS) {
         tfm_core_panic();
     }
 
@@ -684,8 +677,7 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
                                  const void *buffer, size_t num_bytes)
 {
     struct tfm_msg_body_t *msg = NULL;
-    uint32_t privileged;
-    struct partition_t *partition = NULL;
+    uint32_t priv_mode;
 
     /* It is a fatal error if message handle is invalid */
     msg = tfm_spm_get_msg_from_handle(msg_handle);
@@ -693,8 +685,7 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
         tfm_core_panic();
     }
 
-    partition = msg->service->partition;
-    privileged = GET_PARTITION_PRIVILEGED_MODE(partition->p_ldinf);
+    priv_mode = GET_PARTITION_PRIVILEGED_MODE(msg->service->partition->p_ldinf);
 
     /*
      * It is a fatal error if message handle does not refer to a request
@@ -738,7 +729,7 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
      * if the memory reference for buffer is invalid or not readable.
      */
     if (tfm_memory_check(buffer, num_bytes, false,
-        TFM_MEMORY_ACCESS_RO, privileged) != SPM_SUCCESS) {
+        TFM_MEMORY_ACCESS_RO, priv_mode) != SPM_SUCCESS) {
         tfm_core_panic();
     }
 
@@ -888,10 +879,7 @@ void tfm_spm_partition_psa_clear(void)
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
     struct partition_t *partition = NULL;
 
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+    partition = GET_CURRENT_COMPONENT();
 
     /*
      * It is a fatal error if the Secure Partition's doorbell signal is not
@@ -912,10 +900,7 @@ void tfm_spm_partition_psa_eoi(psa_signal_t irq_signal)
     struct irq_load_info_t *irq_info = NULL;
     struct partition_t *partition = NULL;
 
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+    partition = GET_CURRENT_COMPONENT();
 
     irq_info = get_irq_info_for_signal(partition->p_ldinf, irq_signal);
     /* It is a fatal error if passed signal is not an interrupt signal. */
@@ -955,10 +940,7 @@ void tfm_spm_partition_psa_irq_enable(psa_signal_t irq_signal)
     struct partition_t *partition;
     struct irq_load_info_t *irq_info;
 
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+    partition = GET_CURRENT_COMPONENT();
 
     irq_info = get_irq_info_for_signal(partition->p_ldinf, irq_signal);
     if (!irq_info) {
@@ -973,10 +955,7 @@ psa_irq_status_t tfm_spm_partition_psa_irq_disable(psa_signal_t irq_signal)
     struct partition_t *partition;
     struct irq_load_info_t *irq_info;
 
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+    partition = GET_CURRENT_COMPONENT();
 
     irq_info = get_irq_info_for_signal(partition->p_ldinf, irq_signal);
     if (!irq_info) {
@@ -994,10 +973,7 @@ void tfm_spm_partition_psa_reset_signal(psa_signal_t irq_signal)
     struct irq_load_info_t *irq_info;
     struct partition_t *partition;
 
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+    partition = GET_CURRENT_COMPONENT();
 
     irq_info = get_irq_info_for_signal(partition->p_ldinf, irq_signal);
     if (!irq_info) {
