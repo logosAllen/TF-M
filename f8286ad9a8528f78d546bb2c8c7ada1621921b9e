@@ -33,6 +33,24 @@
       "message": "I guess the changes based on parent 2 shall be reviewed. Right?\nGo through the changes outside CC312 drivers. LGTM.\nNeed Summer\u0027s input.",
       "revId": "f8286ad9a8528f78d546bb2c8c7ada1621921b9e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17cd30a7_3e0cdc8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-19T08:15:56Z",
+      "side": 1,
+      "message": "Yes, parent 2 changes are the ones that matter. Regarding the review, these changes have been reviewed thoroughly on the feature branch already, but of course yours/Summer additional input is valuable. I just realized I need to update the signed-off-by to reflect all the list of contributors.",
+      "parentUuid": "e1291fe2_e780999d",
+      "revId": "f8286ad9a8528f78d546bb2c8c7ada1621921b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
