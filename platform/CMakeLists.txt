@@ -125,6 +125,7 @@ if(BL2)
             $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/accelerator/interface>
             $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:${MCUBOOT_PATH}/boot/bootutil/include>
             ${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/include
+            $<$<AND:$<BOOL:${CONFIG_TFM_BOOT_STORE_MEASUREMENTS}>,$<BOOL:${TFM_PARTITION_MEASURED_BOOT}>>:${CMAKE_SOURCE_DIR}/secure_fw/spm/include/boot>
     )
 
     target_sources(platform_bl2
