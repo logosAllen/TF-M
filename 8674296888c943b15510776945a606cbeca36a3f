@@ -67,6 +67,24 @@
       "message": "Looks reasonable to me. I might have split it into two patches (one to create the new header and a separate one for the spinlock stuff), but no big deal either way.",
       "revId": "8674296888c943b15510776945a606cbeca36a3f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f317373d_d8cc8c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-19T05:13:14Z",
+      "side": 1,
+      "message": "Yep. Indeed.\nSometimes I was just tired of maintaining two patches.",
+      "parentUuid": "e5bb140d_8d84987f",
+      "revId": "8674296888c943b15510776945a606cbeca36a3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
