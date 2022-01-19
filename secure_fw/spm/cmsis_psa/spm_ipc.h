@@ -92,7 +92,7 @@ struct tfm_msg_body_t {
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
     uint32_t iovec_status;             /* MM-IOVEC status                */
 #endif
-    struct bi_list_node_t msg_node;    /* For list operators             */
+    struct tfm_msg_body_t *p_next_msg; /* Message(s) link                */
 };
 
 /* Partition runtime type */
@@ -110,10 +110,7 @@ struct partition_t {
         struct thread_t                thrd;            /* IPC model */
         uint32_t                       state;           /* SFN model */
     };
-    union {
-        struct bi_list_node_t          msg_list;        /* IPC model */
-        struct tfm_msg_body_t          *p_msg;          /* SFN model */
-    };
+    struct tfm_msg_body_t              *p_next_msg;
     struct partition_t                 *next;
 };
 
