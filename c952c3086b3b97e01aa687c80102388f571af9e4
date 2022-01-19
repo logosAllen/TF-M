@@ -52,6 +52,24 @@
       "parentUuid": "77dbd1fd_93903919",
       "revId": "c952c3086b3b97e01aa687c80102388f571af9e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd5842d_3aaf4255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-19T08:03:21Z",
+      "side": 1,
+      "message": "Hi Jamie,\nBefore my patch merged, in its, when it calls the flash read api to read data from flash, the cnt parameter is number of bytes to read.\nAfter my patch merged, the cnt parameter is the number of data_items(data_width) to read.\nSo its will fail after my patch is merged while this patch is not merged.",
+      "parentUuid": "8339b7da_d0b6c1ff",
+      "revId": "c952c3086b3b97e01aa687c80102388f571af9e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
