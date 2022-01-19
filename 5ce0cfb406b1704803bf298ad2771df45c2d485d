@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edff53e_f6433998",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-01-19T09:15:02Z",
+      "side": 1,
+      "message": "Can remove the check?",
+      "range": {
+        "startLine": 344,
+        "startChar": 8,
+        "endLine": 346,
+        "endChar": 9
+      },
+      "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2117b7b_2ee7cb87",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-01-19T09:15:02Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 532,
+        "startChar": 4,
+        "endLine": 534,
+        "endChar": 5
+      },
+      "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
