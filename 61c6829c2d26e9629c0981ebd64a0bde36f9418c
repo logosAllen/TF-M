@@ -20,6 +20,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ed8e4b0_f343ed61",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-20T02:44:06Z",
+      "side": 1,
+      "message": "Make sense. I will create another patch for it.",
+      "parentUuid": "91a87092_71dc9f68",
+      "revId": "61c6829c2d26e9629c0981ebd64a0bde36f9418c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96aa3b78_520b85e5",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-20T02:44:06Z",
+      "side": 1,
+      "message": "Make sense. I will create another patch for it.",
+      "parentUuid": "91a87092_71dc9f68",
+      "revId": "61c6829c2d26e9629c0981ebd64a0bde36f9418c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "184073a6_72095f3c",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 17
@@ -37,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4899580b_e9078ca1",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-20T02:44:06Z",
+      "side": 1,
+      "message": "Make sense. I will create another patch for it.",
+      "parentUuid": "184073a6_72095f3c",
+      "revId": "61c6829c2d26e9629c0981ebd64a0bde36f9418c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3abca539_ffc2ac2c",
         "filename": "platform/ext/target/arm/corstone1000/CMSIS_Driver/Driver_Flash.c",
         "patchSetId": 17
@@ -48,6 +102,30 @@
       "writtenOn": "2022-01-19T10:50:35Z",
       "side": 1,
       "message": "This structure repeats in many all flash drivers. Why not make it common?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "61c6829c2d26e9629c0981ebd64a0bde36f9418c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9ef9ac_e3bd627a",
+        "filename": "platform/ext/target/arm/corstone1000/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-20T02:44:06Z",
+      "side": 1,
+      "message": "Make sense. I will create another patch for it.",
+      "parentUuid": "3abca539_ffc2ac2c",
       "range": {
         "startLine": 36,
         "startChar": 0,
