@@ -69,6 +69,29 @@
       },
       "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac877f4_d6ba9dc9",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:11:19Z",
+      "side": 1,
+      "message": "What about define a macro\n\n    GET_CURRENT_PARTITION_PRIVILEGED_MODE     GET_PARTITION_PRIVILEGED_MODE(((struct partition_t *)GET_CURRENT_COMPONENT())-\u003ep_ldinf",
+      "range": {
+        "startLine": 313,
+        "startChar": 17,
+        "endLine": 313,
+        "endChar": 46
+      },
+      "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
