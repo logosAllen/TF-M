@@ -68,6 +68,24 @@
       "message": "Merge it as a quick fix",
       "revId": "13c3bfc9801894b9c3ac2dfcc92aeef971a6797f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ebae45_871806c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-20T07:58:06Z",
+      "side": 1,
+      "message": "The FF partitions are configured dedicated, including the include path. See https://github.com/ARM-software/psa-arch-tests/blob/main/api-tests/val/val_spe.cmake#L91",
+      "parentUuid": "ad952287_3faec8e0",
+      "revId": "13c3bfc9801894b9c3ac2dfcc92aeef971a6797f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
