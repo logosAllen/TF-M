@@ -180,6 +180,9 @@ target_include_directories(crypto_service_mbedcrypto
         ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
+# Fix platform_s and crypto_service_mbedcrypto libraries cyclic linking
+set_target_properties(crypto_service_mbedcrypto PROPERTIES LINK_INTERFACE_MULTIPLICITY 3)
+
 target_sources(crypto_service_mbedcrypto
     PRIVATE
         $<$<NOT:$<BOOL:${CRYPTO_HW_ACCELERATOR}>>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_mbedcrypto_alt.c>
@@ -198,14 +201,4 @@ target_link_libraries(crypto_service_mbedcrypto
         platform_s
     PUBLIC
         crypto_service_mbedcrypto_config
-)
-
-target_link_libraries(crypto_service_mbedtls
-    PRIVATE
-        platform_s
-)
-
-target_link_libraries(crypto_service_mbedx509
-    PRIVATE
-        platform_s
 )
