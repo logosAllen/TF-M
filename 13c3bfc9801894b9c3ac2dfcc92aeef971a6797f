@@ -33,6 +33,24 @@
       "message": "Out of curiosity, how was these FF partition built without explicitly linking psa_interface?",
       "revId": "13c3bfc9801894b9c3ac2dfcc92aeef971a6797f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603f5773_56534673",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-20T07:37:11Z",
+      "side": 1,
+      "message": "Done https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-nightly/271/",
+      "parentUuid": "18c14ba1_2ec73d46",
+      "revId": "13c3bfc9801894b9c3ac2dfcc92aeef971a6797f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
