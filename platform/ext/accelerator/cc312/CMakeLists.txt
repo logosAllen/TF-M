@@ -170,7 +170,7 @@ target_sources(${CC312_LIB_PREFIX}cc312
 
 # Adding two targets as link-time dependencies of each other seems bad, but
 # in reality it just means that they'll share headers and compile defs.
-target_link_libraries(${CC312_LIB_PREFIX}cc312_mbedtls_api
+target_link_libraries(${CC312_LIB_PREFIX}cc312_psa_driver_api
     PRIVATE
         crypto_service_mbedcrypto
     PUBLIC
@@ -178,7 +178,7 @@ target_link_libraries(${CC312_LIB_PREFIX}cc312_mbedtls_api
 )
 target_link_libraries(crypto_service_mbedcrypto
     PRIVATE
-        ${CC312_LIB_PREFIX}cc312_mbedtls_api
+        ${CC312_LIB_PREFIX}cc312_psa_driver_api
     PUBLIC
         crypto_service_crypto_hw
 )
