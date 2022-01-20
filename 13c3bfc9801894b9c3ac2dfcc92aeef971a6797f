@@ -86,6 +86,24 @@
       "parentUuid": "ad952287_3faec8e0",
       "revId": "13c3bfc9801894b9c3ac2dfcc92aeef971a6797f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb46629_0423fa7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T08:04:54Z",
+      "side": 1,
+      "message": "So perhaps the solution shall append the config file to PSA_IPC_FILES? Therefore all the other arch test module can have the include.",
+      "parentUuid": "c6ebae45_871806c7",
+      "revId": "13c3bfc9801894b9c3ac2dfcc92aeef971a6797f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
