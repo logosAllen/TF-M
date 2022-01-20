@@ -16,6 +16,207 @@
       "message": "Test passed for pp_test and nightly_fp test on Staging CI: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/903/",
       "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b2c06e_6846d454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:43:27Z",
+      "side": 1,
+      "message": "@Kevin, please check the interrupt implementation details",
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa73411_8a2b6329",
+        "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:43:27Z",
+      "side": 1,
+      "message": "Better to rename ns_fp_test_interrupt.c",
+      "range": {
+        "startLine": 149,
+        "startChar": 61,
+        "endLine": 149,
+        "endChar": 74
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4e2906_e54bed57",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/device_definition.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:43:27Z",
+      "side": 1,
+      "message": "Imoo, #ifdef branches here are a bit hard to read or understand.\n\nI\u0027d suggest to\n- Either use TEST_NS_FPU to wrap the whole block: keep the original definitions and create new ones for NS FPU test\n- Or define a attribute macro\n\n#ifdef TEST_NS_FPU\n    #define TIMER_SECTION_ATTR       TFM_LINK_SET_RO_IN_PARTITION_SECTION(\"TFM_SP_FPU_SERVICE_TEST\", \"APP-ROT\")\n#else\n    #define TIMER_SECTION_ATTR\n#endif \n\n    static const struct timer_cmsdk_dev_cfg_t CMSDK_TIMER0_DEV_CFG_S TIMER_SECTION_ATTR\n    \u003d {.base \u003d MUSCA_S1_CMSDK_TIMER0_S_BASE};",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 62
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd6a4a9_f8961204",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/gcc/startup_cmsdk_musca_ns.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:43:27Z",
+      "side": 1,
+      "message": "I\u0027d strongly suggest to get rid of it. It is not a good example for other platforms",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 19
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e607a67b_6e9c414e",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:43:27Z",
+      "side": 1,
+      "message": "If this file is built only when TEST_NS_FPU is selected, not sure if this is necessary to check FP config again.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c3b493_7825b548",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:43:27Z",
+      "side": 1,
+      "message": "True",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe67908_cdfe8c73",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:43:27Z",
+      "side": 1,
+      "message": "for(i \u003d 0; i \u003c NR_FP_REG; i++) {\n        if (fp_buffer[i] !\u003d 0){\n            return false;\n        }\n    }\n\n    return true.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdaca7c2_afba8bf5",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:43:27Z",
+      "side": 1,
+      "message": "You can switch the order of functions and use #ifdef instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602cce5c_5a20f3e7",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T06:43:27Z",
+      "side": 1,
+      "message": "Why not move them to ns_interrupt.c?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 6
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
