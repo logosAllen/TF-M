@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de736d92_e7ec8144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-20T16:59:04Z",
+      "side": 1,
+      "message": "I\u0027m only able to test it for IPC, so I figured I\u0027d limit it to that model for now",
+      "parentUuid": "d59f34d6_87d10d8b",
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d606f980_844dbae0",
@@ -60,6 +78,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "790b4ae5_6e0f3849",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-20T16:59:04Z",
+      "side": 1,
+      "message": "I can\u0027t test level 3, and I figured that depending on where you call the \"dump\" function from, it may not be able to poke around in partitions\u0027 stacks with level 3 isolation",
+      "parentUuid": "565d8685_1f97b503",
+      "range": {
+        "startLine": 54,
+        "startChar": 45,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553a4462_5fdec5c4",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-20T16:59:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d606f980_844dbae0",
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a4716ca_b48fbfe0",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 1
@@ -77,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "826140b2_d8fb4f91",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-20T16:59:04Z",
+      "side": 1,
+      "message": "That makes sense to me",
+      "parentUuid": "3a4716ca_b48fbfe0",
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afaa4714_c3ca9303",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 1
@@ -88,6 +166,30 @@
       "writtenOn": "2022-01-20T03:49:41Z",
       "side": 1,
       "message": "static void?",
+      "range": {
+        "startLine": 162,
+        "startChar": 5,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f45431_7b162cfc",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-20T16:59:04Z",
+      "side": 1,
+      "message": "The idea is that this is called to get the results. for testing, I\u0027ve been calling it from tear_down_integ_test(), which means it can\u0027t be static.",
+      "parentUuid": "afaa4714_c3ca9303",
       "range": {
         "startLine": 162,
         "startChar": 5,
