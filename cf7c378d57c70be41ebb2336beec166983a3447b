@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59f34d6_87d10d8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T03:49:41Z",
+      "side": 1,
+      "message": "Nice patch. Thanks Chris.\nAre you intended to limit the watermark usage in IPC model?",
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d606f980_844dbae0",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T03:49:41Z",
+      "side": 1,
+      "message": "Can it be moved above line 38. These lines starting from line 38 are more about tests.",
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4716ca_b48fbfe0",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T03:49:41Z",
+      "side": 1,
+      "message": "Can those watermark functions be moved to a dedicated file so it can be shared by other models?\nBesides, can init() and dump() be abstracted further to support an arbitrary stack? For example, it can be a general stack or SPM stack.",
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afaa4714_c3ca9303",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-20T03:49:41Z",
+      "side": 1,
+      "message": "static void?",
+      "range": {
+        "startLine": 162,
+        "startChar": 5,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
