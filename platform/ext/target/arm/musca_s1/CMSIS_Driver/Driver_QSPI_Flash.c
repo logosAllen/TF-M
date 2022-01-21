@@ -56,8 +56,18 @@ static const ARM_FLASH_CAPABILITIES DriverCapabilities = {
     CHIP_ERASE_SUPPORTED
 };
 
-/* Valid entries for data item width */
-static const uint32_t data_width_byte[] = {
+/**
+ * Data width values for ARM_FLASH_CAPABILITIES::data_width
+ * \ref ARM_FLASH_CAPABILITIES
+ */
+ enum {
+    DATA_WIDTH_8BIT   = 0u,
+    DATA_WIDTH_16BIT,
+    DATA_WIDTH_32BIT,
+    DATA_WIDTH_ENUM_SIZE
+};
+
+static const uint32_t data_width_byte[DATA_WIDTH_ENUM_SIZE] = {
     sizeof(uint8_t),
     sizeof(uint16_t),
     sizeof(uint32_t),
@@ -147,6 +157,9 @@ static int32_t ARM_Flash_Initialize(ARM_Flash_SignalEvent_t cb_event)
     enum mt25ql_error_t err = MT25QL_ERR_NONE;
 
     ARG_UNUSED(cb_event);
+    if (DriverCapabilities.data_width >= DATA_WIDTH_ENUM_SIZE) {
+        return ARM_DRIVER_ERROR;
+    }
 
     qspi_ip6514e_enable(ARM_FLASH0_DEV.dev->controller);
 
