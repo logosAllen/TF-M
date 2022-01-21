@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef839ee_0305d034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-01-21T08:25:47Z",
+      "side": 1,
+      "message": "Thanks for spotting!",
+      "revId": "b7db9fbd8f6c6947f5cbeab6684449a6458401be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dc3e20b_cad1dfac",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-01-21T03:33:18Z",
       "side": 1,
       "message": "nit: over 80-char limit",
+      "range": {
+        "startLine": 72,
+        "startChar": 79,
+        "endLine": 72,
+        "endChar": 82
+      },
+      "revId": "b7db9fbd8f6c6947f5cbeab6684449a6458401be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ce61a6_c4d46c20",
+        "filename": "platform/ext/target/arm/mps3/an547/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-01-21T08:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dc3e20b_cad1dfac",
       "range": {
         "startLine": 72,
         "startChar": 79,
@@ -64,6 +105,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b024bb06_6f875b00",
+        "filename": "platform/ext/target/arm/mps3/an547/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-01-21T08:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c8923c_25f518a4",
+      "range": {
+        "startLine": 108,
+        "startChar": 80,
+        "endLine": 108,
+        "endChar": 82
+      },
+      "revId": "b7db9fbd8f6c6947f5cbeab6684449a6458401be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46a9800f_af07610e",
@@ -87,6 +152,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e89d635_9dcc047c",
+        "filename": "platform/ext/target/arm/mps3/an552/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-01-21T08:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a9800f_af07610e",
+      "range": {
+        "startLine": 69,
+        "startChar": 80,
+        "endLine": 69,
+        "endChar": 82
+      },
+      "revId": "b7db9fbd8f6c6947f5cbeab6684449a6458401be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "178aa4c0_9df6ac10",
@@ -100,6 +189,30 @@
       "writtenOn": "2022-01-21T03:33:18Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 101,
+        "startChar": 79,
+        "endLine": 101,
+        "endChar": 82
+      },
+      "revId": "b7db9fbd8f6c6947f5cbeab6684449a6458401be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26b030b_f0ea34ec",
+        "filename": "platform/ext/target/arm/mps3/an552/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-01-21T08:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "178aa4c0_9df6ac10",
       "range": {
         "startLine": 101,
         "startChar": 79,
