@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729c7d22_7b236700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-21T03:29:41Z",
+      "side": 1,
+      "message": "Please take care of the CI failures",
+      "revId": "d10d8ecea03c0b6e0db591fb04a66658315ef4e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aaae435_29b431f1",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-21T03:29:41Z",
+      "side": 1,
+      "message": "Is \"$\u003c$\u003cAND:$\u003cBOOL:${TFM_PARTITION_CRYPTO}\u003e,$\u003cBOOL:${PLATFORM_DEFAULT_CRYPTO_KEYS}\u003e\u003e\" still necessary?",
+      "revId": "d10d8ecea03c0b6e0db591fb04a66658315ef4e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
