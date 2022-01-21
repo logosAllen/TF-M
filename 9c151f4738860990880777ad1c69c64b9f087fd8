@@ -33,6 +33,46 @@
       "message": "Verified pass on Psoc with isolation 1\u00262.",
       "revId": "9c151f4738860990880777ad1c69c64b9f087fd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1be154d_f3b64973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-01-21T06:52:29Z",
+      "side": 1,
+      "message": "It breaks SFN build.\nPlease update copyright year.",
+      "revId": "9c151f4738860990880777ad1c69c64b9f087fd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386888dc_8014c600",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-01-21T06:52:29Z",
+      "side": 1,
+      "message": "Not tail now.",
+      "range": {
+        "startLine": 63,
+        "startChar": 45,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "9c151f4738860990880777ad1c69c64b9f087fd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
