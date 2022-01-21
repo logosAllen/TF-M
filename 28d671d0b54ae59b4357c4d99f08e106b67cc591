@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e614e1_b826da29",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-21T06:43:41Z",
+      "side": 1,
+      "message": "Can the following conditional check more general?\n\n    if (PARTITION_CONFIG_QUIET)\n\nUsers might set PARTITION_CONFIG_QUIET as \"ON\" or \"True\" for boolean variable, following CMake convention.",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 38
+      },
+      "revId": "28d671d0b54ae59b4357c4d99f08e106b67cc591",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
