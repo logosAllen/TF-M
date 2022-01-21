@@ -198,6 +198,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4324469d_2aac065a",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-21T03:27:50Z",
+      "side": 1,
+      "message": "So you don\u0027t need a \"BX LR\", to manually exception return?\nWhat\u0027s the assembly code like after building?",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 55
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "602cce5c_5a20f3e7",
         "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
         "patchSetId": 8
@@ -209,6 +232,30 @@
       "writtenOn": "2022-01-20T06:43:27Z",
       "side": 1,
       "message": "Why not move them to ns_interrupt.c?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 6
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2a3c94_756af35f",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-21T03:27:50Z",
+      "side": 1,
+      "message": "I believe this is the Secure Timer handler.\nThe naming might be confusing.\nSo simply TIMER0_IRQHandler_C might be better or more specific as TIMER0_IRQHandler_for_fpu_test",
+      "parentUuid": "602cce5c_5a20f3e7",
       "range": {
         "startLine": 76,
         "startChar": 0,
