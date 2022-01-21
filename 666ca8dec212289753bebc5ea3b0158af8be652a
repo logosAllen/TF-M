@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be3884c_33a63a63",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-21T07:15:16Z",
+      "side": 1,
+      "message": "similar comment that if(MEMORY_USAGE_QUIET) might be more general.\nNot sure if \"1\" is fetched from C config header file. But it is more general to use ON/True in CMake to turn on a config.\n\nBTW, it can be more helpful to specify it in TF-M root default config file, as well as those 2 new config in previous patches.",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "666ca8dec212289753bebc5ea3b0158af8be652a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
