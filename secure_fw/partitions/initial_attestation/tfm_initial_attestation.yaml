@@ -45,5 +45,8 @@
   ],
   "dependencies": [
     "TFM_CRYPTO"
+  ],
+  "weak_dependencies": [
+    "TFM_MEASURED_BOOT"
   ]
 }
