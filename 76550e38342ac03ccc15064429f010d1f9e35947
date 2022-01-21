@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d98a76f_2ee04141",
+        "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T07:50:17Z",
+      "side": 1,
+      "message": "Renamed.",
+      "parentUuid": "e5157374_0aad26ce",
+      "range": {
+        "startLine": 149,
+        "startChar": 61,
+        "endLine": 149,
+        "endChar": 74
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e4e2906_e54bed57",
         "filename": "platform/ext/target/arm/musca_s1/Device/Source/device_definition.c",
         "patchSetId": 8
@@ -496,6 +520,30 @@
       "side": 1,
       "message": "Agree to Kevin. The current naming does be confusing.\nYou can describe the details in the func description.",
       "parentUuid": "889d0c06_a9a5a7e6",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 6
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e8f9a9_4f460120",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T07:50:17Z",
+      "side": 1,
+      "message": "Renamed as TIMER0_IRQHandler_C and add more descriptions.",
+      "parentUuid": "9476b887_5ca07b04",
       "range": {
         "startLine": 76,
         "startChar": 0,
