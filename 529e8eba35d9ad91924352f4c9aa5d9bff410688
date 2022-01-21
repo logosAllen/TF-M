@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e75b50b_9173f9da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-21T08:41:11Z",
+      "side": 1,
+      "message": "Besides the comment of detailed implementation, I\u0027m not sure whether it is a good idea to disable all the logs by default. I totally agree to add a control flag to control those build output message. But, imoo, it makes more sense to enable some critical output messages by default. Some messages are essential in Secure Partition development, NS integration, and SPM enhancement.\n\nI fully agree to simplify those output messages. We are going to hide some details by default such as the specific generated files. It will cut off a lot of output.\nIf users prefer even more simple output, users can enable this control flag to disable all the messages.",
+      "revId": "529e8eba35d9ad91924352f4c9aa5d9bff410688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fea78785_a2fe3d7b",
@@ -36,6 +53,29 @@
         "startChar": 58,
         "endLine": 11,
         "endChar": 64
+      },
+      "revId": "529e8eba35d9ad91924352f4c9aa5d9bff410688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9328de6c_1a4e1f9f",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-21T08:41:11Z",
+      "side": 1,
+      "message": "Imoo, it is not a good place to configure those settings.\nThose build log configuration are irrelevant to build config setting or TF-M features. It is unnecessary to put them at the beginning of the root CMake file.\n\nPlease move them into a dedicated cmake config file and include that file in TF-M config routine.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
       },
       "revId": "529e8eba35d9ad91924352f4c9aa5d9bff410688",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
