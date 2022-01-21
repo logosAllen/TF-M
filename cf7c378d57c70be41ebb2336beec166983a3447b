@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bd65b9f_7273cd64",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-21T23:35:59Z",
+      "side": 1,
+      "message": "So that would mean adding a new TFM_SVC_DUMP_STACK_USAGE and then calling this new function from the SVC handler, right?",
+      "parentUuid": "5decf0bb_85bc4833",
+      "range": {
+        "startLine": 54,
+        "startChar": 45,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a4716ca_b48fbfe0",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 1
