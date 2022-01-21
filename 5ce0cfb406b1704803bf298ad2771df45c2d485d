@@ -22,6 +22,30 @@
       },
       "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ebd827_c5b4f448",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-21T08:06:58Z",
+      "side": 0,
+      "message": "I can\u0027t really understand this, so I thought it is not valid anymore.\nLooks like it was written by you, any memories?",
+      "parentUuid": "832e4625_1334be45",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 40
+      },
+      "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
