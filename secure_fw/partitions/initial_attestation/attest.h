@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -57,6 +57,25 @@ enum psa_attest_err_t
 attest_get_boot_data(uint8_t major_type,
                      struct tfm_boot_data *boot_data,
                      uint32_t len);
+
+/*!
+ * \brief Returns the boot records/measurements in CBOR encoded format
+
+ * Creates a CBOR encoded array if at least 1 software measurement is found,
+ * otherwise the \p boot_record_len is set to 0 on return.
+ *
+ * \param[out]     boot_record_buf  Pointer to the buffer to store the
+ *                                  encoded boot record information
+ * \param[in]      boot_record_len  Size of the \p boot_record_buf buffer in
+ *                                  bytes.
+ * \param[out]     encoded_length   Size of the encoded data in bytes on return.
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+enum psa_attest_err_t
+attest_get_encoded_boot_records(uint8_t *boot_record_buf,
+                                size_t   boot_record_len,
+                                size_t  *encoded_length);
 
 /*!
  * \brief Get the ID of the caller thread.

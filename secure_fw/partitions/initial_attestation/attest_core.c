@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <stddef.h>
+#include <stdbool.h>
 #include "psa/client.h"
 #include "attest.h"
 #include "attest_key.h"
@@ -18,8 +19,15 @@
 #include "tfm_attest_hal.h"
 #include "attest_token.h"
 #include "attest_eat_defines.h"
+#include "q_useful_buf.h"
+#include "qcbor.h"
 #include "t_cose_common.h"
 #include "tfm_plat_crypto_keys.h"
+#ifdef TFM_PARTITION_MEASURED_BOOT
+#include "measured_boot_api.h"
+#include "boot_measurement.h"
+#include "psa/crypto.h"
+#endif /* TFM_PARTITION_MEASURED_BOOT */
 
 #define MAX_BOOT_STATUS 512
 
@@ -169,6 +177,43 @@ static inline int32_t get_uint(const void *int_ptr,
 
     return 0;
 }
+
+#ifdef TFM_PARTITION_MEASURED_BOOT
+/*!
+ * \brief Static function to get a string representing the measurement algorithm
+ *
+ * \param[in]   algorithm        Algorithm identifier
+ * \param[out]  measurement_desc Structure to carry the output string:
+ *                               pointer + string length, not including
+ *                               the null-terminator
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+static inline enum psa_attest_err_t
+get_measurement_description(psa_algorithm_t algorithm,
+                            struct q_useful_buf_c *measurement_desc)
+{
+    switch (algorithm) {
+    case PSA_ALG_SHA_256:
+        measurement_desc->ptr = "SHA256";
+        measurement_desc->len = 6; /* Not including the null-terminator. */
+        break;
+    case PSA_ALG_SHA_384:
+        measurement_desc->ptr = "SHA384";
+        measurement_desc->len = 6; /* Not including the null-terminator. */
+    case PSA_ALG_SHA_512:
+        measurement_desc->ptr = "SHA512";
+        measurement_desc->len = 6; /* Not including the null-terminator. */
+        break;
+    default:
+        /* Algorithm not supported. */
+        return PSA_ATTEST_ERR_INVALID_INPUT;
+    }
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+#endif /* TFM_PARTITION_MEASURED_BOOT */
+
 /*!
  * \brief Static function to look up all entires in the shared data area
  *       (boot status) which belong to a specific module.
@@ -274,6 +319,261 @@ static int32_t attest_get_tlv_by_id(uint8_t    claim,
     return found;
 }
 
+#ifdef TFM_PARTITION_MEASURED_BOOT
+/*!
+ * \brief Static function to encode the properties of a SW component as a map
+ *
+ * \param[in]  encode_ctx        The encoding context to open the map in
+ * \param[in]  signer_id         Pointer to buffer which stores the signer ID
+ * \param[in]  sw_version        Pointer to buffer which stores the SW version
+ * \param[in]  sw_type           Pointer to buffer which stores the SW type
+ * \param[in]  measurement_desc  Pointer to buffer which stores the
+ *                               measurement description
+ * \param[in]  measurement       Pointer to buffer which stores the
+ *                               measurement value
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+static enum psa_attest_err_t
+attest_encode_sw_component(QCBOREncodeContext *encode_ctx,
+                           const struct q_useful_buf_c *signer_id,
+                           const struct q_useful_buf_c *sw_version,
+                           const struct q_useful_buf_c *sw_type,
+                           const struct q_useful_buf_c *measurement_desc,
+                           const struct q_useful_buf_c *measurement)
+{
+    if (encode_ctx == NULL || signer_id == NULL || sw_version == NULL ||
+        sw_type == NULL || measurement_desc == NULL || measurement == NULL) {
+        return PSA_ATTEST_ERR_INVALID_INPUT;
+    }
+
+    QCBOREncode_OpenMap(encode_ctx);
+
+    /* Encode signer ID as byte string. */
+    QCBOREncode_AddBytesToMapN(encode_ctx,
+                               EAT_CBOR_SW_COMPONENT_SIGNER_ID,
+                               *signer_id);
+
+    /* Encode component version as text string. */
+    QCBOREncode_AddTextToMapN(encode_ctx,
+                              EAT_CBOR_SW_COMPONENT_VERSION,
+                              *sw_version);
+
+    /* Encode software component type as text string. */
+    QCBOREncode_AddTextToMapN(encode_ctx,
+                              EAT_CBOR_SW_COMPONENT_MEASUREMENT_TYPE,
+                              *sw_type);
+
+    /* Encode measurement description as text string. */
+    QCBOREncode_AddTextToMapN(encode_ctx,
+                              EAT_CBOR_SW_COMPONENT_MEASUREMENT_DESC,
+                              *measurement_desc);
+
+    /* Encode measurement value as byte string. */
+    QCBOREncode_AddBytesToMapN(encode_ctx,
+                               EAT_CBOR_SW_COMPONENT_MEASUREMENT_VALUE,
+                               *measurement);
+
+    QCBOREncode_CloseMap(encode_ctx);
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+#endif /* TFM_PARTITION_MEASURED_BOOT */
+
+/*!
+ * \brief  Static function to encode all the software components
+ *
+ * The function creates a CBOR array in which 1 item is a SW component. The
+ * encoded list of these software components makes up the SW components claim.
+ * This encoded array can be stand-alone or part of a map, depending on the
+ * \p map_label parameter. The CBOR array is only created if at least 1 SW
+ * component has been found.
+ *
+ * \param[in]   encode_ctx  Pointer to the encoding context
+ * \param[in]   map_label   Label/key of the map item to be added to the
+ *                          context. If NULL, the SW components are added as a
+ *                          stand-alone array
+ * \param[out]  cnt         Number of SW component in the encoded array
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+static enum psa_attest_err_t
+attest_encode_sw_components_array(QCBOREncodeContext *encode_ctx,
+                                  const int32_t *map_label,
+                                  uint32_t *cnt)
+{
+#ifdef TFM_PARTITION_MEASURED_BOOT
+    uint8_t slot_index;
+    Q_USEFUL_BUF_MAKE_STACK_UB(measurement_buf, MEASUREMENT_VALUE_SIZE);
+    Q_USEFUL_BUF_MAKE_STACK_UB(signer_id_buf, SIGNER_ID_MAX_SIZE);
+    Q_USEFUL_BUF_MAKE_STACK_UB(sw_version_buf, VERSION_MAX_SIZE);
+    Q_USEFUL_BUF_MAKE_STACK_UB(sw_type_buf, SW_TYPE_MAX_SIZE);
+    struct q_useful_buf_c measurement_desc = NULL_Q_USEFUL_BUF_C;
+    uint32_t measurement_algo;
+    bool is_locked;
+    enum psa_attest_err_t err;
+    psa_status_t status;
+
+    if ((encode_ctx == NULL) || (cnt == NULL)) {
+        return PSA_ATTEST_ERR_INVALID_INPUT;
+    }
+
+    *cnt = 0;
+
+    /* Retrieve all the measurements from the Measured Boot partition
+     * which are accessible to the Attestation partition.
+     */
+    for (slot_index = 0; slot_index < NUM_OF_MEASUREMENT_SLOTS; slot_index++) {
+        measurement_buf.len = MEASUREMENT_VALUE_SIZE;
+        signer_id_buf.len   = SIGNER_ID_MAX_SIZE;
+        sw_version_buf.len  = VERSION_MAX_SIZE;
+        sw_type_buf.len     = SW_TYPE_MAX_SIZE;
+
+        status = tfm_measured_boot_read_measurement(slot_index,
+                                                    signer_id_buf.ptr,
+                                                    signer_id_buf.len,
+                                                    &signer_id_buf.len,
+                                                    sw_version_buf.ptr,
+                                                    sw_version_buf.len,
+                                                    &sw_version_buf.len,
+                                                    &measurement_algo,
+                                                    sw_type_buf.ptr,
+                                                    sw_type_buf.len,
+                                                    &sw_type_buf.len,
+                                                    measurement_buf.ptr,
+                                                    measurement_buf.len,
+                                                    &measurement_buf.len,
+                                                    &is_locked);
+        if (status != PSA_SUCCESS) {
+            continue;
+        }
+
+        (*cnt)++;
+        if (*cnt == 1) {
+            /* Open array which stores SW components claims. */
+            if (map_label != NULL) {
+                QCBOREncode_OpenArrayInMapN(encode_ctx, *map_label);
+            } else {
+                QCBOREncode_OpenArray(encode_ctx);
+            }
+        }
+
+        err = get_measurement_description(measurement_algo, &measurement_desc);
+        if (err != PSA_ATTEST_ERR_SUCCESS) {
+            return PSA_ATTEST_ERR_GENERAL;
+        }
+
+        err = attest_encode_sw_component(
+                            encode_ctx,
+                            (struct q_useful_buf_c *)&signer_id_buf,
+                            (struct q_useful_buf_c *)&sw_version_buf,
+                            (struct q_useful_buf_c *)&sw_type_buf,
+                            &measurement_desc,
+                            (struct q_useful_buf_c *)&measurement_buf);
+        if (err != PSA_ATTEST_ERR_SUCCESS) {
+            return PSA_ATTEST_ERR_GENERAL;
+        }
+    }
+
+#else /* TFM_PARTITION_MEASURED_BOOT */
+    struct q_useful_buf_c encoded_const = NULL_Q_USEFUL_BUF_C;
+    uint16_t tlv_len;
+    uint8_t *tlv_ptr;
+    uint8_t  tlv_id;
+    uint8_t module = 0;
+    int32_t found;
+
+    if ((encode_ctx == NULL) || (cnt == NULL)) {
+        return PSA_ATTEST_ERR_INVALID_INPUT;
+    }
+
+    *cnt = 0;
+
+    /* Extract all boot records (measurements) from the boot status information
+     * that was received from the secure bootloader.
+     */
+    for (module = 0; module < SW_MAX; ++module) {
+        /* Indicates to restart the look up from the beginning of the shared
+         * data section.
+         */
+        tlv_ptr = NULL;
+
+        /* Look up the first TLV entry which belongs to the SW module */
+        found = attest_get_tlv_by_module(module, &tlv_id,
+                                         &tlv_len, &tlv_ptr);
+        if (found == -1) {
+            /* Boot status area is malformed. */
+            return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
+        } else if ((found == 1) && (tlv_id == SW_BOOT_RECORD)) {
+            (*cnt)++;
+            if (*cnt == 1) {
+                /* Open array which stores SW components claims. */
+                if (map_label != NULL) {
+                    QCBOREncode_OpenArrayInMapN(encode_ctx, *map_label);
+                } else {
+                    QCBOREncode_OpenArray(encode_ctx);
+                }
+            }
+
+            encoded_const.ptr = tlv_ptr + SHARED_DATA_ENTRY_HEADER_SIZE;
+            encoded_const.len = tlv_len;
+            QCBOREncode_AddEncoded(encode_ctx, encoded_const);
+        }
+    }
+#endif /* TFM_PARTITION_MEASURED_BOOT */
+
+    if (*cnt != 0) {
+        /* Close array which stores SW components claims. */
+        QCBOREncode_CloseArray(encode_ctx);
+    }
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+
+/* Public function, for documentation see attest.h file. */
+enum psa_attest_err_t
+attest_get_encoded_boot_records(uint8_t *boot_record_buf,
+                                size_t   boot_record_len,
+                                size_t  *encoded_length)
+{
+    QCBOREncodeContext encode_context;
+    struct q_useful_buf encoded = NULL_Q_USEFUL_BUF;
+    struct q_useful_buf_c encoded_const = NULL_Q_USEFUL_BUF_C;
+    QCBORError encode_error;
+    uint32_t component_cnt;
+    enum psa_attest_err_t err;
+
+    if ((boot_record_buf == NULL) || (boot_record_len == 0)) {
+        return PSA_ATTEST_ERR_INVALID_INPUT;
+    }
+
+    /* Set up encoding context with output buffer. */
+    encoded.ptr = boot_record_buf;
+    encoded.len = boot_record_len;
+    QCBOREncode_Init(&encode_context, encoded);
+
+    *encoded_length = 0;
+    err = attest_encode_sw_components_array(&encode_context,
+                                            NULL,
+                                            &component_cnt);
+    if (err != PSA_ATTEST_ERR_SUCCESS) {
+        return err;
+    }
+
+    encode_error = QCBOREncode_Finish(&encode_context, &encoded_const);
+    /* Check for any encoding errors. */
+    if (encode_error == QCBOR_ERR_BUFFER_TOO_SMALL) {
+        return PSA_ATTEST_ERR_BUFFER_OVERFLOW;
+    } else if (encode_error != QCBOR_SUCCESS) {
+        return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    /* Length of CBOR encoded data in the buffer. */
+    *encoded_length = encoded_const.len;
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+
 /*!
  * \brief Static function to add the claims of all SW components to the
  *        attestation token.
@@ -285,48 +585,21 @@ static int32_t attest_get_tlv_by_id(uint8_t    claim,
 static enum psa_attest_err_t
 attest_add_all_sw_components(struct attest_token_encode_ctx *token_ctx)
 {
-    uint16_t tlv_len;
-    uint8_t *tlv_ptr;
-    uint8_t  tlv_id;
-    int32_t found;
-    uint32_t cnt = 0;
-    uint8_t module = 0;
     QCBOREncodeContext *cbor_encode_ctx = NULL;
-    UsefulBufC encoded = NULLUsefulBufC;
+    uint32_t component_cnt;
+    int32_t map_label = EAT_CBOR_ARM_LABEL_SW_COMPONENTS;
+    enum psa_attest_err_t err;
 
     cbor_encode_ctx = attest_token_encode_borrow_cbor_cntxt(token_ctx);
 
-    for (module = 0; module < SW_MAX; ++module) {
-        /* Indicates to restart the look up from the beginning of the shared
-         * data section
-         */
-        tlv_ptr = NULL;
-
-        /* Look up the first TLV entry which belongs to the SW module */
-        found = attest_get_tlv_by_module(module, &tlv_id,
-                                         &tlv_len, &tlv_ptr);
-        if (found == -1) {
-            return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
-        }
-
-        if (found == 1) {
-            cnt++;
-            if (cnt == 1) {
-                /* Open array which stores SW components claims */
-                QCBOREncode_OpenArrayInMapN(cbor_encode_ctx,
-                                            EAT_CBOR_ARM_LABEL_SW_COMPONENTS);
-            }
-
-            encoded.ptr = tlv_ptr + SHARED_DATA_ENTRY_HEADER_SIZE;
-            encoded.len = tlv_len;
-            QCBOREncode_AddEncoded(cbor_encode_ctx, encoded);
-        }
+    err = attest_encode_sw_components_array(cbor_encode_ctx,
+                                            &map_label,
+                                            &component_cnt);
+    if (err != PSA_ATTEST_ERR_SUCCESS) {
+        return err;
     }
 
-    if (cnt != 0) {
-        /* Close array which stores SW components claims*/
-        QCBOREncode_CloseArray(cbor_encode_ctx);
-    } else {
+    if (component_cnt == 0) {
         /* If there is not any SW components' measurement in the boot status
          * then include this claim to indicate that this state is intentional
          */
