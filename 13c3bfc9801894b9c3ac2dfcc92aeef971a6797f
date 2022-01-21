@@ -104,6 +104,24 @@
       "parentUuid": "c6ebae45_871806c7",
       "revId": "13c3bfc9801894b9c3ac2dfcc92aeef971a6797f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5052defc_accc370a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-21T03:41:28Z",
+      "side": 1,
+      "message": "hmm, this error is caused by the miss -DCONFIG_TFM_PSA_API_*_CALL definition to the tfm_app_rot_partition_client/driver/service library. PSA_IPC_FILES only includes the header files.",
+      "parentUuid": "6eb46629_0423fa7c",
+      "revId": "13c3bfc9801894b9c3ac2dfcc92aeef971a6797f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
