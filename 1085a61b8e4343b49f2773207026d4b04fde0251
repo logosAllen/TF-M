@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2d98ff_3d43e0b0",
+        "filename": "interface/include/psa/client.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-21T02:57:25Z",
+      "side": 1,
+      "message": "To avoid installing config_impl.h to NSPE, please revert the changes for this header.\nIt\u0027s acceptable to have a link error than a build error when the connection based APIs are not present but some client calls them.",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 44
+      },
+      "revId": "1085a61b8e4343b49f2773207026d4b04fde0251",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
