@@ -435,6 +435,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "144d8c07_6b6d5480",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-21T08:30:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b381d3cd_bc7f6677",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 55
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "602cce5c_5a20f3e7",
