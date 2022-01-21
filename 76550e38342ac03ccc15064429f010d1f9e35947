@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ea7d412_9fd2dbf0",
+        "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T03:44:20Z",
+      "side": 1,
+      "message": "I would like to keep this name, then other NS interrupts functions can also be put here.",
+      "parentUuid": "6fa73411_8a2b6329",
+      "range": {
+        "startLine": 149,
+        "startChar": 61,
+        "endLine": 149,
+        "endChar": 74
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e4e2906_e54bed57",
         "filename": "platform/ext/target/arm/musca_s1/Device/Source/device_definition.c",
         "patchSetId": 8
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-20T06:43:27Z",
       "side": 1,
       "message": "Imoo, #ifdef branches here are a bit hard to read or understand.\n\nI\u0027d suggest to\n- Either use TEST_NS_FPU to wrap the whole block: keep the original definitions and create new ones for NS FPU test\n- Or define a attribute macro\n\n#ifdef TEST_NS_FPU\n    #define TIMER_SECTION_ATTR       TFM_LINK_SET_RO_IN_PARTITION_SECTION(\"TFM_SP_FPU_SERVICE_TEST\", \"APP-ROT\")\n#else\n    #define TIMER_SECTION_ATTR\n#endif \n\n    static const struct timer_cmsdk_dev_cfg_t CMSDK_TIMER0_DEV_CFG_S TIMER_SECTION_ATTR\n    \u003d {.base \u003d MUSCA_S1_CMSDK_TIMER0_S_BASE};",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 62
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade9ff9a_b8580087",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/device_definition.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T03:44:20Z",
+      "side": 1,
+      "message": "Updated, choose option one.",
+      "parentUuid": "0e4e2906_e54bed57",
       "range": {
         "startLine": 313,
         "startChar": 0,
@@ -129,6 +177,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3303d362_9a7ec69d",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T03:44:20Z",
+      "side": 1,
+      "message": "Yes. Removed the macro \"#if (CONFIG_TFM_FP \u003d\u003d 2)\" here.\n\nFor already checked by TEST_NS_FPU in platform/ext/target/arm/musca_s1/CMakeLists.txt.\ntarget_sources(platform_ns\n    ...\n    $\u003c$\u003cBOOL:${TEST_NS_FPU}\u003e:${CMAKE_CURRENT_SOURCE_DIR}/ns_interrupts.c\u003e\n}",
+      "parentUuid": "e607a67b_6e9c414e",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9c3b493_7825b548",
         "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
         "patchSetId": 8
@@ -140,6 +212,30 @@
       "writtenOn": "2022-01-20T06:43:27Z",
       "side": 1,
       "message": "True",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63feb93d_558ef1e2",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T03:44:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b9c3b493_7825b548",
       "range": {
         "startLine": 32,
         "startChar": 5,
@@ -175,6 +271,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "758514e7_2710b698",
+        "filename": "platform/ext/target/arm/musca_s1/ns_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T03:44:20Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "ffe67908_cdfe8c73",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdaca7c2_afba8bf5",
         "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
         "patchSetId": 8
@@ -198,6 +318,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51afd742_22914139",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T03:44:20Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "fdaca7c2_afba8bf5",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4324469d_2aac065a",
         "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
         "patchSetId": 8
@@ -209,6 +353,30 @@
       "writtenOn": "2022-01-21T03:27:50Z",
       "side": 1,
       "message": "So you don\u0027t need a \"BX LR\", to manually exception return?\nWhat\u0027s the assembly code like after building?",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 55
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b381d3cd_bc7f6677",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T03:44:20Z",
+      "side": 1,
+      "message": "1a038240 \u003cTFM_TIMER0_IRQ_Handler\u003e:\n1a038240:\t4670      \tmov\tr0, lr\n1a038242:\tf000 b885 \tb.w\t1a038350 \u003cTIMER0_IRQHandler_NS_Interrupted_C\u003e\n1a038246:\tbf00      \tnop\n\n1a038350 \u003cTIMER0_IRQHandler_NS_Interrupted_C\u003e:\n1a038350:\tb580      \tpush\t{r7, lr}\n1a038352:\tb082      \tsub\tsp, #8\n1a038354:\taf00      \tadd\tr7, sp, #0\n1a038356:\t6078      \tstr\tr0, [r7, #4]\n1a038358:\t687b      \tldr\tr3, [r7, #4]\n1a03835a:\tf003 0340 \tand.w\tr3, r3, #64\t; 0x40\n1a03835e:\t2b00      \tcmp\tr3, #0\n1a038360:\td106      \tbne.n\t1a038370 \u003cTIMER0_IRQHandler_NS_Interrupted_C+0x20\u003e\n1a038362:\tf7ff ff71 \tbl\t1a038248 \u003cchange_fp_regs_in_secure_handler\u003e\n1a038366:\t4804      \tldr\tr0, [pc, #16]\t; (1a038378 \u003cTIMER0_IRQHandler_NS_Interrupted_C+0x28\u003e)\n1a038368:\tf000 fb52 \tbl\t1a038a10 \u003ctfm_plat_test_secure_timer_set_reload_value\u003e\n1a03836c:\tf000 fb40 \tbl\t1a0389f0 \u003ctfm_plat_test_secure_timer_stop\u003e\n1a038370:\tbf00      \tnop\n1a038372:\t3708      \tadds\tr7, #8\n1a038374:\t46bd      \tmov\tsp, r7\n1a038376:\tbd80      \tpop\t{r7, pc}\n1a038378:\tdeadbeef \tcdple\t14, 10, cr11, cr13, cr15, {7}",
+      "parentUuid": "4324469d_2aac065a",
       "range": {
         "startLine": 34,
         "startChar": 19,
@@ -255,6 +423,30 @@
       "writtenOn": "2022-01-21T03:27:50Z",
       "side": 1,
       "message": "I believe this is the Secure Timer handler.\nThe naming might be confusing.\nSo simply TIMER0_IRQHandler_C might be better or more specific as TIMER0_IRQHandler_for_fpu_test",
+      "parentUuid": "602cce5c_5a20f3e7",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 6
+      },
+      "revId": "76550e38342ac03ccc15064429f010d1f9e35947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889d0c06_a9a5a7e6",
+        "filename": "platform/ext/target/arm/musca_s1/tfm_interrupts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-01-21T03:44:20Z",
+      "side": 1,
+      "message": "Timer0 is secure interrupt, not non-secure interrupt.\n\nThe name here means NS is interrupted by secure handler.\nTIMER0_IRQHandler_NS_Interrupted_C",
       "parentUuid": "602cce5c_5a20f3e7",
       "range": {
         "startLine": 76,
