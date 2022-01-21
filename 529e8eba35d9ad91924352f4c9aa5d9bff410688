@@ -35,6 +35,41 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46518c65_f4d37019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-21T08:50:17Z",
+      "side": 1,
+      "message": "Terribly sorry that I misunderstood the conditional check.\nThe idea looks good to me.\nBut the detailed implementation can be refined a bit. I\u0027d suggest to move those configs and settings into TF-M config routine, instead of putting them at the beginning.",
+      "parentUuid": "5e75b50b_9173f9da",
+      "revId": "529e8eba35d9ad91924352f4c9aa5d9bff410688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd2a8d9_85a46547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-21T08:50:17Z",
+      "side": 1,
+      "message": "S",
+      "revId": "529e8eba35d9ad91924352f4c9aa5d9bff410688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fea78785_a2fe3d7b",
