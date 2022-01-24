@@ -16,6 +16,23 @@
       "message": "Hi @Xinyu, could you trigger a nightly regression run for this patch before I merge it?",
       "revId": "ec8f8d761d54e88c7f26744a0f5d4d5c6ff83616",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4ff0b7_a2b331ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-01-24T12:00:57Z",
+      "side": 1,
+      "message": "Put -1 to block accidental merging as this is currently failing build on the musca-B1 after extended nightly regression. Need to assess that failure.",
+      "revId": "ec8f8d761d54e88c7f26744a0f5d4d5c6ff83616",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
