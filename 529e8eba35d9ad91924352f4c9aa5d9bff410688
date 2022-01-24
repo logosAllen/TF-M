@@ -114,6 +114,30 @@
       },
       "revId": "529e8eba35d9ad91924352f4c9aa5d9bff410688",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac4ee55_8472c65e",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2022-01-24T14:16:55Z",
+      "side": 1,
+      "message": "I recall that being a problem in that there were some messages that were printed before the import of the config. I\u0027ll try again and move as many as possible to the config file, and add a comment describing the problem if any remain.",
+      "parentUuid": "9328de6c_1a4e1f9f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "529e8eba35d9ad91924352f4c9aa5d9bff410688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
