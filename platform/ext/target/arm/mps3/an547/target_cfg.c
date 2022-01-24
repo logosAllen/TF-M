@@ -428,6 +428,24 @@ enum tfm_plat_err_t ppc_init_cfg(void)
                                         SLOWCLK_TIMER_PERIPH_PPC1_POS_MASK,
                                         PPC_SSE300_NONSECURE_CONFIG);
 
+    /* Grant non-secure access to peripherals on PERIPH EXP0 */
+    err |= Driver_PPC_SSE300_PERIPH_EXP0.Initialize();
+    err |= Driver_PPC_SSE300_PERIPH_EXP0.ConfigPrivilege(
+                                        USER_MEM_APB0_PERIPH_PPCEXP0_POS_MASK,
+                                        PPC_SSE300_NONSECURE_CONFIG,
+                                        PPC_SSE300_PRIV_AND_NONPRIV_CONFIG);
+    err |= Driver_PPC_SSE300_PERIPH_EXP0.ConfigSecurity(
+                                        USER_MEM_APB0_PERIPH_PPCEXP0_POS_MASK,
+                                        PPC_SSE300_NONSECURE_CONFIG);
+    err |= Driver_PPC_SSE300_PERIPH_EXP0.ConfigPrivilege(
+                                        NPU_APB0_PERIPH_PPCEXP0_POS_MASK,
+                                        PPC_SSE300_NONSECURE_CONFIG,
+                                        PPC_SSE300_PRIV_AND_NONPRIV_CONFIG);
+    err |= Driver_PPC_SSE300_PERIPH_EXP0.ConfigSecurity(
+                                        NPU_APB0_PERIPH_PPCEXP0_POS_MASK,
+                                        PPC_SSE300_NONSECURE_CONFIG);
+
+
     /* Grant non-secure access to peripherals on PERIPH EXP2 */
     err |= Driver_PPC_SSE300_PERIPH_EXP2.Initialize();
 
@@ -469,7 +487,6 @@ enum tfm_plat_err_t ppc_init_cfg(void)
     err |= Driver_PPC_SSE300_MAIN0.Initialize();
     err |= Driver_PPC_SSE300_MAIN_EXP2.Initialize();
     err |= Driver_PPC_SSE300_MAIN_EXP3.Initialize();
-    err |= Driver_PPC_SSE300_PERIPH_EXP0.Initialize();
     err |= Driver_PPC_SSE300_PERIPH_EXP1.Initialize();
     err |= Driver_PPC_SSE300_PERIPH_EXP3.Initialize();
 
