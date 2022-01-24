@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0432b58f_d7db19b0",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-24T07:19:10Z",
+      "side": 1,
+      "message": "Hmmm, it might need comment from @Ken and @Kevin. I guess it might just need to check whether the stack belongs to the caller.",
+      "parentUuid": "9bd65b9f_7273cd64",
+      "range": {
+        "startLine": 54,
+        "startChar": 45,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "cf7c378d57c70be41ebb2336beec166983a3447b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a4716ca_b48fbfe0",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 1
