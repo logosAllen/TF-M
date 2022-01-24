@@ -51,6 +51,24 @@
       "message": "Can I know why this change drops the .txt?\nCan it be a bit inconvenient to manually maintain this shared list, on both BL2 and TF-M sides?",
       "revId": "f766f598b01b7961676a00725e1ba9e08fd80ab8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c92004_2193a4c5",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-01-24T14:37:58Z",
+      "side": 1,
+      "message": "It makes is slightly more convenient to share symbols since you don\u0027t have to create a new text file for each time you share between different components. It also looks slightly more like native cmake.\n\nIt\u0027s also more closely aligned with how the sharing works. The symbol file makes it seem like there\u0027s some sort of sync _required_, where in reality there isn\u0027t. On one side, bl2 lists the symbols that it exports, and on the other crypo lists the symbols it needs to import (note that this is actually an exception due to mbedtls being complex, most of the time you don\u0027t need to specifically list the symbols, it\u0027s enough to just use `target_link_shared_code`). If bl2 were sharing symbols with two places, it\u0027d place both sets of symbols in its export list, and then each place would put the ones required in their import list (if that was even needed).\n\nEffectively, we\u0027re trading off the implementation of the BL2-\u003eMbedtls code sharing being slightly more complex for generic code-sharing being much simpler. IMO, this is a reasonable trade since the BL2-\u003eMbedtls code sharing seems to not be commonly used.",
+      "parentUuid": "f8c1b81f_2a54c724",
+      "revId": "f766f598b01b7961676a00725e1ba9e08fd80ab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
