@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7d17f1_6dee93fd",
+        "filename": "docs/technical_references/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-24T16:50:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "643fc13e_1c2aa5da",
+      "range": {
+        "startLine": 158,
+        "startChar": 19,
+        "endLine": 158,
+        "endChar": 34
+      },
+      "revId": "617eb2a06aea59e054738d015f1f5e55a4998294",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53d5650c_3e46064a",
@@ -87,6 +111,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db006681_3a142767",
+        "filename": "docs/technical_references/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-24T16:50:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e58ff4e3_4c39e3ab",
+      "range": {
+        "startLine": 189,
+        "startChar": 60,
+        "endLine": 189,
+        "endChar": 72
+      },
+      "revId": "617eb2a06aea59e054738d015f1f5e55a4998294",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a463c073_02a912d0",
+        "filename": "docs/technical_references/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-24T16:50:09Z",
+      "side": 1,
+      "message": "Well here I\u0027m documenting the code as it stands. See commit b8bf9a9d5db21ed9d638bc39b4de33de6b8a88b5. tools/templates/partition_load_info.template had to #include a platform header file, and the only two that are currently required to exist are flash_layout.h and region_defs.h.\nI do agree that it doesn\u0027t really belong in region_defs.h but I\u0027m not sure that a new header file (in every dual-core platform) with just this #define is worthwhile. Either way, that would need to be a follow-on change to the code (putting it somewhere else won\u0027t work without a change to partition_load_info.template), so I think this change should remain as-is.",
+      "parentUuid": "53d5650c_3e46064a",
+      "range": {
+        "startLine": 189,
+        "startChar": 17,
+        "endLine": 189,
+        "endChar": 28
+      },
+      "revId": "617eb2a06aea59e054738d015f1f5e55a4998294",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea734f9c_e3022ea4",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-24T07:15:51Z",
       "side": 1,
       "message": "I\u0027m wondering if it is necessary to describe the implementation details.\nLooping or psa_wait() can be transparent to platform integrators. The implementation can vary and \"waiting for MAILBOX_SIGNAL\" is clear enough imoo.",
+      "range": {
+        "startLine": 236,
+        "startChar": 69,
+        "endLine": 238,
+        "endChar": 53
+      },
+      "revId": "617eb2a06aea59e054738d015f1f5e55a4998294",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e229b29_10b938b9",
+        "filename": "docs/technical_references/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-24T16:50:09Z",
+      "side": 1,
+      "message": "I tried to match the original level of implementation detail. I think it\u0027s useful to note that it continually waits for the signal rather than doing so just once.",
+      "parentUuid": "ea734f9c_e3022ea4",
       "range": {
         "startLine": 236,
         "startChar": 69,
