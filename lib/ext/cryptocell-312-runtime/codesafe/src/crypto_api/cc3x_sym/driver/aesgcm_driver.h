@@ -12,8 +12,6 @@
 #include MBEDTLS_CONFIG_FILE
 #endif
 
-#if defined(MBEDTLS_GCM_C)
-
 /*
  * All the includes that are needed for code using this file to
  * compile correctly should be #included here.
@@ -119,5 +117,4 @@ drvError_t ProcessAesGcm(AesGcmContext_t *pAesGcmCtx, CCBuffInfo_t *pInputBuffIn
 }
 #endif
 
-#endif //  MBEDTLS_GCM_C
 #endif // _AESGCM_DRIVER_H

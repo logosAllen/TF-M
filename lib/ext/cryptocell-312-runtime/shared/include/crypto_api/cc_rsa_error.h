@@ -14,8 +14,6 @@
     #endif
 #endif
 
-#if !defined(CC_IOT) || ( defined(CC_IOT) && defined(MBEDTLS_RSA_C))
-
 #include "cc_error.h"
 
 #ifdef __cplusplus
@@ -242,6 +240,6 @@ extern "C"
 /**
 @}
  */
-#endif /* !defined(CC_IOT) || ( defined(CC_IOT) && defined(MBEDTLS_RSA_C)) */
+
 #endif /* _CC_RSA_ERROR_H */
 

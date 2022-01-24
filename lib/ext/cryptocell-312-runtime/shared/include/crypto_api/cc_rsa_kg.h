@@ -13,8 +13,6 @@
     #endif
 #endif
 
-#if !defined(CC_IOT) || ( defined(CC_IOT) && defined(MBEDTLS_RSA_C))
-
 #include "cc_rsa_types.h"
 #include "cc_rnd_common.h"
 
@@ -103,7 +101,5 @@ CIMPORT_C CCError_t CC_RsaKgKeyPairCrtGenerate(
 /**
 @}
  */
-#endif /* !defined(CC_IOT) || ( defined(CC_IOT) && defined(MBEDTLS_RSA_C)) */
+
 #endif /* _CC_RSA_KG_H */
-
-
