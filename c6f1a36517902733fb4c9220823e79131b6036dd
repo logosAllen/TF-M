@@ -16,6 +16,23 @@
       "message": "I\u0027m generally OK with this patch.\nPlease David or Chris take a look at the dual core part",
       "revId": "c6f1a36517902733fb4c9220823e79131b6036dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4868c7a6_fc413068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-24T12:35:25Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it can be achieved by just disabling switch-case items, without wrapping those functions/macros/definitions.\nAlthough it is more comprehensive to wrap all the related functions, it make code a bit complex and unreadable.",
+      "revId": "c6f1a36517902733fb4c9220823e79131b6036dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
