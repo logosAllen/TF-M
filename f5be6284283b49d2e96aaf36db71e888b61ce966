@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e255d8_40a048fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-24T06:32:21Z",
+      "side": 1,
+      "message": "Thanks for the fix.\ntfm_ns_mailbox_thread.c is used by NS app to run mailbox stuff in a dedicated thread. Therefore this mailbox thread can be granted with privileged permission to get rid of SVCs, if other NS apps are isolated between each other.",
+      "revId": "f5be6284283b49d2e96aaf36db71e888b61ce966",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
