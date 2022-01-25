@@ -33,6 +33,23 @@
       "message": "Similar to previous comment, suggest to check the flag with ON/OFF or True/False as CMake usually does.",
       "revId": "01b27d78612fe54482c7d87a375a18d303dacdb9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9afe16c_4a1bb035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-25T06:51:10Z",
+      "side": 1,
+      "message": "Also suggest to list the config in config_default.cmake as well otherwise it is quite difficult for users to be aware of such a build control flag.",
+      "revId": "01b27d78612fe54482c7d87a375a18d303dacdb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
