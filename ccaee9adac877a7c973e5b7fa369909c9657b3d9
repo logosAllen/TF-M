@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11132c3_97d55e3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-25T06:34:08Z",
+      "side": 1,
+      "message": "I don\u0027t think we have this constraint.\nWhen we talk about SFN Model (SPM/TF-M) or SFN backend, it refers to a configuration that only contains Secure Partitions (SP) in SFN Model.\nBut we cannot predict how many SPs there would be.\nAnd every SP would need one connection handle.\nIn the worst case, the calling chain could be:\nSP1-\u003eSP2 ... -\u003e SPn, and there would be \"n\" connection handles allocated at the same time.\nOff course, we only support 16 handles at max (before your change).\nSo I think this change does not make sense to me.",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "ccaee9adac877a7c973e5b7fa369909c9657b3d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
