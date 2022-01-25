@@ -15,3 +15,5 @@ else()
     #No header if no bootloader, but keep IMAGE_CODE_SIZE the same
     set(BL2_TRAILER_SIZE                0xC00       CACHE STRING    "Trailer size")
 endif()
+
+set(PLATFORM_FPU_IRQ_TEST_SUPPORT       ON          CACHE BOOL      "Platform supports FP IRQ tests")
