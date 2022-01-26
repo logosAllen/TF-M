@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9aafb5d_efd22cf1",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-26T09:38:01Z",
+      "side": 1,
+      "message": "Actually, it should be set to \"2\" only in Profile Small.\nBut doing that now does not make any sense as the Profile Small is using Library Model.\nI\u0027d suggest leaving the default value to 16 in this change and later when SFN TF-M is ready for Profile S, it can be set to \"2\" there.",
+      "parentUuid": "2b6aa121_5d4c79cc",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "79abf96e38525c415ac2122055b030da30391c75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49b90800_3d4cdd2e",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 13
