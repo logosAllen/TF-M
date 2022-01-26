@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e447fc4f_8c47c077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-26T05:52:30Z",
+      "side": 1,
+      "message": "Hi Abbas, other tf-m-tests patches were merged after Chacha20 tests. So it is unnecessary to update repo commit to refer to chacha20 patches. If this update aligns with Chacha test patch, can you please abandon it? Sorry for any inconvenience",
+      "revId": "1f871a7bfafb2c4f6494a4769a09585f041915c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
