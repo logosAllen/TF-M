@@ -70,6 +70,30 @@
       },
       "revId": "ccaee9adac877a7c973e5b7fa369909c9657b3d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1ae724_7d6940f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-26T02:47:21Z",
+      "side": 1,
+      "message": "@Kevin As we talked, this patch is exactly for RAM cost optimization. Reserving 16 connect_handle instances can work while the real needed number is only 2. But obviously, that does not make sense.\n@David RAM cost decreased by 2240bytes.",
+      "parentUuid": "2a43c959_086a761d",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "ccaee9adac877a7c973e5b7fa369909c9657b3d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
