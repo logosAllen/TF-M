@@ -312,7 +312,7 @@ static const struct uart_pl011_dev_cfg_t UART0_PL011_DEV_CFG_S = {
     .def_parity = UART_PL011_PARITY_DISABLED,
     .def_stopbit = UART_PL011_STOPBIT_1};
 static struct uart_pl011_dev_data_t UART0_PL011_DEV_DATA_S = {
-    .state = 0,
+    .state = UART_PL011_UNINITIALIZED,
     .uart_clk = 0,
     .baudrate = 0};
 struct uart_pl011_dev_t UART0_PL011_DEV_S = {&(UART0_PL011_DEV_CFG_S),
@@ -326,7 +326,7 @@ static const struct uart_pl011_dev_cfg_t UART0_PL011_DEV_CFG_NS = {
     .def_parity = UART_PL011_PARITY_DISABLED,
     .def_stopbit = UART_PL011_STOPBIT_1};
 static struct uart_pl011_dev_data_t UART0_PL011_DEV_DATA_NS = {
-    .state = 0,
+    .state = UART_PL011_UNINITIALIZED,
     .uart_clk = 0,
     .baudrate = 0};
 struct uart_pl011_dev_t UART0_PL011_DEV_NS = {&(UART0_PL011_DEV_CFG_NS),
@@ -341,7 +341,7 @@ static const struct uart_pl011_dev_cfg_t UART1_PL011_DEV_CFG_S = {
     .def_parity = UART_PL011_PARITY_DISABLED,
     .def_stopbit = UART_PL011_STOPBIT_1};
 static struct uart_pl011_dev_data_t UART1_PL011_DEV_DATA_S = {
-    .state = 0,
+    .state = UART_PL011_UNINITIALIZED,
     .uart_clk = 0,
     .baudrate = 0};
 struct uart_pl011_dev_t UART1_PL011_DEV_S = {&(UART1_PL011_DEV_CFG_S),
@@ -355,7 +355,7 @@ static const struct uart_pl011_dev_cfg_t UART1_PL011_DEV_CFG_NS = {
     .def_parity = UART_PL011_PARITY_DISABLED,
     .def_stopbit = UART_PL011_STOPBIT_1};
 static struct uart_pl011_dev_data_t UART1_PL011_DEV_DATA_NS = {
-    .state = 0,
+    .state = UART_PL011_UNINITIALIZED,
     .uart_clk = 0,
     .baudrate = 0};
 struct uart_pl011_dev_t UART1_PL011_DEV_NS = {&(UART1_PL011_DEV_CFG_NS),
@@ -489,7 +489,7 @@ struct mt25ql_dev_t MT25QL_DEV_S = {
      * more.
      */
     .size = 0x00800000U, /* 8 MiB */
-    .config_state = { 0 },
+    .config_state = { MT25QL_FUNC_STATE_NOT_INITED },
 };
 #endif
 
@@ -504,6 +504,6 @@ struct mt25ql_dev_t MT25QL_DEV_NS = {
      * more.
      */
     .size = 0x00800000U, /* 8 MiB */
-    .config_state = { 0 },
+    .config_state = { MT25QL_FUNC_STATE_NOT_INITED },
 };
 #endif
