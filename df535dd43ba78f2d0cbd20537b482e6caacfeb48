@@ -126,6 +126,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1712bb2a_4ee0db96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-26T19:10:04Z",
+      "side": 1,
+      "message": "Here\u0027s the output from a recent run on PSoC64 (I assume that the numbers may vary somewhat depending on toolchain, exactly what code is executed, etc):\nUsed stack sizes report\n  Partition id: 0x00000BC0\n    Stack bytes: 0x00000400\n    Stack bytes used: 0x00000378\n  Partition id: 0x00000BBE\n    Stack bytes: 0x00000300\n    Stack bytes used: 0x000001F0\n  Partition id: 0x00000BBA\n    Stack bytes: 0x00000D00\n    Stack bytes used: 0x00000334\n  Partition id: 0x00000BBD\n    Stack bytes: 0x00000500\n    Stack bytes used: 0x000001F8\n  Partition id: 0x00000BBB\n    Stack bytes: 0x00000220\n    Stack bytes used: 0x00000138\n  Partition id: 0x00000BBC\n    Stack bytes: 0x00000300\n    Stack bytes used: 0x000001E8\n  Partition id: 0x00000BB9\n    Stack bytes: 0x00000280\n    Stack bytes used: 0x000000EC\n  Partition id: 0x00000BB8\n    Stack bytes: 0x00000380\n    Stack bytes used: 0x000001C0\n  Partition id: 0x00000001\n    Stack bytes: 0x00000100\n    Stack bytes used: 0x000000C0\n  Partition id: 0x00000000\n    Stack bytes: 0x00000800\n    Stack bytes used: 0x0000067C\n  Partition id: 0x00000104\n    Stack bytes: 0x00000500\n    Stack bytes used: 0x00000354\n  Partition id: 0x00000101\n    Stack bytes: 0x00000680\n    Stack bytes used: 0x000001B8\n  Partition id: 0x00000100\n    Stack bytes: 0x00000800\n    Stack bytes used: 0x000004A0\n  Partition id: 0x00000105\n    Stack bytes: 0x00000A80\n    Stack bytes used: 0x000002F8\n  Partition id: 0x00000103\n    Stack bytes: 0x00002000\n    Stack bytes used: 0x000014B4",
+      "parentUuid": "df15823b_1e1f7923",
+      "revId": "df535dd43ba78f2d0cbd20537b482e6caacfeb48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81417961_d3302a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-01-26T19:10:04Z",
+      "side": 1,
+      "message": "I\u0027m happy to put it wherever makes the most sense. Looks like we don\u0027t have any code directly under secure_fw/spm (which might be an option), and we have the following sub-directories: cmsis_func  cmsis_psa  ffm  include  ns_client_ext\n\nThe exception_info stuff is in secure_fw/spm/cmsis_psa.",
+      "parentUuid": "85c30ccc_a21bafd8",
+      "revId": "df535dd43ba78f2d0cbd20537b482e6caacfeb48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce8452fe_16852fbe",
         "filename": "secure_fw/spm/ffm/stack_watermark.h",
         "patchSetId": 3
