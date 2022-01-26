@@ -16,6 +16,40 @@
       "message": "@Ken @Kevin any idea pls?",
       "revId": "df535dd43ba78f2d0cbd20537b482e6caacfeb48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59b17e6_4e72d5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-26T02:43:11Z",
+      "side": 1,
+      "message": "Interesting patch.\nCan this be part of the TF-M profiler, which analyse the runtime performance?\n@David Hu, any ideas?\nAnd Chris, do you have any numbers for the stack consumptions for any Secure Partition?\n",
+      "revId": "df535dd43ba78f2d0cbd20537b482e6caacfeb48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8452fe_16852fbe",
+        "filename": "secure_fw/spm/ffm/stack_watermark.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-26T02:43:11Z",
+      "side": 1,
+      "message": "I don\u0027t think these two files belongs to ffm/\nffm stands for Firmware Framework M which accordates the specific related logic codes.",
+      "revId": "df535dd43ba78f2d0cbd20537b482e6caacfeb48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
