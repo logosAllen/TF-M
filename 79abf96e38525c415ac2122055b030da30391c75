@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d47a92ba_c6994422",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-26T06:18:38Z",
+      "side": 1,
+      "message": "Let\u0027s name it as a \"config\": CONFIG_TFM_CONN_HANDLE_MAX_NUM.\nOkay\nAnd please add it to config_default.cmake as well.\nIn default config_default.cmake, the CONFIG_TFM_SPM_BACKEND_SFN has not been defined, so we cannot set the value of TFM_CONN_HANDLE_MAX_NUM in config_default.cmake.",
+      "parentUuid": "e75dc400_182afada",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "79abf96e38525c415ac2122055b030da30391c75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49b90800_3d4cdd2e",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 13
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eedafebc_ae1667ba",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-26T06:18:38Z",
+      "side": 1,
+      "message": "\"connected\" is confusing. Some partitions are stateless.",
+      "parentUuid": "49b90800_3d4cdd2e",
+      "range": {
+        "startLine": 103,
+        "startChar": 100,
+        "endLine": 103,
+        "endChar": 128
+      },
+      "revId": "79abf96e38525c415ac2122055b030da30391c75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a3b941b_d55119c5",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 13
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-26T05:57:40Z",
       "side": 1,
       "message": "The first check is unnecessary as it would be always defined.\nThe second one, you can do it in check_config.cmake.\nUnless the purpose is to adapt to other build systems?",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 71
+      },
+      "revId": "79abf96e38525c415ac2122055b030da30391c75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ea498b_86b13891",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-26T06:18:38Z",
+      "side": 1,
+      "message": "In the current build system, the macro is always defined. But if the build system is changed and the macro is missed by mistake, then this check helps find the error in build time.",
+      "parentUuid": "4a3b941b_d55119c5",
       "range": {
         "startLine": 44,
         "startChar": 6,
