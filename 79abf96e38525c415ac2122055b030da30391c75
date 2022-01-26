@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3776422_9359f377",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-26T08:49:59Z",
+      "side": 1,
+      "message": "Don\u0027t forget that there is a IPC specific default config file: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/tfm_ipc_config_default.cmake",
+      "parentUuid": "21841902_1fdcdd86",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "79abf96e38525c415ac2122055b030da30391c75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49b90800_3d4cdd2e",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 13
