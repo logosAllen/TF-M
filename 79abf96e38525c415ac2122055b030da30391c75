@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21841902_1fdcdd86",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-26T08:32:17Z",
+      "side": 1,
+      "message": "hmm, if it is added in the config_default.cmake like\nset(TFM_CONN_HANDLE_MAX_NUM             \"\"          CACHE STRING    \"The maximal number of currently running partitions\")\nThen the value of TFM_CONN_HANDLE_MAX_NUM is set in the default_config.cmake if it is not set via command line. The its value will not be updated here.",
+      "parentUuid": "fb6ed4ad_ff230706",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "79abf96e38525c415ac2122055b030da30391c75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49b90800_3d4cdd2e",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 13
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "How about \"connected or requested\"?",
       "parentUuid": "eedafebc_ae1667ba",
+      "range": {
+        "startLine": 103,
+        "startChar": 100,
+        "endLine": 103,
+        "endChar": 128
+      },
+      "revId": "79abf96e38525c415ac2122055b030da30391c75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f2a129_0062d6d2",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-26T08:32:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ae8023e_a4538b2e",
       "range": {
         "startLine": 103,
         "startChar": 100,
