@@ -15,6 +15,7 @@
 #include "tfm_rpc.h"
 #include "ffm/backend.h"
 #include "utilities.h"
+#include "interface/runtime_defs.h"
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
 #include "load/spm_load_api.h"
@@ -40,6 +41,20 @@ struct context_ctrl_t *p_spm_thread_context;
 #endif
 
 #endif
+
+static void prv_process_metadata(struct partition_t *p_pt)
+{
+    struct runtime_metadata_t *p_rtmd = NULL;
+
+    if (p_pt->p_ldinf->sub_entry) {
+        ARCH_CTXCTRL_ALLOCATE_STACK(&p_pt->ctx_ctrl, sizeof(*p_rtmd));
+        p_rtmd = (struct runtime_metadata_t *)ARCH_CTXCTRL_ALLOCATED_PTR(
+                                                            &p_pt->ctx_ctrl);
+        p_rtmd->sub_entry = (entry_fn_t)p_pt->p_ldinf->sub_entry;
+    }
+
+    p_pt->p_metadata = p_rtmd;
+}
 
 /*
  * Send message and wake up the SP who is waiting on message queue, block the
@@ -115,6 +130,8 @@ static void ipc_comp_init_assuredly(struct partition_t *p_pt,
     ARCH_CTXCTRL_INIT(&p_pt->ctx_ctrl,
                       LOAD_ALLOCED_STACK_ADDR(p_pldi),
                       p_pldi->stack_size);
+
+    prv_process_metadata(p_pt);
 
     THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
               TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_pldi->flags)));
