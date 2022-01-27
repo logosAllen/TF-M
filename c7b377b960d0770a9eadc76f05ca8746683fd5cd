@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38fd0c27_9afd3c53",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T09:42:37Z",
+      "side": 1,
+      "message": "nice catch.",
+      "parentUuid": "cce01f08_b31aae29",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 43
+      },
+      "revId": "c7b377b960d0770a9eadc76f05ca8746683fd5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59f49fdc_500d4430",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-27T09:00:45Z",
       "side": 1,
       "message": "tail? I think should be head?",
+      "range": {
+        "startLine": 63,
+        "startChar": 45,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "c7b377b960d0770a9eadc76f05ca8746683fd5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030485c4_5caf4a19",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T09:42:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59f49fdc_500d4430",
       "range": {
         "startLine": 63,
         "startChar": 45,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a06930b_52db0e3d",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T09:42:37Z",
+      "side": 1,
+      "message": "curr -\u003e node\n\nnode -\u003e newn",
+      "parentUuid": "cf392181_4995af30",
+      "range": {
+        "startLine": 72,
+        "startChar": 23,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "c7b377b960d0770a9eadc76f05ca8746683fd5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af300dfd_df14f8d0",
         "filename": "secure_fw/spm/include/lists.h",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2022-01-27T09:00:45Z",
       "side": 1,
       "message": "Is this really necessary?",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "c7b377b960d0770a9eadc76f05ca8746683fd5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c7bfd6_5b77d15b",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T09:42:37Z",
+      "side": 1,
+      "message": "This could ease the update next time; just search all list related preprocessors can help spotting the places and then replace.",
+      "parentUuid": "af300dfd_df14f8d0",
       "range": {
         "startLine": 83,
         "startChar": 8,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d40f15bd_a2b86de3",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T09:42:37Z",
+      "side": 1,
+      "message": "generally, if we want to remove a node, we need to care about the head:\n\n  if (head !\u003d prev) prev-\u003enext \u003d node-\u003enext;\n  else head \u003d prev-\u003enext;\n\nuse pointer of pointer would solve this problem easily:\n\n  p_prev \u003d \u0026prev-\u003enext; /* prev can be head or not */\n  *p_prev \u003d node-\u003enext;",
+      "parentUuid": "52f1f459_086c39fc",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "c7b377b960d0770a9eadc76f05ca8746683fd5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "951620b1_8ed45a7c",
         "filename": "secure_fw/spm/include/lists.h",
         "patchSetId": 4
@@ -129,6 +249,30 @@
       "writtenOn": "2022-01-27T09:00:45Z",
       "side": 1,
       "message": "\"with previous node recorded\"",
+      "range": {
+        "startLine": 110,
+        "startChar": 34,
+        "endLine": 110,
+        "endChar": 50
+      },
+      "revId": "c7b377b960d0770a9eadc76f05ca8746683fd5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36bedcf_69d086fb",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T09:42:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "951620b1_8ed45a7c",
       "range": {
         "startLine": 110,
         "startChar": 34,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5f8df46_70adde97",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T09:42:37Z",
+      "side": 1,
+      "message": "\u0027WITH_PREV\u0027 should be enough, or it is too long.",
+      "parentUuid": "935e60b8_c91bf549",
+      "range": {
+        "startLine": 111,
+        "startChar": 26,
+        "endLine": 111,
+        "endChar": 30
+      },
+      "revId": "c7b377b960d0770a9eadc76f05ca8746683fd5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68465f52_2d51411c",
         "filename": "secure_fw/spm/include/lists.h",
         "patchSetId": 4
@@ -175,6 +343,30 @@
       "writtenOn": "2022-01-27T09:23:23Z",
       "side": 1,
       "message": "What if \"prev \u003d node\", would it be much easier.",
+      "range": {
+        "startLine": 112,
+        "startChar": 16,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "c7b377b960d0770a9eadc76f05ca8746683fd5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ab390a_4235192f",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T09:42:37Z",
+      "side": 1,
+      "message": "Let me think for a while.",
+      "parentUuid": "68465f52_2d51411c",
       "range": {
         "startLine": 112,
         "startChar": 16,
