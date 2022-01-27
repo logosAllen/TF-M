@@ -21,20 +21,23 @@
 #include "psa_manifest/pid.h"
 #include "psa_manifest/sid.h"
 #include "psa_manifest/{{manifest_out_basename}}.h"
-
-{% set counter = namespace() %}
-{% set counter.dep_counter = manifest.dependencies|count + manifest.weak_dependencies|count %}
-#define {{"%-55s"|format(manifest.name|upper + "_NDEPS")}} ({{"%d"|format(counter.dep_counter)}})
-{% set counter.service_counter = manifest.services|count %}
-#define {{"%-55s"|format(manifest.name|upper + "_NSERVS")}} ({{"%d"|format(counter.service_counter)}})
-{% set counter.asset_counter = manifest.mmio_regions|count %}
-#if TFM_LVL == 3
-#define {{"%-55s"|format(manifest.name|upper + "_NASSETS")}} ({{"%d"|format(counter.asset_counter)}} + 1)
-#else
-#define {{"%-55s"|format(manifest.name|upper + "_NASSETS")}} ({{"%d"|format(counter.asset_counter)}})
+#if defined(CONFIG_TFM_PARTITION_META)
+#include "sprt_main.h"
 #endif
-{% set counter.irq_counter = manifest.irqs|count %}
-#define {{"%-55s"|format(manifest.name|upper + "_NIRQS")}} ({{"%d"|format(counter.irq_counter)}})
+
+{% set pt_info = namespace() %}
+{% set pt_info.dep_counter = manifest.dependencies|count + manifest.weak_dependencies|count %}
+#define {{"%-55s"|format(manifest.name|upper + "_NDEPS")}} ({{"%d"|format(pt_info.dep_counter)}})
+{% set pt_info.service_counter = manifest.services|count %}
+#define {{"%-55s"|format(manifest.name|upper + "_NSERVS")}} ({{"%d"|format(pt_info.service_counter)}})
+{% set pt_info.asset_counter = manifest.mmio_regions|count %}
+#if TFM_LVL == 3
+#define {{"%-55s"|format(manifest.name|upper + "_NASSETS")}} ({{"%d"|format(pt_info.asset_counter)}} + 1)
+#else
+#define {{"%-55s"|format(manifest.name|upper + "_NASSETS")}} ({{"%d"|format(pt_info.asset_counter)}})
+#endif
+{% set pt_info.irq_counter = manifest.irqs|count %}
+#define {{"%-55s"|format(manifest.name|upper + "_NIRQS")}} ({{"%d"|format(pt_info.irq_counter)}})
 
 /* Memory region declaration */
 #if TFM_LVL == 3
@@ -57,8 +60,16 @@ extern void {{manifest.entry_point}}(void);
 extern psa_status_t {{manifest.entry_init}}(void);
 {% endif %}
 
+{% if manifest.entry_point %}
+    {% set pt_info.entry = manifest.entry_point %}
+{% elif manifest.entry_init %}
+    {% set pt_info.entry = manifest.entry_init %}
+{% else %}
+    {% set pt_info.entry = 0 %}
+{% endif %}
+
 /* Interrupt init functions */
-{% if counter.irq_counter > 0 %}
+{% if pt_info.irq_counter > 0 %}
     {% for irq in manifest.irqs %}
         {% if irq.source is number %}}
 extern enum tfm_hal_status_t {{"irq_" + irq.source|string + "_init"}}(void *p_pt,
@@ -77,20 +88,20 @@ struct partition_{{manifest.name|lower}}_load_info_t {
     /* per-partition variable length load data */
     uintptr_t                       stack_addr;
     uintptr_t                       heap_addr;
-{% if counter.dep_counter > 0 %}
+{% if pt_info.dep_counter > 0 %}
     uint32_t                        deps[{{(manifest.name|upper + "_NDEPS")}}];
 {% endif %}
-{% if counter.service_counter > 0 %}
+{% if pt_info.service_counter > 0 %}
     struct service_load_info_t      services[{{(manifest.name|upper + "_NSERVS")}}];
 {% endif %}
 #if TFM_LVL == 3
     struct asset_desc_t             assets[{{(manifest.name|upper + "_NASSETS")}}];
 #else
-{% if counter.asset_counter > 0 %}
+{% if pt_info.asset_counter > 0 %}
     struct asset_desc_t             assets[{{(manifest.name|upper + "_NASSETS")}}];
 {% endif %}
 #endif
-{% if counter.irq_counter > 0 %}
+{% if pt_info.irq_counter > 0 %}
     struct irq_load_info_t          irqs[{{(manifest.name|upper + "_NIRQS")}}];
 {% endif %}
 } __attribute__((aligned(4)));
@@ -121,13 +132,7 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 #error "Unsupported type '{{manifest.type}}' for partition '{{manifest.name}}'!"
 {% endif %}
                                     | PARTITION_PRI_{{manifest.priority}},
-{% if manifest.entry_point %}
-        .entry                      = ENTRY_TO_POSITION({{manifest.entry_point}}),
-{% elif manifest.entry_init %}
-        .entry                      = ENTRY_TO_POSITION({{manifest.entry_init}}),
-{% else %}
-        .entry                      = 0,
-{% endif %}
+        .entry                      = (uintptr_t){{pt_info.entry}},
         .stack_size                 = {{manifest.stack_size}},
         .heap_size                  = 0,
         .ndeps                      = {{(manifest.name|upper + "_NDEPS")}},
@@ -137,7 +142,7 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
     },
     .stack_addr                     = (uintptr_t){{manifest.name|lower}}_stack,
     .heap_addr                      = 0,
-{% if counter.dep_counter > 0 %}
+{% if pt_info.dep_counter > 0 %}
     .deps = {
     {% for dep in manifest.dependencies %}
         {{dep}}_SID,
@@ -149,7 +154,7 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
     {% endfor %}
     },
 {% endif %}
-{% if counter.service_counter > 0 %}
+{% if pt_info.service_counter > 0 %}
     .services = {
     {% for service in manifest.services %}
         {
@@ -191,7 +196,7 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
             .mem.limit              = PART_REGION_ADDR(PT_{{manifest.name}}_PRIVATE, _DATA_END$$Base),
             .attr                   = ASSET_ATTR_READ_WRITE,
         },
-{% if counter.asset_counter > 0 %}
+{% if pt_info.asset_counter > 0 %}
     {% for region in manifest.mmio_regions %}
         {% if region.conditional %}
 #ifdef {{region.conditional}}
@@ -219,7 +224,7 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% endif %}
     },
 #else
-{% if counter.asset_counter > 0 %}
+{% if pt_info.asset_counter > 0 %}
     .assets                         = {
     {% for region in manifest.mmio_regions %}
         {% if region.conditional %}
@@ -248,7 +253,7 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
     },
 {% endif %}
 #endif
-{% if counter.irq_counter > 0 %}
+{% if pt_info.irq_counter > 0 %}
     .irqs = {
     {% for irq in manifest.irqs %}
         {% set irq_info = namespace() %}
@@ -287,7 +292,7 @@ __root
 #endif /* __ICCARM__ */
 static struct partition_t {{manifest.name|lower}}_partition_runtime_item
     __attribute__((used, section(".bss.part_runtime")));
-{% if counter.service_counter > 0 %}
+{% if pt_info.service_counter > 0 %}
 #if defined(__ICCARM__)
 #pragma location = ".bss.serv_runtime"
 __root
