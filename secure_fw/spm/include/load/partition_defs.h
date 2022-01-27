@@ -62,6 +62,7 @@ struct partition_load_info_t {
     int32_t         pid;                /* Partition ID                     */
     uint32_t        flags;              /* ARoT/PRoT, SFN/IPC, priority     */
     uintptr_t       entry;              /* Entry point                      */
+    uintptr_t       param_refs;         /* Partition paramter reference     */
     size_t          stack_size;         /* Stack size                       */
     size_t          heap_size;          /* Heap size                        */
     uint32_t        ndeps;              /* Dependency number                */

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,6 +11,9 @@
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
 #include "load/asset_defs.h"
+#if defined(CONFIG_TFM_PARTITION_META)
+#include "sprt_main.h"
+#endif
 
 #define IDLE_SP_STACK_SIZE      (0x100)
 
@@ -27,6 +30,13 @@ extern void tfm_idle_thread(void);
 /* Stack */
 uint8_t idle_sp_stack[IDLE_SP_STACK_SIZE] __attribute__((aligned(8)));
 
+#if defined(CONFIG_TFM_PARTITION_META)
+/* Metadata declarations */
+struct sprt_metadata_t meta_tfm_sp_idle = {
+    .fn_entry = tfm_idle_thread,
+};
+#endif
+
 /* Partition load, deps, service load data. Put to a dedicated section. */
 #if defined(__ICCARM__)
 #pragma location = ".part_load"
@@ -39,7 +49,13 @@ const struct partition_tfm_sp_idle_load_info_t
         .pid                        = TFM_SP_IDLE_ID,
         .flags                      = PARTITION_PRI_LOWEST | PARTITION_MODEL_IPC
                                       | PARTITION_MODEL_PSA_ROT,
+#if defined(CONFIG_TFM_PARTITION_META)
+        .entry                      = ENTRY_TO_POSITION(sprt_main),
+        .param_refs                 = (uintptr_t)&meta_tfm_sp_idle,
+#else
         .entry                      = ENTRY_TO_POSITION(tfm_idle_thread),
+        .param_refs                 = 0,
+#endif
         .stack_size                 = IDLE_SP_STACK_SIZE,
         .heap_size                  = 0,
         .ndeps                      = 0,

@@ -21,6 +21,9 @@
 #include "psa_manifest/pid.h"
 #include "psa_manifest/sid.h"
 #include "psa_manifest/{{manifest_out_basename}}.h"
+#if defined(CONFIG_TFM_PARTITION_META)
+#include "sprt_main.h"
+#endif
 
 {% set counter = namespace() %}
 {% set counter.dep_counter = manifest.dependencies|count + manifest.weak_dependencies|count %}
@@ -69,6 +72,19 @@ extern enum tfm_hal_status_t {{irq.source|lower + "_init"}}(void *p_pt,
         {% endif %}
     {% endfor %}
 {% endif %}
+
+#if defined(CONFIG_TFM_PARTITION_META)
+/* Metadata declarations */
+struct sprt_metadata_t meta_{{manifest.name|lower}} = {
+{% if manifest.entry_point %}
+    .fn_entry = {{manifest.entry_point}},
+{% elif manifest.entry_init %}
+    .fn_entry = {{manifest.entry_init}},
+{% else %}
+    .fn_entry = 0,
+{% endif %}
+};
+#endif
 
 /* partition load info type definition */
 struct partition_{{manifest.name|lower}}_load_info_t {
@@ -122,11 +138,24 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% endif %}
                                     | PARTITION_PRI_{{manifest.priority}},
 {% if manifest.entry_point %}
+#if defined(CONFIG_TFM_PARTITION_META)
+        .entry                      = (uintptr_t)sprt_main,
+        .param_refs                 = (uintptr_t)&meta_{{manifest.name|lower}},
+#else
         .entry                      = ENTRY_TO_POSITION({{manifest.entry_point}}),
+        .param_refs                 = 0,
+#endif
 {% elif manifest.entry_init %}
-        .entry                      = ENTRY_TO_POSITION({{manifest.entry_init}}),
+#if defined(CONFIG_TFM_PARTITION_META)
+        .entry                      = (uintptr_t)sprt_main,
+        .param_refs                 = (uintptr_t)&meta_{{manifest.name|lower}},
+#else
+        .entry                      = ENTRY_TO_POSITION({{manifest.entry_point}}),
+        .param_refs                 = 0,
+#endif
 {% else %}
         .entry                      = 0,
+        .param_refs                 = 0,
 {% endif %}
         .stack_size                 = {{manifest.stack_size}},
         .heap_size                  = 0,
