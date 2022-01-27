@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d821d8d4_b078e367",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-27T08:59:39Z",
+      "side": 1,
+      "message": "cppcheck error fix:\nShould have spaces around the \":\".",
+      "range": {
+        "startLine": 36,
+        "startChar": 74,
+        "endLine": 36,
+        "endChar": 75
+      },
+      "revId": "a40d29fbe5c91079bbc071560ea177c870c351ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
