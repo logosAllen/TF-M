@@ -15,6 +15,7 @@
 #include "tfm_rpc.h"
 #include "ffm/backend.h"
 #include "utilities.h"
+#include "interface/runtime_defs.h"
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
 #include "load/spm_load_api.h"
@@ -40,6 +41,24 @@ struct context_ctrl_t *p_spm_thread_context;
 #endif
 
 #endif
+
+static size_t ipc_stack_metadata(struct partition_t *p_ptn, uintptr_t stk)
+{
+    struct runtime_metadata_t *p_rtmd = NULL;
+
+    /* To bottom! */
+    stk += p_ptn->p_ldinf->stack_size;
+
+    if (p_ptn->p_ldinf->sub_entry) {
+        stk -= sizeof(struct runtime_metadata_t);
+        p_rtmd = (struct runtime_metadata_t *)stk;
+        p_rtmd->sub_entry = (entry_fn_t)p_ptn->p_ldinf->sub_entry;
+    }
+
+    p_ptn->p_metadata = p_rtmd;
+
+    return sizeof(struct runtime_metadata_t);
+}
 
 /*
  * Send message and wake up the SP who is waiting on message queue, block the
@@ -105,6 +124,8 @@ static psa_status_t ipc_replying(struct conn_handle_t *hdl, int32_t status)
 static void ipc_comp_init_assuredly(struct partition_t *p_pt,
                                     uint32_t service_setting)
 {
+    uintptr_t stack_buf;
+    size_t alloced_bytes;
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
 
     p_pt->signals_allowed |= PSA_DOORBELL | service_setting;
@@ -112,9 +133,10 @@ static void ipc_comp_init_assuredly(struct partition_t *p_pt,
     THRD_SYNC_INIT(&p_pt->waitobj);
     UNI_LISI_INIT_NODE(p_pt, p_handles);
 
-    ARCH_CTXCTRL_INIT(&p_pt->ctx_ctrl,
-                      LOAD_ALLOCED_STACK_ADDR(p_pldi),
-                      p_pldi->stack_size);
+    stack_buf     =   LOAD_ALLOCED_STACK_ADDR(p_pldi);
+    alloced_bytes =   ipc_stack_metadata(p_pt, stack_buf);
+    ARCH_CTXCTRL_INIT(&p_pt->ctx_ctrl, stack_buf,
+                      p_pldi->stack_size - alloced_bytes);
 
     THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
               TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_pldi->flags)));
