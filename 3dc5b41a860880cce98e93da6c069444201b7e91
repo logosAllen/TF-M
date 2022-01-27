@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31e894a_ab86533e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T08:12:29Z",
+      "side": 1,
+      "message": "\"Trustzone NS Agent\" for the IPC model; for the library model, moved it into the library \"main.c\" as a static function.",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "3dc5b41a860880cce98e93da6c069444201b7e91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1ac1cc_3e081439",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T08:12:29Z",
+      "side": 1,
+      "message": "Add one more line to explain why:\n\nThis abstraction leaves Trustzone specific operations to the Trustzone NS Agent. The NS Agent thread entry keeps in assembly to accurately control the stack usage.",
+      "revId": "3dc5b41a860880cce98e93da6c069444201b7e91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ef2d74_a9a155fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T08:12:29Z",
+      "side": 1,
+      "message": "There are two places calling tfm_hal_get_ns_entry_point in backends_*.c, now it is unnecessary, remove them.",
+      "revId": "3dc5b41a860880cce98e93da6c069444201b7e91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523805db_aa7a5483",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T08:12:29Z",
+      "side": 1,
+      "message": "80 column. You can just say \"address[0]:0 for NS execution\".",
+      "range": {
+        "startLine": 43,
+        "startChar": 47,
+        "endLine": 43,
+        "endChar": 85
+      },
+      "revId": "3dc5b41a860880cce98e93da6c069444201b7e91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ba4fc5_555c117a",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T08:12:29Z",
+      "side": 1,
+      "message": "r14 is missing.",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "3dc5b41a860880cce98e93da6c069444201b7e91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
