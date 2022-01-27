@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7c6e7e_9238485a",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-27T08:59:04Z",
+      "side": 1,
+      "message": "cppcheck errro:\nIn isolation L1, the GET_PARTITION_PRIVILEGED_MODE is empty.\nSo the \"partition\" is not used at all.\nThat\u0027s why this change.\nAs for the variable renaming, it is to make a single line code to avoid over 80 charactors.",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 584,
+        "endChar": 14
+      },
+      "revId": "a476b3f4dc243a2ceb1486ca47bb4c7396073848",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
