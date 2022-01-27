@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  * Copyright (c) 2021, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -16,6 +16,9 @@
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
 #include "load/asset_defs.h"
+#if defined(TFM_SP_META_PTR_ENABLE)
+#include "tfm_libsprt.h"
+#endif
 
 #define TFM_SP_NS_AGENT_NDEPS                                   (0)
 #define TFM_SP_NS_AGENT_NSERVS                                  (0)
@@ -28,6 +31,14 @@ extern void tfm_nspm_thread_entry(void);
 
 /* Stack */
 uint8_t ns_agent_tz_stack[CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE] __aligned(0x20);
+
+#if defined(TFM_SP_META_PTR_ENABLE)
+/* Metadata declarations */
+struct sprt_runtime_t meta_tfm_sp_ns_agent_tz
+    __attribute__((used, section(".meta_load"))) = {
+    .thread_entry = (sp_entry_point)(tfm_nspm_thread_entry),
+};
+#endif
 
 struct partition_tfm_sp_ns_agent_tz_load_info_t {
     /* common length load data */
@@ -53,7 +64,11 @@ const struct partition_tfm_sp_ns_agent_tz_load_info_t
         .flags                      = (PARTITION_PRI_LOWEST - 1)
                                     | PARTITION_MODEL_IPC
                                     | PARTITION_MODEL_PSA_ROT,
+#if defined(TFM_SP_META_PTR_ENABLE)
+        .entry                      = ENTRY_TO_POSITION(sprt_main),
+#else
         .entry                      = ENTRY_TO_POSITION(tfm_nspm_thread_entry),
+#endif
         .stack_size                 = CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE,
         .heap_size                  = 0,
         .ndeps                      = TFM_SP_NS_AGENT_NDEPS,

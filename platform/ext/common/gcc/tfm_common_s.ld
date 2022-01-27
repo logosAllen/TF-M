@@ -135,10 +135,22 @@ SECTIONS
     /**** Section for holding partition RO load data */
     .TFM_SP_LOAD_LIST : ALIGN(4)
     {
-       KEEP(*(.part_load))
+        __partition_load_start__ = .;
+        KEEP(*(.part_load))
+        __partition_load_end__ = .;
+#if defined(TFM_SP_META_PTR_ENABLE)
+        . = ALIGN(4);
+        __partition_meta_start__ = .;
+        KEEP(*(.meta_load))
+        __partition_meta_end__ = .;
+#endif
     } > FLASH
-    Image$$TFM_SP_LOAD_LIST$$RO$$Base = ADDR(.TFM_SP_LOAD_LIST);
-    Image$$TFM_SP_LOAD_LIST$$RO$$Limit = ADDR(.TFM_SP_LOAD_LIST) + SIZEOF(.TFM_SP_LOAD_LIST);
+    Image$$TFM_SP_LOAD_LIST$$RO$$Base = __partition_load_start__;
+    Image$$TFM_SP_LOAD_LIST$$RO$$Limit = __partition_load_end__;
+#if defined(TFM_SP_META_PTR_ENABLE)
+    Image$$TFM_SP_META_LIST$$RO$$Base = __partition_meta_start__;
+    Image$$TFM_SP_META_LIST$$RO$$Limit = __partition_meta_end__;
+#endif
     . = ALIGN(32);
 
     /**** PSA RoT RO part (CODE + RODATA) start here */

@@ -18,10 +18,19 @@
 #include "load/spm_load_api.h"
 #include "load/service_defs.h"
 #include "psa/client.h"
+#if defined(TFM_SP_META_PTR_ENABLE)
+#include "tfm_libsprt.h"
+#endif
 
 /* Partition load data region */
 REGION_DECLARE(Image$$, TFM_SP_LOAD_LIST, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_SP_LOAD_LIST, $$RO$$Limit);
+
+/* Partition Metadata region */
+#if defined(TFM_SP_META_PTR_ENABLE)
+REGION_DECLARE(Image$$, TFM_SP_META_LIST, $$RO$$Base);
+REGION_DECLARE(Image$$, TFM_SP_META_LIST, $$RO$$Limit);
+#endif
 
 /* Partition and service runtime pool region */
 REGION_DECLARE(Image$$, ER_PART_RT_POOL, $$ZI$$Base);
@@ -31,6 +40,10 @@ REGION_DECLARE(Image$$, ER_SERV_RT_POOL, $$ZI$$Limit);
 
 static uintptr_t ldinf_sa = PART_REGION_ADDR(TFM_SP_LOAD_LIST, $$RO$$Base);
 static uintptr_t ldinf_ea = PART_REGION_ADDR(TFM_SP_LOAD_LIST, $$RO$$Limit);
+#if defined(TFM_SP_META_PTR_ENABLE)
+static uintptr_t meta_sa = PART_REGION_ADDR(TFM_SP_META_LIST, $$RO$$Base);
+static uintptr_t meta_ea = PART_REGION_ADDR(TFM_SP_META_LIST, $$RO$$Limit);
+#endif
 static uintptr_t part_pool_sa = PART_REGION_ADDR(ER_PART_RT_POOL, $$ZI$$Base);
 static uintptr_t part_pool_ea = PART_REGION_ADDR(ER_PART_RT_POOL, $$ZI$$Limit);
 static uintptr_t serv_pool_sa = PART_REGION_ADDR(ER_SERV_RT_POOL, $$ZI$$Base);
@@ -70,6 +83,9 @@ struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
 {
     struct partition_load_info_t *p_ptldinf;
     struct partition_t           *partition;
+#if defined(TFM_SP_META_PTR_ENABLE)
+    struct sprt_runtime_t        *p_ptmetadata;
+#endif
 
     if (!head) {
         tfm_core_panic();
@@ -86,6 +102,15 @@ struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
         (ldinf_sa + LOAD_INFSZ_BYTES(p_ptldinf) > ldinf_ea))   {
         tfm_core_panic();
     }
+
+#if defined(TFM_SP_META_PTR_ENABLE)
+    p_ptmetadata = (struct sprt_runtime_t *)meta_sa;
+
+    if ((UINTPTR_MAX - meta_sa < LOAD_META_BYTES(p_ptmetadata)) ||
+        (meta_sa + LOAD_META_BYTES(p_ptmetadata) > meta_ea))   {
+        tfm_core_panic();
+    }
+#endif
 
     /* Magic ensures data integrity */
     if ((p_ptldinf->psa_ff_ver & PARTITION_INFO_MAGIC_MASK)
@@ -107,6 +132,11 @@ struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
     partition->p_ldinf = p_ptldinf;
 
     ldinf_sa += LOAD_INFSZ_BYTES(p_ptldinf);
+
+#if defined(TFM_SP_META_PTR_ENABLE)
+    partition->p_metadata = p_ptmetadata;
+    meta_sa += LOAD_META_BYTES(p_ptmetadata);
+#endif
 
     UNI_LIST_INSERT_AFTER(head, partition);
 

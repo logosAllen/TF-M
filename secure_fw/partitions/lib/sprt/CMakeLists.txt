@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -24,6 +24,7 @@ target_sources(tfm_sprt
         ./crt_strnlen.c
         ./service_api.c
         $<$<BOOL:${TFM_SP_META_PTR_ENABLE}>:./sprt_partition_metadata_indicator.c>
+        $<$<BOOL:${TFM_SP_META_PTR_ENABLE}>:./tfm_libsprt.c>
 )
 
 target_link_libraries(tfm_sprt
@@ -39,6 +40,13 @@ target_compile_definitions(tfm_partition_defs
         TFM_PARTITION_LOG_LEVEL=${TFM_PARTITION_LOG_LEVEL}
         $<$<BOOL:${TFM_SP_LOG_RAW_ENABLED}>:TFM_SP_LOG_RAW_ENABLED>
 )
+
+if (TFM_SP_META_PTR_ENABLE)
+    target_include_directories(tfm_partitions
+        INTERFACE
+            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    )
+endif()
 
 # Create a dedicated tfm_sp_log_raw library for some regression test modules
 # which don't include tfm_sprt.
