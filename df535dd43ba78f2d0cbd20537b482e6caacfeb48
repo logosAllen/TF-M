@@ -178,6 +178,41 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e23635_56c2d8f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T08:43:16Z",
+      "side": 1,
+      "message": "I guess so. The usage is for estimating the stack usage to decide how big the stack is comsumed, because MCU does not have the capability for extending the stack runtimely.",
+      "parentUuid": "526f6cd9_6e6eefa2",
+      "revId": "df535dd43ba78f2d0cbd20537b482e6caacfeb48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9de4fa_88fee283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-27T08:43:16Z",
+      "side": 1,
+      "message": "This is a useful tool, it is okay to make it as one optional \"feature\u0027 of tfm, or put it with other helper functions such as profile.",
+      "revId": "df535dd43ba78f2d0cbd20537b482e6caacfeb48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce8452fe_16852fbe",
