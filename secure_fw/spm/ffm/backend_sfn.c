@@ -48,8 +48,8 @@ static psa_status_t sfn_messaging(struct service_t *service,
     SET_CURRENT_COMPONENT(p_target);
 
     if (p_target->state == SFN_PARTITION_STATE_NOT_INITED) {
-        if (p_target->p_ldinf->entry != 0) {
-            status = ((sfn_init_fn_t)p_target->p_ldinf->entry)();
+        if (p_target->p_ldinf->main_entry != 0) {
+            status = ((sfn_init_fn_t)p_target->p_ldinf->main_entry)();
             /* Negative value indicates errors. */
             if (status < PSA_SUCCESS) {
                 return PSA_ERROR_PROGRAMMER_ERROR;
@@ -97,8 +97,8 @@ static void spm_thread_fn(void)
 
         SET_CURRENT_COMPONENT(p_part);
 
-        if (p_part->p_ldinf->entry != 0) {
-            if (((sfn_init_fn_t)p_part->p_ldinf->entry)() < PSA_SUCCESS) {
+        if (p_part->p_ldinf->main_entry != 0) {
+            if (((sfn_init_fn_t)p_part->p_ldinf->main_entry)() < PSA_SUCCESS) {
                 tfm_core_panic();
             }
         }
@@ -133,7 +133,7 @@ void sfn_comp_init_assuredly(struct partition_t *p_pt, uint32_t service_set)
 
         thrd_start(&p_pt->thrd,
                    POSITION_TO_ENTRY(spm_thread_fn, thrd_fn_t),
-                   POSITION_TO_ENTRY(p_pldi->entry, thrd_fn_t));
+                   POSITION_TO_ENTRY(p_pldi->main_entry, thrd_fn_t));
     }
 
     (void)service_set;
