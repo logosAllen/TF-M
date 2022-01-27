@@ -21,6 +21,9 @@
 #include "psa_manifest/pid.h"
 #include "psa_manifest/sid.h"
 #include "psa_manifest/{{manifest_out_basename}}.h"
+#if defined(CONFIG_TFM_PARTITION_META)
+#include "sprt_main.h"
+#endif
 
 {% set counter = namespace() %}
 {% set counter.dep_counter = manifest.dependencies|count + manifest.weak_dependencies|count %}
@@ -121,13 +124,25 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 #error "Unsupported type '{{manifest.type}}' for partition '{{manifest.name}}'!"
 {% endif %}
                                     | PARTITION_PRI_{{manifest.priority}},
+#ifdef CONFIG_TFM_PARTITION_META
+        .main_entry                 = (uintptr_t)sprt_main,
 {% if manifest.entry_point %}
-        .entry                      = ENTRY_TO_POSITION({{manifest.entry_point}}),
+        .sub_entry                  = ENTRY_TO_POSITION({{manifest.entry_point}}),
 {% elif manifest.entry_init %}
-        .entry                      = ENTRY_TO_POSITION({{manifest.entry_init}}),
+        .sub_entry                  = ENTRY_TO_POSITION({{manifest.entry_init}}),
 {% else %}
-        .entry                      = 0,
+        .sub_entry                  = 0,
 {% endif %}
+#else /* CONFIG_TFM_PARTITION_META */
+{% if manifest.entry_point %}
+        .main_entry                 = ENTRY_TO_POSITION({{manifest.entry_point}}),
+{% elif manifest.entry_init %}
+        .main_entry                 = ENTRY_TO_POSITION({{manifest.entry_init}}),
+{% else %}
+        .main_entry                 = 0,
+{% endif %}
+        .sub_entry                  = 0,
+#endif /* CONFIG_TFM_PARTITION_META */
         .stack_size                 = {{manifest.stack_size}},
         .heap_size                  = 0,
         .ndeps                      = {{(manifest.name|upper + "_NDEPS")}},
