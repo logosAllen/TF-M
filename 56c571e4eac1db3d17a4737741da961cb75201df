@@ -22,6 +22,30 @@
       },
       "revId": "56c571e4eac1db3d17a4737741da961cb75201df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b3c894_08d5ded6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-27T09:29:53Z",
+      "side": 0,
+      "message": "I can understand the purpose, although it was done in the wrong way I think.\nBut your suggests sounds good.",
+      "parentUuid": "431eb799_a56d96ff",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 43
+      },
+      "revId": "56c571e4eac1db3d17a4737741da961cb75201df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
