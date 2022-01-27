@@ -18,6 +18,9 @@
 #include "load/spm_load_api.h"
 #include "load/service_defs.h"
 #include "psa/client.h"
+#if defined(CONFIG_TFM_PARTITION_META)
+#include "sprt_main.h"
+#endif
 
 /* Partition load data region */
 REGION_DECLARE(Image$$, TFM_SP_LOAD_LIST, $$RO$$Base);
@@ -105,6 +108,9 @@ struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
 
     partition = tfm_allocate_partition_assuredly();
     partition->p_ldinf = p_ptldinf;
+#ifdef CONFIG_TFM_PARTITION_META
+    partition->p_metadata = (void *)(p_ptldinf->param_refs);
+#endif
 
     ldinf_sa += LOAD_INFSZ_BYTES(p_ptldinf);
 
