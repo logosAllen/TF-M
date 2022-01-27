@@ -315,11 +315,17 @@ psa_status_t measured_boot_extend_measurement_req(psa_invec *in_vec,
  */
 psa_status_t tfm_measured_boot_init(void)
 {
+    psa_status_t status;
 
     /* Initialise all measurements & related metadata */
     initialise_all_measurements();
 
+    status = collect_shared_measurements();
 #ifdef TFM_PSA_API
+    if (status != PSA_SUCCESS) {
+        psa_panic();
+    }
+
     psa_signal_t signals = 0;
 
     while (1) {
@@ -331,6 +337,6 @@ psa_status_t tfm_measured_boot_init(void)
         }
     }
 #else
-    return PSA_SUCCESS;
+    return status;
 #endif
 }

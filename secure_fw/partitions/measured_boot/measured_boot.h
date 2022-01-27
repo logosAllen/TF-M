@@ -109,6 +109,13 @@ psa_status_t measured_boot_extend_measurement(uint8_t index,
  */
 void initialise_all_measurements(void);
 
+/**
+ * \brief Collect and store every measurement from the shared memory.
+ *
+ * \return Returns values as specified by the \ref psa_status_t
+ */
+psa_status_t collect_shared_measurements(void);
+
 #ifdef __cplusplus
 }
 #endif
