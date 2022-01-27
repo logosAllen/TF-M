@@ -21,6 +21,9 @@
 #include "psa_manifest/pid.h"
 #include "psa_manifest/sid.h"
 #include "psa_manifest/{{manifest_out_basename}}.h"
+#if defined(TFM_SP_META_PTR_ENABLE)
+#include "tfm_libsprt.h"
+#endif
 
 {% set counter = namespace() %}
 {% set counter.dep_counter = manifest.dependencies|count + manifest.weak_dependencies|count %}
@@ -69,6 +72,20 @@ extern enum tfm_hal_status_t {{irq.source|lower + "_init"}}(void *p_pt,
         {% endif %}
     {% endfor %}
 {% endif %}
+
+#if defined(TFM_SP_META_PTR_ENABLE)
+/* Metadata declarations */
+struct sprt_runtime_t meta_{{manifest.name|lower}}
+    __attribute__((used, section(".meta_load"))) = {
+{% if manifest.entry_point %}
+    .thread_entry = (sp_entry_point)({{manifest.entry_point}}),
+{% elif manifest.entry_init %}
+    .thread_entry = (sp_entry_point)({{manifest.entry_init}}),
+{% else %}
+    .thread_entry = 0,
+{% endif %}
+};
+#endif
 
 /* partition load info type definition */
 struct partition_{{manifest.name|lower}}_load_info_t {
@@ -122,9 +139,17 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% endif %}
                                     | PARTITION_PRI_{{manifest.priority}},
 {% if manifest.entry_point %}
+#if defined(TFM_SP_META_PTR_ENABLE)
+        .entry                      = (uintptr_t)sprt_main,
+#else
         .entry                      = ENTRY_TO_POSITION({{manifest.entry_point}}),
+#endif
 {% elif manifest.entry_init %}
-        .entry                      = ENTRY_TO_POSITION({{manifest.entry_init}}),
+#if defined(TFM_SP_META_PTR_ENABLE)
+        .entry                      = (uintptr_t)sprt_main,
+#else
+        .entry                      = ENTRY_TO_POSITION({{manifest.entry_point}}),
+#endif
 {% else %}
         .entry                      = 0,
 {% endif %}

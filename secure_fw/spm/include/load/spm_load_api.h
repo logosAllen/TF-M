@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -27,6 +27,10 @@
      (pldinf)->nservices * sizeof(struct service_load_info_t) +        \
      (pldinf)->nassets * sizeof(struct asset_desc_t) +                 \
      (pldinf)->nirqs * sizeof(struct irq_load_info_t))
+
+#if defined(TFM_SP_META_PTR_ENABLE)
+#define LOAD_META_BYTES(pmetadata)  (sizeof(*(pmetadata)))
+#endif
 
 /* 'Allocate' stack based on load info */
 #define LOAD_ALLOCED_STACK_ADDR(pldinf)    (*((uintptr_t *)(pldinf + 1)))
