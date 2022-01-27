@@ -70,7 +70,8 @@
 
 #define SPM_INVALID_PARTITION_IDX       (~0U)
 
-#define TFM_MSG_MAGIC                   0x15154343
+#define TFM_CONN_HANDLE_MAGIC           0x434F4841  /* 'CO'nnection 'HA'ndle */
+
 #define TFM_MSG_MAGIC_SFN               0x21216565
 
 /* Get partition by thread or context data */
@@ -87,37 +88,31 @@ struct conn_handle_t {
                                          * TFM_HANDLE_STATUS_IDLE and
                                          * TFM_HANDLE_STATUS_CONNECT_ERROR
                                          */
-    int32_t client_id;                  /*
-                                         * Partition ID of the sender of the
-                                         * message:
-                                         *  - secure partition id;
-                                         *  - non secure client endpoint id.
-                                         */
-    int32_t magic;
-    struct partition_t *p_client;      /* Caller partition              */
-    struct service_t *service;         /* RoT service pointer           */
+    int32_t magic;                      /* Magic number of the handle */
+    struct partition_t *p_client;       /* Caller partition              */
+    struct service_t *service;          /* RoT service pointer           */
     union {
-        struct sync_obj_t ack_evnt;    /* IPC - Ack response event       */
-        uint32_t sfn_magic;            /* SFN - Indicate a SFN message   */
+        struct sync_obj_t ack_evnt;     /* IPC - Ack response event       */
+        uint32_t sfn_magic;             /* SFN - Indicate a SFN message   */
     };
-    psa_msg_t msg;                     /* PSA message body               */
-    psa_invec invec[PSA_MAX_IOVEC];    /* Put in/out vectors in msg body */
+    psa_msg_t msg;                      /* PSA message body               */
+    psa_invec invec[PSA_MAX_IOVEC];     /* Put in/out vectors in msg body */
     psa_outvec outvec[PSA_MAX_IOVEC];
-    psa_outvec *caller_outvec;         /*
-                                        * Save caller outvec pointer for
-                                        * write length update
-                                        */
+    psa_outvec *caller_outvec;          /*
+                                         * Save caller outvec pointer for
+                                         * write length update
+                                         */
 #ifdef TFM_MULTI_CORE_TOPOLOGY
-    const void *caller_data;           /*
-                                        * Pointer to the private data of the
-                                        * caller. It identifies the NSPE PSA
-                                        * client calls in multi-core topology
-                                        */
+    const void *caller_data;            /*
+                                         * Pointer to the private data of the
+                                         * caller. It identifies the NSPE PSA
+                                         * client calls in multi-core topology
+                                         */
 #endif
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
-    uint32_t iovec_status;             /* MM-IOVEC status                */
+    uint32_t iovec_status;              /* MM-IOVEC status                */
 #endif
-    struct conn_handle_t *p_handles;   /* Handle(s) link                 */
+    struct conn_handle_t *p_handles;    /* Handle(s) link                 */
 };
 
 /* Partition runtime type */
@@ -164,30 +159,25 @@ int32_t tfm_spm_partition_get_running_partition_id(void);
  * \brief                   Create connection handle for client connect
  *
  * \param[in] service       Target service context pointer
- * \param[in] client_id     Partition ID of the sender
  *
  * \retval NULL             Create failed
  * \retval "Not NULL"       Service handle created
  */
-struct conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
-                                                 int32_t client_id);
+struct conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service);
 
 /**
  * \brief                   Validate connection handle for client connect
  *
  * \param[in] conn_handle   Handle to be validated
- * \param[in] client_id     Partition ID of the sender
  *
  * \retval SPM_SUCCESS        Success
  * \retval SPM_ERROR_GENERIC  Invalid handle
  */
-int32_t tfm_spm_validate_conn_handle(const struct conn_handle_t *conn_handle,
-                                     int32_t client_id);
+int32_t tfm_spm_validate_conn_handle(const struct conn_handle_t *conn_handle);
 
 /**
  * \brief                   Free connection handle which not used anymore.
  *
- * \param[in] service       Target service context pointer
  * \param[in] conn_handle   Connection handle created by
  *                          tfm_spm_create_conn_handle()
  *
@@ -195,8 +185,7 @@ int32_t tfm_spm_validate_conn_handle(const struct conn_handle_t *conn_handle,
  * \retval SPM_ERROR_BAD_PARAMETERS  Bad parameters input
  * \retval "Does not return"  Panic for not find service by handle
  */
-int32_t tfm_spm_free_conn_handle(struct service_t *service,
-                                 struct conn_handle_t *conn_handle);
+int32_t tfm_spm_free_conn_handle(struct conn_handle_t *conn_handle);
 
 /******************** Partition management functions *************************/
 
@@ -259,8 +248,6 @@ struct conn_handle_t *spm_get_handle_by_user_handle(psa_handle_t msg_handle);
  * \brief                   Fill the user message in handle.
  *
  * \param[in] conn_handle   The 'conn_handle' contains the user message.
- * \param[in] service       Target service context pointer, which can be
- *                          obtained by partition management functions
  * \prarm[in] handle        Connect handle return by psa_connect().
  * \param[in] type          Message type, PSA_IPC_CONNECT, PSA_IPC_CALL or
  *                          PSA_IPC_DISCONNECT
@@ -272,7 +259,6 @@ struct conn_handle_t *spm_get_handle_by_user_handle(psa_handle_t msg_handle);
  * \param[in] caller_outvec Array of caller output \ref psa_outvec structures
  */
 void spm_fill_message(struct conn_handle_t *conn_handle,
-                      struct service_t *service,
                       psa_handle_t handle,
                       int32_t type, int32_t client_id,
                       psa_invec *invec, size_t in_len,

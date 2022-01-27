@@ -204,7 +204,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         }
 
         CRITICAL_SECTION_ENTER(cs_assert);
-        conn_handle = tfm_spm_create_conn_handle(service, client_id);
+        conn_handle = tfm_spm_create_conn_handle(service);
         CRITICAL_SECTION_LEAVE(cs_assert);
 
         if (!conn_handle) {
@@ -218,8 +218,8 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         conn_handle = tfm_spm_to_handle_instance(handle);
 
         /* It is a PROGRAMMER ERROR if an invalid handle was passed. */
-        if (tfm_spm_validate_conn_handle(conn_handle, client_id)
-            != SPM_SUCCESS) {
+        if (tfm_spm_validate_conn_handle(conn_handle) != SPM_SUCCESS
+            || conn_handle->msg.client_id != client_id) {
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
@@ -317,7 +317,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         }
     }
 
-    spm_fill_message(conn_handle, service, handle, type, client_id,
+    spm_fill_message(conn_handle, handle, type, client_id,
                      invecs, in_num, outvecs, out_num, outptr);
 
     return backend_instance.messaging(service, conn_handle);
@@ -372,7 +372,7 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
      * code to client when creation fails.
      */
     CRITICAL_SECTION_ENTER(cs_assert);
-    conn_handle = tfm_spm_create_conn_handle(service, client_id);
+    conn_handle = tfm_spm_create_conn_handle(service);
     CRITICAL_SECTION_LEAVE(cs_assert);
     if (!conn_handle) {
         return PSA_ERROR_CONNECTION_BUSY;
@@ -380,7 +380,7 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
 
     handle = tfm_spm_to_user_handle(conn_handle);
     /* No input or output needed for connect message */
-    spm_fill_message(conn_handle, service, handle, PSA_IPC_CONNECT,
+    spm_fill_message(conn_handle, handle, PSA_IPC_CONNECT,
                      client_id, NULL, 0, NULL, 0, NULL);
 
     return backend_instance.messaging(service, conn_handle);
@@ -404,13 +404,14 @@ psa_status_t tfm_spm_client_psa_close(psa_handle_t handle)
     }
 
     client_id = tfm_spm_get_client_id(ns_caller);
-
     conn_handle = tfm_spm_to_handle_instance(handle);
+
     /*
      * It is a PROGRAMMER ERROR if an invalid handle was provided that is not
      * the null handle.
      */
-    if (tfm_spm_validate_conn_handle(conn_handle, client_id) != SPM_SUCCESS) {
+    if (tfm_spm_validate_conn_handle(conn_handle) != SPM_SUCCESS
+        || conn_handle->msg.client_id != client_id) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
@@ -429,7 +430,7 @@ psa_status_t tfm_spm_client_psa_close(psa_handle_t handle)
     }
 
     /* No input or output needed for close message */
-    spm_fill_message(conn_handle, service, handle, PSA_IPC_DISCONNECT,
+    spm_fill_message(conn_handle, handle, PSA_IPC_DISCONNECT,
                      client_id, NULL, 0, NULL, 0, NULL);
 
     return backend_instance.messaging(service, conn_handle);
@@ -770,7 +771,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
             ret = msg_handle;
         } else if (status == PSA_ERROR_CONNECTION_REFUSED) {
             /* Refuse the client connection, indicating a permanent error. */
-            tfm_spm_free_conn_handle(service, handle);
+            tfm_spm_free_conn_handle(handle);
             ret = PSA_ERROR_CONNECTION_REFUSED;
         } else if (status == PSA_ERROR_CONNECTION_BUSY) {
             /* Fail the client connection, indicating a transient error. */
@@ -781,7 +782,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
         break;
     case PSA_IPC_DISCONNECT:
         /* Service handle is not used anymore */
-        tfm_spm_free_conn_handle(service, handle);
+        tfm_spm_free_conn_handle(handle);
 
         /*
          * If the message type is PSA_IPC_DISCONNECT, then the status code is
@@ -824,7 +825,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
              */
             update_caller_outvec_len(handle);
             if (SERVICE_IS_STATELESS(service->p_ldinf->flags)) {
-                tfm_spm_free_conn_handle(service, handle);
+                tfm_spm_free_conn_handle(handle);
             }
         } else {
             tfm_core_panic();
