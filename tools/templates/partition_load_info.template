@@ -21,6 +21,9 @@
 #include "psa_manifest/pid.h"
 #include "psa_manifest/sid.h"
 #include "psa_manifest/{{manifest_out_basename}}.h"
+#if defined(CONFIG_TFM_PARTITION_META)
+#include "sprt_main.h"
+#endif
 
 {% set counter = namespace() %}
 {% set counter.dep_counter = manifest.dependencies|count + manifest.weak_dependencies|count %}
@@ -122,11 +125,24 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% endif %}
                                     | PARTITION_PRI_{{manifest.priority}},
 {% if manifest.entry_point %}
+#if defined(CONFIG_TFM_PARTITION_META)
+        .entry                      = (uintptr_t)sprt_main,
+        .sub_entry                  = ENTRY_TO_POSITION({{manifest.entry_point}}),
+#else
         .entry                      = ENTRY_TO_POSITION({{manifest.entry_point}}),
+        .sub_entry                  = 0,
+#endif
 {% elif manifest.entry_init %}
+#if defined(CONFIG_TFM_PARTITION_META)
+        .entry                      = (uintptr_t)sprt_main,
+        .sub_entry                  = ENTRY_TO_POSITION({{manifest.entry_init}}),
+#else
         .entry                      = ENTRY_TO_POSITION({{manifest.entry_init}}),
+        .sub_entry                  = 0,
+#endif
 {% else %}
         .entry                      = 0,
+        .sub_entry                  = 0,
 {% endif %}
         .stack_size                 = {{manifest.stack_size}},
         .heap_size                  = 0,
