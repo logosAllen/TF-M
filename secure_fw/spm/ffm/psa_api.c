@@ -204,7 +204,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         }
 
         CRITICAL_SECTION_ENTER(cs_assert);
-        conn_handle = tfm_spm_create_conn_handle(service, client_id);
+        conn_handle = tfm_spm_create_conn_handle();
         CRITICAL_SECTION_LEAVE(cs_assert);
 
         if (!conn_handle) {
@@ -217,8 +217,8 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         conn_handle = tfm_spm_to_handle_instance(handle);
 
         /* It is a PROGRAMMER ERROR if an invalid handle was passed. */
-        if (tfm_spm_validate_conn_handle(conn_handle, client_id)
-            != SPM_SUCCESS) {
+        if (tfm_spm_validate_conn_handle(conn_handle) != SPM_SUCCESS
+            || conn_handle->internal_msg.msg.client_id != client_id) {
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
@@ -375,7 +375,7 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version)
      * code to client when creation fails.
      */
     CRITICAL_SECTION_ENTER(cs_assert);
-    connect_handle = tfm_spm_create_conn_handle(service, client_id);
+    connect_handle = tfm_spm_create_conn_handle();
     CRITICAL_SECTION_LEAVE(cs_assert);
     if (!connect_handle) {
         return PSA_ERROR_CONNECTION_BUSY;
@@ -412,11 +412,13 @@ psa_status_t tfm_spm_client_psa_close(psa_handle_t handle)
     client_id = tfm_spm_get_client_id(ns_caller);
 
     conn_handle = tfm_spm_to_handle_instance(handle);
+
     /*
      * It is a PROGRAMMER ERROR if an invalid handle was provided that is not
      * the null handle.
      */
-    if (tfm_spm_validate_conn_handle(conn_handle, client_id) != SPM_SUCCESS) {
+    if (tfm_spm_validate_conn_handle(conn_handle) != SPM_SUCCESS
+        || conn_handle->internal_msg.msg.client_id != client_id) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 

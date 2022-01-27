@@ -133,12 +133,9 @@ struct tfm_conn_handle_t *tfm_spm_to_handle_instance(psa_handle_t user_handle)
 }
 
 /* Service handle management functions */
-struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
-                                                     int32_t client_id)
+struct tfm_conn_handle_t *tfm_spm_create_conn_handle(void)
 {
     struct tfm_conn_handle_t *p_handle;
-
-    TFM_CORE_ASSERT(service);
 
     /* Get buffer for handle list structure from handle pool */
     p_handle = (struct tfm_conn_handle_t *)tfm_pool_alloc(conn_handle_pool);
@@ -148,16 +145,14 @@ struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
 
     spm_memset(p_handle, 0, sizeof(*p_handle));
 
-    p_handle->internal_msg.service = service;
     p_handle->status = TFM_HANDLE_STATUS_IDLE;
-    p_handle->client_id = client_id;
+    p_handle->magic = TFM_CONN_HANDLE_MAGIC;
 
     return p_handle;
 }
 
 int32_t tfm_spm_validate_conn_handle(
-                                    const struct tfm_conn_handle_t *conn_handle,
-                                    int32_t client_id)
+                                    const struct tfm_conn_handle_t *conn_handle)
 {
     /* Check the handle address is validated */
     if (is_valid_chunk_data_in_pool(conn_handle_pool,
@@ -166,7 +161,7 @@ int32_t tfm_spm_validate_conn_handle(
     }
 
     /* Check the handle caller is correct */
-    if (conn_handle->client_id != client_id) {
+    if (conn_handle->magic != TFM_CONN_HANDLE_MAGIC) {
         return SPM_ERROR_GENERIC;
     }
 
@@ -182,7 +177,7 @@ int32_t tfm_spm_free_conn_handle(struct service_t *service,
     TFM_CORE_ASSERT(conn_handle != NULL);
 
     /* Clear magic as the handler is not used anymore */
-    conn_handle->internal_msg.magic = 0;
+    conn_handle->magic = 0;
 
     CRITICAL_SECTION_ENTER(cs_assert);
 
@@ -382,20 +377,11 @@ struct tfm_msg_body_t *tfm_spm_get_msg_from_handle(psa_handle_t msg_handle)
     struct tfm_conn_handle_t *p_conn_handle =
                                     tfm_spm_to_handle_instance(msg_handle);
 
-    if (is_valid_chunk_data_in_pool(
-        conn_handle_pool, (uint8_t *)p_conn_handle) != 1) {
+    if (tfm_spm_validate_conn_handle(p_conn_handle) != SPM_SUCCESS) {
         return NULL;
     }
 
     p_msg = &p_conn_handle->internal_msg;
-
-    /*
-     * Check that the magic number is correct. This proves that the message
-     * structure contains an active message.
-     */
-    if (p_msg->magic != TFM_MSG_MAGIC) {
-        return NULL;
-    }
 
     /* Check that the running partition owns the message */
     partition_id = tfm_spm_partition_get_running_partition_id();
@@ -437,7 +423,6 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
     spm_memset(&msg->msg, 0, sizeof(psa_msg_t));
 
     THRD_SYNC_INIT(&msg->ack_evnt);
-    msg->magic = TFM_MSG_MAGIC;
     msg->service = service;
     msg->p_client = GET_CURRENT_COMPONENT();
     msg->caller_outvec = caller_outvec;

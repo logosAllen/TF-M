@@ -68,7 +68,8 @@
 
 #define SPM_INVALID_PARTITION_IDX       (~0U)
 
-#define TFM_MSG_MAGIC                   0x15154343
+#define TFM_CONN_HANDLE_MAGIC           0x434F4841  /* 'CO'nnection 'HA'ndle */
+
 #define TFM_MSG_MAGIC_SFN               0x21216565
 
 /* Get partition by thread or context data */
@@ -77,7 +78,6 @@
 
 /* Message struct to collect parameter from client */
 struct tfm_msg_body_t {
-    int32_t magic;
     struct partition_t *p_client;      /* Caller partition              */
     struct service_t *service;         /* RoT service pointer           */
     union {
@@ -143,12 +143,8 @@ struct tfm_conn_handle_t {
                                          * TFM_HANDLE_STATUS_IDLE and
                                          * TFM_HANDLE_STATUS_CONNECT_ERROR
                                          */
-    int32_t client_id;                  /*
-                                         * Partition ID of the sender of the
-                                         * message:
-                                         *  - secure partition id;
-                                         *  - non secure client endpoint id.
-                                         */
+    int32_t magic;                      /* Magic number of the handle */
+    struct partition_t *owner;          /* Owner Partition of the handle */
     struct tfm_msg_body_t internal_msg; /* Internal message for message queue */
 };
 
@@ -169,14 +165,10 @@ int32_t tfm_spm_partition_get_running_partition_id(void);
 /**
  * \brief                   Create connection handle for client connect
  *
- * \param[in] service       Target service context pointer
- * \param[in] client_id     Partition ID of the sender of the message
- *
  * \retval NULL             Create failed
  * \retval "Not NULL"       Service handle created
  */
-struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
-                                                     int32_t client_id);
+struct tfm_conn_handle_t *tfm_spm_create_conn_handle(void);
 
 /**
  * \brief                   Validate connection handle for client connect
@@ -188,8 +180,7 @@ struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
  * \retval SPM_ERROR_GENERIC  Invalid handle
  */
 int32_t tfm_spm_validate_conn_handle(
-                                    const struct tfm_conn_handle_t *conn_handle,
-                                    int32_t client_id);
+                                   const struct tfm_conn_handle_t *conn_handle);
 
 /**
  * \brief                   Free connection handle which not used anymore.
