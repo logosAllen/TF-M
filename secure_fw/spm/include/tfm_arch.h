@@ -74,17 +74,17 @@ struct context_flih_ret_t {
 
 /* Assign stack and stack limit to the context control instance. */
 #define ARCH_CTXCTRL_INIT(x, stack, size) do {                            \
-                    (x)->sp_limit = (uint32_t)(stack);                    \
-                    (x)->sp       = (uint32_t)(stack) + (uint32_t)(size); \
-                } while (0)
+            (x)->sp_limit = (uint32_t)(stack);                            \
+            (x)->sp       = ((uint32_t)(stack) + (uint32_t)(size)) & ~0x7;\
+        } while (0)
 
 /* Prepare a exception return pattern on the stack. */
 #define ARCH_CTXCTRL_EXCRET_PATTERN(x, param, pfn, pfnlr) do {            \
-                    (x)->r0 = (uint32_t)(param);                          \
-                    (x)->ra = (uint32_t)(pfn);                            \
-                    (x)->lr = (uint32_t)(pfnlr);                          \
-                    (x)->xpsr = XPSR_T32;                                 \
-                } while (0)
+            (x)->r0 = (uint32_t)(param);                                  \
+            (x)->ra = (uint32_t)(pfn);                                    \
+            (x)->lr = (uint32_t)(pfnlr);                                  \
+            (x)->xpsr = XPSR_T32;                                         \
+        } while (0)
 
 /**
  * \brief Get Link Register

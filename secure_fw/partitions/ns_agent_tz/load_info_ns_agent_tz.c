@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  * Copyright (c) 2021, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -54,6 +54,7 @@ const struct partition_tfm_sp_ns_agent_tz_load_info_t
                                     | PARTITION_MODEL_IPC
                                     | PARTITION_MODEL_PSA_ROT,
         .entry                      = ENTRY_TO_POSITION(ns_agent_tz_main),
+        .sub_entry                  = 0,
         .stack_size                 = CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE,
         .heap_size                  = 0,
         .ndeps                      = TFM_SP_NS_AGENT_NDEPS,
