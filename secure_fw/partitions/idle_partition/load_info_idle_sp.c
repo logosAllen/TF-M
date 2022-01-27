@@ -39,7 +39,8 @@ const struct partition_tfm_sp_idle_load_info_t
         .pid                        = TFM_SP_IDLE_ID,
         .flags                      = PARTITION_PRI_LOWEST | PARTITION_MODEL_IPC
                                       | PARTITION_MODEL_PSA_ROT,
-        .entry                      = ENTRY_TO_POSITION(tfm_idle_thread),
+        .init_entry                 = ENTRY_TO_POSITION(tfm_idle_thread),
+        .secd_entry                 = 0,
         .stack_size                 = IDLE_SP_STACK_SIZE,
         .heap_size                  = 0,
         .ndeps                      = 0,
