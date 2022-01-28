@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab05cfae_87a04e44",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-28T03:24:44Z",
+      "side": 1,
+      "message": "Some explanations for easier review.\n\nThe validate includes several parts:\n- If the handle address resides in the handle pool - checking the address\n- If the handle represents the handle struct - checking the magic\n- If the holder of the message is legel.\nThe first two parts, they are common, they are now put in this API.\nThe 3rd one, it depends on who\u0027s the holder:\n- A client requests a RoT service\n  This validation is done by checking the client_id, see the tfm_spm_psa_call/close\n- A RoT Services wants to read/write/skip message\n  This validation is done by checking the Partition ID, see tfm_spm_get_msg_from_handle\nAs these two are not common, they are done out of this API.",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 36
+      },
+      "revId": "04900d6d4324a0f828889dc0057df58e48ee917c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
