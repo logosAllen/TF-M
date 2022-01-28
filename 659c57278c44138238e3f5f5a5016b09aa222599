@@ -16,6 +16,29 @@
       "message": "The basic idea looks good to me as it is just a simple replacement.\n\nOther reviewers please take a detail look.",
       "revId": "659c57278c44138238e3f5f5a5016b09aa222599",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3571fc_1e134c02",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-28T07:42:24Z",
+      "side": 1,
+      "message": "Here it checks whether partition is NULL while GET_CURRENT_PARTITION_PRIVILEGED_MODE access the GET_CURRENT_COMPONENT-\u003e-\u003ep_ldinf directly. So would be better either remove the NULL check or add the NULL check in the macro.",
+      "range": {
+        "startLine": 532,
+        "startChar": 4,
+        "endLine": 532,
+        "endChar": 21
+      },
+      "revId": "659c57278c44138238e3f5f5a5016b09aa222599",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
