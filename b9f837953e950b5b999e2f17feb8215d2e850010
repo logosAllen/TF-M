@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7c9466_9dcbe3c2",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2022-01-28T10:28:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7208f775_1d2419a4",
+      "range": {
+        "startLine": 142,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 36
+      },
+      "revId": "b9f837953e950b5b999e2f17feb8215d2e850010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a9eb931_adb73f17",
@@ -81,6 +105,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6fbde0_39a1853b",
+        "filename": "platform/ext/target/arm/musca_b1/common/Libraries/mt25ql_flash_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2022-01-28T10:28:09Z",
+      "side": 1,
+      "message": "It generates a warning, but works nevertheless. I restored that line.",
+      "parentUuid": "2a9eb931_adb73f17",
+      "range": {
+        "startLine": 517,
+        "startChar": 56,
+        "endLine": 517,
+        "endChar": 84
+      },
+      "revId": "b9f837953e950b5b999e2f17feb8215d2e850010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da5567b3_7c412f91",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-01-28T07:17:28Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 492,
+        "startChar": 22,
+        "endLine": 492,
+        "endChar": 50
+      },
+      "revId": "b9f837953e950b5b999e2f17feb8215d2e850010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0313c4_b0910480",
+        "filename": "platform/ext/target/arm/musca_b1/sse_200/Device/Source/device_definition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2022-01-28T10:28:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "da5567b3_7c412f91",
       "range": {
         "startLine": 492,
         "startChar": 22,
