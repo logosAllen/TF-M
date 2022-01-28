@@ -148,7 +148,7 @@ static enum fwu_agent_error_t private_metadata_read(
 
     ret = FWU_METADATA_FLASH_DEV.ReadData(FWU_PRIVATE_AREA_OFFSET, p_metadata,
                                           sizeof(struct fwu_private_metadata));
-    if (ret != ARM_DRIVER_OK) {
+    if (ret < 0) {
         return FWU_AGENT_ERROR;
     }
 
@@ -177,7 +177,7 @@ static enum fwu_agent_error_t private_metadata_write(
 
     ret = FWU_METADATA_FLASH_DEV.ProgramData(FWU_PRIVATE_AREA_OFFSET,
                                 p_metadata, sizeof(struct fwu_private_metadata));
-    if (ret != ARM_DRIVER_OK) {
+    if (ret < 0) {
         return FWU_AGENT_ERROR;
     }
 
@@ -198,7 +198,7 @@ static enum fwu_agent_error_t metadata_read(struct fwu_metadata *p_metadata)
 
     ret = FWU_METADATA_FLASH_DEV.ReadData(FWU_METADATA_REPLICA_1_OFFSET,
                                 p_metadata, sizeof(struct fwu_metadata));
-    if (ret != ARM_DRIVER_OK) {
+    if (ret < 0) {
         return FWU_AGENT_ERROR;
     }
 
@@ -227,7 +227,7 @@ static enum fwu_agent_error_t metadata_write(
 
     ret = FWU_METADATA_FLASH_DEV.ProgramData(FWU_METADATA_REPLICA_1_OFFSET,
                                 p_metadata, sizeof(struct fwu_metadata));
-    if (ret != ARM_DRIVER_OK) {
+    if (ret < 0) {
         return FWU_AGENT_ERROR;
     }
 
@@ -293,9 +293,10 @@ enum fwu_agent_error_t fwu_metadata_provision(void)
      * metadata
      */
     metadata_read(&_metadata);
-    if(_metadata.active_index ^ _metadata.previous_active_index)
-        return FWU_AGENT_SUCCESS;
-
+    if(_metadata.active_index < 2 || _metadata.previous_active_index <2){
+    	if(_metadata.active_index ^ _metadata.previous_active_index)
+    		return FWU_AGENT_SUCCESS;
+    }
     /* Provision FWU Agent Metadata */
 
     memset(&_metadata, 0, sizeof(struct fwu_metadata));
@@ -317,13 +318,13 @@ enum fwu_agent_error_t fwu_metadata_provision(void)
     }
 
     ret = metadata_write(&_metadata);
-    if (ret) {
+    if (ret < 0) {
         return ret;
     }
 
     memset(&_metadata, 0, sizeof(struct fwu_metadata));
     ret = metadata_read(&_metadata);
-    if (ret) {
+    if (ret < 0) {
         return ret;
     }
     FWU_LOG_MSG("%s: provisioned values: active = %u, previous = %d\n\r",
@@ -339,13 +340,13 @@ enum fwu_agent_error_t fwu_metadata_provision(void)
     priv_metadata.boot_attempted = 0;
 
     ret = private_metadata_write(&priv_metadata);
-    if (ret) {
+    if (ret < 0) {
         return ret;
     }
 
     memset(&priv_metadata, 0, sizeof(struct fwu_private_metadata));
     ret = private_metadata_read(&priv_metadata);
-    if (ret) {
+    if (ret < 0) {
         return ret;
     }
     FWU_LOG_MSG("%s: provisioned values: boot_index = %u\n\r", __func__,
@@ -468,7 +469,7 @@ static enum fwu_agent_error_t flash_full_capsule(
     FWU_LOG_MSG("%s: writing capsule to the flash at offset = %u...\n\r",
                       __func__, bank_offset);
     ret = FWU_METADATA_FLASH_DEV.ProgramData(bank_offset, images, size);
-    if (ret != ARM_DRIVER_OK) {
+    if (ret < 0) {
         return FWU_AGENT_ERROR;
     }
     FWU_LOG_MSG("%s: images are written to bank offset = %u\n\r", __func__,
@@ -484,7 +485,7 @@ static enum fwu_agent_error_t flash_full_capsule(
     metadata->previous_active_index = active_index;
 
     ret = metadata_write(metadata);
-    if (ret) {
+    if (ret < 0) {
         return ret;
     }
 
@@ -510,12 +511,12 @@ enum fwu_agent_error_t corstone1000_fwu_flash_image(void)
 
     Select_Write_Mode_For_Shared_Flash();
 
-    if (metadata_read(&_metadata)) {
+    if (metadata_read(&_metadata) < 0) {
         ret =  FWU_AGENT_ERROR;
         goto out;
     }
 
-    if (private_metadata_read(&priv_metadata)) {
+    if (private_metadata_read(&priv_metadata) < 0) {
         ret =  FWU_AGENT_ERROR;
         goto out;
     }
@@ -574,12 +575,12 @@ static enum fwu_agent_error_t accept_full_capsule(
     priv_metadata->boot_attempted = 0;
 
     ret = private_metadata_write(priv_metadata);
-    if (ret) {
+    if (ret < 0) {
         return ret;
     }
 
     ret = metadata_write(metadata);
-    if (ret) {
+    if (ret < 0) {
         return ret;
     }
 
@@ -668,12 +669,12 @@ static enum fwu_agent_error_t fwu_select_previous(
     priv_metadata->boot_attempted = 0;
 
     ret = private_metadata_write(priv_metadata);
-    if (ret) {
+    if (ret < 0) {
         return ret;
     }
 
     ret = metadata_write(metadata);
-    if (ret) {
+    if (ret < 0) {
         return ret;
     }
 
@@ -698,11 +699,11 @@ void bl1_get_boot_bank(uint32_t *bank_offset)
         FWU_ASSERT(0);
     }
 
-    if (private_metadata_read(&priv_metadata)) {
+    if (private_metadata_read(&priv_metadata) < 0) {
         FWU_ASSERT(0);
     }
 
-    if (metadata_read(&_metadata)) {
+    if (metadata_read(&_metadata) < 0) {
         FWU_ASSERT(0);
     }
 
@@ -734,7 +735,7 @@ void bl1_get_boot_bank(uint32_t *bank_offset)
     }
 
     priv_metadata.boot_index = boot_index;
-    if (private_metadata_write(&priv_metadata)) {
+    if (private_metadata_write(&priv_metadata) < 0) {
         FWU_ASSERT(0);
     }
 
@@ -762,7 +763,7 @@ void bl2_get_boot_bank(uint32_t *bank_offset)
         FWU_ASSERT(0);
     }
 
-    if (private_metadata_read(&priv_metadata)) {
+    if (private_metadata_read(&priv_metadata) < 0) {
         FWU_ASSERT(0);
     }
 
@@ -853,12 +854,12 @@ enum fwu_agent_error_t corstone1000_fwu_host_ack(void)
 
     Select_Write_Mode_For_Shared_Flash();
 
-    if (metadata_read(&_metadata)) {
+    if (metadata_read(&_metadata) < 0) {
         ret = FWU_AGENT_ERROR;
         goto out;
     }
 
-    if (private_metadata_read(&priv_metadata)) {
+    if (private_metadata_read(&priv_metadata) < 0) {
         ret = FWU_AGENT_ERROR;
         goto out;
     }
@@ -927,11 +928,11 @@ void host_acknowledgement_timer_to_reset(void)
         FWU_ASSERT(0);
     }
 
-    if (private_metadata_read(&priv_metadata)) {
+    if (private_metadata_read(&priv_metadata) < 0) {
         FWU_ASSERT(0);
     }
 
-    if (metadata_read(&_metadata)) {
+    if (metadata_read(&_metadata) < 0) {
         FWU_ASSERT(0);
     }
 
@@ -978,13 +979,13 @@ enum fwu_agent_error_t fwu_stage_nv_counter(enum fwu_nv_counter_index_t index,
         return FWU_AGENT_ERROR;
     }
 
-    if (private_metadata_read(&priv_metadata)) {
+    if (private_metadata_read(&priv_metadata)< 0) {
         FWU_ASSERT(0);
     }
 
     if (priv_metadata.nv_counter[index] != img_security_cnt) {
         priv_metadata.nv_counter[index] = img_security_cnt;
-        if (private_metadata_write(&priv_metadata)) {
+        if (private_metadata_write(&priv_metadata) < 0) {
             FWU_ASSERT(0);
         }
     }
