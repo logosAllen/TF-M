@@ -10,8 +10,8 @@
   "name": "TFM_SP_CRYPTO",
   "type": "PSA-ROT",
   "priority": "NORMAL",
-  "model": "IPC",
-  "entry_point": "tfm_crypto_init",
+  "model": "SFN",
+  "entry_init": "tfm_crypto_init",
   "stack_size": "0x2000",
   "secure_functions": [
     {
