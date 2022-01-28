@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adb88ca0_e501ab6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-28T03:48:39Z",
+      "side": 1,
+      "message": "\"The goal of this patch\" is only part of what a commit message should have.\nThe other important part is what a patch does.\nUsually, people would first try to understand what patches are doing and then the background/goal/purpose.\nTo me, the proper title for this patch should be:\n\"Make the TFM_CONN_HANDLE_MAX_NUM configurable\"\nAnd then how does this happen\" - By adding a CMake configuration to replace the Macro definition in the head file. And developers are free to change it via command line or platform configuration depending on their use cases.\nThe purpose is to reserve the minimum size of the handle pool to save memory.\n\nBesides, I don\u0027t think this patch (the final patch set, not the original one) has anything to do with the removal of the pool.\nThat might be the initial intention of this patch. But now it is not, so you don\u0027t need to mention it.",
+      "parentUuid": "5058be5d_31f4079f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "7edb67fec117136df8e63bac6996310015e5cad7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22fbaf6d_2da31cc1",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 14
