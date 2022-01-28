@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5058be5d_31f4079f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-28T02:35:31Z",
+      "side": 1,
+      "message": "The goal of this patch is not only to change the value from 16 to 2. It is the result of considering removing the pool in SFN model. But to remove the pool, the logic of connect handle init and allocate and free has to be managed seperated from IPC model. So To keep code sharing with IPC model as much as possible, I keep pool in SFN model and changed the value from 16 to 2.",
+      "parentUuid": "78f1501f_2a7a359b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "7edb67fec117136df8e63bac6996310015e5cad7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22fbaf6d_2da31cc1",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 14
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-27T02:51:27Z",
       "side": 1,
       "message": "CONFIG_TFM_CONN_HANDLE_MAX_NUM\n\nThe reason for adding a prefix is for easier collecting all tfm configurations in potential future update.\n\n  foreach cfg in CONFIG_TFM_*",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "7edb67fec117136df8e63bac6996310015e5cad7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d97468_b5bf5e9c",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-28T02:35:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "22fbaf6d_2da31cc1",
       "range": {
         "startLine": 92,
         "startChar": 12,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba935802_7ec52d07",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-28T02:35:31Z",
+      "side": 1,
+      "message": "The commit msg has mentioned this change. But I will remove it as patch mentioned by Ken has covered the change.",
+      "parentUuid": "9a39b97c_8be488e7",
+      "range": {
+        "startLine": 75,
+        "startChar": 39,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "7edb67fec117136df8e63bac6996310015e5cad7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab82635b_c618c95b",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
         "patchSetId": 14
@@ -83,6 +155,30 @@
       "writtenOn": "2022-01-27T02:51:27Z",
       "side": 1,
       "message": "Would you mind review this patch first? This may affect your patch a bit.\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13552",
+      "range": {
+        "startLine": 99,
+        "startChar": 42,
+        "endLine": 99,
+        "endChar": 46
+      },
+      "revId": "7edb67fec117136df8e63bac6996310015e5cad7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c504891a_3d31a1c0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-28T02:35:31Z",
+      "side": 1,
+      "message": "Okay, I will remove this \"TODO\".",
+      "parentUuid": "ab82635b_c618c95b",
       "range": {
         "startLine": 99,
         "startChar": 42,
