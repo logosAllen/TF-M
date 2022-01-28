@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82905c75_3ab10c4c",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-28T06:40:54Z",
+      "side": 1,
+      "message": "In the current implementation of TF-M, both SFN and IPC backend requires the same max num of handle.\nSo I\u0027d suggest to set the value to the same and put it in config_default.cmake.\n\nAs for what\u0027s the number, without S regression, 2 is good.\nWith regression, it is 3.\nOnething not sure is FF test, it add several new Partitions, I don\u0027t know how many it requires.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "4953cc6151528865967ce4d05e1636c855c4ea47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
