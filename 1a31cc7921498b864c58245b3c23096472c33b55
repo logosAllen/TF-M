@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2877fe1b_16d382a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-28T09:08:04Z",
+      "side": 1,
+      "message": "ZI is clang specific not all toolchain used it.\n\nIf other toolchain can identify the section attribute, then you can say (not a good example, please refine it yourself):\n\nSPRT: Collect only BSS and COMMON data for metadata\n\nGNU toolchain specific. Otherwise, the section data is treated as LOAD/DATA which consumes ROM size.",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "1a31cc7921498b864c58245b3c23096472c33b55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c8c67810_d71b9bd6",
