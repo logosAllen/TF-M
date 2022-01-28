@@ -10,8 +10,8 @@
   "name": "TFM_SP_PS",
   "type": "APPLICATION-ROT",
   "priority": "NORMAL",
-  "model": "IPC",
-  "entry_point": "tfm_ps_req_mngr_init",
+  "model": "SFN",
+  "entry_init": "tfm_ps_entry",
   "stack_size": "0x800",
   "secure_functions": [
     {
