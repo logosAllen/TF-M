@@ -10,8 +10,8 @@
   "name": "TFM_SP_ITS",
   "type": "PSA-ROT",
   "priority": "NORMAL",
-  "model": "IPC",
-  "entry_point": "tfm_its_req_mngr_init",
+  "model": "SFN",
+  "entry_init": "tfm_its_entry",
   "stack_size": "0x680",
   "secure_functions": [
     {
