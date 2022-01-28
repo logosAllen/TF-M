@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2022 Arm Limited. All rights reserved.
  * Copyright (c) 2020-2021 IAR Systems AB
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -128,7 +128,7 @@ keep {block TFM_SECURE_STACK};
 
 #if defined(TFM_SP_META_PTR_ENABLE)
 define block TFM_SP_META_PTR_ENABLE with alignment = 32 {
-       section SP_META_PTR_SPRTL_INST
+       section .bss.SP_META_PTR_SPRTL_INST
        };
 #endif
 
