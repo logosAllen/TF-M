@@ -56,6 +56,46 @@
       "message": "This breaks the musca-b1 with FORWARD_PROT_MSG\u003dON, need to fix it.",
       "revId": "d5432aada36a1ec7d045b4be85163dcd3ac9b0b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd1941d_521ff527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-29T08:04:01Z",
+      "side": 1,
+      "message": "A general question here: have you checked if any SP already calls platform services? Is it necessary to explicitly update those SPs to align the change to statless?",
+      "revId": "d5432aada36a1ec7d045b4be85163dcd3ac9b0b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3b83c1_11799f04",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-29T08:04:01Z",
+      "side": 1,
+      "message": "Hmmm, can you point to the reference that disallow NS to access NV counters?\nActually NS app can own its NV counters. Besides, NV counter value is not a secret. It is just required to protected it from tempering.\n\nSo imoo, it actually requires to check whether the client has the permission to access a specific NV counter.\nObviously current platform SP is unable to check the permission and it can neither check the write/read permission. As all the NV counters belong to SPE, it does make sense to stop NS clients.\n\nBut I\u0027d like to clarify the notes here: it is not allowed because platform SP doesn\u0027t support it",
+      "range": {
+        "startLine": 200,
+        "startChar": 15,
+        "endLine": 200,
+        "endChar": 45
+      },
+      "revId": "d5432aada36a1ec7d045b4be85163dcd3ac9b0b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
