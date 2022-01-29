@@ -70,6 +70,30 @@
       },
       "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998cec56_1b0a8c42",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-29T05:49:56Z",
+      "side": 0,
+      "message": "I didn\u0027t write this (I guess).\nRemoval is OK if it is invalid.",
+      "parentUuid": "f7ec5cc6_d48e2a3f",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 40
+      },
+      "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
