@@ -75,6 +75,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cf76f8_94dcc1c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T08:40:47Z",
+      "side": 1,
+      "message": "Yes, already done.\nCheck the manifest changes of other Partitions in this patch and the change in test repo.\nThe wrapper services APIs are not changed, so only \"dependencies\" in manifests need to be updated.",
+      "parentUuid": "efd1941d_521ff527",
+      "revId": "d5432aada36a1ec7d045b4be85163dcd3ac9b0b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342bd445_4bde1004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T08:40:47Z",
+      "side": 1,
+      "message": "Fixed by the parent patch.",
+      "parentUuid": "8225e45a_4527f912",
+      "revId": "d5432aada36a1ec7d045b4be85163dcd3ac9b0b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f3b83c1_11799f04",
@@ -88,6 +124,30 @@
       "writtenOn": "2022-01-29T08:04:01Z",
       "side": 1,
       "message": "Hmmm, can you point to the reference that disallow NS to access NV counters?\nActually NS app can own its NV counters. Besides, NV counter value is not a secret. It is just required to protected it from tempering.\n\nSo imoo, it actually requires to check whether the client has the permission to access a specific NV counter.\nObviously current platform SP is unable to check the permission and it can neither check the write/read permission. As all the NV counters belong to SPE, it does make sense to stop NS clients.\n\nBut I\u0027d like to clarify the notes here: it is not allowed because platform SP doesn\u0027t support it",
+      "range": {
+        "startLine": 200,
+        "startChar": 15,
+        "endLine": 200,
+        "endChar": 45
+      },
+      "revId": "d5432aada36a1ec7d045b4be85163dcd3ac9b0b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809412d0_9f0f6dfc",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T08:40:47Z",
+      "side": 1,
+      "message": "Well, I didn\u0027t change the behaviour of this part.\nIf you check the original manifest: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/platform/tfm_platform.yaml#n33\n\"non_secure_clients\": false\n\nBecause I combined the three services into one (to save static handle consumption), so the \"block\" is moved here (from framework).\n\nSo maybe I should change the comments here?",
+      "parentUuid": "6f3b83c1_11799f04",
       "range": {
         "startLine": 200,
         "startChar": 15,
