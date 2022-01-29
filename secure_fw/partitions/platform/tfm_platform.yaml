@@ -1,39 +1,28 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
 
 {
-  "psa_framework_version": 1.0,
+  "psa_framework_version": 1.1,
   "name": "TFM_SP_PLATFORM",
   "type": "PSA-ROT",
+  "model": "IPC",
   "priority": "NORMAL",
   "entry_point": "platform_sp_init",
   "stack_size": "0x0500",
   "services": [
     {
-      "name": "TFM_SP_PLATFORM_SYSTEM_RESET",
+      "name": "TFM_SP_PLATFORM_SERVICE",
       "sid": "0x00000040",
+      "connection_based": false,
+      "stateless_handle": 5,
       "non_secure_clients": true,
       "minor_version": 1,
       "minor_policy": "STRICT"
-    },
-    {
-      "name": "TFM_SP_PLATFORM_IOCTL",
-      "sid": "0x00000041",
-      "non_secure_clients": true,
-      "minor_version": 1,
-      "minor_policy": "STRICT"
-     },
-     {
-       "name": "TFM_SP_PLATFORM_NV_COUNTER",
-       "sid": "0x00000042",
-       "non_secure_clients": false,
-       "version": 1,
-       "version_policy": "STRICT"
-     }
+    }
   ],
   "secure_functions": [
     {
