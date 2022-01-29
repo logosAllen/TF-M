@@ -39,6 +39,23 @@
       "message": "Has dependency changes, see the same topic.",
       "revId": "d5432aada36a1ec7d045b4be85163dcd3ac9b0b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8225e45a_4527f912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T07:47:44Z",
+      "side": 1,
+      "message": "This breaks the musca-b1 with FORWARD_PROT_MSG\u003dON, need to fix it.",
+      "revId": "d5432aada36a1ec7d045b4be85163dcd3ac9b0b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
