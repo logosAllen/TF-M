@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "414a3ad5_f1e921da",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T07:41:48Z",
+      "side": 1,
+      "message": "Sounds nice.\nAny other suggestions from others?",
+      "parentUuid": "1f7efd35_24cfc80a",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "44d9d2454526afbfcbf0b839e0c9d2e79acdf178",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8459f44f_d87e4c98",
         "filename": "interface/src/tfm_crypto_ipc_api.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-29T07:37:56Z",
       "side": 1,
       "message": "I suppose this shall be rename as well.",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "44d9d2454526afbfcbf0b839e0c9d2e79acdf178",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc26120_d1c98040",
+        "filename": "interface/src/tfm_crypto_ipc_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T07:41:48Z",
+      "side": 1,
+      "message": "Oops, yes.",
+      "parentUuid": "8459f44f_d87e4c98",
       "range": {
         "startLine": 14,
         "startChar": 21,
