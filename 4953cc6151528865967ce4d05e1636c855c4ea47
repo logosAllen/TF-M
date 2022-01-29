@@ -166,6 +166,30 @@
       },
       "revId": "4953cc6151528865967ce4d05e1636c855c4ea47",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b86c64c_72204bd4",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T06:24:12Z",
+      "side": 1,
+      "message": "IMHO, because the max num was hard-coded in head file.\nIt was not a configuration. So it had to reserve a bigger number.\nAnd now it becomes a configuration which can be decided on building, depending on what Secure Partitions are included.\n\nAnyway, thanks very much for addressing the comments.",
+      "parentUuid": "49cf6f82_7018f6f8",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "4953cc6151528865967ce4d05e1636c855c4ea47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
