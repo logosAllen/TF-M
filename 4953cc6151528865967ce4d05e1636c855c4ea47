@@ -94,6 +94,30 @@
       },
       "revId": "4953cc6151528865967ce4d05e1636c855c4ea47",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5fc1c4_1ae1e44b",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-29T03:12:16Z",
+      "side": 1,
+      "message": "So it is. I will change it to 3. Thanks for pointing out it.",
+      "parentUuid": "f72645ab_fe07f3aa",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "4953cc6151528865967ce4d05e1636c855c4ea47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
