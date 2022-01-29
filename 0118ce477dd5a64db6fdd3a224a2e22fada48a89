@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ab781c_b6a5e5a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-29T08:31:35Z",
+      "side": 1,
+      "message": "Yeah, sounds better. I am likely to support deprecating the concept \u0027component\u0027, with just \u0027partition\u0027, which sounds more direct.",
+      "parentUuid": "746e7fe8_73aef448",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "0118ce477dd5a64db6fdd3a224a2e22fada48a89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8033e220_9f607778",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-01-29T08:19:26Z",
       "side": 1,
       "message": "Can this change be extended to Library model?",
+      "revId": "0118ce477dd5a64db6fdd3a224a2e22fada48a89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e64aa78_38cc792e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-01-29T08:31:35Z",
+      "side": 1,
+      "message": "Not yet and I tend to no -- as library model does not use concept NS Agent.",
+      "parentUuid": "8033e220_9f607778",
       "revId": "0118ce477dd5a64db6fdd3a224a2e22fada48a89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
