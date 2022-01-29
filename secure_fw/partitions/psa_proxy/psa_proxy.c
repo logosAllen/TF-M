@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2022, Arm Limited. All rights reserved.
  * Copyright (c) 2021, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -112,17 +112,9 @@ static void get_sid_and_version_for_signal(psa_signal_t signal, uint32_t *sid,
                                            uint32_t *version)
 {
     switch (signal) {
-    case TFM_SP_PLATFORM_SYSTEM_RESET_SIGNAL:
-        *sid = TFM_SP_PLATFORM_SYSTEM_RESET_SID;
-        *version = TFM_SP_PLATFORM_SYSTEM_RESET_VERSION;
-        break;
-    case TFM_SP_PLATFORM_IOCTL_SIGNAL:
-        *sid = TFM_SP_PLATFORM_IOCTL_SID;
-        *version = TFM_SP_PLATFORM_IOCTL_VERSION;
-        break;
-    case TFM_SP_PLATFORM_NV_COUNTER_SIGNAL:
-        *sid = TFM_SP_PLATFORM_NV_COUNTER_SID;
-        *version = TFM_SP_PLATFORM_NV_COUNTER_VERSION;
+    case TFM_SP_PLATFORM_SERVICE_SIGNAL:
+        *sid = TFM_SP_PLATFORM_SERVICE_SID;
+        *version = TFM_SP_PLATFORM_SERVICE_VERSION;
         break;
     default:
         psa_panic();
