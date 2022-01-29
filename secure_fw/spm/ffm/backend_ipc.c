@@ -116,7 +116,7 @@ static void ipc_comp_init_assuredly(struct partition_t *p_pt,
     THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
               TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_pldi->flags)));
 
-    if (p_pldi->pid == TFM_SP_NON_SECURE_ID) {
+    if (p_pldi->flags & PARTITION_NON_SECURE_AGENT) {
         p_param = (void *)tfm_hal_get_ns_entry_point();
 
 #ifdef CONFIG_TFM_PSA_API_CROSS_CALL
