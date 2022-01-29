@@ -39,6 +39,30 @@
       },
       "revId": "659c57278c44138238e3f5f5a5016b09aa222599",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d655478a_aa80ebb0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T02:42:23Z",
+      "side": 1,
+      "message": "The GET_CURRENT_COMPONENT() is in fact a TO_CONTAINER operation.\nI guess it would get a NULL pointer only in very very rare cases.\nAnd it is not user input. That would only happen when there were some logic errors within the SPM.\nEven if it\u0027s NULL, the following code (partition-\u003ep_ldinf) would cause fault anyway.\nSo I am thinking to remove the check at all.\nAnyway, thanks for spotting this. I\u0027ll just keep it as is for now.",
+      "parentUuid": "0d3571fc_1e134c02",
+      "range": {
+        "startLine": 532,
+        "startChar": 4,
+        "endLine": 532,
+        "endChar": 21
+      },
+      "revId": "659c57278c44138238e3f5f5a5016b09aa222599",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
