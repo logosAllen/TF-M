@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -23,8 +23,11 @@ extern "C" {
 #define TFM_PLATFORM_API_VERSION_MAJOR (0)
 #define TFM_PLATFORM_API_VERSION_MINOR (3)
 
+/* Message types */
 #define TFM_PLATFORM_API_ID_NV_READ       (1010)
 #define TFM_PLATFORM_API_ID_NV_INCREMENT  (1011)
+#define TFM_PLATFORM_API_SYSTEM_RESET     (1012)
+#define TFM_PLATFORM_API_IOCTL            (1013)
 
 /*!
  * \enum tfm_platform_err_t

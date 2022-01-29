@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -195,6 +195,11 @@ platform_sp_nv_counter_ipc(const psa_msg_t *msg)
     enum tfm_nv_counter_t counter_id;
     uint8_t counter_val = 0;
 
+    if (msg->client_id < 0) {
+        /* NS clients are not allowed for NV counter services */
+        return TFM_PLATFORM_ERR_NOT_SUPPORTED;
+    }
+
     /* Check the number of in_vec filled */
     while ((in_len > 0) && (msg->in_size[in_len - 1] == 0)) {
         in_len--;
@@ -321,28 +326,28 @@ platform_sp_ioctl_ipc(const psa_msg_t *msg)
     return ret;
 }
 
-static void platform_signal_handle(psa_signal_t signal, plat_func_t pfn)
+static void platform_signal_handle(psa_signal_t signal)
 {
     psa_msg_t msg;
     psa_status_t status;
 
     status = psa_get(signal, &msg);
     switch (msg.type) {
-    case PSA_IPC_CONNECT:
-        psa_reply(msg.handle, PSA_SUCCESS);
+    case TFM_PLATFORM_API_SYSTEM_RESET:
+        status = (psa_status_t)platform_sp_system_reset_ipc(&msg);
         break;
-    case PSA_IPC_CALL:
+    case TFM_PLATFORM_API_IOCTL:
+        status = (psa_status_t)platform_sp_ioctl_ipc(&msg);
+        break;
     case TFM_PLATFORM_API_ID_NV_READ:
     case TFM_PLATFORM_API_ID_NV_INCREMENT:
-        status = (psa_status_t)pfn(&msg);
-        psa_reply(msg.handle, status);
-        break;
-    case PSA_IPC_DISCONNECT:
-        psa_reply(msg.handle, PSA_SUCCESS);
+        status = (psa_status_t)platform_sp_nv_counter_ipc(&msg);
         break;
     default:
-        psa_panic();
+        status = PSA_ERROR_PROGRAMMER_ERROR;
     }
+
+    psa_reply(msg.handle, status);
 }
 
 #endif /* TFM_PSA_API */
@@ -364,15 +369,8 @@ enum tfm_platform_err_t platform_sp_init(void)
 
     while (1) {
         signals = psa_wait(PSA_WAIT_ANY, PSA_BLOCK);
-        if (signals & TFM_SP_PLATFORM_SYSTEM_RESET_SIGNAL) {
-            platform_signal_handle(TFM_SP_PLATFORM_SYSTEM_RESET_SIGNAL,
-                                   platform_sp_system_reset_ipc);
-        } else if (signals & TFM_SP_PLATFORM_IOCTL_SIGNAL) {
-            platform_signal_handle(TFM_SP_PLATFORM_IOCTL_SIGNAL,
-                                   platform_sp_ioctl_ipc);
-       } else if (signals & TFM_SP_PLATFORM_NV_COUNTER_SIGNAL) {
-            platform_signal_handle(TFM_SP_PLATFORM_NV_COUNTER_SIGNAL,
-                                   platform_sp_nv_counter_ipc);
+        if (signals & TFM_SP_PLATFORM_SERVICE_SIGNAL) {
+            platform_signal_handle(TFM_SP_PLATFORM_SERVICE_SIGNAL);
         } else {
             psa_panic();
         }
