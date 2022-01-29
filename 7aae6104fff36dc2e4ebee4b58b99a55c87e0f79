@@ -34,6 +34,24 @@
       "parentUuid": "28739492_96e6eb2c",
       "revId": "7aae6104fff36dc2e4ebee4b58b99a55c87e0f79",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc3892c_2e826371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-29T07:45:55Z",
+      "side": 1,
+      "message": "I believe you and Sherry both make sense.\nMy concern is, if you both limit the MAX value based on *known* scenarios, it may break in scenarios with deeper routine. According to the current implementation, it is difficult for users to be aware of this configuration.\n\nSo\n- either highlight this configuration and make it more clear that users know exactly how it works and how to adjust it according the actual usage scenarios.\n- or leave some margin for the default MAX value, for example, set it to 4 or 8, for SFN model. Users can set a smaller value if they prefer smaller memory footprint, for example in Profile Small.",
+      "parentUuid": "5849b9da_784c53a3",
+      "revId": "7aae6104fff36dc2e4ebee4b58b99a55c87e0f79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
