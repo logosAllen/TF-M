@@ -64,6 +64,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "695810f9_57067706",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-29T07:41:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "366efb11_fdd53d92",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 41
+      },
+      "revId": "8cd06057340843a25762848a1fdab37b4380411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002fd99e_0e449f52",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-29T07:41:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59e47340_58074362",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "8cd06057340843a25762848a1fdab37b4380411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b607d8cd_5e040e2d",
@@ -100,6 +148,54 @@
       "writtenOn": "2022-01-29T07:26:54Z",
       "side": 1,
       "message": "\u0027CONFIG_TFM_CONN_HANDLE_MAX_NUM\u0027",
+      "range": {
+        "startLine": 99,
+        "startChar": 33,
+        "endLine": 99,
+        "endChar": 56
+      },
+      "revId": "8cd06057340843a25762848a1fdab37b4380411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948ac0f3_c18d6d4a",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 18
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-29T07:41:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b607d8cd_5e040e2d",
+      "range": {
+        "startLine": 99,
+        "startChar": 59,
+        "endLine": 99,
+        "endChar": 93
+      },
+      "revId": "8cd06057340843a25762848a1fdab37b4380411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c31ab9_9a4cff3c",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 18
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-29T07:41:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c94c35a5_5d8018ec",
       "range": {
         "startLine": 99,
         "startChar": 33,
@@ -156,6 +252,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bae4fd8_b7ffdb2a",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-29T07:41:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d469fcf0_11545517",
+      "range": {
+        "startLine": 44,
+        "startChar": 43,
+        "endLine": 44,
+        "endChar": 67
+      },
+      "revId": "8cd06057340843a25762848a1fdab37b4380411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52aacf6_cdc608cb",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-29T07:41:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "66404ad9_9c5072a6",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "8cd06057340843a25762848a1fdab37b4380411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51c85f4a_d2325319",
@@ -179,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf45f344_49e5d450",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-29T07:41:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51c85f4a_d2325319",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "8cd06057340843a25762848a1fdab37b4380411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "987ad3e2_557d46fd",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-01-29T07:26:54Z",
       "side": 1,
       "message": "CONFIG_TFM_CONN_HANDLE_MAX_NUM",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "8cd06057340843a25762848a1fdab37b4380411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b99b927_872ba563",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-29T07:41:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "987ad3e2_557d46fd",
       "range": {
         "startLine": 54,
         "startChar": 17,
