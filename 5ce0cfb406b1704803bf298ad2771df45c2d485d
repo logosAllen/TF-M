@@ -46,6 +46,30 @@
       },
       "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ec5cc6_d48e2a3f",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T02:28:53Z",
+      "side": 0,
+      "message": "@David, this validation should be done by RoT service.\nFor example, the msg.type is not recognized/supported by the service or the in/out parameters are incorrect.\nJust FYI.",
+      "parentUuid": "a5ebd827_c5b4f448",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 40
+      },
+      "revId": "5ce0cfb406b1704803bf298ad2771df45c2d485d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
