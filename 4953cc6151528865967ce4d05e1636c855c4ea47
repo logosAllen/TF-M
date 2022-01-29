@@ -70,6 +70,30 @@
       },
       "revId": "4953cc6151528865967ce4d05e1636c855c4ea47",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72645ab_fe07f3aa",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T02:35:36Z",
+      "side": 1,
+      "message": "When the Secure regression is enabled, the max number of handle required is 3.\nSo flow of the secure regression is:\nNS -\u003e Secure Client Partition -\u003e PS -\u003e ITS\nThe longest \"chain\" is 3 - three Partitions are \"active\" at the same time.\nSo 3 handles are required.",
+      "parentUuid": "9445d36f_4b94b4d4",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "4953cc6151528865967ce4d05e1636c855c4ea47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
