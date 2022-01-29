@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaca45ac_30232b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T08:44:13Z",
+      "side": 1,
+      "message": "Wow, that\u0027s a headache.\nThat should be renamed as well indeed, but do you have any suggestions on the naming.\nOtherwise, that is a low priority to me. 😉\nSo this patch is particularly for changing Crypto to SFN Model later.",
+      "parentUuid": "0d1c0bb1_de4d0d39",
+      "revId": "44d9d2454526afbfcbf0b839e0c9d2e79acdf178",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f7efd35_24cfc80a",
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "sid may conflict with ff-m sid difinition. sfid?\nRoT Service ID (SID).",
       "parentUuid": "414a3ad5_f1e921da",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "44d9d2454526afbfcbf0b839e0c9d2e79acdf178",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb1acc7_00300cc3",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-29T08:44:13Z",
+      "side": 1,
+      "message": "Right, SID is not proper.",
+      "parentUuid": "2723ab31_c85faf6c",
       "range": {
         "startLine": 37,
         "startChar": 13,
