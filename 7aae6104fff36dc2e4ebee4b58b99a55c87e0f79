@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28739492_96e6eb2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-01-29T06:36:46Z",
+      "side": 1,
+      "message": "Please ignore me if I misunderstand anything.\n\nAccording to the comments, the TFM_CONN_HANDLE_MAX_NUM value seems to depend on the largest depth of service calling chain. The value, then, is application-specific.\nTherefore, it is more helpful for users to put a default TFM_CONN_HANDLE_MAX_NUM configuration in the config_default.cmake, for example for IPC model. The SFN model specific TFM_CONN_HANDLE_MAX_NUM value can be set later in spm/CMakeLists.txt.\n\nI totally agree to tweak the TFM_CONN_HANDLE_MAX_NUM value in SFN model to decrease memory footprint. I\u0027d suggest to make the value of SFN model more general. Other usage scenarios may require deeper calling routine while the current TFM_CONN_HANDLE_MAX_NUM implementation is not clear enough to users. Usually, the optimized value can be 1/2 or 1/4 of the default one (8 or 4 in current case). I\u0027d suggest to set TFM_CONN_HANDLE_MAX_NUM to 4 by default in SFN model, to leave some spaces for other scenarios. We can configure it to 3 to profiling the MIN size of SFN model.",
+      "revId": "7aae6104fff36dc2e4ebee4b58b99a55c87e0f79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
