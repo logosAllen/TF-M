@@ -16,6 +16,24 @@
       "message": "Plan to apply a quick fix if it is an issue.\n\nWe need to update the topics for library model patches.",
       "revId": "59f20d070929c7ee163f23bcd7ac2787ee641eb4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0f8506_a1169da6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-01-30T03:53:21Z",
+      "side": 1,
+      "message": "It is an issue only when Partitions are converted to SFN MOdel, which have different \"entry\" attributes.",
+      "parentUuid": "fef60d33_dea2466a",
+      "revId": "59f20d070929c7ee163f23bcd7ac2787ee641eb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
