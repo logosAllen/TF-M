@@ -2,51 +2,9 @@
 Design proposal guideline
 #########################
 
-**********
-Background
-**********
-
-The existing TF-M design proposal process [1]_ requires developers to upstream a
-formal design document in reStructuredText format to describe their design.
-That process further defines a 2-stage review process to review and approve the
-design document. That process ensures that critical designs are thoroughly
-reviewed by key reviewers, especially when TF-M was built up from scratch.
-
-Currently, since more and more developers are contributing to TF-M community
-with new requirements and features, the existing process sometimes becomes
-heavyweight for contributors and reviewers.
-
-  - It is an additional effort for contributors to get familiar with
-    reStructuredText syntax and complete the document with reStructuredText
-    coding.
-  - The whole review process may take a long time. It is required that design
-    document shall be approved before code review starts. However, reviews of
-    design document details and implementation details sometimes can be combined
-    from the point of view of reviewers.
-  - The approved design document might be frequently updated during later code
-    review. The changes to design documents require review and approval again.
-
-Furthermore, it also brings some maintenance difficulties.
-
-  - When implementation in code is changed, in theory, it is unnecessary to
-    update the corresponding design document since it is a pure design proposal
-    instead of a user guide.
-    However, it is confusing if design document doesn't align with the
-    implementation.
-  - If the implementation is deprecated or the design document is out of date,
-    there is no guideline yet to discuss whether or how the design document
-    shall be deprecated as well or archived.
-
-TF-M design proposal process shall be simplified to speed up contribution,
-review and maintenance stages.
-
-****************************
-New design proposal guidance
-****************************
-
-The steps in the new design proposal guidance are lightweight and flexible to
-make sure that contributors can focus more on actual code implementation and
-iteration.
+The design proposal guidance specifies the steps to propose and upload design
+proposals to TF-M. Those steps are lightweight and flexible to make sure that
+contributors can focus more on actual code implementation and iteration.
 
 The guidance encourages developers to share design proposal via
 TF-M mailing list [2]_ and TF-M technical forum (tech forum) [3]_.
@@ -126,7 +84,7 @@ requirements:
   - Contributors can send an email to TF-M mailing list to ask for review.
   - If it requires additional reviewers besides code owners and maintainers,
     contributors shall add the specific reviewers in the review list.
-  - Authors shall clearly specify the design purpose and generally describe the
+  - Authors shall clearly specify the design purpose and briefly describe the
     implementation in the commit message.
   - Authors shall put essential comments and notes in code for the code changes.
 
