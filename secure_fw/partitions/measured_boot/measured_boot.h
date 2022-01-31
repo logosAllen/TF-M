@@ -45,8 +45,12 @@ extern "C" {
  *
  * \retval #PSA_SUCCESS
  *         Success.
+ * \retval #PSA_ERROR_INVALID_ARGUMENT
+ *         The size of at least one of the output buffers is incorrect.
  * \retval #PSA_ERROR_NOT_PERMITTED
  *         When the requested slot is not accessible to the caller.
+ * \retval #PSA_ERROR_DOES_NOT_EXIST
+ *         The requested slot is empty, does not contain a measurement.
  */
 psa_status_t measured_boot_read_measurement(uint8_t index,
                                             uint8_t *signer_id,

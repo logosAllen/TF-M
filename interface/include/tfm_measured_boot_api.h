@@ -73,6 +73,8 @@ extern "C" {
  *         When Measurement is requested by unauthorised client.
  *         i.e. if client is not the owner of measurement OR
  *         measurement is not accessible to all.
+ * \retval #PSA_ERROR_DOES_NOT_EXIST
+ *         The requested slot is empty, does not contain a measurement.
  */
 psa_status_t tfm_measured_boot_read_measurement(
                                             uint8_t index,

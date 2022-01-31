@@ -168,24 +168,27 @@ psa_status_t measured_boot_read_measurement(uint8_t index,
             /* The size of one of the arguments is incorrect */
             return PSA_ERROR_INVALID_ARGUMENT;
         }
-    }
 
-    *signer_id_len = src_measurement->metadata.signer_id_size;
-    memcpy(signer_id, src_measurement->metadata.signer_id, *signer_id_len);
+        *signer_id_len = src_measurement->metadata.signer_id_size;
+        memcpy(signer_id, src_measurement->metadata.signer_id, *signer_id_len);
 
-    *version_len = src_measurement->metadata.version_size;
-    memcpy(version, src_measurement->metadata.version, *version_len);
+        *version_len = src_measurement->metadata.version_size;
+        memcpy(version, src_measurement->metadata.version, *version_len);
 
-    *sw_type_len = src_measurement->metadata.sw_type_size;
-    memcpy(sw_type, src_measurement->metadata.sw_type, *sw_type_len);
+        *sw_type_len = src_measurement->metadata.sw_type_size;
+        memcpy(sw_type, src_measurement->metadata.sw_type, *sw_type_len);
 
-    *measurement_algo = src_measurement->metadata.measurement_algo;
+        *measurement_algo = src_measurement->metadata.measurement_algo;
 
-    *measurement_value_len = src_measurement->value.hash_buf_size;
-    memcpy(measurement_value, src_measurement->value.hash_buf,
+        *measurement_value_len = src_measurement->value.hash_buf_size;
+        memcpy(measurement_value, src_measurement->value.hash_buf,
                *measurement_value_len);
 
-    *is_locked = measurement_slot[index].is_locked;
+        *is_locked = measurement_slot[index].is_locked;
+    } else {
+        /* Measurement slot is not populated. */
+        return PSA_ERROR_DOES_NOT_EXIST;
+    }
 
     return PSA_SUCCESS;
 }
@@ -231,8 +234,8 @@ static void store_measurement_value(const uint8_t index,
                                     const uint8_t *src_value,
                                     const size_t measurement_size)
 {
-    memcpy(&measurement_slot[index].measurement.value.hash_buf[0],
-               src_value, measurement_size);
+    memcpy(&measurement_slot[index].measurement.value.hash_buf[0], src_value,
+           measurement_size);
     measurement_slot[index].measurement.value.hash_buf_size = measurement_size;
 }
 
@@ -246,8 +249,8 @@ static inline void get_stored_measurement_value(const uint8_t index,
                                                 const size_t measurement_size)
 {
     memcpy(output_buffer,
-               &measurement_slot[index].measurement.value.hash_buf[0],
-               MEASUREMENT_VALUE_SIZE);
+           &measurement_slot[index].measurement.value.hash_buf[0],
+           MEASUREMENT_VALUE_SIZE);
 }
 
 static psa_status_t extend_measurement_value(const uint8_t index,
@@ -264,8 +267,7 @@ static psa_status_t extend_measurement_value(const uint8_t index,
     get_stored_measurement_value(index, temp_buffer, MEASUREMENT_VALUE_SIZE);
 
     /* concatenate new measurement */
-    memcpy(&temp_buffer[MEASUREMENT_VALUE_SIZE], measurement,
-               measurement_size);
+    memcpy(&temp_buffer[MEASUREMENT_VALUE_SIZE], measurement, measurement_size);
     total_size = measurement_size + MEASUREMENT_VALUE_SIZE;
 
     /* Perform hash calculation */
@@ -363,12 +365,11 @@ void initialise_all_measurements(void)
 
         /* Clear all metadata for corresponding measurement slot */
         (void)memset(&measurement_slot[i].measurement.metadata, 0,
-                         sizeof(struct measurement_metadata_t));
+                     sizeof(struct measurement_metadata_t));
         /* Initialise measurement values to default pattern */
-        (void)memset(
-            &measurement_slot[i].measurement.value.hash_buf[0],
-            MEASUREMENT_VALUE_INIT_PATTERN,
-            sizeof(measurement_slot[i].measurement.value.hash_buf));
+        (void)memset(&measurement_slot[i].measurement.value.hash_buf[0],
+                     MEASUREMENT_VALUE_INIT_PATTERN,
+                     sizeof(measurement_slot[i].measurement.value.hash_buf));
     }
 }
 
