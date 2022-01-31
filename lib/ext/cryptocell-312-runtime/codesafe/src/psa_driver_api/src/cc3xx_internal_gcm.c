@@ -188,14 +188,14 @@ static psa_status_t gcm_init(AesGcmContext_t *context,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    /* Check the Tag size validity */
-    if ((CC3XX_GCM_TAG_SIZE_4_BYTES != tagSize) &&
-        (CC3XX_GCM_TAG_SIZE_8_BYTES != tagSize) &&
-        (CC3XX_GCM_TAG_SIZE_12_BYTES != tagSize) &&
-        (CC3XX_GCM_TAG_SIZE_13_BYTES != tagSize) &&
-        (CC3XX_GCM_TAG_SIZE_14_BYTES != tagSize) &&
-        (CC3XX_GCM_TAG_SIZE_15_BYTES != tagSize) &&
-        (CC3XX_GCM_TAG_SIZE_16_BYTES != tagSize)) {
+    /* Check the tag size validity */
+    if ((tagSize != CC3XX_GCM_TAG_SIZE_4_BYTES) &&
+        (tagSize != CC3XX_GCM_TAG_SIZE_8_BYTES) &&
+        (tagSize != CC3XX_GCM_TAG_SIZE_12_BYTES) &&
+        (tagSize != CC3XX_GCM_TAG_SIZE_13_BYTES) &&
+        (tagSize != CC3XX_GCM_TAG_SIZE_14_BYTES) &&
+        (tagSize != CC3XX_GCM_TAG_SIZE_15_BYTES) &&
+        (tagSize != CC3XX_GCM_TAG_SIZE_16_BYTES)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -456,7 +456,6 @@ static psa_status_t gcm_crypt_and_tag(
     psa_status_t status = PSA_ERROR_NOT_SUPPORTED;
     keySizeId_t temp_keySizeId;
 
-    /* TODO: Do we want this on the stack? */
     AesGcmContext_t context;
     cc3xx_gcm_init(&context);
 
@@ -655,7 +654,8 @@ psa_status_t cc3xx_gcm_setkey_dec(
 psa_status_t cc3xx_gcm_set_nonce(
     AesGcmContext_t *ctx,
     const uint8_t *nonce,
-    size_t nonce_size)
+    size_t nonce_size,
+    size_t tag_size)
 {
 #ifndef CC3XX_CONFIG_SUPPORT_GCM
     return PSA_ERROR_NOT_SUPPORTED;
@@ -680,6 +680,18 @@ psa_status_t cc3xx_gcm_set_nonce(
         CC_PAL_LOG_ERR("gcm_process_j0 failed: %d", ret);
         return ret;
     }
+
+    /* Check the tag size validity */
+    if ((tag_size != CC3XX_GCM_TAG_SIZE_4_BYTES) &&
+        (tag_size != CC3XX_GCM_TAG_SIZE_8_BYTES) &&
+        (tag_size != CC3XX_GCM_TAG_SIZE_12_BYTES) &&
+        (tag_size != CC3XX_GCM_TAG_SIZE_13_BYTES) &&
+        (tag_size != CC3XX_GCM_TAG_SIZE_14_BYTES) &&
+        (tag_size != CC3XX_GCM_TAG_SIZE_15_BYTES) &&
+        (tag_size != CC3XX_GCM_TAG_SIZE_16_BYTES)) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+    ctx->tagSize = tag_size;
 
     return PSA_SUCCESS;
 #endif /* CC3XX_CONFIG_SUPPORT_GCM */
@@ -772,25 +784,28 @@ psa_status_t cc3xx_gcm_update(
 psa_status_t cc3xx_gcm_finish(
     AesGcmContext_t *ctx,
     uint8_t *tag,
-    size_t tag_size)
+    size_t tag_size,
+    size_t *tag_len)
 {
 #ifndef CC3XX_CONFIG_SUPPORT_GCM
     return PSA_ERROR_NOT_SUPPORTED;
 #else
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 
+    *tag_len = 0;
+
     if (NULL == ctx || NULL == tag) {
         CC_PAL_LOG_ERR("Null pointer exception\n");
         return PSA_ERROR_INVALID_ARGUMENT;
     }
-
-    ctx->tagSize = tag_size;
 
     ret = gcm_finish(ctx, tag);
     if (ret != PSA_SUCCESS) {
         CC_PAL_LOG_ERR("gcm_finish failed: %d", ret);
         return ret;
     }
+
+    *tag_len = ctx->tagSize;
 
     return PSA_SUCCESS;
 #endif /* CC3XX_CONFIG_SUPPORT_GCM */
