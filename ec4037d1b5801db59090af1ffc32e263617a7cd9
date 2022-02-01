@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69218017_ec48211b",
+        "filename": "platform/ext/target/arm/corstone1000/fw_update_agent/fwu_agent.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2022-02-01T14:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4643c58_2c3222b2",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 15
+      },
+      "revId": "ec4037d1b5801db59090af1ffc32e263617a7cd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06e70a11_7cb999b8",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-01T13:12:50Z",
       "side": 1,
       "message": "Should these ones be changed? Seems to me that function should be returning the same codes as before, since the flash read/write errors get mapped to a single value",
+      "range": {
+        "startLine": 578,
+        "startChar": 11,
+        "endLine": 578,
+        "endChar": 15
+      },
+      "revId": "ec4037d1b5801db59090af1ffc32e263617a7cd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241c5a88_15c04530",
+        "filename": "platform/ext/target/arm/corstone1000/fw_update_agent/fwu_agent.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2022-02-01T14:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06e70a11_7cb999b8",
       "range": {
         "startLine": 578,
         "startChar": 11,
