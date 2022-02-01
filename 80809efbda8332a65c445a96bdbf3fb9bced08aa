@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df159e6_f439f07f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T13:00:01Z",
+      "side": 1,
+      "message": "A common implementation. It requires specific platform features (such as a crypo accelerator), but there\u0027s a HAL to allow other ones than the CC312 used for the Corstone-1000",
+      "parentUuid": "711c76f4_c82ac606",
+      "revId": "80809efbda8332a65c445a96bdbf3fb9bced08aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2a9c93f_e4387ef9",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "769d8fcf_1298a046",
+        "filename": "bl1/bl1_1/boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T13:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2a9c93f_e4387ef9",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "80809efbda8332a65c445a96bdbf3fb9bced08aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b512618f_3884fe1b",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-12-21T06:13:06Z",
       "side": 1,
       "message": "I\u0027d suggest to put BL1 specific config under BL1 folder as we did to BL2.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "80809efbda8332a65c445a96bdbf3fb9bced08aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7ac0a6_36146ed4",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T13:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b512618f_3884fe1b",
       "range": {
         "startLine": 60,
         "startChar": 0,
