@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc91d4b_81751d10",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T13:06:50Z",
+      "side": 1,
+      "message": "Seems to be a debugging change that\u0027s been left in? Else not sure why this has been altered",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "05b14a7227a82bee61ec280e6a3c488a5dda83eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6ca47a_10569fb0",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T13:06:50Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "05b14a7227a82bee61ec280e6a3c488a5dda83eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b81ce0_ed241b75",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T13:06:50Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 30
+      },
+      "revId": "05b14a7227a82bee61ec280e6a3c488a5dda83eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617f856c_9ca8556e",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T13:06:50Z",
+      "side": 1,
+      "message": "Likewise, this doesn\u0027t seem to be the right patch for a change like this, at least without any explanation",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "05b14a7227a82bee61ec280e6a3c488a5dda83eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f0b460_11433053",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T13:06:50Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 7
+      },
+      "revId": "05b14a7227a82bee61ec280e6a3c488a5dda83eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
