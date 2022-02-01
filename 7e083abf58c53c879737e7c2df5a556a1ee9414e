@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4694bbe6_4bed596f",
+        "filename": "platform/ext/target/arm/corstone1000/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-02-01T15:37:27Z",
+      "side": 1,
+      "message": "Having capability check in STRATAFLASHJ3_Initialize() will be enough to ensure configuration but will avoid performance drop when checking it in every read/write. Being functionally ok the patch is conditionally acceptable for merge.",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "7e083abf58c53c879737e7c2df5a556a1ee9414e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
