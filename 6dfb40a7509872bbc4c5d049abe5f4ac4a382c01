@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2db6eb3_d7951f1b",
+        "filename": "platform/ext/common/boot_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T12:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54ddf4fe_393f97fb",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 54
+      },
+      "revId": "6dfb40a7509872bbc4c5d049abe5f4ac4a382c01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff6cb899_f2c4250e",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-01-14T10:20:37Z",
       "side": 1,
       "message": "This will cause an unused variable warning when building without CRYPTO_HW_ACCELERATOR. Should either be moved inside the ifdef or avoid using local var.",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "6dfb40a7509872bbc4c5d049abe5f4ac4a382c01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46e6183_2a76ea35",
+        "filename": "platform/ext/common/boot_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T12:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff6cb899_f2c4250e",
       "range": {
         "startLine": 111,
         "startChar": 4,
@@ -94,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e89dcd1_282222ad",
+        "filename": "platform/ext/common/boot_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T12:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b5fa197_24f7ff57",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 1
+      },
+      "revId": "6dfb40a7509872bbc4c5d049abe5f4ac4a382c01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdc97e23_dae01612",
@@ -107,6 +179,30 @@
       "writtenOn": "2022-01-14T10:20:37Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "6dfb40a7509872bbc4c5d049abe5f4ac4a382c01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4f0da5_549665bf",
+        "filename": "platform/ext/common/boot_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T12:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdc97e23_dae01612",
       "range": {
         "startLine": 125,
         "startChar": 4,
