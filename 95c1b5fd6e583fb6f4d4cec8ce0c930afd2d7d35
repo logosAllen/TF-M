@@ -16,6 +16,24 @@
       "message": "Can you please add below to fix minor build error when PLATFORM_PSA_ADAC_SECURE_DEBUG is enabled?\n#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG\n    enum tfm_plat_err_t plat_err;\n#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */",
       "revId": "95c1b5fd6e583fb6f4d4cec8ce0c930afd2d7d35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15daf588_c2a0701d",
+        "filename": "platform/ext/target/arm/corstone1000/bl2/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-01T12:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "444ed2ef_14b341db",
+      "revId": "95c1b5fd6e583fb6f4d4cec8ce0c930afd2d7d35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
