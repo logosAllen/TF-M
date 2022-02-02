@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8aa56bc_a0894d1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-02-02T11:45:11Z",
+      "side": 1,
+      "message": "\"as well as removing linking to TLS and X509 libraries that shouldn\u0027t be needed in TF-M.\"\nSomeone beat me to it.\nRebased to fix the merge-conflict.\n",
+      "revId": "36db122577fc051e46c4abf5b85e62e83f23d463",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
