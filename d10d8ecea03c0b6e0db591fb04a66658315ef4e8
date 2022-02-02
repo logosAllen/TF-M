@@ -52,6 +52,59 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3d57f2_af3dbcd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-02-02T11:15:28Z",
+      "side": 1,
+      "message": "The CI failures was because the platform_s and mbedcrypto libraries has a cyclic dependency. platform_s needs all of the crypto functions from mbedcrypto, but mbedcrypto needs the nv_seed functions from platform_s.\nThis could be solved through the LINK_INTERFACE_MULTIPLICITY property.\n\n\"\nThe root problem:\nFor example, libA needs to link to libB.\nNow, libB needs also to link to libA, easy enough.\nlibA libB libA\nNow, what happens if the function linked the last time in libA suddenly requires yet another function in libB, which wasn\u0027t needed in the first linking round.\nFor example: funcA1 --\u003e funcB1 --\u003e funcA2 --\u003e funcB2 --\u003e funcA3 --\u003e funcB3 --\u003e .... \n\nLinkers are stupid, they don\u0027t go backwards in history to look up symbols.\n\"",
+      "parentUuid": "729c7d22_7b236700",
+      "revId": "d10d8ecea03c0b6e0db591fb04a66658315ef4e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b9e133_a272bdc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-02-02T11:15:28Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand what you meant here. Is there a link to nv_seed that I should remove, from accelarators?\n\nI could only find mbedcrypto there, and I think that link has to remain because that is how you get the include headers and compile definitions.",
+      "parentUuid": "35529da6_ee664a3c",
+      "revId": "d10d8ecea03c0b6e0db591fb04a66658315ef4e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294f43d5_f3226a3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-02-02T11:15:28Z",
+      "side": 1,
+      "message": "Pushed a fix to the CI problem, as well as removing linking to TLS and X509 libraries that shouldn\u0027t be needed in TF-M.",
+      "revId": "d10d8ecea03c0b6e0db591fb04a66658315ef4e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aaae435_29b431f1",
@@ -83,6 +136,24 @@
       "side": 1,
       "message": "I think this should at very least be gated behind the `TFM_PARTITION_CRYPTO`, since we don\u0027t really have an instance of mbedcrypto otherwise",
       "parentUuid": "8aaae435_29b431f1",
+      "revId": "d10d8ecea03c0b6e0db591fb04a66658315ef4e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3904ea3_f37287f6",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-02-02T11:15:28Z",
+      "side": 1,
+      "message": "Yes, updated to have a gate on TFM_PLATFORM_CRYPTO.",
+      "parentUuid": "39052624_aaf9de7e",
       "revId": "d10d8ecea03c0b6e0db591fb04a66658315ef4e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
