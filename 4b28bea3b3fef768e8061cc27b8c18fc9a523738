@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f76019_e1b92541",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2022-02-03T16:47:33Z",
+      "side": 1,
+      "message": "So CC supports length !\u003d n*16 in CTR mode?",
+      "revId": "4b28bea3b3fef768e8061cc27b8c18fc9a523738",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b000cb_f7a0bcc5",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2022-02-03T16:47:33Z",
+      "side": 1,
+      "message": "Should we also remove `AES` from the comments?",
+      "revId": "4b28bea3b3fef768e8061cc27b8c18fc9a523738",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b3f6ee_cce052fa",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2022-02-03T16:47:33Z",
+      "side": 1,
+      "message": "Is it not checked in the internal calls?",
+      "revId": "4b28bea3b3fef768e8061cc27b8c18fc9a523738",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7200634d_da2c984f",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2022-02-03T16:47:33Z",
+      "side": 1,
+      "message": "Should it be a switch as now this can be run for non supported keys?",
+      "revId": "4b28bea3b3fef768e8061cc27b8c18fc9a523738",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
