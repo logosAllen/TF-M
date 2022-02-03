@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99a227b_7d6e6e20",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000654
+      },
+      "writtenOn": "2022-02-03T16:25:32Z",
+      "side": 1,
+      "message": "The return value for the equivalent AEAD check is `PSA_ERROR_BAD_STATE`, but `PSA_ERROR_INVALID_ARGUMENT` does make more sense. Could you update that too?",
+      "revId": "3c4ee24ebcb4a9c139c83b84ed5831b4dcb52c37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
