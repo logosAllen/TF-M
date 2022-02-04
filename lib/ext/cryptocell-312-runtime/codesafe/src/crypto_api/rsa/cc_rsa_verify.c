@@ -394,12 +394,14 @@ End:
    @param[in] Sig_ptr - A pointer to the signature to be verified.
                         The length of the signature is PubKey_ptr->N.len bytes
                         (that is, the size of the modulus, in bytes).
+   @param[in] SigSize - Size in bytes of the signature pointed by Sig_ptr. It's
+                        used to compare the expected size PubKey_ptr->N.len
 
    @return CCError_t - CC_OK, or error
 */
 
 CEXPORT_C CCError_t CC_RsaVerifyFinish(CCRsaPubUserContext_t *UserContext_ptr,
-                       uint8_t *Sig_ptr)
+                       uint8_t *Sig_ptr, size_t SigSize)
 {
     /* FUNCTION DECLERATIONS */
 
@@ -443,6 +445,11 @@ CEXPORT_C CCError_t CC_RsaVerifyFinish(CCRsaPubUserContext_t *UserContext_ptr,
 
     PubKey_ptr = (CCRsaPubKey_t *)ccmWorkingContext_ptr->PubUserKey.PublicKeyDbBuff;
     modSizeBytes = (uint16_t)(CALC_FULL_BYTES(PubKey_ptr->nSizeInBits));
+
+    if (SigSize != CC_RSA_INVALID_SIG_SIZE && modSizeBytes != SigSize) {
+        Error = CC_RSA_INVALID_SIGNATURE_BUFFER_POINTER;
+        goto End;
+    }
 
     /* execute the RSA encription of formatted sign block */
     Error = CC_RsaPrimEncrypt(&ccmWorkingContext_ptr->PubUserKey,
@@ -565,6 +572,8 @@ End:
    @param[in] Sig_ptr - A pointer to the signature to be verified.
                         The length of the signature is PubKey_ptr->N.len bytes
                         (that is, the size of the modulus, in bytes).
+   @param[in] SigSize - Size in bytes of the buffer pointed by Sig_ptr. Used to
+                        verify against PubKey_ptr->N.len bytes for consistency
    @param[in] PKCS1_ver - Ver 1.5 or 2.1, according to the functionality required
 
    @return CCError_t - CC_OK, or error
@@ -578,6 +587,7 @@ CEXPORT_C CCError_t CC_RsaVerify(CCRsaPubUserContext_t *UserContext_ptr,
                      uint8_t  *DataIn_ptr,
                      size_t    DataInSize,
                      uint8_t  *Sig_ptr,
+                     size_t    SigSize,
                      CCPkcs1Version_t PKCS1_ver)
 {
     /* FUNCTION DECLERATIONS */
@@ -614,7 +624,7 @@ CEXPORT_C CCError_t CC_RsaVerify(CCRsaPubUserContext_t *UserContext_ptr,
      *  RSA_VerifyFinish
      **********************************************************************/
     Error = CC_RsaVerifyFinish(UserContext_ptr,
-                     Sig_ptr);
+                     Sig_ptr, SigSize);
 
     return Error;
 

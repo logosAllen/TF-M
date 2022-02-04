@@ -117,6 +117,8 @@ psa_status_t cc3xx_rsa_psa_pub_to_cc_pub(const uint8_t *psa_pub_key_buffer,
     e_len = len;
     *pub_key_buffer_start += len;
 
+    printf("cc3xx_internal_rsa_util.c: n_len %d\r\n", n_len);
+
     cc_err = CC_RsaPubKeyBuild(UserPubKey_ptr, e_ptr, e_len, n_ptr, n_len);
 
 end:
@@ -184,6 +186,8 @@ psa_status_t cc3xx_rsa_psa_priv_to_cc_pub(const uint8_t *psa_priv_key_buffer,
     e_ptr = *priv_key_buffer_start;
     e_len = len;
     *priv_key_buffer_start += len;
+
+    printf("cc3xx_internal_rsa_util.c: n_len %d\r\n", n_len);
 
     cc_err = CC_RsaPubKeyBuild(UserPubKey_ptr, e_ptr, e_len, n_ptr, n_len);
 
