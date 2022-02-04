@@ -36,6 +36,10 @@ extern "C"
 
 /************************ Defines ******************************/
 
+/*! An invalid signature size used to mark the parameter as optional in the RSA signature verification functions
+*/
+#define CC_RSA_INVALID_SIG_SIZE ((size_t)0xFFFFFFFF)
+
 /*! Definition of HASH context size. */
 #define CC_PKA_RSA_HASH_CTX_SIZE_IN_WORDS CC_HASH_USER_CTX_SIZE_IN_WORDS
 

@@ -2574,7 +2574,7 @@ int mbedtls_rsa_rsassa_pss_verify_ext( mbedtls_rsa_context *ctx,
         GOTO_CLEANUP(Error);
     }
 
-    Error = CC_RsaPssVerify(UserContext_ptr,UserPubKey_ptr,hashOpMode,CC_PKCS1_MGF1,saltLen, (uint8_t *)hash, hashlen, (uint8_t *)sig);
+    Error = CC_RsaPssVerify(UserContext_ptr,UserPubKey_ptr,hashOpMode,CC_PKCS1_MGF1,saltLen, (uint8_t *)hash, hashlen, (uint8_t *)sig, CC_RSA_INVALID_SIG_SIZE);
 
 Cleanup:
         mbedtls_free(UserPubKey_ptr);
@@ -2671,7 +2671,8 @@ int mbedtls_rsa_rsassa_pkcs1_v15_verify( mbedtls_rsa_context *ctx,
                                     hashOpMode,
                                     (uint8_t *)hash,
                                     hashlen,
-                                    (uint8_t *)sig);
+                                    (uint8_t *)sig,
+                                    CC_RSA_INVALID_SIG_SIZE);
 Cleanup:
     mbedtls_free(UserPubKey_ptr);
     mbedtls_free(UserContext_ptr);

@@ -295,11 +295,12 @@ static psa_status_t cc3xx_internal_rsa_verify(
     if (PSA_ALG_IS_RSA_PKCS1V15_SIGN(alg)) {
         cc_err = CC_RsaPkcs1V15Verify(pPubUserContext, pUserPubKey, hash_mode,
                                       (uint8_t *)input, input_length,
-                                      (uint8_t *)signature);
+                                      (uint8_t *)signature, signature_length);
     } else if (PSA_ALG_IS_RSA_PSS(alg)) {
         cc_err = CC_RsaPssVerify(pPubUserContext, pUserPubKey, hash_mode,
-                                 CC_PKCS1_MGF1, hash_bytes, (uint8_t *)input,
-                                 input_length, (uint8_t *)signature);
+                                 CC_PKCS1_MGF1, hash_bytes,
+                                 (uint8_t *)input, input_length,
+                                 (uint8_t *)signature, signature_length);
     }
 
     err = cc3xx_rsa_cc_error_to_psa_error(cc_err);

@@ -383,8 +383,9 @@ CIMPORT_C CCError_t CC_RsaVerifyUpdate(
 
 CIMPORT_C CCError_t CC_RsaVerifyFinish(
                             CCRsaPubUserContext_t *UserContext_ptr,      /*!< [in]  A pointer to the public Context structure of the User. */
-                            uint8_t *Sig_ptr                                /*!< [in]  A pointer to the signature to be verified.
+                            uint8_t *Sig_ptr,                               /*!< [in]  A pointer to the signature to be verified.
                                                                                         The length of the signature is PubKey_ptr->N.len bytes (that is, the size of the modulus, in bytes). */
+                            size_t SigSize                               /*!< [in] Size in bytes of the buffer pointed by Sig_ptr. Used for consistency check against PubKey_ptr->N.len */
 );
 
 
