@@ -9,7 +9,7 @@ import argparse
 import logging
 
 from iatverifier.util import extract_iat_from_cose
-from iatverifier.verifiers import decode_and_validate_iat, seen_errors
+from iatverifier.verifiers import TFMTokenVerifier, seen_errors
 
 
 def main():
@@ -58,7 +58,12 @@ def main():
         sys.exit(1)
 
     try:
-        token = decode_and_validate_iat(raw_iat, args.keep_going, args.strict)
+        class Configuration:
+            pass
+        config = Configuration()
+        config.keep_going = args.keep_going
+        config.strict = args.strict
+        token = TFMTokenVerifier(config).decode_and_validate_iat(raw_iat)
         if not seen_errors:
             print('Token format OK')
     except ValueError as e:
