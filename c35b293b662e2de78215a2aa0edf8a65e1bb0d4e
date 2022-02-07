@@ -16,6 +16,24 @@
       "message": "Could we think of alternatives for the sake of footprint reduction?",
       "revId": "c35b293b662e2de78215a2aa0edf8a65e1bb0d4e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618321ca_6a6e6fb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-07T05:34:51Z",
+      "side": 1,
+      "message": "Another option is to make the psa_set_rhandle API use config, rather than decided by whether there is connection-based service or not.",
+      "parentUuid": "313a4d43_dcac3bd7",
+      "revId": "c35b293b662e2de78215a2aa0edf8a65e1bb0d4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
