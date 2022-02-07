@@ -63,6 +63,7 @@ target_sources(platform_s
         $<$<OR:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>,$<BOOL:${PLATFORM_DEFAULT_OTP}>>:ext/common/template/flash_otp_nv_counters_backend.c>
         $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:ext/common/template/otp_flash.c>
         $<$<BOOL:${PLATFORM_DEFAULT_PROVISIONING}>:ext/common/provisioning.c>
+        $<$<BOOL:${PLATFORM_DEFAULT_GPLED}>:ext/common/tfm_plat_gpled.c>
 )
 
 target_link_libraries(platform_s
