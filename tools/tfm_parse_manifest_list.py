@@ -24,6 +24,7 @@ donotedit_warning = \
 
 TFM_ROOT_DIR = os.path.join(sys.path[0], '..')
 OUT_DIR = None # The root directory that files are generated to
+TFM_ISOLATION_LEVEL = 1
 
 # PID[0, TFM_PID_BASE - 1] are reserved for TF-M SPM and test usages
 TFM_PID_BASE = 256
@@ -146,6 +147,14 @@ def process_partition_manifests(manifest_lists):
         'ipc_partition_num': 0,
         'sfn_partition_num': 0
     }
+    config_impl = {
+        'CONFIG_TFM_SPM_BACKEND_SFN'              : '0',
+        'CONFIG_TFM_SPM_BACKEND_IPC'              : '0',
+        'CONFIG_TFM_PSA_API_SFN_CALL'             : '0',
+        'CONFIG_TFM_PSA_API_CROSS_CALL'           : '0',
+        'CONFIG_TFM_PSA_API_SUPERVISOR_CALL'      : '0',
+        'CONFIG_TFM_CONNECTION_BASED_SERVICE_API' : '0'
+    }
 
     # Get all the manifests information as a dictionary
     for i, item in enumerate(manifest_lists):
@@ -255,8 +264,34 @@ def process_partition_manifests(manifest_lists):
         all_manifests[idx]['pid'] = pid
         pid_list.append(pid)
 
+    # Set up configurations
+    if partition_statistics['ipc_partition_num'] > 0 and \
+        partition_statistics['sfn_partition_num'] == 0:
+        config_impl['CONFIG_TFM_SPM_BACKEND_IPC'] = '1'
+        if TFM_ISOLATION_LEVEL > 1:
+            config_impl['CONFIG_TFM_PSA_API_SUPERVISOR_CALL'] = '1'
+        else:
+            config_impl['CONFIG_TFM_PSA_API_CROSS_CALL'] = '1'
+    elif partition_statistics['ipc_partition_num'] == 0 and \
+        partition_statistics['sfn_partition_num'] > 0:
+        if TFM_ISOLATION_LEVEL > 1:
+            print('High isolation level SFN model is not supported.')
+            exit(1)
+        config_impl['CONFIG_TFM_SPM_BACKEND_SFN'] = '1'
+        config_impl['CONFIG_TFM_PSA_API_SFN_CALL'] = '1'
+    elif partition_statistics['ipc_partition_num'] > 0 and \
+        partition_statistics['sfn_partition_num'] > 0:
+        print('IPC and SFN co-work not supported yet.')
+        exit(1)
+    else:
+        print('Invalid partition number input, check configurations.')
+        exit(1)
+
+    if partition_statistics['connection_based_srv_num'] > 0:
+        config_impl['CONFIG_TFM_CONNECTION_BASED_SERVICE_API'] = 1
+
     context['partitions'] = partition_list
-    context['partition_statistics'] = partition_statistics
+    context['config_impl'] = config_impl
     context['stateless_services'] = process_stateless_services(partition_list)
 
     return context
@@ -484,11 +519,21 @@ def parse_args():
                         , metavar='file-list'
                         , help='These files descripe the file list to generate')
 
+    parser.add_argument('-l', '--isolation-level'
+                        , dest='isolation_level'
+                        , required=True
+                        , metavar='isolation-level'
+                        , help='The isolation level')
+
     args = parser.parse_args()
 
     if len(args.manifest_lists) % 2 != 0:
         print('Invalid structure in manifest lists.\n'
               'Each element shall consist of a manifest list and its original path')
+        exit(1)
+
+    if int(args.isolation_level) not in [1, 2, 3]:
+        print("Isolation level argument must 1, 2 or 3!")
         exit(1)
 
     return args
@@ -509,10 +554,12 @@ def main():
     """
 
     global OUT_DIR
+    global TFM_ISOLATION_LEVEL
 
     args = parse_args()
 
     OUT_DIR = os.path.abspath(args.outdir)
+    TFM_ISOLATION_LEVEL = int(args.isolation_level)
 
     manifest_lists = [os.path.abspath(x) for x in args.manifest_lists]
     gen_file_lists = [os.path.abspath(x) for x in args.gen_file_args]
