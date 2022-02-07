@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e99a295_68c0ef31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "Generic partition runtime entry point",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed82bef3_8fe88039",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "Involve the generic partition runtime entry point to perform generic runtime initialization jobs such as heap initialization before the practical partition entry point get called. This entry point is part of SPRTL which is shared for all partitions.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7b3bf6_188faf4e",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "Let\u0027s change the name this time:\n\nCONFIG_TFM_PARTITTION_META",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d11db66_bb0341f7",
+        "filename": "secure_fw/partitions/lib/sprt/include/tfm_libsprt.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "Leave one paramter here:\n\ntypedef void(*sp_entry_point)(void *p);\n\nMaybe it can be removed, check below comments.",
+      "range": {
+        "startLine": 11,
+        "startChar": 30,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76545c8c_e44081d9",
+        "filename": "secure_fw/partitions/lib/sprt/include/tfm_libsprt.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "Check if you can reference from \"struct backend_ops_t {\", to define the function type in the structure to avoid typedef. And the name can be changed:\n\nstruct sprt_metadata_t {\n    void *(*fn_entry)(void *p);\n};",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631223ff_1c8b1474",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "This one is too long for referencing, and makes the code out of 80 cols easily, lets re-name it as:\n\n  #define THIS_METADATA_PTR() \\\n      ((struct sprt_metadata_t *)p_partition_metadata)",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943b333e_64382d55",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "Let\u0027s just name this file:\n\nsprt_main.c",
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ca8c28_a3c47b1f",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "Put a comment here: // add parameter when involving heap.",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8064a4ea_704c8dc8",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "static?\n\nAnd ICCARM fixup (programa required) for involving static functions?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157969ae_bcceb054",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "return THIS_METADATA_PTR()-\u003efn_entry;",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b022a004_813050ba",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "\"compiler_ext_defs.h\" is put under secure_fw/include, this folder can be included by both spm and partitions, so you can just include that file and use \"__naked\".",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499caa8f_9d328b6c",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "void *p",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fccb4e6_b8c7e353",
+        "filename": "secure_fw/partitions/ns_agent_tz/load_info_ns_agent_tz.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "You don\u0027t need to create a dedicated section for this. Add a new member in \u0027struct partition_load_info_t\u0027, after entry:\n\n    uintptr_t     param_refs;\n\nFor partition does not use sprt_main, it is NULL; otherwise it holds the practical entry point of param_refs.",
+      "range": {
+        "startLine": 38,
+        "startChar": 35,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabbe31d_d2d1cc20",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "Include this define with #if defined:\n\n#ifdef xxx\n#define xxxx   yyyyy\n#else\n#define xxxxx\n#endif\n\nThen in the following code you just need to:\n\nSPM_UPDATE_INDICATOR(xxx);",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35822cdc_fc5c63fd",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "LIST is misleading.\n\nSay...   TFM_SP_METADATA_INDICATOR",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f304966_f2802e62",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T08:33:08Z",
+      "side": 1,
+      "message": "rename this header to : sprt.h is fine.",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "545e8ce0b6a1db5d5184f68230dc313adf4dfa28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
