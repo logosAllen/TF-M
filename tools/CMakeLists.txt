@@ -134,6 +134,7 @@ add_custom_command(OUTPUT ${OUTPUT_FILES}
                                   -m ${COMBINED_LIST}
                                   -f ${GENERATED_FILE_LISTS}
                                   -o ${CMAKE_BINARY_DIR}/generated
+                                  -l ${TFM_ISOLATION_LEVEL}
                                   ${PARSE_MANIFEST_QUIET_FLAG}
     DEPENDS ${TEMPLATE_FILES} ${MANIFEST_FILES}
     DEPENDS ${TEMP_MANIFEST_LISTS} ${CONFIGURED_MANIFEST_LISTS} ${GENERATED_FILE_LISTS}
@@ -147,6 +148,7 @@ execute_process(
                                   -m ${COMBINED_LIST}
                                   -f ${GENERATED_FILE_LISTS}
                                   -o ${CMAKE_BINARY_DIR}/generated
+                                  -l ${TFM_ISOLATION_LEVEL}
                                   ${PARSE_MANIFEST_QUIET_FLAG}
     RESULT_VARIABLE RET
 )
