@@ -179,6 +179,16 @@ target_include_directories(platform_ns
         ${CMAKE_MUSCA_B1_COMMON_DIR}/Libraries
 )
 
+# Adding new defined handler function to the library where the weak handler
+# funtion symbol are, to override weak handler funtion.
+# Otherwise the weak handler funtion cannot be replaced by the new defined
+# hanlder function which symbol is in another library.
+target_sources(tfm_ns
+    PRIVATE
+        $<$<BOOL:${PLATFORM_GPLED_ENABLED}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_ioctl_ns_api.c>
+        $<$<BOOL:${PLATFORM_GPLED_ENABLED}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_gpled_api.c>
+)
+
 #========================= Platform BL2 =======================================#
 
 if(BL2)
