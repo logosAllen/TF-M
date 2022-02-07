@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c0602b_40e8e496",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T09:41:43Z",
+      "side": 1,
+      "message": "As discussed, please also:\n\n- Check if backend.c can be removed.\n- Check if those in-source feature checking can be removed, example:\n\n  #ifdef CONFIG_TFM_xxxxxxxxxxxxxx\n  // the whole implmentation in C\n  #endif // here is tail of the source.",
+      "revId": "c94751b90f66efaeee21e8a92543553c34389c4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
