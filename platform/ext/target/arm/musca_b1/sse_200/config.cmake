@@ -47,3 +47,11 @@ else()
     #No header if no bootloader, but keep IMAGE_CODE_SIZE the same
     set(BL2_TRAILER_SIZE 0xC00 CACHE STRING "Trailer size")
 endif()
+
+if(PLATFORM_GPLED_ENABLED)
+    #If required, Musca_b1_sse_200 platform supports GPLED services
+    set(PLATFORM_GPLED_SUPPORTED        ON          CACHE BOOL      "Whether to enable the gpled functionality on supported platforms")
+else()
+    #By default, GPLED support is disabled
+    set(PLATFORM_GPLED_SUPPORTED        OFF         CACHE BOOL      "Whether to enable the gpled functionality on supported platforms")
+endif()
