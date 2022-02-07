@@ -176,7 +176,14 @@ target_include_directories(platform_ns
 target_sources(tfm_ns
     PRIVATE
         $<$<BOOL:${TEST_NS_FPU}>:${CMAKE_CURRENT_SOURCE_DIR}/ns_fp_test_interrupt.c>
+        $<$<BOOL:${PLATFORM_GPLED_ENABLED}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_ioctl_ns_api.c>
+        $<$<BOOL:${PLATFORM_GPLED_ENABLED}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_gpled_api.c>
 )
+
+# Musca_s1 platform supports GPLED service
+if(PLATFORM_GPLED_ENABLED)
+    set(PLATFORM_GPLED_SUPPORTED ON CACHE BOOL "")
+endif()
 
 #========================= Platform BL2 =======================================#
 
