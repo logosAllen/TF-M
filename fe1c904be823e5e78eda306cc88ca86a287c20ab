@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "359103ad_775d9b9b",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-07T06:45:29Z",
+      "side": 1,
+      "message": "This parameter will be used when the sprt_main take place -- we need to pass partition meta into sprt_main.",
+      "parentUuid": "0a84ccef_bc4911d3",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "fe1c904be823e5e78eda306cc88ca86a287c20ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac552394_a7dd543c",
         "filename": "secure_fw/spm/include/tfm_nspm.h",
         "patchSetId": 3
