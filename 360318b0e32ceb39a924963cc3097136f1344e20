@@ -22,6 +22,30 @@
       },
       "revId": "360318b0e32ceb39a924963cc3097136f1344e20",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b32481e_9f36157e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_gcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-02-08T11:32:24Z",
+      "side": 1,
+      "message": "This is a good catch. Indeed the tag_size parameter needs to be checked in the call to gcm_finish() later in this function. I am modifying that function to check for that parameter as well.",
+      "parentUuid": "41760fa0_0eab8458",
+      "range": {
+        "startLine": 787,
+        "startChar": 11,
+        "endLine": 787,
+        "endChar": 19
+      },
+      "revId": "360318b0e32ceb39a924963cc3097136f1344e20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
