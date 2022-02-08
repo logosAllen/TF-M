@@ -9,8 +9,8 @@ import argparse
 import logging
 
 from iatverifier.util import extract_iat_from_cose
-from iatverifier.verifiers import TFMTokenVerifier, seen_errors
-
+from iatverifier.verifiers import seen_errors
+from iatverifier.tfm_token_verifier import TFMTokenVerifier
 
 def main():
     parser = argparse.ArgumentParser(
