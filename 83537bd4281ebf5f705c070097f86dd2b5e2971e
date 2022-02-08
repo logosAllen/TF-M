@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfaafb9f_9b357ab4",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-08T02:20:24Z",
+      "side": 1,
+      "message": "I believe this can be removed?\nIf it\u0027s not defined, then it should equal to \"\".\nAnd what do the other values mean?",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "83537bd4281ebf5f705c070097f86dd2b5e2971e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
