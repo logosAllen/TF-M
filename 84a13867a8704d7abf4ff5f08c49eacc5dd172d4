@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b002cb_e429826e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-08T09:47:30Z",
+      "side": 1,
+      "message": "Discussion:\nWhat about moving the exectpion function into HAL? Even though the SPM has generic architecture capability, but they are very common M parts (context management, e.g.), hence if some platform has their specific settings for exectpion info parting, it is rational to move the exectiopn dump function into platform scope?\n\nFor this patch we can apply a merge; I will try to create a patch to move the exectipn info into platfom common folder.",
+      "revId": "84a13867a8704d7abf4ff5f08c49eacc5dd172d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
