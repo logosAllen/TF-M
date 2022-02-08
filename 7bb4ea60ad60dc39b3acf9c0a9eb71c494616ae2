@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3437db7b_06a6a993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-08T08:58:07Z",
+      "side": 1,
+      "message": "The footprint estimation focuses on the 5 built-in partitions, this partition is not affecting footprint much at the current stage.\n\nThis workaround sovles unnecessary change in the code hence it is light. The proxy needs to be enhanced anyway so leave it later.",
+      "revId": "7bb4ea60ad60dc39b3acf9c0a9eb71c494616ae2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
