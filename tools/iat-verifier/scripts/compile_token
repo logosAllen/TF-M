@@ -51,15 +51,12 @@ if __name__ == '__main__':
             with open(args.keyfile) as fh:
                 signing_key = SigningKey.from_pem(fh.read())
 
-    # TODO: Create a token verifier so that the verifiers in the
-    # AttestationTokenVerifier class are populated. This is not very nice,
-    # find a better way to solve this
-    TFMTokenVerifier.get_verifier(None)
+    verifier = TFMTokenVerifier.get_verifier()
     token_map = read_token_map(args.source)
 
     if args.outfile:
         with open(args.outfile, 'wb') as wfh:
-            convert_map_to_token(token_map, signing_key, wfh, method)
+            convert_map_to_token(token_map, signing_key, verifier, wfh)
     else:
         with os.fdopen(sys.stdout.fileno(), 'wb') as wfh:
-            convert_map_to_token(token_map, signing_key, wfh, method)
+            convert_map_to_token(token_map, signing_key, verifier, wfh)
