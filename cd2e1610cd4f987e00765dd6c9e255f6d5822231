@@ -39,6 +39,30 @@
       },
       "revId": "cd2e1610cd4f987e00765dd6c9e255f6d5822231",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3bce13_c08b9235",
+        "filename": "docs/technical_references/design_docs/dual-cpu/booting_a_dual_core_system.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-02-08T17:21:45Z",
+      "side": 1,
+      "message": "Yes, that function is now only called by ns_mailbox_agent.\nIt\u0027s a little unclear that that\u0027s the right place for it, though. Logically, booting the NS core is not directly related to the mailbox. The functionality fits nicely there, though, because the mailbox agent does need to synchronise with the NS core and establish communications with it, and so it does need the NS core to have booted.\n\nNote that we have functions prefixed tfm_spm_hal_, so this one is separated from those. but it also doesn\u0027t look like all SPM HAL functions have that prefix.\n\nOverall, I\u0027d say that the TFM HAL naming is a little unclear in places, but I\u0027m not convinced that the naming here stands out as particularly bad. Maybe it is \"low-hanging fruit\", though, and therefore worth changing.",
+      "parentUuid": "bbc7cdbe_76792b78",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 28
+      },
+      "revId": "cd2e1610cd4f987e00765dd6c9e255f6d5822231",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
