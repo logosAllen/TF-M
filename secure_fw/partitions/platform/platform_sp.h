@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,6 +8,7 @@
 #ifndef __PLATFORM_SP_H__
 #define __PLATFORM_SP_H__
 
+#include "psa/error.h"
 #include "tfm_platform_api.h"
 
 #ifdef __cplusplus
@@ -19,7 +20,7 @@ extern "C" {
  *
  * \return Returns values as specified by the \ref tfm_platform_err_t
  */
-enum tfm_platform_err_t platform_sp_init(void);
+psa_status_t platform_sp_init(void);
 
 /*!
  * \brief Resets the system.

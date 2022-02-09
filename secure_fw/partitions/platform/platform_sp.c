@@ -178,16 +178,14 @@ platform_sp_nv_counter_increment(psa_invec  *in_vec,  uint32_t num_invec,
 
 #else /* TFM_PSA_API */
 
-static enum tfm_platform_err_t
-platform_sp_system_reset_ipc(const psa_msg_t *msg)
+static psa_status_t platform_sp_system_reset_srv(const psa_msg_t *msg)
 {
     (void)msg; /* unused parameter */
 
     return platform_sp_system_reset();
 }
 
-static enum tfm_platform_err_t
-platform_sp_nv_counter_ipc(const psa_msg_t *msg)
+static psa_status_t platform_sp_nv_counter_srv(const psa_msg_t *msg)
 {
     enum tfm_plat_err_t err = TFM_PLAT_ERR_SYSTEM_ERR;
     size_t in_len = PSA_MAX_IOVEC, out_len = PSA_MAX_IOVEC, num = 0;
@@ -218,7 +216,7 @@ platform_sp_nv_counter_ipc(const psa_msg_t *msg)
 
         num = psa_read(msg->handle, 0, &counter_id, msg->in_size[0]);
 
-        if (num != msg->in_size[0]) {
+        if (num != NV_COUNTER_ID_SIZE) {
             return TFM_PLATFORM_ERR_SYSTEM_ERROR;
         }
 
@@ -235,7 +233,7 @@ platform_sp_nv_counter_ipc(const psa_msg_t *msg)
         }
 
         num = psa_read(msg->handle, 0, &counter_id, msg->in_size[0]);
-        if (num != msg->in_size[0]) {
+        if (num != NV_COUNTER_ID_SIZE) {
             return TFM_PLATFORM_ERR_SYSTEM_ERROR;
         }
 
@@ -259,11 +257,11 @@ platform_sp_nv_counter_ipc(const psa_msg_t *msg)
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return TFM_PLATFORM_ERR_SYSTEM_ERROR;
     }
+
     return TFM_PLATFORM_ERR_SUCCESS;
 }
 
-static enum tfm_platform_err_t
-platform_sp_ioctl_ipc(const psa_msg_t *msg)
+static psa_status_t platform_sp_ioctl_srv(const psa_msg_t *msg)
 {
     void *input = NULL;
     void *output = NULL;
@@ -300,7 +298,7 @@ platform_sp_ioctl_ipc(const psa_msg_t *msg)
             return (enum tfm_platform_err_t) PSA_ERROR_PROGRAMMER_ERROR;
         }
         num = psa_read(msg->handle, 1, &input_buffer, msg->in_size[1]);
-        if (num != msg->in_size[1]) {
+        if (num != INPUT_BUFFER_SIZE) {
             return (enum tfm_platform_err_t) PSA_ERROR_PROGRAMMER_ERROR;
         }
         invec.base = input_buffer;
@@ -326,56 +324,45 @@ platform_sp_ioctl_ipc(const psa_msg_t *msg)
     return ret;
 }
 
-static void platform_signal_handle(psa_signal_t signal)
+psa_status_t tfm_sp_platform_service_sfn(const psa_msg_t *msg)
 {
-    psa_msg_t msg;
     psa_status_t status;
 
-    status = psa_get(signal, &msg);
-    switch (msg.type) {
+    switch (msg->type) {
     case TFM_PLATFORM_API_SYSTEM_RESET:
-        status = (psa_status_t)platform_sp_system_reset_ipc(&msg);
+        status = platform_sp_system_reset_srv(msg);
         break;
     case TFM_PLATFORM_API_IOCTL:
-        status = (psa_status_t)platform_sp_ioctl_ipc(&msg);
+        status = platform_sp_ioctl_srv(msg);
         break;
     case TFM_PLATFORM_API_ID_NV_READ:
     case TFM_PLATFORM_API_ID_NV_INCREMENT:
-        status = (psa_status_t)platform_sp_nv_counter_ipc(&msg);
+        status = platform_sp_nv_counter_srv(msg);
         break;
     default:
         status = PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    psa_reply(msg.handle, status);
+    return status;
 }
 
 #endif /* TFM_PSA_API */
 
-enum tfm_platform_err_t platform_sp_init(void)
+psa_status_t platform_sp_init(void)
 {
     /* Initialise the non-volatile counters */
     enum tfm_plat_err_t err;
     err = tfm_plat_init_nv_counter();
     if (err != TFM_PLAT_ERR_SUCCESS) {
 #ifdef TFM_PSA_API
-        psa_panic();
+        return PSA_ERROR_GENERIC_ERROR;
 #else
         return TFM_PLATFORM_ERR_SYSTEM_ERROR;
 #endif
     }
+
 #ifdef TFM_PSA_API
-    psa_signal_t signals;
-
-    while (1) {
-        signals = psa_wait(PSA_WAIT_ANY, PSA_BLOCK);
-        if (signals & TFM_SP_PLATFORM_SERVICE_SIGNAL) {
-            platform_signal_handle(TFM_SP_PLATFORM_SERVICE_SIGNAL);
-        } else {
-            psa_panic();
-        }
-    }
-
+    return PSA_SUCCESS;
 #else
     return TFM_PLATFORM_ERR_SUCCESS;
 #endif /* TFM_PSA_API */

@@ -11,7 +11,8 @@
   "type": "PSA-ROT",
   "model": "IPC",
   "priority": "NORMAL",
-  "entry_point": "platform_sp_init",
+  "model": "SFN",
+  "entry_init": "platform_sp_init",
   "stack_size": "0x0500",
   "services": [
     {
@@ -20,6 +21,7 @@
       "connection_based": false,
       "stateless_handle": 5,
       "non_secure_clients": true,
+      "connection_based": false,
       "minor_version": 1,
       "minor_policy": "STRICT"
     }
