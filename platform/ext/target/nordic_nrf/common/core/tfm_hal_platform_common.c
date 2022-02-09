@@ -12,7 +12,7 @@
 #include "uart_stdout.h"
 
 extern const struct memory_region_limits memory_regions;
-enum tfm_hal_status_t tfm_hal_platform_common_init(void)
+enum tfm_hal_status_t tfm_hal_platform_init(void)
 {
     enum tfm_plat_err_t plat_err = TFM_PLAT_ERR_SYSTEM_ERR;
 
