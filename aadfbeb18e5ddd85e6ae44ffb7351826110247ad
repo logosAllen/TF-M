@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "131dbd3a_50450b7e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-09T04:15:47Z",
+      "side": 1,
+      "message": "In general the message is in tens hence it is fine. I just want to make the checking simple, otherwise it needs extra checking every time:\n\n\nif (MATCH \u0026\u0026 nr_found_msg !\u003d 2) ....",
+      "parentUuid": "696baa24_86fdf5ce",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 31
+      },
+      "revId": "aadfbeb18e5ddd85e6ae44ffb7351826110247ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d08c86e2_52c78530",
         "filename": "secure_fw/spm/include/lists.h",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-09T02:42:53Z",
       "side": 1,
       "message": "\"link\"?",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "aadfbeb18e5ddd85e6ae44ffb7351826110247ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a37db9_b3a8c648",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-09T04:15:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d08c86e2_52c78530",
       "range": {
         "startLine": 58,
         "startChar": 29,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-09T02:42:53Z",
       "side": 1,
       "message": "Can this be replaced by UNI_LIST_REMOVE_NODE_BY_PNODE?",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "aadfbeb18e5ddd85e6ae44ffb7351826110247ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bca848_5be12de5",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-09T04:15:47Z",
+      "side": 1,
+      "message": "Well, this MACRO works for the easier case (Not involving a foreach and it has a fixed header). Every time we just insert a new node after header, and remove the node when spotted.",
+      "parentUuid": "d386ab67_386c1322",
       "range": {
         "startLine": 86,
         "startChar": 8,
