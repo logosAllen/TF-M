@@ -54,6 +54,8 @@ endif()
 # Load TF-M model specific default config
 if (TFM_LIB_MODEL)
     include(config/tfm_library_config_default.cmake)
+elseif (CONFIG_TFM_SPM_BACKEND_SFN)
+    include(config/tfm_sfn_config_default.cmake)
 else()
     include(config/tfm_ipc_config_default.cmake)
 endif()
