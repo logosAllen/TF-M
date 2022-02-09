@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb710e11_ed5880a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-09T06:17:18Z",
+      "side": 1,
+      "message": "Since now there is the \"-q\" option to depress all the logs from manifest tool - enable by -DPARSE_MANIFEST_QUIET\u003dON, I\u0027m not sure if this changes is necessary?",
+      "revId": "15089e8e9c72ddb288de80baf9dba57ca393e0fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
