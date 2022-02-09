@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2001-2019, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2001-2022, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -37,6 +37,9 @@
         uint32_t algIdSizeBytes;
         CCHashOperationMode_t hashMode;
         uint8_t algId[HASH_DER_CODE_MAX_SIZE_BYTES];
+
+        algId is the DER encoding of the T value corresponding to the
+        ASN.1 structure DigestInfo as specified in RFC8017 sect 9.2
 }*/
 /*   Note: order of algorithms in array must be according to HASH mode ID */
 static const HashDerCode_t gHashDerCodes[] = {
@@ -72,6 +75,38 @@ static CCError_t GetHashAlgDerCode(
         *pAlgId = gHashDerCodes[hashMode].algId;
         *pAlgIdSize = (gHashDerCodes[hashMode]).algIdSizeBytes;
         return CC_OK;
+}
+
+/**
+ * The function gets DER code of choosen Hash algoritm.
+ *
+ * @author antdea01
+ *
+ * @param DataIn_ptr - buffer containing a DigestInfo structure to be verified,
+ *                     in ASN.1 encoded in DER format.
+ * @param hashMode -   Hash mode enumeration verified on the input.
+ *
+ * @return CCError_t
+ */
+static CCError_t VerifyHashAlgDerCode(const uint8_t *DataIn_ptr,
+                                      CCHashOperationMode_t *hashMode)
+{
+        for (int i=0, j=0; i<sizeof(gHashDerCodes)/sizeof(HashDerCode_t); i++) {
+                uint32_t algIdSizeBytes = gHashDerCodes[i].algIdSizeBytes;
+                const uint8_t *pAlgId = gHashDerCodes[i].algId;
+                for (j=0; j<algIdSizeBytes; j++) {
+                        if (DataIn_ptr[j] != pAlgId[j]) {
+                                break;
+                        }
+                }
+                if (j == algIdSizeBytes) {
+                        *hashMode = gHashDerCodes[i].hashMode;
+                        return CC_OK;
+                }
+        }
+
+        *hashMode = CC_HASH_NumOfModes;
+        return CC_RSA_GET_DER_HASH_MODE_ILLEGAL;
 }
 
 /*****************************************************************************/
@@ -165,15 +200,25 @@ CCError_t  RsaGenRndNonZeroVect(CCRndContext_t *rndContext_ptr, uint8_t *pVect, 
  * @param MSize - Denotes the Message size: for Sig/Ver = hashSize,
  *                for Enc/Dec <= K-hashAlgIdSize-PSS_MIN_LEN-3.
  * @param pOut - The pointer to a buffer which is at least K octets long.
+ * @param bIsRawMode - boolean to indicate if the function is used in Raw mode,
+ *                     which means that encoded DigestInfo structure is already
+ *                     provided as an input (no need to perform hashing)
+ * @param DataIn_ptr - Buffer containing the DER encoding of ASN.1 DigestInfo
+ *                     structure as specified in RFC8017 sect. 9.2 notes
+ * @param DataInSize - Size in bytes of the DER encoded DigestInfo structure
+ *                     which is passed as input for raw signing mode
  *
  * @return CCError_t
  */
 CCError_t RsaEmsaPkcs1v15Encode(
-                                        uint32_t K,
-                                        CCHashOperationMode_t hashMode,
-                                        uint8_t     *pM, /*mess.digest*/
-                                        uint32_t     MSize,
-                                        uint8_t     *pOut)
+        uint32_t              K,
+        CCHashOperationMode_t hashMode,
+        uint8_t               *pM, /*mess.digest*/
+        uint32_t              MSize,
+        uint8_t               *pOut,
+        bool                  bIsRawMode,
+        const uint8_t         *DataIn_ptr,
+        size_t                DataInSize)
 {
         /* The return error identifier */
         CCError_t Error = CC_OK;
@@ -185,48 +230,59 @@ CCError_t RsaEmsaPkcs1v15Encode(
         uint32_t hashAlgIdSize = 0;
 
         /* FUNCTION LOGIC */
-
 #ifdef DEBUG
         /* Init to garbage */
         CC_PalMemSet(pOut, 0xCC, K);
 #endif
-
         /*---------------------------------------------------*/
         /*  Encryption block formating for EMSA-PKCS1-v1_5:  */
         /*          00 || 01 || PS || 00 || T            */
         /*         MSB                      LSB          */
         /* Note:  BT=02, PS=FF...FF, T=DER||Hash(M)          */
         /*---------------------------------------------------*/
-
-        /* Get Hash alg. parametrs including DER code */
-        Error = GetHashAlgDerCode(hashMode, &pHashAlgId, &hashAlgIdSize);
-        if (Error)
+        if (!bIsRawMode) {
+            /* Get Hash alg. parametrs including DER code */
+            Error = GetHashAlgDerCode(hashMode, &pHashAlgId, &hashAlgIdSize);
+            if (Error) {
                 return Error;
-
-        /* check sizes */
-        if (3+MSize+PS_MIN_LEN+hashAlgIdSize > K)
+            }
+            /* check sizes */
+            if (3+MSize+PS_MIN_LEN+hashAlgIdSize > K) {
                 return CC_RSA_ENCODE_15_MSG_OUT_OF_RANGE;
-
-        PSSize = K-MSize-hashAlgIdSize-3; /*therefore, PSSize >= PS_MIN_LEN*/
+            }
+            PSSize = K-MSize-hashAlgIdSize-3; /*therefore, PSSize >= PS_MIN_LEN*/
+        } else {
+            /* Verify the DER encoding of the DigestInfo structure in input */
+            Error = VerifyHashAlgDerCode(DataIn_ptr, &hashMode);
+            if (Error) {
+                return Error;
+            }
+            /* check sizes */
+            if (K < DataInSize+11)  {
+                return CC_RSA_ENCODE_15_MSG_OUT_OF_RANGE;
+            }
+            PSSize = K-DataInSize-3;
+        }
 
         /* Fill the formatted output buffer */
         pOut[0]=0x00;    /* set the 00 */
         pOut[1]=0x01;    /* set Block Type 01 */
         CC_PalMemSet(&pOut[2], 0xFF, PSSize);
-        /* copy the Hash Algorithm ID (DER code) */
-        CC_PalMemCopy(&pOut[3+PSSize], pHashAlgId, hashAlgIdSize);
-
         /* set 00-byte after PS */
         pOut[2+PSSize] = 0x00;
-        /* copy the message/digest data */
-        CC_PalMemCopy(&pOut[K-MSize], pM, MSize);
+        if (!bIsRawMode) {
+            /* copy the Hash Algorithm ID (DER code) */
+            CC_PalMemCopy(&pOut[3+PSSize], pHashAlgId, hashAlgIdSize);
+            /* copy the message/digest data */
+            CC_PalMemCopy(&pOut[K-MSize], pM, MSize);
+        } else {
+            CC_PalMemCopy(&pOut[3+PSSize], DataIn_ptr, DataInSize);
+        }
 
         return CC_OK;
 }
 
 #endif /*defined(_INTERNAL_CC_NO_RSA_SCHEME_15_SUPPORT) && !defined(_INTERNAL_CC_NO_RSA_ENCRYPT_SUPPORT) && !defined(_INTERNAL_CC_NO_RSA_VERIFY_SUPPORT)*/
-
-
 
 /******************************************************************************************/
 
