@@ -16,6 +16,23 @@
       "message": "This patch is not ready for merging as it breaks IPC backend.\n",
       "revId": "5304fa5c98a0fe9d2fafbb62e9f804155aa0d2ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4a87fd_2cf0e6e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-09T09:07:44Z",
+      "side": 1,
+      "message": "If you want to build this patch:\nPlease append the following configurations:\n-DTFM_PARTITION_PROTECTED_STORAGE\u003dOFF -DTFM_PARTITION_PLATFORM\u003dOFF or\nwith NS regression:\n-DTEST_NS\u003dON -DTEST_NS_SLIH_IRQ\u003dOFF -DTEST_NS_FLIH_IRQ\u003dOFF -DTEST_NS_CORE\u003dOFF -DTEST_NS_IPC\u003dOFF -DTFM_PARTITION_PROTECTED_STORAGE\u003dOFF -DTFM_PARTITION_PLATFORM\u003dOFF",
+      "revId": "5304fa5c98a0fe9d2fafbb62e9f804155aa0d2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
