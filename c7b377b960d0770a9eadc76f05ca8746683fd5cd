@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9a97e3e_413194c0",
+        "filename": "secure_fw/spm/include/lists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-09T02:42:53Z",
+      "side": 1,
+      "message": "generally, if we want to remove a node, we need to care about the head:\n\n  if (head !\u003d prev) prev-\u003enext \u003d node-\u003enext;\n  else head \u003d prev-\u003enext;\n\n- I don\u0027t think there are any differences unless you\u0027re removing the head.\nIn such a case, you cannot provide the \"previous\".",
+      "parentUuid": "d40f15bd_a2b86de3",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "c7b377b960d0770a9eadc76f05ca8746683fd5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "951620b1_8ed45a7c",
         "filename": "secure_fw/spm/include/lists.h",
         "patchSetId": 4
