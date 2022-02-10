@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afb5885_9befae5b",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-10T03:19:25Z",
+      "side": 0,
+      "message": "This didn\u0027t work.\n\nBy the time this is checked, the config_default.cmake is not included yet so you cannot rely on its default value to be \"ON\" in the default config.\nThe result here would be OFF if no user input, which is not expected.\n\nSo I changed it to CONFIG_TFM_BUILD_LOG_QUIET which has a default value as \"OFF\", and also the default behaviour if it is not defined (by command line).\n\nSo now if there is no user input on this config, the default value is OFF as expected.",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "897e8f1df93f04de606548583d8920eea4751033",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
