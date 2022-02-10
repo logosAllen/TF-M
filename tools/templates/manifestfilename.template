@@ -27,7 +27,8 @@ extern "C" {
     {% for service in manifest.services %}
         {% if manifest.psa_framework_version == 1.1 and manifest.model == "SFN" %}
 psa_status_t {{service.name|lower}}_sfn(const psa_msg_t* msg);
-        {% else %}
+        {% endif %}
+        {% if config_impl['CONFIG_TFM_SPM_BACKEND_IPC'] == "1" %}
 #define {{"%-55s"|format(service.name + "_SIGNAL")}} (1U << {{"%d"|format(service_signal.bit)}})
             {% set service_signal.bit = service_signal.bit + 1 %}
         {% endif %}
