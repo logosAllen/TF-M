@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ee26c0_81d4f8ee",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-10T09:41:49Z",
+      "side": 1,
+      "message": "Hmm, where this is called? I did not found it in the bl2_main.c file. And flash init is moved from the boot_platform_init function to here. So bootup should fail if this function is missed. Have you verified the patch?",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "763fa4abd9a211b42dbedbfcbbba31c0570323d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
