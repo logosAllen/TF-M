@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee07973_2f6a43ba",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-10T08:10:14Z",
+      "side": 1,
+      "message": "#if defined(CONFIG_TFM_PARTITION_META)\n.entry                      \u003d (uintptr_t)sprt_main,\n.param_refs                 \u003d (uintptr_t)\u0026meta_{{manifest.name|lower}},\n#else\n{if entry_point }\nxx\n{else if entry_init }\nxx\n{endif}\n#endif",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 38
+      },
+      "revId": "a09945fdb6b12b63ac57e84ea57721c13b06023a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
