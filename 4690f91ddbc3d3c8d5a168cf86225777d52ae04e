@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249d3672_ecc3e3b0",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-10T09:21:38Z",
+      "side": 1,
+      "message": "How about check the value of {{config_impl[\u0027CONFIG_TFM_SPM_BACKEND_IPC\u0027]}} and only define the macro as empty when it is \"1\"? So that the macro can keep used as \"#if defined(CONFIG_TFM_PSA_API_SUPERVISOR_CALL)\".",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 102
+      },
+      "revId": "4690f91ddbc3d3c8d5a168cf86225777d52ae04e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de680f3a_8523c679",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-10T09:21:38Z",
+      "side": 1,
+      "message": "Better keep \"-o\" option as the last one.",
+      "range": {
+        "startLine": 137,
+        "startChar": 34,
+        "endLine": 137,
+        "endChar": 59
+      },
+      "revId": "4690f91ddbc3d3c8d5a168cf86225777d52ae04e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
