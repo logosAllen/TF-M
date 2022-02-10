@@ -46,7 +46,7 @@ struct context_ctrl_t *p_spm_thread_context;
  * current thread and trigger scheduler.
  */
 static psa_status_t ipc_messaging(struct service_t *service,
-                                  struct tfm_msg_body_t *msg)
+                                  struct conn_handle_t *msg)
 {
     struct partition_t *p_owner = NULL;
     psa_signal_t signal = 0;
@@ -85,7 +85,7 @@ static psa_status_t ipc_messaging(struct service_t *service,
     return PSA_SUCCESS;
 }
 
-static int32_t ipc_replying(struct tfm_msg_body_t *p_msg, int32_t status)
+static int32_t ipc_replying(struct conn_handle_t *p_msg, int32_t status)
 {
     if (is_tfm_rpc_msg(p_msg)) {
         tfm_rpc_client_call_reply(p_msg, status);

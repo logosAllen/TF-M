@@ -36,7 +36,7 @@ static uintptr_t spm_stack_base;
  * current component state and activate the next component.
  */
 static psa_status_t sfn_messaging(struct service_t *service,
-                                  struct tfm_msg_body_t *msg)
+                                  struct conn_handle_t *msg)
 {
     struct partition_t *p_target;
     psa_status_t status;
@@ -67,7 +67,7 @@ static psa_status_t sfn_messaging(struct service_t *service,
     return status;
 }
 
-static int32_t sfn_replying(struct tfm_msg_body_t *p_msg, int32_t status)
+static int32_t sfn_replying(struct conn_handle_t *p_msg, int32_t status)
 {
     SET_CURRENT_COMPONENT(p_msg->p_client);
 
