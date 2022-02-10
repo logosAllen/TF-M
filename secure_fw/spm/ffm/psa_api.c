@@ -725,8 +725,8 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
     msg->outvec[outvec_idx].len += num_bytes;
 }
 
-int32_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
-                                    psa_status_t status)
+psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
+                                         psa_status_t status)
 {
     struct service_t *service;
     struct conn_handle_t *hdl;
