@@ -43,18 +43,46 @@ struct context_ctrl_t *p_spm_thread_context;
 
 #endif
 
+extern void common_sfn_thread(void);
+
 static void prv_process_metadata(struct partition_t *p_pt)
 {
-    struct runtime_metadata_t *p_rtmd = NULL;
+    const struct partition_load_info_t *p_pt_ldi;
+    const struct service_load_info_t *p_srv_ldi;
+    struct context_ctrl_t *ctx_ctrl;
+    struct runtime_metadata_t rt_meta;
+    int i;
 
-    if (p_pt->p_ldinf->secd_entry) {
-        ARCH_CTXCTRL_ALLOCATE_STACK(&p_pt->ctx_ctrl, sizeof(*p_rtmd));
-        p_rtmd = (struct runtime_metadata_t *)ARCH_CTXCTRL_ALLOCATED_PTR(
-                                                            &p_pt->ctx_ctrl);
-        p_rtmd->secd_entry = (entry_fn_t)p_pt->p_ldinf->secd_entry;
+    p_pt_ldi = p_pt->p_ldinf;
+    p_srv_ldi = (struct service_load_info_t *)LOAD_INFO_SERVICE(p_pt_ldi);
+    ctx_ctrl = &p_pt->ctx_ctrl;
+
+    if (IS_PARTITION_IPC_MODEL(p_pt_ldi)) {
+        rt_meta.secd_entry = (entry_fn_t)p_pt_ldi->secd_entry;
+        ARCH_CTXCTRL_PUSH(ctx_ctrl, &rt_meta, sizeof(rt_meta));
+    } else {
+        /* Pushed metadata in reverse order, see runtime_defs.h for layout */
+
+        /* Mark the end of the SFN table */
+        ARCH_CTXCTRL_PUSH_WORD(ctx_ctrl, 0);
+        /* SFN table */
+        for (i = p_pt_ldi->nservices - 1; i >= 0; i--) {
+            ARCH_CTXCTRL_PUSH_WORD(ctx_ctrl, p_srv_ldi[i].sfn);
+        }
+
+        /*
+         * For SFN Partitions, the secondary entry is the common SFN thread.
+         * The entry_init of the Partition which stored in "secd_entry" of
+         * Partition load info is set as part of the metadata for the usage
+         * in the common SFN thread.
+         */
+        ARCH_CTXCTRL_PUSH_WORD(ctx_ctrl, p_pt_ldi->secd_entry);
+        rt_meta.secd_entry = (entry_fn_t)common_sfn_thread;
+        ARCH_CTXCTRL_PUSH(ctx_ctrl, &rt_meta, sizeof(rt_meta));
     }
 
-    p_pt->p_metadata = p_rtmd;
+    p_pt->p_metadata = (void *)ARCH_CTXCTRL_ALLOCATED_PTR(ctx_ctrl);
+    ARCH_CTXCTRL_SP_ALIGN(ctx_ctrl);
 }
 
 /*

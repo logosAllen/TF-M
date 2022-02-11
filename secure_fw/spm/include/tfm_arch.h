@@ -11,6 +11,7 @@
 
 #include <stddef.h>
 #include <inttypes.h>
+#include "tfm_core_utils.h"
 #include "tfm_hal_device_header.h"
 #include "cmsis_compiler.h"
 
@@ -86,8 +87,25 @@ struct context_flih_ret_t {
             (x)->sp        -= (x)->allocated;                             \
         } while (0)
 
-/* The latest allocated pointer. */
-#define ARCH_CTXCTRL_ALLOCATED_PTR(x)         ((x)->sp)
+/* Push size bytes from base on context stack */
+#define ARCH_CTXCTRL_PUSH(ctx, base, size) do {                           \
+            (ctx)->allocated         += size;                             \
+            (ctx)->sp                -= size;                             \
+            spm_memcpy((void *)((ctx)->sp), (void *)(base), size);        \
+        } while (0)
+
+/* Push a word on the context stack */
+#define ARCH_CTXCTRL_PUSH_WORD(ctx, value) do {                           \
+            (ctx)->allocated         += sizeof(uint32_t);                 \
+            (ctx)->sp                -= sizeof(uint32_t);                 \
+            *(uint32_t *)((ctx)->sp) =  (uint32_t)(value);                \
+        } while (0)
+
+/* 8-byte alignment for context stack. */
+#define ARCH_CTXCTRL_SP_ALIGN(x)    (x)->sp &= ~0x7
+
+/* The latest allocated pointer */
+#define ARCH_CTXCTRL_ALLOCATED_PTR(x) ((x)->sp)
 
 /* Prepare a exception return pattern on the stack. */
 #define ARCH_CTXCTRL_EXCRET_PATTERN(x, param, pfn, pfnlr) do {            \
