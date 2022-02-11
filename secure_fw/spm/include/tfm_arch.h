@@ -11,6 +11,7 @@
 
 #include <stddef.h>
 #include <inttypes.h>
+#include "tfm_core_utils.h"
 #include "tfm_hal_device_header.h"
 #include "cmsis_compiler.h"
 
