@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e187cc5_4a220689",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T02:12:04Z",
+      "side": 1,
+      "message": "This is intentional.\nBecause I don\u0027t like to have if-else pairs for every configuration.\nThe current way, it is much more direct and clearer.",
+      "parentUuid": "249d3672_ecc3e3b0",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 102
+      },
+      "revId": "4690f91ddbc3d3c8d5a168cf86225777d52ae04e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de680f3a_8523c679",
         "filename": "tools/CMakeLists.txt",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-10T09:21:38Z",
       "side": 1,
       "message": "Better keep \"-o\" option as the last one.",
+      "range": {
+        "startLine": 137,
+        "startChar": 34,
+        "endLine": 137,
+        "endChar": 59
+      },
+      "revId": "4690f91ddbc3d3c8d5a168cf86225777d52ae04e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f4ca14_493a7700",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T02:12:04Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "de680f3a_8523c679",
       "range": {
         "startLine": 137,
         "startChar": 34,
