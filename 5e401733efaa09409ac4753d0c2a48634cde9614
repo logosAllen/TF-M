@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21457f71_03b2b0cb",
+        "filename": "config/tfm_ipc_config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T09:02:55Z",
+      "side": 1,
+      "message": "Perhaps 1 and 0, to align with the usage in c code?",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "5e401733efaa09409ac4753d0c2a48634cde9614",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
