@@ -42,15 +42,58 @@ struct context_ctrl_t *p_spm_thread_context;
 
 #endif
 
+extern void common_sfn_thread(void);
+
 static void prv_process_metadata(struct partition_t *p_pt)
 {
-    struct runtime_metadata_t *p_rtmd = NULL;
+    const struct partition_load_info_t *p_pt_ldi;
+    const struct service_load_info_t *p_srv_ldi;
+    struct runtime_metadata_t *p_rtmd;
+    struct sfn_signal_map_t *p_sfn_sig_map;
+    sfn_init_fn_t *p_sfn_init;
+    uint32_t allocate_size;
+    int i;
 
-    if (p_pt->p_ldinf->sub_entry) {
-        ARCH_CTXCTRL_ALLOCATE_STACK(&p_pt->ctx_ctrl, sizeof(*p_rtmd));
-        p_rtmd = (struct runtime_metadata_t *)ARCH_CTXCTRL_ALLOCATED_PTR(
-                                                            &p_pt->ctx_ctrl);
-        p_rtmd->sub_entry = (entry_fn_t)p_pt->p_ldinf->sub_entry;
+    p_pt_ldi = p_pt->p_ldinf;
+    p_srv_ldi = (struct service_load_info_t *)LOAD_INFO_SERVICE(p_pt_ldi);
+
+    if (IS_PARTITION_IPC_MODEL(p_pt_ldi)) {
+        allocate_size = sizeof(*p_rtmd);
+    } else {
+        allocate_size = sizeof(*p_rtmd);
+        allocate_size += sizeof(sfn_init_fn_t);
+        allocate_size +=
+            /* +1 is to mark the end of the map with zeros */
+            sizeof(struct sfn_signal_map_t) * (p_pt_ldi->nservices + 1);
+    }
+
+    ARCH_CTXCTRL_ALLOCATE_STACK(&p_pt->ctx_ctrl, allocate_size);
+    p_rtmd = (struct runtime_metadata_t *)
+                                    ARCH_CTXCTRL_ALLOCATED_PTR(&p_pt->ctx_ctrl);
+
+    if (IS_PARTITION_IPC_MODEL(p_pt_ldi)) {
+        p_rtmd->sub_entry = (entry_fn_t)p_pt_ldi->sub_entry;
+    } else {
+        p_sfn_init = (sfn_init_fn_t *)(p_rtmd + 1);
+        p_sfn_sig_map = (struct sfn_signal_map_t *)(p_sfn_init + 1);
+
+        /*
+         * For SFN Partitions, the sub-entry is the common SFN thread.
+         * The entry_init of the Partition which stored in "sub_entry" of
+         * Partition load info is set as part of the metadata for the usage
+         * in the common SFN thread.
+         */
+        p_rtmd->sub_entry = (entry_fn_t)common_sfn_thread;
+        *p_sfn_init = (sfn_init_fn_t)p_pt_ldi->sub_entry;
+
+        /* SFN-signal maps */
+        for (i = 0; i < p_pt_ldi->nservices; i ++) {
+            p_sfn_sig_map[i].sfn = p_srv_ldi[i].sfn;
+            p_sfn_sig_map[i].signal = p_srv_ldi[i].signal;
+        }
+        /* Mark the end of maps */
+        p_sfn_sig_map[i].sfn = 0;
+        p_sfn_sig_map[i].signal = 0;
     }
 
     p_pt->p_metadata = p_rtmd;
