@@ -72,6 +72,20 @@ struct context_flih_ret_t {
     struct tfm_state_context_t state_ctx; /* ctx on SVC_PREPARE_DEPRIV_FLIH */
 };
 
+/* Assign stack and stack limit to the context control instance. */
+#define ARCH_CTXCTRL_INIT(x, stack, size) do {                            \
+                    (x)->sp_limit = (uint32_t)(stack);                    \
+                    (x)->sp       = (uint32_t)(stack) + (uint32_t)(size); \
+                } while (0)
+
+/* Prepare a exception return pattern on the stack. */
+#define ARCH_CTXCTRL_EXCRET_PATTERN(x, param, pfn, pfnlr) do {            \
+                    (x)->r0 = (uint32_t)(param);                          \
+                    (x)->ra = (uint32_t)(pfn);                            \
+                    (x)->lr = (uint32_t)(pfnlr);                          \
+                    (x)->xpsr = XPSR_T32;                                 \
+                } while (0)
+
 /**
  * \brief Get Link Register
  * \details Returns the value of the Link Register (LR)
@@ -159,14 +173,13 @@ void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uintptr_t ret_code);
 
 /* Init a thread context on thread stack and update the control context. */
 void tfm_arch_init_context(void *p_ctx_ctrl,
-                           uintptr_t pfn, void *param, uintptr_t pfnlr,
-                           uintptr_t sp_limit, uintptr_t sp);
+                           uintptr_t pfn, void *param, uintptr_t pfnlr);
 
 /*
  * Refresh the HW (sp, splimit) according to the given control context and
  * returns the EXC_RETURN payload (caller might need it for following codes).
  *
- * The p_ctx_ctrl must have been initialized by tfm_arch_init_context
+ * The p_ctx_ctrl must have been initialized by 'tfm_arch_init_context'.
  */
 uint32_t tfm_arch_refresh_hardware_context(void *p_ctx_ctrl);
 
@@ -175,7 +188,6 @@ uint32_t tfm_arch_refresh_hardware_context(void *p_ctx_ctrl);
  * SPM returns values by the context.
  */
 uint32_t tfm_arch_trigger_pendsv(void);
-
 
 /*
  * Switch to a new stack area, lock scheduler and call function.
