@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d1250d_0cfcc200",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T09:10:06Z",
+      "side": 1,
+      "message": "Please update the API descriptions in this file accordingly",
+      "revId": "728f20e379619b9a06a8701afa77f4082b79acbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7ccd82_62b74105",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T09:10:06Z",
+      "side": 1,
+      "message": "hdl",
+      "range": {
+        "startLine": 269,
+        "startChar": 44,
+        "endLine": 269,
+        "endChar": 47
+      },
+      "revId": "728f20e379619b9a06a8701afa77f4082b79acbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
