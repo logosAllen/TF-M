@@ -575,7 +575,7 @@ uint64_t do_schedule(void)
 
     AAPCS_DUAL_U32_SET(ctx_ctrls, (uint32_t)p_curr_ctx, (uint32_t)p_curr_ctx);
 
-    p_part_curr = GET_CURRENT_COMPONENT();
+    p_part_curr = GET_THRD_OWNER(CURRENT_THREAD);
     p_part_next = GET_THRD_OWNER(pth_next);
 
     if (scheduler_lock != SCHEDULER_LOCKED && pth_next != NULL &&
