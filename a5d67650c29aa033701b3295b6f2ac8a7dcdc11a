@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce711e60_3f7968c6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/rsa/cc_rsa_local.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-02-11T11:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37deaf51_5f8f0aa3",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 3
+      },
+      "revId": "a5d67650c29aa033701b3295b6f2ac8a7dcdc11a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4459f92_2b34e1b3",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c94179_4abb7556",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/rsa/cc_rsa_pkcs_ver15_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-02-11T11:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4459f92_2b34e1b3",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 67
+      },
+      "revId": "a5d67650c29aa033701b3295b6f2ac8a7dcdc11a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e0f721_07066b05",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-11T02:27:34Z",
       "side": 1,
       "message": "chosen?",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "a5d67650c29aa033701b3295b6f2ac8a7dcdc11a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c125986_7c759a20",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/rsa/cc_rsa_pkcs_ver15_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-02-11T11:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e0f721_07066b05",
       "range": {
         "startLine": 81,
         "startChar": 33,
