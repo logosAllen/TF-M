@@ -8,10 +8,12 @@
 #include "tfm_measured_boot_req_mngr.h"
 #include "measured_boot.h"
 #include "tfm_measured_boot_defs.h"
+#include "tfm_sp_log.h"
 #include <string.h>
 
 #include "psa/service.h"
 #include "psa_manifest/pid.h"
+#include "psa/crypto.h"
 #ifdef TFM_PSA_API
 #include "psa_manifest/tfm_measured_boot.h"
 #else
@@ -315,12 +317,18 @@ psa_status_t measured_boot_extend_measurement_req(psa_invec *in_vec,
  */
 psa_status_t tfm_measured_boot_init(void)
 {
-    psa_status_t status;
+    psa_status_t status = PSA_SUCCESS;
 
     /* Initialise all measurements & related metadata */
     initialise_all_measurements();
 
+    LOG_DBGFMT("Measured Boot : selected algorithm: %x\r\n",
+               TFM_MEASURED_BOOT_HASH_ALG);
+
+#ifdef TFM_BOOT_STORE_MEASUREMENTS
     status = collect_shared_measurements();
+#endif
+
 #ifdef TFM_PSA_API
     if (status != PSA_SUCCESS) {
         psa_panic();

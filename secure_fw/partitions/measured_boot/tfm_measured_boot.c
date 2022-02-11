@@ -9,6 +9,7 @@
 //TODO: Access control strategy to be updated
 
 #include "measured_boot.h"
+#include "measured_boot_utils.h"
 #include "tfm_measured_boot_api.h"
 #include "psa/crypto.h"
 #include "tfm_api.h"
@@ -16,12 +17,14 @@
 #include "boot_hal.h"
 #include "service_api.h"
 #include "tfm_strnlen.h"
+#include "tfm_sp_log.h"
 #include <stdint.h>
 #include <string.h>
 #include <stdbool.h>
 
 #define TEMP_BUFFER_SIZE (MEASUREMENT_VALUE_SIZE + MEASUREMENT_VALUE_MAX_SIZE)
 
+#ifdef TFM_BOOT_STORE_MEASUREMENTS
 /* Size of 1 complete measurement (value + metadata) in TLV format. */
 #define SHARED_BOOT_MEASUREMENT_SIZE                                           \
                             ((2 * SHARED_DATA_ENTRY_HEADER_SIZE)               \
@@ -57,6 +60,7 @@ struct boot_measurement_data {
  */
 __attribute__ ((aligned(4)))
 static struct boot_measurement_data boot_measurements;
+#endif /* TFM_BOOT_STORE_MEASUREMENTS */
 
 struct measurement_metadata_t {
     uint8_t  signer_id[SIGNER_ID_MAX_SIZE];
@@ -307,13 +311,23 @@ psa_status_t measured_boot_extend_measurement(uint8_t index,
     uint8_t hash_result[MEASUREMENT_VALUE_SIZE] = {0};
     size_t hash_len;
 
+    log_extend_measurement(index,
+                           signer_id, signer_id_size,
+                           version, version_size,
+                           measurement_algo,
+                           sw_type, sw_type_size,
+                           measurement_value, measurement_value_size,
+                           lock_measurement);
+
     if (is_measurement_slot_locked(index)) {
         /* Cannot write to measurement slot once locked */
-        return PSA_ERROR_BAD_STATE;
+        status = PSA_ERROR_BAD_STATE;
+        goto error;
     }
 
     if (is_slot_access_prohibited(index, signer_id)) {
-        return PSA_ERROR_NOT_PERMITTED;
+        status = PSA_ERROR_NOT_PERMITTED;
+        goto error;
     }
 
     /* Check how metadata needs updating for the requested slot */
@@ -337,7 +351,7 @@ psa_status_t measured_boot_extend_measurement(uint8_t index,
                                       measurement_value_size,
                                       hash_result, &hash_len);
     if (status != PSA_SUCCESS) {
-        return status;
+        goto error;
     }
 
     /* Store calculated extended value */
@@ -346,6 +360,13 @@ psa_status_t measured_boot_extend_measurement(uint8_t index,
     if (lock_measurement) {
         /* lock measurement slot if requested */
         lock_measurement_slot(index);
+    }
+
+error:
+    if (status != PSA_SUCCESS) {
+        LOG_DBGFMT("Measured Boot : measurement extension failed.\r\n");
+    } else {
+        LOG_DBGFMT("Measured Boot : measurement extended successfully.\r\n");
     }
 
     return status;
@@ -373,6 +394,7 @@ void initialise_all_measurements(void)
     }
 }
 
+#ifdef TFM_BOOT_STORE_MEASUREMENTS
 psa_status_t collect_shared_measurements(void)
 {
     struct shared_data_tlv_entry tlv_entry;
@@ -462,3 +484,4 @@ psa_status_t collect_shared_measurements(void)
 
     return status;
 }
+#endif /* TFM_BOOT_STORE_MEASUREMENTS */

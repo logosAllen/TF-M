@@ -21,6 +21,7 @@ target_sources(tfm_psa_rot_partition_measured_boot
     PRIVATE
         tfm_measured_boot.c
         tfm_measured_boot_req_mngr.c
+        measured_boot_utils.c
 )
 
 # The generated sources
@@ -66,6 +67,7 @@ target_compile_definitions(tfm_psa_rot_partition_measured_boot
     PUBLIC
         TFM_MEASURED_BOOT_HASH_ALG=${MEASURED_BOOT_HASH_ALG}
         MEASUREMENT_VALUE_SIZE=${MEASUREMENT_VALUE_SIZE}
+        $<$<BOOL:${TFM_BOOT_STORE_MEASUREMENTS}>:TFM_BOOT_STORE_MEASUREMENTS>
 )
 
 ############################ Secure API ########################################
