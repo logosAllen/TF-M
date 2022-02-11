@@ -1,0 +1,510 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b248ac_29d23732",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "This can be moved the above line.",
+      "range": {
+        "startLine": 164,
+        "startChar": 36,
+        "endLine": 164,
+        "endChar": 43
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4321b95_456b9287",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "This is irrelvant to this patch.\nPlease remove it and do it in another patch.",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 9
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933b7aa4_f0abbc6a",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 370,
+        "startChar": 44,
+        "endLine": 370,
+        "endChar": 47
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291f68d8_85497ab4",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 617,
+        "startChar": 52,
+        "endLine": 617,
+        "endChar": 55
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1381d1aa_f77d896e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "Indentions.",
+      "range": {
+        "startLine": 138,
+        "startChar": 35,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b299591_aee5096c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 215,
+        "startChar": 30,
+        "endLine": 215,
+        "endChar": 33
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8272aa1_b6591f45",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle? or conn_handle?",
+      "range": {
+        "startLine": 251,
+        "startChar": 34,
+        "endLine": 251,
+        "endChar": 37
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f9b84e_5105d9e7",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle?",
+      "range": {
+        "startLine": 269,
+        "startChar": 18,
+        "endLine": 269,
+        "endChar": 21
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ef784d_8db28b0d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 269,
+        "startChar": 44,
+        "endLine": 269,
+        "endChar": 47
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c8f8b9_36471888",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_rpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 118,
+        "startChar": 32,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fa06e0_02b34001",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_rpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 124,
+        "startChar": 51,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7cb1e99_e0fba506",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle?",
+      "range": {
+        "startLine": 49,
+        "startChar": 56,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d750b22c_7ecc5a07",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle?",
+      "range": {
+        "startLine": 88,
+        "startChar": 50,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb399f6_6ca7c8f0",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle?",
+      "range": {
+        "startLine": 39,
+        "startChar": 56,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fea874_6f12f69f",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle?",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 55
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a450eff_f67b112d",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "Are the two handles the same?",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 734,
+        "endChar": 38
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4a9fb2_ae073dfe",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "Are they the same?",
+      "range": {
+        "startLine": 988,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 38
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1fbf8bd_334830d5",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 1089,
+        "startChar": 26,
+        "endLine": 1089,
+        "endChar": 30
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fbf2b8_1d0544a9",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 1143,
+        "startChar": 26,
+        "endLine": 1143,
+        "endChar": 30
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d491d4_a9254017",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1217,
+        "startChar": 26,
+        "endLine": 1217,
+        "endChar": 30
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c15e3e8_1218c649",
+        "filename": "secure_fw/spm/include/ffm/backend.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 36,
+        "startChar": 52,
+        "endLine": 36,
+        "endChar": 57
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58fa638_47969716",
+        "filename": "secure_fw/spm/include/ffm/backend.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-11T06:00:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 42,
+        "startChar": 46,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "5bc502157ceb1c436846afab4c78b20c6d0466f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
