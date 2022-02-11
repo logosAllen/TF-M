@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0285194_2519a2a8",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-11T07:35:40Z",
+      "side": 1,
+      "message": "Both ways should work. Keep the code owner preferred one.",
+      "parentUuid": "6e187cc5_4a220689",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 102
+      },
+      "revId": "4690f91ddbc3d3c8d5a168cf86225777d52ae04e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de680f3a_8523c679",
         "filename": "tools/CMakeLists.txt",
         "patchSetId": 5
