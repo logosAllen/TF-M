@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c1e4e3_6fada4b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-11T08:43:27Z",
+      "side": 1,
+      "message": "The code looks good to me. Better run a staging nightly CI test before merge as it impact so many platforms.",
+      "revId": "46ba5403a1a4b3ebb05789ad6f79741d0eb11af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
