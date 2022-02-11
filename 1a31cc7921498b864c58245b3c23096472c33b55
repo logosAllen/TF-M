@@ -95,6 +95,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "835352f4_9733923e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2022-02-11T13:21:26Z",
+      "side": 1,
+      "message": "I can\u0027t build that with any of the toolchains.\ngnuarm fails with:\nD:/Projects/tf-m7/trusted-firmware-m/secure_fw/spm/cmsis_psa/spm_ipc.c:658: undefined reference to `tfm_hal_update_boundaries\u0027\n\narmclang fails with:\n\"D:/Projects/tf-m7/trusted-firmware-m/armclang/platform/target/CMakeFiles/tfm_s_scatter.dir/./device/source/armclang/m2351_s.o\", line 197 (column 11): Error: L6226E: Missing base address for region LR_VENEER.\n\"D:/Projects/tf-m7/trusted-firmware-m/armclang/platform/target/CMakeFiles/tfm_s_scatter.dir/./device/source/armclang/m2351_s.o\", line 197 (column 11): Error: L6292E: Ignoring unknown attribute \u0027CMSE_VENEER_REGION_START\u0027 specified for region LR_VENEER.\n\"D:/Projects/tf-m7/trusted-firmware-m/armclang/platform/target/CMakeFiles/tfm_s_scatter.dir/./device/source/armclang/m2351_s.o\", line 203 (column 17): Error: L6226E: Missing base address for region CMSE_VENEER.\n\"D:/Projects/tf-m7/trusted-firmware-m/armclang/platform/target/CMakeFiles/tfm_s_scatter.dir/./device/source/armclang/m2351_s.o\", line 203 (column 17): Error: L6292E: Ignoring unknown attribute \u0027CMSE_VENEER_REGION_START\u0027 specified for region CMSE_VENEER.\n\"D:/Projects/tf-m7/trusted-firmware-m/armclang/platform/target/CMakeFiles/tfm_s_scatter.dir/./device/source/armclang/m2351_s.o\", line 203 (column 42): Error: L6292E: Ignoring unknown attribute \u0027CMSE_VENEER_REGION_SIZE\u0027 specified for region CMSE_VENEER.\nNot enough information to list image symbols.\nNot enough information to list the image map.\nFinished: 2 information, 0 warning and 5 error messages.\n\niararm has some linking issues where tfm_s.axf requires about twice the amount of memory that is allocated to it, so I suspect the is some issue with the link script template, and to fix that I would like to compare the map files from the other toolchains.",
+      "parentUuid": "aaafde53_03a4a273",
+      "revId": "1a31cc7921498b864c58245b3c23096472c33b55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17c8cdf4_97877f9d",
