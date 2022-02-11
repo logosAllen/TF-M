@@ -52,6 +52,24 @@
       "parentUuid": "3c36365f_362e770f",
       "revId": "29991c3888c572fbf0ce808a48a1eb0dcef3233d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a5291b_a9b3794b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-11T02:49:39Z",
+      "side": 1,
+      "message": "Hi Michel,\nI triggered CI test based on this patch. Only one platform failed: corstone1000. See https://ci.trustedfirmware.org/job/tf-m-build-config/475461/console It is caused by the platform code itself. It has been fixed on the latest master branch. Can you rebase this patch to the latest master branch?",
+      "parentUuid": "4bd0c8e3_40cab113",
+      "revId": "29991c3888c572fbf0ce808a48a1eb0dcef3233d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
