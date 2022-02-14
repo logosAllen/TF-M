@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4743f74_e2d0af47",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-14T14:16:38Z",
+      "side": 1,
+      "message": "After line 50, stk points to the memory which does not belong to the stack of the partition. Instead, it point to the memory which is next to and lower than the start of the partition stack variable. So this code will overwrite the memory which is next to and lower than the start of the partition stack variable.\nThe stack push should be started at the highest address of stack other than the lowest address.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 66
+      },
+      "revId": "6ceeb2c01e0774769f15e7a16a4fcc8bc1c87424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
