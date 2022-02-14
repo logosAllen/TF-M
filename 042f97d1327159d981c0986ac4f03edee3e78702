@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ff9f79_c63663ac",
+        "filename": "secure_fw/spm/ffm/stack_watermark.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-14T07:42:19Z",
+      "side": 1,
+      "message": "\"\"used_words is the number of DWord in the stack. The real used bytes should be p_pldi-\u003estack_size - used_words * 4.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "042f97d1327159d981c0986ac4f03edee3e78702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
