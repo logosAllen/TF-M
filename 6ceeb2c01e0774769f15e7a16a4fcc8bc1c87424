@@ -22,6 +22,30 @@
       },
       "revId": "6ceeb2c01e0774769f15e7a16a4fcc8bc1c87424",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9301eacd_8c8c6631",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-14T14:48:52Z",
+      "side": 1,
+      "message": "Thanks for the spotting, helped me so much!",
+      "parentUuid": "e4743f74_e2d0af47",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 66
+      },
+      "revId": "6ceeb2c01e0774769f15e7a16a4fcc8bc1c87424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
