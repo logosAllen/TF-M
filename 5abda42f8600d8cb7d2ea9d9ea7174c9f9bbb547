@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44f782a_c9b27000",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-15T06:56:06Z",
+      "side": 1,
+      "message": "Does sp_limit need alignment as well as the \"sp\"?",
+      "range": {
+        "startLine": 78,
+        "startChar": 17,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "5abda42f8600d8cb7d2ea9d9ea7174c9f9bbb547",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
