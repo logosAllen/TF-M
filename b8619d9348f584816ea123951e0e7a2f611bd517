@@ -16,6 +16,29 @@
       "message": "Looks good, other reviewers please review and give plus.",
       "revId": "b8619d9348f584816ea123951e0e7a2f611bd517",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2ebfc6_6021288f",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-02-15T06:43:15Z",
+      "side": 1,
+      "message": "Hi, could you explain why it is changed from \"partition_statistics[\u0027ipc_partition_num\u0027] \u003e 0\" to \"if partition_statistics[\u0027ipc_partition_num\u0027]:\"?",
+      "range": {
+        "startLine": 269,
+        "startChar": 11,
+        "endLine": 269,
+        "endChar": 52
+      },
+      "revId": "b8619d9348f584816ea123951e0e7a2f611bd517",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
