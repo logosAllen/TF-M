@@ -128,6 +128,12 @@ define block ER_SERV_RT_POOL      with alignment = 4 {
 
 keep {block ER_PART_RT_POOL, block ER_SERV_RT_POOL};
 
+#if defined(CONFIG_TFM_PARTITION_META)
+define block TFM_SP_META_PTR with alignment = 32 {
+    zi section .bss.SP_META_PTR_SPRTL_INST
+       };
+#endif
+
     /**** Blocks RWZI definition starts here */
 {% for partition in partitions %}
     {% if partition.manifest.type == 'PSA-ROT' %}
@@ -241,6 +247,9 @@ define block DATA with fixed order {
     block ER_TFM_DATA,
     block ER_PART_RT_POOL,
     block ER_SERV_RT_POOL,
+#if defined(CONFIG_TFM_PARTITION_META)
+    block TFM_SP_META_PTR,
+#endif
    /* place PSA-ROT data  */
 {% for partition in partitions %}
     {% if partition.manifest.type == 'PSA-ROT' %}

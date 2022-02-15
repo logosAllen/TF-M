@@ -152,6 +152,12 @@ LR_CODE S_CODE_START S_CODE_SIZE {
         *(.bss.serv_runtime)
     }
 
+#if defined(CONFIG_TFM_PARTITION_META)
+    TFM_SP_META_PTR +0 ALIGN 32 {
+        *(.bss.SP_META_PTR_SPRTL_INST)
+    }
+#endif
+
     /**** PSA RoT RWZI starts here */
 {% for partition in partitions %}
     {% if partition.manifest.type == 'PSA-ROT' %}
