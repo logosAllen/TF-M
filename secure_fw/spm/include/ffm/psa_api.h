@@ -257,6 +257,7 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
 int32_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
                                     psa_status_t status);
 
+#if CONFIG_TFM_DOORBELL_API == 1
 /**
  * \brief Function body of \ref psa_norify.
  *
@@ -276,6 +277,7 @@ void tfm_spm_partition_psa_notify(int32_t partition_id);
  *                              currently asserted.
  */
 void tfm_spm_partition_psa_clear(void);
+#endif /* CONFIG_TFM_DOORBELL_API == 1 */
 
 /**
  * \brief Function body of \ref psa_panic.
