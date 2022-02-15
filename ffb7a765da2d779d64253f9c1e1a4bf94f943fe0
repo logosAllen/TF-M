@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02632ba1_94ea1ca9",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_cross.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-02-15T03:25:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee9cbe26_9a7fb865",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 6
+      },
+      "revId": "ffb7a765da2d779d64253f9c1e1a4bf94f943fe0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4a97819_825fb9d7",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96b8d32_0e50485f",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_cross.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-02-15T03:25:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4a97819_825fb9d7",
+      "range": {
+        "startLine": 356,
+        "startChar": 5,
+        "endLine": 356,
+        "endChar": 6
+      },
+      "revId": "ffb7a765da2d779d64253f9c1e1a4bf94f943fe0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48706092_93435468",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-15T03:22:54Z",
       "side": 1,
       "message": "Please use \u0027\u0027.",
+      "range": {
+        "startLine": 242,
+        "startChar": 44,
+        "endLine": 242,
+        "endChar": 45
+      },
+      "revId": "ffb7a765da2d779d64253f9c1e1a4bf94f943fe0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b92e29_e3a7de14",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-02-15T03:25:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48706092_93435468",
       "range": {
         "startLine": 242,
         "startChar": 44,
