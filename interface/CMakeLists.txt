@@ -15,6 +15,13 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/include/psa/framework_feature.h.in
                ${CMAKE_BINARY_DIR}/generated/interface/include/psa/framework_feature.h
                @ONLY)
 
+# Generate firmware update feature
+if (TFM_PARTITION_FIRMWARE_UPDATE)
+    configure_file(${CMAKE_CURRENT_SOURCE_DIR}/include/psa/update_config.h.in
+                   ${CMAKE_BINARY_DIR}/generated/interface/include/psa/update_config.h
+                   @ONLY)
+endif()
+
 if (TFM_MULTI_CORE_TOPOLOGY)
     include(${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload_ns.cmake)
     tfm_toolchain_reload_compiler()
