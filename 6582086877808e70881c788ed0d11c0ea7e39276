@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb35ebd3_f6af0c9f",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-15T05:51:29Z",
+      "side": 1,
+      "message": "Then you can use p_rtmd++ to find the next member.",
+      "parentUuid": "06d66b15_024d95fa",
+      "range": {
+        "startLine": 15,
+        "startChar": 27,
+        "endLine": 15,
+        "endChar": 56
+      },
+      "revId": "6582086877808e70881c788ed0d11c0ea7e39276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1038b768_028ed0ff",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83e0723a_a616dc9c",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-15T05:51:29Z",
+      "side": 1,
+      "message": "to make caller easier ;)\n\nCaller just need to care about buffer/size, no worry about lower/higher addresses.",
+      "parentUuid": "1038b768_028ed0ff",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "6582086877808e70881c788ed0d11c0ea7e39276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d541444c_c0f4cadb",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
@@ -100,6 +148,30 @@
       "writtenOn": "2022-02-15T02:55:17Z",
       "side": 1,
       "message": "If NOT CONFIG_METADATA, should be zero.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "6582086877808e70881c788ed0d11c0ea7e39276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5930bf_10885145",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-15T05:51:29Z",
+      "side": 1,
+      "message": "I removed this in the latest patchset.",
+      "parentUuid": "d541444c_c0f4cadb",
       "range": {
         "startLine": 60,
         "startChar": 4,
@@ -163,6 +235,30 @@
       "writtenOn": "2022-02-15T02:55:17Z",
       "side": 1,
       "message": "I think this be clearer:\n\n#ifdef CONFIG_META\n.entry \u003d sprt_main\n{if entry_point}\n.sub_entry \u003d entry_point,\n{elseif entry_init}\n.sub_entry \u003d  entry_init,\n{else}\n.sub_entry \u003d 0,\n{endif}\n#else /*CONFIG_META*/\n{if entry_point}\n.entry \u003d entry_point,\n{elseif entry_init}\n.entry \u003d  entry_init,\n{else}\n.entry \u003d 0,\n{endif}\n.sub_entry \u003d 0\n#endif /*CONFIG_META*/",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 38
+      },
+      "revId": "6582086877808e70881c788ed0d11c0ea7e39276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2487ed_ad26d324",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-15T05:51:29Z",
+      "side": 1,
+      "message": "This switch will be decided by tooling, then we can remove these ifdefs:\n\nin python:\n\n if (partition has stack)  entry \u003d xxx sub_entry \u003d xxxx else entry \u003d xxxx, sub_entry \u003d0;",
+      "parentUuid": "9a3e5918_01f264d3",
       "range": {
         "startLine": 128,
         "startChar": 0,
