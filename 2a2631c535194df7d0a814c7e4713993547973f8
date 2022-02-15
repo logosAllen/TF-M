@@ -74,6 +74,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4c78c22_833d5d8f",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-15T09:28:22Z",
+      "side": 1,
+      "message": "This could be NULL if sub_entry is NULL.\nIs this expected? Or how about always allocating the struct.",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "2a2631c535194df7d0a814c7e4713993547973f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ade6cf4_e4b843c2",
         "filename": "secure_fw/spm/include/interface/runtime_defs.h",
         "patchSetId": 11
