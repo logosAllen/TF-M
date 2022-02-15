@@ -243,6 +243,19 @@ as an example:
             cmake -G"Unix Makefiles" .. -DTFM_PLATFORM=arm/mps2/an521 -DTFM_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake -DTEST_S=ON -DTEST_NS=ON
             make install
 
+
+        .. note::
+           The latest Windows support long paths, but if you are less lucky you can reduce paths
+           by moving the build directory closer to the root by using the 'out of tree' build.
+           For example to build in ``C:\build`` folder you can:
+
+           .. code-block:: bash
+
+               cd trusted-firmware-m
+               cmake -G"Unix Makefiles" -S . -B C:/build -DTFM_PLATFORM=arm/mps2/an521 -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake -DCMAKE_BUILD_TYPE=Debug -DTEST_S=ON -DTEST_NS=ON
+               cmake --build C:/build -- install
+
+
 ###########################
 Run AN521 regression sample
 ###########################
