@@ -475,7 +475,7 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
 {
-    struct conn_handle_t *tmp_msg = NULL;
+    struct conn_handle_t *conn_handle = NULL;
     struct partition_t *partition = NULL;
     uint32_t privileged;
 
@@ -520,14 +520,14 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
      * Get message by signal from partition. It is a fatal error if getting
      * failed, which means the input signal is not correspond to an RoT service.
      */
-    tmp_msg = spm_get_handle_by_signal(partition, signal);
-    if (!tmp_msg) {
+    conn_handle = spm_get_handle_by_signal(partition, signal);
+    if (!conn_handle) {
         return PSA_ERROR_DOES_NOT_EXIST;
     }
 
-    tmp_msg->status = TFM_HANDLE_STATUS_ACTIVE;
+    conn_handle->status = TFM_HANDLE_STATUS_ACTIVE;
 
-    spm_memcpy(msg, &tmp_msg->msg, sizeof(psa_msg_t));
+    spm_memcpy(msg, &conn_handle->msg, sizeof(psa_msg_t));
 
     return PSA_SUCCESS;
 }
