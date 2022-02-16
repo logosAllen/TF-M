@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f257af2b_97f52177",
+        "filename": "platform/ext/target/arm/musca_b1/sse_200/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T03:32:28Z",
+      "side": 1,
+      "message": "Oops, I meant add blank lines.",
+      "parentUuid": "6ba1e789_363112be",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "94ff472d0e56e23126fdde3be74df136cac13f10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b85e04b9_4c5b75c1",
         "filename": "platform/ext/target/nxp/common/tfm_hal_isolation.c",
         "patchSetId": 1
