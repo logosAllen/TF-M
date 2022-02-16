@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6872e704_eeb2b2da",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-16T10:13:43Z",
+      "side": 1,
+      "message": "Why it is defined with const?\nThe value of msg is updated in the code.",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 183,
+        "endChar": 13
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2377357f_4f1a4b48",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-16T10:13:43Z",
+      "side": 1,
+      "message": "Better do not break the name rule. How about tfm_its_sfn?",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb17e1ba_b589540f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-16T10:13:43Z",
+      "side": 1,
+      "message": "Panic in failure is removed. Does SPM handles the failure case in SFN model?",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 26
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efcbe6f_593622ef",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-16T10:13:43Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 12
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2001a6_4233686b",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-16T10:13:43Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 246,
+        "startChar": 20,
+        "endLine": 246,
+        "endChar": 30
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2477ebd_a2da5704",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-16T10:13:43Z",
+      "side": 1,
+      "message": "Why not check again the expected read parameter(msg.in_size[0]) directly?",
+      "range": {
+        "startLine": 262,
+        "startChar": 15,
+        "endLine": 262,
+        "endChar": 39
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735da685_21b26745",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-16T10:13:43Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 267,
+        "startChar": 15,
+        "endLine": 267,
+        "endChar": 48
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9c5267_683f4012",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-16T10:13:43Z",
+      "side": 1,
+      "message": "Does the FF describes whether the system should panic in this case?",
+      "range": {
+        "startLine": 385,
+        "startChar": 8,
+        "endLine": 385,
+        "endChar": 44
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
