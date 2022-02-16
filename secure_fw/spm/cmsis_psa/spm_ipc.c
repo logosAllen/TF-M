@@ -233,7 +233,7 @@ struct conn_handle_t *spm_get_handle_by_signal(struct partition_t *p_ptn,
 
     return p_msg_iter;
 }
-#endif
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 
 struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
 {
@@ -337,7 +337,7 @@ struct conn_handle_t *spm_get_handle_by_user_handle(psa_handle_t msg_handle)
      *   1. Not a valid message handle. (The address of a message is not the
      *      address of a possible handle from the pool
      *   2. Handle not belongs to the caller partition (The handle is either
-     *      unused, or owned by anither partition)
+     *      unused, or owned by another partition)
      * Check the conditions above
      */
     int32_t partition_id;

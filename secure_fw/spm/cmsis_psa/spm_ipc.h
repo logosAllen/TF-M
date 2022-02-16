@@ -201,6 +201,7 @@ int32_t tfm_spm_free_conn_handle(struct service_t *service,
 
 /******************** Partition management functions *************************/
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
 /*
  * Lookup and grab the last spotted handles containing the message
  * by the given signal. Only ONE signal bit can be accepted in 'signal',
@@ -214,6 +215,7 @@ int32_t tfm_spm_free_conn_handle(struct service_t *service,
  */
 struct conn_handle_t *spm_get_handle_by_signal(struct partition_t *p_ptn,
                                                psa_signal_t signal);
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC */
 
 /**
  * \brief                   Get partition by Partition ID.
