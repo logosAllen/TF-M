@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62834219_e0888b9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T09:03:04Z",
+      "side": 1,
+      "message": "If you\u0027d like to try SFN backend, append the following configurations while building:\n-DCONFIG_TFM_SPM_BACKEND\u003dSFN -DTFM_PARTITION_PROTECTED_STORAGE\u003dOFF -DTFM_PARTITION_PLATFORM\u003dOFF\nAnd it supports NS test only:\n-DCONFIG_TFM_SPM_BACKEND\u003dSFN -DTFM_PARTITION_PROTECTED_STORAGE\u003dOFF -DTFM_PARTITION_PLATFORM\u003dOFF -DTEST_NS\u003dON\n\nThe IPC backend does not require extra configurations.",
+      "revId": "56be5f2b4181d88ca4e02c1fdc603eaf3638af00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
