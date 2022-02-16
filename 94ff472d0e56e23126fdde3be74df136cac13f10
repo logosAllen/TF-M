@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3a1964_3873e72f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T02:51:07Z",
+      "side": 1,
+      "message": "I\u0027d suggest rebasing it to master.",
+      "revId": "94ff472d0e56e23126fdde3be74df136cac13f10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882ea3d3_cc44f2c6",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T02:51:07Z",
+      "side": 1,
+      "message": "It is being put within the PT_PRIV_RWZI, which is configured to privileged RW only, causing MPU region overlap.\nPlease put it before PT_SRAM_WATERMARK as where it is put in GCC linker script.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 6
+      },
+      "revId": "94ff472d0e56e23126fdde3be74df136cac13f10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824d27fc_3e7d5d53",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T02:51:07Z",
+      "side": 1,
+      "message": "Please move it to water mark.\nHi @Thomas-IAR, Please have a look.\nWe\u0027d like this section to be configured as all-privilege RW.\nPlease check if it overlaps with other regions:\n- PT_RO\n- PT_PRIV_RWZI\n- A-RoT PRIVATE_DATA",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 6
+      },
+      "revId": "94ff472d0e56e23126fdde3be74df136cac13f10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62868a7d_362b0ce0",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T02:51:07Z",
+      "side": 1,
+      "message": "Please add blank lines around the code block.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "revId": "94ff472d0e56e23126fdde3be74df136cac13f10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba1e789_363112be",
+        "filename": "platform/ext/target/arm/musca_b1/sse_200/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T02:51:07Z",
+      "side": 1,
+      "message": "platform/ext/target/arm/musca_b1/sse_200/tfm_hal_isolation.c",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "94ff472d0e56e23126fdde3be74df136cac13f10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85e04b9_4c5b75c1",
+        "filename": "platform/ext/target/nxp/common/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T02:51:07Z",
+      "side": 1,
+      "message": "This platform does not support isolation L3.\nI don\u0027t think it\u0027s necessary to change it?",
+      "revId": "94ff472d0e56e23126fdde3be74df136cac13f10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2270bb_2eea9574",
+        "filename": "platform/ext/target/nxp/common/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T02:51:07Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "94ff472d0e56e23126fdde3be74df136cac13f10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d28783_1ccdb274",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/secure/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T02:51:07Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "94ff472d0e56e23126fdde3be74df136cac13f10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
