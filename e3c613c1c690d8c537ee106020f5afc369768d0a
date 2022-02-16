@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed346354_57428ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T07:53:35Z",
+      "side": 1,
+      "message": "Verified on AN521 regressions, both GCC and armclang, with -DCONFIG_TFM_PARTITION_META\u003dON -DTFM_ISOLATION_LEVEL\u003d3.",
+      "revId": "e3c613c1c690d8c537ee106020f5afc369768d0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
