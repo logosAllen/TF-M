@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c73472_f1c2ea46",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T07:54:16Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "7de1ef3f_7d53dc16",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "2a2631c535194df7d0a814c7e4713993547973f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9743abd9_c32c1df0",
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0397b49a_46252bba",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T07:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9743abd9_c32c1df0",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "2a2631c535194df7d0a814c7e4713993547973f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6180713_9620d5d0",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-02-16T02:18:35Z",
       "side": 1,
       "message": "Is this necessary?",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "2a2631c535194df7d0a814c7e4713993547973f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a760dbe_f7c1def4",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-16T07:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6180713_9620d5d0",
       "range": {
         "startLine": 18,
         "startChar": 10,
