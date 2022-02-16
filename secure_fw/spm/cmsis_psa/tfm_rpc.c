@@ -115,8 +115,7 @@ void tfm_rpc_client_call_handler(void)
 
 void tfm_rpc_client_call_reply(const void *owner, int32_t ret)
 {
-    const struct conn_handle_t *hdl =
-                                    (const struct conn_handle_t *)owner;
+    const struct conn_handle_t *hdl = (const struct conn_handle_t *)owner;
 
     rpc_ops.reply(hdl->caller_data, ret);
 }

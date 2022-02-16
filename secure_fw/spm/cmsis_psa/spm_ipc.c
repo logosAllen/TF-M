@@ -205,24 +205,24 @@ int32_t tfm_spm_free_conn_handle(struct service_t *service,
 struct conn_handle_t *spm_get_handle_by_signal(struct partition_t *p_ptn,
                                                psa_signal_t signal)
 {
-    struct conn_handle_t *p_msg_iter;
-    struct conn_handle_t **pr_msg_iter, **last_found_msg_holder = NULL;
+    struct conn_handle_t *p_hdl_iter;
+    struct conn_handle_t **pr_hdl_iter, **last_found_hdl_holder = NULL;
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
     uint32_t nr_found_msgs = 0;
 
     CRITICAL_SECTION_ENTER(cs_assert);
 
     /* Return the last found message which applies a FIFO mechanism. */
-    UNI_LIST_FOREACH_NODE_PNODE(pr_msg_iter, p_msg_iter, p_ptn, p_handles) {
-        if (p_msg_iter->service->p_ldinf->signal == signal) {
-            last_found_msg_holder = pr_msg_iter;
+    UNI_LIST_FOREACH_NODE_PNODE(pr_hdl_iter, p_hdl_iter, p_ptn, p_handles) {
+        if (p_hdl_iter->service->p_ldinf->signal == signal) {
+            last_found_hdl_holder = pr_hdl_iter;
             nr_found_msgs++;
         }
     }
 
-    if (last_found_msg_holder) {
-        p_msg_iter = *last_found_msg_holder;
-        UNI_LIST_REMOVE_NODE_BY_PNODE(last_found_msg_holder, p_handles);
+    if (last_found_hdl_holder) {
+        p_hdl_iter = *last_found_hdl_holder;
+        UNI_LIST_REMOVE_NODE_BY_PNODE(last_found_hdl_holder, p_handles);
 
         if (nr_found_msgs == 1) {
             p_ptn->signals_asserted &= ~signal;
@@ -231,9 +231,9 @@ struct conn_handle_t *spm_get_handle_by_signal(struct partition_t *p_ptn,
 
     CRITICAL_SECTION_LEAVE(cs_assert);
 
-    return p_msg_iter;
+    return p_hdl_iter;
 }
-#endif
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 
 struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
 {
@@ -337,7 +337,7 @@ struct conn_handle_t *spm_get_handle_by_user_handle(psa_handle_t msg_handle)
      *   1. Not a valid message handle. (The address of a message is not the
      *      address of a possible handle from the pool
      *   2. Handle not belongs to the caller partition (The handle is either
-     *      unused, or owned by anither partition)
+     *      unused, or owned by another partition)
      * Check the conditions above
      */
     int32_t partition_id;
