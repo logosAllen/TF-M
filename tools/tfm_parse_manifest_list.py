@@ -86,7 +86,7 @@ def get_single_macro_def_from_file(file_name, macro_name):
 
     return macro_def
 
-def manifest_validation(partition_manifest, pid):
+def manifest_validation(manifest, pid):
     """
     This function validates FF-M compliance for partition manifest, and sets
     default values for optional attributes.
@@ -94,13 +94,24 @@ def manifest_validation(partition_manifest, pid):
     More validation items will be added.
     """
 
-    service_list = partition_manifest.get('services', [])
-    irq_list     = partition_manifest.get('irqs', [])
+    service_list = manifest.get('services', [])
+    irq_list     = manifest.get('irqs', [])
 
+    # Every PSA Partition must has at least either a secure service or an IRQ
     if (pid == None or pid >= TFM_PID_BASE) \
        and len(service_list) == 0 and len(irq_list) == 0:
         raise Exception('{} must declare at least either a secure service or an IRQ!'
-                        .format(partition_manifest['name']))
+                        .format(manifest['name']))
+
+    # "model" validation:
+    model = manifest.get('model', None)
+    if manifest['psa_framework_version'] != 1.0 and model == None:
+        raise Exception('{} is missing the "model" attribute'.format(manifest['name']))
+
+    # entry_point validation
+    if (model == 'IPC' or manifest['psa_framework_version'] == 1.0) \
+            and 'entry_point' not in manifest.keys():
+        raise Exception('{} is missing the "entry_point" attribute'.format(manifest['name']))
 
     # Service FF-M manifest validation
     for service in service_list:
@@ -115,7 +126,7 @@ def manifest_validation(partition_manifest, pid):
         else:
             sid_list.append(service['sid'])
 
-    return partition_manifest
+    return manifest
 
 def process_partition_manifests(manifest_lists, isolation_level, backend):
     """
