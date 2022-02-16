@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e51a33_2cf5c18d",
+        "filename": "platform/ext/target/arm/musca_s1/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-02-16T19:28:21Z",
+      "side": 1,
+      "message": "UART flow control is usually TX+RX or none in practice hence a single option would be enough. Optional comment.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 8
+      },
+      "revId": "2f82f8fe52abd577062013ea447b0007ca6ac3b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
