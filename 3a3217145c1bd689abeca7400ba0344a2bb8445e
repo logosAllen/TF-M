@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ba4790_c270cdb2",
+        "filename": "bl1/bl1_1/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T10:03:28Z",
+      "side": 1,
+      "message": "Seems only integrity is checked against bl1_2 image. Authority is not checked. Can you help me understand the reason?",
+      "revId": "3a3217145c1bd689abeca7400ba0344a2bb8445e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5deabab_3370c2ba",
+        "filename": "bl1/bl1_2/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T10:03:28Z",
+      "side": 1,
+      "message": "Here the NV counter should be read for BL2 image, right? Just like in BL2, there are NV counter for the secure image and the nonsecure image.",
+      "range": {
+        "startLine": 47,
+        "startChar": 42,
+        "endLine": 47,
+        "endChar": 71
+      },
+      "revId": "3a3217145c1bd689abeca7400ba0344a2bb8445e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e86dfa_a78a43f9",
+        "filename": "bl1/bl1_2/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T10:03:28Z",
+      "side": 1,
+      "message": "Why signature is not checked here?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "3a3217145c1bd689abeca7400ba0344a2bb8445e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
