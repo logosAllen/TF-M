@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b2ea17_13e1ee5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T01:06:55Z",
+      "side": 1,
+      "message": "Make SFN partition IPC compatible",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "7498372733f26419fa82821ecbf5651308b8e014",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d33791c3_a681ab44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T01:06:55Z",
+      "side": 1,
+      "message": "To support SFN partitions, member \u0027sfn\u0027 has to be available in the service load info. SFN partition\u0027s signals are assigned internally which won\u0027t be exposed to clients.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "7498372733f26419fa82821ecbf5651308b8e014",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6756cff6_d2ffca19",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T01:06:55Z",
+      "side": 1,
+      "message": "if (IS_SFN(p_partition-\u003ep_ldinf)) {\n    service_setting |\u003d (1 \u003c\u003c i);\n} else {\n    service_setting |\u003d p_servldinf[i].signal;\n}\n\n...",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 24
+      },
+      "revId": "7498372733f26419fa82821ecbf5651308b8e014",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ec1ae2_27f79f2f",
+        "filename": "secure_fw/spm/include/load/service_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T01:06:55Z",
+      "side": 1,
+      "message": "signal can be removed here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "7498372733f26419fa82821ecbf5651308b8e014",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ba6d3d_6fbcc54d",
+        "filename": "tools/templates/manifestfilename.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T01:06:55Z",
+      "side": 1,
+      "message": "Here looks like you generated signals even for SFN partitions which is unnecessary. If current partition is IPC we can generate signals, otherwise just do nothing here.\n\nThe signal is updated in the load info with \u0027digit numbers\u0027 but not in header files.",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "7498372733f26419fa82821ecbf5651308b8e014",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded4c903_385d0f95",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T01:06:55Z",
+      "side": 1,
+      "message": "signal is unnecessary for SFN partitions.",
+      "range": {
+        "startLine": 174,
+        "startChar": 13,
+        "endLine": 174,
+        "endChar": 36
+      },
+      "revId": "7498372733f26419fa82821ecbf5651308b8e014",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
