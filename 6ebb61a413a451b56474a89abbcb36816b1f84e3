@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc10e20_9ba26621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "Hi,\n\nThanks for the doc, I am not here to nitpick but want to ask we guys treat BL1, which is expected to be the ROMCODE, seriously. I saw mixed purposes in the description, so please do spend some time to review the design goals and decide what kinds of component we can provide.",
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038c4e5d_82f79ff1",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "\u0027d better define what BL1/Bl2 is (or provide links) somewhere. From the context we guess it is ROMCODE but it is not \u0027defined\u0027 so not formal.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 4
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867c7f53_a95bdc26",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "This is an experience-based conclusion from A-class, which is not precisely described. We should clarify it clearer, for example:\n\nA limit-sized ROM code is required to provide the root trust from booting because this Secure ROM that has a higher cost needs to be isolated from other general storage.",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db653c15_265bca7c",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "Do not assume everyone has a BL2, in M it is totally replace-able. You can replace it with:\n\nThe followed-up images, a second-stage bootloader e.g.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8049a8e1_b5ae9a45",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "ROMCODE are generally customized and close source, even it is derived from an open-source project. To make the user easier, we need to cover formal functionalities inside this ROMCODE, otherwise, fewer people would use that.\n\nWe need to list done some features here to provide direct input, such as:\n\nThis BL1/ROMCODE includes these features:\n\n- An image layout and example assembling tools on HOST to showcase how secure images are assembled.\n- An PKI based secure boot mechanism.\n- A device lifecycle management mechanism (Optional in constrained devices).\n\nAnd here we\u0027d better references specification to provide to be authoritative. Not sure if ATG has specs.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b55a3f7_02162909",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "This whole paragraph exceeds the original goals, covers BL2 functionalities into BL1 and created overlap between components.\n\nPlease make sure if we do need a swiss army knife like design or keep simple and leave chances to other comps.\n\nIf ROMCODE needs to manage security features, there has to be a cryptography library for it. Separate the crypto library into pieces and bind the necessary part to ROMCODE; share the common part to save size or just duplicate the smallest set of some algorithms are both valid options. And for ROMCODE, it just acts as an individual component (Sharing or not is the followed up images\u0027 duty, as the functions address in ROMCODE are known so if there is an exported map file is okay to be referenced).",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 68
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03625830_0a3e66a8",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "This is common sense and what is the purpose to put it here? Are we telling that our BL1 has been fully tested, verified just eat it or require the customer to test it fully and we just put a reference design here without warranty?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c3e948_c6710d4d",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "This is the challenages from size perspective.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c034f5_0440a9f5",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "Make a decision here.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 9
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3ae3bf_ee3f2d29",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "Are you sure this is a popular user scenario? From my old knowledge of OTP, unless we have a RAM for mapping the OTP, or the instruction branching will read the same OTP address for multiple times, which reduces the life of OTP much. And OTP performance is not good compared to CODE ROM, also the OTP costs more than ROM -- maybe my knowledge is out of date.",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 64
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b1c565_147c65eb",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "This does not make sense unless one device is buggy all the time. The production needs to be stable for big amount shipment. Found serious problems in ROM and OTP both need to notify the production line to change. One change the ROM bitfile another change the production data to be provisioned.\n\nOr you are thinking we still have one other chance if problem just appear in the BL1_2 -- this is not rational which means you are guessing. Then if we separate BL1 into more pieces and it would be much more safer?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab980ce9_99c112bc",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "This is BL2\u0027s problem unless you included BL2 OTA update into ROMCODE\u0027s scope.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3324190c_cf9ec25e",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "You mentioned 50K in the upper, so is 50K regarded as big or small?",
+      "range": {
+        "startLine": 65,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc1864c_1c0570cd",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "I heard CC312 had sbromlib; but it binds the lifecycle managment with OTP (If my old knowledge is correct), so which means BL1 user has to find themselves a hardware acceletor, or just CC?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 7
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74ae5dc_71f7d3e4",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "Put a formal page here, or it sounds like a toy. The FIH needs standard design, verficiation enviourment and verification result. We got a couple further more things to do to make these things seriously.",
+      "range": {
+        "startLine": 93,
+        "startChar": 42,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a0e55d_53637445",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T06:50:14Z",
+      "side": 1,
+      "message": "Assign a specific namespace for these headers. We got multiple HALs and uses no namespace and now it is trouble.",
+      "range": {
+        "startLine": 142,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 39
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
