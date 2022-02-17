@@ -70,6 +70,30 @@
       },
       "revId": "db3e64f3299de98f05fd1dc56f296ee553bb12b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5abd2439_16194dc6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-02-17T15:34:37Z",
+      "side": 1,
+      "message": "I agree on removing the check on line 501 (as in my follow up comment - apologies for the confusion);\n\nWhat I mean with \"more than one block\" is that actually the output_size is not tied to anything in particular, it\u0027s just the size of the output buffer presented to the API. Hence it makes little sense to perform the check on line 501. At the same time though, the call to cc3xx_aes_crypt(...) was using output_size as \"size of the remaining data to encrypt\", while in your patch this changes to a block_size, it should be really just equal to the unprocessed_size, i.e. flush any unprocessed_size remaining to encrypt (i.e. what is contained by the unprocessed_data buffer).",
+      "parentUuid": "3f2caca2_b7df7713",
+      "range": {
+        "startLine": 511,
+        "startChar": 20,
+        "endLine": 511,
+        "endChar": 41
+      },
+      "revId": "db3e64f3299de98f05fd1dc56f296ee553bb12b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
