@@ -112,6 +112,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74cab57c_b83c83b3",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T07:21:22Z",
+      "side": 1,
+      "message": "This seems not to be suitable for a design docs. It is a bit subjective.",
+      "range": {
+        "startLine": 20,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16b895f_79d22fd6",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T07:21:22Z",
+      "side": 1,
+      "message": "Ditto. Technical writing should avoid to be subjective.",
+      "range": {
+        "startLine": 25,
+        "startChar": 30,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b55a3f7_02162909",
         "filename": "docs/technical_references/design_docs/bl1.rst",
         "patchSetId": 2
@@ -128,6 +174,75 @@
         "startChar": 0,
         "endLine": 26,
         "endChar": 68
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c49ea8_0c9456be",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T07:21:22Z",
+      "side": 1,
+      "message": "a further feature should be enough. There is not standard to judge whether a feature is advanced or not.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8617c700_6c020af6",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T07:21:22Z",
+      "side": 1,
+      "message": "What kind of security issue? From the description, it give us the feeling that it means that all the security issues can be prevented by ...",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6abb1f_f7a8f14c",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T07:21:22Z",
+      "side": 1,
+      "message": "In technical writing, the word \"best\" should be avoided. The information should be correct. No one can 100% confident that this way is \"best\".",
+      "range": {
+        "startLine": 34,
+        "startChar": 61,
+        "endLine": 36,
+        "endChar": 53
       },
       "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -174,6 +289,29 @@
         "startChar": 0,
         "endLine": 44,
         "endChar": 48
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6b488b_9c4857a4",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T07:21:22Z",
+      "side": 1,
+      "message": "Is there any data or judge standard showing the current image signing format does not meet the simplicity requirement? This description is very subjective.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 11
       },
       "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -250,6 +388,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1bf717c_c7ba74aa",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T07:21:22Z",
+      "side": 1,
+      "message": "comparing with ?",
+      "range": {
+        "startLine": 58,
+        "startChar": 36,
+        "endLine": 58,
+        "endChar": 70
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab980ce9_99c112bc",
         "filename": "docs/technical_references/design_docs/bl1.rst",
         "patchSetId": 2
@@ -319,6 +480,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68058492_9cecb962",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T07:21:22Z",
+      "side": 1,
+      "message": "This description is not suitable for a design doc.",
+      "range": {
+        "startLine": 81,
+        "startChar": 26,
+        "endLine": 82,
+        "endChar": 8
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d74ae5dc_71f7d3e4",
         "filename": "docs/technical_references/design_docs/bl1.rst",
         "patchSetId": 2
@@ -335,6 +519,29 @@
         "startChar": 42,
         "endLine": 93,
         "endChar": 58
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0332d9cf_31beba8b",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-17T07:21:22Z",
+      "side": 1,
+      "message": "This description does not explain what\u0027s the meaning of macro like PROVISIONING_DATA_START.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 18
       },
       "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
