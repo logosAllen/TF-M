@@ -46,6 +46,30 @@
       },
       "revId": "2f82f8fe52abd577062013ea447b0007ca6ac3b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0ae06f_ad82f52b",
+        "filename": "platform/ext/target/arm/musca_s1/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2022-02-17T10:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f22873c_ce152ba1",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 8
+      },
+      "revId": "2f82f8fe52abd577062013ea447b0007ca6ac3b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
