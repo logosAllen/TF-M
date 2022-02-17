@@ -34,6 +34,24 @@
       "parentUuid": "3cf32d8b_cc4c8fc2",
       "revId": "5b922a292ea79e1ab606cc877c600460222939cf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d411ff9d_318e6381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-02-17T09:39:04Z",
+      "side": 1,
+      "message": "I see what you mean. Even though the reported output_size is zero, without this patch we might still be writing in the buffer. I will check that more thoroughly, as I was just printing the output based on the reported output_size value.",
+      "parentUuid": "93cf9f56_103f001e",
+      "revId": "5b922a292ea79e1ab606cc877c600460222939cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
