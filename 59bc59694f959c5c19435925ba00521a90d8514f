@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3a40e8_3e09ca4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T02:42:28Z",
+      "side": 1,
+      "message": "Basically fine, just concept level comment to be replied.\n\nPlease do remember, code sharing is going to be extended to partition level in future to support dynamic partition loading (This feature allows very big user cases possible to be hold in one platform), hence make this feature eaiser to be understood and changed is one of the key requirements.\n\nTo support this dynamic things:\n\n- The exported symbol table needs to be configurable;\n",
+      "revId": "59bc59694f959c5c19435925ba00521a90d8514f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2a3407_91b9f3dd",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-17T02:42:28Z",
+      "side": 1,
+      "message": "Well, my direct input is that these symbols are not constant during dev process so it would be good if we put it in a standalone file for easier maintainance instead of embedding it in the project settings (our porject setting is CMake).",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 20
+      },
+      "revId": "59bc59694f959c5c19435925ba00521a90d8514f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
