@@ -22,6 +22,30 @@
       },
       "revId": "db3e64f3299de98f05fd1dc56f296ee553bb12b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b68923_e5c10b8c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-02-17T13:46:48Z",
+      "side": 1,
+      "message": "After further analysis, I think the usage of output_size in the first place (or block_size in the patch) here is not correct. Output size is just the size of the output buffer passed as input, while here we are trying to finish the encryption of operation-\u003eunprocessed_size. Do you agree?",
+      "parentUuid": "6b66663c_06ce815d",
+      "range": {
+        "startLine": 511,
+        "startChar": 20,
+        "endLine": 511,
+        "endChar": 41
+      },
+      "revId": "db3e64f3299de98f05fd1dc56f296ee553bb12b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
