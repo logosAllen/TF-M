@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d79bb4_cb52e712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2022-02-17T10:28:57Z",
+      "side": 1,
+      "message": "Thanks for looking at the code. I answered your comment below.",
+      "revId": "af1e4cb6f3db1e65fbfc4ff850a128e51803f2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df26f637_75e6f15a",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-02-17T08:33:50Z",
       "side": 1,
       "message": "according to the PSA Attestation API spec (avaiable from here:\nhttps://developer.arm.com/architectures/architecture-security-features/platform-security), this condition is usually equal or greater, the only exception is the instance id. So, e.g. measurement value and signer_id can be longer than 32 bytes.",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 33
+      },
+      "revId": "af1e4cb6f3db1e65fbfc4ff850a128e51803f2d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab4fc7d_b08a64b0",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2022-02-17T10:28:57Z",
+      "side": 1,
+      "message": "The ultimate goal is to make this accept parameters. See https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13972/1/tools/iat-verifier/iatverifier/verifiers.py#372 and https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13972/1/tools/iat-verifier/iatverifier/verifiers.py#399",
+      "parentUuid": "df26f637_75e6f15a",
       "range": {
         "startLine": 200,
         "startChar": 7,
