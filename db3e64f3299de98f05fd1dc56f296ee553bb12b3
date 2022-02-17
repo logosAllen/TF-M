@@ -142,6 +142,30 @@
       },
       "revId": "db3e64f3299de98f05fd1dc56f296ee553bb12b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5954ec73_b37d4347",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-02-17T16:41:49Z",
+      "side": 1,
+      "message": "Let me think about it some more and maybe come up with a test to try to discover some corner case - apologies for the delay but thinking about all the combinations of lengths and calls is quite intricated.",
+      "parentUuid": "27333028_54a3c272",
+      "range": {
+        "startLine": 511,
+        "startChar": 20,
+        "endLine": 511,
+        "endChar": 41
+      },
+      "revId": "db3e64f3299de98f05fd1dc56f296ee553bb12b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
