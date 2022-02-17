@@ -101,6 +101,9 @@ target_compile_definitions(tfm_spm
         $<$<STREQUAL:${CONFIG_TFM_FP},hard>:CONFIG_TFM_FP=2>
         $<$<STREQUAL:${CONFIG_TFM_FP},soft>:CONFIG_TFM_FP=0>
         $<$<BOOL:${CONFIG_TFM_DOORBELL_API}>:CONFIG_TFM_DOORBELL_API=1>
+    PUBLIC
+        # For __ARM_ARCH_8_1M_MAIN__ definition
+        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<BOOL:${PLATFORM_ARCH_8_1M_SUPPORT}>>:__ARM_ARCH_8_1M_MAIN__>
 )
 
 target_compile_options(tfm_spm
