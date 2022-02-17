@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2021, Arm Limited. All rights reserved.
+# Copyright (c) 2021-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -10,7 +10,7 @@
 # that uses this platform. In practise this is normally compiler definitions and
 # variables related to hardware.
 
-# Set architecture and CPU
-set(TFM_SYSTEM_PROCESSOR cortex-m55)
+# Set architecture
 set(TFM_SYSTEM_ARCHITECTURE armv8.1-m.main)
+set(CONFIG_TFM_FP_ARCH "fpv5-sp-d16")
 set(TFM_SYSTEM_MVE OFF)
