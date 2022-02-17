@@ -139,12 +139,31 @@ Here is a manifest reference example for the IPC model:
     ]
   }
 
-.. Note::
-    A TF-M regression test service calls other RoT services for test. But it
-    can still run other tests if some of the RoT services are disabled.
-    TF-M defines a ``"weak_dependencies"`` attribute in partition manifests of
-    regression test partitions to describe test service access to other RoT
-    services. It *shall* be only used for TF-M regression test services.
+TF-M Test Partition Specific Attributes
+---------------------------------------
+weak_dependencies
+*****************
+A TF-M regression test Partition calls other RoT services for test. But it
+can still run other tests if some of the RoT services are disabled.
+TF-M defines a ``"weak_dependencies"`` attribute in partition manifests of
+regression test partitions to describe test service access to other RoT
+services. It *shall* be only used for TF-M regression test services.
+
+model
+*****
+A TF-M regression test Partition may support both the SFN and IPC model.
+The actual model being used follows the SPM backend enabled.
+
+The TF-M build system supports this by allowing Secure Partitions to set
+the ``model`` attribute to ``dual``.
+The manifest tool will then change it to the corresponding value according
+to the current backend selected.
+
+The Test Partitions use the following definitions to know what model is being
+build:
+
+- ``<<partition_name>>_MODEL_IPC``, ``1`` if IPC model is used.
+- ``<<partition_name>>_MODEL_SFN``, ``1`` if SFN model is used.
 
 Secure Partition ID Distribution
 --------------------------------
