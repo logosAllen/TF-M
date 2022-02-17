@@ -6,3 +6,5 @@
 #-------------------------------------------------------------------------------
 
 set(PLATFORM_ARCH_8_1M_SUPPORT ON)
+
+set(PLATFORM_FPU_IRQ_TEST_SUPPORT       ON          CACHE BOOL      "Platform supports FP IRQ tests")
