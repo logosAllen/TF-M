@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24155d33_97b39068",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-17T02:54:25Z",
+      "side": 0,
+      "message": "This is merged into tfm_crypto_call_srv around line 133",
+      "range": {
+        "startLine": 186,
+        "startChar": 20,
+        "endLine": 186,
+        "endChar": 40
+      },
+      "revId": "326a3ef732e643c02fff200898cd0a113c725e7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
