@@ -118,6 +118,30 @@
       },
       "revId": "db3e64f3299de98f05fd1dc56f296ee553bb12b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27333028_54a3c272",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-02-17T16:15:25Z",
+      "side": 1,
+      "message": "The unprocessed_size will always be the same as the block_size. The add_padding function in line 479 will make sure that these two are the same, right? \nSince in the finish function we are not allowed to have unprocessed_size !\u003d block_size, doesn\u0027t this look more clear? Since what you are proposing is equivalent (in logic) I am happy to change it to unprocessed_size if you prefer it :)",
+      "parentUuid": "5abd2439_16194dc6",
+      "range": {
+        "startLine": 511,
+        "startChar": 20,
+        "endLine": 511,
+        "endChar": 41
+      },
+      "revId": "db3e64f3299de98f05fd1dc56f296ee553bb12b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
