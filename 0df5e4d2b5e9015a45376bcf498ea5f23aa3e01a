@@ -22,6 +22,75 @@
       },
       "revId": "0df5e4d2b5e9015a45376bcf498ea5f23aa3e01a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be2f562_a01ddfeb",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-17T08:54:50Z",
+      "side": 1,
+      "message": "According to PSA Attestation API this is called Hardware version.",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "0df5e4d2b5e9015a45376bcf498ea5f23aa3e01a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aedbf8b3_fbdf95d7",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-17T08:54:50Z",
+      "side": 1,
+      "message": "IMO, this is a bit contradictory in the PSA Attestation API spec. It is indeed not required according to chapter 3.1.1, but there is this sentence in the text: \n\n\"This field must be present to be compliant with the PSA-SM.\"\n\nIs it possible to at least print a warning if the signer_id is missing?",
+      "range": {
+        "startLine": 170,
+        "startChar": 41,
+        "endLine": 170,
+        "endChar": 58
+      },
+      "revId": "0df5e4d2b5e9015a45376bcf498ea5f23aa3e01a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45dbf96_307cc249",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-17T08:54:50Z",
+      "side": 1,
+      "message": "Current TF-M implementation produces a token according to PSA_IOT_PROFILE_1 spec. Might rename to:\nPSAIoTProfile1TokenVerifier\n\nLater TF-M might produce tokens according to distinct profiles",
+      "range": {
+        "startLine": 356,
+        "startChar": 6,
+        "endLine": 356,
+        "endChar": 9
+      },
+      "revId": "0df5e4d2b5e9015a45376bcf498ea5f23aa3e01a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
