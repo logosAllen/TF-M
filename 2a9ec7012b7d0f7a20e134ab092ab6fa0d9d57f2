@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1c547e_65abd03e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2022-02-17T10:23:56Z",
+      "side": 1,
+      "message": "Thanks for looking at the change. I answered your comments below.",
+      "revId": "2a9ec7012b7d0f7a20e134ab092ab6fa0d9d57f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57f123bc_006050fb",
@@ -26,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9ed8cf1_62e1e2f4",
+        "filename": "tools/iat-verifier/iatverifier/verify.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2022-02-17T10:23:56Z",
+      "side": 1,
+      "message": "It is true that in this patchset the verify() function uses no object members neither in the base class nor in the children. However later the claims (well, at least some of them) will accept parameters, and those will be used by verify. For example here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13972/1/tools/iat-verifier/iatverifier/verifiers.py#384\n\nSo I\u0027d rather leave it as it is instead of changing it now, and then back in a later patchset.",
+      "parentUuid": "57f123bc_006050fb",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "2a9ec7012b7d0f7a20e134ab092ab6fa0d9d57f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47bf27ae_6a2518c0",
         "filename": "tools/iat-verifier/iatverifier/verify.py",
         "patchSetId": 1
@@ -37,6 +78,30 @@
       "writtenOn": "2022-02-16T18:42:16Z",
       "side": 1,
       "message": "How about making an explicit list instead of this magic?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 52
+      },
+      "revId": "2a9ec7012b7d0f7a20e134ab092ab6fa0d9d57f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3e1df9_047bcd82",
+        "filename": "tools/iat-verifier/iatverifier/verify.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2022-02-17T10:23:56Z",
+      "side": 1,
+      "message": "This is here to mimic the behaviour of the original (see validation_funcs). \n\nHowever this is going to be removed in a later patchset as this construct only collects verifiers from this module, and the goal is the refactor to be able to add claims without changing the source. See https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13969/1/tools/iat-verifier/iatverifier/verifiers.py#b167",
+      "parentUuid": "47bf27ae_6a2518c0",
       "range": {
         "startLine": 168,
         "startChar": 0,
