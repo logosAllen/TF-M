@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877956a1_12111445",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-02-17T02:53:23Z",
+      "side": 1,
+      "message": "This client_id seems unused, there is already a \"client_id\" inside psa_msg_t.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 43
+      },
+      "revId": "3dcb6727ad8747db07730ea095d9062dc3e2986d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
