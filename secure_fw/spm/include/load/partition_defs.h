@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -46,8 +48,12 @@
 #define PTR_TO_REFERENCE(x)                     (uintptr_t)(x)
 #define REFERENCE_TO_PTR(x, t)                  (t)(x)
 
+#if TFM_LVL == 1
+#define IS_PARTITION_PSA_ROT(pldi)              (true)
+#else
 #define IS_PARTITION_PSA_ROT(pldi)              (!!((pldi)->flags \
                                                      & PARTITION_MODEL_PSA_ROT))
+#endif
 #define IS_PARTITION_IPC_MODEL(pldi)            (!!((pldi)->flags \
                                                          & PARTITION_MODEL_IPC))
 

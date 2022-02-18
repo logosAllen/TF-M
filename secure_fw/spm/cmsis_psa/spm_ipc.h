@@ -1,6 +1,7 @@
 /*
  * Copyright (c) 2020-2022, Arm Limited. All rights reserved.
- * Copyright (c) 2021, Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2021-2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -28,13 +29,9 @@
 #define TFM_PARTITION_UNPRIVILEGED_MODE         (0U)
 #define TFM_PARTITION_PRIVILEGED_MODE           (1U)
 
-#if TFM_LVL == 1
-#define GET_PARTITION_PRIVILEGED_MODE(p_ldinf)     TFM_PARTITION_PRIVILEGED_MODE
-#else
 #define GET_PARTITION_PRIVILEGED_MODE(p_ldinf)  \
             (IS_PARTITION_PSA_ROT(p_ldinf) ? TFM_PARTITION_PRIVILEGED_MODE : \
                                              TFM_PARTITION_UNPRIVILEGED_MODE)
-#endif
 #define GET_CURRENT_PARTITION_PRIVILEGED_MODE() \
             (GET_PARTITION_PRIVILEGED_MODE( \
                       ((struct partition_t *)GET_CURRENT_COMPONENT())->p_ldinf))
