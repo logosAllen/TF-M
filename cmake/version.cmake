@@ -4,4 +4,8 @@
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
-set(TFM_VERSION 1.5.0)
+
+execute_process(COMMAND git describe --tags --always
+    OUTPUT_VARIABLE TFM_VERSION_FULL)
+
+string(REGEX MATCH "[0-9]+\\.[0-9]+\\.[0-9]+" TFM_VERSION ${TFM_VERSION_FULL})
