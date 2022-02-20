@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a02fa3f_7a96412b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-20T09:37:40Z",
+      "side": 1,
+      "message": "Hi Chris,\n\n\u0027privileged\u0027 and \u0027non-privileged\u0027 are implementation-specific (hardware-specific) concepts;\nPRoT and ARoT are FFM specific concepts;\n\nIt\u0027s platform\u0027s decision to assign domains with privileged setting or not under different configurations, and under isolation level 1, ARoT is treat as privileged. We do the checking in platform code to indicate this usage. The checking in platform source is trying to get privileged setting by reading PRoT/ARoT setting, and platform can assume under level 1, both ARoT and PRoT are privileged.\n\nMoving it into partiton-defs.h would assume PRoT is always TRUE under level 1, which is not a correct general concept. (ARoT under level 1 is assigned as privileged, not ARoT under level 1 is PRoT).\n",
+      "revId": "952d957ffaf73ba368e06f97fd7c3377ffd78a98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
