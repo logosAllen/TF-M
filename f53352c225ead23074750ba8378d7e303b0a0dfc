@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8faa8b12_cb5b7177",
+        "filename": "platform/ext/target/arm/mps2/an519/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T10:05:27Z",
+      "side": 1,
+      "message": "Can you add a blank line between actual logic and ARG_UNUSED()?",
+      "revId": "f53352c225ead23074750ba8378d7e303b0a0dfc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
