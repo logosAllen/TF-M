@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde87ccd_55813c78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-02-21T11:00:19Z",
+      "side": 1,
+      "message": "Commit and SHA are only present if exist after a tag. The tagged versions have no them so personally I would keep both but open for opinions.",
+      "parentUuid": "a90533d8_bbdf905c",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "0dbdd3365395cb6d4187531214580ed609d50736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "705282a2_84884b13",
