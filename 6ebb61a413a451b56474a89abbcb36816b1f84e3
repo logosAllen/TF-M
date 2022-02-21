@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcd231c_30603079",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038c4e5d_82f79ff1",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 4
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867c7f53_a95bdc26",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-17T06:50:14Z",
       "side": 1,
       "message": "This is an experience-based conclusion from A-class, which is not precisely described. We should clarify it clearer, for example:\n\nA limit-sized ROM code is required to provide the root trust from booting because this Secure ROM that has a higher cost needs to be isolated from other general storage.",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c296b8_19fb4567",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "867c7f53_a95bdc26",
       "range": {
         "startLine": 13,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d908b8_2bfe83e8",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db653c15_265bca7c",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8049a8e1_b5ae9a45",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-17T06:50:14Z",
       "side": 1,
       "message": "ROMCODE are generally customized and close source, even it is derived from an open-source project. To make the user easier, we need to cover formal functionalities inside this ROMCODE, otherwise, fewer people would use that.\n\nWe need to list done some features here to provide direct input, such as:\n\nThis BL1/ROMCODE includes these features:\n\n- An image layout and example assembling tools on HOST to showcase how secure images are assembled.\n- An PKI based secure boot mechanism.\n- A device lifecycle management mechanism (Optional in constrained devices).\n\nAnd here we\u0027d better references specification to provide to be authoritative. Not sure if ATG has specs.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c365cd_6ad23838",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done, I think",
+      "parentUuid": "8049a8e1_b5ae9a45",
       "range": {
         "startLine": 16,
         "startChar": 1,
@@ -133,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3a0aa9_64d67c63",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74cab57c_b83c83b3",
+      "range": {
+        "startLine": 20,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a16b895f_79d22fd6",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-02-17T07:21:22Z",
       "side": 1,
       "message": "Ditto. Technical writing should avoid to be subjective.",
+      "range": {
+        "startLine": 25,
+        "startChar": 30,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9614c901_0bc01d27",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a16b895f_79d22fd6",
       "range": {
         "startLine": 25,
         "startChar": 30,
@@ -202,6 +346,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77da94c_fe87b49c",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b55a3f7_02162909",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 68
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2563682f_25c7d2c7",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78c49ea8_0c9456be",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8617c700_6c020af6",
@@ -215,6 +407,30 @@
       "writtenOn": "2022-02-17T07:21:22Z",
       "side": 1,
       "message": "What kind of security issue? From the description, it give us the feeling that it means that all the security issues can be prevented by ...",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c817ca2c_4863e167",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8617c700_6c020af6",
       "range": {
         "startLine": 27,
         "startChar": 11,
@@ -248,6 +464,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d2c732_0ea9c371",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b6abb1f_f7a8f14c",
+      "range": {
+        "startLine": 34,
+        "startChar": 61,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03625830_0a3e66a8",
@@ -261,6 +501,30 @@
       "writtenOn": "2022-02-17T06:50:14Z",
       "side": 1,
       "message": "This is common sense and what is the purpose to put it here? Are we telling that our BL1 has been fully tested, verified just eat it or require the customer to test it fully and we just put a reference design here without warranty?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbc56cb_60c1c1b0",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03625830_0a3e66a8",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -294,6 +558,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8d74d3_2f962795",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1c3e948_c6710d4d",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b6b488b_9c4857a4",
@@ -307,6 +595,30 @@
       "writtenOn": "2022-02-17T07:21:22Z",
       "side": 1,
       "message": "Is there any data or judge standard showing the current image signing format does not meet the simplicity requirement? This description is very subjective.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5549bdf5_67a8a63a",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "9b6b488b_9c4857a4",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -340,6 +652,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88bb1251_435a03f5",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c034f5_0440a9f5",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 9
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd3ae3bf_ee3f2d29",
@@ -353,6 +689,30 @@
       "writtenOn": "2022-02-17T06:50:14Z",
       "side": 1,
       "message": "Are you sure this is a popular user scenario? From my old knowledge of OTP, unless we have a RAM for mapping the OTP, or the instruction branching will read the same OTP address for multiple times, which reduces the life of OTP much. And OTP performance is not good compared to CODE ROM, also the OTP costs more than ROM -- maybe my knowledge is out of date.",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 64
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae17ced_d3d26a88",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "I believe so yes, despite the downsides. Currently, it\u0027s only supported to copy the OTP into RAM. I\u0027ve updated the explanation, let me know if it\u0027s still unclear.",
+      "parentUuid": "bd3ae3bf_ee3f2d29",
       "range": {
         "startLine": 56,
         "startChar": 19,
@@ -411,6 +771,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39e7aa64_10974bbc",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "I think updating the ROM bitfile is more complicated than you make it seem (though from our software perspective of course it\u0027s easy :) ) - I\u0027ve updated to explanation to include more details.",
+      "parentUuid": "39b1c565_147c65eb",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e11bc50_c037230d",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1bf717c_c7ba74aa",
+      "range": {
+        "startLine": 58,
+        "startChar": 36,
+        "endLine": 58,
+        "endChar": 70
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab980ce9_99c112bc",
         "filename": "docs/technical_references/design_docs/bl1.rst",
         "patchSetId": 2
@@ -422,6 +830,30 @@
       "writtenOn": "2022-02-17T06:50:14Z",
       "side": 1,
       "message": "This is BL2\u0027s problem unless you included BL2 OTA update into ROMCODE\u0027s scope.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde0d1ab_cf72917a",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Clarified what BL1_1 is doing and not doing with regard to software update",
+      "parentUuid": "ab980ce9_99c112bc",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -445,6 +877,30 @@
       "writtenOn": "2022-02-17T06:50:14Z",
       "side": 1,
       "message": "You mentioned 50K in the upper, so is 50K regarded as big or small?",
+      "range": {
+        "startLine": 65,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5cda4f_47c35519",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "3324190c_cf9ec25e",
       "range": {
         "startLine": 65,
         "startChar": 27,
@@ -480,6 +936,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab0ebf5f_079851e3",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "It\u0027s not actually required, though of course putting loads of software crypto into ROM is tricky. All that is needed is to implement the HAL functions. I\u0027ve removed some of the CC312 mentions, as I think they can be focused on less",
+      "parentUuid": "edc1864c_1c0570cd",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 7
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68058492_9cecb962",
         "filename": "docs/technical_references/design_docs/bl1.rst",
         "patchSetId": 2
@@ -491,6 +971,30 @@
       "writtenOn": "2022-02-17T07:21:22Z",
       "side": 1,
       "message": "This description is not suitable for a design doc.",
+      "range": {
+        "startLine": 81,
+        "startChar": 26,
+        "endLine": 82,
+        "endChar": 8
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3fe0d7_97a60505",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "I\u0027ve updated this, but still want to leave a note on the design doc that it\u0027s currently not merged, since otherwise it\u0027s confusing when looking at the patchset",
+      "parentUuid": "68058492_9cecb962",
       "range": {
         "startLine": 81,
         "startChar": 26,
@@ -524,6 +1028,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "627d30d8_b86dceb9",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d74ae5dc_71f7d3e4",
+      "range": {
+        "startLine": 93,
+        "startChar": 42,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0332d9cf_31beba8b",
@@ -537,6 +1065,30 @@
       "writtenOn": "2022-02-17T07:21:22Z",
       "side": 1,
       "message": "This description does not explain what\u0027s the meaning of macro like PROVISIONING_DATA_START.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f032b14_cf10f160",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0332d9cf_31beba8b",
       "range": {
         "startLine": 132,
         "startChar": 0,
@@ -584,6 +1136,30 @@
       "side": 1,
       "message": "Sorry, I mean assigning namespace for the symbols. For the filename it is unnecessary to apply namespace or we will have hundreds of tfm_* files.",
       "parentUuid": "88a0e55d_53637445",
+      "range": {
+        "startLine": 142,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 39
+      },
+      "revId": "6ebb61a413a451b56474a89abbcb36816b1f84e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89a1d5e_968ad40a",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-21T13:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ed35b9_3b8379bc",
       "range": {
         "startLine": 142,
         "startChar": 35,
