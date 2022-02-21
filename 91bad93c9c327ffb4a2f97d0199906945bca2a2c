@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be62d68a_dfad1216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-21T11:09:10Z",
+      "side": 1,
+      "message": "There was talk in the tech forum about halting when in DEBUG mode.\n\nAny ideas about how that should be done?\n\nI would think that we want the ability to enable/disable halt_on_panic\nwhen debug mode is enabled.\n\nBut it\u0027s not clear to me how to configure this.",
+      "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
