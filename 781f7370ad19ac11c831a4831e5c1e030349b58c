@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6574eb9_686b0367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-21T09:22:29Z",
+      "side": 1,
+      "message": "I would be happy to make it a Nordic-specific config.\n\nWhat would that look like exactly?\n\nShould I move this line of code?\n\nset(NULL_POINTER_EXCEPTION_DETECTION FALSE CACHE BOOL \"\")\n\nMove it where if so?",
+      "parentUuid": "d097a713_01031d8c",
+      "revId": "781f7370ad19ac11c831a4831e5c1e030349b58c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5b4295f_6087a8f2",
