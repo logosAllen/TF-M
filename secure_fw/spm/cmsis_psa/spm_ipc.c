@@ -109,8 +109,7 @@ psa_handle_t tfm_spm_to_user_handle(struct conn_handle_t *handle_instance)
 
 /*
  * This function converts a user handle into a corresponded handle instance.
- * The converted value is validated before returning, an invalid handle instance
- * is returned as NULL.
+ * The converted handle instance should be validated before using.
  *
  * The formula:
  *  handle_instance = ((user_handle - CLIENT_HANDLE_VALUE_MIN) /
@@ -126,10 +125,6 @@ psa_handle_t tfm_spm_to_user_handle(struct conn_handle_t *handle_instance)
 struct conn_handle_t *tfm_spm_to_handle_instance(psa_handle_t user_handle)
 {
     struct conn_handle_t *handle_instance;
-
-    if (user_handle == PSA_NULL_HANDLE) {
-        return NULL;
-    }
 
     handle_instance = (struct conn_handle_t *)((((uintptr_t)user_handle -
                       CLIENT_HANDLE_VALUE_MIN) >> CONVERSION_FACTOR_BITOFFSET) +
