@@ -112,6 +112,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb04f09e_781fa239",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-21T11:34:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ce1b879_81200909",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "0df5e4d2b5e9015a45376bcf498ea5f23aa3e01a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aedbf8b3_fbdf95d7",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "It should be possible, but as this is an improvement over the original functionality I would add it as a separate change on the top of the refactor. \n\nWe van make the \u0027mandatory\u0027 boolean to be a 3 state enum like \u0027optional\u0027, \u0027recommended\u0027, \u0027mandatory\u0027\n\nthen it would work like this if the claim is not present:\n\n    +------------+-----+--------------+----------------+----------+\n    |                  | mandatory    | recommended    | optional |\n    +\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\n    |            | yes | print error  | print warning  | no log   |\n    + keep going +-----+--------------+----------------+----------+\n    |            | no  | stop         | print warning  | no log   |\n    +------------+-----+--------------+----------------+----------+\n\n(If the claim is present, nothing is printed for it, and option \u0027strict\u0027 doesn\u0027t matter here as it only interesting for extra claims)",
       "parentUuid": "aedbf8b3_fbdf95d7",
+      "range": {
+        "startLine": 170,
+        "startChar": 41,
+        "endLine": 170,
+        "endChar": 58
+      },
+      "revId": "0df5e4d2b5e9015a45376bcf498ea5f23aa3e01a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908532bb_6f3f7b71",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-21T11:34:27Z",
+      "side": 1,
+      "message": "Making sense to me, and implementing it in a separate change is okay.  @setrofim: What is your view?",
+      "parentUuid": "ba8d99c4_3204759c",
       "range": {
         "startLine": 170,
         "startChar": 41,
@@ -220,6 +268,30 @@
       "side": 1,
       "message": "Fixed",
       "parentUuid": "72ebfbba_4ddb8a88",
+      "range": {
+        "startLine": 356,
+        "startChar": 6,
+        "endLine": 356,
+        "endChar": 9
+      },
+      "revId": "0df5e4d2b5e9015a45376bcf498ea5f23aa3e01a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eec396e_88069e86",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-21T11:34:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16550b61_d791ba8e",
       "range": {
         "startLine": 356,
         "startChar": 6,
