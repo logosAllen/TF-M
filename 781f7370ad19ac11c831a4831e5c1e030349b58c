@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d097a713_01031d8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T09:11:07Z",
+      "side": 1,
+      "message": "Thanks a lot for this creative feature.\n\nCan I suggest to implement it as a Nordic specific config so far?\nIt looks like to require some tweaks on the MPU and linking. Both are very platform specific. Some platform may not be able to enable this feature due to HW limitation.\n\nTherefore, to implement it as a common feature, it requires more detailed descriptions on how to enable this feature and common functionality which can be shared among different platforms.\nOr alternatively, implement it as Nordic specific one at first.",
+      "revId": "781f7370ad19ac11c831a4831e5c1e030349b58c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b4295f_6087a8f2",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T09:11:07Z",
+      "side": 1,
+      "message": "tabs",
+      "revId": "781f7370ad19ac11c831a4831e5c1e030349b58c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
