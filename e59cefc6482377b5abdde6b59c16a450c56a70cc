@@ -69,6 +69,24 @@
       "parentUuid": "f6e68204_69698a65",
       "revId": "e59cefc6482377b5abdde6b59c16a450c56a70cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b412bd86_b2cadef9",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T07:47:46Z",
+      "side": 1,
+      "message": "Besides Summer\u0027s comment, TF-M Crypto SP uses Mbed TLS as the default underlying library. Mbed TLS depends on ITS by default to store persistent key.\n\nIf the whole stack is customized, for example, the persistent key management is unnecessary in the scenario and it is hacked to be disabled in Mbed TLS and TF-M, it might be possible to decouple Crypto SP from ITS.\nHowever, it is not the general usage scenario of TF-M Crypto or PSA Cryptographic.\n\nFurthermore, ITS is mandatory as PSA requests. So imoo, it is unnecessary to focus on a special scenario to make ITS optional.\n\nI\u0027d suggest to tweak the Crypto feature and Mbed TLS configuration to optimize the crypto size.",
+      "parentUuid": "2fab8ae7_c914a3ec",
+      "revId": "e59cefc6482377b5abdde6b59c16a450c56a70cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
