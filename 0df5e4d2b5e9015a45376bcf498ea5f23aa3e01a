@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab3ded53_d003ed78",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2022-02-21T21:30:11Z",
+      "side": 1,
+      "message": "The meanwhile I create the change for this: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/14044",
+      "parentUuid": "908532bb_6f3f7b71",
+      "range": {
+        "startLine": 170,
+        "startChar": 41,
+        "endLine": 170,
+        "endChar": 58
+      },
+      "revId": "0df5e4d2b5e9015a45376bcf498ea5f23aa3e01a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c45dbf96_307cc249",
         "filename": "tools/iat-verifier/iatverifier/verifiers.py",
         "patchSetId": 1
