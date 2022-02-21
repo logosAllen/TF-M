@@ -16,6 +16,23 @@
       "message": "Hi Sebastian, can you ask other reviewers to review the Nordic specific details?",
       "revId": "a9144490cdff45198c5f95334dde401373d4eae2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f99ccd_d9642ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-02-21T12:51:23Z",
+      "side": 1,
+      "message": "This would be in conflict with our out-of-tree init handling. And needs to be resolved.\nThe abstraction of the common init is so that the out-of-tree tfm_hal_platform_init function can call the common function, and add the init handling of the out-of-tree supported features.",
+      "revId": "a9144490cdff45198c5f95334dde401373d4eae2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
