@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2edd8f51_bd385f77",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T09:51:09Z",
+      "side": 1,
+      "message": "config_default.cmake is included at last after all the other config file is completed.\nPutting it into build log specific tfm_build_log_config.cmake makes more sense.\n\nSee https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13857/2/config/set_config.cmake#17 and https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13857/2/config/set_config.cmake#63",
+      "parentUuid": "09f61631_24d25c7a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 93
+      },
+      "revId": "fb3a7f4197a5bc32308b7b7f9527140481fb04e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fbc7716_30074c67",
         "filename": "config/tfm_build_log_config.cmake",
         "patchSetId": 2
