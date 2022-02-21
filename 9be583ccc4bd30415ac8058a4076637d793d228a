@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7633758_2f095d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T08:23:26Z",
+      "side": 1,
+      "message": "It might be a bit inconvenient to integrate source code from another repo to current source code. Imoo, at least it requires to leave stubs in TF-M code and put the implementation into another repo.\n\nOf course it hides the details of the watermarks tooling and the code complexity. However, it may bring in the complexity of build system.\n\nIt makes sense to me to put this watermarks in TF-M as it is tightly coupled with TF-M SPM features in runtime. Those tools under tf-m-tools seems to run TF-M as black box.\n\nI guess it just needs some further \"split\", for example to move it under tf-m/tools.\n\n",
+      "revId": "9be583ccc4bd30415ac8058a4076637d793d228a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
