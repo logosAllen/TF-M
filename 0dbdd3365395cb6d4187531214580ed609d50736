@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "142b3a3e_69033bc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-02-21T09:31:49Z",
+      "side": 1,
+      "message": "Being granted for free by git and a bit more convenient to distinguish versions comparing to SHA.",
+      "parentUuid": "1e13c085_b951c2d9",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "0dbdd3365395cb6d4187531214580ed609d50736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "705282a2_84884b13",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-21T04:40:11Z",
       "side": 1,
       "message": "2021-2022 ?",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "0dbdd3365395cb6d4187531214580ed609d50736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0a3115_53cb4854",
+        "filename": "cmake/version.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-02-21T09:31:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "705282a2_84884b13",
       "range": {
         "startLine": 2,
         "startChar": 16,
