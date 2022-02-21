@@ -13,6 +13,18 @@ void tfm_core_panic(void)
 {
     fih_delay();
 
+#ifdef TFM_HALT_ON_CORE_PANIC
+    /*
+     * Halt instead of reboot to retain the backtrace that triggered
+     * the fault and thereby make it easier to debug. Should not be
+     * used in production.
+     *
+     * FIH_PANIC will perform a hardened forever loop when
+     * FIH_ENABLE_GLOBAL_FAIL is enabled and otherwise do a less
+     * expensive, simple forever loop when it is disabled.
+     */
+    FIH_PANIC;
+#else
     /*
      * FixMe: In the first stage, the SPM will restart the entire system when a
      * programmer error is detected in either the SPE or NSPE.
@@ -28,4 +40,6 @@ void tfm_core_panic(void)
 
     tfm_hal_system_reset();
 #endif
+
+#endif /* TFM_HALT_ON_CORE_PANIC */
 }
