@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306f6035_4982d635",
+        "filename": "config/tfm_build_log_config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T10:12:50Z",
+      "side": 1,
+      "message": "set(CONFIG_TFM_BUILD_LOG_QUIET  OFF ...) by default?",
+      "revId": "54caf7153d3a59c196b7c9c9c0076fbe0c87f64f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b4857a4_00f36f85",
+        "filename": "config/tfm_build_log_config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T10:12:50Z",
+      "side": 1,
+      "message": "Can \"NEVER\" be optimized as well?",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "54caf7153d3a59c196b7c9c9c0076fbe0c87f64f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
