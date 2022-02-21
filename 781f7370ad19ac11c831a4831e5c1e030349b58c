@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8609d5e8_1bfeb1d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T09:48:03Z",
+      "side": 1,
+      "message": "platform/nordic_nrf/common/core/config.cmake perhaps?\nOr nrf5340/nr9160 specific config.cmake?\n\nBut I like this idea so hopefully it can be implemented as a common routine later.",
+      "parentUuid": "d6574eb9_686b0367",
+      "revId": "781f7370ad19ac11c831a4831e5c1e030349b58c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5b4295f_6087a8f2",
