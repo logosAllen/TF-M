@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1623f506_4266c7d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T09:36:43Z",
+      "side": 1,
+      "message": "The idea looks good to me.\nI\u0027d suggest to define a tfm_hal_halt() to wrap the current plain dead loop and let platform to implement halt if necessary. Therefore platforms can have a chance to execute more specific error handling.",
+      "revId": "1bd77b42d85b0f9dae8fccf5c16500e5c218592e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8a4c07_8d61b68a",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T09:36:43Z",
+      "side": 1,
+      "message": "tabs",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "1bd77b42d85b0f9dae8fccf5c16500e5c218592e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b778297_5ce5097a",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T09:36:43Z",
+      "side": 1,
+      "message": "Some comments from the perspective of Fault Injection protection.\n- Suggest to move halt after fih_delay() to protect halt/reset from being skipped\n- Suggest to halt twice, as the reset()s do below in case that physical attack injects fault to skip a single halt and put system into undefined state.",
+      "revId": "1bd77b42d85b0f9dae8fccf5c16500e5c218592e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f8b324_e45bdacf",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-21T09:36:43Z",
+      "side": 1,
+      "message": "Does it make sense to skip reset() when TFM_HALT_ON_CORE_PANIC is enabled?",
+      "revId": "1bd77b42d85b0f9dae8fccf5c16500e5c218592e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
