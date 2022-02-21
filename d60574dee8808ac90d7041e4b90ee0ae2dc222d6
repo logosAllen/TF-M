@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f472b39_e921be1d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-21T08:33:12Z",
+      "side": 1,
+      "message": "Note that for clients, the ITS Partition only provides one service:\n  \"services\" : [\n    {\n      \"name\": \"TFM_INTERNAL_TRUSTED_STORAGE_SERVICE\",\n\nThe naming of tfm_internal_trusted_storage_service_sfn is defined by FF-M:\npsa_status_t «service_name»_sfn(const psa_msg_t* msg);\n\nThat\u0027s why I\u0027m trying to avoid postfix \"_sfn\" to Secure Partition functions.\n\nHow about \"handle_xxxx\"?",
+      "parentUuid": "e242ad84_865cd8ec",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb17e1ba_b589540f",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
         "patchSetId": 3
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "I mean does SPM panic if tfm_its_init() fails just like what ITS does before this change?",
       "parentUuid": "f70080fc_b5ca2df8",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 26
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60cf464_f8f03bdf",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-21T08:33:12Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "998b3514_f29545aa",
       "range": {
         "startLine": 292,
         "startChar": 4,
@@ -344,6 +392,30 @@
       "side": 1,
       "message": "Then better use sizeof(uid).",
       "parentUuid": "0ab19a16_5a226c38",
+      "range": {
+        "startLine": 262,
+        "startChar": 15,
+        "endLine": 262,
+        "endChar": 39
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d88ec4d_cb0c0038",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-21T08:33:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "428c17f8_0b9c2fbe",
       "range": {
         "startLine": 262,
         "startChar": 15,
