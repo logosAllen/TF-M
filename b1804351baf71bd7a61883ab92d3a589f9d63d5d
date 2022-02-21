@@ -16,6 +16,24 @@
       "message": "A minor question: how to enable UART_TX_RX_CONTROL_ENABLED?",
       "revId": "b1804351baf71bd7a61883ab92d3a589f9d63d5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d193bda4_5c0a896f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2022-02-21T11:39:30Z",
+      "side": 1,
+      "message": "Will create new patch to enable for specific usecase. Currently, we don\u0027t require full TX/RX enable/disable so by default we kept disabled to save ~300 bytes of flash size.",
+      "parentUuid": "a9dfc944_80549c06",
+      "revId": "b1804351baf71bd7a61883ab92d3a589f9d63d5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
