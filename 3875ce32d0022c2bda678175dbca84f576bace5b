@@ -35,6 +35,41 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9007325_ea45b127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-21T08:36:29Z",
+      "side": 1,
+      "message": "all feedback has been addressed.",
+      "revId": "3875ce32d0022c2bda678175dbca84f576bace5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48f9303_95f972ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-21T08:36:29Z",
+      "side": 1,
+      "message": "Hi, unfortuately, this feedback came a bit late.\n\nKen Liu has already made it platform common config.\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13954\n\nThis PR needs to be rebased.",
+      "parentUuid": "a3f4edf9_048fed22",
+      "revId": "3875ce32d0022c2bda678175dbca84f576bace5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733fe76d_dfdc8e15",
@@ -48,6 +83,30 @@
       "writtenOn": "2022-02-21T05:52:01Z",
       "side": 1,
       "message": "DBGMSG only takes effect when TFM_SPM_LOG_LEVEL \u003e\u003d TFM_SPM_LOG_LEVEL_DEBUG.\nThe preprocessor conditional check can be unncessary.",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "3875ce32d0022c2bda678175dbca84f576bace5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd037b14_5185de8b",
+        "filename": "platform/ext/target/nordic_nrf/common/core/spm_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-21T08:36:29Z",
+      "side": 1,
+      "message": "Hi, I want to avoid generating code for checking NRF_SPU-\u003eEVENTS_RAMACCERR.\n\nThis register is volatile so it is not optimized away by having NOP inside the if body.",
+      "parentUuid": "733fe76d_dfdc8e15",
       "range": {
         "startLine": 31,
         "startChar": 8,
