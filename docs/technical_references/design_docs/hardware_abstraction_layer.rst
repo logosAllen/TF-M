@@ -246,6 +246,32 @@ The platform can uninitialize some resources before reset.
 
 This API should not return.
 
+tfm_hal_system_halt()
+^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  void tfm_hal_system_halt(void)
+
+**Description**
+
+This API enters the CPU into an infinite loop.
+
+The platform can uninitialize some resources before looping forever.
+
+**Parameter**
+
+- ``void`` - None
+
+**Return Values**
+
+- ``void`` - None
+
+**Note**
+
+This API should not return.
+
 Isolation API
 =============
 The :term:`PSA-FF-M` defines three isolation levels and a memory access rule to
