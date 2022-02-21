@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09f61631_24d25c7a",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-21T08:54:53Z",
+      "side": 1,
+      "message": "Then we can skip setting the default values of them as the values are off anyway.\nThe purpose of putting them here is just to let the users know.\nBut since we don\u0027t have any documentation around user configurations, putting them at the end might be a good choice.",
+      "parentUuid": "3f58cd96_4792a037",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 93
+      },
+      "revId": "fb3a7f4197a5bc32308b7b7f9527140481fb04e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fbc7716_30074c67",
         "filename": "config/tfm_build_log_config.cmake",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-21T02:56:46Z",
       "side": 1,
       "message": "\"Never\" is quite strange. Can it be converted to OFF?",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 50
+      },
+      "revId": "fb3a7f4197a5bc32308b7b7f9527140481fb04e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc9fca1_8fde4a77",
+        "filename": "config/tfm_build_log_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-21T08:54:53Z",
+      "side": 1,
+      "message": "Well, CMAKE_INSTALL_MESSAGE is a CMake internal variable:\nhttps://cmake.org/cmake/help/v3.12/variable/CMAKE_INSTALL_MESSAGE.html?highlight\u003dcmake_install_message",
+      "parentUuid": "6fbc7716_30074c67",
       "range": {
         "startLine": 9,
         "startChar": 4,
