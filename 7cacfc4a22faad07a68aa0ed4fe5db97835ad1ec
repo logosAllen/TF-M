@@ -34,6 +34,24 @@
       "parentUuid": "deb3215f_2dde18a9",
       "revId": "7cacfc4a22faad07a68aa0ed4fe5db97835ad1ec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e45904_43ebd8d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T03:03:43Z",
+      "side": 1,
+      "message": "ACK.\n\nIs it possible to define a single array and let all the files share it? It may save more. At least it can get rid of those duplicates.",
+      "parentUuid": "c482cef4_1df800a2",
+      "revId": "7cacfc4a22faad07a68aa0ed4fe5db97835ad1ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
