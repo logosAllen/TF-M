@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e849d98_16b464a0",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-22T08:31:51Z",
+      "side": 1,
+      "message": "\"FIH_PANIC is undefined or can be empty.\"\n\nNo, this probably applies to other API\u0027s in fih.h. But FIH_PANIC is always defined after fih.h is included and it is defined to something reasonable.",
+      "parentUuid": "ab09dd7e_9e54c2fc",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84c9b975_197b620f",
         "filename": "secure_fw/spm/ffm/utilities.c",
         "patchSetId": 2
@@ -95,6 +119,24 @@
       "writtenOn": "2022-02-22T08:23:51Z",
       "side": 1,
       "message": "Do you mind adding /* TFM_HALT_ON_CORE_PANIC */ as well? There are multiple layers of conditional check.",
+      "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710cc43d_e95d82b2",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-22T08:31:51Z",
+      "side": 1,
+      "message": "will do after we have figured out what to do about FIH_PANIC.",
+      "parentUuid": "84c9b975_197b620f",
       "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }

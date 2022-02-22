@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "522f412a_461216af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-22T08:31:51Z",
+      "side": 1,
+      "message": "\"Furthermore, FIH_PANIC can be empty when FIH is not enabled.\"\n\nI don\u0027t think this is true.\n\nIt will either be a loop, or a function-call to a loop.\n\n#ifdef FIH_ENABLE_GLOBAL_FAIL\n/*\n * Global failure handler - more resistant to unlooping. noinline and used are\n * used to prevent optimization.\n *\n * NOTE\n * This failure handler shall be used as FIH specific error handling to capture\n * FI attacks. Error handling in SPM and SP should be enhanced respectively.\n */\n__attribute__((noinline)) __attribute__((used)) void fih_panic_loop(void);\n#define FIH_PANIC fih_panic_loop()\n#else /* FIH_ENABLE_GLOBAL_FAIL */\n#define FIH_PANIC  \\\n        do { \\\n            FIH_LABEL(\"FAILURE_LOOP\"); \\\n            while (1) {} \\\n        } while (0)\n#endif  /* FIH_ENABLE_GLOBAL_FAIL */",
+      "parentUuid": "3656b171_f8c7d9df",
+      "revId": "1bd77b42d85b0f9dae8fccf5c16500e5c218592e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc8a4c07_8d61b68a",
