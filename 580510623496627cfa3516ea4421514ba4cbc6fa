@@ -16,6 +16,24 @@
       "message": "My basic requirements is, if there is no BL1, secure fw build and work is not affected.",
       "revId": "580510623496627cfa3516ea4421514ba4cbc6fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8909c97_683c90e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-22T10:40:39Z",
+      "side": 1,
+      "message": "Yeah it\u0027s exactly the same, the only change there is that the link target name goes from `tfm_fih to tfm_fih_implementation` (which gets you the headers as well)",
+      "parentUuid": "8ad00001_9c002f00",
+      "revId": "580510623496627cfa3516ea4421514ba4cbc6fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
