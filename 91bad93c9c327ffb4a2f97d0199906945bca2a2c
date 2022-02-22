@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b054124_ece08652",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-22T10:19:29Z",
+      "side": 1,
+      "message": "My mistake, I counted the if\u0027s wrong.",
+      "parentUuid": "166dd1c2_210df1a8",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84c9b975_197b620f",
         "filename": "secure_fw/spm/ffm/utilities.c",
         "patchSetId": 2
