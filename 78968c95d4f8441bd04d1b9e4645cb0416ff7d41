@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f4487b_67e219d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-02-22T09:37:45Z",
+      "side": 1,
+      "message": "Thanks for merging this, I think we can just rebase all the other patches that apply the same fix on other platforms and approve/merge also there as those are essentially the same fixes. Those patches also got +1 from embedded M team as well already.",
+      "revId": "78968c95d4f8441bd04d1b9e4645cb0416ff7d41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
