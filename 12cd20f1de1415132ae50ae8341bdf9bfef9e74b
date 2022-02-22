@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4471f35c_18f9256d",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-02-22T06:06:39Z",
+      "side": 1,
+      "message": "Is it possible to put a \"output_path \u003d os.path.join(OUT_DIR, output_path).replace(\u0027\\\\\u0027, \u0027/\u0027)\" here, and replace the following \"os.path.join(OUT_DIR, output_path...\" with \"os.path.join(output_path...\" ?",
+      "revId": "12cd20f1de1415132ae50ae8341bdf9bfef9e74b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
