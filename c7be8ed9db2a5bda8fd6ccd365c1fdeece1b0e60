@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058a1a93_36d0e51e",
+        "filename": "secure_fw/partitions/lib/sprt/CMakeLists.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T10:07:55Z",
+      "side": 1,
+      "message": "CONFIG_TFM_PARTITION_META can be moved to\n\n$\u003cBUILD_INTERFACE:$\u003c$\u003cBOOL:${CONFIG_TFM_PARTITION_META}\u003e:${CMAKE_CURRENT_SOURCE_DIR}/include\u003e\u003e",
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0b9405_75826519",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T10:07:55Z",
+      "side": 1,
+      "message": "inline?",
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8e74f8_f688f17b",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T10:07:55Z",
+      "side": 1,
+      "message": "Is it really necessary to add a dedicated header file for this single step?",
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8230c572_db00091a",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T10:07:55Z",
+      "side": 1,
+      "message": "This naming is quite casual. Please improve it.\nWho is me for MY?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37140ea0_a71faacf",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T10:07:55Z",
+      "side": 1,
+      "message": "What does this macro do?",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8021042_400d103e",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T10:07:55Z",
+      "side": 1,
+      "message": "runtime_metadata_ops_t",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20e1b17_293c7ace",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T10:07:55Z",
+      "side": 1,
+      "message": "void (*entry)(void); can be directly placed here.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
