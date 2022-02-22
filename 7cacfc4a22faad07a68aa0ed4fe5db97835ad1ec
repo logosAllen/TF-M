@@ -52,6 +52,24 @@
       "parentUuid": "c482cef4_1df800a2",
       "revId": "7cacfc4a22faad07a68aa0ed4fe5db97835ad1ec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d21e47c_1735c765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-22T03:11:11Z",
+      "side": 1,
+      "message": "Hmm, I did not find a good common file to define it. The driver_flash.h ,platform_retarget.h and RTE_Device.h are copied from cmsis. I do not think they can be touched.",
+      "parentUuid": "c4e45904_43ebd8d5",
+      "revId": "7cacfc4a22faad07a68aa0ed4fe5db97835ad1ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
