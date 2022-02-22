@@ -22,6 +22,30 @@
       },
       "revId": "d88a082333284aa880da51f56abb246f2393ce1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a5c5ee_a793e77f",
+        "filename": "platform/ext/target/arm/mps3/an552/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-02-22T09:10:06Z",
+      "side": 0,
+      "message": "This -mcpu flag will conflict with -march flag during compilation.\nPlease check details:\n\n[  0%] Built target tfm_generated_files\n[  0%] Building C object lib/ext/qcbor/CMakeFiles/tfm_qcbor_s.dir/src/ieee754.o\ncc1: warning: switch \u0027-mcpu\u003dcortex-m55\u0027 conflicts with \u0027-march\u003darmv8.1-m.main\u0027 switch\n[  0%] Building C object lib/ext/qcbor/CMakeFiles/tfm_qcbor_s.dir/src/qcbor_encode.o\ncc1: warning: switch \u0027-mcpu\u003dcortex-m55\u0027 conflicts with \u0027-march\u003darmv8.1-m.main\u0027 switch\n[  1%] Building C object lib/ext/qcbor/CMakeFiles/tfm_qcbor_s.dir/src/qcbor_decode.o\ncc1: warning: switch \u0027-mcpu\u003dcortex-m55\u0027 conflicts with \u0027-march\u003darmv8.1-m.main\u0027 switch\n[  1%] Building C object lib/ext/qcbor/CMakeFiles/tfm_qcbor_s.dir/src/UsefulBuf.o\ncc1: warning: switch \u0027-mcpu\u003dcortex-m55\u0027 conflicts with \u0027-march\u003darmv8.1-m.main\u0027 switch\n[  1%] Linking C static library libtfm_qcbor_s.a\n[  1%] Built target tfm_qcbor_s\n[  1%] Building C object lib/ext/t_cose/CMakeFiles/tfm_t_cose_s.dir/src/t_cose_sign1_sign.o\ncc1: warning: switch \u0027-mcpu\u003dcortex-m55\u0027 conflicts with \u0027-march\u003darmv8.1-m.main\u0027 switch\n[  1%] Building C object lib/ext/t_cose/CMakeFiles/tfm_t_cose_s.dir/src/t_cose_sign1_verify.o\ncc1: warning: switch \u0027-mcpu\u003dcortex-m55\u0027 conflicts with \u0027-march\u003darmv8.1-m.main\u0027 switch\n[  1%] Building C object lib/ext/t_cose/CMakeFiles/tfm_t_cose_s.dir/src/t_cose_util.o\ncc1: warning: switch \u0027-mcpu\u003dcortex-m55\u0027 conflicts with \u0027-march\u003darmv8.1-m.main\u0027 switch\n[  1%] Building C object lib/ext/t_cose/CMakeFiles/tfm_t_cose_s.dir/src/t_cose_parameters.o\ncc1: warning: switch \u0027-mcpu\u003dcortex-m55\u0027 conflicts with \u0027-march\u003darmv8.1-m.main\u0027 switch\n[  1%] Building C object lib/ext/t_cose/CMakeFiles/tfm_t_cose_s.dir/crypto_adapters/t_cose_psa_crypto.o\ncc1: warning: switch \u0027-mcpu\u003dcortex-m55\u0027 conflicts with \u0027-march\u003darmv8.1-m.main\u0027 switch",
+      "parentUuid": "e9cbc87f_fb7e50e3",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "d88a082333284aa880da51f56abb246f2393ce1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

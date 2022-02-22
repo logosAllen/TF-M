@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "352ea256_6d83fd4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-02-22T09:10:06Z",
+      "side": 1,
+      "message": "Please check my comments.",
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4614e9_b2dee95b",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-02-22T08:52:45Z",
       "side": 1,
       "message": "The platform arch/cpu config shall be set in preload.cmake.\n\nBesides, if ${TFM_SYSTEM_ARCHITECTURE},armv8.1-m.main\u003e can be determined, why this flag is required?",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208c6368_617c51fc",
+        "filename": "platform/ext/target/arm/mps3/an552/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-02-22T09:10:06Z",
+      "side": 1,
+      "message": "This flag is used to define the C C macro __ARM_ARCH_8_1M_MAIN__ in secure_fw/spm/CMakeLists.txt.\n__ARM_ARCH_8_1M_MAIN__ cannot be emits in toolchain by definition of march\u003darmv8.1-m.main.\nCheck this with compiler experts, __ARM_ARCH_8_1M_MAIN__ should be added by -D compile flag.",
+      "parentUuid": "9f4614e9_b2dee95b",
       "range": {
         "startLine": 8,
         "startChar": 4,
