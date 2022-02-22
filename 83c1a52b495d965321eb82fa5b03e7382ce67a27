@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42c4793_fbc4eca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T06:57:09Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with bootrom so I didn\u0027t check all the details. I went through some descriptions and design and they sound reasonable to me.\n\nJust some general comments, which might be not very closely relative to the details. Please feel free to ignore me if you prefer to keep the doc structure as it is.\n\n- According to my limited understanding of BL, BL is quite sensitive and platform specific. I\u0027d suggest to describe a bit more about the usage scenarios and the requirements of bringing up this BL1 reference implementation, including the limitation as well, to avoid any potential misunderstanding. For example, take an example of Corstone 1000.\n\n- I\u0027d suggest to convert it a bit into an integration guide, from a design doc. Imoo, platform developers care most about how to integrate the BL. Probably some design details can be simplified more briefly and more integration details can be added.\n\n- Some details may need further clarification. For example, it may sound reasonable to put BL1_2 in OTP on some platforms. But usually OTP memory size can be limited and mainly for key/NV provisioning. It might not be a common case to load image into OTP memory. So probably the description can be refined a bit to highlight BL1_2 in OTP as an optimization, rather than a default/recommended solution. Or make it more general that putting BL1_2 in a memory outside ROM, not limited to OTP area.",
+      "revId": "83c1a52b495d965321eb82fa5b03e7382ce67a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5425e5d6_e65658a0",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T06:57:09Z",
+      "side": 1,
+      "message": "Suggest to use # so the bullets will be numbered automatically during rendering.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "83c1a52b495d965321eb82fa5b03e7382ce67a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0728374_70ce3188",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T06:57:09Z",
+      "side": 1,
+      "message": "It requires clarification here. BL2 and TF-M actually relies on different FIH libraries.\nI guess BL1 actually shall call BL2 specific FIH library, which can be bootloader specific, for example MCUboot.",
+      "range": {
+        "startLine": 219,
+        "startChar": 11,
+        "endLine": 219,
+        "endChar": 19
+      },
+      "revId": "83c1a52b495d965321eb82fa5b03e7382ce67a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
