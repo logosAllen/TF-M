@@ -87,6 +87,24 @@
       "parentUuid": "77c92004_2193a4c5",
       "revId": "f766f598b01b7961676a00725e1ba9e08fd80ab8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306a6405_3ae34b67",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-22T10:38:12Z",
+      "side": 1,
+      "message": "No they\u0027re not required to be identical - in reality most of the time an \"import\" list isn\u0027t even required. If you check out the BL1 changes that uses this all it does is:\n\n```\ntarget_link_shared_code(bl1_2\n    bl1_1\n)\n\nadd_dependencies(bl1_2\n    bl1_1_shared_lib\n)\n```\n\nWhich gives it access to all the symbols shared by the bl1_1 export list.\n\nIt\u0027s annoying that mbedtls is a special case, mostly because it\u0027s not designed to be use used with code-sharing and we\u0027ve kinda hacked it in. We need to remove a load of the symbols that are already there, which is a special case we should avoid.\n\nIn general if we\u0027re using code-sharing again, what we should really be doing is having code that links to either a shared library or the shared symbols, but not both, which removes the need for having cmake code that removes or weakens symbols like mbedtls code-sharing needs.",
+      "parentUuid": "4fe69f1f_e7f9b021",
+      "revId": "f766f598b01b7961676a00725e1ba9e08fd80ab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
