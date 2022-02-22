@@ -16,6 +16,64 @@
       "message": "There was talk in the tech forum about halting when in DEBUG mode.\n\nAny ideas about how that should be done?\n\nI would think that we want the ability to enable/disable halt_on_panic\nwhen debug mode is enabled.\n\nBut it\u0027s not clear to me how to configure this.",
       "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c80475_c16667c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T08:23:51Z",
+      "side": 1,
+      "message": "I was on holiday when the tech forum was held. So I knew little about the details.\n\nI probably missed the strong reasons to halt system only in DEBUG mode.\nBut imoo, it also makes sense to halt system in release mode, as the context saved when error occurs is essential to failure analysis, without additional debug output in release mode.\n\nAnyway, you can read CMAKE_BUILD_TYPE to know the current build type. Set halt feature as OFF by default and add a check in check_config.cmake to validate if halt feature is ON in DEBUG mode.",
+      "parentUuid": "be62d68a_dfad1216",
+      "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab09dd7e_9e54c2fc",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T08:23:51Z",
+      "side": 1,
+      "message": "FIH_PANIC specially handles fault injection errors. When FI mitigation is disabled (by default it is disabled), FIH_PANIC is undefined or can be empty.\n\nIt is more general to provide platform integrator a dedicated HAL API to deal with the \"normal\" errors.\nThe code probably looks like:\n\n    #ifdef TFM_HALT_ON_CORE_PANIC\n        tfm_hal_system_halt();\n\n    #ifdef TFM_FIH_PROFILE_ON\n        fih_delay();\n\n        tfm_hal_system_halt();\n    #endif\n    #else /* TFM_HALT_ON_CORE_PANIC */\n        ...\n    #endif /* TFM_HALT_ON_CORE_PANIC */",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c9b975_197b620f",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T08:23:51Z",
+      "side": 1,
+      "message": "Do you mind adding /* TFM_HALT_ON_CORE_PANIC */ as well? There are multiple layers of conditional check.",
+      "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

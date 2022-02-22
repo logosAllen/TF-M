@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3656b171_f8c7d9df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T08:23:51Z",
+      "side": 1,
+      "message": "Hmmm, FIH_PANIC is a common implementation in FIH library to specially deal with the error caused by fault injection. It is not a \"normal\" error handler. Besides, as the consequence of fault injection is very unexpected/undefined, it is difficult to really do something to handle the error. The error dump may not help show the details at all. So the FIH_PANIC is actually a group of dead loops.\n\nFurthermore, FIH_PANIC can be empty when FIH is not enabled.\n\nSo in theory, it requires a dedicated HAL API for non-physical-attack errors.",
+      "parentUuid": "53a69911_b4104cb0",
+      "revId": "1bd77b42d85b0f9dae8fccf5c16500e5c218592e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc8a4c07_8d61b68a",
