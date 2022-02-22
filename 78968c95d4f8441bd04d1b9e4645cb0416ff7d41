@@ -16,6 +16,24 @@
       "message": "Thanks for merging this, I think we can just rebase all the other patches that apply the same fix on other platforms and approve/merge also there as those are essentially the same fixes. Those patches also got +1 from embedded M team as well already.",
       "revId": "78968c95d4f8441bd04d1b9e4645cb0416ff7d41",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fd6637_11238083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T09:53:33Z",
+      "side": 1,
+      "message": "I was told (maybe I misunderstood) that those platforms are taken care of by different developers. So I add the specific developers (AFAIK) as the reviewer. But I\u0027m happy to merge them in a batch if no more response, for example tomorrow.",
+      "parentUuid": "b8f4487b_67e219d3",
+      "revId": "78968c95d4f8441bd04d1b9e4645cb0416ff7d41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
