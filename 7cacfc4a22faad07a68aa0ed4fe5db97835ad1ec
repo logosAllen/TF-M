@@ -16,6 +16,24 @@
       "message": "Can this array be replaced by (2 ^ width) calculation?",
       "revId": "7cacfc4a22faad07a68aa0ed4fe5db97835ad1ec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c482cef4_1df800a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-22T02:40:05Z",
+      "side": 1,
+      "message": "The value defined by CMSIS Flash API is:\n/* data_width \u003d 0:8-bit, 1:16-bit, 2:32-bit */.\nOf course, using a formula to convert 0, 1, 2 to 1bytes, 2 bytes 4 bytes should work. But I think it is not friendly to read.",
+      "parentUuid": "deb3215f_2dde18a9",
+      "revId": "7cacfc4a22faad07a68aa0ed4fe5db97835ad1ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
