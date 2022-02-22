@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cccdbd_b57e670e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-22T13:32:23Z",
+      "side": 1,
+      "message": "Thanks for the fixing.\n\nI was thinking to put the first level svc handler into the platform source, so that we can leave the platform-specific svc codes being handled by platform.",
+      "revId": "518d02f6c446118f06ba1c453c87ed22a5d21930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
