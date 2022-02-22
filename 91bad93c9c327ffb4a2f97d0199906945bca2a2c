@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "166dd1c2_210df1a8",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-22T08:43:51Z",
+      "side": 1,
+      "message": "FIH_PANIC is not defined after fih.h line 486 (https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/lib/fih/inc/fih.h#n486), from which FIH stuff are defined as empty for FIH \u003d OFF.\nI just double checked it as recently a patch adds the lost dummy definition of FIH_PANIC for FIH \u003d OFF. 😊\n\nBut anyway, whether FIH_PANIC is empty or not when FIH \u003d OFF doesn\u0027t really matter. My point is, FIH_PANIC is not designed for dealing with \"normal\" errors, such as platform HW incident or SPM invalid behavior. In normal error handling, platforms can perform their own execution, such as context save.\n\nBut when fault injection attack is captured, usually there is little platform can do, unless the HW support additional error handling. The PC/context can be corrupted due to glitch and therefore it is difficult to tell what exactly happened. So FIH_PANIC will be dead loops.\n\nIf it is expected that platform should handle normal errors via FIH_PANIC, it can be confusing and misleading. These are two types of errors and error handling routines.",
+      "parentUuid": "7e849d98_16b464a0",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84c9b975_197b620f",
         "filename": "secure_fw/spm/ffm/utilities.c",
         "patchSetId": 2
