@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c5870e7_ba6e5935",
+        "filename": "platform/ext/target/arm/mps3/an552/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-02-22T09:27:25Z",
+      "side": 1,
+      "message": "Would not it be easier to set this macro if TFM_SYSTEM_ARCHITECTURE is set to armv8.1-m.main? That way there is no need for this file.",
+      "parentUuid": "208c6368_617c51fc",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c052c9_8f3816c2",
         "filename": "platform/ext/target/arm/mps3/an552/preload.cmake",
         "patchSetId": 1
@@ -83,6 +107,29 @@
         "startChar": 24,
         "endLine": 15,
         "endChar": 35
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a23c9f_cba0a167",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-02-22T09:27:25Z",
+      "side": 1,
+      "message": "Have you tested it with ARMCLANG? ARMCLANG sets this macro, so maybe setting on cli too causes issues.",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 155
       },
       "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
