@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf68e6a_89d5ca16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-22T11:23:06Z",
+      "side": 1,
+      "message": "LGMT, one minor enhancement proposal (could be a distinct change).",
+      "revId": "121020a7ff152796567cd0454a202f656dcbcaab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170c30fa_8ad24fa2",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-22T11:23:06Z",
+      "side": 1,
+      "message": "According to the PSA Attestation API:\n\"It must be represented as a thirteen-digit EAN-13\"\n\nAbout EAN:\nhttps://www.gs1.org/standards/barcodes/ean-upc\n\nSo at least its length could be checked.",
+      "range": {
+        "startLine": 152,
+        "startChar": 27,
+        "endLine": 152,
+        "endChar": 43
+      },
+      "revId": "121020a7ff152796567cd0454a202f656dcbcaab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
