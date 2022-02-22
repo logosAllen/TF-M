@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55085ecc_8da65497",
+        "filename": "platform/ext/target/arm/mps3/an552/device/source/system_core_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-02-22T09:35:12Z",
+      "side": 0,
+      "message": "I would keep this here. I know these bits are set in secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c, but the compiler might use FPU before reaching that point. Also, if not set here there is a difference between clang and gnuc, as clang sets these regs at very early bootup. CMSIS recommends setting these bits as soon as possible.\nAlso secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c only sets these bits in case of GNUC. Do you know whether IAR sets does bits?",
+      "revId": "d88a082333284aa880da51f56abb246f2393ce1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9cbc87f_fb7e50e3",
         "filename": "platform/ext/target/arm/mps3/an552/preload.cmake",
         "patchSetId": 1
