@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "127654e7_e23ba1f3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-23T06:54:28Z",
+      "side": 1,
+      "message": "Well, I don\u0027t think tfm_its_set_req reflect the Library Model.\ntfm_its_set_ipc was an \"OK\" name because FF-M does not define anything on xxxx_ipc, and tfm_its_set_req was already used ....\nWait a minute, any models would be built at the same time.\nWhy not giving the same name to the functions doing the same things.\nI think tfm_its_xxx_req is another good option here, as the functions do the same things anyway - handling the tfm_its_xx requests, in different models.",
+      "parentUuid": "d25d6e34_a651c861",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb17e1ba_b589540f",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
         "patchSetId": 3
