@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a36dfb_3772395b",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-23T07:35:42Z",
+      "side": 1,
+      "message": "Suggest to use iov: sizeof(iov).\nThe structure name can be changed.",
+      "range": {
+        "startLine": 133,
+        "startChar": 45,
+        "endLine": 133,
+        "endChar": 74
+      },
+      "revId": "f6812552de0e702b488ae1581a652915a685fe34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f85368b_4a2cb09d",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-23T07:35:42Z",
+      "side": 1,
+      "message": "I understand that the local msg is always required by ps_req_mngr_read_asset_data(). However, I\u0027d still suggest to pass a msg parameter into srv_ps_xxx(), instead of sharing the local one.\n\nPerhaps later we can optimize out the local msg later.",
+      "range": {
+        "startLine": 246,
+        "startChar": 31,
+        "endLine": 246,
+        "endChar": 35
+      },
+      "revId": "f6812552de0e702b488ae1581a652915a685fe34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8892f4d7_e2899fef",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-23T07:35:42Z",
+      "side": 1,
+      "message": "Suggest to avoid using \"_\" in a public API. \"_\" is usually used to define static functions.\nPerhaps you rename the local msg to local_msg.",
+      "range": {
+        "startLine": 362,
+        "startChar": 64,
+        "endLine": 362,
+        "endChar": 68
+      },
+      "revId": "f6812552de0e702b488ae1581a652915a685fe34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454a1272_c3fb72c0",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-23T07:35:42Z",
+      "side": 1,
+      "message": "Although it might increase latency, I\u0027d suggest to define local msg as an actual structure, instead of a pointer.\nIt can decouple PS from the msg handling in SPM: SPM can do whatever to _msg after the content is copied. Otherwise, the msg shall be protected in the entire PS operation routine.",
+      "range": {
+        "startLine": 366,
+        "startChar": 4,
+        "endLine": 366,
+        "endChar": 14
+      },
+      "revId": "f6812552de0e702b488ae1581a652915a685fe34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97980b0_c48832e0",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-23T07:35:42Z",
+      "side": 1,
+      "message": "Initial local msg as well?",
+      "revId": "f6812552de0e702b488ae1581a652915a685fe34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
