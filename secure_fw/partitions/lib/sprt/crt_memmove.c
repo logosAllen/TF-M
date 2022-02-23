@@ -6,43 +6,37 @@
  */
 
 #include <string.h>
-#include "crt_impl_private.h"
+#include "compiler_ext_defs.h"
 
-static void *memcpy_r(void *dest, const void *src, size_t n)
+__naked static void *memcpy_r(void *dest, const void *src, size_t n)
 {
-    union tfm_mem_addr_t p_dest, p_src;
-
-    p_dest.uint_addr = (uintptr_t)dest + n;
-    p_src.uint_addr = (uintptr_t)src + n;
-
-    /* Byte copy for unaligned address. check the last bit of address. */
-    while (n && (GET_MEM_ADDR_BIT0(p_dest.uint_addr) ||
-           GET_MEM_ADDR_BIT0(p_src.uint_addr))) {
-        *(--p_dest.p_byte) = *(--p_src.p_byte);
-        n--;
-    }
-
-    /* Double byte copy for aligned address.
-     * Check the 2nd last bit of address.
-     */
-    while (n >= sizeof(uint16_t) && (GET_MEM_ADDR_BIT1(p_dest.uint_addr) ||
-           GET_MEM_ADDR_BIT1(p_src.uint_addr))) {
-        *(--p_dest.p_dbyte) = *(--p_src.p_dbyte);
-        n -= sizeof(uint16_t);
-    }
-
-    /* Quad byte copy for aligned address. */
-    while (n >= sizeof(uint32_t)) {
-        *(--p_dest.p_qbyte) = *(--p_src.p_qbyte);
-        n -= sizeof(uint32_t);
-    }
-
-    /* Byte copy for the remaining bytes. */
-    while (n--) {
-        *(--p_dest.p_byte) = *(--p_src.p_byte);
-    }
-
-    return dest;
+    __asm volatile(
+#ifndef __ICCARM__
+        ".syntax unified                               \n"
+#endif
+        "   movs  r3, r0                               \n"
+        "   orrs  r3, r1                               \n"
+        "   orrs  r3, r2                               \n"
+        "   mov   r12, r0                              \n"
+        "   movs  r0, #3                               \n"
+        "   ands  r3, r0                               \n"
+        "   mov   r0, r12                              \n"
+        "   bne   tfm_memcpy_r_unaligned_copy_loop     \n"
+        "tfm_memcpy_r_aligned_copy_loop:               \n"
+        "   subs  r2, #4                               \n"
+        "   blt   tfm_memcpy_r_copy_exit               \n"
+        "   ldr   r3, [r1, r2]                         \n"
+        "   str   r3, [r0, r2]                         \n"
+        "   b     tfm_memcpy_r_aligned_copy_loop       \n"
+        "tfm_memcpy_r_unaligned_copy_loop:             \n"
+        "   subs  r2, #1                               \n"
+        "   blt   tfm_memcpy_r_copy_exit               \n"
+        "   ldrb  r3, [r1, r2]                         \n"
+        "   strb  r3, [r0, r2]                         \n"
+        "   b tfm_memcpy_r_unaligned_copy_loop         \n"
+        "tfm_memcpy_r_copy_exit:                       \n"
+        "   bx    lr                                   \n"
+    );
 }
 
 /*
