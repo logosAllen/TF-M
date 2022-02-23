@@ -22,6 +22,30 @@
       },
       "revId": "4c75ca78a4468b5d427a572ef826fc8f41562136",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73c3f05_2450becf",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Source/gcc/tfm_common_s.ld",
+        "patchSetId": 17
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-23T12:11:13Z",
+      "side": 0,
+      "message": "This patch fails on config_stm32l562e_dk_490863_GNUARM_Release_BL2_RegressionIPCTfmLevel3, could you also help to take a look? @Michel",
+      "parentUuid": "29fee16b_ffe24328",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 21
+      },
+      "revId": "4c75ca78a4468b5d427a572ef826fc8f41562136",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
