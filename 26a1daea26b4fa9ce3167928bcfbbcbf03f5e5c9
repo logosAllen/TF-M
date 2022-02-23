@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae2fa6e_3b2028b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-23T06:06:23Z",
+      "side": 1,
+      "message": "Didn\u0027t check the SFN details.\nLooks like those patches can be combined into a single one.",
+      "revId": "26a1daea26b4fa9ce3167928bcfbbcbf03f5e5c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dabc1b_d07ed727",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-23T06:06:23Z",
+      "side": 1,
+      "message": "What\u0027s purpose of +1?",
+      "range": {
+        "startLine": 26,
+        "startChar": 35,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "26a1daea26b4fa9ce3167928bcfbbcbf03f5e5c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657b423c_9f2331b8",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-23T06:06:23Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 27,
+        "startChar": 59,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "26a1daea26b4fa9ce3167928bcfbbcbf03f5e5c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c7d91e0_11d1074b",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-23T06:06:23Z",
+      "side": 1,
+      "message": "Is *p_sfn_init \u003d\u003d NULL a valid case? Panic only occurs when p_sfn_init !\u003d NULL and p_sfn_init fails.",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "26a1daea26b4fa9ce3167928bcfbbcbf03f5e5c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "376bf04d_801c7dc3",
