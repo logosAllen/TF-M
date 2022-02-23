@@ -39,6 +39,30 @@
       },
       "revId": "3772a7584a41574649aa70e9e8302e376aa6b712",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f5d2fe2_a0da3516",
+        "filename": "config/build_type/debug.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-23T10:00:21Z",
+      "side": 1,
+      "message": "okay, but debug.cmake is executed before config_default.cmake. So this would over-write the default value.\n\nI could do\n\nif(CMAKE_BUILD_TYPE STREQUAL Debug)\nset(TFM_HALT_ON_CORE_PANIC ON)\nendif()\n\ninside config_default.cmake\n\nbut it would loook out of place as no-one else is doing this.\n\nWe could add it to config_default.cmake for documentation purposes, but it would have no semantic effect. Undefined variables are evaluated to false in CMake.\n\nIt\u0027s not clear to me what to do here.\n\nPerhaps debug.cmake should be executed after config_default.cmake, but it might be a lot of work to re-order these dependencies.",
+      "parentUuid": "c7b51fb9_163afc9f",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "3772a7584a41574649aa70e9e8302e376aa6b712",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
