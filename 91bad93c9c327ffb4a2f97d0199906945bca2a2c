@@ -95,6 +95,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6095668_ed449354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-23T08:04:58Z",
+      "side": 1,
+      "message": "done. although the mechanism used to default to halt in debug mode is a bit convoluted.\n\ndebug.cmake is executed before default_config.cmake.\n\nSo I moved the config in there.\n\nNow it will be undefined and therefore evaluate to false by default, except for in debug.cmake mode where it defaults to true.",
+      "parentUuid": "72bf145a_79c7a201",
+      "revId": "91bad93c9c327ffb4a2f97d0199906945bca2a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab09dd7e_9e54c2fc",
