@@ -87,6 +87,30 @@
       },
       "revId": "3772a7584a41574649aa70e9e8302e376aa6b712",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70460ae_f6c80126",
+        "filename": "config/build_type/debug.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-02-23T10:08:02Z",
+      "side": 1,
+      "message": "ah, I forgot about this, my mistake.\n\nwill update the code accordingly.",
+      "parentUuid": "d08dce62_1e6fe000",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "3772a7584a41574649aa70e9e8302e376aa6b712",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
