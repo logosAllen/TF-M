@@ -16,6 +16,23 @@
       "message": "LGTM, curious about the number of saved memory.",
       "revId": "52f3711cf8a042d312b787fe1cf4e15218232c9c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc8df7d_b07ba6ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-02-23T07:21:18Z",
+      "side": 1,
+      "message": "The change looks good.\n\nThere is a duplicated \"cliend_id\" inside the psa_msg_t struct with the same use. https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/interface/include/psa/service.h#n76.\n\nAnd there is a patch in review to improve this duplication: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13665.",
+      "revId": "52f3711cf8a042d312b787fe1cf4e15218232c9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
