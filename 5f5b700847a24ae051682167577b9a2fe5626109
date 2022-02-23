@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d270170_25cf31b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-02-23T09:35:02Z",
+      "side": 1,
+      "message": "Approving change to Nordic platform.",
+      "revId": "5f5b700847a24ae051682167577b9a2fe5626109",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4053a52b_b1fee3da",
@@ -86,6 +103,24 @@
       "side": 1,
       "message": "ASSERT can be platform and toolchain specific.\nSo from the perspective of a general solution, it is more flexible to use \"if ()\" in all the platforms.\nJoakim, do you mind replacing this general check with assert style preferred by Nordic, after this change is merged?",
       "parentUuid": "d3d134d4_db80289d",
+      "revId": "5f5b700847a24ae051682167577b9a2fe5626109",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f5355c_6cbba879",
+        "filename": "platform/ext/target/nordic_nrf/common/core/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-02-23T09:35:02Z",
+      "side": 1,
+      "message": "Yes, I can make the change if possible on the Nordic platforms afterwards.",
+      "parentUuid": "bb2709e1_d041e9bf",
       "revId": "5f5b700847a24ae051682167577b9a2fe5626109",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
