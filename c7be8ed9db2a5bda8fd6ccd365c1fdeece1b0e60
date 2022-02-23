@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e09d7967_7c26b74c",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-23T05:24:28Z",
+      "side": 1,
+      "message": "We need to let the C function exit fully to free the consumed stack:\n\n  bl  function_in_c; after this function is returned, stack reset to the beginning.\n\nUsing inline may cause the bl to fail here, as bl is required to be volatile and must be here. And toolchain inline behaviour is hard to be estimated.",
+      "parentUuid": "8e49f991_e591d410",
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b8e74f8_f688f17b",
         "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
         "patchSetId": 16
@@ -285,6 +303,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a18d916_bfc420bf",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-23T05:24:28Z",
+      "side": 1,
+      "message": "The objects are put runtimely, not build time:\n\nspm:\n\n    if (partition-\u003ehas_sub_entry) {\n        stack_runtime_entry_object();\n    }\n\n    if (partition-\u003ehas_heap) {\n        stack_heap_info();\n    }\n\n    if (partition-\u003eis_sfn) {\n        stack_sfn_function_table();\n    }\n\nAnd yes, looks like this MACRO has limited usage, @Kevin, do you think how we can optimize this part?",
+      "parentUuid": "79b6c96d_f274ae8f",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f7ffb75_f3f0c100",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 16
@@ -296,6 +338,30 @@
       "writtenOn": "2022-02-23T04:55:05Z",
       "side": 1,
       "message": "What\u0027s the purpose of partition_meta_indicator_pos? It seems to be set only without being referred.",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 46
+      },
+      "revId": "c7be8ed9db2a5bda8fd6ccd365c1fdeece1b0e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a12eab4_6d6cd3c3",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-23T05:24:28Z",
+      "side": 1,
+      "message": "It is accessed in MACRO SPM_UPDATE_INDICATOR.\n\nThe reason is to find a mechanism to decouple SPM and SPRTL. We found a fixed position, SPM named the data here with a name \u0027partition_meta_indicator_pos\u0027, and SPRTL treat it as \u0027partition_metadata\u0027.\n\nThis can make these two components independent -- if SPRTL is not there SPM build won\u0027t fail.",
+      "parentUuid": "5f7ffb75_f3f0c100",
       "range": {
         "startLine": 59,
         "startChar": 18,
