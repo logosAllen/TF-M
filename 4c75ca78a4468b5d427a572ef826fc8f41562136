@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29fee16b_ffe24328",
+        "filename": "platform/ext/target/stm/common/stm32u5xx/Device/Source/gcc/tfm_common_s.ld",
+        "patchSetId": 17
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-23T07:50:18Z",
+      "side": 0,
+      "message": "@Michel, I found there are two \"TFM_SP_META_PTR\", removed one of them but not sure if it\u0027s correct.",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 21
+      },
+      "revId": "4c75ca78a4468b5d427a572ef826fc8f41562136",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
