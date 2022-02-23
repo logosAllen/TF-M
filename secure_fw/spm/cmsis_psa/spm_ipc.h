@@ -87,12 +87,14 @@ struct conn_handle_t {
                                          * TFM_HANDLE_STATUS_IDLE and
                                          * TFM_HANDLE_STATUS_CONNECT_ERROR
                                          */
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
     int32_t client_id;                  /*
                                          * Partition ID of the sender of the
                                          * message:
                                          *  - secure partition id;
                                          *  - non secure client endpoint id.
                                          */
+#endif
     int32_t magic;
     struct partition_t *p_client;      /* Caller partition              */
     struct service_t *service;         /* RoT service pointer           */
