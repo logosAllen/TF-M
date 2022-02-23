@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d25d6e34_a651c861",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-23T02:54:36Z",
+      "side": 1,
+      "message": "The API for library model is \"tfm_its_set_req\". The only difference \nbetween tfm_its_set_req and tfm_its_set_ipc is caused by the different models. So I suggest the name here should reflect the model.",
+      "parentUuid": "6f472b39_e921be1d",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "d60574dee8808ac90d7041e4b90ee0ae2dc222d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb17e1ba_b589540f",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
         "patchSetId": 3
