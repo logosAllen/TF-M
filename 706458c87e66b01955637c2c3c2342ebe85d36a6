@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95906bca_635246ee",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-23T08:13:39Z",
+      "side": 1,
+      "message": "why it is if else, what about one SFN partition has heap to be initialzied?\n\nI think here should the stacked object list:\n\nobject for telling sprt_main the real entrace, it is mandatory when sprt is involved;\n\nobject for telling the heap inforamtion, it is optional when sprt is involved;\n\nobject for sfn function table items, it is optional when IPC partition is under loading.\n\n\nIf we want to make the SPRTL logic simple, then we need to waste some space, we can define an overall metadata struct that:\n\n  fn_t      entry;\n  uintptr_t heap_start;\n  size_t    heap_size;\n  void      *heap_instance;\n  sfn_t     fns[]; // make it flexible.\n\nIn SPM we can:\n\n  md-\u003eentry \u003d p_ldi-\u003eexit;\n  md-\u003eheap_start \u003d p_ldi-\u003eheap_sa;\n  md-\u003eheap_size  \u003d p_ldi-\u003eheap_size;\n\n  if (IS_SFN) {\n      add_sfn_functions(p_pldi-\u003eservices);\n  }\n\nWell, in this case, it looks like allocate the struct from splim may looks better?\n\n\nAnother thing is if we want to save 8 bytes for each partition, we can add another flag member in the metadata, well, then it saves only 4 bytes, and makes the logic complicated.",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 11
+      },
+      "revId": "706458c87e66b01955637c2c3c2342ebe85d36a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
