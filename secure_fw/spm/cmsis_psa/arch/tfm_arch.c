@@ -8,7 +8,6 @@
 #include "compiler_ext_defs.h"
 #include "security_defs.h"
 #include "tfm_arch.h"
-#include "tfm_core_utils.h"
 #include "utilities.h"
 
 __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
