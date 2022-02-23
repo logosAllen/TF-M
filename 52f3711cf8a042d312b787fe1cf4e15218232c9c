@@ -33,6 +33,24 @@
       "message": "The change looks good.\n\nThere is a duplicated \"cliend_id\" inside the psa_msg_t struct with the same use. https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/interface/include/psa/service.h#n76.\n\nAnd there is a patch in review to improve this duplication: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13665.",
       "revId": "52f3711cf8a042d312b787fe1cf4e15218232c9c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2381f44_6c9a4d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-23T07:32:41Z",
+      "side": 1,
+      "message": "Statistic data based on ARM Compiler 6.13 with \n-DTFM_PLATFORM\u003darm/mps2/an521 -DTFM_PARTITION_PLATFORM\u003dOFF -DTFM_PARTITION_PROTECTED_STORAGE\u003dOFF -DTFM_TOOLCHAIN_FILE\u003dtoolchain_ARMCLANG.cmake:\n    Before: Program Size: Code\u003d124312 RO-data\u003d9404 RW-data\u003d208 ZI-data\u003d53524\n    After: Program Size: Code\u003d124176 RO-data\u003d9404 RW-data\u003d208 ZI-data\u003d53492 \nSo the code size is reduced by 124312-124176\u003d136bytes, zi-data is reduced by 53524-53492\u003d32bytes.",
+      "parentUuid": "59add777_51de293d",
+      "revId": "52f3711cf8a042d312b787fe1cf4e15218232c9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
