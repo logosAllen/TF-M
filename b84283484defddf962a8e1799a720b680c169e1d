@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6eeb3215_c872ef3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-24T15:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecfa5a81_94c235b6",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "b84283484defddf962a8e1799a720b680c169e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bf9d1f1b_775363a8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -58,6 +82,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0c526b_ba8f44e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-24T15:44:54Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "bf9d1f1b_775363a8",
+      "revId": "b84283484defddf962a8e1799a720b680c169e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269e603d_cf3bcf34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-24T15:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c71c9806_282c2990",
+      "revId": "b84283484defddf962a8e1799a720b680c169e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b4c8efa_2ef111fa",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-02-22T05:52:28Z",
       "side": 1,
       "message": "platform_init() is always execute early in the boot sequence.\nSo it is a bit vague how early this early init shall be.\nUsually it may be named as boot_platform_pre_init() to make sure the init occurs before some certain stages and major init.\n\nOr alternatively, which may make more sense and may be more convenient, keep this boot_platform_init() and rename line 128 as boot_platform_*post*_init(), to avoid touching every platform\u0027s platform_init().",
+      "range": {
+        "startLine": 104,
+        "startChar": 22,
+        "endLine": 104,
+        "endChar": 27
+      },
+      "revId": "b84283484defddf962a8e1799a720b680c169e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f9b65f_1c67eaef",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-24T15:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b4c8efa_2ef111fa",
       "range": {
         "startLine": 104,
         "startChar": 22,
@@ -100,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "670eec00_29c511cb",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-24T15:44:54Z",
+      "side": 1,
+      "message": "That file got moved to platform/boot_hal.h - the idea being that way it can be used in bl2 and bl1.\n\nWe could move this to bl2/src/boot_hal.c - do you think that\u0027d be preferable?",
+      "parentUuid": "738a01d6_7076898e",
+      "revId": "b84283484defddf962a8e1799a720b680c169e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "148453c8_2ad74730",
         "filename": "platform/ext/common/boot_hal_bl2.c",
         "patchSetId": 5
@@ -111,6 +213,30 @@
       "writtenOn": "2022-02-22T06:24:14Z",
       "side": 1,
       "message": "Maybe it can be split into another commit, but these checks should be extended for __ARM_ARCH_8_1M_MAIN__",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 66
+      },
+      "revId": "b84283484defddf962a8e1799a720b680c169e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9981eb11_6bb82156",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-24T15:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "148453c8_2ad74730",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -144,6 +270,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "526b14f2_1446d7c7",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-24T15:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bdfe9c5_3c816eda",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 28
+      },
+      "revId": "b84283484defddf962a8e1799a720b680c169e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c729940_34a8d8f9",
@@ -157,6 +307,24 @@
       "writtenOn": "2022-02-24T07:09:44Z",
       "side": 1,
       "message": "Comparing with the lairdconnectivity file which uninitialises flash, that functionality is missing from this",
+      "revId": "b84283484defddf962a8e1799a720b680c169e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a77099c_5a7f1155",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-24T15:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c729940_34a8d8f9",
       "revId": "b84283484defddf962a8e1799a720b680c169e1d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
