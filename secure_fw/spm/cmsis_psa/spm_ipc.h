@@ -20,9 +20,10 @@
 #include "load/partition_defs.h"
 #include "load/interrupt_defs.h"
 
-#define TFM_HANDLE_STATUS_IDLE          0
-#define TFM_HANDLE_STATUS_ACTIVE        1
-#define TFM_HANDLE_STATUS_CONNECT_ERROR 2
+#define TFM_HANDLE_STATUS_IDLE          0 /* Handle created             */
+#define TFM_HANDLE_STATUS_ACTIVE        1 /* Handle in use              */
+#define TFM_HANDLE_STATUS_REPLIED       2 /* Message replied by service */
+#define TFM_HANDLE_STATUS_TO_FREE       3 /* Free the handle            */
 
 /* Privileged definitions for partition thread mode */
 #define TFM_PARTITION_UNPRIVILEGED_MODE         (0U)
@@ -80,7 +81,7 @@
 
 /* RoT connection handle list */
 struct conn_handle_t {
-    void *rhandle;                      /* Reverse handle value              */
+    void *rhandle;                      /* Reverse handle value          */
     uint32_t status;                    /*
                                          * Status of handle, three valid
                                          * options:
@@ -88,7 +89,7 @@ struct conn_handle_t {
                                          * TFM_HANDLE_STATUS_IDLE and
                                          * TFM_HANDLE_STATUS_CONNECT_ERROR
                                          */
-    int32_t magic;                      /* Magic number of the handle */
+    int32_t magic;                      /* Magic number of the handle    */
     struct partition_t *p_client;       /* Caller partition              */
     struct service_t *service;          /* RoT service pointer           */
     union {

@@ -82,6 +82,8 @@ static psa_status_t ipc_messaging(struct service_t *service,
         thrd_wait_on(&handle->ack_evnt, CURRENT_THREAD);
     }
 
+    handle->status = TFM_HANDLE_STATUS_ACTIVE;
+
     return PSA_SUCCESS;
 }
 
