@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6ee1ff0_c875ac38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-24T09:29:29Z",
+      "side": 1,
+      "message": "I think it\u0027s likely to be necessary in the medium term, as more accelerators move to the PSA driver api. We probably can\u0027t use the full mbedtls stack since it\u0027s pretty big, and instead will just directly call the PSA driver functions.",
+      "parentUuid": "096aa89c_ed48172d",
+      "revId": "80809efbda8332a65c445a96bdbf3fb9bced08aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2a9c93f_e4387ef9",
         "filename": "bl1/bl1_1/boot_hal.c",
         "patchSetId": 1
