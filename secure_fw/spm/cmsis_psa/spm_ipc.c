@@ -178,12 +178,10 @@ int32_t tfm_spm_validate_conn_handle(const struct conn_handle_t *conn_handle,
     return SPM_SUCCESS;
 }
 
-int32_t tfm_spm_free_conn_handle(struct service_t *service,
-                                 struct conn_handle_t *conn_handle)
+int32_t tfm_spm_free_conn_handle(struct conn_handle_t *conn_handle)
 {
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
 
-    TFM_CORE_ASSERT(service);
     TFM_CORE_ASSERT(conn_handle != NULL);
 
     /* Clear magic as the handler is not used anymore */

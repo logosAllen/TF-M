@@ -230,14 +230,6 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
-        /*
-         * Return PSA_ERROR_PROGRAMMER_ERROR immediately for the connection
-         * has been terminated by the RoT Service.
-         */
-        if (conn_handle->status == TFM_HANDLE_STATUS_CONNECT_ERROR) {
-            return PSA_ERROR_PROGRAMMER_ERROR;
-        }
-
         service = conn_handle->service;
 
         if (!service) {
@@ -525,8 +517,6 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
         return PSA_ERROR_DOES_NOT_EXIST;
     }
 
-    tmp_msg->status = TFM_HANDLE_STATUS_ACTIVE;
-
     spm_memcpy(msg, &tmp_msg->msg, sizeof(psa_msg_t));
 
     return PSA_SUCCESS;
@@ -764,18 +754,18 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
             ret = msg_handle;
         } else if (status == PSA_ERROR_CONNECTION_REFUSED) {
             /* Refuse the client connection, indicating a permanent error. */
-            tfm_spm_free_conn_handle(service, hdl);
             ret = PSA_ERROR_CONNECTION_REFUSED;
+            hdl->status = TFM_HANDLE_STATUS_TO_FREE;
         } else if (status == PSA_ERROR_CONNECTION_BUSY) {
             /* Fail the client connection, indicating a transient error. */
             ret = PSA_ERROR_CONNECTION_BUSY;
         } else {
-            tfm_core_panic();
+            ret = PSA_ERROR_PROGRAMMER_ERROR;
         }
         break;
     case PSA_IPC_DISCONNECT:
         /* Service handle is not used anymore */
-        tfm_spm_free_conn_handle(service, hdl);
+        hdl->status = TFM_HANDLE_STATUS_TO_FREE;
 
         /*
          * If the message type is PSA_IPC_DISCONNECT, then the status code is
@@ -817,7 +807,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
              */
             update_caller_outvec_len(hdl);
             if (SERVICE_IS_STATELESS(service->p_ldinf->flags)) {
-                tfm_spm_free_conn_handle(service, hdl);
+                hdl->status = TFM_HANDLE_STATUS_TO_FREE;
             }
         } else {
             tfm_core_panic();
@@ -829,13 +819,9 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
          * If the source of the programmer error is a Secure Partition, the SPM
          * must panic the Secure Partition in response to a PROGRAMMER ERROR.
          */
-        if (TFM_CLIENT_ID_IS_NS(hdl->msg.client_id)) {
-            hdl->status = TFM_HANDLE_STATUS_CONNECT_ERROR;
-        } else {
+        if (!TFM_CLIENT_ID_IS_NS(hdl->msg.client_id)) {
             tfm_core_panic();
         }
-    } else {
-        hdl->status = TFM_HANDLE_STATUS_IDLE;
     }
 
     /*
@@ -846,6 +832,12 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
     CRITICAL_SECTION_ENTER(cs_assert);
     ret = backend_instance.replying(hdl, ret);
     CRITICAL_SECTION_LEAVE(cs_assert);
+
+    if (hdl->status == TFM_HANDLE_STATUS_TO_FREE) {
+        tfm_spm_free_conn_handle(hdl);
+    } else {
+        hdl->status = TFM_HANDLE_STATUS_REPLIED;
+    }
 
     return ret;
 }
