@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a07167b_40b679f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-24T08:57:33Z",
+      "side": 1,
+      "message": "Please ignore me if I misunderstand this: the existing validation checks if entry_init() and entry_point() conflict, while the change only check if entry_point() exists. Are those two checks aligned?",
+      "revId": "48fb1dee68dd94a4ab88cdd96cf00e8d53bed5b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
