@@ -105,6 +105,30 @@
       },
       "revId": "59bc59694f959c5c19435925ba00521a90d8514f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a39d6f62_3179df26",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-24T08:37:30Z",
+      "side": 1,
+      "message": "If the existing usage is the only scenario we are facing, then it will be okay making no-file as the first step.\n\nMore background:\nI invested a while about how to allow dynamic partition load/unload mechanism, the output is to provide a basic image skeleton, with exported symbols in a lib that applies this code-sharing mechanism, the partition runtime symbols need to be exported, and this symbol list is variable, and we need to export a lib based one a given file hence the file case would be easier.",
+      "parentUuid": "95685c59_c32ff49b",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 20
+      },
+      "revId": "59bc59694f959c5c19435925ba00521a90d8514f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
