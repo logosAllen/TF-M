@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2894011_0dc089b0",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 19
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T02:51:27Z",
+      "side": 1,
+      "message": "If it is also the stack base, not sure if 4-byte align always works.\nI find a statement in arm arm that:\n\n\"xSPLIM_x[2:0] are treated as RES0, so that all stack pointer limits are always guaranteed to be doubleword-aligned.\nBits [31:3] of the xSPLIM_x registers are writable\"",
+      "range": {
+        "startLine": 318,
+        "startChar": 11,
+        "endLine": 318,
+        "endChar": 33
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eced604_c05af402",
+        "filename": "platform/ext/target/nordic_nrf/common/core/gcc/nordic_nrf_s.ld",
+        "patchSetId": 19
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T02:51:27Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 410,
+        "startChar": 8,
+        "endLine": 410,
+        "endChar": 13
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc32779_1bd755cb",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T02:51:27Z",
+      "side": 1,
+      "message": "Can I know the purpose of secd_entry？",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6ebc9b_6ebaec7b",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T02:51:27Z",
+      "side": 1,
+      "message": "It may be unnecessary but PART_MEATDATA() sounds more specific to me.",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a33a0d2_51aa81e7",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T02:51:27Z",
+      "side": 1,
+      "message": "What is p_partition_metadata declared?",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53873724_e795d05b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T02:51:27Z",
+      "side": 1,
+      "message": "As it checks whether partition_meta_indicator_pos is NULL below, better to initialize partition_meta_indicator_pos to NULL in case.",
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07861ed2_e3eb1dd3",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T02:51:27Z",
+      "side": 1,
+      "message": "I guess it is a bit unnecessary to define an empty SPM_UPDATE_INDICATOR.\nAs you already use several CONFIG_TFM_PARTITION_META to control the definitions and step, why not just use CONFIG_TFM_PARTITION_META again line 632?\n\nDeclare partition_meta_indicator_pos here and move line 61~63 to line 632. Imoo, it can be more clear actually.\nIf this step is called in multiple places, then you can define a macro to avoid duplication.",
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0868212d_5c91093a",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T02:51:27Z",
+      "side": 1,
+      "message": "It is a bit confusing. Any further description?",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 65,
+        "endChar": 53
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
