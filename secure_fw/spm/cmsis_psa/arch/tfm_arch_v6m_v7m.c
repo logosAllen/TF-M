@@ -170,17 +170,38 @@ __attribute__((naked)) void SVC_Handler(void)
     "BX      lr                             \n"
     );
 }
+#if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
+#define MemoryManagement_IRQnLVL (0)
+#define BusFault_IRQnLVL (0)
+#endif
+#define SVCall_IRQnLVL (0)
+#define  PendSV_IRQnLVL ((1 << __NVIC_PRIO_BITS) - 1)
 
 void tfm_arch_set_secure_exception_priorities(void)
 {
     /* Set fault priority to the highest */
 #if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
-    NVIC_SetPriority(MemoryManagement_IRQn, 0);
-    NVIC_SetPriority(BusFault_IRQn, 0);
+    NVIC_SetPriority(MemoryManagement_IRQn, MemoryManagement_IRQnLVL);
+    NVIC_SetPriority(BusFault_IRQn, BusFault_IRQnLVL);
 #endif
 
-    NVIC_SetPriority(SVCall_IRQn, 0);
-    NVIC_SetPriority(PendSV_IRQn, (1 << __NVIC_PRIO_BITS) - 1);
+    NVIC_SetPriority(SVCall_IRQn, SVCall_IRQnLVL);
+    NVIC_SetPriority(PendSV_IRQn, PendSV_IRQnLVL);
+}
+
+fih_int tfm_arch_check_secure_exception_priorities(void)
+{
+#if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
+    if (NVIC_GetPriority(MemoryManagement_IRQn)!= MemoryManagement_IRQnLVL)
+        FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(BusFault_IRQn) != BusFault_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+#endif
+    if (NVIC_GetPriority(SVCall_IRQn) != SVCall_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(PendSV_IRQn) != PendSV_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+    FIH_RET(fih_int_encode(FIH_SUCCESS));
 }
 
 void tfm_arch_config_extensions(void)
