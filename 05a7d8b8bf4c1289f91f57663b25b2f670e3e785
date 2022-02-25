@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc506b58_7bc019fa",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 19
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T03:08:11Z",
+      "side": 1,
+      "message": "This is about MPU region base/limit alignment, which is 32 bytes.",
+      "parentUuid": "b2894011_0dc089b0",
+      "range": {
+        "startLine": 318,
+        "startChar": 11,
+        "endLine": 318,
+        "endChar": 33
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5eced604_c05af402",
         "filename": "platform/ext/target/nordic_nrf/common/core/gcc/nordic_nrf_s.ld",
         "patchSetId": 19
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb7b2538_67ce0ea7",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T03:08:11Z",
+      "side": 1,
+      "message": "Well, the naming is still under discussion.\nBasically, the init_entry is the ... \"initial entry\":\n- entry_init of Partitions in SFN backend\n- sprt_main in IPC backend\nsecd_entry is:\n- unused in SFN backend\n- entry_point/init of Partition in IPC backend\n\nYou can find details in the partition load info template.\nThe purpose is to make the entry agnostic to SPM codes.\nKen has explained that in one of his commments.",
+      "parentUuid": "acc32779_1bd755cb",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce6ebc9b_6ebaec7b",
         "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
         "patchSetId": 19
@@ -83,6 +131,30 @@
       "writtenOn": "2022-02-25T02:51:27Z",
       "side": 1,
       "message": "It may be unnecessary but PART_MEATDATA() sounds more specific to me.",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c019fb_3212c011",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T03:08:11Z",
+      "side": 1,
+      "message": "Why not, sounds good to me.",
+      "parentUuid": "ce6ebc9b_6ebaec7b",
       "range": {
         "startLine": 19,
         "startChar": 11,
@@ -118,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb12ef32_6ce8a206",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T03:08:11Z",
+      "side": 1,
+      "message": "Why or what?\nIt is stored in the meta region - TFM_SP_META_PTR - and pointers to the address of Partition metadata.\nIt is all privilege RW and updated by SPM when scheduling.",
+      "parentUuid": "5a33a0d2_51aa81e7",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53873724_e795d05b",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 19
@@ -129,6 +225,24 @@
       "writtenOn": "2022-02-25T02:51:27Z",
       "side": 1,
       "message": "As it checks whether partition_meta_indicator_pos is NULL below, better to initialize partition_meta_indicator_pos to NULL in case.",
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34add154_1c090b9d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T03:08:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "53873724_e795d05b",
       "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -152,6 +266,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bf0412c_02196944",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T03:08:11Z",
+      "side": 1,
+      "message": "Let me check.",
+      "parentUuid": "07861ed2_e3eb1dd3",
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0868212d_5c91093a",
         "filename": "secure_fw/spm/include/load/partition_defs.h",
         "patchSetId": 19
@@ -163,6 +295,30 @@
       "writtenOn": "2022-02-25T02:51:27Z",
       "side": 1,
       "message": "It is a bit confusing. Any further description?",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 65,
+        "endChar": 53
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe6bd7f_c50f1f54",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T03:08:11Z",
+      "side": 1,
+      "message": "I think I\u0027ve explained in the other comment.",
+      "parentUuid": "0868212d_5c91093a",
       "range": {
         "startLine": 65,
         "startChar": 43,
