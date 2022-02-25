@@ -345,6 +345,24 @@
       "parentUuid": "7a77099c_5a7f1155",
       "revId": "b84283484defddf962a8e1799a720b680c169e1d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0b2cb9_c03d586a",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-25T14:25:55Z",
+      "side": 1,
+      "message": "Hmm yeah you\u0027re right. I _think_ this should be a decent generic one now after the new PS. Anything else I\u0027ve missed?",
+      "parentUuid": "93c04fa9_1157fce8",
+      "revId": "b84283484defddf962a8e1799a720b680c169e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
