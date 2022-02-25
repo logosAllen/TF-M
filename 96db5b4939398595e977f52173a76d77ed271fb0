@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "034db542_be84a561",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T09:09:50Z",
+      "side": 1,
+      "message": "It\u0027s just a minor comment.\n\nline 14 is FF export and line 74 is dual-core general mailbox export.\nThey are both common part. But I\u0027d also prefer to move them into their dedicated build files.\n\nImoo, it is more clear and convenient for users to understand the config export in FWU CMake file, together with other FWU build setting.",
+      "parentUuid": "259892e8_db97dd0d",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "96db5b4939398595e977f52173a76d77ed271fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62d516c7_cc42a8a6",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 2
