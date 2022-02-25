@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50c80c90_b36be400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-25T14:31:04Z",
+      "side": 1,
+      "message": "I\u0027ve updated it to note that BL1_2 doesn\u0027t need to be in ROM at all, though we do prefer that option if it\u0027s available.\n\nI think the design document is required, though in future an integration guide would also be useful. There are some basics in here for now.",
+      "parentUuid": "b42c4793_fbc4eca7",
+      "revId": "83c1a52b495d965321eb82fa5b03e7382ce67a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5425e5d6_e65658a0",
         "filename": "docs/technical_references/design_docs/bl1.rst",
         "patchSetId": 5
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bbbeb5a_c12ce861",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-25T14:31:04Z",
+      "side": 1,
+      "message": "I prefer not to do this since it makes it easier to read the plain text version, which I tend to do quite a lot :)",
+      "parentUuid": "5425e5d6_e65658a0",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "83c1a52b495d965321eb82fa5b03e7382ce67a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0728374_70ce3188",
         "filename": "docs/technical_references/design_docs/bl1.rst",
         "patchSetId": 5
@@ -54,6 +96,30 @@
       "writtenOn": "2022-02-22T06:57:09Z",
       "side": 1,
       "message": "It requires clarification here. BL2 and TF-M actually relies on different FIH libraries.\nI guess BL1 actually shall call BL2 specific FIH library, which can be bootloader specific, for example MCUboot.",
+      "range": {
+        "startLine": 219,
+        "startChar": 11,
+        "endLine": 219,
+        "endChar": 19
+      },
+      "revId": "83c1a52b495d965321eb82fa5b03e7382ce67a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306f2ad2_6b7a5a89",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-02-25T14:31:04Z",
+      "side": 1,
+      "message": "It doesn\u0027t really matter which FIH library it uses, since it\u0027s completely separate. It\u0027s currently calling the one in TF-M (hence the lib/fih). I wouldn\u0027t want to use the BL2 one, since there\u0027s then a build-time dependency on mcuboot.",
+      "parentUuid": "d0728374_70ce3188",
       "range": {
         "startLine": 219,
         "startChar": 11,
