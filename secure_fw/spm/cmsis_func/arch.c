@@ -229,6 +229,13 @@ void priv_irq_handler_main(uint32_t partition_id, uint32_t unpriv_handler,
 
 #if defined(__ARM_ARCH_8_1M_MAIN__) || \
     defined(__ARM_ARCH_8M_MAIN__)  || defined(__ARM_ARCH_8M_BASE__)
+
+#define MemoryManagement_IRQnLVL (0)
+#define BusFault_IRQnLVL (0)
+#define SecureFault_IRQnLVL (0)
+#define SVCall_IRQnLVL (0)
+#define  PendSV_IRQnLVL ((1 << __NVIC_PRIO_BITS) - 1)
+
 void tfm_arch_set_secure_exception_priorities(void)
 {
     uint32_t VECTKEY;
@@ -243,18 +250,42 @@ void tfm_arch_set_secure_exception_priorities(void)
                  (AIRCR & ~SCB_AIRCR_VECTKEY_Msk);
 
 #ifndef __ARM_ARCH_8M_BASE__
-    NVIC_SetPriority(MemoryManagement_IRQn, 0);
-    NVIC_SetPriority(BusFault_IRQn, 0);
-    NVIC_SetPriority(SecureFault_IRQn, 0);
+    NVIC_SetPriority(MemoryManagement_IRQn, MemoryManagement_IRQnLVL);
+    NVIC_SetPriority(BusFault_IRQn, BusFault_IRQnLVL);
+    NVIC_SetPriority(SecureFault_IRQn, SecureFault_IRQnLVL);
 #endif
 
     /*
      * Function based model needs no PendSV for scheduling,
      * set its priority just higher than thread mode.
      */
-    NVIC_SetPriority(SVCall_IRQn, 0);
-    NVIC_SetPriority(PendSV_IRQn, (1 << __NVIC_PRIO_BITS) - 1);
+    NVIC_SetPriority(SVCall_IRQn, SVCall_IRQnLVL);
+    NVIC_SetPriority(PendSV_IRQn, PendSV_IRQnLVL);
 }
+
+fih_int tfm_arch_check_secure_exception_priorities(void)
+{
+    SCB_Type *scb = SCB;
+    uint32_t AIRCR = 0;
+    /* Check PRIS flag in AIRCR */
+    AIRCR = scb->AIRCR;
+    if ((AIRCR &  SCB_AIRCR_PRIS_Msk) !=  SCB_AIRCR_PRIS_Msk)
+        FIH_RET(fih_int_encode(FIH_FAILURE));
+#ifndef __ARM_ARCH_8M_BASE__
+    if (NVIC_GetPriority(MemoryManagement_IRQn) != MemoryManagement_IRQnLVL)
+        FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(BusFault_IRQn) != BusFault_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(SecureFault_IRQn) != (SecureFault_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+#endif
+    if (NVIC_GetPriority(SVCall_IRQn) != SVCall_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(PendSV_IRQn) != PendSV_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+    FIH_RET(fih_int_encode(FIH_SUCCESS));
+}
+
 #else
 #error Function based model works on V8M series only.
 #endif

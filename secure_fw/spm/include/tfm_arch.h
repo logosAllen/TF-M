@@ -11,6 +11,8 @@
 
 #include <stddef.h>
 #include <inttypes.h>
+#include "fih.h"
+
 #include "tfm_hal_device_header.h"
 #include "cmsis_compiler.h"
 
@@ -154,6 +156,9 @@ __STATIC_INLINE void __set_CONTROL_SPSEL(uint32_t SPSEL)
 
 /* Set secure exceptions priority. */
 void tfm_arch_set_secure_exception_priorities(void);
+
+/* check secure exceptions proirity */
+fih_int tfm_arch_check_secure_exception_priorities(void);
 
 /* Configure various extensions. */
 void tfm_arch_config_extensions(void);
