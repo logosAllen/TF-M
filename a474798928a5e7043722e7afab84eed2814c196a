@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dc7b02f_3fec02c8",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T07:41:29Z",
+      "side": 1,
+      "message": "Well, we cannot let Partitions omit it as missing the \"model\" could be an accident.\nSo should explicitly set to \"backend\".",
+      "parentUuid": "05ad1348_b73afe8f",
+      "revId": "a474798928a5e7043722e7afab84eed2814c196a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af168186_f8f597e8",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
