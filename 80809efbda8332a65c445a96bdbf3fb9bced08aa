@@ -139,6 +139,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42c689ae_f529ea09",
+        "filename": "bl1/bl1_1/lib/provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-02-25T18:23:09Z",
+      "side": 1,
+      "message": "white space.",
+      "range": {
+        "startLine": 29,
+        "startChar": 96,
+        "endLine": 29,
+        "endChar": 97
+      },
+      "revId": "80809efbda8332a65c445a96bdbf3fb9bced08aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b512618f_3884fe1b",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
