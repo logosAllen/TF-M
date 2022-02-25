@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41bf94e_742e984d",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6417175_e08fdc97",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 26
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d6578d8_a2d6e593",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-24T07:56:41Z",
       "side": 1,
       "message": "Test service of individual test",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 7
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0754f9f5_c161552f",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d6578d8_a2d6e593",
       "range": {
         "startLine": 309,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd6c67e_24ce5a89",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c25278e2_8c863873",
+      "range": {
+        "startLine": 313,
+        "startChar": 18,
+        "endLine": 316,
+        "endChar": 44
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e65d47c9_e3ec9cad",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e311a8c_72b554be",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e65d47c9_e3ec9cad",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 11
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1158622_41b365f4",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-02-24T07:56:41Z",
       "side": 1,
       "message": "Can you pls rephrase this a bit?\n\nImoo, it is probably more clear to state that add_subdirectory(suites/\u003ctest_name\u003e/\u003cservice_dir\u003e) shall be added in secure_tests.cmake.\nI\u0027m also wondering if it is necessary to highlight the reason to specially put service add_subdiretory() in secure_tests.cmake: make sure test service is built with secure side configuration.",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 48
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ecd78c_da483893",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1158622_41b365f4",
       "range": {
         "startLine": 327,
         "startChar": 0,
@@ -162,6 +282,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddec351_753d4fb7",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b69eede_4ad9e0ab",
+      "range": {
+        "startLine": 338,
+        "startChar": 74,
+        "endLine": 338,
+        "endChar": 77
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833cb6a2_7b30e99b",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84ec9145_8b1800c4",
+      "range": {
+        "startLine": 338,
+        "startChar": 69,
+        "endLine": 338,
+        "endChar": 74
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6614855e_f5925810",
@@ -208,6 +376,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23617ef6_28b57731",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6614855e_f5925810",
+      "range": {
+        "startLine": 339,
+        "startChar": 64,
+        "endLine": 339,
+        "endChar": 74
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666c2316_373377aa",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3797677_081ffc14",
+      "range": {
+        "startLine": 339,
+        "startChar": 9,
+        "endLine": 339,
+        "endChar": 36
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1205202f_a5379c27",
@@ -221,6 +437,30 @@
       "writtenOn": "2022-02-24T07:56:41Z",
       "side": 1,
       "message": "is",
+      "range": {
+        "startLine": 340,
+        "startChar": 13,
+        "endLine": 340,
+        "endChar": 21
+      },
+      "revId": "c764df8615722bd2687b5bd36cf9248dd824e60e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d18963_64604d73",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-02-25T02:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1205202f_a5379c27",
       "range": {
         "startLine": 340,
         "startChar": 13,
