@@ -211,6 +211,14 @@ int c_main(void)
      */
     tfm_arch_set_secure_exception_priorities();
 
+    /*
+     * Check Prioritise secure config being set
+     */
+    FIH_CALL(tfm_arch_check_secure_exception_priorities, fih_rc);
+    if (fih_not_eq(fih_rc, fih_int_encode(FIH_SUCCESS))) {
+         tfm_core_panic();
+    }
+
     /* We close the TFM_SP_CORE_ID partition, because its only purpose is
      * to be able to pass the state checks for the tests started from secure.
      */

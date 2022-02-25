@@ -160,6 +160,31 @@ __attribute__((naked)) void SVC_Handler(void)
     );
 }
 
+#define MemoryManagement_IRQnLVL (0)
+#define BusFault_IRQnLVL (0)
+#define SecureFault_IRQnLVL (0)
+#define SVCall_IRQnLVL (0)
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#define  PendSV_IRQnLVL ((1 << __NVIC_PRIO_BITS) - 1)
+#else
+/*
+ * Set secure PendSV priority to the lowest in SECURE state.
+ *
+ * IMPORTANT NOTE:
+ *
+ * Although the priority of the secure PendSV must be the lowest possible
+ * among other interrupts in the Secure state, it must be ensured that
+ * PendSV is not preempted nor masked by Non-Secure interrupts to ensure
+ * the integrity of the Secure operation.
+ * When AIRCR.PRIS is set, the Non-Secure execution can act on
+ * FAULTMASK_NS, PRIMASK_NS or BASEPRI_NS register to boost its priority
+ * number up to the value 0x80.
+ * For this reason, set the priority of the PendSV interrupt to the next
+ * priority level configurable on the platform, just below 0x80.
+ */
+#define  PendSV_IRQnLVL ((1 << (__NVIC_PRIO_BITS - 1)) - 1)
+#endif
+
 void tfm_arch_set_secure_exception_priorities(void)
 {
     uint32_t VECTKEY;
@@ -176,31 +201,33 @@ void tfm_arch_set_secure_exception_priorities(void)
      * Non-secure from pre-empting faults that may indicate corruption of Secure
      * state.
      */
-    NVIC_SetPriority(MemoryManagement_IRQn, 0);
-    NVIC_SetPriority(BusFault_IRQn, 0);
-    NVIC_SetPriority(SecureFault_IRQn, 0);
+    NVIC_SetPriority(MemoryManagement_IRQn, MemoryManagement_IRQnLVL);
+    NVIC_SetPriority(BusFault_IRQn, BusFault_IRQnLVL);
+    NVIC_SetPriority(SecureFault_IRQn, SecureFault_IRQnLVL);
 
-    NVIC_SetPriority(SVCall_IRQn, 0);
-#ifdef TFM_MULTI_CORE_TOPOLOGY
-    NVIC_SetPriority(PendSV_IRQn, (1 << __NVIC_PRIO_BITS) - 1);
-#else
-    /*
-     * Set secure PendSV priority to the lowest in SECURE state.
-     *
-     * IMPORTANT NOTE:
-     *
-     * Although the priority of the secure PendSV must be the lowest possible
-     * among other interrupts in the Secure state, it must be ensured that
-     * PendSV is not preempted nor masked by Non-Secure interrupts to ensure
-     * the integrity of the Secure operation.
-     * When AIRCR.PRIS is set, the Non-Secure execution can act on
-     * FAULTMASK_NS, PRIMASK_NS or BASEPRI_NS register to boost its priority
-     * number up to the value 0x80.
-     * For this reason, set the priority of the PendSV interrupt to the next
-     * priority level configurable on the platform, just below 0x80.
-     */
-    NVIC_SetPriority(PendSV_IRQn, (1 << (__NVIC_PRIO_BITS - 1)) - 1);
-#endif
+    NVIC_SetPriority(SVCall_IRQn, SVCall_IRQnLVL);
+    NVIC_SetPriority(PendSV_IRQn, PendSV_IRQnLVL);
+}
+
+fih_int tfm_arch_check_secure_exception_priorities(void)
+{
+    SCB_Type *scb = SCB;
+    uint32_t AIRCR = 0;
+    /* Check PRIS flag in AIRCR */
+    AIRCR = scb->AIRCR;
+    if ((AIRCR &  SCB_AIRCR_PRIS_Msk) !=  SCB_AIRCR_PRIS_Msk)
+        FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(MemoryManagement_IRQn) != MemoryManagement_IRQnLVL)
+        FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(BusFault_IRQn) != BusFault_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(SecureFault_IRQn) != SecureFault_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(SVCall_IRQn) != SVCall_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+    if (NVIC_GetPriority(PendSV_IRQn) != PendSV_IRQnLVL)
+       FIH_RET(fih_int_encode(FIH_FAILURE));
+    FIH_RET(fih_int_encode(FIH_SUCCESS));
 }
 
 void tfm_arch_config_extensions(void)
@@ -246,6 +273,8 @@ void tfm_arch_config_extensions(void)
     SCB->CCR |= SCB_CCR_TRD_Msk;
 #endif
 }
+
+
 
 __attribute__((naked, noinline)) void tfm_arch_clear_fp_status(void)
 {
