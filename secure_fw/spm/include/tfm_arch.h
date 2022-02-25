@@ -11,15 +11,51 @@
 
 #include <stddef.h>
 #include <inttypes.h>
+#include "fih.h"
+
 #include "tfm_hal_device_header.h"
 #include "cmsis_compiler.h"
 
 #if defined(__ARM_ARCH_8_1M_MAIN__) || \
     defined(__ARM_ARCH_8M_MAIN__)  || defined(__ARM_ARCH_8M_BASE__)
 #include "tfm_arch_v8m.h"
+/* Define IRQ level */
+#if defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__)
+#define MemoryManagement_IRQnLVL (0)
+#define BusFault_IRQnLVL         (0)
+#define SecureFault_IRQnLVL      (0)
+#endif
+#define SVCall_IRQnLVL           (0)
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#define PendSV_IRQnLVL ((1 << __NVIC_PRIO_BITS) - 1)
+#else
+/*
+ * Set secure PendSV priority to the lowest in SECURE state.
+ *
+ * IMPORTANT NOTE:
+ *
+ * Although the priority of the secure PendSV must be the lowest possible
+ * among other interrupts in the Secure state, it must be ensured that
+ * PendSV is not preempted nor masked by Non-Secure interrupts to ensure
+ * the integrity of the Secure operation.
+ * When AIRCR.PRIS is set, the Non-Secure execution can act on
+ * FAULTMASK_NS, PRIMASK_NS or BASEPRI_NS register to boost its priority
+ * number up to the value 0x80.
+ * For this reason, set the priority of the PendSV interrupt to the next
+ * priority level configurable on the platform, just below 0x80.
+ */
+#define PendSV_IRQnLVL ((1 << (__NVIC_PRIO_BITS - 1)) - 1)
+#endif
 #elif defined(__ARM_ARCH_6M__) || defined(__ARM_ARCH_7M__) || \
       defined(__ARM_ARCH_7EM__)
 #include "tfm_arch_v6m_v7m.h"
+/* Define IRQ level */
+#if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
+#define MemoryManagement_IRQnLVL (0)
+#define BusFault_IRQnLVL         (0)
+#endif
+#define SVCall_IRQnLVL           (0)
+#define PendSV_IRQnLVL ((1 << __NVIC_PRIO_BITS) - 1)
 #else
 #error "Unsupported ARM Architecture."
 #endif
@@ -177,7 +213,7 @@ __STATIC_INLINE void __set_CONTROL_SPSEL(uint32_t SPSEL)
 #endif
 
 /* Set secure exceptions priority. */
-void tfm_arch_set_secure_exception_priorities(void);
+fih_int tfm_arch_set_secure_exception_priorities(void);
 
 /* Configure various extensions. */
 void tfm_arch_config_extensions(void);
