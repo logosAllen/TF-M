@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aaaba2b6_3ab018ac",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T03:09:56Z",
+      "side": 1,
+      "message": "Passing the msg here is a good suggestion.\nThe local msg, it might take more efforts.\nLet\u0027s do it later.",
+      "parentUuid": "3f85368b_4a2cb09d",
+      "range": {
+        "startLine": 246,
+        "startChar": 31,
+        "endLine": 246,
+        "endChar": 35
+      },
+      "revId": "f6812552de0e702b488ae1581a652915a685fe34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8892f4d7_e2899fef",
         "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
         "patchSetId": 5
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "If we can get rid of the last two APIs in this file - ps_req_mngr_read/write_asset_data - then the local \"msg\" is not needed at all.\nIt\u0027s somehow wired to me to provide those APIs.",
       "parentUuid": "454a1272_c3fb72c0",
+      "range": {
+        "startLine": 366,
+        "startChar": 4,
+        "endLine": 366,
+        "endChar": 14
+      },
+      "revId": "f6812552de0e702b488ae1581a652915a685fe34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04d8598_99285f9f",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-25T03:09:56Z",
+      "side": 1,
+      "message": "Let\u0027s do this later in another patch.",
+      "parentUuid": "7db086c3_0753e91e",
       "range": {
         "startLine": 366,
         "startChar": 4,
