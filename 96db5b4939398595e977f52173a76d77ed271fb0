@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c27000d_d479f510",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-25T10:36:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4fda650_2db13a15",
+      "range": {
+        "startLine": 109,
+        "startChar": 76,
+        "endLine": 109,
+        "endChar": 89
+      },
+      "revId": "96db5b4939398595e977f52173a76d77ed271fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26444930_e805dde9",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-25T09:16:07Z",
       "side": 1,
       "message": "Are there any guidance needed for users to set these configurations?\nAny user, for example that have just started working on FWU?\nOr, the question is, is deep knownledege of FWU required to be able to set these configurations correctly?",
+      "range": {
+        "startLine": 146,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 40
+      },
+      "revId": "96db5b4939398595e977f52173a76d77ed271fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141c58ca_d1db5bab",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-25T10:36:53Z",
+      "side": 1,
+      "message": "The macro is defined by the PSA Firmware Update API spec. And it is exportes to the nonsecure in the header file. The user should learn this value to avoid get a failure in the write operation. One example is the amazon freertos ota pal. See https://gerrit.oss.arm.com/c/iot-sw/tf-m/internal/freertos-ota-pal-psa/+/220127/4/ota_pal.c#310",
+      "parentUuid": "26444930_e805dde9",
       "range": {
         "startLine": 146,
         "startChar": 4,
@@ -170,6 +218,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a8aab6_6041b5b6",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-25T10:36:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "034db542_be84a561",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "96db5b4939398595e977f52173a76d77ed271fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cae0ce81_f395197d",
@@ -195,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05d7c86c_2b2a9822",
+        "filename": "interface/include/psa/update_config.h.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-25T10:36:53Z",
+      "side": 1,
+      "message": "Do you mean creating a update.h.in file and putting the content here and the existing contents on the update.h file into update.h.in?\nI think creating a dedicated config file is more clear than mixing the config content with others.",
+      "parentUuid": "cae0ce81_f395197d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "96db5b4939398595e977f52173a76d77ed271fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d59d718_54ec6ae4",
         "filename": "secure_fw/partitions/firmware_update/tfm_firmware_update.yaml",
         "patchSetId": 2
@@ -206,6 +302,30 @@
       "writtenOn": "2022-02-25T09:16:07Z",
       "side": 1,
       "message": "How is this value comming out?\nI guess using Chris\u0027s tool?",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "96db5b4939398595e977f52173a76d77ed271fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69439fd_19b0cfa9",
+        "filename": "secure_fw/partitions/firmware_update/tfm_firmware_update.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-25T10:36:53Z",
+      "side": 1,
+      "message": "Yes, I got this value using Chris\u0027s tool.",
+      "parentUuid": "6d59d718_54ec6ae4",
       "range": {
         "startLine": 14,
         "startChar": 17,
