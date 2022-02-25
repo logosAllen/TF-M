@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "894122be_8812aaf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-02-25T02:41:41Z",
+      "side": 1,
+      "message": "Please check my comments.",
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4614e9_b2dee95b",
@@ -115,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d876514_e0f233b2",
+        "filename": "platform/ext/target/arm/mps3/an552/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-02-25T02:41:41Z",
+      "side": 1,
+      "message": "Adding this PLATFORM_ARCH_8_1M_SUPPORT could provide the flexibility of enable or disable v8.1 support on the same platform.",
+      "parentUuid": "635d416e_28536dc8",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c052c9_8f3816c2",
         "filename": "platform/ext/target/arm/mps3/an552/preload.cmake",
         "patchSetId": 1
@@ -126,6 +167,30 @@
       "writtenOn": "2022-02-22T09:22:21Z",
       "side": 1,
       "message": "M55 has double precision FPU, so it should be fpv5-d16",
+      "range": {
+        "startLine": 15,
+        "startChar": 24,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44d8a42_eb36f3dd",
+        "filename": "platform/ext/target/arm/mps3/an552/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-02-25T02:41:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83c052c9_8f3816c2",
       "range": {
         "startLine": 15,
         "startChar": 24,
@@ -197,6 +262,30 @@
       "side": 1,
       "message": "That is right, but this macro is used other places too, for example in the veneer implementations. Maybe setting the __ARM_ARCH_8_1M_MAIN__ should be added into a separate commit.",
       "parentUuid": "e87b8d97_5eb9ea42",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 155
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b508d7e_469135f6",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-02-25T02:41:41Z",
+      "side": 1,
+      "message": "Yes, FP feature doesn\u0027t support ARMCLANG at this time.\nHow about set __ARM_ARCH_8_1M_MAIN__ only for GCC compiler?",
+      "parentUuid": "8bf6dd48_e34b0383",
       "range": {
         "startLine": 99,
         "startChar": 8,
