@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddb108a_83fc79d0",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 19
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T09:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc506b58_7bc019fa",
+      "range": {
+        "startLine": 318,
+        "startChar": 11,
+        "endLine": 318,
+        "endChar": 33
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eced604_c05af402",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Well, the naming is still under discussion.\nBasically, the init_entry is the ... \"initial entry\":\n- entry_init of Partitions in SFN backend\n- sprt_main in IPC backend\nsecd_entry is:\n- unused in SFN backend\n- entry_point/init of Partition in IPC backend\n\nYou can find details in the partition load info template.\nThe purpose is to make the entry agnostic to SPM codes.\nKen has explained that in one of his commments.",
       "parentUuid": "acc32779_1bd755cb",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe07ade_883eb392",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T09:14:33Z",
+      "side": 1,
+      "message": "A bit confusing to me: Since sprt_main is the \"init entry\" of IPC backend, what does \"entry_point\" do then?",
+      "parentUuid": "eb7b2538_67ce0ea7",
       "range": {
         "startLine": 43,
         "startChar": 9,
@@ -191,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ccb4027_c55482f8",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T09:14:33Z",
+      "side": 1,
+      "message": "Why is it misleading?\nIt is a pointer from p_partition_metadata.",
+      "parentUuid": "edb50d89_237071ec",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a33a0d2_51aa81e7",
         "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
         "patchSetId": 19
@@ -226,6 +298,30 @@
       "side": 1,
       "message": "Why or what?\nIt is stored in the meta region - TFM_SP_META_PTR - and pointers to the address of Partition metadata.\nIt is all privilege RW and updated by SPM when scheduling.",
       "parentUuid": "5a33a0d2_51aa81e7",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185561b4_a96b221c",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T09:14:33Z",
+      "side": 1,
+      "message": "Thanks. Better to add some comment here. It is difficult to build up the link to TFM_SP_META_PTR for developers who are not so close to SPM development.",
+      "parentUuid": "eb12ef32_6ce8a206",
       "range": {
         "startLine": 13,
         "startChar": 17,
@@ -349,6 +445,23 @@
         "endLine": 65,
         "endChar": 53
       },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ef76ab_bf11c2c6",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 19
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T09:14:33Z",
+      "side": 1,
+      "message": "Proper comment/description is essential here.",
       "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
