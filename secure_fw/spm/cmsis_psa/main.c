@@ -141,6 +141,12 @@ int main(void)
      */
     tfm_arch_set_secure_exception_priorities();
 
+    FIH_CALL(tfm_arch_check_secure_exception_priorities, fih_rc);
+    if (fih_not_eq(fih_rc, fih_int_encode(FIH_SUCCESS))) {
+         tfm_core_panic();
+    }
+
+
 #if (CONFIG_TFM_FP >= 1)
     tfm_arch_clear_fp_data();
 #endif
