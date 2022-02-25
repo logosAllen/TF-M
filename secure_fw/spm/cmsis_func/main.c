@@ -209,7 +209,10 @@ int c_main(void)
      * Prioritise secure exceptions to avoid NS being able to pre-empt
      * secure SVC or SecureFault. Do it before PSA API initialization.
      */
-    tfm_arch_set_secure_exception_priorities();
+    FIH_CALL(tfm_arch_set_secure_exception_priorities, fih_rc);
+    if (fih_not_eq(fih_rc, fih_int_encode(FIH_SUCCESS))) {
+         tfm_core_panic();
+    }
 
     /* We close the TFM_SP_CORE_ID partition, because its only purpose is
      * to be able to pass the state checks for the tests started from secure.
