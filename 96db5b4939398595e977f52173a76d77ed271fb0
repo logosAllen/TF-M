@@ -20,6 +20,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4fda650_2db13a15",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T07:47:34Z",
+      "side": 1,
+      "message": "Can fwu_config.h more specific?\n\"update\" alone can be a bit vague.",
+      "range": {
+        "startLine": 109,
+        "startChar": 76,
+        "endLine": 109,
+        "endChar": 89
+      },
+      "revId": "96db5b4939398595e977f52173a76d77ed271fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d835a24_b611d21b",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T07:47:34Z",
+      "side": 1,
+      "message": "To distinguish those 2 configs from each other, what about adding TFM prefix? TFM_FWU_BUF_SIZE",
+      "revId": "96db5b4939398595e977f52173a76d77ed271fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde44387_6be13b3e",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-25T07:47:34Z",
+      "side": 1,
+      "message": "Can this be implemented in FWU CMakefile?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "96db5b4939398595e977f52173a76d77ed271fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62d516c7_cc42a8a6",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 2
