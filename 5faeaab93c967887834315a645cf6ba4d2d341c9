@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92717c6a_7aae09d4",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-02-28T10:03:48Z",
+      "side": 1,
+      "message": "does it mean parameter output can be null in psa_aead_update() situation? and if so, could you give an example?",
+      "range": {
+        "startLine": 454,
+        "startChar": 54,
+        "endLine": 454,
+        "endChar": 55
+      },
+      "revId": "5faeaab93c967887834315a645cf6ba4d2d341c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
