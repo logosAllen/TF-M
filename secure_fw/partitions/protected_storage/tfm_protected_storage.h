@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -37,6 +37,7 @@ psa_status_t tfm_ps_init(void);
  * \param[in] client_id     Identifier of the asset's owner (client)
  * \param[in] uid           Unique identifier for the data
  * \param[in] data_length   The size in bytes of the data in `p_data`
+ * \param[in] p_data        A buffer containing the data
  * \param[in] create_flags  The flags indicating the properties of the data
  *
  * \return A status indicating the success/failure of the operation as specified
@@ -66,6 +67,7 @@ psa_status_t tfm_ps_init(void);
 psa_status_t tfm_ps_set(int32_t client_id,
                         psa_storage_uid_t uid,
                         uint32_t data_length,
+                        const void *p_data,
                         psa_storage_create_flags_t create_flags);
 /**
  * \brief Gets the asset data for the provided uid.
@@ -76,6 +78,8 @@ psa_status_t tfm_ps_set(int32_t client_id,
  *                            `uid` to start retrieving data
  * \param[in]  data_size      The amount of data to read (and the minimum
  *                            allocated size of the `p_data` buffer)
+ * \param[out] p_data         The pointer to the buffer where the data will
+ *                            be placed upon success
  * \param[out] p_data_length  The pointer to the size of the data retrieved
  *                            upon success.
  *
@@ -104,6 +108,7 @@ psa_status_t tfm_ps_get(int32_t client_id,
                         psa_storage_uid_t uid,
                         uint32_t data_offset,
                         uint32_t data_size,
+                        void *p_data,
                         size_t *p_data_length);
 /**
  * \brief Gets the metadata for the provided uid.

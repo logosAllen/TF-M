@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -93,7 +93,7 @@ psa_status_t tfm_ps_set_req(psa_invec *in_vec, size_t in_len,
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    return tfm_ps_set(client_id, uid, data_length, create_flags);
+    return tfm_ps_set(client_id, uid, data_length, p_data, create_flags);
 }
 
 psa_status_t tfm_ps_get_req(psa_invec *in_vec, size_t in_len,
@@ -139,7 +139,8 @@ psa_status_t tfm_ps_get_req(psa_invec *in_vec, size_t in_len,
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    return tfm_ps_get(client_id, uid, data_offset, data_size, p_data_length);
+    return tfm_ps_get(client_id, uid, data_offset, data_size, p_data,
+                      p_data_length);
 
 }
 
@@ -243,6 +244,7 @@ psa_status_t tfm_ps_get_support_req(psa_invec *in_vec, size_t in_len,
 #else /* !defined(TFM_PSA_API) */
 typedef psa_status_t (*ps_func_t)(void);
 static psa_msg_t msg;
+static int32_t p_data[64];
 
 static psa_status_t tfm_ps_set_ipc(void)
 {
@@ -269,7 +271,12 @@ static psa_status_t tfm_ps_set_ipc(void)
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    return tfm_ps_set(client_id, uid, msg.in_size[1], create_flags);
+    num = psa_read(msg.handle, 1, p_data, msg.in_size[1]);
+    if (num != msg.in_size[1]) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+
+    return tfm_ps_set(client_id, uid, msg.in_size[1], p_data, create_flags);
 }
 
 static psa_status_t tfm_ps_get_ipc(void)
@@ -278,6 +285,7 @@ static psa_status_t tfm_ps_get_ipc(void)
     uint32_t data_offset;
     size_t num = 0;
     size_t p_data_length;
+    psa_status_t status;
 
     if (msg.in_size[0] != sizeof(psa_storage_uid_t) ||
         msg.in_size[1] != sizeof(uint32_t)) {
@@ -295,8 +303,13 @@ static psa_status_t tfm_ps_get_ipc(void)
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    return tfm_ps_get(msg.client_id, uid, data_offset,  msg.out_size[0],
-                      &p_data_length);
+    status = tfm_ps_get(msg.client_id, uid, data_offset, msg.out_size[0],
+                        p_data, &p_data_length);
+    if (status == PSA_SUCCESS) {
+        psa_write(msg.handle, 0, p_data, p_data_length);
+    }
+
+    return status;
 }
 
 static psa_status_t tfm_ps_get_info_ipc(void)
@@ -415,29 +428,5 @@ psa_status_t tfm_ps_req_mngr_init(void)
      * initialisation.
      */
     return PSA_SUCCESS;
-#endif
-}
-
-psa_status_t ps_req_mngr_read_asset_data(uint8_t *out_data, uint32_t size)
-{
-#ifdef TFM_PSA_API
-    size_t num = 0;
-
-    num = psa_read(msg.handle, 1, out_data, size);
-    if (num != size) {
-        return PSA_ERROR_PROGRAMMER_ERROR;
-    }
-#else /* TFM_PSA_API */
-    (void)tfm_memcpy(out_data, p_data, size);
-#endif
-    return PSA_SUCCESS;
-}
-
-void ps_req_mngr_write_asset_data(const uint8_t *in_data, uint32_t size)
-{
-#ifdef TFM_PSA_API
-    psa_write(msg.handle, 0, in_data, size);
-#else /* TFM_PSA_API */
-    (void)tfm_memcpy(p_data, in_data, size);
 #endif
 }

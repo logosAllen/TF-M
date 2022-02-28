@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -174,7 +174,7 @@ psa_status_t ps_system_prepare(void)
 
 psa_status_t ps_object_read(psa_storage_uid_t uid, int32_t client_id,
                             uint32_t offset, uint32_t size,
-                            size_t *p_data_length)
+                            void *p_data, size_t *p_data_length)
 {
     psa_status_t err;
 
@@ -210,7 +210,7 @@ psa_status_t ps_object_read(psa_storage_uid_t uid, int32_t client_id,
                         g_ps_object.header.info.current_size - offset);
 
     /* Copy the decrypted object data to the output buffer */
-    ps_req_mngr_write_asset_data(g_ps_object.data + offset, size);
+    (void)tfm_memcpy(p_data, g_ps_object.data + offset, size);
 
     *p_data_length = size;
 
@@ -224,7 +224,7 @@ clear_data_and_return:
 
 psa_status_t ps_object_create(psa_storage_uid_t uid, int32_t client_id,
                               psa_storage_create_flags_t create_flags,
-                              uint32_t size)
+                              const void *p_data, uint32_t size)
 {
     psa_status_t err;
     uint32_t old_fid = PS_INVALID_FID;
@@ -284,10 +284,7 @@ psa_status_t ps_object_create(psa_storage_uid_t uid, int32_t client_id,
     }
 
     /* Update the object data */
-    err = ps_req_mngr_read_asset_data(g_ps_object.data, size);
-    if (err != PSA_SUCCESS) {
-        goto clear_data_and_return;
-    }
+    tfm_memcpy(g_ps_object.data, p_data, size);
 
     /* Update the current object size */
     g_ps_object.header.info.current_size = size;
@@ -344,7 +341,7 @@ clear_data_and_return:
 }
 
 psa_status_t ps_object_write(psa_storage_uid_t uid, int32_t client_id,
-                             uint32_t offset, uint32_t size)
+                             uint32_t offset, uint32_t size, const void *p_data)
 {
     psa_status_t err;
     uint32_t old_fid;
@@ -396,10 +393,7 @@ psa_status_t ps_object_write(psa_storage_uid_t uid, int32_t client_id,
     }
 
     /* Update the object data */
-    err = ps_req_mngr_read_asset_data(g_ps_object.data + offset, size);
-    if (err != PSA_SUCCESS) {
-        goto clear_data_and_return;
-    }
+    tfm_memcpy(g_ps_object.data + offset, p_data, size);
 
     /* Update the current object size if necessary */
     if ((offset + size) > g_ps_object.header.info.current_size) {

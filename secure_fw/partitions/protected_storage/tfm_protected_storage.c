@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -46,6 +46,7 @@ psa_status_t tfm_ps_init(void)
 psa_status_t tfm_ps_set(int32_t client_id,
                         psa_storage_uid_t uid,
                         uint32_t data_length,
+                        const void *p_data,
                         psa_storage_create_flags_t create_flags)
 {
     /* Check that the UID is valid */
@@ -61,13 +62,14 @@ psa_status_t tfm_ps_set(int32_t client_id,
     }
 
     /* Create the object in the object system */
-    return ps_object_create(uid, client_id, create_flags, data_length);
+    return ps_object_create(uid, client_id, create_flags, p_data, data_length);
 }
 
 psa_status_t tfm_ps_get(int32_t client_id,
                         psa_storage_uid_t uid,
                         uint32_t data_offset,
                         uint32_t data_size,
+                        void *p_data,
                         size_t *p_data_length)
 {
     /* Check that the UID is valid */
@@ -77,7 +79,7 @@ psa_status_t tfm_ps_get(int32_t client_id,
 
     /* Read the object data from the object system */
     return ps_object_read(uid, client_id, data_offset, data_size,
-                          p_data_length);
+                          p_data, p_data_length);
 }
 
 psa_status_t tfm_ps_get_info(int32_t client_id, psa_storage_uid_t uid,
