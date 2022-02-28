@@ -102,12 +102,14 @@ target_include_directories(platform_s
 
 target_sources(platform_s
     PRIVATE
+        cmsis_drivers/Driver_ATU.c
         cmsis_drivers/Driver_Flash.c
         cmsis_drivers/Driver_MPC.c
         cmsis_drivers/Driver_PPC.c
         cmsis_drivers/Driver_USART.c
         device/source/device_definition.c
         device/source/system_core_init.c
+        native_drivers/atu_rss_drv.c
         native_drivers/mhu_v2_x.c
         native_drivers/mpc_sie_drv.c
         native_drivers/mpu_armv8m_drv.c
@@ -176,10 +178,12 @@ target_include_directories(platform_ns
 if(BL2)
     target_sources(platform_bl2
         PRIVATE
+            cmsis_drivers/Driver_ATU.c
             cmsis_drivers/Driver_Flash.c
             cmsis_drivers/Driver_USART.c
             device/source/device_definition.c
             device/source/system_core_init.c
+            native_drivers/atu_rss_drv.c
             native_drivers/mhu_v2_x.c
             native_drivers/uart_pl011_drv.c
     )
@@ -213,10 +217,12 @@ endif()
 if (BL1)
     target_sources(platform_bl1
         PRIVATE
+            ./cmsis_drivers/Driver_ATU.c
             ./cmsis_drivers/Driver_Flash.c
             ./cmsis_drivers/Driver_USART.c
             ./device/source/device_definition.c
             ./device/source/system_core_init.c
+            ./native_drivers/atu_rss_drv.c
             ./native_drivers/uart_pl011_drv.c
     )
 
