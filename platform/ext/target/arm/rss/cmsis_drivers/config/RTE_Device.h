@@ -19,6 +19,10 @@
 #ifndef __RTE_DEVICE_H
 #define __RTE_DEVICE_H
 
+// <q> ATU (Address Translation Unit) [Driver_ATU]
+// <i> Configuration settings for Driver_ATU in component ::Drivers:ATU
+#define   RTE_ATU                     1
+
 // <q> USART (Universal synchronous - asynchronous receiver transmitter) [Driver_USART0]
 // <i> Configuration settings for Driver_USART0 in component ::Drivers:USART
 #define   RTE_USART0                     1
