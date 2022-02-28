@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2007ca1a_e62d4e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-28T06:09:35Z",
+      "side": 1,
+      "message": "Sorry for some nits",
+      "revId": "d939faa4852bb4f1640352dd49eddc107bcf2050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022af09d_cea25214",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-28T06:09:35Z",
+      "side": 1,
+      "message": "nit: \"names\" can be removed otherwise there are two verbs in a single sentence.",
+      "range": {
+        "startLine": 312,
+        "startChar": 24,
+        "endLine": 312,
+        "endChar": 29
+      },
+      "revId": "d939faa4852bb4f1640352dd49eddc107bcf2050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a239fb06_981ad83f",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-28T06:09:35Z",
+      "side": 1,
+      "message": "Imoo, probably it can be rephrased and simplified as:\n\nAn individual test dedicated test service should be put under the corresponding test folder ``test/secure_fw/suites/\u003ctest_name\u003e``.",
+      "revId": "d939faa4852bb4f1640352dd49eddc107bcf2050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f475a88a_a22a0e41",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-02-28T06:09:35Z",
+      "side": 1,
+      "message": "is required",
+      "range": {
+        "startLine": 323,
+        "startChar": 22,
+        "endLine": 323,
+        "endChar": 31
+      },
+      "revId": "d939faa4852bb4f1640352dd49eddc107bcf2050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
