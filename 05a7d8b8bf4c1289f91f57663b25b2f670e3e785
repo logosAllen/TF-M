@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc3a559b_4fc28d07",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-28T07:48:04Z",
+      "side": 1,
+      "message": "How about I put it this way:\nFor SFN backend, Partition metadata feature is not required and not enabled. So init_entry is directly the entry_init of every Partition.\nFor IPC backend, Partition metadata is required to support SFN Partitions:\ninit_entry -\u003e sprt_main\nsprt_main does heap init in the future.\nAnd then:\nJumps to the IPC Partitions entry_point.",
+      "parentUuid": "cfe07ade_883eb392",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce6ebc9b_6ebaec7b",
         "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
         "patchSetId": 19
@@ -356,6 +380,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a64183_0b3830c8",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-28T07:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "185561b4_a96b221c",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53873724_e795d05b",
@@ -486,6 +534,24 @@
       "writtenOn": "2022-02-25T09:14:33Z",
       "side": 1,
       "message": "Proper comment/description is essential here.",
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ec4998_cf553ad4",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 19
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-02-28T07:48:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91ef76ab_bf11c2c6",
       "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
