@@ -16,6 +16,41 @@
       "message": "A minor question. Please ignore me if it is off-topic.\nMost of TF-M secure side header files are not wrapped by #ifdef extern C, will it bring troubles when building TF-M with C++?",
       "revId": "641a8b0928a3a868067477ae4b1867ed20ef8d40",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b6c5ed_9ca27bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-02-28T19:54:02Z",
+      "side": 1,
+      "message": "This setting could be useful with external libraries (like SDKs) where CXX language is declared.",
+      "parentUuid": "b5ec649c_76154b3c",
+      "revId": "641a8b0928a3a868067477ae4b1867ed20ef8d40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dff84ad_45816952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-02-28T19:54:02Z",
+      "side": 1,
+      "message": "Looks good",
+      "revId": "641a8b0928a3a868067477ae4b1867ed20ef8d40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
