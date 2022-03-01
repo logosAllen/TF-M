@@ -22,6 +22,30 @@
       },
       "revId": "6c1d636c80adf8979d3333278f093765f46d5d9e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f831d4_b75641a1",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-01T08:40:06Z",
+      "side": 1,
+      "message": "For the changes in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/14049/1/secure_fw/spm/ffm/psa_api.c#214",
+      "parentUuid": "bd5d2651_076966f1",
+      "range": {
+        "startLine": 166,
+        "startChar": 49,
+        "endLine": 166,
+        "endChar": 74
+      },
+      "revId": "6c1d636c80adf8979d3333278f093765f46d5d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
