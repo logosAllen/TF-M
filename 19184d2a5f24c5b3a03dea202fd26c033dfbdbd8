@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28f8cd7c_b56834e7",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:43:06Z",
+      "side": 1,
+      "message": "Well, since CONFIG_TFM_PARTITION_META is an internal configuration now.\nI think there is no need to do this check now?\nIt about to ensure CONFIG_TFM_PARTITION_META is enabled in IPC backend.",
+      "parentUuid": "e6cf4e7c_4e4b1a8f",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31171afe_fa406616",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
