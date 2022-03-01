@@ -16,6 +16,29 @@
       "message": "Off-topic comment: perhaps we shall separate test partition sections from this document.\nIt can be clearer to put test partition specific content under tf-m-tests.",
       "revId": "c2999c00e3e1c52d429a1b437bc31fdcb14de053",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5918f9_f29a23ae",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-01T09:40:48Z",
+      "side": 1,
+      "message": "What about \"mixed\"? ``backend`` alone is meaningless actually.",
+      "range": {
+        "startLine": 158,
+        "startChar": 29,
+        "endLine": 158,
+        "endChar": 36
+      },
+      "revId": "c2999c00e3e1c52d429a1b437bc31fdcb14de053",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
