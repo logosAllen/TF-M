@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43ab043c_d11e1496",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T02:25:15Z",
+      "side": 1,
+      "message": "I see your point.\nOriginally the Partition metadata feature was not force enabled in this patch.\nSo different \"init_entry\" was left to load info to handle.\nIt\u0027s agnostic to backends.\nLater, the Partition metadata feature was force enabled, then the new \"secd_init\" field is that necessary.\nAnother consideration (from Ken) was to avoid involving SPRT in SPM.\nBut I tend to take this into account for the time being.",
+      "parentUuid": "99721788_91c533d7",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce6ebc9b_6ebaec7b",
         "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
         "patchSetId": 19
@@ -428,6 +452,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4f0878_4407bbc0",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T02:25:15Z",
+      "side": 1,
+      "message": "Added to the original declaration.",
+      "parentUuid": "12a64183_0b3830c8",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53873724_e795d05b",
@@ -494,6 +542,24 @@
       "side": 1,
       "message": "Let me check.",
       "parentUuid": "07861ed2_e3eb1dd3",
+      "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd7783d_7d9b4d61",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T02:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bf0412c_02196944",
       "revId": "05a7d8b8bf4c1289f91f57663b25b2f670e3e785",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
