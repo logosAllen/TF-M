@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ceba1b_ab3e7a40",
+        "filename": "interface/include/psa/fwu_config.h.in",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-01T07:20:06Z",
+      "side": 1,
+      "message": "Is this a special use in cmake .h generation?\nusually the two marcos in #ifndef and #define shall be identical.",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "4e0d9e08b39098200adf49ebbe3c12a69e06f6d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
