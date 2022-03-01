@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9da1b91_8779732e",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-01T08:52:29Z",
+      "side": 1,
+      "message": "| And it\u0027s ON by default even in library model\n\nReally? Then it can be confusing. I only check CONFIG_TFM_SPM_BACKEND_IPC/SFN in recent tf-m-tests changes. I probably have to update them later.\nBesides, if CONFIG_TFM_SPM_BACKEND_IPC still requires to check TFM_LIB_MODEL together, why bring in CONFIG_TFM_SPM_BACKEND_IPC when CONFIG_TFM_SPM_BACKEND exists?",
+      "parentUuid": "e6cf4e7c_4e4b1a8f",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31171afe_fa406616",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
@@ -297,6 +321,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b144f684_d16f77d0",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-01T08:52:29Z",
+      "side": 1,
+      "message": "Hmmm, it may imply that this index 0 is a special slot. (Perhaps it also requires sfn_table is always filled starting from 0.)\nIs there any other ways to distinguish IPC from SFN?",
+      "parentUuid": "0192ff5e_d057ff1c",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "612b86ff_a5ac8495",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
@@ -326,6 +374,24 @@
       "side": 1,
       "message": "Because I need to mark the end of the SFN table by putting a zero - line #79 - for both SFN and IPC Partitions.\n\nThis might answer the comment here:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13960/7/secure_fw/partitions/lib/sprt/sprt_main.c#25",
       "parentUuid": "612b86ff_a5ac8495",
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0c1f4e_d62ddf61",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-01T08:52:29Z",
+      "side": 1,
+      "message": "then waht about int i \u003d 0; in line 53?",
+      "parentUuid": "5e019d03_2a6865f6",
       "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
