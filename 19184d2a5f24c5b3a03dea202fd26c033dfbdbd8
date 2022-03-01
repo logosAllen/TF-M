@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab0419b6_6a76c621",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T09:57:59Z",
+      "side": 1,
+      "message": "Maybe you should review those again. But I think as long as no build issue, it might be OK.\nI didn\u0027t quite follow the second part.\nBut I think it\u0027s worth reviewing the configurations.\nThese three (CONFIG_TFM_SPM_BACKEND_IPC, CONFIG_TFM_SPM_BACKEND_SFN and TFM_LIB_MODEL) should be treated and three parallel \"models\"/",
+      "parentUuid": "d9da1b91_8779732e",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31171afe_fa406616",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
@@ -345,6 +369,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66e733ca_2b44a032",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T09:57:59Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t think it is a special slot.\nBut it is true that the sfn_table has at least one element - the end mark of the table.\nAs for alternatives, yes.\nIn the previous patch sets (ps 4), the SPM sets the p_rt_meta-\u003eentry as common_sfn_thread for SFN Partitions and sprt_main returns the p_rt_meta-\u003eentry directly.\nAnd the Partitions\u0027 entry was \"pushed\" into the metadata for the common_sfn_thread usage.\nKen suggested that was unnecessary. Because you can check the Partition Model here.",
+      "parentUuid": "b144f684_d16f77d0",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "612b86ff_a5ac8495",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
@@ -392,6 +440,24 @@
       "side": 1,
       "message": "then waht about int i \u003d 0; in line 53?",
       "parentUuid": "5e019d03_2a6865f6",
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7b0d3e_6abb02da",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T09:57:59Z",
+      "side": 1,
+      "message": "Yeah, could be.\nIt\u0027s just that I prefer to separate initialization with declarations.",
+      "parentUuid": "5a0c1f4e_d62ddf61",
       "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
