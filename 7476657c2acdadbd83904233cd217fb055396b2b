@@ -16,6 +16,23 @@
       "message": "I didn\u0027t review the https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13988/6/secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c\nOther parts LGTM.",
       "revId": "7476657c2acdadbd83904233cd217fb055396b2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4e907e_4b57ccd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-03-01T08:32:44Z",
+      "side": 1,
+      "message": "This patch has been verified with AWS OTA server with the following build command:\ncmake -S ./ -B build -DTFM_PLATFORM\u003darm/musca_b1/sse_200 -DMCUBOOT_IMAGE_NUMBER\u003d2 -DMCUBOOT_HW_KEY\u003dOFF -DCMAKE_BUILD_TYPE\u003dDebug  -DMCUBOOT_SIGNATURE_TYPE\u003dRSA -DITS_MAX_ASSET_SIZE\u003d1300 -DPS_RAM_FS\u003dON -DMCUBOOT_SIGNATURE_KEY_LEN\u003d2048 -DCRYPTO_HW_ACCELERATOR\u003dOFF -DCRYPTO_ENGINE_BUF_SIZE\u003d0x8000 -DPLATFORM_DUMMY_NV_SEED\u003dON -DCRYPTO_NV_SEED\u003dON -DMCUBOOT_UPGRADE_STRATEGY\u003dSWAP_USING_SCRATCH -DPSA_FWU_MAX_BLOCK_SIZE\u003d4096 -DFWU_BUF_SIZE\u003d1024",
+      "revId": "7476657c2acdadbd83904233cd217fb055396b2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
