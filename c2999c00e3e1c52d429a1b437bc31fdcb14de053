@@ -39,6 +39,30 @@
       },
       "revId": "c2999c00e3e1c52d429a1b437bc31fdcb14de053",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d396ad_a6ea08f9",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T10:05:37Z",
+      "side": 1,
+      "message": "\"mixed\" sounds like two models at the same time while in fact only one is activated at runtime.",
+      "parentUuid": "cd5918f9_f29a23ae",
+      "range": {
+        "startLine": 158,
+        "startChar": 29,
+        "endLine": 158,
+        "endChar": 36
+      },
+      "revId": "c2999c00e3e1c52d429a1b437bc31fdcb14de053",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
