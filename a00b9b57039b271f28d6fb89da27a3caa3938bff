@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3981984_9a9b5666",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-01T08:47:30Z",
+      "side": 1,
+      "message": "The content is cleared at \"allocate\" stage.\nDo we need to clear them after \"free\"? (C stdlib function free() does not clear the memory space)",
+      "parentUuid": "979fdc91_bd5b560b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "a00b9b57039b271f28d6fb89da27a3caa3938bff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef40d0fc_42972cc2",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3704a6f0_21a42666",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-01T08:47:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef40d0fc_42972cc2",
+      "range": {
+        "startLine": 92,
+        "startChar": 70,
+        "endLine": 92,
+        "endChar": 73
+      },
+      "revId": "a00b9b57039b271f28d6fb89da27a3caa3938bff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f32811_cf7cbc65",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-01T08:15:58Z",
       "side": 1,
       "message": "Is there any further usage of the handle?\nIf not, you might free it unconditionally.\nAnother question is, when is the handle freed if the status is set to TFM_HANDLE_STATUS_REPLIED?",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 850,
+        "endChar": 5
+      },
+      "revId": "a00b9b57039b271f28d6fb89da27a3caa3938bff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3adf94f6_04ab1f5d",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-01T08:47:30Z",
+      "side": 1,
+      "message": "Currently no further usage of the handle. These logics are moved from the async agent partition patches.",
+      "parentUuid": "17f32811_cf7cbc65",
       "range": {
         "startLine": 846,
         "startChar": 0,
