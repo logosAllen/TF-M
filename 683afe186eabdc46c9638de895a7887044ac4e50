@@ -96,6 +96,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688ef7df_ff9d5847",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T10:03:57Z",
+      "side": 1,
+      "message": "The point is: the handle is passed back to clients in psa_connect for later psa_call.\nSo we need to validate the clients are passing the right handle.\nChecking the service field (or another validatable field) works as well, but I think there is no difference with checking the magic.",
+      "parentUuid": "234f859d_b9b54229",
+      "range": {
+        "startLine": 165,
+        "startChar": 7,
+        "endLine": 165,
+        "endChar": 41
+      },
+      "revId": "683afe186eabdc46c9638de895a7887044ac4e50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a5035a_2273bb44",
