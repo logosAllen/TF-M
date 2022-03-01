@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31c72be7_adc212ee",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:52:53Z",
+      "side": 1,
+      "message": "Well, if \u0027services\u0027 is not empty, then the \u0027srv_idx\u0027 will be set to 0 from the first loop.\nIf it is empty, then srv_idx remains -1.",
+      "parentUuid": "804ce042_8e2b473c",
+      "revId": "988075b5f19fb43af771bb6e7f3e6400d66316b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b0445b9_afef1cdc",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 4
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-01T08:39:11Z",
       "side": 1,
       "message": "can irq_idx \u003d\u003d -1 here? Then 1 \u003c\u003c 32 will overflow.",
+      "range": {
+        "startLine": 292,
+        "startChar": 46,
+        "endLine": 292,
+        "endChar": 53
+      },
+      "revId": "988075b5f19fb43af771bb6e7f3e6400d66316b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212561b8_6abb0a0d",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:52:53Z",
+      "side": 1,
+      "message": "No, if the loop starts, irq_idx starts from 0.",
+      "parentUuid": "6b0445b9_afef1cdc",
       "range": {
         "startLine": 292,
         "startChar": 46,
