@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84082411_5ce0616b",
+        "filename": "tools/iat-verifier/iatverifier/verifiers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-03-01T22:17:53Z",
+      "side": 1,
+      "message": "How about simplify? \nif c not in string.digits:  or  if c not in \u00270123456789\u0027:",
+      "range": {
+        "startLine": 173,
+        "startChar": 12,
+        "endLine": 173,
+        "endChar": 58
+      },
+      "revId": "764e41ae940132bea10f52933c47f9ad3df0bcc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
