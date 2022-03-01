@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f227662d_6d9abe55",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-03-01T11:46:03Z",
+      "side": 1,
+      "message": "worthy of adding an \u0027assert\u0027 function in sprtl and apply it here.\n\nThe checking here is useful for detecting memory corruption caused faults under debug model.\n\nAnd the index out of range checking below.",
+      "parentUuid": "ec745b02_95ae2c63",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a80535_48320485",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
@@ -393,6 +417,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34d36064_9244a3bf",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-03-01T11:46:03Z",
+      "side": 1,
+      "message": "We are just using NULL for tail indicator.\n\nSPRTL does not know what the partition is unless you passed in some flags. Here we use the SFN numbers as the indicator.",
+      "parentUuid": "66e733ca_2b44a032",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "612b86ff_a5ac8495",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
@@ -493,6 +541,29 @@
       "side": 1,
       "message": "Ah, why not.\nI\u0027ll check.",
       "parentUuid": "7042e4a5_4dcb7484",
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13f7086_db851705",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-03-01T11:46:03Z",
+      "side": 1,
+      "message": "Reminder here: at least one element.",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 28
+      },
       "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
