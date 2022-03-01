@@ -33,6 +33,23 @@
       "message": "This patch has been verified with AWS OTA server with the following build command:\ncmake -S ./ -B build -DTFM_PLATFORM\u003darm/musca_b1/sse_200 -DMCUBOOT_IMAGE_NUMBER\u003d2 -DMCUBOOT_HW_KEY\u003dOFF -DCMAKE_BUILD_TYPE\u003dDebug  -DMCUBOOT_SIGNATURE_TYPE\u003dRSA -DITS_MAX_ASSET_SIZE\u003d1300 -DPS_RAM_FS\u003dON -DMCUBOOT_SIGNATURE_KEY_LEN\u003d2048 -DCRYPTO_HW_ACCELERATOR\u003dOFF -DCRYPTO_ENGINE_BUF_SIZE\u003d0x8000 -DPLATFORM_DUMMY_NV_SEED\u003dON -DCRYPTO_NV_SEED\u003dON -DMCUBOOT_UPGRADE_STRATEGY\u003dSWAP_USING_SCRATCH -DPSA_FWU_MAX_BLOCK_SIZE\u003d4096 -DFWU_BUF_SIZE\u003d1024",
       "revId": "7476657c2acdadbd83904233cd217fb055396b2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200ab56c_71066bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-01T08:35:43Z",
+      "side": 1,
+      "message": "TFM_FWU_BUF_SIZE \u003c PSA_FWU_MAX_BLOCK_SIZE case is tested as Sherry comments. So the changes to fwu_req_mngr.c are covered by tests.\n\nI\u0027d like to CR+2.",
+      "revId": "7476657c2acdadbd83904233cd217fb055396b2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
