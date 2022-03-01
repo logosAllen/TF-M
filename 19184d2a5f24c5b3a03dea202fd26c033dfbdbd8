@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6cf4e7c_4e4b1a8f",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:38:53Z",
+      "side": 1,
+      "message": "CONFIG_TFM_SPM_BACKEND_IPC should be used here instead.\nAnd it\u0027s ON by default even in library model.\n\nPerhaps, tfm_library_config_default.cmake should set both backends to OFF and then checks here can be simpler.",
+      "parentUuid": "1442e2e9_b0fac3ea",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31171afe_fa406616",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-01T08:07:17Z",
       "side": 1,
       "message": "Is it guaranteed that meta is always valid?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423f3860_ee8a5a0d",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:38:53Z",
+      "side": 1,
+      "message": "Yes, it is.",
+      "parentUuid": "31171afe_fa406616",
       "range": {
         "startLine": 25,
         "startChar": 4,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec745b02_95ae2c63",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:38:53Z",
+      "side": 1,
+      "message": "As the struct is defined like this:\nstruct runtime_metadata_t {\n    uintptr_t entry;\n    service_fn_t sfn_table[];\n};\n\nThe sfn_table is just the address below \"entry\".\nI don\u0027t think it could be invalid (NULL)?",
+      "parentUuid": "a37efa19_4c6fe73d",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a80535_48320485",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
@@ -89,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b00ef2e2_93c043e5",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:38:53Z",
+      "side": 1,
+      "message": "Right, I think so.\nShould be handled as an error.",
+      "parentUuid": "75a80535_48320485",
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05ba4579_a5c6e5e0",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
@@ -100,6 +190,30 @@
       "writtenOn": "2022-03-01T08:07:17Z",
       "side": 1,
       "message": "Is it guaranteed that all the fields in msg can be overwritten in psa_get()?",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd4d4dc_ff47a1df",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:38:53Z",
+      "side": 1,
+      "message": "Yep. In the IPC backend, every signal (corresponding to a service request) has its own msg and SPM does a copy to the Partitions\u0027 message.",
+      "parentUuid": "05ba4579_a5c6e5e0",
       "range": {
         "startLine": 38,
         "startChar": 30,
@@ -135,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0192ff5e_d057ff1c",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:38:53Z",
+      "side": 1,
+      "message": "Could be an address of a Secure Function of the SFN Partitions,\nor the end of the SFN table for IPC Partitions as they don\u0027t have SFN.\n\nThis line of code in fact checks if the current partition is IPC or SFN.",
+      "parentUuid": "99c9a78b_ceebbc4d",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "612b86ff_a5ac8495",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
@@ -152,6 +290,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e019d03_2a6865f6",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:38:53Z",
+      "side": 1,
+      "message": "Because I need to mark the end of the SFN table by putting a zero - line #79 - for both SFN and IPC Partitions.\n\nThis might answer the comment here:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13960/7/secure_fw/partitions/lib/sprt/sprt_main.c#25",
+      "parentUuid": "612b86ff_a5ac8495",
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7042e4a5_4dcb7484",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
@@ -163,6 +319,24 @@
       "writtenOn": "2022-03-01T08:07:17Z",
       "side": 1,
       "message": "Can the table be filled by mem_cpy() ?",
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7ee900_9c5e0537",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:38:53Z",
+      "side": 1,
+      "message": "Ah, why not.\nI\u0027ll check.",
+      "parentUuid": "7042e4a5_4dcb7484",
       "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }

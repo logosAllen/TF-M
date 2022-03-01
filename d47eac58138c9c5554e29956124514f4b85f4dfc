@@ -22,6 +22,30 @@
       },
       "revId": "d47eac58138c9c5554e29956124514f4b85f4dfc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed10197_b2aac141",
+        "filename": "secure_fw/spm/cmsis_psa/static_load.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-01T08:38:53Z",
+      "side": 0,
+      "message": "The signal field is IPC backend only now:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13960/7/secure_fw/spm/include/load/service_defs.h#54\n\nAnd signals are assigned to both SFN and IPC Partitions.\nThat\u0027s what this change is about.",
+      "parentUuid": "e5ebecb9_de57c7bc",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 34
+      },
+      "revId": "d47eac58138c9c5554e29956124514f4b85f4dfc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
