@@ -192,6 +192,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "805ac22d_dc0a64d2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T05:52:12Z",
+      "side": 1,
+      "message": "I think there are still some misunderstandings.\nThe handle here is only an address.\nIt is given to clients through psa_connect.\nClients call services or close connection via psa_call and psa_close with the return handle.\nSo the SPM does some quick initial validation:\n- The address shall be in the handle pool -  that\u0027s not enough\n- And then the address should point to the \"beginning\" of a connection handle struct.\nOf course, even with the above validations, the address could still be invalid.\nBut it\u0027s only an initial validation. There would be further validations before using any of the fields within the struct.",
+      "parentUuid": "4cdfbfc0_2786936b",
+      "range": {
+        "startLine": 165,
+        "startChar": 7,
+        "endLine": 165,
+        "endChar": 41
+      },
+      "revId": "683afe186eabdc46c9638de895a7887044ac4e50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a5035a_2273bb44",
