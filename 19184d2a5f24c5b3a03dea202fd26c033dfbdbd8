@@ -218,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31b99104_53908a2f",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T08:18:09Z",
+      "side": 1,
+      "message": "OK, since CONFIG_TFM_PARTITION_META is not CACHE anymore, this check is uncessary.\nBut there needs some other checks around the three backends [LIB, IPC, SFN].\nLet\u0027s handle it in seperate patches.",
+      "parentUuid": "a9fae326_ab7c3f2e",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31171afe_fa406616",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
@@ -336,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5bce8bd_50883ca7",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T08:18:09Z",
+      "side": 1,
+      "message": "sfn_table is not in the memory, how could it be corrupted?",
+      "parentUuid": "f227662d_6d9abe55",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a80535_48320485",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
@@ -365,6 +413,24 @@
       "side": 1,
       "message": "Right, I think so.\nShould be handled as an error.",
       "parentUuid": "75a80535_48320485",
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c17e8c2_b62faf65",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T08:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00ef2e2_93c043e5",
       "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -661,6 +727,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88dfd13e_74cf984c",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T08:18:09Z",
+      "side": 1,
+      "message": "Can\u0027t use spm_memcpy().\nThe \"source\" is not continous.",
+      "parentUuid": "5c7ee900_9c5e0537",
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d13f7086_db851705",
         "filename": "secure_fw/spm/include/interface/runtime_defs.h",
         "patchSetId": 7
@@ -672,6 +756,30 @@
       "writtenOn": "2022-03-01T11:46:03Z",
       "side": 1,
       "message": "Reminder here: at least one element.",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05a12f5_d5b3328f",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T08:18:09Z",
+      "side": 1,
+      "message": "Change to [1]?",
+      "parentUuid": "d13f7086_db851705",
       "range": {
         "startLine": 22,
         "startChar": 27,
