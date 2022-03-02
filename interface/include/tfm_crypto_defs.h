@@ -264,17 +264,31 @@ enum tfm_crypto_func_sid {
 #define TFM_CRYPTO_INVALID_HANDLE (0x0u)
 
 /**
- * \brief The persistent key identifier that refers to the hardware unique key.
+ * \brief The PSA driver location for TF-M builtin keys.
  *
  */
-#define TFM_CRYPTO_KEY_ID_HUK (0xFFFF815Bu)
+#define TFM_BUILTIN_KEY_LOADER_KEY_LOCATION 0x700001
 
 /**
- * \brief The algorithm identifier that refers to key derivation from the
- *        hardware unique key.
+ * \brief The persistent key identifiers for TF-M builtin keys.
+ *
+ * The value of TFM_BUILTIN_KEY_ID_MIN (and therefore of the whole range) is
+ * completely arbitrary except for being inside the PSA builtin keys range. If
+ * non-default keys are enabled, defer to including a header that can be
+ * specified by the platform to define alternate keys or key IDs.
  *
  */
-#define TFM_CRYPTO_ALG_HUK_DERIVATION ((psa_algorithm_t)0xB0000F00)
+#ifdef PLATFORM_NON_DEFAULT_CRYPTO_KEYS
+#include "platform_builtin_key_ids.h"
+#else
+enum tfm_key_id_builtin_t {
+    TFM_BUILTIN_KEY_ID_MIN = 0x7fff815Bu,
+    TFM_BUILTIN_KEY_ID_HUK,
+    TFM_BUILTIN_KEY_ID_IAK,
+    TFM_BUILTIN_KEY_ID_PLAT_SPECIFIC_MIN = 0x7FFF816Bu,
+    TFM_BUILTIN_KEY_ID_MAX = 0x7FFF817Bu,
+};
+#endif
 
 /**
  * \brief Define miscellaneous literal constants that are used in the service
