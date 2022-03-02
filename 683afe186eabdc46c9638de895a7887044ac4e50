@@ -168,6 +168,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cdfbfc0_2786936b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-02T05:21:59Z",
+      "side": 1,
+      "message": "I got your point now. But I\u0027d like to point out some slight differences between mailbox case and this one.\n\n- Mailbox relies on magic number to ensure non-secure side follows the correct *behavior*, rather than the data value. For example, whether NS follows the required booting sequence or the mailbox message structure. Magic number is not used to check whether the mailbox message data is valid. Those data shall be validated by SPM and SPs.\n- The magic number is set by untrusted non-secure side. Non-secure side shall provide the expected magic number to prove that it matches secure side mailbox.\n\nHowever, in this case, if I understand correctly,\n- Magic number is expected to make sure the data/handle is valid. But this magic number value is public in open-source code. NS client can still pass an arbitrary or even malicious service value, with the correct magic number.\n- The magic number, as shown in this file, is set by the SPM itself. The check of magic number actually validate against SPM own behavior, instead of untrusted peers\u0027. I\u0027m not sure whether it is critical.",
+      "parentUuid": "cf77d1bc_50132ba0",
+      "range": {
+        "startLine": 165,
+        "startChar": 7,
+        "endLine": 165,
+        "endChar": 41
+      },
+      "revId": "683afe186eabdc46c9638de895a7887044ac4e50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a5035a_2273bb44",
