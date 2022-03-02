@@ -82,12 +82,11 @@ target_link_libraries(platform_s
         platform_region_defs
         tfm_fih_headers
     PRIVATE
-        psa_interface
+        $<$<BOOL:${TFM_PARTITION_CRYPTO}>:crypto_service_mbedtls>
         tfm_secure_api
         tfm_partition_defs
         tfm_spm
         $<$<BOOL:${PLATFORM_DEFAULT_ATTEST_HAL}>:tfm_sprt>
-        $<$<BOOL:${TFM_PARTITION_CRYPTO}>:crypto_service_mbedcrypto>
 )
 
 target_compile_definitions(platform_s
@@ -111,6 +110,7 @@ target_compile_definitions(platform_s
         $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:PLATFORM_DEFAULT_NV_COUNTERS>
         $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:PLATFORM_DEFAULT_OTP>
         $<$<BOOL:${PLATFORM_DEFAULT_OTP_WRITEABLE}>:OTP_WRITEABLE>
+        $<$<BOOL:${PLATFORM_DEFAULT_CRYPTO_KEYS}>:PLATFORM_DEFAULT_CRYPTO_KEYS>
 )
 
 target_compile_options(platform_s
