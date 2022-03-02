@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79ddbc28_d896ce82",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T03:54:26Z",
+      "side": 1,
+      "message": "They are exclusive.\nCONFIG_TFM_SPM_BACKEND is the user configuration [SFN, IPC]\nCONFIG_TFM_SPM_BACKEND_IPC/SFN are the \"developer usage\". The main intention was to unify with the C codes on how backend is checked.\nI thought about using CONFIG_TFM_SPM_BACKEND_IPC/SFN\u003dON/OFF as user configurations as well. But finally decided to use CONFIG_TFM_SPM_BACKEND\u003d\"IPC/SFN\" feel better.",
+      "parentUuid": "b59ff416_24d7161e",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31171afe_fa406616",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
