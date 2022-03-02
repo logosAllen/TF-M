@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b59ff416_24d7161e",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-02T02:23:04Z",
+      "side": 1,
+      "message": "I feel confused since: are those three flags exclusive?\n\n- If they are exclusive, why we have to check both TFM_LIB_MODEL and CONFIG_TFM_SPM_BACKEND_IPC?\n- If they are not exclusive, CONFIG_TFM_SPM_BACKEND can already be used to select IPC or SFN. Why do we need CONFIG_TFM_SPM_BACKEND_IPC and CONFIG_TFM_SPM_BACKEND_SFN?",
+      "parentUuid": "ab0419b6_6a76c621",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31171afe_fa406616",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
@@ -506,6 +530,24 @@
       "side": 1,
       "message": "Yeah, could be.\nIt\u0027s just that I prefer to separate initialization with declarations.",
       "parentUuid": "5a0c1f4e_d62ddf61",
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc5208e_cf11bcaf",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-02T02:23:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc7b0d3e_6abb02da",
       "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
