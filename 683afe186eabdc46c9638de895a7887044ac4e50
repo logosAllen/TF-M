@@ -288,6 +288,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dbd9f7_072056f6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T09:07:26Z",
+      "side": 1,
+      "message": "Double confirmed that is_valid_chunk_data_in_pool has covered what magic can provide.\nIt does alignment check on the handle address to ensure that the address points to a chunk in to pool.\nSo please remove the magic part.",
+      "parentUuid": "ec928d48_64f8cb2d",
+      "range": {
+        "startLine": 165,
+        "startChar": 7,
+        "endLine": 165,
+        "endChar": 41
+      },
+      "revId": "683afe186eabdc46c9638de895a7887044ac4e50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a5035a_2273bb44",
