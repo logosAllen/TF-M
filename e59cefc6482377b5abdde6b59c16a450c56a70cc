@@ -105,6 +105,24 @@
       "parentUuid": "b412bd86_b2cadef9",
       "revId": "e59cefc6482377b5abdde6b59c16a450c56a70cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce859073_8ee43f5f",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-02T14:50:24Z",
+      "side": 1,
+      "message": "Hi Joakim, I\u0027m glad to do research and come back to you later. But I believe it is more convenient and convincing to ask Mbed TLS developers via https://github.com/ARMmbed/mbedtls/issues and https://lists.trustedfirmware.org/mailman3/lists/mbed-tls.lists.trustedfirmware.org/. :)",
+      "parentUuid": "f1e29c8b_8f66664f",
+      "revId": "e59cefc6482377b5abdde6b59c16a450c56a70cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
