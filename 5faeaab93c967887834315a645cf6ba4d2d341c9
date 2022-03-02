@@ -22,6 +22,30 @@
       },
       "revId": "5faeaab93c967887834315a645cf6ba4d2d341c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7432f97e_f74d808c",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-03-02T05:09:36Z",
+      "side": 1,
+      "message": "When a parameter is passed as NULL, the problem is that the check \u0027CRYPTO_IN_OUT_LEN_VALIDATE\u0027 returns \u0027PSA_ERROR_PROGRAMMER_ERROR\u0027 error which is different from the mbedtls returned error. This change allows NULL parameter forwarding to psa_* apis to meet the expected error return.",
+      "parentUuid": "92717c6a_7aae09d4",
+      "range": {
+        "startLine": 454,
+        "startChar": 54,
+        "endLine": 454,
+        "endChar": 55
+      },
+      "revId": "5faeaab93c967887834315a645cf6ba4d2d341c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
