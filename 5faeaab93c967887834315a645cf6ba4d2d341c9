@@ -70,6 +70,30 @@
       },
       "revId": "5faeaab93c967887834315a645cf6ba4d2d341c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c8048b_0713edc1",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-03-02T07:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff3c7d18_7dc3a8b7",
+      "range": {
+        "startLine": 454,
+        "startChar": 54,
+        "endLine": 454,
+        "endChar": 55
+      },
+      "revId": "5faeaab93c967887834315a645cf6ba4d2d341c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
