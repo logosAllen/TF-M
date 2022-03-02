@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -16,29 +16,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-/**
- * \brief Register the initial attestation private key to Crypto service. Loads
- *        the public key if the key has not already been loaded.
- *
- * \note  Private key MUST be present on the device, otherwise initial
- *        attestation token cannot be signed.
- *
- * \retval  PSA_ATTEST_ERR_SUCCESS   Key(s) was registered.
- * \retval  PSA_ATTEST_ERR_GENERAL   Key(s) could not be registered.
- */
-enum psa_attest_err_t
-attest_register_initial_attestation_key();
-
-/**
- * \brief Unregister the initial attestation private key from Crypto service
- *        to do not occupy key slot.
- *
- * \retval  PSA_ATTEST_ERR_SUCCESS   Key(s) was unregistered.
- * \retval  PSA_ATTEST_ERR_GENERAL   Key(s) could not be unregistered.
- */
-enum psa_attest_err_t
-attest_unregister_initial_attestation_key();
 
 /**
  * \brief Get the handle of the key for signing token
