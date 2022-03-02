@@ -144,6 +144,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf77d1bc_50132ba0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T03:42:33Z",
+      "side": 1,
+      "message": "Well, perhaps I should put it simpler.\nThe handle being validated is passed from an untrusted party for example NS clients.\nSo the use case is similar to the mailbox.\nThe untrusted clients cannot tamper with the content in the handle struct but they can pass an arbitrary address.",
+      "parentUuid": "1ad2f572_3faffe91",
+      "range": {
+        "startLine": 165,
+        "startChar": 7,
+        "endLine": 165,
+        "endChar": 41
+      },
+      "revId": "683afe186eabdc46c9638de895a7887044ac4e50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a5035a_2273bb44",
