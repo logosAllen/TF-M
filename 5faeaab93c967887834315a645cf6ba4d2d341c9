@@ -46,6 +46,30 @@
       },
       "revId": "5faeaab93c967887834315a645cf6ba4d2d341c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3c7d18_7dc3a8b7",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-03-02T07:18:49Z",
+      "side": 1,
+      "message": "got it. to get the expected error code",
+      "parentUuid": "7432f97e_f74d808c",
+      "range": {
+        "startLine": 454,
+        "startChar": 54,
+        "endLine": 454,
+        "endChar": 55
+      },
+      "revId": "5faeaab93c967887834315a645cf6ba4d2d341c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
