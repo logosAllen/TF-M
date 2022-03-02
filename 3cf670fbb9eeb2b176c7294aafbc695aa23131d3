@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d178ce_538799e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-02T09:25:37Z",
+      "side": 1,
+      "message": "Yes, I want to move the user handle check to the PSA APIs. PSA APIs will validate the user handle value at the start of API, then return error code or go on. Only keep conversion mathematical logic in the tfm_spm_to_handle_instance() API.",
+      "parentUuid": "7012cf9b_4d41a9ed",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "3cf670fbb9eeb2b176c7294aafbc695aa23131d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0caeb9bb_af9c2d09",
