@@ -120,6 +120,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad2f572_3faffe91",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-02T02:19:13Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t get the point. Could you please show me an example scenario in which magic can take effect?\n\nIn current TF-M, there are some scenarios to use magic numbers:\n- magic number detects stack/buffer overflow as I mentioned, such as stack seal.\n- In mailbox communication. Secure side doesn\u0027t trust the non-secure side and therefore it requires non-secure mailbox to fill a specific magic number in message to make sure non-secure side behaviors correctly.\n\nBut in this scenario, please correct me if I misunderstand it, the handle fill and free are executed in the same domain as the check is performed in. It is neither for overflow detection, nor for checking un-trusted peer behavior.\nIf the `service` filed is tempered, can magic number detect it?",
+      "parentUuid": "688ef7df_ff9d5847",
+      "range": {
+        "startLine": 165,
+        "startChar": 7,
+        "endLine": 165,
+        "endChar": 41
+      },
+      "revId": "683afe186eabdc46c9638de895a7887044ac4e50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a5035a_2273bb44",
