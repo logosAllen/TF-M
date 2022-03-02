@@ -94,6 +94,30 @@
       },
       "revId": "44b79bd014ff42e61dab5fb40c72a3f8e73c1e3f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d199addd_25a92266",
+        "filename": "secure_fw/partitions/protected_storage/tfm_ps_req_mngr.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T08:05:59Z",
+      "side": 1,
+      "message": "Hmmm, sorry. I might not be completely correct.\nBut if you notice, it is the msg-\u003ehandle that is passed to psa_read/write, not the \"msg\" itself.\nIn that case, those APIs are not directly modifying the const \"msg\" anyway.",
+      "parentUuid": "4d650d03_d1930efc",
+      "range": {
+        "startLine": 301,
+        "startChar": 40,
+        "endLine": 301,
+        "endChar": 60
+      },
+      "revId": "44b79bd014ff42e61dab5fb40c72a3f8e73c1e3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
