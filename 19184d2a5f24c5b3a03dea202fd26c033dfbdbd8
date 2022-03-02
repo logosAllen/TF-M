@@ -194,6 +194,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9fae326_ab7c3f2e",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-02T05:40:36Z",
+      "side": 1,
+      "message": "In theory yes.\nI don\u0027t know why I added library model.\nI\u0027ll double check.",
+      "parentUuid": "dbd1b718_7a43875d",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31171afe_fa406616",
         "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
         "patchSetId": 7
