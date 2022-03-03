@@ -189,6 +189,30 @@
       },
       "revId": "68bbee3b05fe0381a173888844fc126266301828",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cec98e_5633157f",
+        "filename": "docs/technical_references/design_docs/mailbox_ns_agent_update.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-03-03T01:59:16Z",
+      "side": 1,
+      "message": "Thanks, will add more explanations here.\n\nYour questions cover several points:\n\n- Not like Trustzone NS Agent has a simplified manifest in a C file, mailbox NS Agent has its own manifest.json. At the current stage, we do not support modularized development to let the service developer and framework implementor develop their own modules individually, hence the manifest tooling can check a special field (the name for example) to decide which partition is the agent, because all services now are managed in one source structure hence the developer knows the global settings. In future we need the FFM spec to be updated to leave one extra data field to provide a certificate in the manifest, to let the tooling verify the certificate and know if the manifest is an allowed agent because an agent has the capability to represent non-secure clients.\n\n- The customized part needs to be changed by the agent developers based on their needs. We can let the agent developer do their own job only to make one specific mailbox work with the API provided in this doc, or we think the mailbox mechanisms are similar so that we can abstract it into a \u0027mailbox common logic\u0027 and \u0027mailbox communication abstraction interface\u0027 to integrate some 3rd party communication libraries with it. From my side, I would let the agent developer decide (you are one of the agent developers) as I don\u0027t have the bandwidth to cover another big module \u0027common mailbox NS Agent\u0027.\n\n- Putting partitions under the secure_fw/partitions has historic reasons, the intention is to put the TF-M default reference partitions here. They should be overridable if integrators have their own partitions with the same functionality, then the out-of-tree partition sources are included into the building. If the mailbox agent we provide is the first reference implementation and is abstracted enough, we can put the common logic in secure_fw/partitions, and ask the platform to provide the abstracted communication interfaces. Otherwise, please keep it under the platform sources as a platform-specific partition. We may need to find a way to support multiple NS Agent instances to reuse one manifest.json - but if multiple mailbox hardware are just communicating to different hosts/clients, I think using one mailbox NS Agent with multiple interrupts can solve the problem because the logic is the same, just instance data are different?",
+      "parentUuid": "02a4eec0_114109ff",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 12
+      },
+      "revId": "68bbee3b05fe0381a173888844fc126266301828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
