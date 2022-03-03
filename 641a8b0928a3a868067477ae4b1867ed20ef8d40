@@ -69,6 +69,24 @@
       "parentUuid": "23b6c5ed_9ca27bb7",
       "revId": "641a8b0928a3a868067477ae4b1867ed20ef8d40",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc1bea9_b83dd81c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2022-03-03T17:29:26Z",
+      "side": 1,
+      "message": "In our particular use case, the C++ code is relatively standalone, and glued together with C code.  The C++ compiler is not used itself to build TF-M code.\n\nIt might be worth protecting the header files at some point.",
+      "parentUuid": "b5ec649c_76154b3c",
+      "revId": "641a8b0928a3a868067477ae4b1867ed20ef8d40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
