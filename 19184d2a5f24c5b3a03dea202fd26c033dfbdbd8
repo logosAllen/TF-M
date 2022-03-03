@@ -788,6 +788,30 @@
       },
       "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62293b26_d1d8250d",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-03-03T03:16:16Z",
+      "side": 1,
+      "message": "No, just need to ensure we at least put one element, no need of changing it to 1, which may complicate the code.",
+      "parentUuid": "c05a12f5_d5b3328f",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "19184d2a5f24c5b3a03dea202fd26c033dfbdbd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
