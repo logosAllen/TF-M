@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "006776e8_ecb228bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-04T07:57:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1933233d_4a269259",
+      "revId": "8d3abc1e41f75efc14e3c1f48374ab1beffc9a00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "592cde2d_c6e9f36b",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-04T06:51:45Z",
       "side": 1,
       "message": "use present tense",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "8d3abc1e41f75efc14e3c1f48374ab1beffc9a00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8582573_ffdc6699",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-04T07:57:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "592cde2d_c6e9f36b",
       "range": {
         "startLine": 12,
         "startChar": 5,
@@ -71,6 +113,30 @@
       "writtenOn": "2022-03-04T06:51:45Z",
       "side": 1,
       "message": "Check the interrupt usage for SFN.\n\nIf SFN uses FLIH only, then a dedicated psa_wait() must be called to wait for the interrupt during service fn, hence here we can not use WAIT_ANY to wait signals in case we got an interrupt signal, and then access out of range members.",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "8d3abc1e41f75efc14e3c1f48374ab1beffc9a00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4dd016f_cacea557",
+        "filename": "secure_fw/partitions/lib/sprt/sfn_common_thread.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-04T07:57:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ab88ae_a212963d",
       "range": {
         "startLine": 33,
         "startChar": 32,
