@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b261300e_cdbc1b73",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-03-04T13:39:13Z",
+      "side": 1,
+      "message": "nr_services or n_services: number of services.\n\nin SPRTL:\n\nwait_mask \u003d (1 \u003c\u003c n_services) - 1;\n\npsa_wait(wait_mask, WAIT);",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "95f996f83704a154f5f3cc3200bc262437f9d376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
