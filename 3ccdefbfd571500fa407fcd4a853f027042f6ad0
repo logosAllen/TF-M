@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7366305f_a782a43b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-04T06:54:53Z",
+      "side": 1,
+      "message": "CI failues on library model.\nI believe you can remove the inclusion of tfv_svcalls.h in cmsis_func/arch.c directly.",
+      "revId": "3ccdefbfd571500fa407fcd4a853f027042f6ad0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865f92c1_781670ed",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-04T06:54:53Z",
+      "side": 1,
+      "message": "The spm_ipc.h is included for struct partition_t.\nSo I don\u0027t think it should be included conditionally.\nI traced down to found out that it is because the library model needs the tfm_hal_set_up_static_boundaries in tfm_hal_isolations.c\n\nSo if you make that API common and others IPC only. Then the issues can be fixed.",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "3ccdefbfd571500fa407fcd4a853f027042f6ad0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
