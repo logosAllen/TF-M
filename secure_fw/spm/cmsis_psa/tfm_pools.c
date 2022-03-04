@@ -50,7 +50,7 @@ int32_t tfm_pool_init(struct tfm_pool_instance_t *pool, size_t poolsz,
     pool->chunksz = chunksz;
     pool->chunk_count = num;
 
-    return SPM_SUCCESS;
+    return PSA_SUCCESS;
 }
 
 void *tfm_pool_alloc(struct tfm_pool_instance_t *pool)
