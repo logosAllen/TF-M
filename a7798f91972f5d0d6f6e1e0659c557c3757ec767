@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b67d88_2edb1591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-03-05T12:39:14Z",
+      "side": 1,
+      "message": "How about using the relative paths to sources in CmakeLists.txt for consistency and simplicity unless there is a good reason?",
+      "revId": "a7798f91972f5d0d6f6e1e0659c557c3757ec767",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35640c86_de84f31a",
+        "filename": "platform/ext/target/arm/mps2/an519/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-03-05T12:39:14Z",
+      "side": 1,
+      "message": "How about using the relative paths to sources for consistency and simplicity unless there is a good reason?",
+      "range": {
+        "startLine": 91,
+        "startChar": 33,
+        "endLine": 91,
+        "endChar": 61
+      },
+      "revId": "a7798f91972f5d0d6f6e1e0659c557c3757ec767",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc6187d_7cb78d94",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-03-05T12:39:14Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 98,
+        "startChar": 33,
+        "endLine": 98,
+        "endChar": 61
+      },
+      "revId": "a7798f91972f5d0d6f6e1e0659c557c3757ec767",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
