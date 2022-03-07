@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67d54a0_d3a5fe7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-07T13:42:49Z",
+      "side": 1,
+      "message": "Took a try and realize that the relative path may fail with conditional build.",
+      "parentUuid": "b3b67d88_2edb1591",
+      "revId": "a7798f91972f5d0d6f6e1e0659c557c3757ec767",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35640c86_de84f31a",
