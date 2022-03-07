@@ -33,6 +33,138 @@
       "message": "Renderred page:\nhttps://ci-builds.trustedfirmware.org/static-files/dp9YOQhIY-VLXW49_wouX7KRhsFH9V9e9nWiuuJFpZ4xNjQ2NjMwNTczODU5Ojk6YW5vbnltb3VzOmpvYi90Zi1tLWJ1aWxkLWRvY3MvNTgxMi9hcnRpZmFjdA\u003d\u003d/trusted-firmware-m/build/docs/user_guide/html/docs/technical_references/design_docs/mailbox_ns_agent_update.html",
       "revId": "ac34d290edac8e0421ebceed8c6fe8209d8224e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a3d0e9_8a4f047d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-07T15:34:44Z",
+      "side": 1,
+      "message": "LGTM, only nitpicks now",
+      "revId": "ac34d290edac8e0421ebceed8c6fe8209d8224e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a11ebe_1c76f92d",
+        "filename": "docs/technical_references/design_docs/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-07T15:34:44Z",
+      "side": 1,
+      "message": "Would read better as: \"Blocking while waiting for a reply may cause the non-secure communication message not to be handled in time.\"",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "ac34d290edac8e0421ebceed8c6fe8209d8224e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87203540_e4d68044",
+        "filename": "docs/technical_references/design_docs/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-07T15:34:44Z",
+      "side": 1,
+      "message": "chekcing-\u003echecking",
+      "range": {
+        "startLine": 87,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 59
+      },
+      "revId": "ac34d290edac8e0421ebceed8c6fe8209d8224e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5901b7a_f178c512",
+        "filename": "docs/technical_references/design_docs/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-07T15:34:44Z",
+      "side": 1,
+      "message": "non-blocking",
+      "range": {
+        "startLine": 96,
+        "startChar": 28,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "ac34d290edac8e0421ebceed8c6fe8209d8224e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f00323_601b0b17",
+        "filename": "docs/technical_references/design_docs/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-07T15:34:44Z",
+      "side": 1,
+      "message": "Compared",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 7
+      },
+      "revId": "ac34d290edac8e0421ebceed8c6fe8209d8224e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7dc78b9_8f168562",
+        "filename": "docs/technical_references/design_docs/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-07T15:34:44Z",
+      "side": 1,
+      "message": "needs to be changed to match API above",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 172,
+        "endChar": 28
+      },
+      "revId": "ac34d290edac8e0421ebceed8c6fe8209d8224e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
