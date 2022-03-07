@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "039af2e3_04feba80",
+        "filename": "interface/include/psa_manifest/sid.h.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-07T06:36:32Z",
+      "side": 0,
+      "message": "No need to set \"str\", use the service.name + \"_SID\" directly as it is used only once.",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "70ed84f61e75659309114fcb9382ea58e935b340",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968b13bc_78725438",
+        "filename": "tools/templates/manifestfilename.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-07T06:36:32Z",
+      "side": 0,
+      "message": "\"model\" is guaranteed to be set by script.",
+      "range": {
+        "startLine": 17,
+        "startChar": 48,
+        "endLine": 17,
+        "endChar": 62
+      },
+      "revId": "70ed84f61e75659309114fcb9382ea58e935b340",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
