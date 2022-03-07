@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93f5e201_c819b893",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-07T03:04:24Z",
+      "side": 1,
+      "message": "A summary description.\nWorth adding.",
+      "parentUuid": "3e832694_1e792a16",
+      "revId": "d1ba3009f6c728760184c052bc9431f88502c8bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21b68027_1d3f3bea",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-07T02:54:25Z",
       "side": 1,
       "message": "Do you think if it make sense to check if the current partition if a test partition?\nThrow an error when a SP use weak_dependencies or dual but it is not a test partition.",
+      "revId": "d1ba3009f6c728760184c052bc9431f88502c8bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c32fe11_b7e2c730",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-07T03:04:24Z",
+      "side": 1,
+      "message": "Currently, there is nothing to tell whether a manifest is for test or not.\nThe only thing might be the name of the manifest list which is not reliable.\nBut there is a \"type\" attribute that is never used in manifest lists.\nPerhaps we can leverage that - Setting types for manifest lists: test or not.\nThat makes all manifests in that list test purpose?\nIs it necessary to add type for every manifest?",
+      "parentUuid": "21b68027_1d3f3bea",
       "revId": "d1ba3009f6c728760184c052bc9431f88502c8bd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
