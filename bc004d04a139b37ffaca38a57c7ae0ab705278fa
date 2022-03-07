@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79642b95_ece4c5d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000775
+      },
+      "writtenOn": "2022-03-07T16:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0077a32a_2b7812cb",
+      "revId": "bc004d04a139b37ffaca38a57c7ae0ab705278fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dacce2a8_a56580f9",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-07T15:51:19Z",
       "side": 1,
       "message": "FWIW, this should be done repository-wide. There are files that do `#!/bin/bash -` even in the same directory as this file (e.g. `regression.sh`).",
+      "revId": "bc004d04a139b37ffaca38a57c7ae0ab705278fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f1763a_d40fbe84",
+        "filename": "platform/ext/target/stm/common/scripts/postbuild.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000775
+      },
+      "writtenOn": "2022-03-07T16:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dacce2a8_a56580f9",
       "revId": "bc004d04a139b37ffaca38a57c7ae0ab705278fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
