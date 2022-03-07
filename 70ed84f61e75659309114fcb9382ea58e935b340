@@ -45,6 +45,29 @@
       },
       "revId": "70ed84f61e75659309114fcb9382ea58e935b340",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef93396b_f464539f",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-03-07T07:32:09Z",
+      "side": 0,
+      "message": "Does the tool need to check whether MMIO is enabled with PSA 1.0?",
+      "range": {
+        "startLine": 178,
+        "startChar": 14,
+        "endLine": 178,
+        "endChar": 55
+      },
+      "revId": "70ed84f61e75659309114fcb9382ea58e935b340",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
