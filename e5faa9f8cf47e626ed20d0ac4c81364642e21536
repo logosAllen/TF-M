@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c171814f_0724293c",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-08T06:07:01Z",
+      "side": 1,
+      "message": "nit: why not directly return status in switch/case and get rid of \"status\"?\n\n    /* Process the message type */\n    switch (msg-\u003etype) {\n    case PSA_IPC_CALL:\n        return tfm_crypto_call_srv(msg);\n    default:\n        return PSA_ERROR_NOT_SUPPORTED;\n    }\n\nPerhaps also return a default error at the end in case of unexpected behavior.",
+      "revId": "e5faa9f8cf47e626ed20d0ac4c81364642e21536",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c3d4ce_bb8cfa4c",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-08T06:07:01Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e5faa9f8cf47e626ed20d0ac4c81364642e21536",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
