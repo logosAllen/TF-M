@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62eef35_5f7a1fcc",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-08T06:58:34Z",
+      "side": 1,
+      "message": "Can we check IS_ABSOLUTE at the beginning? Then the abosulte path can be converted into relative path.\n\nThe sequence may be like:\n\n1. If absolute path, convert it into a relative one.\n2. If it is NOT a directory, search for the corresponding directory as a relative path.\n3. Check if relative_path/preload.cmake exists and return the path value",
+      "revId": "250cdf759a7f093fb0d08a9f80da14d0b642f663",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b31c0b_dfae2cf5",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-08T06:58:34Z",
+      "side": 1,
+      "message": "CMAKE_SOURCE_DIR\n\nIt cannot guaranteed that it is always executed under root path.",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 50
+      },
+      "revId": "250cdf759a7f093fb0d08a9f80da14d0b642f663",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52311aec_1d3aca71",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-08T06:58:34Z",
+      "side": 1,
+      "message": "How about this trick:\n\n1. Globally find all the directories which contain preload.cmake\n2. Regex match PLATFORM_NAME in those directory strings\n\nIt may get rid of loops.",
+      "revId": "250cdf759a7f093fb0d08a9f80da14d0b642f663",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
