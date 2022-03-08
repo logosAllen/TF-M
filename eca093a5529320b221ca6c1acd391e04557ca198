@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3b8bce_5f9d24b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-08T02:12:37Z",
+      "side": 1,
+      "message": "As those SPM_ERROR_XXX are defined as psa_status_t now, those functions can return psa_status_t as well.",
+      "revId": "eca093a5529320b221ca6c1acd391e04557ca198",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9623b361_0fd96230",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-08T02:12:37Z",
+      "side": 1,
+      "message": "tfm_spm_validate_conn_handle() return code is changed to psa_status_t.\nWhile the return code of following functions are kept as int32_t. Is it intended?",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 8
+      },
+      "revId": "eca093a5529320b221ca6c1acd391e04557ca198",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d277578b_62a90bd1",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-08T02:12:37Z",
+      "side": 1,
+      "message": "This function can be void actually.",
+      "revId": "eca093a5529320b221ca6c1acd391e04557ca198",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
