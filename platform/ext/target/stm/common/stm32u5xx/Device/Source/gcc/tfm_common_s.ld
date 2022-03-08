@@ -151,6 +151,12 @@ SECTIONS
         *libtfm_spm*:*(.rodata*)
     } > FLASH
     /* unpriv data is placed 1st */
+    .dummy_empty : ALIGN(32)
+    {
+        . += 0x0;
+    } > RAM
+/**** Unpriv  DATA start here */
+    Image$$TFM_APP_RW_STACK_START$$Base = ADDR(.dummy_empty);
 # if !defined(TFM_PSA_API)
     /* PSP is unprivileged in single-core topology */
     .psp_stack : ALIGN(32)
@@ -174,13 +180,7 @@ SECTIONS
     } > RAM
     Image$$TFM_SP_META_PTR$$ZI$$Base = ADDR(.TFM_SP_META_PTR);
     Image$$TFM_SP_META_PTR$$ZI$$Limit = ADDR(.TFM_SP_META_PTR) + SIZEOF(.TFM_SP_META_PTR);
-#endif
-   .dummy_empty : ALIGH(32)
-    {
-        . += 0x0;
-    } > RAM
-/**** APPLICATION RoT DATA start here */
-    Image$$TFM_APP_RW_STACK_START$$Base = ADDR(.dummy_empty);
+#endif 
 
     .TFM_APP_ROT_LINKER_DATA : ALIGN(32)
     {
