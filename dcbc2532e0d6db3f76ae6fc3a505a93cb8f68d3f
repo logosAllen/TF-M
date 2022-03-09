@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a316d828_0c4b016d",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-09T09:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d56ab83a_340bc95d",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 5
+      },
+      "revId": "dcbc2532e0d6db3f76ae6fc3a505a93cb8f68d3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4feba8e6_bf18da60",
@@ -94,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9eb7e1_daac756d",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-09T09:21:33Z",
+      "side": 1,
+      "message": "That wouldn\u0027t work, because entry_init is optional for SFN Partitions.\nSo checking entry_init here is intentional.",
+      "parentUuid": "a24fd6ca_ba77ca1d",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "dcbc2532e0d6db3f76ae6fc3a505a93cb8f68d3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b14390_fdff6644",
@@ -107,6 +155,30 @@
       "writtenOn": "2022-03-09T09:00:36Z",
       "side": 1,
       "message": "{{manifest.entyr}}.",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 43
+      },
+      "revId": "dcbc2532e0d6db3f76ae6fc3a505a93cb8f68d3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88560667_0a023f65",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-09T09:21:33Z",
+      "side": 1,
+      "message": "As the if condition uses entry_init, it\u0027s better to be unified here.",
+      "parentUuid": "03b14390_fdff6644",
       "range": {
         "startLine": 50,
         "startChar": 20,
@@ -140,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb003a4_328d8190",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-09T09:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d71617f_a8253a43",
+      "range": {
+        "startLine": 263,
+        "startChar": 37,
+        "endLine": 263,
+        "endChar": 39
+      },
+      "revId": "dcbc2532e0d6db3f76ae6fc3a505a93cb8f68d3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61145899_02c672dd",
@@ -153,6 +249,30 @@
       "writtenOn": "2022-03-09T09:00:36Z",
       "side": 1,
       "message": "\"upper()\" can be omitted since \"backend\" is restricted to \"choices\u003d[\u0027IPC\u0027, \u0027SFN\u0027]\".",
+      "range": {
+        "startLine": 266,
+        "startChar": 43,
+        "endLine": 266,
+        "endChar": 51
+      },
+      "revId": "dcbc2532e0d6db3f76ae6fc3a505a93cb8f68d3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9544e65_aebbf793",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-09T09:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61145899_02c672dd",
       "range": {
         "startLine": 266,
         "startChar": 43,
