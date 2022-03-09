@@ -445,6 +445,7 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
                                         uint32_t timeout)
 {
     struct partition_t *partition = NULL;
+    psa_signal_t signal;
 
     /*
      * Timeout[30:0] are reserved for future use.
@@ -473,7 +474,7 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
         return backend_instance.wait(partition, signal_mask);
     }
 
-    return partition->signals_asserted & signal_mask;
+    return partition->signals_asserted & signal_mask;;
 }
 #endif
 
