@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2018 ARM Limited
+ * Copyright (c) 2016-2022 ARM Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -126,7 +126,7 @@
 
 // <e> MPC (Memory Protection Controller) [Driver_SRAM3_MPC]
 // <i> Configuration settings for Driver_SRAM3_MPC in component ::Drivers:MPC
-#define   RTE_CODE_SRAM3_MPC             0
+#define   RTE_CODE_SRAM3_MPC             1
 // </e> MPC (Memory Protection Controller) [Driver_SRAM3_MPC]
 
 // <e> PPC (Peripheral Protection Controller) [Driver_AHB_PPCEXP0]
