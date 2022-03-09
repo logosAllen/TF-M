@@ -141,6 +141,53 @@
       },
       "revId": "361e7b5d880b493f1d6aca6bbce87f130537f0b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994afb8d_c294fa59",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-09T09:22:23Z",
+      "side": 1,
+      "message": "Absolute paths were indeed used for out of tree platforms, added in a9d5eacdb045a5d793aca0e591ec3abe48fa7205. I\u0027m not sure how well it worked, I never tested it.",
+      "parentUuid": "27a65ab9_cb2535d8",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "361e7b5d880b493f1d6aca6bbce87f130537f0b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ac9646_c052a114",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-09T09:22:23Z",
+      "side": 1,
+      "message": "I think either this docstring needs to be rewritten, or the variable TFM_PLATFORM_RELATIVE_PATH needs changing. At the moment it seems we\u0027re setting an absolute path variable with a relative path, which is confusing.",
+      "range": {
+        "startLine": 22,
+        "startChar": 68,
+        "endLine": 22,
+        "endChar": 107
+      },
+      "revId": "361e7b5d880b493f1d6aca6bbce87f130537f0b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

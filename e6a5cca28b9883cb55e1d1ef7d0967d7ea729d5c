@@ -77,6 +77,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f81cb2_6ba9c913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-09T09:22:23Z",
+      "side": 1,
+      "message": "So this is how TF-M used to select platforms, and the problem then was that there was no way to work out how to refer to the platform other than by reading the cmake file to work out the mapping. This is why it was changed to directories, since you could then just do a `ls` and work out how to refer to a platform.\n\nThis new approach requires some slightly heavyweight cmake, which I don\u0027t particularly like, but the UX seems to be good. We might run into issues if we ever get two platforms with the same name however.",
+      "parentUuid": "17df4203_1f7e484b",
+      "revId": "e6a5cca28b9883cb55e1d1ef7d0967d7ea729d5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "689aa25e_6311d7f4",
