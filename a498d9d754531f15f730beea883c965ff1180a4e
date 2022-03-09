@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b011ba9_5f8cf61f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-09T08:12:18Z",
+      "side": 1,
+      "message": "Just FYI, in the worst case, if it is unable to include all the secure tests with TEST_S, we may play tricks via CI. The CI regression test suites can be divided into multiple groups. Each time Corstone just build and run those tests in a single group.\nIt may help decrease the complexity of coding.",
+      "revId": "a498d9d754531f15f730beea883c965ff1180a4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
