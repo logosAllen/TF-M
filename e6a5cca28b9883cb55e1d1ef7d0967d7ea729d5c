@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe12d7da_7b96a604",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-09T03:25:17Z",
+      "side": 1,
+      "message": "I didn\u0027t change the initial logic, I just replaced the TARGET_PATH. Shall I add the check?",
+      "parentUuid": "689aa25e_6311d7f4",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 81
+      },
+      "revId": "e6a5cca28b9883cb55e1d1ef7d0967d7ea729d5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60ad5d20_df7fff3e",
         "filename": "config/tfm_platform.cmake",
         "patchSetId": 2
@@ -107,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03d81369_7c6f328a",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-09T03:25:17Z",
+      "side": 1,
+      "message": "OK I\u0027ll make a try.",
+      "parentUuid": "60ad5d20_df7fff3e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 71
+      },
+      "revId": "e6a5cca28b9883cb55e1d1ef7d0967d7ea729d5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3a56ab9_0da9e2ca",
         "filename": "config/tfm_platform.cmake",
         "patchSetId": 2
@@ -118,6 +166,30 @@
       "writtenOn": "2022-03-08T08:53:33Z",
       "side": 1,
       "message": "Please see get_filename_component()",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 83
+      },
+      "revId": "e6a5cca28b9883cb55e1d1ef7d0967d7ea729d5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f716803_68e80b6e",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-09T03:25:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3a56ab9_0da9e2ca",
       "range": {
         "startLine": 21,
         "startChar": 8,
