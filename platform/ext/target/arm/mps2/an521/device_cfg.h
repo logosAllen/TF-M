@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2019 ARM Limited
+ * Copyright (c) 2016-2022 ARM Limited
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,6 +29,9 @@
 /* ARM Memory Protection Controller (MPC) */
 #define MPC_CODE_SRAM1_S
 #define MPC_CODE_SRAM2_S
+#if defined(PSA_API_TEST_NS) && !defined(PSA_API_TEST_IPC)
+#define MPC_CODE_SRAM3_S
+#endif
 
 /* ARM Peripheral Protection Controllers (PPC) */
 #define APB_PPCEXP2_S
