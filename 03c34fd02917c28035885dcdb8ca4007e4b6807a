@@ -65,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ca3ee2_ef0969de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-03-09T19:11:12Z",
+      "side": 1,
+      "message": "Sorry missed this comment earlier.\nFor isolation level 2, the MPU needs to be configured to allow access to UART. CortexM0+ is Armv6-M architecture and MPU configuration here is bit tricky. With increase in binary size (layout change) after enabling test infrastructure, a good amount changes are needed to reconfigure the MPU.",
+      "parentUuid": "4b8a4643_905020f1",
+      "revId": "03c34fd02917c28035885dcdb8ca4007e4b6807a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd813e4a_e5fcc525",
