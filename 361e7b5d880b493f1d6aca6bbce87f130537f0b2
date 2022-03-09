@@ -71,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4c42eb_75325af1",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-09T09:59:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b249997d_f1b000fa",
+      "range": {
+        "startLine": 15,
+        "startChar": 31,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "361e7b5d880b493f1d6aca6bbce87f130537f0b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "015ba068_fd7750d7",
@@ -84,6 +108,30 @@
       "writtenOn": "2022-03-09T09:35:42Z",
       "side": 1,
       "message": "If it is set as an absolute path, does line 30 still work?",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "361e7b5d880b493f1d6aca6bbce87f130537f0b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320b67cd_51b95030",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-09T09:59:08Z",
+      "side": 1,
+      "message": "It will be transformed as relative path in line 20 and then used in line 30.",
+      "parentUuid": "015ba068_fd7750d7",
       "range": {
         "startLine": 16,
         "startChar": 12,
@@ -237,6 +285,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cea90aa_bbbd0a4f",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-09T09:59:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9db4f804_a99d4f6c",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "361e7b5d880b493f1d6aca6bbce87f130537f0b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9ac9646_c052a114",
@@ -250,6 +322,30 @@
       "writtenOn": "2022-03-09T09:22:23Z",
       "side": 1,
       "message": "I think either this docstring needs to be rewritten, or the variable TFM_PLATFORM_RELATIVE_PATH needs changing. At the moment it seems we\u0027re setting an absolute path variable with a relative path, which is confusing.",
+      "range": {
+        "startLine": 22,
+        "startChar": 68,
+        "endLine": 22,
+        "endChar": 107
+      },
+      "revId": "361e7b5d880b493f1d6aca6bbce87f130537f0b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1b1b1d_a46a9134",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-09T09:59:08Z",
+      "side": 1,
+      "message": "I used the past description with no change, I will correct it.",
+      "parentUuid": "f9ac9646_c052a114",
       "range": {
         "startLine": 22,
         "startChar": 68,
