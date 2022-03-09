@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe7c454_0389673c",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-09T07:20:03Z",
+      "side": 1,
+      "message": "These may need changes too.\nuse \"manifest.model\" and \"{{manifest.entry}}\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "df9ebfb4ab8cbf7c31b30da5feb86809a87a9218",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
