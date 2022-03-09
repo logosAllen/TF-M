@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbfb8a5a_81b4a077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-09T07:07:46Z",
+      "side": 1,
+      "message": "I think including the TFM_SP_META_PTR region into TFM_APP_RW_STACK_START should be enough.\nThe TFM_SHARED_SYMBOLS, I\u0027m not sure what\u0027s the access permission it should be.\nThe ER_INITIAL_PSP, it\u0027s for Library model which executes in privilleged model for all.\nSo it\u0027s safer to include the TFM_SP_META_PTR region into TFM_APP_RW_STACK_START only and leave the other regions as is.",
+      "revId": "395abc35643e28b7bce9fc61147a34fcfab94c00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
