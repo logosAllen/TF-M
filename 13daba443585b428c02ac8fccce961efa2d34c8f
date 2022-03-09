@@ -16,6 +16,138 @@
       "message": "Thanks, now it looks better and formal.\n\nI still need to look at details but it is generally fine to me.\n\nOther reviewers please feel free to comment or plus without me.",
       "revId": "13daba443585b428c02ac8fccce961efa2d34c8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39582f91_47b15569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T14:25:04Z",
+      "side": 1,
+      "message": "Looks good to me, just some nitpicks",
+      "revId": "13daba443585b428c02ac8fccce961efa2d34c8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c18e883_1bf16769",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T14:25:04Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 54,
+        "startChar": 13,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "13daba443585b428c02ac8fccce961efa2d34c8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4064a32_5c1248fb",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T14:25:04Z",
+      "side": 1,
+      "message": "trailing underline",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "13daba443585b428c02ac8fccce961efa2d34c8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c175b4f4_01be8513",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T14:25:04Z",
+      "side": 1,
+      "message": "needs one more space indent",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 4
+      },
+      "revId": "13daba443585b428c02ac8fccce961efa2d34c8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1d72e0_4e1ed9fd",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T14:25:04Z",
+      "side": 1,
+      "message": "untrusted",
+      "range": {
+        "startLine": 117,
+        "startChar": 63,
+        "endLine": 117,
+        "endChar": 73
+      },
+      "revId": "13daba443585b428c02ac8fccce961efa2d34c8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f1c242_bf8fcce6",
+        "filename": "docs/technical_references/design_docs/bl1.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T14:25:04Z",
+      "side": 1,
+      "message": "KB?",
+      "range": {
+        "startLine": 184,
+        "startChar": 40,
+        "endLine": 184,
+        "endChar": 41
+      },
+      "revId": "13daba443585b428c02ac8fccce961efa2d34c8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
