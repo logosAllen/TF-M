@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454cac18_cf8bf7a4",
+        "filename": "bl1/bl1_1/main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T15:51:38Z",
+      "side": 1,
+      "message": "Capitalise",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce0814c_a2381e98",
+        "filename": "bl1/bl1_1/main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T15:51:38Z",
+      "side": 1,
+      "message": "Capitalise",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f9a98c_8b596f03",
+        "filename": "bl1/bl1_1/main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T15:51:38Z",
+      "side": 1,
+      "message": "Capitalise",
+      "range": {
+        "startLine": 82,
+        "startChar": 30,
+        "endLine": 82,
+        "endChar": 32
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7827ccb_8d1d017b",
+        "filename": "bl1/bl1_1/shared_lib/crypto/crypto_mbedcrypto.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T15:51:38Z",
+      "side": 1,
+      "message": "should be static",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492ed1e4_3aa7410a",
+        "filename": "bl1/config/bl1_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T15:51:38Z",
+      "side": 1,
+      "message": "Should this match the MCUBoot version? If so it\u0027s out of date",
+      "range": {
+        "startLine": 18,
+        "startChar": 41,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7a96df_473de2ba",
+        "filename": "config/build_type/minsizerel.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T15:51:38Z",
+      "side": 1,
+      "message": "LOG_LEVEL for consistency with the others?",
+      "range": {
+        "startLine": 11,
+        "startChar": 12,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc504631_2fd47efb",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-03-09T15:51:38Z",
+      "side": 1,
+      "message": "sizeof(key_buf)",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
