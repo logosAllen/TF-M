@@ -8,32 +8,52 @@
 #include <stdint.h>
 #include "config_impl.h"
 #include "compiler_ext_defs.h"
+#include "current.h"
 #include "spm_ipc.h"
 #include "tfm_arch.h"
 #include "ffm/backend.h"
 #include "ffm/psa_api.h"
 
-/* Customized ABI format */
-struct cross_call_abi_frame_t {
-    uint32_t      a0;
-    uint32_t      a1;
-    uint32_t      a2;
-    uint32_t      a3;
-    uint32_t      unused0;
-    uint32_t      unused1;
-};
+typedef psa_status_t (*target_fn_t)(uint32_t a0, uint32_t a1,
+                                    uint32_t a2, uint32_t a3);
 
-typedef uint32_t (*target_fn_t)(uint32_t a0, uint32_t a1,
-                                uint32_t a2, uint32_t a3);
-
+/* Executes with interrupt-off. */
 __used
-void cross_call_execute_c(uintptr_t fn_addr, uintptr_t frame_addr)
+psa_status_t cross_call_exiting_c(psa_status_t status, uintptr_t frame_addr)
 {
+    struct partition_t            *caller  = GET_CURRENT_COMPONENT();
     struct cross_call_abi_frame_t *p_frame =
                                   (struct cross_call_abi_frame_t *)frame_addr;
 
-    p_frame->a0 = ((target_fn_t)fn_addr)(p_frame->a0, p_frame->a1,
-                                         p_frame->a2, p_frame->a3);
+    if (THRD_EXPECTING_SCHEDULE()) {
+        /* Interrupt OFF, triggerring is not happening immediately. */
+        tfm_arch_trigger_pendsv();
+    } else if (caller->ctx_ctrl.cross_rcs == CROSS_RETCODE_EMPTY) {
+        p_frame->a0 = (uint32_t)status;
+    }
+
+    return status;
+}
+
+__used
+psa_status_t cross_call_entering_c(uintptr_t fn_addr, uintptr_t frame_addr)
+{
+    psa_status_t                  status;
+    struct partition_t            *caller;
+    struct cross_call_abi_frame_t *p_frame =
+                                  (struct cross_call_abi_frame_t *)frame_addr;
+
+    /* Indicate ongoing cross call context for return value collecting. */
+    caller = GET_CURRENT_COMPONENT();
+    caller->ctx_ctrl.cross_fp     = (uint32_t)frame_addr;
+    caller->ctx_ctrl.cross_rcs    = CROSS_RETCODE_EMPTY;
+
+    status = ((target_fn_t)fn_addr)(p_frame->a0, p_frame->a1,
+                                    p_frame->a2, p_frame->a3);
+
+    spm_handle_programmer_errors(status);
+
+    return status;
 }
 
 __used
@@ -44,12 +64,9 @@ void spm_interface_cross_dispatcher(uintptr_t fn_addr,
     arch_non_preempt_call(fn_addr, frame_addr,
                           switch_stack ? SPM_THREAD_CONTEXT->sp : 0,
                           switch_stack ? SPM_THREAD_CONTEXT->sp_limit : 0);
-
-    if (THRD_EXPECTING_SCHEDULE()) {
-        ((struct cross_call_abi_frame_t *)frame_addr)->a0 =
-                                        tfm_arch_trigger_pendsv();
-    }
-
-    spm_handle_programmer_errors(
-                            ((struct cross_call_abi_frame_t *)frame_addr)->a0);
+    /*
+     * No need to clear cross_fp and cross_rcs because execution at here
+     * indicates the current thread is running, subsequent interrupts
+     * won't update return value to a running context.
+     */
 }

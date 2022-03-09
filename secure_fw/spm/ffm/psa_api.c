@@ -444,6 +444,8 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
                                         uint32_t timeout)
 {
     struct partition_t *partition = NULL;
+    struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
+    psa_signal_t signal;
 
     /*
      * Timeout[30:0] are reserved for future use.
@@ -461,6 +463,7 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
         tfm_core_panic();
     }
 
+    CRITICAL_SECTION_ENTER(cs_assert);
     /*
      * thrd_wait_on() blocks the caller thread if no signals are available.
      * In this case, the return value of this function is temporary set into
@@ -473,7 +476,10 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
         thrd_wait_on(&partition->waitobj, CURRENT_THREAD);
     }
 
-    return partition->signals_asserted & signal_mask;
+    signal = partition->signals_asserted & signal_mask;
+    CRITICAL_SECTION_LEAVE(cs_assert);
+
+    return signal;
 }
 
 psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)

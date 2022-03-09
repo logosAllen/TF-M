@@ -28,10 +28,17 @@ __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
     );
 }
 
-void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uintptr_t ret_code)
+void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uint32_t ret_code)
 {
-    ((struct full_context_t *)(((struct context_ctrl_t *)p_ctx_ctrl)->sp))
-                                                       ->stat_ctx.r0 = ret_code;
+    struct context_ctrl_t *p_ctxctrl = (struct context_ctrl_t *)p_ctx_ctrl;
+
+    if (p_ctxctrl->cross_fp) {
+        /* A pending cross call frame, set return value to that frame */
+        ((struct cross_call_abi_frame_t *)p_ctxctrl->cross_fp)->a0 = ret_code;
+        p_ctxctrl->cross_rcs = CROSS_RETCODE_UPDATED;
+    } else {
+        ((struct full_context_t *)p_ctxctrl->sp)->stat_ctx.r0 = ret_code;
+    }
 }
 
 /* Caution: Keep 'uint32_t' always for collecting thread return values! */

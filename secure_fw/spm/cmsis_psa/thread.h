@@ -32,6 +32,9 @@
 /* Thread entry function type */
 typedef void (*thrd_fn_t)(void *);
 
+/* Set return value into ABI-specific context. */
+typedef void (*set_retval_fn_t)(void *p_ctxctrl, uint32_t ret_code);
+
 /* An address causes exceptions (invalid address and security bit). */
 #define THRD_GENERAL_EXIT  ((thrd_fn_t)(0xFFFFFFFE))
 
