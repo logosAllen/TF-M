@@ -51,4 +51,5 @@ endif()
 target_compile_definitions(tfm_partition_defs
     INTERFACE
         $<$<STREQUAL:${TEST_PSA_API},IPC>:PSA_API_TEST_IPC>
+        $<$<BOOL:${TEST_PSA_API}>:PSA_API_TEST_NS>
 )

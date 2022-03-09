@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2021 Arm Limited
+ * Copyright (c) 2017-2022 Arm Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -66,7 +66,7 @@ const struct memory_region_limits memory_regions = {
 #define NSCCFG_CODENSC  1
 
 /* Import MPC driver */
-extern ARM_DRIVER_MPC Driver_SRAM1_MPC, Driver_SRAM2_MPC;
+extern ARM_DRIVER_MPC Driver_SRAM1_MPC, Driver_SRAM2_MPC, Driver_SRAM3_MPC;
 
 /* Define Peripherals NS address range for the platform */
 #define PERIPHERALS_BASE_NS_START (0x40000000)
@@ -327,6 +327,13 @@ const struct sau_cfg_t sau_cfg[] = {
         NS_DATA_LIMIT,
         false,
     },
+#if defined(PSA_API_TEST_NS) && !defined(PSA_API_TEST_IPC)
+    {
+        MPC_CODE_SRAM3_RANGE_BASE_NS,
+        MPC_CODE_SRAM3_RANGE_LIMIT_NS,
+        false,
+    },
+#endif
     {
         (uint32_t)&REGION_NAME(Image$$, ER_VENEER, $$Base),
         (uint32_t)&REGION_NAME(Image$$, VENEER_ALIGN, $$Limit),
@@ -389,12 +396,6 @@ void sau_and_idau_cfg(void)
 }
 
 /*------------------- Memory configuration functions -------------------------*/
-#ifdef BL2
-#define NR_MPC_INIT_STEP                 7
-#else
-#define NR_MPC_INIT_STEP                 6
-#endif
-
 int32_t mpc_init_cfg(void)
 {
     int32_t ret = ARM_DRIVER_OK;
@@ -432,6 +433,25 @@ int32_t mpc_init_cfg(void)
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
+
+#if defined(PSA_API_TEST_NS) && !defined(PSA_API_TEST_IPC)
+    ret = Driver_SRAM3_MPC.Initialize();
+    if (ret != ARM_DRIVER_OK) {
+        return ret;
+    }
+
+    ret = Driver_SRAM3_MPC.ConfigRegion(MPC_CODE_SRAM3_RANGE_BASE_NS,
+                                        MPC_CODE_SRAM3_RANGE_LIMIT_NS,
+                                        ARM_MPC_ATTR_NONSECURE);
+    if (ret != ARM_DRIVER_OK) {
+        return ret;
+    }
+
+    ret = Driver_SRAM3_MPC.LockDown();
+    if (ret != ARM_DRIVER_OK) {
+        return ret;
+    }
+#endif
 
     /* Lock down the MPC configuration */
     ret = Driver_SRAM1_MPC.LockDown();
