@@ -119,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf57bb5_1e8e2f78",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-10T07:27:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5415e989_72ce4942",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "9bf93d4aad77600e12014105856fd73cfdffd043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2203d629_88361500",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "You are assuming \"the platform name is unique\".\nYou should check the size of the list.\nI don\u0027t know how the get_filename_component works if PLATFORMS has more than one element.",
       "parentUuid": "08919069_6a650189",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "9bf93d4aad77600e12014105856fd73cfdffd043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa304011_4af21537",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-10T07:27:44Z",
+      "side": 1,
+      "message": "OK, I\u0027ll make a check here.",
+      "parentUuid": "64398955_7e21d016",
       "range": {
         "startLine": 25,
         "startChar": 16,
