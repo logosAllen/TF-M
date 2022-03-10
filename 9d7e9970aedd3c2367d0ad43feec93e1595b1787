@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b64529_13912564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-03-10T07:02:28Z",
+      "side": 1,
+      "message": "Staging nighlty CI has been passed. https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/27/\nPer patch CI failure is caused by the MCUboot version on CI.\nThis patch needs to be merged together with https://review.trustedfirmware.org/c/ci/tf-m-job-configs/+/14192 and https://review.trustedfirmware.org/c/next/ci/tf-m-job-configs/+/14191",
+      "revId": "9d7e9970aedd3c2367d0ad43feec93e1595b1787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
