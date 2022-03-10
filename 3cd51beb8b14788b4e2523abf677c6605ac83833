@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "573f402a_7c4709d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-10T01:51:13Z",
+      "side": 1,
+      "message": "What things are complicated?\nIt\u0027s just a supplement to the FF-M manifest, the tool is still compatible with FF-M. No change requirements on existing FF-M Secure Partitions.\nThe application of this:\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/14134 + https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/14220",
+      "parentUuid": "68b1a7f6_e1c31dc6",
+      "revId": "3cd51beb8b14788b4e2523abf677c6605ac83833",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ce00c06_25e81b3e",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-09T17:43:09Z",
       "side": 1,
       "message": "dual?",
+      "range": {
+        "startLine": 264,
+        "startChar": 82,
+        "endLine": 264,
+        "endChar": 89
+      },
+      "revId": "3cd51beb8b14788b4e2523abf677c6605ac83833",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c978535e_0bf74840",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-10T01:51:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ce00c06_25e81b3e",
       "range": {
         "startLine": 264,
         "startChar": 82,
