@@ -81,6 +81,30 @@
       },
       "revId": "3cd51beb8b14788b4e2523abf677c6605ac83833",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12ee55c0_296af7df",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-10T01:58:22Z",
+      "side": 1,
+      "message": "No, \"backend\" is correct.\nThe \"backend\" is the input parameter of the method.\nIt could be [\u0027IPC\u0027, \u0027SFN\u0027]\nA dual model Partition can run as both IPC and SFN Model Partitions.\nIt follows the selected backend.",
+      "parentUuid": "c978535e_0bf74840",
+      "range": {
+        "startLine": 264,
+        "startChar": 82,
+        "endLine": 264,
+        "endChar": 89
+      },
+      "revId": "3cd51beb8b14788b4e2523abf677c6605ac83833",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
