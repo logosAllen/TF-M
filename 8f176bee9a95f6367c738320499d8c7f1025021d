@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaca5767_06cf8bc6",
+        "filename": "platform/ext/target/arm/mps2/an521/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-10T04:15:06Z",
+      "side": 1,
+      "message": "Will toolchain report error if Arch test is not enabled?",
+      "range": {
+        "startLine": 69,
+        "startChar": 58,
+        "endLine": 69,
+        "endChar": 74
+      },
+      "revId": "8f176bee9a95f6367c738320499d8c7f1025021d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
