@@ -149,6 +149,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "988c7526_546dcc0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-10T02:15:24Z",
+      "side": 1,
+      "message": "To guarantee the correct result by searching in TF-M target directory, the platform name must be different from different 3rd parties. As different companies follow the principles of IP, so it maybe impossible to get same platform name. That\u0027s why I use search way not map way :)",
+      "parentUuid": "d78d06a0_8478ee0e",
+      "revId": "e6a5cca28b9883cb55e1d1ef7d0967d7ea729d5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "689aa25e_6311d7f4",
