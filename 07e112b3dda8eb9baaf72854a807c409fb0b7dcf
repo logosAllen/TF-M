@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc150c69_0b09ddbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-03-10T07:30:43Z",
+      "side": 1,
+      "message": "Could you check the comment in system_core_init.c as well?",
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4614e9_b2dee95b",
@@ -144,6 +161,30 @@
       "side": 1,
       "message": "Adding this PLATFORM_ARCH_8_1M_SUPPORT could provide the flexibility of enable or disable v8.1 support on the same platform.",
       "parentUuid": "635d416e_28536dc8",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0ec672_bfa36265",
+        "filename": "platform/ext/target/arm/mps3/an552/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-03-10T07:30:43Z",
+      "side": 1,
+      "message": "In what case would it be useful to disable it?",
+      "parentUuid": "9d876514_e0f233b2",
       "range": {
         "startLine": 8,
         "startChar": 4,
@@ -286,6 +327,30 @@
       "side": 1,
       "message": "Yes, FP feature doesn\u0027t support ARMCLANG at this time.\nHow about set __ARM_ARCH_8_1M_MAIN__ only for GCC compiler?",
       "parentUuid": "8bf6dd48_e34b0383",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 155
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a0ab0c_9eae06a7",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-03-10T07:30:43Z",
+      "side": 1,
+      "message": "Yes, I think it is enough to set for GCC",
+      "parentUuid": "1b508d7e_469135f6",
       "range": {
         "startLine": 99,
         "startChar": 8,
