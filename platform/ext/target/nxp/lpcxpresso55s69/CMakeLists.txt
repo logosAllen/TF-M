@@ -134,6 +134,13 @@ target_sources(platform_s
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${PLATFORM_DIR}/ext/target/nxp/common/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${PLATFORM_DIR}/ext/target/nxp/common/services/src/tfm_platform_system.c>
+        ${NXP_HAL_FILE_PATH}/common/plat_attest_hal.c
+)
+
+target_link_libraries(platform_s
+    PRIVATE
+    # For attest HAL strnlen
+        tfm_sprt
 )
 
 target_compile_options(platform_s
