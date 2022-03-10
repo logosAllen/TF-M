@@ -141,6 +141,93 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35df10c5_7668a4e0",
+        "filename": "config/build_type/minsizerel.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-10T07:02:08Z",
+      "side": 1,
+      "message": "LOG_LEVEL requires to define multiple levels. Is it essential for BL1?\nImoo, it might be unnecessary to dump even error messages from BL1, in production.",
+      "parentUuid": "1d7a96df_473de2ba",
+      "range": {
+        "startLine": 11,
+        "startChar": 12,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e880b4_3295efdd",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-10T07:02:08Z",
+      "side": 1,
+      "message": "BL1_2 is not included here?",
+      "range": {
+        "startLine": 203,
+        "startChar": 39,
+        "endLine": 203,
+        "endChar": 41
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e481b270_1701d033",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-10T07:02:08Z",
+      "side": 1,
+      "message": "What about putting a idx -\u003d 0x8000 after the whole loop ends?\nOtherwise, it probably may execute a sum operation in each iteration and it seems difficult to be optimized by toolchain.",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036e94a0_e24693ee",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-10T07:02:08Z",
+      "side": 1,
+      "message": "Imho, if it does require FI mitigation in this loop, it may require further enhancement.\nFor example\n- Perhaps fih_rc shall be reset to FIH_FAILURE after each loop in case that a line 37 is skipped.\n- It may require to double-check idx value to make sure the loop ends as expected.\n\nThere are also other stronger mitigation but I\u0027m not sure if they are actually essential (or helpful).",
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc504631_2fd47efb",
         "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
         "patchSetId": 13
@@ -158,6 +245,46 @@
         "endLine": 84,
         "endChar": 37
       },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350d4f89_d8c447ae",
+        "filename": "platform/ext/common/boot_hal_bl1.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-10T07:02:08Z",
+      "side": 1,
+      "message": "I was told recently that naked function can only use \"Basic ASM\".\nNot sure if it impacts the following naked function but just FYI.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/14170",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0205af1_c2175147",
+        "filename": "platform/ext/common/boot_hal_bl1.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-10T07:02:08Z",
+      "side": 1,
+      "message": "const perhaps?",
       "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
