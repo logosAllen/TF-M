@@ -52,6 +52,41 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebc0eeb_6f81dcb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-11T09:47:41Z",
+      "side": 1,
+      "message": "Please check my comments.",
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5d89b1_8213856a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-11T09:47:41Z",
+      "side": 1,
+      "message": "Rollback. Tried release mode on FVP, also needs those code here.\nFor IAR, I didn\u0027t try it yet.",
+      "parentUuid": "fc150c69_0b09ddbe",
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4614e9_b2dee95b",
@@ -185,6 +220,30 @@
       "side": 1,
       "message": "In what case would it be useful to disable it?",
       "parentUuid": "9d876514_e0f233b2",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1351cc5_cf3b2dca",
+        "filename": "platform/ext/target/arm/mps3/an552/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-11T09:47:41Z",
+      "side": 1,
+      "message": "Such as compare performance or other things between 8.0 and 8.1.",
+      "parentUuid": "5d0ec672_bfa36265",
       "range": {
         "startLine": 8,
         "startChar": 4,
