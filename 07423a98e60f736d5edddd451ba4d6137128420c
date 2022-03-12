@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3c4ffa_b65cc105",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-03-12T16:19:41Z",
+      "side": 1,
+      "message": "The platform may have protection preventing the SPM to configure the priority (it is the case on STM platform.) Implementing an SPM check can prevent, SPM to start with unexpected configuraton.",
+      "parentUuid": "f121f769_70d6a9e1",
+      "revId": "07423a98e60f736d5edddd451ba4d6137128420c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c383a440_8bd3f179",
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ab00fdf_22b06869",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-03-12T16:19:41Z",
+      "side": 1,
+      "message": "Adding a double call to check function is possible , and should prevent from a double fault. This double call can be conditional with FIH_PROFILE_ON for build requiring resistance to fault injection. If FIH profile is activated,  with double check, a wrong config for any reason is detected: \n-spm config has been skipped (following fault injection)\n-bl1 or bl2 have activated some plaform protection preventing spm to set the protection (following possibly some fault injection in this early boot stage)",
+      "parentUuid": "86b5ddf5_cf31313e",
+      "revId": "07423a98e60f736d5edddd451ba4d6137128420c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de4f845a_4d54e33b",
         "filename": "secure_fw/spm/cmsis_psa/main.c",
         "patchSetId": 3
@@ -83,6 +119,30 @@
       "writtenOn": "2022-02-28T06:31:04Z",
       "side": 1,
       "message": "Actually, why not just combine the check into tfm_arch_set_secure_exception_priorities()?",
+      "range": {
+        "startLine": 144,
+        "startChar": 13,
+        "endLine": 144,
+        "endChar": 55
+      },
+      "revId": "07423a98e60f736d5edddd451ba4d6137128420c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5704d070_0f6dc2bc",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-03-12T16:19:41Z",
+      "side": 1,
+      "message": "Implementing it in a separate function that can be called with FIH counter measure allowing to detect that check has not been done is enough. Controlling that config is not called is not required, if control is checked.",
+      "parentUuid": "de4f845a_4d54e33b",
       "range": {
         "startLine": 144,
         "startChar": 13,
@@ -110,6 +170,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c5b4b0_ce2579ad",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-03-12T16:19:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c0f51ea_d0a23b6f",
+      "revId": "07423a98e60f736d5edddd451ba4d6137128420c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a623aa4_a5484e71",
@@ -123,6 +201,30 @@
       "writtenOn": "2022-02-28T06:32:01Z",
       "side": 1,
       "message": "Can you please skip the irrelevant change?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "07423a98e60f736d5edddd451ba4d6137128420c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4adc7b1d_39e81cb2",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-03-12T16:19:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a623aa4_a5484e71",
       "range": {
         "startLine": 48,
         "startChar": 0,
