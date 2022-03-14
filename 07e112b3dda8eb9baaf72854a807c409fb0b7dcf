@@ -256,6 +256,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82f742be_8358195b",
+        "filename": "platform/ext/target/arm/mps3/an552/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-14T06:42:33Z",
+      "side": 1,
+      "message": "It is confusing. If a platform consists of Armv8.1 core, it shall be used as v8.1 core. It doesn\u0027t make any sense to bring it up as a Armv8.0 to compare the performance.\n\nIt makes more sense to compare to a Armv8.0 core platform, instead of letting a Armv8.1 act as Armv8.0.",
+      "parentUuid": "d1351cc5_cf3b2dca",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "07e112b3dda8eb9baaf72854a807c409fb0b7dcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c052c9_8f3816c2",
         "filename": "platform/ext/target/arm/mps3/an552/preload.cmake",
         "patchSetId": 1
