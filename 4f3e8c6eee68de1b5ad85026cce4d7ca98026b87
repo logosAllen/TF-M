@@ -22,6 +22,30 @@
       },
       "revId": "4f3e8c6eee68de1b5ad85026cce4d7ca98026b87",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04879c6_50cc0a04",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-14T13:48:13Z",
+      "side": 1,
+      "message": "I am happy to add another check here to verify that the bit7 of byte[1] is set before we skip the leading zero. In practice I think that it will make no difference since this function is only affecting pointers which are using by CryptoCell only, it does not change the PSA representation at all. But I still believe it is a good practice to add this for readability.",
+      "parentUuid": "85b860c3_215af66c",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 1
+      },
+      "revId": "4f3e8c6eee68de1b5ad85026cce4d7ca98026b87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
