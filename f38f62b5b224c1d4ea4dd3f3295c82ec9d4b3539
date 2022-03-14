@@ -85,6 +85,46 @@
       },
       "revId": "f38f62b5b224c1d4ea4dd3f3295c82ec9d4b3539",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab14bc99_50197b8a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-03-14T02:01:55Z",
+      "side": 1,
+      "message": "had better to add some space between the expression.\n*ptr +\u003d 1;\n*ptr_size -\u003d 1;",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "f38f62b5b224c1d4ea4dd3f3295c82ec9d4b3539",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85a9eae_b2b0a9b5",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-03-14T02:01:55Z",
+      "side": 1,
+      "message": "remove the extra blank line.",
+      "revId": "f38f62b5b224c1d4ea4dd3f3295c82ec9d4b3539",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
