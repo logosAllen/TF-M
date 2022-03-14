@@ -64,6 +64,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "748c4805_85ac51ed",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-14T09:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45333243_13869fb9",
+      "range": {
+        "startLine": 63,
+        "startChar": 26,
+        "endLine": 63,
+        "endChar": 30
+      },
+      "revId": "f38f62b5b224c1d4ea4dd3f3295c82ec9d4b3539",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c90f263_fb439e4c",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-14T09:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e8b3022_d610645b",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 7
+      },
+      "revId": "f38f62b5b224c1d4ea4dd3f3295c82ec9d4b3539",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ae83e59_27f19c1f",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-03-11T13:46:08Z",
       "side": 1,
       "message": "Sorry for this, but we should keep the indentation consistent also in this level (4 spaces instead of 2).",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "f38f62b5b224c1d4ea4dd3f3295c82ec9d4b3539",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed33ed1_09fe18ed",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-14T09:42:41Z",
+      "side": 1,
+      "message": "Sorry for not doing it before, should be ok now",
+      "parentUuid": "1ae83e59_27f19c1f",
       "range": {
         "startLine": 71,
         "startChar": 4,
@@ -110,6 +182,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b86cf2c_6587fffb",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-14T09:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab14bc99_50197b8a",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "f38f62b5b224c1d4ea4dd3f3295c82ec9d4b3539",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b85a9eae_b2b0a9b5",
@@ -123,6 +219,24 @@
       "writtenOn": "2022-03-14T02:01:55Z",
       "side": 1,
       "message": "remove the extra blank line.",
+      "revId": "f38f62b5b224c1d4ea4dd3f3295c82ec9d4b3539",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3290fbcb_e9c390a0",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_rsa_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-14T09:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85a9eae_b2b0a9b5",
       "revId": "f38f62b5b224c1d4ea4dd3f3295c82ec9d4b3539",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
