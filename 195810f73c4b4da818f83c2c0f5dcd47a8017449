@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bb0165_87da3bec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-14T02:19:00Z",
+      "side": 1,
+      "message": "LGTM.\nJust a minor suggestion that those files, like psa_ipc.c can be cleaned up a bit, to split IPC specific and SFN specific stuff more clearly. More and more #if IPC_BACKEND\u003d\u003d1 and #if SFN_BACKEND\u003d\u003d1 makes the code more difficult to read and maintain.",
+      "revId": "195810f73c4b4da818f83c2c0f5dcd47a8017449",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
