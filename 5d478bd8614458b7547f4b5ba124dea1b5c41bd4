@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94b5fa9_2ad37e1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1ee378c_4a53a845",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f01b3c3f_39fd1f5c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-14T08:46:19Z",
       "side": 1,
       "message": "missing \"_\"?",
+      "range": {
+        "startLine": 12,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185da778_abef95fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f01b3c3f_39fd1f5c",
       "range": {
         "startLine": 12,
         "startChar": 47,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ffc0e8_ec9e8205",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "The context frame pushed to stack by hardware when an interrupt occurs.",
+      "parentUuid": "8da17943_3fc8bd36",
+      "range": {
+        "startLine": 19,
+        "startChar": 57,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb5b0c0_dee7e4bf",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-14T08:46:19Z",
       "side": 1,
       "message": "Perhaps \"It is difficult to update the return values from hardware context to ABI call frame\" ?",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361f47b5_725dd971",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "1fb5b0c0_dee7e4bf",
       "range": {
         "startLine": 21,
         "startChar": 9,
@@ -110,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c353afb6_4674e411",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "efad6b8f_eddffe54",
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afd2eca3_9558d569",
@@ -123,6 +237,24 @@
       "writtenOn": "2022-03-14T08:46:19Z",
       "side": 1,
       "message": "What about \"exiting\" then?",
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57463a06_b77778be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afd2eca3_9558d569",
       "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -167,6 +299,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f38fc2f_f64213f0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11578602_28979d8b",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a346373c_9ff34bd9",
@@ -180,6 +336,30 @@
       "writtenOn": "2022-03-14T08:46:19Z",
       "side": 1,
       "message": "PendSV won\u0027t happen",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f9500c_cb37ae24",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a346373c_9ff34bd9",
       "range": {
         "startLine": 29,
         "startChar": 26,
@@ -248,6 +428,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19faeaf8_84f9eff6",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "of course",
+      "parentUuid": "5575031e_59210a3c",
+      "range": {
+        "startLine": 479,
+        "startChar": 4,
+        "endLine": 479,
+        "endChar": 55
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d67ad42_169881b1",
@@ -271,6 +475,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fed0479_433bfa6b",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d67ad42_169881b1",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "927474d1_18943efb",
@@ -284,6 +512,30 @@
       "writtenOn": "2022-03-14T08:46:19Z",
       "side": 1,
       "message": "Better to initialize it as CROSS_RETCODE_XXX",
+      "range": {
+        "startLine": 104,
+        "startChar": 29,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa5dadb_4e1145c0",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-15T07:45:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "927474d1_18943efb",
       "range": {
         "startLine": 104,
         "startChar": 29,
