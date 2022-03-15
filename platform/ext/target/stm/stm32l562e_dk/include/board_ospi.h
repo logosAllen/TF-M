@@ -25,7 +25,7 @@
 #ifdef __cplusplus
  extern "C" {
 #endif
-#include "stm32l562e_discovery_ospi.h"
+#include "b_u585i_iot02a_discovery_ospi.h"
 #ifdef __cplusplus
 }
 #endif
