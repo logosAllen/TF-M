@@ -33,6 +33,24 @@
       "message": "Missing the following?\n- Default configurations of ATTEST_TEST_GET_PUBLIC_KEY\n- Config settings for the partition in set_config\n- The TFM_ATTEST_TEST_GET_PUBLIC_KEY dependency in tfm_secure_client_service.yaml.",
       "revId": "b6550793e476689d70e7c158ebbf2bb01cdcf41c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d27f69_996c6d51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T02:42:50Z",
+      "side": 1,
+      "message": "Oops, intended to put in the test patch.",
+      "parentUuid": "cfab0cce_c4e6c9a8",
+      "revId": "b6550793e476689d70e7c158ebbf2bb01cdcf41c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
