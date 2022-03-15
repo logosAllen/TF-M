@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ae4972_1126a49a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T09:52:45Z",
+      "side": 1,
+      "message": "Tested code-sharing for BL1 on CS1000, and for MCUBoot with regression tests on AN521. Had to put in fix for a bug found in testing, so will CI verify it again.",
+      "revId": "ca7ca0f204320593b6cb675edaa49ed3f141fb7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
