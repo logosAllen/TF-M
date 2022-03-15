@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75872a54_a16f68d1",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T02:55:39Z",
+      "side": 1,
+      "message": "Can this be put after the runtime_init_c definition, i.e. line #33/34?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "7d2b035617992fbdbb03cae12cb13f17512eccd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
