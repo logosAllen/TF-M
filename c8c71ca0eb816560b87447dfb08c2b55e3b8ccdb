@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0393cab6_7caaebe2",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_chacha20.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-15T10:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7eee3e3_5047bc00",
+      "range": {
+        "startLine": 23,
+        "startChar": 68,
+        "endLine": 23,
+        "endChar": 75
+      },
+      "revId": "c8c71ca0eb816560b87447dfb08c2b55e3b8ccdb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fad15678_726b0ee3",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5f151a_bb3e3baf",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_chacha20.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-15T10:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fad15678_726b0ee3",
+      "revId": "c8c71ca0eb816560b87447dfb08c2b55e3b8ccdb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e7edcfc_f5759a79",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-03-14T22:45:22Z",
       "side": 1,
       "message": "Missing null check here as well.",
+      "revId": "c8c71ca0eb816560b87447dfb08c2b55e3b8ccdb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1cebd41_8e068174",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_chacha20.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-15T10:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7edcfc_f5759a79",
       "revId": "c8c71ca0eb816560b87447dfb08c2b55e3b8ccdb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
