@@ -209,6 +209,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "518ec9bf_12fe8edb",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-03-15T07:39:04Z",
+      "side": 1,
+      "message": "The current thread is still running here, interrupt preempting at this point just set signals in partition context, it wont write return values, hence it is safe, and the signal will be collected by the subsequent spm psa wait.",
+      "parentUuid": "c9139a7b_a9e623a3",
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5575031e_59210a3c",
         "filename": "secure_fw/spm/ffm/psa_api.c",
         "patchSetId": 1
