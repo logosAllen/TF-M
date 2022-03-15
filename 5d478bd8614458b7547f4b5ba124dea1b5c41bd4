@@ -278,6 +278,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78e9ef54_4a8b5e03",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T08:31:15Z",
+      "side": 1,
+      "message": "Suggest using ctx_ctrl, \"p_ctxctrl\" is to close to \"p_ctx_ctrl\"",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0444770_bcfa8122",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T08:31:15Z",
+      "side": 1,
+      "message": "So in cross_call case, the return value is always set to the ABI frame?\n\nAh, no. Only when the Partition to wake up is the same as the PSA API caller.\n\nPlease add comments about when this branch would happen.",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7692e6bc_6f532c64",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T08:31:15Z",
+      "side": 1,
+      "message": "Where was it defined?",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11578602_28979d8b",
         "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
         "patchSetId": 1
@@ -318,6 +387,29 @@
         "startChar": 27,
         "endLine": 20,
         "endChar": 30
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec89c8d_4720ecd2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T08:31:15Z",
+      "side": 1,
+      "message": "Can you please switch the entering and exiting functions?",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 33
       },
       "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -372,6 +464,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d32aeb93_0efe254b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T08:31:15Z",
+      "side": 1,
+      "message": "Please add some comments here that no interrupt sets return value during xx.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9139a7b_a9e623a3",
         "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
         "patchSetId": 1
@@ -401,6 +516,52 @@
       "side": 1,
       "message": "The current thread is still running here, interrupt preempting at this point just set signals in partition context, it wont write return values, hence it is safe, and the signal will be collected by the subsequent spm psa wait.",
       "parentUuid": "c9139a7b_a9e623a3",
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f78e443_f33a8583",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T08:31:15Z",
+      "side": 1,
+      "message": "and interrupts only update return value for blocked Partitions.",
+      "range": {
+        "startLine": 69,
+        "startChar": 48,
+        "endLine": 70,
+        "endChar": 54
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85a424c_538f9ad5",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T08:31:15Z",
+      "side": 1,
+      "message": "I don\u0027t see where this is used.",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 30
+      },
       "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -494,6 +655,29 @@
         "startChar": 15,
         "endLine": 58,
         "endChar": 24
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a0ef60_63e7d61f",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T08:31:15Z",
+      "side": 1,
+      "message": "Suggest to use the full name.\nIt\u0027s very hard to read the codes when abbreviations are frequently used.",
+      "range": {
+        "startLine": 71,
+        "startChar": 34,
+        "endLine": 71,
+        "endChar": 36
       },
       "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
