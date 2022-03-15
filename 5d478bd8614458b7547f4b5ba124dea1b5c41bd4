@@ -127,6 +127,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd1cbef_160ae189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-03-15T00:30:59Z",
+      "side": 1,
+      "message": "This definitely seems to improve things on PSoC64. Thanks!",
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11578602_28979d8b",
@@ -186,6 +203,29 @@
       "writtenOn": "2022-03-14T08:46:19Z",
       "side": 1,
       "message": "Any chance an interrupt preempt here?",
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d67ad42_169881b1",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-03-15T00:30:59Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 24
+      },
       "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
