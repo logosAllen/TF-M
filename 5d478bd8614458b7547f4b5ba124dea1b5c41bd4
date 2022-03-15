@@ -209,6 +209,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5575031e_59210a3c",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-15T02:26:48Z",
+      "side": 1,
+      "message": "Can this be moved above the \"if\" branch?",
+      "range": {
+        "startLine": 479,
+        "startChar": 4,
+        "endLine": 479,
+        "endChar": 55
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d67ad42_169881b1",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 1
