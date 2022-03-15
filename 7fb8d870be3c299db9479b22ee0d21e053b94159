@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57d951f_0afb1f91",
+        "filename": "bl1/bl1_1/main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "454cac18_cf8bf7a4",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce0814c_a2381e98",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-09T15:51:38Z",
       "side": 1,
       "message": "Capitalise",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "254c0153_997cb078",
+        "filename": "bl1/bl1_1/main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce0814c_a2381e98",
       "range": {
         "startLine": 78,
         "startChar": 23,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d02288b_4a68ec92",
+        "filename": "bl1/bl1_1/main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f9a98c_8b596f03",
+      "range": {
+        "startLine": 82,
+        "startChar": 30,
+        "endLine": 82,
+        "endChar": 32
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7827ccb_8d1d017b",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab4a261_68f4d43f",
+        "filename": "bl1/bl1_1/shared_lib/crypto/crypto_mbedcrypto.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7827ccb_8d1d017b",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "492ed1e4_3aa7410a",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-03-09T15:51:38Z",
       "side": 1,
       "message": "Should this match the MCUBoot version? If so it\u0027s out of date",
+      "range": {
+        "startLine": 18,
+        "startChar": 41,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76597d02_f16dc1a4",
+        "filename": "bl1/config/bl1_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492ed1e4_3aa7410a",
       "range": {
         "startLine": 18,
         "startChar": 41,
@@ -163,6 +283,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b08587_baf76870",
+        "filename": "config/build_type/minsizerel.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Agree with David about the naming. I think being completely disabled in production is expected - currently this is how release builds work.",
+      "parentUuid": "1d7a96df_473de2ba",
+      "range": {
+        "startLine": 11,
+        "startChar": 12,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66e880b4_3295efdd",
@@ -176,6 +320,30 @@
       "writtenOn": "2022-03-10T07:02:08Z",
       "side": 1,
       "message": "BL1_2 is not included here?",
+      "range": {
+        "startLine": 203,
+        "startChar": 39,
+        "endLine": 203,
+        "endChar": 41
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5200a303_6ae0d662",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "the platform code is shared between the two using the code-sharing mechanism, so we only have one platform target between the two.",
+      "parentUuid": "66e880b4_3295efdd",
       "range": {
         "startLine": 203,
         "startChar": 39,
@@ -211,6 +379,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7bb626e_bd534aef",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Not quite sure what you mean here - we need this check to avoid going over the bounds. it culd be data_length - 0x8000 but then you get issues with underflows potentially",
+      "parentUuid": "e481b270_1701d033",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "036e94a0_e24693ee",
         "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
         "patchSetId": 13
@@ -222,6 +414,24 @@
       "writtenOn": "2022-03-10T07:02:08Z",
       "side": 1,
       "message": "Imho, if it does require FI mitigation in this loop, it may require further enhancement.\nFor example\n- Perhaps fih_rc shall be reset to FIH_FAILURE after each loop in case that a line 37 is skipped.\n- It may require to double-check idx value to make sure the loop ends as expected.\n\nThere are also other stronger mitigation but I\u0027m not sure if they are actually essential (or helpful).",
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f23258c_a0421b22",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Can\u0027t do much about the crypto code unfortunately (or actually can since it\u0027s our driver, but that\u0027ll need to be a separate change).\n\nWill add the other suggestions.",
+      "parentUuid": "036e94a0_e24693ee",
       "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -239,6 +449,30 @@
       "writtenOn": "2022-03-09T15:51:38Z",
       "side": 1,
       "message": "sizeof(key_buf)",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68555bf4_f3c1489e",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc504631_2fd47efb",
       "range": {
         "startLine": 84,
         "startChar": 35,
@@ -274,6 +508,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91de1180_1e43387f",
+        "filename": "platform/ext/common/boot_hal_bl1.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "It\u0027s strange that it still compiles in that case...\n\nI think this would be very hard to rewrite to use only basic ASM. Also, this is a derivative of the BL2 HAL which has the same issue. I\u0027m tempted to leave it until either one of our compilers refuses to compile it or we have some spare time to rewrite all of them.",
+      "parentUuid": "350d4f89_d8c447ae",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0205af1_c2175147",
         "filename": "platform/ext/common/boot_hal_bl1.c",
         "patchSetId": 13
@@ -285,6 +543,24 @@
       "writtenOn": "2022-03-10T07:02:08Z",
       "side": 1,
       "message": "const perhaps?",
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec5adcf_a85226b8",
+        "filename": "platform/ext/common/boot_hal_bl1.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-03-15T10:37:55Z",
+      "side": 1,
+      "message": "Again would need changes to the entire BL1/BL2 HAL since this is a standard function signature, and I think we maybe want to reserve the option to modify the vector table for some platforms.",
+      "parentUuid": "d0205af1_c2175147",
       "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
