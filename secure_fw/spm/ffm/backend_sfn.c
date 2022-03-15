@@ -140,12 +140,16 @@ uint32_t sfn_system_run(void)
     return thrd_start_scheduler(&CURRENT_THREAD);
 }
 
-static void sfn_wait(struct partition_t *p_pt, psa_signal_t signals)
+static psa_signal_t sfn_wait(struct partition_t *p_pt, psa_signal_t signals)
 {
-    while (!(p_pt->signals_waiting & p_pt->signals_asserted))
-        ;
+    if ((p_pt->signals_asserted & signals) == 0) {
+        p_pt->signals_waiting = signals;
+        while (!(p_pt->signals_asserted & signals))
+            ;
+        p_pt->signals_waiting &= ~(p_pt->signals_asserted & signals);
+    }
 
-    p_pt->signals_waiting &= ~signals;
+    return p_pt->signals_asserted & signals;
 }
 
 static void sfn_wake_up(struct partition_t *p_pt, psa_signal_t signals)
