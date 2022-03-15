@@ -142,7 +142,8 @@ uint32_t sfn_system_run(void)
 
 static void sfn_wait(struct partition_t *p_pt, psa_signal_t signals)
 {
-    while (!(p_pt->signals_waiting & p_pt->signals_asserted))
+    while (!((volatile uint32_t)(p_pt->signals_waiting) &
+             (volatile uint32_t)(p_pt->signals_asserted)))
         ;
 
     p_pt->signals_waiting &= ~signals;
