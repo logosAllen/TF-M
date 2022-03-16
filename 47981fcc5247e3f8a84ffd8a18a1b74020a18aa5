@@ -16,6 +16,24 @@
       "message": "Is this GPLED API borrowed from some common standards?\nCan it be put under arm or Musca S1 folder? I\u0027m not sure if it is really necessary to make it a general one. AFAIK, platforms implement their own LED in the driver libraries.",
       "revId": "47981fcc5247e3f8a84ffd8a18a1b74020a18aa5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e432867_36cdf00a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-16T10:10:18Z",
+      "side": 1,
+      "message": "This is not a common standard, but it\u0027s an abstraction required if we want to have components that don\u0027t need to have platform-specific code. By having a default implementation of these APIs in platform/ext/common, we allow platforms that support GPLED to implement this API, and code that relies on this particular platform feature, to be generic and not check specifically for the platform it has been built in (i.e. no ifdef etc)",
+      "parentUuid": "b403d611_f817d823",
+      "revId": "47981fcc5247e3f8a84ffd8a18a1b74020a18aa5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
