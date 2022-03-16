@@ -22,6 +22,30 @@
       },
       "revId": "95b878649c2b23dd1b4de0f269614635dbd1b8e0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5491ea8_f49e356b",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_pools.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-03-16T05:45:57Z",
+      "side": 1,
+      "message": "ought to be, but I plan to change this part after pool logic is totally separated from partition usage.",
+      "parentUuid": "aa98ffe1_8166b4fc",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "95b878649c2b23dd1b4de0f269614635dbd1b8e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
