@@ -323,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "282953a3_644c6038",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-16T07:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78e9ef54_4a8b5e03",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0444770_bcfa8122",
@@ -346,6 +370,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58bc07d5_231a36b5",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-16T07:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0444770_bcfa8122",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7692e6bc_6f532c64",
@@ -359,6 +407,30 @@
       "writtenOn": "2022-03-15T08:31:15Z",
       "side": 1,
       "message": "Where was it defined?",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31288d6_97487472",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-16T07:46:27Z",
+      "side": 1,
+      "message": "In the same file.\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/14395/1/secure_fw/spm/cmsis_psa/spm_cross_call.c#b26",
+      "parentUuid": "7692e6bc_6f532c64",
       "range": {
         "startLine": 17,
         "startChar": 23,
@@ -439,6 +511,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc80e988_20cba951",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-16T07:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dec89c8d_4720ecd2",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a346373c_9ff34bd9",
@@ -509,6 +605,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e8880e_41d71fec",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-16T07:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d32aeb93_0efe254b",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9139a7b_a9e623a3",
@@ -567,6 +687,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db640a7_fd33f84e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-16T07:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f78e443_f33a8583",
+      "range": {
+        "startLine": 69,
+        "startChar": 48,
+        "endLine": 70,
+        "endChar": 54
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c85a424c_538f9ad5",
@@ -580,6 +724,30 @@
       "writtenOn": "2022-03-15T08:31:15Z",
       "side": 1,
       "message": "I don\u0027t see where this is used.",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "5d478bd8614458b7547f4b5ba124dea1b5c41bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb170ef6_931648b3",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-16T07:46:27Z",
+      "side": 1,
+      "message": "Yeah, remove it.",
+      "parentUuid": "c85a424c_538f9ad5",
       "range": {
         "startLine": 36,
         "startChar": 15,
