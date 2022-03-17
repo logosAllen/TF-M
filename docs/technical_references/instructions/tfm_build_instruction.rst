@@ -77,12 +77,12 @@ config that has already been set at any of the prior stages.
 Required cmake parameters for building TF-M
 -------------------------------------------
 
-+----------------------+-------------------------------------------------------+
-| Parameter            | Description                                           |
-+======================+=======================================================+
-| TFM_PLATFORM         | The target platform as a path from the base directory |
-|                      | ``/platform/ext/target``, or as an absolute path.     |
-+----------------------+-------------------------------------------------------+
+``TFM_PLATFORM`` is used to configurate the target platform where TF-M runs on,
+it can be inputed as:
+ - Relative path under ``/platform/ext/target``, like ``arm/mps2/an521``.
+ - Absolute path of target platform, for example out-of-tree platform build.
+ - Target platform board name, for example ``an521``. TF-M will search the
+   subdirectories under ``/platform/ext/target`` with the board name.
 
 Build type
 ----------
@@ -531,5 +531,5 @@ Alternately using traditional cmake syntax
 
 --------------
 
-*Copyright (c) 2017-2021, Arm Limited. All rights reserved.*
+*Copyright (c) 2017-2022, Arm Limited. All rights reserved.*
 *Copyright (c) 2022, Cypress Semiconductor Corporation. All rights reserved.*
