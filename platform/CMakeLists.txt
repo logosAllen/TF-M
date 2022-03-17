@@ -71,13 +71,14 @@ target_link_libraries(platform_s
         platform_region_defs
         tfm_fih
     PRIVATE
-        psa_interface
-        tfm_secure_api
         tfm_arch
         tfm_partition_defs
         tfm_spm
         $<$<BOOL:${PLATFORM_DEFAULT_ATTEST_HAL}>:tfm_sprt>
         $<$<BOOL:${TFM_PARTITION_CRYPTO}>:crypto_service_mbedcrypto>
+    PUBLIC
+        tfm_secure_api
+        tfm_crypto_interface
 )
 
 target_compile_definitions(platform_s

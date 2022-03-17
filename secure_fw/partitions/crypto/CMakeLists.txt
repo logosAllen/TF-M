@@ -12,6 +12,22 @@ endif()
 cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0079 NEW)
 
+############################ TF-M Crypto Interface #############################
+
+add_library(tfm_crypto_interface INTERFACE)
+
+target_include_directories(tfm_crypto_interface
+    INTERFACE
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+)
+
+target_link_libraries(tfm_crypto_interface
+    INTERFACE
+        psa_interface
+)
+
+############################ Crypto Secure Partition ###########################
+
 add_library(tfm_psa_rot_partition_crypto STATIC)
 
 target_sources(tfm_psa_rot_partition_crypto
@@ -44,7 +60,6 @@ target_sources(tfm_partitions
 # Set include directory
 target_include_directories(tfm_psa_rot_partition_crypto
     PRIVATE
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
         ${CMAKE_BINARY_DIR}/generated/secure_fw/partitions/crypto
 )
 target_include_directories(tfm_partitions
@@ -55,10 +70,7 @@ target_include_directories(tfm_partitions
 # Linking to external interfaces
 target_link_libraries(tfm_psa_rot_partition_crypto
     PRIVATE
-        tfm_secure_api
-        platform_s
         crypto_service_mbedcrypto
-        psa_interface
         tfm_sprt
 )
 target_compile_definitions(tfm_psa_rot_partition_crypto
@@ -114,12 +126,6 @@ set_source_files_properties(tfm_crypto_secure_api.c
             $<$<C_COMPILER_ID:ARMClang>:-Wno-implicit-function-declaration>
             $<$<C_COMPILER_ID:GNU>:-Wno-implicit-function-declaration>
             $<$<C_COMPILER_ID:IAR>:>
-)
-
-# Pick up configuration definitions
-target_link_libraries(tfm_secure_api
-    INTERFACE
-        tfm_psa_rot_partition_crypto
 )
 
 ############################ Partition Defs ####################################
@@ -197,7 +203,6 @@ target_compile_options(${MBEDTLS_TARGET_PREFIX}mbedcrypto
 
 target_link_libraries(${MBEDTLS_TARGET_PREFIX}mbedcrypto
     PRIVATE
-        psa_interface
         platform_s
     PUBLIC
         crypto_service_mbedcrypto_config

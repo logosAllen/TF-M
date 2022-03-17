@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -57,12 +57,10 @@ target_include_directories(tfm_partitions
 
 target_link_libraries(tfm_psa_rot_partition_attestation
     PRIVATE
-        tfm_secure_api
         platform_s
         tfm_qcbor_s
         tfm_t_cose_s
         secure_fw
-        psa_interface
         tfm_sprt
 )
 
