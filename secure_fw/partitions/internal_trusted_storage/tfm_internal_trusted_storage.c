@@ -173,7 +173,7 @@ psa_status_t tfm_its_init(void)
         /* Remove all data in the ITS memory area and create a valid ITS flash
          * layout in that area.
          */
-        LOG_INFFMT("Creating an empty ITS flash layout.\r\n");
+        LOG_ERRFMT("Creating an empty ITS flash layout.\r\n");
         status = its_flash_fs_wipe_all(&fs_ctx_its);
         if (status != PSA_SUCCESS) {
             return status;
@@ -214,7 +214,7 @@ psa_status_t tfm_its_init(void)
         /* Remove all data in the PS memory area and create a valid PS flash
          * layout in that area.
          */
-        LOG_INFFMT("Creating an empty PS flash layout.\r\n");
+        LOG_ERRFMT("Creating an empty PS flash layout.\r\n");
         status = its_flash_fs_wipe_all(&fs_ctx_ps);
         if (status != PSA_SUCCESS) {
             return status;
@@ -242,6 +242,9 @@ psa_status_t tfm_its_set(int32_t client_id,
     /* Check that the UID is valid */
     if (uid == TFM_ITS_INVALID_UID) {
         return PSA_ERROR_INVALID_ARGUMENT;
+    }
+    if (uid == 1) {
+        LOG_ERRFMT("client_id=%d\n\r", client_id);
     }
 
     /* Check that the create_flags does not contain any unsupported flags */
