@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e651ff_72891f40",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-17T09:50:52Z",
+      "side": 1,
+      "message": "Does SFN backend need CS?",
+      "range": {
+        "startLine": 143,
+        "startChar": 20,
+        "endLine": 143,
+        "endChar": 28
+      },
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
