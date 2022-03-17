@@ -22,6 +22,30 @@
       },
       "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777b9cd5_90641140",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-17T13:25:18Z",
+      "side": 1,
+      "message": "I don\u0027t think so. SFN wait stops and polling for changes of the signal \"p_pt-\u003esignals_asserted\". It relies on interrupts.",
+      "parentUuid": "58e651ff_72891f40",
+      "range": {
+        "startLine": 143,
+        "startChar": 20,
+        "endLine": 143,
+        "endChar": 28
+      },
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
