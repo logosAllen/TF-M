@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960e565d_a603e2e9",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-17T04:04:50Z",
+      "side": 1,
+      "message": "``-DTFM_PLATFORM\u003darm/mps2/an521`` or ``-DTFM_PLATFORM\u003dan521``",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 61
+      },
+      "revId": "72fbeda6dafd609109f63bdc0109a533fa9ef77f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94912b4_85bbfdd0",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-17T04:04:50Z",
+      "side": 1,
+      "message": "The pair of `` can be removed if AN521 alone is supported",
+      "range": {
+        "startLine": 74,
+        "startChar": 44,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "72fbeda6dafd609109f63bdc0109a533fa9ef77f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9885d70c_41d5bdbe",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-17T04:04:50Z",
+      "side": 1,
+      "message": "Perhaps those 3 options can be listed\n- relative path to ``/platform/ext/target`` blablabla\n- absolute path\n- target platform name",
+      "revId": "72fbeda6dafd609109f63bdc0109a533fa9ef77f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
