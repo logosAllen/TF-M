@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a89849c_6985150a",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-18T09:45:21Z",
+      "side": 1,
+      "message": "It just changes the thread state to \u0027blocked\u0027.\nRefining the name could be in a new patch.",
+      "parentUuid": "57149dea_f1b305fb",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58e651ff_72891f40",
