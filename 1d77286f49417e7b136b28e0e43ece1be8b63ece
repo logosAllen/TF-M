@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23ab5d4_7a1a931c",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:25:39Z",
+      "side": 1,
+      "message": "xxx is pending (cross_frame !\u003d NULL), xxx",
+      "range": {
+        "startLine": 36,
+        "startChar": 26,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "1d77286f49417e7b136b28e0e43ece1be8b63ece",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fdf5a6_3f6b33ef",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:25:39Z",
+      "side": 1,
+      "message": "of?",
+      "range": {
+        "startLine": 36,
+        "startChar": 52,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "1d77286f49417e7b136b28e0e43ece1be8b63ece",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26123c40_185a3db7",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:25:39Z",
+      "side": 1,
+      "message": "of?",
+      "range": {
+        "startLine": 37,
+        "startChar": 39,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "1d77286f49417e7b136b28e0e43ece1be8b63ece",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d64cff_6d6586bd",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:25:39Z",
+      "side": 1,
+      "message": "Please add this comment to cross_call_entering_c as well.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "1d77286f49417e7b136b28e0e43ece1be8b63ece",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecc6f2d_aea1943b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:25:39Z",
+      "side": 1,
+      "message": "This is confusing, suggest removing it.",
+      "range": {
+        "startLine": 50,
+        "startChar": 38,
+        "endLine": 50,
+        "endChar": 68
+      },
+      "revId": "1d77286f49417e7b136b28e0e43ece1be8b63ece",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e56150_ad069e75",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:25:39Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 51,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "1d77286f49417e7b136b28e0e43ece1be8b63ece",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08376cc6_99a9447d",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:25:39Z",
+      "side": 1,
+      "message": "The interrupt handling could set SPM API return value and makes the the initial SPM API return code invalid.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "1d77286f49417e7b136b28e0e43ece1be8b63ece",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45fb29d3_589405ec",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:25:39Z",
+      "side": 1,
+      "message": "ret_code_status/retcode_status?",
+      "range": {
+        "startLine": 72,
+        "startChar": 28,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "1d77286f49417e7b136b28e0e43ece1be8b63ece",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
