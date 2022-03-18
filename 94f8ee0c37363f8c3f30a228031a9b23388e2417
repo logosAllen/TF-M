@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "605b5b86_c82bd565",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-18T03:04:12Z",
+      "side": 1,
+      "message": "IMO, if waiting signal is set prior to wait start, it can be unnecessary to define it as volatile.",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "94f8ee0c37363f8c3f30a228031a9b23388e2417",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abeaffed_1aa61f42",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-18T03:04:12Z",
+      "side": 1,
+      "message": "Perhaps:\n\n    uint32_t waiting;\n    volatile uint32_t asserted;\n\n    while (1) {\n       waiting \u003d p_pt-\u003esignals_waiting;\n       asserted \u003d p_pt-\u003esignals_asserted;\n\n       if (waiting \u0026 asserted) {\n           break;\n       }\n    }",
+      "revId": "94f8ee0c37363f8c3f30a228031a9b23388e2417",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3e75c08_a29d7dcd",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 1
