@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba770e2e_ac87c31e",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-18T09:21:18Z",
+      "side": 1,
+      "message": "thrd_wait_on() will change the current thread state, if not inside the critical section, an interrupt may happen and change the thread state at the same time. The thread state is uncertain.",
+      "parentUuid": "5c5374d5_e8c8f841",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58e651ff_72891f40",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 2
@@ -78,6 +96,24 @@
       "writtenOn": "2022-03-18T08:19:43Z",
       "side": 1,
       "message": "volatile?",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45563061_96ce8e88",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-18T09:21:18Z",
+      "side": 1,
+      "message": "Let\u0027s fix it in another patch, as you have reviewed.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/14451/1/secure_fw/spm/ffm/backend_sfn.c#149",
+      "parentUuid": "2df9e290_4d90a66b",
       "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
