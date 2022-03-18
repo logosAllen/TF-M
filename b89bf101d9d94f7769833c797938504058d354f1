@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa325fdc_047784be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-03-18T09:39:20Z",
+      "side": 1,
+      "message": "Does in make sense to consider a panic call in the access violation handler instead of halting?\n\nThere are a couple of other places that have infinite loops. Some of these are in the process of being moved by the boot_hal PR that is here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13121\n\nAlso in the STM platform code there are a couple of these:\n    /*  FIX ME  */\n    while (1);\n\nWhich might be replaced by by the halt function as well. But I suspect a psa_core_panic() would perhaps be more appropriate?",
+      "revId": "b89bf101d9d94f7769833c797938504058d354f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
