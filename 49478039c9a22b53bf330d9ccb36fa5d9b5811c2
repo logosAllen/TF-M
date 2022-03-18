@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f10600_8da4c3de",
+        "filename": "docs/integration_guide/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "This is unclear and uncecessary to me, suggest removing it.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4604f990_2db479ca",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "required to select?",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec94918_d134b53d",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "I don\u0027t think these are necessary.",
+      "range": {
+        "startLine": 80,
+        "startChar": 60,
+        "endLine": 80,
+        "endChar": 78
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0899f92d_f2045d64",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "\"It can be\" should be enough",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 20
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2e7af6_d6c3be0f",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "\u003cTF-M_root\u003e/platform/ext/target",
+      "range": {
+        "startLine": 82,
+        "startChar": 25,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d875409a_7c4f44d2",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "A relative path ...",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 4
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20965ead_541bf3b4",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "for example",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 82,
+        "endChar": 54
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebac6263_dc19f879",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "mainly used for",
+      "range": {
+        "startLine": 83,
+        "startChar": 37,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a52c44_e20871b1",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "An absolute ...",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 4
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9660887e_5d5eeac1",
+        "filename": "docs/technical_references/instructions/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-18T03:52:49Z",
+      "side": 1,
+      "message": "A target platform name that is supported under \u003cTF-M_root\u003e/platform/ext/target, for example ``an521``.",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 69
+      },
+      "revId": "49478039c9a22b53bf330d9ccb36fa5d9b5811c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
