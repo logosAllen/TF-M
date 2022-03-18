@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ca0fd9_8094da66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-18T09:13:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "605b5b86_c82bd565",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "94f8ee0c37363f8c3f30a228031a9b23388e2417",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abeaffed_1aa61f42",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-03-18T03:04:12Z",
       "side": 1,
       "message": "Perhaps:\n\n    uint32_t waiting;\n    volatile uint32_t asserted;\n\n    while (1) {\n       waiting \u003d p_pt-\u003esignals_waiting;\n       asserted \u003d p_pt-\u003esignals_asserted;\n\n       if (waiting \u0026 asserted) {\n           break;\n       }\n    }",
+      "revId": "94f8ee0c37363f8c3f30a228031a9b23388e2417",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39646ede_18461f80",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-18T09:13:53Z",
+      "side": 1,
+      "message": "Local volatile does not work. How can a local volatile variable be changed outside the function?",
+      "parentUuid": "abeaffed_1aa61f42",
       "revId": "94f8ee0c37363f8c3f30a228031a9b23388e2417",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
