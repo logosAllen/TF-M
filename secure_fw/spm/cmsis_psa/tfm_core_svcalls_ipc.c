@@ -211,7 +211,5 @@ __attribute__ ((naked)) void tfm_core_handler_mode(void)
 
 void tfm_access_violation_handler(void)
 {
-    while (1) {
-        ;
-    }
+    tfm_hal_system_halt();
 }
