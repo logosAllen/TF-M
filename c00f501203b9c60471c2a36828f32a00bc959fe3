@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57149dea_f1b305fb",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-18T09:33:56Z",
+      "side": 1,
+      "message": "Does this thrd_wait_on() actually wait (sleep)? If it just change the state, better to rename it a bit. Otherwise, it is confusing to let a thread waiting inside critical section (it cannot be preempted and it cannot be woken up).",
+      "parentUuid": "ba770e2e_ac87c31e",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58e651ff_72891f40",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 2
