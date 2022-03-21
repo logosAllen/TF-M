@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588538e8_118d1110",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-21T03:58:47Z",
+      "side": 0,
+      "message": "I believe this can be kept.\nThis patch is mainly to bring forward the validation on the \"user_handle\" here to avoid unnecessary codes.\nSo either keeping this as is or putting a panic here should make more sense.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 5
+      },
+      "revId": "8bef64ac1289d132e0544069286e597923bd756d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

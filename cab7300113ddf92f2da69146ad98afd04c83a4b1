@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bf3087_3ebf7be1",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-21T03:58:47Z",
+      "side": 1,
+      "message": "Can this be tfm_core_panic()? As all the call would panic if the return is NULL anyway.",
+      "range": {
+        "startLine": 347,
+        "startChar": 15,
+        "endLine": 347,
+        "endChar": 19
+      },
+      "revId": "cab7300113ddf92f2da69146ad98afd04c83a4b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
