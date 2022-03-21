@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "142c11d2_64ec5e54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-03-21T21:50:03Z",
+      "side": 1,
+      "message": "Can you clarify exactly what you mean by this, please?",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b10edf6_000f13de",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-03-21T21:50:03Z",
+      "side": 1,
+      "message": "Looks to me like ipc_messaging() also sets signals_waiting (using read-modify-write, inside a critical section). I\u0027m surprised to see this code overwrite any existing value in signals_waiting. Should this be \"p_pt-\u003esignals_waiting |\u003d signals;\" ?",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 39
+      },
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c5374d5_e8c8f841",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 2
@@ -158,6 +204,41 @@
       "side": 1,
       "message": "How does an interrupt occur during a critical section? Usually critical section shall disable interrupt.\n\nI\u0027d like to suggest to rename thrd_wait_on to thrd_set_wai(). It may avoid the confusion that thread waits in a critical section.",
       "parentUuid": "6af14e90_b58f89cb",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4edb45_7eebca97",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-03-21T21:50:03Z",
+      "side": 1,
+      "message": "I think Mingyang was describing a problem with the code you suggested, David, in that an SLIH interrupt could occur between the exit_critical_section() and the start of the critical section within thrd_wait_on().",
+      "parentUuid": "e491f9f7_df376afc",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1665bbdc_35476489",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-03-21T21:50:03Z",
+      "side": 1,
+      "message": "Should this assignment to signals_waiting also be inside a critical section?",
       "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
