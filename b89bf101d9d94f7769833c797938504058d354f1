@@ -34,6 +34,24 @@
       "parentUuid": "aa325fdc_047784be",
       "revId": "b89bf101d9d94f7769833c797938504058d354f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8049c8_12359af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-03-21T21:49:45Z",
+      "side": 1,
+      "message": "Kevin, can you clarify what you mean by \"tfm_core_panic() is intended for TF-M \"core\" - the SPM\"? This code is all under secure_fw/spm/, and there are numerous other calls to tfm_core_panic() from various subdirectories, including these subdirectories and even one of these files. Perhaps because this particular core SPM function is intended to be called by platform code?\n\nPersonally, I\u0027d think that tfm_core_panic() is probably a good function to call here, because the intent is to handle an access violation (i.e. unexpected behaviour) within TF-M.",
+      "parentUuid": "5a0b812e_6e02b658",
+      "revId": "b89bf101d9d94f7769833c797938504058d354f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
