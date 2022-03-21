@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c99bc0e_71a93511",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-21T04:07:37Z",
+      "side": 1,
+      "message": "Usually, we\u0027d suggest using the following format:\n/*\n * Multiple\n * line\n * comments\n */\n\nWoud you mind changing this?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "5f69cc3e15e65936ef720d010974dd3ee3912d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
