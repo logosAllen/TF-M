@@ -149,15 +149,15 @@ extern struct mpc_sie200_dev_t MPC_ISRAM3_DEV_S;
 #endif
 
 #ifdef MPC_CODE_SRAM1_S
-extern struct mpc_sie200_dev_t MPC_CODE_SRAM1_DEV_S;
+extern struct mpc_sie_dev_t MPC_CODE_SRAM1_DEV_S;
 #endif
 
 #ifdef MPC_CODE_SRAM2_S
-extern struct mpc_sie200_dev_t MPC_CODE_SRAM2_DEV_S;
+extern struct mpc_sie_dev_t MPC_CODE_SRAM2_DEV_S;
 #endif
 
 #ifdef MPC_CODE_SRAM3_S
-extern struct mpc_sie200_dev_t MPC_CODE_SRAM3_DEV_S;
+extern struct mpc_sie_dev_t MPC_CODE_SRAM3_DEV_S;
 #endif
 
 #endif  /* __ARM_LTD_AN521_RETARGET_DEV_H__ */

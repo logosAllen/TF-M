@@ -404,40 +404,40 @@ struct mpc_sie200_dev_t MPC_ISRAM3_DEV_S = {
 #endif
 
 #ifdef MPC_CODE_SRAM1_S
-static const struct mpc_sie200_dev_cfg_t MPC_CODE_SRAM1_DEV_CFG_S = {
+static const struct mpc_sie_dev_cfg_t MPC_CODE_SRAM1_DEV_CFG_S = {
     .base = MPC_CODE_SRAM1_BASE_S};
-static struct mpc_sie200_dev_data_t MPC_CODE_SRAM1_DEV_DATA_S = {
+static struct mpc_sie_dev_data_t MPC_CODE_SRAM1_DEV_DATA_S = {
     .range_list = 0,
     .nbr_of_ranges = 0,
-    .state = 0,
-    .reserved = 0};
-struct mpc_sie200_dev_t MPC_CODE_SRAM1_DEV_S = {
+    .is_initialized = false,
+    .sie_version = 0};
+struct mpc_sie_dev_t MPC_CODE_SRAM1_DEV_S = {
     &(MPC_CODE_SRAM1_DEV_CFG_S),
     &(MPC_CODE_SRAM1_DEV_DATA_S)};
 #endif
 
 #ifdef MPC_CODE_SRAM2_S
-static const struct mpc_sie200_dev_cfg_t MPC_CODE_SRAM2_DEV_CFG_S = {
+static const struct mpc_sie_dev_cfg_t MPC_CODE_SRAM2_DEV_CFG_S = {
     .base = MPC_CODE_SRAM2_BASE_S};
-static struct mpc_sie200_dev_data_t MPC_CODE_SRAM2_DEV_DATA_S = {
+static struct mpc_sie_dev_data_t MPC_CODE_SRAM2_DEV_DATA_S = {
     .range_list = 0,
     .nbr_of_ranges = 0,
-    .state = 0,
-    .reserved = 0};
-struct mpc_sie200_dev_t MPC_CODE_SRAM2_DEV_S = {
+    .is_initialized = false,
+    .sie_version = 0};
+struct mpc_sie_dev_t MPC_CODE_SRAM2_DEV_S = {
     &(MPC_CODE_SRAM2_DEV_CFG_S),
     &(MPC_CODE_SRAM2_DEV_DATA_S)};
 #endif
 
 #ifdef MPC_CODE_SRAM3_S
-static const struct mpc_sie200_dev_cfg_t MPC_CODE_SRAM3_DEV_CFG_S = {
+static const struct mpc_sie_dev_cfg_t MPC_CODE_SRAM3_DEV_CFG_S = {
     .base = MPC_CODE_SRAM3_BASE_S};
-static struct mpc_sie200_dev_data_t MPC_CODE_SRAM3_DEV_DATA_S = {
+static struct mpc_sie_dev_data_t MPC_CODE_SRAM3_DEV_DATA_S = {
     .range_list = 0,
     .nbr_of_ranges = 0,
-    .state = 0,
-    .reserved = 0};
-struct mpc_sie200_dev_t MPC_CODE_SRAM3_DEV_S = {
+    .is_initialized = false,
+    .sie_version = 0};
+struct mpc_sie_dev_t MPC_CODE_SRAM3_DEV_S = {
     &(MPC_CODE_SRAM3_DEV_CFG_S),
     &(MPC_CODE_SRAM3_DEV_DATA_S)};
 #endif

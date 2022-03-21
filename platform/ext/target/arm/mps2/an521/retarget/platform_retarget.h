@@ -132,6 +132,8 @@
 #define MPC_CODE_SRAM3_RANGE_BASE_S    0x38200000
 #define MPC_CODE_SRAM3_RANGE_LIMIT_S   0x383FFFFF
 
+#define MPC_CODE_SRAM3_RANGE_OFFSET_NS       0x00200000
+
 /* Flash memory emulated over external SSRAM memory */
 #define FLASH0_BASE_S                  0x10000000
 #define FLASH0_BASE_NS                 0x00000000
