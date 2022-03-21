@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec16b9f_28141e6e",
+        "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-21T05:48:59Z",
+      "side": 1,
+      "message": "Can I suggest to move this configuration step to https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/musca_s1/config.cmake?\n\nYou can define them as CACHE variable with default value and description, which can help developers understand it better.\nBesides, platform specific config is included at the very beginning of the build process. It can ensure that all the module build can be aware of those 2 configs.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 7
+      },
+      "revId": "ae77db17c3e0e107d2302309af16e317ca12a5e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
