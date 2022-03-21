@@ -16,6 +16,24 @@
       "message": "Does in make sense to consider a panic call in the access violation handler instead of halting?\n\nThere are a couple of other places that have infinite loops. Some of these are in the process of being moved by the boot_hal PR that is here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13121\n\nAlso in the STM platform code there are a couple of these:\n    /*  FIX ME  */\n    while (1);\n\nWhich might be replaced by by the halt function as well. But I suspect a psa_core_panic() would perhaps be more appropriate?",
       "revId": "b89bf101d9d94f7769833c797938504058d354f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0b812e_6e02b658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-21T04:20:37Z",
+      "side": 1,
+      "message": "I don\u0027t think the bootloader should share codes with the TF-M?\nThe tfm_core_panic() is intended for TF-M \"core\" - the SPM and psa_panic() is a Secure Partition API.\nSo I think they both have specific usage.\nPlatforms can decide what to do when execution should halt.",
+      "parentUuid": "aa325fdc_047784be",
+      "revId": "b89bf101d9d94f7769833c797938504058d354f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
