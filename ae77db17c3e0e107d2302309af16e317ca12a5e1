@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b5fd9a5_082c7dd1",
+        "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-21T05:50:33Z",
+      "side": 1,
+      "message": "Why not link them to platform_ns? They are not weak functions if I understand correctly.",
+      "range": {
+        "startLine": 176,
+        "startChar": 15,
+        "endLine": 176,
+        "endChar": 21
+      },
+      "revId": "ae77db17c3e0e107d2302309af16e317ca12a5e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ec16b9f_28141e6e",
         "filename": "platform/ext/target/arm/musca_s1/CMakeLists.txt",
         "patchSetId": 2
