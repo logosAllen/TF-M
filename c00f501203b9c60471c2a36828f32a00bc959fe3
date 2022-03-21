@@ -108,6 +108,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e406b1af_2f27ab98",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-21T07:43:45Z",
+      "side": 1,
+      "message": "If it doesn\u0027t require to wrap the signals_waiting and wait_on() in the critical section, it may be split as\n\n    enter_crtical_section()\n    p_pt-\u003esignals_waiting \u003d signals;\n    exit_crtical_section()\n\n    thrd_wait_on(\u0026p_pt-\u003ewaitobj, CURRENT_THREAD);\n\nIn thrd_wait_on(), it can wrap the signal setting with critical section.",
+      "parentUuid": "2d0323fd_28490ecf",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58e651ff_72891f40",
