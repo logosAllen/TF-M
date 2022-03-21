@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ece479e_a4a7ac29",
+        "filename": "platform/ext/target/arm/mps3/an552/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-21T10:20:45Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused.\nIf CMake can distinguish the arch by TFM_SYSTEM_ARCHITECTURE, is it really essential to add a PLATFORM_ARCH_8_1M_SUPPORT flag?\nIt requires all the armv8.1 platforms to add this setting.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "075421d9_4b21adf3",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 2
@@ -36,6 +59,52 @@
         "startChar": 0,
         "endLine": 106,
         "endChar": 101
+      },
+      "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493a5fd9_1347521d",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-21T10:20:45Z",
+      "side": 1,
+      "message": "Is this actually required? It looks like 10-2020-q4-major already support Cortex-M55.",
+      "range": {
+        "startLine": 106,
+        "startChar": 78,
+        "endLine": 106,
+        "endChar": 100
+      },
+      "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82113c3c_b28b8136",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-21T10:20:45Z",
+      "side": 1,
+      "message": "Can the Cmake arch variable be check instead here?",
+      "range": {
+        "startLine": 106,
+        "startChar": 48,
+        "endLine": 106,
+        "endChar": 74
       },
       "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
