@@ -16,6 +16,29 @@
       "message": "Please check my comment.",
       "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075421d9_4b21adf3",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-03-21T06:33:03Z",
+      "side": 1,
+      "message": "This change must be put into a separate commit as changes SPM build.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 101
+      },
+      "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
