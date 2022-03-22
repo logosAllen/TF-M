@@ -138,6 +138,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d71d359b_728f53da",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-03-22T20:55:29Z",
+      "side": 1,
+      "message": "So what happens if psa_wait() is called a second time with a different value for signals before the any of these signals arrive?\n\nFor example:\nthread 1 calls psa_wait(SIGNAL_1, 9999);\nthread 2 calls psa_wait(SIGNAL_2, 9999);\nthen SIGNAL_1 arrives.\n\nIt looks like the partition won\u0027t be woken because the second psa_wait() call will effectively overwrite the first.",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c5374d5_e8c8f841",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 2
@@ -382,6 +399,23 @@
       "side": 1,
       "message": "That\u0027s true, as interrupt is setting \u0027waiting\u0027 as well.",
       "parentUuid": "1665bbdc_35476489",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2732a70_2fd54231",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-03-22T20:55:29Z",
+      "side": 1,
+      "message": "Oh, I see. spm_assert_signal() has the critical section. In that case can you please add a comment that this function must be called inside a critical section? It\u0027s difficult to see correctness when the critical sections are in different files.",
       "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
