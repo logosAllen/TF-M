@@ -52,6 +52,24 @@
       "parentUuid": "5a0b812e_6e02b658",
       "revId": "b89bf101d9d94f7769833c797938504058d354f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3877ff71_e00f80f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-22T08:24:41Z",
+      "side": 1,
+      "message": "Chris, the patch Joakim is referring to is changes of the bootloader.\nSo I don\u0027t think tfm_core_panic()/psa_panic() might not be suitable for bootloaders.\nThe tfm_core_panic should be called only by SPM codes which of course involves lots of directories.\nAs for the platform code, they could be either SPM codes (for example the TFM HAL APIs) or Secure Partition HAL APIs. So it depends.\nBut I think it\u0027s better to return error codes to SPM/Secure Partitions to let them decide what to do.",
+      "parentUuid": "cc8049c8_12359af9",
+      "revId": "b89bf101d9d94f7769833c797938504058d354f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
