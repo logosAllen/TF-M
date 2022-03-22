@@ -18,7 +18,9 @@ extern "C" {
 enum psa_drv_slot_number_t {
     TFM_BUILTIN_KEY_SLOT_HUK = 0,
     TFM_BUILTIN_KEY_SLOT_IAK,
+#ifdef ATTEST_GET_DELEGATED_KEY
     TFM_BUILTIN_KEY_SLOT_DAK_SEED,
+#endif /* ATTEST_GET_DELEGATED_KEY */
     TFM_BUILTIN_KEY_SLOT_MAX,
 };
 #else
