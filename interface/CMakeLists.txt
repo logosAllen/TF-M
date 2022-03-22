@@ -53,6 +53,7 @@ target_compile_definitions(psa_interface
         $<$<BOOL:${FORWARD_PROT_MSG}>:FORWARD_PROT_MSG=${FORWARD_PROT_MSG}>
         $<$<BOOL:${CONFIG_TFM_PARTITION_META}>:CONFIG_TFM_PARTITION_META>
         $<$<BOOL:${CONFIG_TFM_DOORBELL_API}>:CONFIG_TFM_DOORBELL_API=1>
+        $<$<BOOL:${TFM_PARTITION_DELEGATED_ATTESTATION}>:TFM_PARTITION_DELEGATED_ATTESTATION>
 )
 
 ###################### PSA api (S lib) #########################################
