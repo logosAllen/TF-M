@@ -101,6 +101,10 @@ target_compile_definitions(tfm_spm
         $<$<STREQUAL:${CONFIG_TFM_FP},hard>:CONFIG_TFM_FP=2>
         $<$<STREQUAL:${CONFIG_TFM_FP},soft>:CONFIG_TFM_FP=0>
         $<$<BOOL:${CONFIG_TFM_DOORBELL_API}>:CONFIG_TFM_DOORBELL_API=1>
+    PUBLIC
+        # For GNU Arm Embedded Toolchain, adding __ARM_ARCH_8_1M_MAIN__ definition.
+        # ARM compiler emits this macro automatically for armv8.1-m.main architecture.
+        $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8.1-m.main>,$<STREQUAL:${CMAKE_C_COMPILER_ID},GNU>>:__ARM_ARCH_8_1M_MAIN__>
 )
 
 target_compile_options(tfm_spm
