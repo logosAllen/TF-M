@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8777c756_ebafc7a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-22T06:32:09Z",
+      "side": 1,
+      "message": "Please check my comments.",
+      "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ece479e_a4a7ac29",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-03-21T10:20:45Z",
       "side": 1,
       "message": "I\u0027m a bit confused.\nIf CMake can distinguish the arch by TFM_SYSTEM_ARCHITECTURE, is it really essential to add a PLATFORM_ARCH_8_1M_SUPPORT flag?\nIt requires all the armv8.1 platforms to add this setting.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c176b80_5d1e5c8d",
+        "filename": "platform/ext/target/arm/mps3/an552/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-22T06:32:09Z",
+      "side": 1,
+      "message": "Remove this file, just set __ARM_ARCH_8_1M_MAIN__ definition in SPM by TFM_SYSTEM_ARCHITECTURE directly.",
+      "parentUuid": "9ece479e_a4a7ac29",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -105,6 +146,78 @@
         "startChar": 48,
         "endLine": 106,
         "endChar": 74
+      },
+      "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62830f46_67a6863c",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-22T06:32:09Z",
+      "side": 1,
+      "message": "Using TFM_SYSTEM_ARCHITECTURE for check armv8.1-m.main.",
+      "parentUuid": "82113c3c_b28b8136",
+      "range": {
+        "startLine": 106,
+        "startChar": 48,
+        "endLine": 106,
+        "endChar": 74
+      },
+      "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d01b811_cb453c49",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-22T06:32:09Z",
+      "side": 1,
+      "message": "Yes, current GCC toolchain will not emit __ARM_ARCH_8_1M_MAIN__. Then need to add this macro manually.\nThis __ARM_ARCH_8_1M_MAIN__ are introduced in TF-M before because ARMCLANG emits this macro, but GCC doesn\u0027t.",
+      "parentUuid": "493a5fd9_1347521d",
+      "range": {
+        "startLine": 106,
+        "startChar": 78,
+        "endLine": 106,
+        "endChar": 100
+      },
+      "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a5ac98_d79a56db",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-22T06:32:09Z",
+      "side": 1,
+      "message": "Separate it in another single commit.",
+      "parentUuid": "075421d9_4b21adf3",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 101
       },
       "revId": "c2360638dbdbce2a202edfd6e504c1ab10d2b7a0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
