@@ -16,6 +16,24 @@
       "message": "platform_common_interface (https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/CMakeLists.txt#n31) might require the same flag as well, as CMSIS includes also requires __ARM_ARCH_8_1M_MAIN__.\n\nIt is not guaranteed that any target can get __ARM_ARCH_8_1M_MAIN__ flag via tfm_spm.\n\nI\u0027d suggest to enable __ARM_ARCH_8_1M_MAIN__ in GNU toolchain cmake file if possible.",
       "revId": "5319f5630352f355a864342dbbb920bcfed91228",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b560c601_827546df",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-22T10:54:48Z",
+      "side": 1,
+      "message": "Discussed with CMSIS team, current CMSIS lib supports __ARM_ARCH_8_1M_MAIN__ already.\n\nAs you suggested, put enablement __ARM_ARCH_8_1M_MAIN__ in GNU toolchain cmake will be better choice.",
+      "parentUuid": "c122d29e_aa4275b3",
+      "revId": "5319f5630352f355a864342dbbb920bcfed91228",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
