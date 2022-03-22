@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc210c69_a1ca6ae8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-22T09:33:46Z",
+      "side": 1,
+      "message": "the signals_asserted in partition_t struct.",
+      "parentUuid": "142c11d2_64ec5e54",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b10edf6_000f13de",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-21T21:50:03Z",
       "side": 1,
       "message": "Looks to me like ipc_messaging() also sets signals_waiting (using read-modify-write, inside a critical section). I\u0027m surprised to see this code overwrite any existing value in signals_waiting. Should this be \"p_pt-\u003esignals_waiting |\u003d signals;\" ?",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 39
+      },
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed54f997_a45348e7",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-22T09:33:46Z",
+      "side": 1,
+      "message": "\"ipc_wait()\" is backend of \"psa_wait()\", it clears signals_waiting and sets signals for partition to wait for.",
+      "parentUuid": "7b10edf6_000f13de",
       "range": {
         "startLine": 212,
         "startChar": 8,
@@ -257,6 +305,24 @@
       "writtenOn": "2022-03-21T21:50:03Z",
       "side": 1,
       "message": "Should this assignment to signals_waiting also be inside a critical section?",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce9595c_119c830c",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-22T09:33:46Z",
+      "side": 1,
+      "message": "Critical section is placed outside \"wake_up()\" when it is called.",
+      "parentUuid": "1665bbdc_35476489",
       "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
