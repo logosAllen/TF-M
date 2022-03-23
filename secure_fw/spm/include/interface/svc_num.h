@@ -49,5 +49,4 @@
 
 /********************* SVC for interrupt handling *****************************/
 #define TFM_SVC_PREPARE_DEPRIV_FLIH     (0x80)
-
 #endif /* __SVC_NUM_H__ */
