@@ -604,6 +604,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5658c3e_2c3c29f7",
+        "filename": "platform/ext/common/boot_hal_bl1.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-23T12:34:13Z",
+      "side": 1,
+      "message": "I believe it\u0027s safe to assume that the usage that we currently do of non-basic ASM in naked functions here (and in the rest of TF-M) is safe (hence the \"might\" part of the recommendation).\n\nEssentially my take on this recommendation is that the GNU documents are saying that for functions for which the compiler does not write a prologue / epilogue, the interaction of an asm block with inputs and outputs that necessarily come from the C context might result in an unexpected behaviour, i.e. in a wider case where you can mix C statements with asm blocks in naked functions and make them interact. I believe we can assume that is not this case (and throughout the rest of the codebase as well, even though I saw some patches that have already reworked some of the naked functions to strictly adhere to the recommendation).",
+      "parentUuid": "33d976fa_3df6ebda",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "7fb8d870be3c299db9479b22ee0d21e053b94159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0205af1_c2175147",
         "filename": "platform/ext/common/boot_hal_bl1.c",
         "patchSetId": 13
