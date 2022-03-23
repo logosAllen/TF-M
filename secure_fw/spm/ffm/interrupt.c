@@ -17,6 +17,7 @@
 
 #include "load/spm_load_api.h"
 
+#if CONFIG_TFM_SPM_BACKEND_SFN != 1
 __attribute__((naked))
 static psa_flih_result_t tfm_flih_deprivileged_handling(void *p_pt,
                                                         uintptr_t fn_flih,
@@ -26,6 +27,7 @@ static psa_flih_result_t tfm_flih_deprivileged_handling(void *p_pt,
                    "BX LR                                            \n"
                    );
 }
+#endif
 
 struct irq_load_info_t *get_irq_info_for_signal(
                                     const struct partition_load_info_t *p_ldinf,
@@ -99,6 +101,7 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
     return flih_ctx_ctrl.exc_ret;
 }
 
+#if CONFIG_TFM_SPM_BACKEND_SFN != 1
 /* Go back to ISR from FLIH functions */
 uint32_t tfm_flih_return_to_isr(psa_flih_result_t result,
                                 struct context_flih_ret_t *p_ctx_flih_ret)
@@ -124,6 +127,7 @@ uint32_t tfm_flih_return_to_isr(psa_flih_result_t result,
 
     return EXC_RETURN_HANDLER_S_MSP;
 }
+#endif
 
 void spm_handle_interrupt(void *p_pt, struct irq_load_info_t *p_ildi)
 {
@@ -145,9 +149,14 @@ void spm_handle_interrupt(void *p_pt, struct irq_load_info_t *p_ildi)
         tfm_hal_irq_disable(p_ildi->source);
         flih_result = PSA_FLIH_SIGNAL;
     } else {
-        /* FLIH Model Handling */
+
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+            /* FLIH Model Handling */
+            flih_result = p_ildi->flih_func();
+#else
         if (GET_PARTITION_PRIVILEGED_MODE(p_part->p_ldinf) ==
                                                 TFM_PARTITION_PRIVILEGED_MODE) {
+            /* FLIH Model Handling */
             flih_result = p_ildi->flih_func();
         } else {
             flih_result = tfm_flih_deprivileged_handling(
@@ -155,6 +164,7 @@ void spm_handle_interrupt(void *p_pt, struct irq_load_info_t *p_ildi)
                                                 (uintptr_t)p_ildi->flih_func,
                                                 GET_CURRENT_COMPONENT());
         }
+#endif
     }
 
     if (flih_result == PSA_FLIH_SIGNAL) {
