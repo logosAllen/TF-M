@@ -364,6 +364,11 @@ const struct sau_cfg_t sau_cfg[] = {
         false,
     },
 #endif
+    {
+        PSRAM_RANGE_BASE_NS,
+        PSRAM_RANGE_LIMIT_NS,
+        false,
+    }
 };
 
 #define NR_SAU_INIT_STEP                 3

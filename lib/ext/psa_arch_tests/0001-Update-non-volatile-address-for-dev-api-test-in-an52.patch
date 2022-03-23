@@ -1,0 +1,26 @@
+From 9eed3096803d1e169455e6ae19f647b60fc23b57 Mon Sep 17 00:00:00 2001
+From: Summer Qin <summer.qin@arm.com>
+Date: Wed, 23 Mar 2022 16:28:21 +0800
+Subject: [PATCH] Update non-volatile address for dev api test in an521
+
+Signed-off-by: Summer Qin <summer.qin@arm.com>
+---
+ api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg b/api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg
+index 247a73c..e2e2f76 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg
+@@ -36,6 +36,6 @@ watchdog.0.timeout_in_micro_sec_crypto = 0x1312D00; //18.0 sec : 18 * 1000 * 100
+ 
+ // Range of 1KB Non-volatile memory to preserve data over reset. Ex, NVRAM and FLASH
+ nvmem.num =1;
+-nvmem.0.start = 0x28100000;
+-nvmem.0.end = 0x281003FF;
++nvmem.0.start = 0x80000000;
++nvmem.0.end = 0x800003FF;
+ nvmem.0.permission = TYPE_READ_WRITE;
+-- 
+2.17.1
+
