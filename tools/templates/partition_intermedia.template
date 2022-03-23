@@ -9,4 +9,10 @@
 
 #include <stdint.h>
 
+{% if manifest.model == "SFN" %}
+#if TFM_LVL != 1
 uint8_t {{manifest.name.lower()}}_stack[{{manifest.stack_size}}] __attribute__((aligned(8)));
+#endif
+{% else %}
+uint8_t {{manifest.name.lower()}}_stack[{{manifest.stack_size}}] __attribute__((aligned(8)));
+{% endif %}

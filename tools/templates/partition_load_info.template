@@ -41,7 +41,14 @@
 REGION_DECLARE(Image$$, PT_{{manifest.name}}_PRIVATE, _DATA_START$$Base);
 REGION_DECLARE(Image$$, PT_{{manifest.name}}_PRIVATE, _DATA_END$$Base);
 #endif
+
+{% if manifest.model == "SFN" %}
+#if TFM_LVL != 1
 extern uint8_t {{manifest.name|lower}}_stack[];
+#endif
+{% else %}
+extern uint8_t {{manifest.name|lower}}_stack[];
+{% endif %}
 
 {% if manifest.model == "IPC" %}
 /* Entrypoint function declaration */
@@ -111,14 +118,30 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% endif %}
                                     | PARTITION_PRI_{{manifest.priority}},
         .entry                      = ENTRY_TO_POSITION({{manifest.entry}}),
+{% if manifest.model == "SFN" %}
+#if TFM_LVL == 1
+        .stack_size                 = 0,
+#else
         .stack_size                 = {{manifest.stack_size}},
+#endif
+{% else %}
+        .stack_size                 = {{manifest.stack_size}},
+{% endif %}
         .heap_size                  = 0,
         .ndeps                      = {{(manifest.name|upper + "_NDEPS")}},
         .nservices                  = {{(manifest.name|upper + "_NSERVS")}},
         .nassets                    = {{(manifest.name|upper + "_NASSETS")}},
         .nirqs                      = {{(manifest.name|upper + "_NIRQS")}},
     },
+{% if manifest.model == "SFN" %}
+#if TFM_LVL == 1
+    .stack_addr                     = 0,
+#else
     .stack_addr                     = (uintptr_t){{manifest.name|lower}}_stack,
+#endif
+{% else %}
+    .stack_addr                     = (uintptr_t){{manifest.name|lower}}_stack,
+{% endif %}
     .heap_addr                      = 0,
 {% if counter.dep_counter > 0 %}
     .deps = {
