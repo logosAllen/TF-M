@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87fe997_94c786e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-23T07:30:45Z",
+      "side": 1,
+      "message": "Sherry, this is not correct.\nSFN Model Partitions can also run in IPC backend where stacks of Secure Partitions are still required.\nOnly when SPM SFN backend is selected, stacks of Partitions are not required.\nAnd I\u0027d suggest moving logic checks (if/else) to the manifest tool script because if/else in ninja2 is much harder to read than in python. i.e. let the script set the stack size, the templates use it.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "41fffa37a6b8deb644ee8dfbc539b3a7be93a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
