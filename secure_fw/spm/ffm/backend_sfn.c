@@ -117,9 +117,15 @@ void sfn_comp_init_assuredly(struct partition_t *p_pt, uint32_t service_set)
 
     THRD_SYNC_INIT(&p_pt->waitobj);
 
-    ARCH_CTXCTRL_INIT(&p_pt->ctx_ctrl,
-                      LOAD_ALLOCED_STACK_ADDR(p_pldi),
-                      p_pldi->stack_size);
+    if (p_pldi->stack_size) {
+        ARCH_CTXCTRL_INIT(&p_pt->ctx_ctrl,
+                          LOAD_ALLOCED_STACK_ADDR(p_pldi),
+                          p_pldi->stack_size);
+    } else {
+        ARCH_CTXCTRL_INIT(&p_pt->ctx_ctrl,
+                          0,
+                          0);
+    }
 
     /*
      * Built-in partitions still have thread instances: NS Agent (TZ) and
