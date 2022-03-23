@@ -153,6 +153,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea21f63_72f6c644",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-23T06:39:04Z",
+      "side": 1,
+      "message": "I think partition will decide what signals to wait when itself calls the \"psa_wait()\".\n\nThe spec wrote:\n\u0027psa_signal_t psa_wait(psa_signal_t signal_mask, uint32_t timeout);\u0027\nsignal_mask: A set of signals to query. Signals that are not in this set will be ignored.\n\nSo \"p_pt-\u003esignals_waiting\" should be overwritten. Maybe the variable name \"signals\" should be changed to \"signal_mask\". That would be better.",
+      "parentUuid": "d71d359b_728f53da",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c5374d5_e8c8f841",
@@ -416,6 +434,24 @@
       "writtenOn": "2022-03-22T20:55:29Z",
       "side": 1,
       "message": "Oh, I see. spm_assert_signal() has the critical section. In that case can you please add a comment that this function must be called inside a critical section? It\u0027s difficult to see correctness when the critical sections are in different files.",
+      "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42991065_f265d83a",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-23T06:39:04Z",
+      "side": 1,
+      "message": "Yeah, critical section is a bit abused now. We will make patches to tidy these critical sections.",
+      "parentUuid": "f2732a70_2fd54231",
       "revId": "c00f501203b9c60471c2a36828f32a00bc959fe3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
