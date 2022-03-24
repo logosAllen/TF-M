@@ -46,6 +46,30 @@
       },
       "revId": "fa5752406cc6646d3320ad60bb6b1a13fdc543ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13bda56_b85ca1cf",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-24T06:11:18Z",
+      "side": 1,
+      "message": "So what\u0027s the purpose of this patch.\nI thought it should be ANY \"Improvements on connection handle creation and validation\"",
+      "parentUuid": "c3a7b61d_6cd13c4e",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 31
+      },
+      "revId": "fa5752406cc6646d3320ad60bb6b1a13fdc543ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
