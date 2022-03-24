@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59039608_31bc903a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-24T02:29:09Z",
+      "side": 1,
+      "message": "LGTM, except the typo and cppcheck fixed",
+      "revId": "44167947a71e708e89e8a8a55bfb836dfcff2366",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c3a66914_449708ca",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 5
