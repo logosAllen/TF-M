@@ -88,6 +88,24 @@
       "parentUuid": "30eab502_d88d5e0b",
       "revId": "5319f5630352f355a864342dbbb920bcfed91228",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddfd6bc_7a0d08f2",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-24T08:11:50Z",
+      "side": 1,
+      "message": "Since this patch only add __ARM_ARCH_8_1M_MAIN__ flag to global compile definitions for processor with armv8.1-m.main architecture.\n\nThis flag will not take affect in those header without this patch.",
+      "parentUuid": "1f4320f2_b4a8fd60",
+      "revId": "5319f5630352f355a864342dbbb920bcfed91228",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
