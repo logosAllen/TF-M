@@ -46,6 +46,30 @@
       },
       "revId": "fa5752406cc6646d3320ad60bb6b1a13fdc543ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89eb076_81e8194c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-24T06:31:59Z",
+      "side": 0,
+      "message": "Can I understand it as that SPM does not really care about this CONNECTION_ERROR status?",
+      "parentUuid": "0746a31f_5f854f55",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "fa5752406cc6646d3320ad60bb6b1a13fdc543ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
