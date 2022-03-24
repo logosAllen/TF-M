@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "849d855c_e7cf7ce3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-24T07:35:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dd203161_205b28e1",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "0300d9d4bef8b8c15d105799d1415e27d9dc665c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fe58a20c_b8e34acc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -101,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc994112_52b70546",
+        "filename": "secure_fw/partitions/lib/sprt/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-24T07:35:26Z",
+      "side": 1,
+      "message": "It can be, but somewhere needs add the dependency of it. I think it is nothing to do with this library in this patch.",
+      "parentUuid": "dccdd321_0015f208",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "0300d9d4bef8b8c15d105799d1415e27d9dc665c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e232046e_efb9ccb1",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 3
@@ -112,6 +160,30 @@
       "writtenOn": "2022-03-24T07:22:53Z",
       "side": 1,
       "message": "PUBLIC perhaps?",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 13
+      },
+      "revId": "0300d9d4bef8b8c15d105799d1415e27d9dc665c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5426c01_66ef6142",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-24T07:35:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e232046e_efb9ccb1",
       "range": {
         "startLine": 149,
         "startChar": 4,
