@@ -52,6 +52,24 @@
       "parentUuid": "b560c601_827546df",
       "revId": "5319f5630352f355a864342dbbb920bcfed91228",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30eab502_d88d5e0b",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000546
+      },
+      "writtenOn": "2022-03-24T07:20:35Z",
+      "side": 1,
+      "message": "The flag is added as GCC global compile definitions, all the header files should get this flag automatically.",
+      "parentUuid": "8faf83fc_33cec740",
+      "revId": "5319f5630352f355a864342dbbb920bcfed91228",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
