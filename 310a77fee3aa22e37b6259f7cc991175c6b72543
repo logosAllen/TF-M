@@ -16,6 +16,23 @@
       "message": "CI: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/40/",
       "revId": "310a77fee3aa22e37b6259f7cc991175c6b72543",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "976362a5_26da56da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-03-24T03:03:28Z",
+      "side": 1,
+      "message": "From the CI result, we confirmed that PSRAM is supported in FPGA board, but not supported in FVP. So this solution is not suitable currently until FVP supports PSRAM.",
+      "revId": "310a77fee3aa22e37b6259f7cc991175c6b72543",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
