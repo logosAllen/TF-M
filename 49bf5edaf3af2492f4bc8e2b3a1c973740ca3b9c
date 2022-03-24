@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae07b95_9786499f",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-24T09:49:30Z",
+      "side": 1,
+      "message": "Since TFM_LIB_MODEL is OFF by default, this can be removed",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 120
+      },
+      "revId": "49bf5edaf3af2492f4bc8e2b3a1c973740ca3b9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
