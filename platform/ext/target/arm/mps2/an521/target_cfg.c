@@ -324,7 +324,7 @@ const struct sau_cfg_t sau_cfg[] = {
     },
     {
         NS_DATA_START,
-        NS_DATA_LIMIT,
+        NS_DATA_LIMIT + 0x400,
         false,
     },
     {
@@ -427,7 +427,7 @@ int32_t mpc_init_cfg(void)
         return ret;
     }
 
-    ret = Driver_SRAM2_MPC.ConfigRegion(NS_DATA_START, NS_DATA_LIMIT,
+    ret = Driver_SRAM2_MPC.ConfigRegion(NS_DATA_START, NS_DATA_LIMIT + 0x400,
                                         ARM_MPC_ATTR_NONSECURE);
     if (ret != ARM_DRIVER_OK) {
         return ret;
