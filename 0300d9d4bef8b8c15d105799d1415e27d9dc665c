@@ -192,6 +192,30 @@
       },
       "revId": "0300d9d4bef8b8c15d105799d1415e27d9dc665c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7004f8_d9a22422",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-24T07:46:11Z",
+      "side": 1,
+      "message": "Sorry, INTREFCAE library can only use INTERFACE.",
+      "parentUuid": "a5426c01_66ef6142",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 13
+      },
+      "revId": "0300d9d4bef8b8c15d105799d1415e27d9dc665c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
