@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "357f592c_302a27ff",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-03-24T05:47:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75cd7428_401b542c",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 5
+      },
+      "revId": "1f42eff66328e3546575f160f79c1294fe71ff3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf90e281_225ce867",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-24T03:49:07Z",
       "side": 1,
       "message": "If you pass the config_impl to templates by add \"partition_context[\u0027config_impl\u0027] \u003d context[\u0027config_impl\u0027]\" at https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/tools/tfm_parse_manifest_list.py#n382\n\nThis can be simplified as:\n{% if config_impl.CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d \"1\" || manifest.model \u003d\u003d \"IPC\" %}\nextern uint8_t {{manifest.name|lower}}_stack[];\n{% endif %}\n\nSimilar simplification can be applied to stack_addr and stack_size as well.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 6
+      },
+      "revId": "1f42eff66328e3546575f160f79c1294fe71ff3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94093cad_3655ac84",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-03-24T05:47:23Z",
+      "side": 1,
+      "message": "Yes, there are many different implementations ways. I noticed that the macros like CONFIG_TFM_SPM_BACKEND_IPC are alredy used in this file. So I perfer keep using the c macros.\nComparing the logic you post and my logic, the only difference is that in case of CONFIG_TFM_SPM_BACKEND_SFN \u003d\u003d 1 and {% if manifest.model \u003d\u003d \"SFN\" %}, I added the check againt TFM_LVL. Checking TFM_LVL should not needed in this case. I will remove it.",
+      "parentUuid": "cf90e281_225ce867",
       "range": {
         "startLine": 45,
         "startChar": 0,
