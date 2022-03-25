@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed184dec_3a47ef52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-25T15:35:12Z",
+      "side": 1,
+      "message": "Hey hey,  here are my comments for the patch. Overall it looks pretty good! ",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eed19f7_2dd83acc",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-25T15:35:12Z",
+      "side": 1,
+      "message": "nit: opeartsion -\u003e operations",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ce60cf_50c87678",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-25T15:35:12Z",
+      "side": 1,
+      "message": "Probably a copy paste issue, this functions does perform context saving.",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17857194_87067d30",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-25T15:35:12Z",
+      "side": 1,
+      "message": "Probably the compiler will  remove it from the stack but why are do we need the varialbe \"*acc\" here? and we don\u0027t immediately pass the ctx-\u003eacc? Also the comment before is wrong I think, this gets the value of the ACC_REG to the acc, not the other way around.",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4948b44e_2e3564fe",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-25T15:35:12Z",
+      "side": 1,
+      "message": "I am wondering if it is intentional to clear the ACC_REG twice without modifying it.",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1aafd8_693c4368",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-25T15:35:12Z",
+      "side": 1,
+      "message": "Not related to this patch but I wanted to open a PR for this. Since there is some refactoring here I think that it fits.  Do you mind if you loosen this check so that it accepts non NULL pointers for pAddData when the size if zero? \n\nSo change the current line to: \n((pAddData \u003d\u003d NULL) \u0026\u0026 (addDataSize !\u003d 0)))\n\nIt does not affect the security since the buffer will be used anyway.",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb45acc4_ff12c074",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-25T15:35:12Z",
+      "side": 1,
+      "message": "Nit: change the 32 with -\u003e CC_POLY_KEY_SIZE_IN_BYTES.",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1921e6_1a75ebe7",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-03-25T15:35:12Z",
+      "side": 1,
+      "message": "This is using state before the Null check in line 485, probably a better idea to move it after the null check.",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
