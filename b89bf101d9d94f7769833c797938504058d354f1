@@ -88,6 +88,24 @@
       "parentUuid": "3877ff71_e00f80f4",
       "revId": "b89bf101d9d94f7769833c797938504058d354f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac378650_60e44569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-03-25T16:13:23Z",
+      "side": 1,
+      "message": "Yeah, that argument makes sense.\n\nWhile there are some code that is shared between SPM and BL2 (uart driver for example) psa_panic is not an option I agree.\n\nOn the other hand I think adding something like boot_platform_halt to boot_hal would be an improvement.\nThe places where code execution just halts in the bootloader with a while ( 1 ) ; would be easier to find when it calls the halt function.\nIt would make it easier to review the code to discover possible failure conditions.",
+      "parentUuid": "503e9615_69aab7aa",
+      "revId": "b89bf101d9d94f7769833c797938504058d354f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
