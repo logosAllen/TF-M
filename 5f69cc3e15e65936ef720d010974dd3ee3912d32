@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b285b0_23430ab6",
+        "filename": "config/build_type/debug.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-03-25T16:14:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88cb35ce_87833f8f",
+      "revId": "5f69cc3e15e65936ef720d010974dd3ee3912d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3affec22_761546fc",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-21T04:09:31Z",
       "side": 1,
       "message": "Sorry, we are gradually unify configurations to be prefixed with \"CONFIG_TFM_\", could you change this.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "5f69cc3e15e65936ef720d010974dd3ee3912d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3af4a86_6c32b42f",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-03-25T16:14:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3affec22_761546fc",
       "range": {
         "startLine": 55,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0486af_b1a440c2",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-03-25T16:14:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ffcfc76_c81eda44",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 22
+      },
+      "revId": "5f69cc3e15e65936ef720d010974dd3ee3912d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b572ce57_ff666fc0",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-03-21T10:30:57Z",
       "side": 1,
       "message": "Can you also specify how this API is enabled, with the flag?",
+      "revId": "5f69cc3e15e65936ef720d010974dd3ee3912d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6129ab_390dd8a0",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-03-25T16:14:17Z",
+      "side": 1,
+      "message": "I\u0027ve added an sentence about this being called when the flag is enabled. I\u0027ve added a similar sentence to the reset function to stating that is called when the flag is disabled.",
+      "parentUuid": "b572ce57_ff666fc0",
       "revId": "5f69cc3e15e65936ef720d010974dd3ee3912d32",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -104,6 +188,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5094e409_8f25ef05",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-03-25T16:14:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68b3d72e_26cd1585",
+      "range": {
+        "startLine": 861,
+        "startChar": 20,
+        "endLine": 861,
+        "endChar": 24
+      },
+      "revId": "5f69cc3e15e65936ef720d010974dd3ee3912d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c99bc0e_71a93511",
@@ -117,6 +225,30 @@
       "writtenOn": "2022-03-21T04:07:37Z",
       "side": 1,
       "message": "Usually, we\u0027d suggest using the following format:\n/*\n * Multiple\n * line\n * comments\n */\n\nWoud you mind changing this?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "5f69cc3e15e65936ef720d010974dd3ee3912d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88e4b11_4063e622",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-03-25T16:14:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c99bc0e_71a93511",
       "range": {
         "startLine": 18,
         "startChar": 4,
