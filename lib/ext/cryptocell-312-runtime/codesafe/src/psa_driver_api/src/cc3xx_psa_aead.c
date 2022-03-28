@@ -24,6 +24,26 @@
 #include "cc3xx_internal_chacha20.h"
 #include "cc3xx_internal_chacha20_poly1305.h"
 
+/* FixMe: The strategy to configure the CC3XX driver layer is not finalised,
+ *        so for the time being we just use the mbed TLS config file to
+ *        understand if we need to set CC3XX specific config defines.
+ */
+#if !defined(MBEDTLS_CONFIG_FILE)
+#include "mbedtls/config.h"
+#else
+#include MBEDTLS_CONFIG_FILE
+#endif
+
+/* FixMe: Temporary way of bridging mbed TLS based configuration
+ *        with specific CC3XX driver configuration defines
+ */
+#ifndef CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305
+#define CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305
+#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */
+#ifndef MBEDTLS_CHACHAPOLY_C
+#undef CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305
+#endif
+
 /* Number of valid tag lengths sizes both for CCM and GCM modes */
 #define VALID_TAG_LENGTH_SIZE 7
 
@@ -180,6 +200,7 @@ static psa_status_t aead_setup(
         break;
     case PSA_KEY_TYPE_CHACHA20:
         switch (operation->alg) {
+#if defined(CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305)
         case PSA_ALG_CHACHA20_POLY1305:
             /* The setup operation just sets up the object for Chacha20
              * multipart and then sets the key on the Chacha context
@@ -197,6 +218,7 @@ static psa_status_t aead_setup(
                 operation->ctx.chachapoly.bAuthenticateInput = true;
             }
             break;
+#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */
 
         default:
             return PSA_ERROR_NOT_SUPPORTED;
@@ -379,6 +401,7 @@ psa_status_t cc3xx_aead_set_nonce(
         break;
     case PSA_KEY_TYPE_CHACHA20:
         switch (operation->alg) {
+#if defined(CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305)
         case PSA_ALG_CHACHA20_POLY1305:
         {
             uint32_t otk[32/sizeof(uint32_t)] = {0};
@@ -421,6 +444,7 @@ psa_status_t cc3xx_aead_set_nonce(
             }
         }
         break;
+#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */
 
         default:
             return PSA_ERROR_NOT_SUPPORTED;
@@ -471,6 +495,7 @@ psa_status_t cc3xx_aead_set_lengths(
 
     case PSA_KEY_TYPE_CHACHA20:
         switch (operation->alg) {
+#if defined(CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305)
         case PSA_ALG_CHACHA20_POLY1305:
             ret = cc3xx_chacha20_poly1305_set_lengths(
                                             &operation->ctx.chachapoly,
@@ -480,6 +505,7 @@ psa_status_t cc3xx_aead_set_lengths(
                 return ret;
             }
             break;
+#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */
 
         default:
             return PSA_ERROR_NOT_SUPPORTED;
@@ -535,6 +561,7 @@ psa_status_t cc3xx_aead_update_ad(
 
     case PSA_KEY_TYPE_CHACHA20:
         switch (operation->alg) {
+#if defined(CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305)
         case PSA_ALG_CHACHA20_POLY1305:
             ret = cc3xx_chacha20_poly1305_update_ad(
                     &operation->ctx.chachapoly,
@@ -544,6 +571,7 @@ psa_status_t cc3xx_aead_update_ad(
                 return ret;
             }
             break;
+#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */
 
         default:
             return PSA_ERROR_NOT_SUPPORTED;
@@ -615,6 +643,7 @@ psa_status_t cc3xx_aead_update(
 
     case PSA_KEY_TYPE_CHACHA20:
         switch (operation->alg) {
+#if defined(CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305)
         case PSA_ALG_CHACHA20_POLY1305:
             ret = cc3xx_chacha20_poly1305_update(
                     &operation->ctx.chachapoly,
@@ -624,6 +653,7 @@ psa_status_t cc3xx_aead_update(
                 return ret;
             }
             break;
+#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */
 
         default:
             return PSA_ERROR_NOT_SUPPORTED;
@@ -679,6 +709,7 @@ psa_status_t cc3xx_aead_finish(
 
     case PSA_KEY_TYPE_CHACHA20:
         switch (operation->alg) {
+#if defined(CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305)
         case PSA_ALG_CHACHA20_POLY1305:
             ret = cc3xx_chacha20_poly1305_finish(&operation->ctx.chachapoly,
                                                  tag, tag_size, tag_length);
@@ -686,6 +717,7 @@ psa_status_t cc3xx_aead_finish(
                 return ret;
             }
             break;
+#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */
 
         default:
             return PSA_ERROR_NOT_SUPPORTED;
@@ -745,6 +777,7 @@ psa_status_t cc3xx_aead_verify(
 
     case PSA_KEY_TYPE_CHACHA20:
         switch (operation->alg) {
+#if defined(CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305)
         case PSA_ALG_CHACHA20_POLY1305:
             ret = cc3xx_chacha20_poly1305_verify(&operation->ctx.chachapoly,
                                                  tag, tag_size);
@@ -752,6 +785,7 @@ psa_status_t cc3xx_aead_verify(
                 return ret;
             }
             break;
+#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */
 
         default:
             return PSA_ERROR_NOT_SUPPORTED;
@@ -783,12 +817,15 @@ psa_status_t cc3xx_aead_abort(cc3xx_aead_operation_t *operation)
 
     case PSA_KEY_TYPE_CHACHA20:
         switch (operation->alg) {
+#if defined(CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305)
         case PSA_ALG_CHACHA20_POLY1305:
             cc3xx_chacha20_free(&operation->ctx.chachapoly.chacha);
             /* Nothing specific for the Poly1305 state, it just gets set to
              * zero when memory is cleared before leaving this function
              */
             break;
+#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */
+
         default:
             return PSA_ERROR_NOT_SUPPORTED;
         }
