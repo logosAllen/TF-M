@@ -46,6 +46,30 @@
       },
       "revId": "49bf5edaf3af2492f4bc8e2b3a1c973740ca3b9c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e4ed04_7e0993ed",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-28T04:22:52Z",
+      "side": 1,
+      "message": "The comment I guess is used to describe the configuration, rather than the actual value.\n\"The \u003cdocstring\u003e must be specified as a line of text providing a quick summary of the option for presentation to cmake-gui(1) users.\"",
+      "parentUuid": "85a1a105_d229d2fb",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 120
+      },
+      "revId": "49bf5edaf3af2492f4bc8e2b3a1c973740ca3b9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
