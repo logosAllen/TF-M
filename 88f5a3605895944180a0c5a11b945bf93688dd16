@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99db194b_535fcdc2",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-28T11:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eed19f7_2dd83acc",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98ce60cf_50c87678",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-25T15:35:12Z",
       "side": 1,
       "message": "Probably a copy paste issue, this functions does perform context saving.",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afb9573_4ae65e95",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-28T11:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ce60cf_50c87678",
       "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a81f1138_5f495ac6",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-28T11:30:15Z",
+      "side": 1,
+      "message": "No particular need, I just thought it was somehow clearer and the compiler was going to optimise that out anyway. I think the comment is correct though, this function is copying from the ACC reg of the PKA engine into the context structure pointed by ctx (ctx-\u003eacc aliased through acc).",
+      "parentUuid": "17857194_87067d30",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4948b44e_2e3564fe",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
         "patchSetId": 2
@@ -82,6 +136,24 @@
       "writtenOn": "2022-03-25T15:35:12Z",
       "side": 1,
       "message": "I am wondering if it is intentional to clear the ACC_REG twice without modifying it.",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56cb54e0_8ec47484",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-28T11:30:15Z",
+      "side": 1,
+      "message": "Not intentional, I will remove one of the two calls to clear()",
+      "parentUuid": "4948b44e_2e3564fe",
       "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -103,6 +175,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "438047dd_30467371",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-28T11:30:15Z",
+      "side": 1,
+      "message": "Agree, will change. also did the same for pDataIn as below there is a similar check for dataInSize before using.",
+      "parentUuid": "6e1aafd8_693c4368",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb45acc4_ff12c074",
@@ -120,6 +210,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce81f5f_4cd9697e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-28T11:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb45acc4_ff12c074",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff1921e6_1a75ebe7",
@@ -133,6 +241,24 @@
       "writtenOn": "2022-03-25T15:35:12Z",
       "side": 1,
       "message": "This is using state before the Null check in line 485, probably a better idea to move it after the null check.",
+      "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e623419_142b97f2",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/pki/poly/poly.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-28T11:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1921e6_1a75ebe7",
       "revId": "88f5a3605895944180a0c5a11b945bf93688dd16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
