@@ -16,6 +16,23 @@
       "message": "Can you please specify the purpose and implementation briefly?",
       "revId": "f454a6981113dc3501706ccd6efc57365741363a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702f9e53_d7db9adf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-03-28T07:28:29Z",
+      "side": 1,
+      "message": "Have another solution instead since this solution need FVP updated also. Will abandon this patch currently.\nInstead solution: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/14513",
+      "revId": "f454a6981113dc3501706ccd6efc57365741363a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
