@@ -22,6 +22,30 @@
       },
       "revId": "8bef64ac1289d132e0544069286e597923bd756d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27d1fa3_878666da",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-28T09:22:28Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "588538e8_118d1110",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 5
+      },
+      "revId": "8bef64ac1289d132e0544069286e597923bd756d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

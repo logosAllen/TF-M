@@ -22,6 +22,30 @@
       },
       "revId": "cab7300113ddf92f2da69146ad98afd04c83a4b1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b9563e3_5ec75479",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-28T09:22:28Z",
+      "side": 1,
+      "message": "This API can also return NULL at line #354 and line #360. A \"NULL\" return value means the invalid msg_handle or invalid p_conn_handle. The returned \"NULL\" value is checked by the caller who calls this API, and SPM will panic there.",
+      "parentUuid": "82bf3087_3ebf7be1",
+      "range": {
+        "startLine": 347,
+        "startChar": 15,
+        "endLine": 347,
+        "endChar": 19
+      },
+      "revId": "cab7300113ddf92f2da69146ad98afd04c83a4b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
