@@ -16,17 +16,27 @@ add_library(corstone1000_test_s STATIC EXCLUDE_FROM_ALL)
 target_sources(corstone1000_test_s
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/s_test.c
+        ../Native_Driver/firewall.c
 )
 
 target_include_directories(corstone1000_test_s
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
+        ../Device/Include
+        ../Native_Driver
 )
 
 # Example test links tfm_test_suite_extra_common to use related interface
 target_link_libraries(corstone1000_test_s
     PRIVATE
         tfm_test_suite_extra_common
+        tfm_test_framework_common
+        tfm_log
+)
+
+target_compile_definitions(corstone1000_test_s
+    PRIVATE
+        $<$<BOOL:${PLATFORM_IS_FVP}>:PLATFORM_IS_FVP>
 )
 
 # The corstone1000_test_s library is linked by tfm_test_suite_extra_s
