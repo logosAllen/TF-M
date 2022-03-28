@@ -22,6 +22,30 @@
       },
       "revId": "57e3b65e19c1f039aed0538ae3ca084a311d31a5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1764fcbc_ac6eae4a",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-28T02:44:42Z",
+      "side": 1,
+      "message": "There are pros and cons.\nThe benefit is that if TFM_SVC_PREPARE_DEPRIV_FLIH is called in L1 then compiler error would raise. - easier error detection than runtime.\nThe disadvantage is that the svc_num.h might be a little mess.\n\nSince currently other optional SVCs (PSA APIs) do not have directives, I suggest Sherry to keep TFM_SVC_PREPARE_DEPRIV_FLIH as is as well.",
+      "parentUuid": "73f238ec_afaf8eea",
+      "range": {
+        "startLine": 179,
+        "startChar": 9,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "57e3b65e19c1f039aed0538ae3ca084a311d31a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
