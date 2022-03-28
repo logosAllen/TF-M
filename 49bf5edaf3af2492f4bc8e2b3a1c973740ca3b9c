@@ -70,6 +70,30 @@
       },
       "revId": "49bf5edaf3af2492f4bc8e2b3a1c973740ca3b9c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7369b62c_f947c8f3",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-28T05:50:03Z",
+      "side": 1,
+      "message": "I meant my comment:\nDo you think this set can be removed as TFM_LIB_MODEL is OFF by default.",
+      "parentUuid": "88e4ed04_7e0993ed",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 120
+      },
+      "revId": "49bf5edaf3af2492f4bc8e2b3a1c973740ca3b9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
