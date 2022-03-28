@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f238ec_afaf8eea",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-03-28T02:03:02Z",
+      "side": 1,
+      "message": "Is it necessary to mask TFM_SVC_PREPARE_DEPRIV_FLIH definition in SVC number enum?",
+      "range": {
+        "startLine": 179,
+        "startChar": 9,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "57e3b65e19c1f039aed0538ae3ca084a311d31a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
