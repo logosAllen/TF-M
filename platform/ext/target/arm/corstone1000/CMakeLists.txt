@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -113,7 +113,6 @@ target_sources(platform_bl2
         Native_Driver/watchdog.c
         Native_Driver/arm_watchdog_drv.c
         fip_parser/fip_parser.c
-        boot_hal_bl2.c
         fw_update_agent/fwu_agent.c
         bl2_security_cnt.c
 )
@@ -142,6 +141,7 @@ target_compile_definitions(platform_bl2
 target_sources(bl2
     PRIVATE
         bl2_flash_map.c
+        boot_hal_bl2.c
 )
 
 target_compile_definitions(bootutil
@@ -153,18 +153,18 @@ target_include_directories(platform_bl2
     PUBLIC
         partition
         Device/Include
+        fip_parser
+        Native_Driver
+        fw_update_agent
     INTERFACE
         cc312
     PRIVATE
         .
         CMSIS_Driver/Config
         Device/Config
-        Native_Driver
-        fip_parser
         ${MCUBOOT_PATH}/boot/bootutil/include # for fault_injection_hardening.h only
         ${CMAKE_BINARY_DIR}/bl2/ext/mcuboot # for mcuboot_config.h only
         $<BUILD_INTERFACE:${BL2_SOURCE}/ext/mcuboot/include>
-        fw_update_agent
 )
 
 #========================= BL1 component =======================================#
