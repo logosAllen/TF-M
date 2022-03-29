@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09519d11_b5430cdd",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-29T10:17:13Z",
+      "side": 1,
+      "message": "That would improve readability, but the main point here is that the driver interface module, by default, must enable this (and Chacha20), hence the requirement for this:\n\n#ifndef CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305\n#define CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305\n#endif /* CC3XX_CONFIG_SUPPORT_CHACHA20_POLY1305 */\n\nthen, based on the configuration of mbed TLS, it will undef the definitions if not required (note, this is still temporary and will be changed likely when a configuration strategy is aligned with PSA_WANT_* and finalised for the PSA driver module as well).\n\nI think I could improve readability by moving the default option at the beginning of the file, and the #undef based on mbed TLS config to remain here.",
+      "parentUuid": "aab8e225_432bfa12",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "d2cf10b97a22eac96d9348c2eec5a591020fe277",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89696e35_a008baa7",
         "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
         "patchSetId": 1
