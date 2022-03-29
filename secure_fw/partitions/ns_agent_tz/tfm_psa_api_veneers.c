@@ -81,7 +81,14 @@ uint32_t tfm_psa_framework_version_veneer(void)
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
         "   push   {r4, lr}                                   \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vstr   FPCXTNS, [sp, #-4]!                        \n"
+#endif
         "   bl     psa_framework_version_sfn                  \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vscclrm {s0-s31, vpr}                             \n"
+        "   vldr   FPCXTNS, [sp], #4                          \n"
+#endif
         "   pop    {r2, r3}                                   \n"
         "   mov    lr, r3                                     \n"
 #else
@@ -125,7 +132,14 @@ uint32_t tfm_psa_version_veneer(uint32_t sid)
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
         "   push   {r4, lr}                                   \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vstr   FPCXTNS, [sp, #-4]!                        \n"
+#endif
         "   bl     psa_version_sfn                            \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vscclrm {s0-s31, vpr}                             \n"
+        "   vldr   FPCXTNS, [sp], #4                          \n"
+#endif
         "   pop    {r2, r3}                                   \n"
         "   mov    lr, r3                                     \n"
 #else
@@ -176,7 +190,14 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
         "   push   {r4, lr}                                   \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vstr   FPCXTNS, [sp, #-4]!                        \n"
+#endif
         "   bl     psa_call_pack_sfn                          \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vscclrm {s0-s31, vpr}                             \n"
+        "   vldr   FPCXTNS, [sp], #4                          \n"
+#endif
         "   pop    {r2, r3}                                   \n"
         "   mov    lr, r3                                     \n"
 #else
@@ -224,7 +245,14 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
         "   push   {r4, lr}                                   \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vstr   FPCXTNS, [sp, #-4]!                        \n"
+#endif
         "   bl     psa_connect_sfn                            \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vscclrm {s0-s31, vpr}                             \n"
+        "   vldr   FPCXTNS, [sp], #4                          \n"
+#endif
         "   pop    {r2, r3}                                   \n"
         "   mov    lr, r3                                     \n"
 #else
@@ -268,7 +296,14 @@ void tfm_psa_close_veneer(psa_handle_t handle)
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
         "   push   {r4, lr}                                   \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vstr   FPCXTNS, [sp, #-4]!                        \n"
+#endif
         "   bl     psa_close_sfn                              \n"
+#if (CONFIG_TFM_FP == 2) && defined(__ARM_ARCH_8_1M_MAIN__)
+        "   vscclrm {s0-s31, vpr}                             \n"
+        "   vldr   FPCXTNS, [sp], #4                          \n"
+#endif
         "   pop    {r2, r3}                                   \n"
         "   mov    lr, r3                                     \n"
 #else
