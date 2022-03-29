@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6a848be9_2b48113e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-03-29T07:28:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89816d83_80db05a9",
+      "revId": "07423a98e60f736d5edddd451ba4d6137128420c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c383a440_8bd3f179",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -142,6 +160,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6145add3_697c7651",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-03-29T07:28:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c19e7ca6_3fb3492a",
+      "revId": "07423a98e60f736d5edddd451ba4d6137128420c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de4f845a_4d54e33b",
@@ -203,6 +239,30 @@
       "side": 1,
       "message": "Sorry I\u0027m not sure if I get the point.\n\nAre you suggesting that the check can be skipped if FIH is not enabled? FIH_CALL() just wraps the function with FIH enhancement. The function is always called no matter whether FIH is enabled.\nSo my point is, the check will be always called, according to the current patch implementation.\n\nIn my very own opinion, configuring priorities and checking priorities are coupled. It can simplify the implementation if the configure and the check are implemented in a single function. For example, those macros of priorities can removed.\n\nBesides, if the check is protected by FIH, the configuration step shall be protected with FIH as well.\nIf HW default priority value doesn\u0027t equal to the SW default one, a glitch may skip the configuration step and always trap the system into error during the check step.",
       "parentUuid": "5704d070_0f6dc2bc",
+      "range": {
+        "startLine": 144,
+        "startChar": 13,
+        "endLine": 144,
+        "endChar": 55
+      },
+      "revId": "07423a98e60f736d5edddd451ba4d6137128420c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62a6d2a_09e7ab87",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-03-29T07:28:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b05ee69_356fb550",
       "range": {
         "startLine": 144,
         "startChar": 13,
