@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22fbbf3_cbb87b31",
+        "filename": "docs/security/threat_models/generic_threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-30T02:59:17Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s necessary to explitily say \"in either IPC or Library Model\"\nI think it\u0027s OK not mentioning as the descriptions at the beginning of this section should be clear enough.",
+      "range": {
+        "startLine": 748,
+        "startChar": 65,
+        "endLine": 748,
+        "endChar": 66
+      },
+      "revId": "f3e3f628b6997f65a4865ef758e099b3af2ab29a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
