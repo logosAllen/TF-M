@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b57b96e_6eb74870",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-30T03:23:20Z",
+      "side": 1,
+      "message": "I see.\n\"Either defining a new API to wrapper the check or keeping the original code?\" I believe that\u0027s David\u0027s point.\nI read the code again and found something interesting.\nFor Partition APIs, there is an API spm_get_handle_by_user_handle that validates the handle and the caller (by checking the Partition ID).\nWhile for the client APIs, they call the tfm_spm_validate_conn_handle to do handle validation *and* caller validation (by checking client ID).\n\nSo, there should be a equivalent of spm_get_handle_by_user_handle for client APIs.\nAnd the tfm_spm_validate_conn_handle should do the common part only (handle validation) and be called by those two APIs (spm_get_handle_by_user_handle and the equivalent).\n\nBasically, your understanding is correct.",
+      "parentUuid": "5dec3f0b_77f79ab7",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 5
+      },
+      "revId": "ed0f66dfd7f88e03e64f4228c2d70476f94a96c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c146178_9d6fe2c6",
