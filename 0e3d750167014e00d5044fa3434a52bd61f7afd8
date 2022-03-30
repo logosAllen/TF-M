@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707333d8_3ebbbb31",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-03-30T02:22:22Z",
+      "side": 1,
+      "message": "Perhaps this can be simplified as TFM_HANDLE_STATUS_XXX, in case furthur changes in the future.",
+      "range": {
+        "startLine": 85,
+        "startChar": 43,
+        "endLine": 87,
+        "endChar": 68
+      },
+      "revId": "0e3d750167014e00d5044fa3434a52bd61f7afd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
