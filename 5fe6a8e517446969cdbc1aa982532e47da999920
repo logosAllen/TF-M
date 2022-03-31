@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d622386_8235075a",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-31T09:14:02Z",
+      "side": 1,
+      "message": "Yeah, it was placed outside \u0027tfm_spm_create_conn_handle\u0027.",
+      "parentUuid": "ce32b291_9f92eb67",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "5fe6a8e517446969cdbc1aa982532e47da999920",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15c967cf_640f7c80",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-31T06:18:07Z",
       "side": 1,
       "message": "How about union like thrd/state above?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 6
+      },
+      "revId": "5fe6a8e517446969cdbc1aa982532e47da999920",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83facbd2_0561a08e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-31T09:14:02Z",
+      "side": 1,
+      "message": "\u0027union\u0027 will increase the struct size in IPC backend. IPC backend only needs a \"struct conn_handle_t *\" pointer.",
+      "parentUuid": "15c967cf_640f7c80",
       "range": {
         "startLine": 130,
         "startChar": 0,
