@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab33258_06aa2375",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-03-31T05:43:16Z",
+      "side": 1,
+      "message": "Require whole nightly test. Past test was a part of FVP test as last week nightly test report boot issue on FVP platform. To guarantee this patch will not bring up any issue, whole nightly test is still necessary.",
+      "revId": "850e70e4579d2b761dfd9be64ffdf21d3658487b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
