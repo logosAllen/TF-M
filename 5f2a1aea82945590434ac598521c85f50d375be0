@@ -16,6 +16,23 @@
       "message": "Seems that LAVA is unstable at the moment",
       "revId": "5f2a1aea82945590434ac598521c85f50d375be0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f635dcec_886cfc7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-03-31T10:11:05Z",
+      "side": 1,
+      "message": "I re-iterate my +1 also in view of the usage of non-basic asm in naked functions, I believe the use that we\u0027re doing is acceptable and within guidelines.",
+      "revId": "5f2a1aea82945590434ac598521c85f50d375be0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
