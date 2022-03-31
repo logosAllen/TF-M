@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc68dfbd_f922a664",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-31T09:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c71273b1_99a691ba",
+      "range": {
+        "startLine": 230,
+        "startChar": 28,
+        "endLine": 230,
+        "endChar": 71
+      },
+      "revId": "02c7996b0545e46a6c192b8bf04edd113a8225c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d0bb586_71ba22a6",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-31T04:09:10Z",
       "side": 1,
       "message": "A handle to an established connection that is returned by a prior psa_connect call.",
+      "range": {
+        "startLine": 232,
+        "startChar": 28,
+        "endLine": 234,
+        "endChar": 52
+      },
+      "revId": "02c7996b0545e46a6c192b8bf04edd113a8225c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e04ee2d_100e05d5",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-31T09:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9d0bb586_71ba22a6",
       "range": {
         "startLine": 232,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07045bea_cf60022d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-31T09:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27b062f9_00591446",
+      "range": {
+        "startLine": 236,
+        "startChar": 47,
+        "endLine": 236,
+        "endChar": 48
+      },
+      "revId": "02c7996b0545e46a6c192b8bf04edd113a8225c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc792bec_19ff1dbd",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-31T04:09:10Z",
       "side": 1,
       "message": "Convert the given message handle to SPM recognised handle and verify it.",
+      "range": {
+        "startLine": 243,
+        "startChar": 28,
+        "endLine": 244,
+        "endChar": 40
+      },
+      "revId": "02c7996b0545e46a6c192b8bf04edd113a8225c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ed1446_7d99582e",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-31T09:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc792bec_19ff1dbd",
       "range": {
         "startLine": 243,
         "startChar": 28,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "118435b7_7536241f",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-31T09:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc59df46_068f33e7",
+      "range": {
+        "startLine": 247,
+        "startChar": 61,
+        "endLine": 249,
+        "endChar": 53
+      },
+      "revId": "02c7996b0545e46a6c192b8bf04edd113a8225c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e86dcfc_9210f8fb",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-03-31T04:09:10Z",
       "side": 1,
       "message": "Add NULL situation.",
+      "range": {
+        "startLine": 251,
+        "startChar": 47,
+        "endLine": 251,
+        "endChar": 48
+      },
+      "revId": "02c7996b0545e46a6c192b8bf04edd113a8225c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1ee2b1_5faf3d3c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2022-03-31T09:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e86dcfc_9210f8fb",
       "range": {
         "startLine": 251,
         "startChar": 47,
