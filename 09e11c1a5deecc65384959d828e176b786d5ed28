@@ -33,6 +33,24 @@
       "message": "Nit, doc says otk_length but here it is otk_size. Change to otk_length.",
       "revId": "09e11c1a5deecc65384959d828e176b786d5ed28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1508c40d_ac020a86",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/include/cc3xx_internal_chacha20_poly1305.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-04-01T08:54:54Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ve actually changed to otk_size in the comment as the convention (more or less respected throughout the API) is to indicate with size the input size and with length an output length.",
+      "parentUuid": "54ad3972_5625bf3e",
+      "revId": "09e11c1a5deecc65384959d828e176b786d5ed28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
