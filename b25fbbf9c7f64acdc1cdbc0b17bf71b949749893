@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "909307b4_6db014b3",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-01T15:43:58Z",
+      "side": 1,
+      "message": "I tried L3 on AN521 with watermark enabled.\nThe stack usages were dumped but then the execution was stuck. Not sure if I put the dump function in the correct location. But it does require some further debugging or clarification of the usage in L3.\n\nSo imoo, let\u0027s update the watermark implementation based on the latest master and merge the current implementation with L3 limitation.\nThanks Chris.",
+      "parentUuid": "fd85cad2_4e1e06c2",
+      "revId": "b25fbbf9c7f64acdc1cdbc0b17bf71b949749893",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67705ea9_7c9f6e78",
         "filename": "secure_fw/spm/ffm/stack_watermark.c",
         "patchSetId": 9
