@@ -20,20 +20,6 @@ if(BL2)
     )
 endif()
 
-################################ OTP ###########################################
-
-target_sources(platform_s
-    PRIVATE
-        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
-)
-
-if(BL2)
-    target_sources(platform_bl2
-        PRIVATE
-        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/otp_cc312.c>
-    )
-endif()
-
 ################################ BL1 ###########################################
 
 if(BL1 AND PLATFORM_DEFAULT_BL1)
