@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4c0ce3_dc121fe2",
+        "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-04-01T06:06:40Z",
+      "side": 1,
+      "message": "Moving this under \u0027bl2\u0027 target is not correct because some compilation flags (for ex PSA_ADAC*) are defined into platform_bl2 target so it will the code.",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 20
+      },
+      "revId": "eebbdb58a9b7c66db64d28303b26fa1be30036db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
