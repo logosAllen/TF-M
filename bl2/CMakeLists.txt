@@ -33,7 +33,7 @@ target_include_directories(bl2
 
 target_link_libraries(bl2
     PRIVATE
-        tfm_boot_status
+        tfm_spm_defs
         $<$<BOOL:${TEST_BL2}>:mcuboot_tests>
 )
 

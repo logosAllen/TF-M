@@ -116,7 +116,7 @@ target_sources(tfm_sprt
 
 target_link_libraries(platform_s
     PRIVATE
-        tfm_utilities
+        tfm_spm_defs
 )
 
 target_compile_options(platform_s
