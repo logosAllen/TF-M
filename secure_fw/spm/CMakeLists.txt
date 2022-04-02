@@ -10,9 +10,7 @@ cmake_minimum_required(VERSION 3.15)
 
 add_library(tfm_spm STATIC)
 add_library(tfm_spm_defs INTERFACE)
-add_library(tfm_boot_status INTERFACE)
 add_library(tfm_arch INTERFACE)
-add_library(tfm_utilities INTERFACE)
 
 set(TFM_PARTITION_PLATFORM ON CACHE BOOL "Enable the TF-M Platform partition")
 
@@ -88,7 +86,6 @@ target_link_libraries(tfm_spm
     PRIVATE
         psa_interface
         platform_s
-        tfm_boot_status
         tfm_secure_api
         tfm_partitions
         tfm_fih_headers
@@ -128,20 +125,6 @@ set_source_files_properties(tfm_secure_api.c
 target_include_directories(tfm_arch
     INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_psa/arch>
-)
-
-############################ Boot Status #######################################
-
-target_include_directories(tfm_boot_status
-    INTERFACE
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-)
-
-############################ TFM utilities #####################################
-
-target_include_directories(tfm_utilities
-    INTERFACE
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )
 
 ############################ Secure API ########################################

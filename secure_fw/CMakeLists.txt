@@ -34,6 +34,7 @@ target_link_libraries(tfm_s
         psa_interface
         tfm_sprt
         tfm_secure_api
+        tfm_spm_defs
 )
 
 set_target_properties(tfm_s
