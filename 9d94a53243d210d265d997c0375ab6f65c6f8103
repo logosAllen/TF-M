@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5325583_676998f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-02T09:15:20Z",
+      "side": 1,
+      "message": "Thanks for the enhancement.\n\nThe sprt fix looks good to me.\nI\u0027m wondering if tfm_utilities shall be kept still. tfm_utilities and tfm_spm_defs have different purposes. They might include different include directories later.",
+      "revId": "9d94a53243d210d265d997c0375ab6f65c6f8103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

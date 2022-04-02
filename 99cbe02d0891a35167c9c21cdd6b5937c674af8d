@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7b8b97_21c5b822",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-02T09:15:20Z",
+      "side": 1,
+      "message": "Imoo, it shall keep tfm_boot_status here.\nI don\u0027t think bl2 shall be linked to any TF-M SPM library.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "99cbe02d0891a35167c9c21cdd6b5937c674af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
