@@ -101,6 +101,8 @@ struct cc3xx_aead_operation_s {
     psa_encrypt_or_decrypt_t dir; /*!< Encrypt/decrypt direction */
 
     size_t tag_length;            /*!< Size of the authentication tag */
+    uint8_t unprocessed_data[AES_BLOCK_SIZE]; /*!< Unprocessed data */
+    size_t  unprocessed_size;                 /*!< User data existed in the unprocessed buffer*/
 
     union {
         AesGcmContext_t gcm;            /*!< Low-level GCM context */
