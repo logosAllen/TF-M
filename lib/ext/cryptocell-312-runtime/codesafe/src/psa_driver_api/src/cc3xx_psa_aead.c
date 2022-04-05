@@ -17,6 +17,7 @@
 #include "cc_pal_abort.h"
 #include "cc_pal_mem.h"
 #include "cc_pal_types.h"
+#include "cc_cached_crypt_state.h"
 
 #include "cc3xx_psa_aead.h"
 #include "cc3xx_internal_ccm.h"
@@ -125,6 +126,76 @@ static psa_status_t check_alg(psa_algorithm_t alg, psa_algorithm_t *ref_alg)
     if (i == VALID_TAG_LENGTH_SIZE) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
+
+    return PSA_SUCCESS;
+}
+
+
+static psa_status_t cached_crypt_gcm_update(cc3xx_aead_operation_t *operation,
+                                            const uint8_t *input,
+                                            size_t input_size,
+                                            uint8_t *output,
+                                            size_t output_size,
+                                            size_t *output_length)
+{
+    CachedCryptState_t crypt_state;
+    psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
+
+    ret = init_cached_crypt_state(&crypt_state,
+                                  operation->unprocessed_size,
+                                  sizeof(operation->unprocessed_data),
+                                  input_size,
+                                  AES_BLOCK_SIZE,
+                                  false);
+    if(ret != PSA_SUCCESS){
+        return ret;
+    }
+
+    while(crypt_state.next_action != NO_ACTION){
+
+        switch (crypt_state.next_action)
+        {
+        case FILL_UNPROCESSED_DATA:
+            CC_PalMemCopy(&(operation->unprocessed_data[operation->unprocessed_size]),
+                            input + crypt_state.input_consumed_bytes,
+                            crypt_state.next_action_input_bytes);
+
+            operation->unprocessed_size += crypt_state.next_action_input_bytes;
+            break;
+        case PROCESS_UNPROCESSED_DATA:
+            if (( ret = cc3xx_gcm_update(
+                    &operation->ctx.gcm,
+                    AES_BLOCK_SIZE,
+                    operation->unprocessed_data,
+                    output +  crypt_state.output_consumed_bytes))
+                != PSA_SUCCESS) {
+                return ret;
+            }
+            operation->unprocessed_size = 0;
+
+            break;
+        case PROCESS_FULL_BLOCKS:
+            if (( ret = cc3xx_gcm_update(
+                    &operation->ctx.gcm,
+                    crypt_state.next_action_input_bytes,
+                    input + crypt_state.input_consumed_bytes,
+                    output + crypt_state.output_consumed_bytes))
+                != PSA_SUCCESS) {
+                return ret;
+            }
+
+            break;
+
+        default:
+            return PSA_ERROR_BAD_STATE;
+            break;
+        }
+
+
+        get_next_cached_crypt_state(&crypt_state);
+    }
+
+    *output_length = crypt_state.output_consumed_bytes;
 
     return PSA_SUCCESS;
 }
@@ -655,15 +726,15 @@ psa_status_t cc3xx_aead_update(
         switch (operation->alg) {
 #if defined(CC3XX_CONFIG_SUPPORT_GCM)
         case PSA_ALG_GCM:
-            if (( ret = cc3xx_gcm_update(
-                    &operation->ctx.gcm,
-                    input_length,
-                    input,
-                    output ))
-                != PSA_SUCCESS) {
+            ret  = cached_crypt_gcm_update(operation,
+                                           input,
+                                           input_length,
+                                           output,
+                                           output_size,
+                                           output_length);
+            if (ret != PSA_SUCCESS){
                 return ret;
             }
-            *output_length = input_length;
             break;
 #endif /* CC3XX_CONFIG_SUPPORT_GCM */
 #if defined(CC3XX_CONFIG_SUPPORT_CCM)
@@ -732,6 +803,19 @@ psa_status_t cc3xx_aead_finish(
         switch (operation->alg) {
 #if defined(CC3XX_CONFIG_SUPPORT_GCM)
         case PSA_ALG_GCM:
+            if ( operation->unprocessed_size > ciphertext_size ){
+                return PSA_ERROR_BUFFER_TOO_SMALL;
+            }
+
+            if (( ret = cc3xx_gcm_update(
+                            &operation->ctx.gcm,
+                            operation->unprocessed_size,
+                            operation->unprocessed_data,
+                            ciphertext)) != PSA_SUCCESS) {
+                return ret;
+            }
+
+            *ciphertext_length =  operation->unprocessed_size;
             if (( ret = cc3xx_gcm_finish(&operation->ctx.gcm,
                             tag, tag_size, tag_length)) != PSA_SUCCESS) {
                 return ret;
