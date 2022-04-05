@@ -49,6 +49,7 @@ target_sources(${CC312_LIB_TARGET}
         cc3x_sym/driver/srp_driver.c
         common/cc_common_conv_endian.c
         common/cc_common_math.c
+        common/cc_cached_crypt_state.c
         ec_edw/cc_ec_edw.c
         ec_edw/cc_ec_edw.c
         ec_mont/cc_ec_mont.c
