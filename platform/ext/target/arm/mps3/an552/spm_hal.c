@@ -22,7 +22,7 @@ void MPC_Handler(void)
     NVIC_ClearPendingIRQ(MPC_IRQn);
 
     /* Print fault message and block execution */
-    ERROR_MSG("Oops... MPC fault!!!");
+    ERROR_MSG("Platform Exception: MPC fault!!!");
 
     /* Inform TF-M core that isolation boundary has been violated */
     tfm_access_violation_handler();
@@ -35,7 +35,7 @@ void PPC_Handler(void)
     NVIC_ClearPendingIRQ(PPC_IRQn);
 
     /* Print fault message*/
-    ERROR_MSG("Oops... PPC fault!!!");
+    ERROR_MSG("Platform Exception: PPC fault!!!");
 
     /* Inform TF-M core that isolation boundary has been violated */
     tfm_access_violation_handler();
