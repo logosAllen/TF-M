@@ -204,7 +204,9 @@ preload.cmake :
     (MANDATORY)
 
     This file tells the build system the main hardware information such as the
-    main processor (e.g. m0plus) and architecture (e.g. armv6-m).
+    main processor (e.g. m0plus) and architecture (e.g. armv6-m). It can also
+    tell whether the compiler should build with targeting CPU or ARCH.
+    (``PRELOAD_COMPILE_FOR_CPU_NOT_ARCH``)
 
     This file should not contain any other CMake configuration variables.
     [preload_cmake_]
