@@ -34,8 +34,8 @@ struct tfm_crypto_aead_pack_input {
  *
  */
 struct tfm_crypto_pack_iovec {
-    uint32_t srv_id;             /*!< Crypto service ID used to dispatch the
-                                  *   request
+    uint32_t function_id;        /*!< Used to identify the function in the
+                                  *   library interface
                                   */
     uint16_t step;               /*!< Key derivation step */
     psa_key_id_t key_id;         /*!< Key id */
@@ -54,13 +54,11 @@ struct tfm_crypto_pack_iovec {
 };
 
 /**
- * \brief Define a progressive numerical value for each SID which can be used
- *        when dispatching the requests to the service. Note: This has to
- *        match exactly with the list of APIs defined in tfm_crypto_api.h by
- *        the LIST_TFM_CRYPTO_UNIFORM_SIGNATURE_API X macro.
+ * \brief Define a progressive numerical value for each API in order to be able
+ *        to dispatch calls to the PSA Crypto APIs through a single entry point
  */
 enum {
-    TFM_CRYPTO_GET_KEY_ATTRIBUTES_SID = (0u),
+    TFM_CRYPTO_GET_KEY_ATTRIBUTES_SID = (1UL << 24) | (0UL),
     TFM_CRYPTO_RESET_KEY_ATTRIBUTES_SID,
     TFM_CRYPTO_OPEN_KEY_SID,
     TFM_CRYPTO_CLOSE_KEY_SID,
@@ -70,7 +68,8 @@ enum {
     TFM_CRYPTO_EXPORT_PUBLIC_KEY_SID,
     TFM_CRYPTO_PURGE_KEY_SID,
     TFM_CRYPTO_COPY_KEY_SID,
-    TFM_CRYPTO_HASH_COMPUTE_SID,
+    TFM_CRYPTO_GENERATE_KEY_SID,
+    TFM_CRYPTO_HASH_COMPUTE_SID = (1UL << 25) | (0UL),
     TFM_CRYPTO_HASH_COMPARE_SID,
     TFM_CRYPTO_HASH_SETUP_SID,
     TFM_CRYPTO_HASH_UPDATE_SID,
@@ -78,7 +77,7 @@ enum {
     TFM_CRYPTO_HASH_VERIFY_SID,
     TFM_CRYPTO_HASH_ABORT_SID,
     TFM_CRYPTO_HASH_CLONE_SID,
-    TFM_CRYPTO_MAC_COMPUTE_SID,
+    TFM_CRYPTO_MAC_COMPUTE_SID = (1UL << 26) | (0UL),
     TFM_CRYPTO_MAC_VERIFY_SID,
     TFM_CRYPTO_MAC_SIGN_SETUP_SID,
     TFM_CRYPTO_MAC_VERIFY_SETUP_SID,
@@ -86,7 +85,7 @@ enum {
     TFM_CRYPTO_MAC_SIGN_FINISH_SID,
     TFM_CRYPTO_MAC_VERIFY_FINISH_SID,
     TFM_CRYPTO_MAC_ABORT_SID,
-    TFM_CRYPTO_CIPHER_ENCRYPT_SID,
+    TFM_CRYPTO_CIPHER_ENCRYPT_SID = (1UL << 27) | (0UL),
     TFM_CRYPTO_CIPHER_DECRYPT_SID,
     TFM_CRYPTO_CIPHER_ENCRYPT_SETUP_SID,
     TFM_CRYPTO_CIPHER_DECRYPT_SETUP_SID,
@@ -95,7 +94,7 @@ enum {
     TFM_CRYPTO_CIPHER_UPDATE_SID,
     TFM_CRYPTO_CIPHER_FINISH_SID,
     TFM_CRYPTO_CIPHER_ABORT_SID,
-    TFM_CRYPTO_AEAD_ENCRYPT_SID,
+    TFM_CRYPTO_AEAD_ENCRYPT_SID = (1UL << 28) | (0UL),
     TFM_CRYPTO_AEAD_DECRYPT_SID,
     TFM_CRYPTO_AEAD_ENCRYPT_SETUP_SID,
     TFM_CRYPTO_AEAD_DECRYPT_SETUP_SID,
@@ -107,13 +106,13 @@ enum {
     TFM_CRYPTO_AEAD_FINISH_SID,
     TFM_CRYPTO_AEAD_VERIFY_SID,
     TFM_CRYPTO_AEAD_ABORT_SID,
-    TFM_CRYPTO_SIGN_MESSAGE_SID,
-    TFM_CRYPTO_VERIFY_MESSAGE_SID,
-    TFM_CRYPTO_SIGN_HASH_SID,
-    TFM_CRYPTO_VERIFY_HASH_SID,
-    TFM_CRYPTO_ASYMMETRIC_ENCRYPT_SID,
+    TFM_CRYPTO_ASYMMETRIC_SIGN_MESSAGE_SID = (1UL << 29) | (0UL),
+    TFM_CRYPTO_ASYMMETRIC_VERIFY_MESSAGE_SID,
+    TFM_CRYPTO_ASYMMETRIC_SIGN_HASH_SID,
+    TFM_CRYPTO_ASYMMETRIC_VERIFY_HASH_SID,
+    TFM_CRYPTO_ASYMMETRIC_ENCRYPT_SID = (1UL << 30) | (0UL),
     TFM_CRYPTO_ASYMMETRIC_DECRYPT_SID,
-    TFM_CRYPTO_KEY_DERIVATION_SETUP_SID,
+    TFM_CRYPTO_KEY_DERIVATION_SETUP_SID = (1UL << 31) | (0UL),
     TFM_CRYPTO_KEY_DERIVATION_GET_CAPACITY_SID,
     TFM_CRYPTO_KEY_DERIVATION_SET_CAPACITY_SID,
     TFM_CRYPTO_KEY_DERIVATION_INPUT_BYTES_SID,
@@ -123,9 +122,8 @@ enum {
     TFM_CRYPTO_KEY_DERIVATION_OUTPUT_KEY_SID,
     TFM_CRYPTO_KEY_DERIVATION_ABORT_SID,
     TFM_CRYPTO_RAW_KEY_AGREEMENT_SID,
-    TFM_CRYPTO_GENERATE_RANDOM_SID,
-    TFM_CRYPTO_GENERATE_KEY_SID,
-    TFM_CRYPTO_SID_MAX,
+    TFM_CRYPTO_GENERATE_RANDOM_SID = 0UL,
+    TFM_CRYPTO_PSA_LIBRARY_DISPATCHER_SID,
 };
 
 /**
