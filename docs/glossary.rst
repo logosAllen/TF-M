@@ -2,13 +2,10 @@
 Glossary of terms and abbreviations
 ###################################
 
-************
-TF-M related
-************
 .. glossary::
+    :sorted:
 
     Application RoT
-    Application Root of Trust
         `PSA term`_. The security domain in which additional security services
         are implemented.
 
@@ -25,7 +22,6 @@ TF-M related
         and unmodified.
 
     RoT Service
-    Root of Trust Service.
         `PSA term`_. A set of related security operations that are implemented
         in a Secure Partition.
 
@@ -44,7 +40,6 @@ TF-M related
         `PSA term`_. Platform Security Architecture Firmware Framework for M.
 
     PSA RoT
-    PSA Root of Trust
         `PSA term`_. This defines the most trusted security domain within a PSA
         system.
 
@@ -100,11 +95,6 @@ TF-M related
         TBSA term. See `Trusted Base System Architecture for Armv6-M, Armv7-M
         and Armv8-M`_
 
-****************
-SSE-200 platform
-****************
-.. glossary::
-
     MPC : SSE-200 platform
     Memory Protection Controller
         Bus slave-side security controller for memory regions.
@@ -112,11 +102,6 @@ SSE-200 platform
     PPC : SSE-200 platform
     Peripheral Protection Controller
         Bus slave-side security controller for peripheral access.
-
-************
-v8M-specific
-************
-.. glossary::
 
     S/NS : v8M-specific
     Secure/Non-secure
@@ -127,18 +112,12 @@ v8M-specific
         Hardware component providing isolation between Secure, Non-secure
         Callable and Non-secure addresses.
 
-***************
-M-class Generic
-***************
-.. glossary::
-
-    AAPCS
-    ARM Architecture Procedure Call Standard
+    AAPCS : ARM Architecture Procedure Call Standard
         The AAPCS defines how subroutines can be separately written, separately
         compiled, and separately assembled to work together. It describes a
         contract between a calling routine and a called routine
 
-    MPU : M-class Generic
+    MPU 
     Memory Protection Unit
         Hardware component providing privilege control.
 
@@ -146,9 +125,7 @@ M-class Generic
     SuperVisor Call
         ARMv7M assembly instruction to call a privileged handler function
 
-*********
-Reference
-*********
+.. rubric:: Reference
 
 | `PSA Firmware_Framework for M`_
 
