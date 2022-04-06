@@ -13,7 +13,7 @@
 
 /*
  * \brief This Mbed TLS include is needed to initialise the memory allocator
- *        inside the Mbed TLS layer of Mbed Crypto
+ *        of the library used for internal allocations
  */
 #include "mbedtls/memory_buffer_alloc.h"
 
@@ -29,21 +29,15 @@
 #include "crypto_hw.h"
 #endif /* CRYPTO_HW_ACCELERATOR */
 
+#ifndef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
+#error "MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER must be selected in Mbed TLS config file"
+#endif
+
 #ifdef TFM_PSA_API
 #include "psa/framework_feature.h"
 #include "psa/service.h"
 #include "psa_manifest/tfm_crypto.h"
 #include "tfm_memory_utils.h"
-
-/**
- * \brief Table containing all the Uniform Signature API exposed
- *        by the TF-M Crypto partition
- */
-static const tfm_crypto_us_t sfid_func_table[TFM_CRYPTO_SID_MAX] = {
-#define X(api_name) api_name,
-LIST_TFM_CRYPTO_UNIFORM_SIGNATURE_API
-#undef X
-};
 
 /**
  * \brief Aligns a value x up to an alignment a.
@@ -235,7 +229,8 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    if (iov.srv_id >= TFM_CRYPTO_SID_MAX) {
+    /* The partition exposes the service to call into the PSA Crypto library */
+    if (iov.srv_id != TFM_CRYPTO_PSA_LIBRARY_INTERFACE_SID) {
         return PSA_ERROR_GENERIC_ERROR;
     }
 
@@ -250,8 +245,8 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
 
     tfm_crypto_set_caller_id(msg->client_id);
 
-    /* Call the uniform signature API */
-    status = sfid_func_table[iov.srv_id](in_vec, in_len, out_vec, out_len);
+    /* Call the PSA Crypto library interface */
+    status = tfm_crypto_psa_library_interface(in_vec, in_len, out_vec, out_len);
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
     for (i = 0; i < out_len; i++) {
@@ -370,3 +365,99 @@ psa_status_t tfm_crypto_sfn(const psa_msg_t *msg)
     return PSA_ERROR_GENERIC_ERROR;
 }
 #endif
+
+psa_status_t tfm_crypto_psa_library_interface(psa_invec in_vec[],
+                                              size_t in_len,
+                                              psa_outvec out_vec[],
+                                              size_t out_len)
+{
+    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+    const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
+    int32_t partition_id = 0;
+    mbedtls_svc_key_id_t encoded_key = MBEDTLS_SVC_KEY_ID_INIT;
+
+    status = tfm_crypto_get_caller_id(&partition_id);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    encoded_key = mbedtls_svc_key_id_make(partition_id, iov->key_id);
+
+    if (iov->function_id <= TFM_CRYPTO_KEY_GROUP_MAX) {
+#ifndef TFM_CRYPTO_KEY_MODULE_DISABLED
+        status = tfm_crypto_key_management_interface(in_vec, in_len,
+                                                     out_vec, out_len,
+                                                     &encoded_key);
+#else
+        status = PSA_ERROR_NOT_SUPPORTED;
+#endif
+    } else if (iov->function_id <= TFM_CRYPTO_HASH_GROUP_MAX) {
+#ifndef TFM_CRYPTO_HASH_MODULE_DISABLED
+        status = tfm_crypto_hash_interface(in_vec, in_len,
+                                           out_vec, out_len,
+                                           &encoded_key);
+#else
+        status = PSA_ERROR_NOT_SUPPORTED;
+#endif
+    } else if (iov->function_id <= TFM_CRYPTO_MAC_GROUP_MAX) {
+#ifndef TFM_CRYPTO_MAC_MODULE_DISABLED
+        status = tfm_crypto_mac_interface(in_vec, in_len,
+                                          out_vec, out_len,
+                                          &encoded_key);
+#else
+        status = PSA_ERROR_NOT_SUPPORTED;
+#endif
+    } else if (iov->function_id <= TFM_CRYPTO_CIPHER_GROUP_MAX) {
+#ifndef TFM_CRYPTO_CIPHER_MODULE_DISABLED
+        status = tfm_crypto_cipher_interface(in_vec, in_len,
+                                             out_vec, out_len,
+                                             &encoded_key);
+#else
+        status = PSA_ERROR_NOT_SUPPORTED;
+#endif
+    } else if (iov->function_id <= TFM_CRYPTO_AEAD_GROUP_MAX) {
+#ifndef TFM_CRYPTO_AEAD_MODULE_DISABLED
+        status = tfm_crypto_aead_interface(in_vec, in_len,
+                                           out_vec, out_len,
+                                           &encoded_key);
+#else
+        status = PSA_ERROR_NOT_SUPPORTED;
+#endif
+    } else if (iov->function_id <= TFM_CRYPTO_ASYMMETRIC_SIGNATURE_GROUP_MAX) {
+#ifndef TFM_CRYPTO_ASYM_SIGN_MODULE_DISALBED
+        status = tfm_crypto_asymmetric_interface(in_vec, in_len,
+                                                 out_vec, out_len,
+                                                 &encoded_key);
+#else
+        status = PSA_ERROR_NOT_SUPPORTED;
+#endif
+    } else if (iov->function_id <= TFM_CRYPTO_ASYMMETRIC_ENCRYPTION_GROUP_MAX) {
+#ifndef TFM_CRYPTO_ASYM_ENCRYPT_MODULE_DISALBED
+        status = tfm_crypto_asymmetric_interface(in_vec, in_len,
+                                                 out_vec, out_len,
+                                                 &encoded_key);
+#else
+        status = PSA_ERROR_NOT_SUPPORTED;
+#endif
+    } else if (iov->function_id <= TFM_CRYPTO_KEY_DERIVATION_GROUP_MAX) {
+#ifndef TFM_CRYPTO_KEY_DERIVATION_MODULE_DISABLED
+        status = tfm_crypto_key_derivation_interface(in_vec, in_len,
+                                                     out_vec, out_len,
+                                                     &encoded_key);
+#else
+        status = PSA_ERROR_NOT_SUPPORTED;
+#endif
+    } else if (iov->function_id == TFM_CRYPTO_GENERATE_RANDOM_SID) {
+#ifndef TFM_CRYPTO_RNG_MODULE_DISABLED
+        status = tfm_crypto_random_interface(in_vec, in_len,
+                                             out_vec, out_len,
+                                             &encoded_key);
+#else
+        status = PSA_ERROR_NOT_SUPPORTED;
+#endif
+    } else {
+        status = PSA_ERROR_NOT_SUPPORTED;
+    }
+
+    return status;
+}
