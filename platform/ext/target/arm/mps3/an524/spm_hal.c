@@ -12,6 +12,7 @@
 #include "platform_description.h"
 #include "Driver_Common.h"
 #include "region.h"
+#include "exception_info.h"
 
 /* Debug configuration flags */
 #define SPNIDEN_SEL_STATUS (0x01u << 7)
@@ -29,8 +30,9 @@
 /* Get address of memory regions to configure MPU */
 extern const struct memory_region_limits memory_regions;
 
-void MPC_Handler(void)
+__attribute__((naked)) void MPC_Handler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
     /* Clear MPC interrupt flag and pending MPC IRQ */
     mpc_clear_irq();
     NVIC_ClearPendingIRQ(MPC_IRQn);
@@ -42,8 +44,9 @@ void MPC_Handler(void)
     tfm_access_violation_handler();
 }
 
-void PPC_Handler(void)
+__attribute__((naked)) void PPC_Handler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
     /* Clear PPC interrupt flag and pending PPC IRQ */
     ppc_clear_irq();
     NVIC_ClearPendingIRQ(PPC_IRQn);

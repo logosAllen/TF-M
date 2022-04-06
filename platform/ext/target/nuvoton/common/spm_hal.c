@@ -14,6 +14,7 @@
 #include "mpu_armv8m_drv.h"
 #include "region_defs.h"
 #include "utilities.h"
+#include "exception_info.h"
 
 /* Import MPC driver */
 extern ARM_DRIVER_MPC Driver_SRAM1_MPC;
@@ -43,27 +44,31 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-void SCU_IRQHandler(void)
+__attribute__((naked)) void SCU_IRQHandler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
+
     ERROR_MSG("Oops... secure violation fault!!!");
 
     /* Inform TF-M core that isolation boundary has been violated */
     tfm_access_violation_handler();
 }
 
-void MPC_Handler(void)
+__attribute__((naked)) void MPC_Handler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
     /* Print fault message and block execution */
-    ERROR_MSG("Oops... Unexpected fault!!!");
+    ERROR_MSG("Oops... MPC fault!!!");
 
     /* Inform TF-M core that isolation boundary has been violated */
     tfm_access_violation_handler();
 }
 
-void PPC_Handler(void)
+__attribute__((naked)) void PPC_Handler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
     /* Print fault message and block execution */
-    ERROR_MSG("Oops... Unexpected fault!!!");
+    ERROR_MSG("Oops... PPC fault!!!");
 
     /* Inform TF-M core that isolation boundary has been violated */
     tfm_access_violation_handler();

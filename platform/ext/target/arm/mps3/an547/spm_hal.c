@@ -11,12 +11,14 @@
 #include "target_cfg.h"
 #include "Driver_MPC.h"
 #include "utilities.h"
+#include "exception_info.h"
 
 /* Get address of memory regions to configure MPU */
 extern const struct memory_region_limits memory_regions;
 
-void MPC_Handler(void)
+__attribute__((naked)) void MPC_Handler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
     /* Clear MPC interrupt flag and pending MPC IRQ */
     mpc_clear_irq();
     NVIC_ClearPendingIRQ(MPC_IRQn);
@@ -28,8 +30,9 @@ void MPC_Handler(void)
     tfm_access_violation_handler();
 }
 
-void PPC_Handler(void)
+__attribute__((naked)) void PPC_Handler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
     /* Clear PPC interrupt flag and pending PPC IRQ */
     ppc_clear_irq();
     NVIC_ClearPendingIRQ(PPC_IRQn);

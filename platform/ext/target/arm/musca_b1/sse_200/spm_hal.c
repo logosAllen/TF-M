@@ -11,6 +11,7 @@
 #include "target_cfg.h"
 #include "Driver_MPC.h"
 #include "utilities.h"
+#include "exception_info.h"
 #include "tfm_hal_platform.h"
 
 /* Import MPC driver */
@@ -20,8 +21,9 @@ extern ARM_DRIVER_MPC Driver_CODE_SRAM_MPC;
 /* Get address of memory regions to configure MPU */
 extern const struct memory_region_limits memory_regions;
 
-void MPC_Handler(void)
+__attribute__((naked)) void MPC_Handler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
     /* Clear MPC interrupt flags and pending MPC IRQ */
     Driver_EFLASH0_MPC.ClearInterrupt();
     Driver_CODE_SRAM_MPC.ClearInterrupt();
@@ -34,8 +36,9 @@ void MPC_Handler(void)
     tfm_access_violation_handler();
 }
 
-void PPC_Handler(void)
+__attribute__((naked)) void PPC_Handler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
     /*
      * Due to an issue on the FVP, the PPC fault doesn't trigger a
      * PPC IRQ which is handled by the PPC_handler.
@@ -53,8 +56,9 @@ void PPC_Handler(void)
     tfm_access_violation_handler();
 }
 
-void NMI_Handler(void)
+__attribute__((naked)) void NMI_Handler(void)
 {
+    EXCEPTION_INFO(EXCEPTION_TYPE_OOPS);
     /*
      * FixMe: Due to the issue on the MUSCA_B1 board: secure watchdog is not
      * able to reset the system on the second timeout. Hence performing the
