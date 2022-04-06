@@ -17,5 +17,6 @@ Building TF-M
 
 Follow the instructions in :doc:`Building instructions </technical_references/instructions/tfm_build_instruction>`.
 Build instructions with platform name: arm/mps3/corstone_polaris (-DTFM_PLATFORM=arm/mps3/corstone_polaris).
+For Armclang compiler v6.18 or later version is required.
 
-*Copyright (c) 2021, Arm Limited. All rights reserved.*
+*Copyright (c) 2021-2022, Arm Limited. All rights reserved.*

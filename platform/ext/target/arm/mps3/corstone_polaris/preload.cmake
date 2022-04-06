@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2021, Arm Limited. All rights reserved.
+# Copyright (c) 2021-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -13,3 +13,5 @@
 # Set architecture
 set(TFM_SYSTEM_ARCHITECTURE armv8.1-m.main)
 set(TFM_SYSTEM_MVE OFF)
+set(TFM_SYSTEM_PROCESSOR cortex-m85)
+set(PRELOAD_COMPILE_FOR_CPU_NOT_ARCH ON)
