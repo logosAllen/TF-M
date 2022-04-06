@@ -198,10 +198,16 @@ macro(tfm_toolchain_reload_compiler)
 
     # Cmake's armclang support will set either mcpu or march, but march gives
     # better code size so we manually set it.
+    # The PRELOAD_COMPILE_FOR_CPU_NOT_ARCH flag is going to override this.
     set(CMAKE_C_FLAGS   "-march=${CMAKE_SYSTEM_ARCH}")
     set(CMAKE_ASM_FLAGS ${CMAKE_ASM_FLAGS_INIT})
 
-    if (DEFINED TFM_SYSTEM_PROCESSOR)
+    if (DEFINED TFM_SYSTEM_PROCESSOR AND PRELOAD_COMPILE_FOR_CPU_NOT_ARCH)
+        if (TFM_SYSTEM_PROCESSOR MATCHES "cortex-m85" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 6.18.0)
+            message(FATAL_ERROR "The -mcpu is only used in case of cortex-m85 with armclang over v6.18. Please try to build with -DPRELOAD_COMPILE_FOR_CPU_NOT_ARCH=OFF.")
+        endif()
+
+        set(CMAKE_C_FLAGS "-mcpu=${CMAKE_SYSTEM_PROCESSOR}")
         set(CMAKE_C_LINK_FLAGS   "--cpu=${CMAKE_SYSTEM_PROCESSOR}")
         set(CMAKE_ASM_LINK_FLAGS "--cpu=${CMAKE_SYSTEM_PROCESSOR}")
         # But armlink doesn't support this +dsp syntax

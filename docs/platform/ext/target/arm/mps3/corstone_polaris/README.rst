@@ -17,5 +17,7 @@ Building TF-M
 
 Follow the instructions in :doc:`Building instructions </technical_references/instructions/tfm_build_instruction>`.
 Build instructions with platform name: arm/mps3/corstone_polaris (-DTFM_PLATFORM=arm/mps3/corstone_polaris).
+Use -DPRELOAD_COMPILE_FOR_CPU_NOT_ARCH=ON flag for cpu target, for that, Armclang compiler v6.18 or later version is required.
+For older versions, or to use target architecture instead of target cpu, use the default -DPRELOAD_COMPILE_FOR_CPU_NOT_ARCH=OFF.
 
-*Copyright (c) 2021, Arm Limited. All rights reserved.*
+*Copyright (c) 2021-2022, Arm Limited. All rights reserved.*

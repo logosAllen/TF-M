@@ -74,7 +74,12 @@ macro(tfm_toolchain_reset_linker_flags)
 endmacro()
 
 macro(tfm_toolchain_set_processor_arch)
-    if (DEFINED TFM_SYSTEM_PROCESSOR)
+    if (DEFINED TFM_SYSTEM_PROCESSOR AND PRELOAD_COMPILE_FOR_CPU_NOT_ARCH)
+        if(TFM_SYSTEM_PROCESSOR MATCHES "cortex-m85")
+            # GNUARM does not support the -mcpu=cortex-m85 flag yet
+            # TODO: modify this if cortex-m85 support comes out.
+            message(FATAL_ERROR "Cortex-m85 is not supported. Please try to build with -DPRELOAD_COMPILE_FOR_CPU_NOT_ARCH=OFF.")
+        endif()
         set(CMAKE_SYSTEM_PROCESSOR ${TFM_SYSTEM_PROCESSOR})
 
         if (DEFINED TFM_SYSTEM_DSP)
@@ -140,7 +145,7 @@ macro(tfm_toolchain_reload_compiler)
     unset(CMAKE_C_FLAGS_INIT)
     unset(CMAKE_ASM_FLAGS_INIT)
 
-    if (DEFINED TFM_SYSTEM_PROCESSOR)
+    if (CMAKE_SYSTEM_PROCESSOR)
         set(CMAKE_C_FLAGS_INIT "-mcpu=${CMAKE_SYSTEM_PROCESSOR}")
         set(CMAKE_ASM_FLAGS_INIT "-mcpu=${CMAKE_SYSTEM_PROCESSOR}")
         set(CMAKE_C_LINK_FLAGS "-mcpu=${CMAKE_SYSTEM_PROCESSOR}")
