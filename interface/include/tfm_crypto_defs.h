@@ -34,8 +34,8 @@ struct tfm_crypto_aead_pack_input {
  *
  */
 struct tfm_crypto_pack_iovec {
-    uint32_t srv_id;             /*!< Crypto service ID used to dispatch the
-                                  *   request
+    uint32_t function_id;        /*!< Used to identify the function in the
+                                  *   library interface
                                   */
     uint16_t step;               /*!< Key derivation step */
     psa_key_id_t key_id;         /*!< Key id */
@@ -54,13 +54,49 @@ struct tfm_crypto_pack_iovec {
 };
 
 /**
- * \brief Define a progressive numerical value for each SID which can be used
- *        when dispatching the requests to the service. Note: This has to
- *        match exactly with the list of APIs defined in tfm_crypto_api.h by
- *        the LIST_TFM_CRYPTO_UNIFORM_SIGNATURE_API X macro.
+ * \brief This macro allows building an encoded ID for TF-M Crypto service
+ *        exposed APIs.
+ */
+#define TFM_CRYPTO_ENCODED_ID(GROUP_ID, FUNCTION_ID) \
+    (GROUP_ID << 24 | FUNCTION_ID)
+
+/**
+ * \brief Type associated to the group of a function encoding. There can be
+ *        nine groups (Random, Key management, Hash, MAC, Cipher, AEAD,
+ *        Asym sign, Asym encrypt, Key derivation).
+ */
+enum tfm_crypto_group_id {
+    TFM_CRYPTO_GROUP_ID_RANDOM = 0x0,
+    TFM_CRYPTO_GROUP_ID_KEY_MANAGEMENT,
+    TFM_CRYPTO_GROUP_ID_HASH,
+    TFM_CRYPTO_GROUP_ID_MAC,
+    TFM_CRYPTO_GROUP_ID_CIPHER,
+    TFM_CRYPTO_GROUP_ID_AEAD,
+    TFM_CRYPTO_GROUP_ID_ASYM_SIGN,
+    TFM_CRYPTO_GROUP_ID_ASYM_ENCRYPT,
+    TFM_CRYPTO_GROUP_ID_KEY_DERIVATION,
+};
+
+#define TFM_CRYPTO_GET_GROUP_ID(encoded_id) \
+    ((encoded_id >> 24) & 0xFFUL)
+
+#define TFM_CRYPTO_IS_GROUP_ID(encoded_id, group_id) \
+    (TFM_CRYPTO_GET_GROUP_ID(encoded_id) == group_id)
+
+/**
+ * \brief Encode a value to identify each of the functions that can be called
+ *        from the Crypto service. The encoding allows to easily dispatch each
+ *        type of function to a different dispatcher in the Crypto service.
+ *        The encoding is as follows:
+ *
+ *        Byte:  |<--- 3 --->|<--- 2 --->|<--- 1 --->|<--- 0 --->|
+ *        Value: | Group ID  |       Function identifier         |
+ *
+ *        where the Group ID byte is as \ref enum tfm_crypto_group_id.
  */
 enum {
-    TFM_CRYPTO_GET_KEY_ATTRIBUTES_SID = (0u),
+    TFM_CRYPTO_GET_KEY_ATTRIBUTES_SID =
+        TFM_CRYPTO_ENCODED_ID(TFM_CRYPTO_GROUP_ID_KEY_MANAGEMENT, 0UL),
     TFM_CRYPTO_RESET_KEY_ATTRIBUTES_SID,
     TFM_CRYPTO_OPEN_KEY_SID,
     TFM_CRYPTO_CLOSE_KEY_SID,
@@ -70,15 +106,18 @@ enum {
     TFM_CRYPTO_EXPORT_PUBLIC_KEY_SID,
     TFM_CRYPTO_PURGE_KEY_SID,
     TFM_CRYPTO_COPY_KEY_SID,
-    TFM_CRYPTO_HASH_COMPUTE_SID,
+    TFM_CRYPTO_GENERATE_KEY_SID,
+    TFM_CRYPTO_HASH_COMPUTE_SID =
+        TFM_CRYPTO_ENCODED_ID(TFM_CRYPTO_GROUP_ID_HASH, 0UL),
     TFM_CRYPTO_HASH_COMPARE_SID,
     TFM_CRYPTO_HASH_SETUP_SID,
     TFM_CRYPTO_HASH_UPDATE_SID,
+    TFM_CRYPTO_HASH_CLONE_SID,
     TFM_CRYPTO_HASH_FINISH_SID,
     TFM_CRYPTO_HASH_VERIFY_SID,
     TFM_CRYPTO_HASH_ABORT_SID,
-    TFM_CRYPTO_HASH_CLONE_SID,
-    TFM_CRYPTO_MAC_COMPUTE_SID,
+    TFM_CRYPTO_MAC_COMPUTE_SID =
+        TFM_CRYPTO_ENCODED_ID(TFM_CRYPTO_GROUP_ID_MAC, 0UL),
     TFM_CRYPTO_MAC_VERIFY_SID,
     TFM_CRYPTO_MAC_SIGN_SETUP_SID,
     TFM_CRYPTO_MAC_VERIFY_SETUP_SID,
@@ -86,7 +125,8 @@ enum {
     TFM_CRYPTO_MAC_SIGN_FINISH_SID,
     TFM_CRYPTO_MAC_VERIFY_FINISH_SID,
     TFM_CRYPTO_MAC_ABORT_SID,
-    TFM_CRYPTO_CIPHER_ENCRYPT_SID,
+    TFM_CRYPTO_CIPHER_ENCRYPT_SID =
+        TFM_CRYPTO_ENCODED_ID(TFM_CRYPTO_GROUP_ID_CIPHER, 0UL),
     TFM_CRYPTO_CIPHER_DECRYPT_SID,
     TFM_CRYPTO_CIPHER_ENCRYPT_SETUP_SID,
     TFM_CRYPTO_CIPHER_DECRYPT_SETUP_SID,
@@ -95,7 +135,8 @@ enum {
     TFM_CRYPTO_CIPHER_UPDATE_SID,
     TFM_CRYPTO_CIPHER_FINISH_SID,
     TFM_CRYPTO_CIPHER_ABORT_SID,
-    TFM_CRYPTO_AEAD_ENCRYPT_SID,
+    TFM_CRYPTO_AEAD_ENCRYPT_SID =
+        TFM_CRYPTO_ENCODED_ID(TFM_CRYPTO_GROUP_ID_AEAD, 0UL),
     TFM_CRYPTO_AEAD_DECRYPT_SID,
     TFM_CRYPTO_AEAD_ENCRYPT_SETUP_SID,
     TFM_CRYPTO_AEAD_DECRYPT_SETUP_SID,
@@ -107,12 +148,16 @@ enum {
     TFM_CRYPTO_AEAD_FINISH_SID,
     TFM_CRYPTO_AEAD_VERIFY_SID,
     TFM_CRYPTO_AEAD_ABORT_SID,
-    TFM_CRYPTO_SIGN_MESSAGE_SID,
-    TFM_CRYPTO_VERIFY_MESSAGE_SID,
-    TFM_CRYPTO_SIGN_HASH_SID,
-    TFM_CRYPTO_VERIFY_HASH_SID,
-    TFM_CRYPTO_ASYMMETRIC_ENCRYPT_SID,
+    TFM_CRYPTO_ASYMMETRIC_SIGN_MESSAGE_SID =
+        TFM_CRYPTO_ENCODED_ID(TFM_CRYPTO_GROUP_ID_ASYM_SIGN, 0UL),
+    TFM_CRYPTO_ASYMMETRIC_VERIFY_MESSAGE_SID,
+    TFM_CRYPTO_ASYMMETRIC_SIGN_HASH_SID,
+    TFM_CRYPTO_ASYMMETRIC_VERIFY_HASH_SID,
+    TFM_CRYPTO_ASYMMETRIC_ENCRYPT_SID =
+        TFM_CRYPTO_ENCODED_ID(TFM_CRYPTO_GROUP_ID_ASYM_ENCRYPT, 0UL),
     TFM_CRYPTO_ASYMMETRIC_DECRYPT_SID,
+    TFM_CRYPTO_RAW_KEY_AGREEMENT_SID =
+        TFM_CRYPTO_ENCODED_ID(TFM_CRYPTO_GROUP_ID_KEY_DERIVATION, 0UL),
     TFM_CRYPTO_KEY_DERIVATION_SETUP_SID,
     TFM_CRYPTO_KEY_DERIVATION_GET_CAPACITY_SID,
     TFM_CRYPTO_KEY_DERIVATION_SET_CAPACITY_SID,
@@ -122,10 +167,9 @@ enum {
     TFM_CRYPTO_KEY_DERIVATION_OUTPUT_BYTES_SID,
     TFM_CRYPTO_KEY_DERIVATION_OUTPUT_KEY_SID,
     TFM_CRYPTO_KEY_DERIVATION_ABORT_SID,
-    TFM_CRYPTO_RAW_KEY_AGREEMENT_SID,
-    TFM_CRYPTO_GENERATE_RANDOM_SID,
-    TFM_CRYPTO_GENERATE_KEY_SID,
-    TFM_CRYPTO_SID_MAX,
+    TFM_CRYPTO_GENERATE_RANDOM_SID =
+        TFM_CRYPTO_ENCODED_ID(TFM_CRYPTO_GROUP_ID_RANDOM, 0UL),
+    TFM_CRYPTO_API_DISPATCHER_SID,
 };
 
 /**
