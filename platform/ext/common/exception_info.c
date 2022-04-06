@@ -196,6 +196,11 @@ static void dump_error(uint32_t error_type)
         SPMLOG_ERRMSG("UsageFault\r\n");
         stack_error = true;
         break;
+    case EXCEPTION_TYPE_OOPS:
+        SPMLOG_ERRMSG("Oops...\r\n");
+        /* Depends on the platform, assume it may cause stack error */
+        stack_error = true;
+        break;
     default:
         SPMLOG_ERRMSG("Unknown\r\n");
         break;
