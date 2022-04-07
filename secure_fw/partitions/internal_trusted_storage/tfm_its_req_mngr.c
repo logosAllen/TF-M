@@ -16,7 +16,9 @@
 #ifdef TFM_PSA_API
 #include "psa/service.h"
 #include "psa_manifest/tfm_internal_trusted_storage.h"
+#include "psa_manifest/pid.h"
 #include "tfm_its_defs.h"
+#include "flash/its_flash.h"
 #else
 #include <stdbool.h>
 #include "tfm_secure_api.h"
@@ -24,9 +26,23 @@
 #include "tfm_api.h"
 #endif
 
-#ifndef TFM_PSA_API
-static uint8_t *p_data;
+#if defined(TFM_PSA_API)
+#ifndef ITS_BUF_SIZE
+/* By default, set the ITS buffer size to the max asset size so that all
+ * requests can be handled in one iteration.
+ */
+#define ITS_BUF_SIZE ITS_MAX_ASSET_SIZE
+#endif
 
+/* Buffer to store asset data from the caller.
+ * Note: size must be aligned to the max flash program unit to meet the
+ * alignment requirement of the filesystem.
+ */
+static uint8_t asset_data[ITS_UTILS_ALIGN(ITS_BUF_SIZE,
+                                          ITS_FLASH_MAX_ALIGNMENT)];
+#endif
+
+#ifndef TFM_PSA_API
 /**
  * \brief Indicates whether ITS has been initialised.
  */
@@ -35,7 +51,9 @@ static bool its_is_init = false;
 psa_status_t tfm_its_set_req(psa_invec *in_vec, size_t in_len,
                              psa_outvec *out_vec, size_t out_len)
 {
+    psa_status_t status;
     psa_storage_uid_t uid;
+    uint8_t *p_data;
     size_t data_length;
     psa_storage_create_flags_t create_flags;
     int32_t client_id;
@@ -69,13 +87,21 @@ psa_status_t tfm_its_set_req(psa_invec *in_vec, size_t in_len,
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    return tfm_its_set(client_id, uid, data_length, create_flags);
+    status = tfm_its_set_file_id_and_verify(client_id, uid);
+    if (status != PSA_SUCCESS && status != PSA_ERROR_DOES_NOT_EXIST) {
+        return status;
+    }
+
+    return tfm_its_set(client_id, p_data, data_length,
+                       data_length, 0, create_flags);
 }
 
 psa_status_t tfm_its_get_req(psa_invec *in_vec, size_t in_len,
                              psa_outvec *out_vec, size_t out_len)
 {
+    psa_status_t status;
     psa_storage_uid_t uid;
+    uint8_t *p_data;
     size_t data_offset;
     size_t data_size;
     size_t *p_data_length;
@@ -110,7 +136,14 @@ psa_status_t tfm_its_get_req(psa_invec *in_vec, size_t in_len,
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    return tfm_its_get(client_id, uid, data_offset, data_size, p_data_length);
+    status = tfm_its_set_file_id_and_verify(client_id, uid);
+    if (status != PSA_SUCCESS && status != PSA_ERROR_NOT_PERMITTED) {
+        /* write once asset returns PSA_ERROR_NOT_PERMITTED */
+        return status;
+    }
+
+    return tfm_its_get(client_id, p_data, data_size,
+                       data_offset, p_data_length);
 }
 
 psa_status_t tfm_its_get_info_req(psa_invec *in_vec, size_t in_len,
@@ -180,13 +213,15 @@ psa_status_t tfm_its_remove_req(psa_invec *in_vec, size_t in_len,
 }
 
 #else /* !defined(TFM_PSA_API) */
-static const psa_msg_t *p_msg;
-
 static psa_status_t tfm_its_set_req(const psa_msg_t *msg)
 {
+    psa_status_t status;
     psa_storage_uid_t uid;
-    size_t data_length;
+    uint8_t *data_buf;
+    size_t size_remaining;
+    size_t offset;
     psa_storage_create_flags_t create_flags;
+    struct its_asset_info asset_info = {0};
     size_t num;
 
     if (msg->in_size[0] != sizeof(uid) ||
@@ -194,8 +229,6 @@ static psa_status_t tfm_its_set_req(const psa_msg_t *msg)
         /* The size of one of the arguments is incorrect */
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
-
-    data_length = msg->in_size[1];
 
     num = psa_read(msg->handle, 0, &uid, sizeof(uid));
     if (num != sizeof(uid)) {
@@ -207,24 +240,50 @@ static psa_status_t tfm_its_set_req(const psa_msg_t *msg)
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    return tfm_its_set(msg->client_id, uid, data_length, create_flags);
+    status = tfm_its_get_asset_info(&asset_info, uid, msg->client_id);
+    if (status != PSA_SUCCESS && status != PSA_ERROR_DOES_NOT_EXIST) {
+        return status;
+    }
+
+    size_remaining = msg->in_size[1];
+    offset = 0;
+
+    data_buf = asset_data;
+    do {
+        num = psa_read(msg->handle, 1, asset_data,
+                       ITS_UTILS_MIN(size_remaining, sizeof(asset_data)));
+
+        status = tfm_its_set(&asset_info, data_buf, size_remaining,
+                             num, offset, create_flags);
+        if (status != PSA_SUCCESS) {
+            return status;
+        }
+
+        size_remaining -= num;
+        offset += num;
+    } while (size_remaining);
+
+    return PSA_SUCCESS;
 }
 
 static psa_status_t tfm_its_get_req(const psa_msg_t *msg)
 {
+    psa_status_t status;
     psa_storage_uid_t uid;
+    uint8_t *data_buf;
+    size_t buf_size;
     size_t data_offset;
-    size_t data_size;
-    size_t data_length;
+    size_t out_size;
+    size_t size_read;
     size_t num;
+    int32_t client_id;
+    struct its_asset_info asset_info = {0};
 
     if (msg->in_size[0] != sizeof(uid) ||
         msg->in_size[1] != sizeof(data_offset)) {
         /* The size of one of the arguments is incorrect */
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
-
-    data_size = msg->out_size[0];
 
     num = psa_read(msg->handle, 0, &uid, sizeof(uid));
     if (num != sizeof(uid)) {
@@ -236,8 +295,45 @@ static psa_status_t tfm_its_get_req(const psa_msg_t *msg)
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    return tfm_its_get(msg->client_id, uid, data_offset, data_size,
-                       &data_length);
+    client_id = msg->client_id;
+#ifdef TFM_PARTITION_TEST_PS
+    if (msg->client_id == TFM_SP_PS_TEST) {
+        /*
+         * The PS test partition can call tfm_its_get() through PS code. Treat
+         * it as if it were PS.
+         */
+        client_id = TFM_SP_PS;
+    }
+#endif
+
+    status = tfm_its_get_asset_info(&asset_info, uid, client_id);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    out_size = msg->out_size[0];
+
+    /* Fill in the outvec unless no data left */
+    data_buf = asset_data;
+    do {
+        buf_size = ITS_UTILS_MIN(out_size, sizeof(asset_data));
+        status = tfm_its_get(&asset_info, data_buf, buf_size,
+                             data_offset, &size_read);
+        if (status != PSA_SUCCESS) {
+            return status;
+        }
+        if (size_read == 0) {
+            /* No more data */
+            return PSA_SUCCESS;
+        }
+
+        psa_write(msg->handle, 0, data_buf, size_read);
+
+        out_size -= size_read;
+        data_offset += size_read;
+    } while (out_size > 0);
+
+    return PSA_SUCCESS;
 }
 
 static psa_status_t tfm_its_get_info_req(const psa_msg_t *msg)
@@ -246,6 +342,7 @@ static psa_status_t tfm_its_get_info_req(const psa_msg_t *msg)
     psa_storage_uid_t uid;
     struct psa_storage_info_t info;
     size_t num;
+    struct its_asset_info asset_info = {0};
 
     if (msg->in_size[0] != sizeof(uid) ||
         msg->out_size[0] != sizeof(info)) {
@@ -258,7 +355,12 @@ static psa_status_t tfm_its_get_info_req(const psa_msg_t *msg)
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    status = tfm_its_get_info(msg->client_id, uid, &info);
+    status = tfm_its_get_asset_info(&asset_info, uid, msg->client_id);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    status = tfm_its_get_info(&asset_info, &info);
     if (status == PSA_SUCCESS) {
         psa_write(msg->handle, 0, &info, sizeof(info));
     }
@@ -268,8 +370,11 @@ static psa_status_t tfm_its_get_info_req(const psa_msg_t *msg)
 
 static psa_status_t tfm_its_remove_req(const psa_msg_t *msg)
 {
+    psa_status_t status;
     psa_storage_uid_t uid;
     size_t num;
+    int32_t client_id;
+    struct its_asset_info asset_info = {0};
 
     if (msg->in_size[0] != sizeof(uid)) {
         /* The input argument size is incorrect */
@@ -281,7 +386,23 @@ static psa_status_t tfm_its_remove_req(const psa_msg_t *msg)
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    return tfm_its_remove(msg->client_id, uid);
+    client_id = msg->client_id;
+#ifdef TFM_PARTITION_TEST_PS
+    if (msg->client_id == TFM_SP_PS_TEST) {
+        /*
+         * The PS test partition can call tfm_its_remove() through PS code. Treat
+         * it as if it were PS.
+         */
+        client_id = TFM_SP_PS;
+    }
+#endif
+
+    status = tfm_its_get_asset_info(&asset_info, uid, msg->client_id);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    return tfm_its_remove(&asset_info);
 }
 
 #endif /* !defined(TFM_PSA_API) */
@@ -302,8 +423,6 @@ psa_status_t tfm_its_entry(void)
 #ifdef TFM_PSA_API
 psa_status_t tfm_internal_trusted_storage_service_sfn(const psa_msg_t *msg)
 {
-    p_msg = msg;
-
     switch (msg->type) {
     case TFM_ITS_SET:
         return tfm_its_set_req(msg);
@@ -320,24 +439,3 @@ psa_status_t tfm_internal_trusted_storage_service_sfn(const psa_msg_t *msg)
     return PSA_ERROR_GENERIC_ERROR;
 }
 #endif /* TFM_PSA_API */
-
-size_t its_req_mngr_read(uint8_t *buf, size_t num_bytes)
-{
-#ifdef TFM_PSA_API
-    return psa_read(p_msg->handle, 1, buf, num_bytes);
-#else
-    (void)tfm_memcpy(buf, p_data, num_bytes);
-    p_data += num_bytes;
-    return num_bytes;
-#endif
-}
-
-void its_req_mngr_write(const uint8_t *buf, size_t num_bytes)
-{
-#ifdef TFM_PSA_API
-    psa_write(p_msg->handle, 0, buf, num_bytes);
-#else
-    (void)tfm_memcpy(p_data, buf, num_bytes);
-    p_data += num_bytes;
-#endif
-}
