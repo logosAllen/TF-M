@@ -13,9 +13,12 @@
 #include "tfm_internal_trusted_storage.h"
 #include "its_utils.h"
 
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 0
 #include "flash/its_flash.h"
+#endif
 
 #ifdef TFM_PSA_API
+#include "psa/framework_feature.h"
 #include "psa/service.h"
 #include "psa_manifest/tfm_internal_trusted_storage.h"
 #include "psa_manifest/pid.h"
@@ -27,7 +30,7 @@
 #include "tfm_api.h"
 #endif
 
-#if defined(TFM_PSA_API)
+#if defined(TFM_PSA_API) && PSA_FRAMEWORK_HAS_MM_IOVEC == 0
 #ifndef ITS_BUF_SIZE
 /* By default, set the ITS buffer size to the max asset size so that all
  * requests can be handled in one iteration.
@@ -220,10 +223,12 @@ static psa_status_t tfm_its_set_req(const psa_msg_t *msg)
     psa_storage_uid_t uid;
     uint8_t *data_buf;
     size_t size_in_total;
-    size_t size_remaining;
     size_t offset;
     psa_storage_create_flags_t create_flags;
     size_t num;
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 0
+    size_t size_remaining;
+#endif
 
     if (msg->in_size[0] != sizeof(uid) ||
         msg->in_size[2] != sizeof(create_flags)) {
@@ -247,10 +252,21 @@ static psa_status_t tfm_its_set_req(const psa_msg_t *msg)
     }
 
     size_in_total = msg->in_size[1];
-    size_remaining = size_in_total;
-    data_buf = asset_data;
     offset = 0;
 
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
+    if (size_in_total != 0) {
+        data_buf = (uint8_t *)psa_map_invec(msg->handle, 1);
+    } else {
+        /* zero-size asset is supported */
+        data_buf = NULL;
+    }
+
+    status = tfm_its_set(msg->client_id, data_buf, size_in_total,
+                         size_in_total, offset, create_flags);
+#else
+    size_remaining = size_in_total;
+    data_buf = asset_data;
     do {
         num = psa_read(msg->handle, 1, asset_data,
                        ITS_UTILS_MIN(size_remaining, sizeof(asset_data)));
@@ -264,8 +280,9 @@ static psa_status_t tfm_its_set_req(const psa_msg_t *msg)
         size_remaining -= num;
         offset += num;
     } while (size_remaining);
+#endif
 
-    return PSA_SUCCESS;
+    return status;
 }
 
 static psa_status_t tfm_its_get_req(const psa_msg_t *msg)
@@ -313,9 +330,23 @@ static psa_status_t tfm_its_get_req(const psa_msg_t *msg)
     }
 
     out_size = msg->out_size[0];
-    data_buf = asset_data;
 
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
+    buf_size = msg->out_size[0];
+    if (buf_size != 0) {
+        data_buf = (uint8_t *)psa_map_outvec(msg->handle, 0);
+    } else {
+        data_buf = NULL;
+    }
+
+    status = tfm_its_get(client_id, data_buf, buf_size,
+                                         data_offset, &size_read);
+    if (status == PSA_SUCCESS && buf_size != 0) {
+        psa_unmap_outvec(msg->handle, 0, size_read);
+    }
+#else
     /* Fill in the outvec unless no data left */
+    data_buf = asset_data;
     do {
         buf_size = ITS_UTILS_MIN(out_size, sizeof(asset_data));
         status = tfm_its_get(client_id, data_buf, buf_size,
@@ -333,8 +364,9 @@ static psa_status_t tfm_its_get_req(const psa_msg_t *msg)
         out_size -= size_read;
         data_offset += size_read;
     } while (out_size > 0);
+#endif
 
-    return PSA_SUCCESS;
+    return status;
 }
 
 static psa_status_t tfm_its_get_info_req(const psa_msg_t *msg)
