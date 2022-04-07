@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2d2f16_fcd20580",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-07T04:57:47Z",
+      "side": 0,
+      "message": "Why this line is removed? The macro CONFIG_TFM_HALT_ON_CORE_PANIC is still used in spm source files.",
+      "range": {
+        "startLine": 102,
+        "startChar": 19,
+        "endLine": 102,
+        "endChar": 48
+      },
+      "revId": "4435f25c2af6345ffd73e83f03ca911efc72fc78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
