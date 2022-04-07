@@ -29,6 +29,10 @@ if ("${TFM_TEST_REPO_PATH}" STREQUAL "DOWNLOAD")
     endif()
 endif()
 
+if ("${TFM_APP_PATH}" STREQUAL "DEFAULT")
+    set(TFM_APP_PATH ${TFM_TEST_REPO_PATH} CACHE PATH "Path to TFM NS Application (or DEFAULT to use TFM_TEST_REPO_PATH)" FORCE)
+endif()
+
 if ("${CMSIS_5_PATH}" STREQUAL DOWNLOAD)
     set(CMSIS_5_PATH ${TFM_TEST_REPO_PATH}/CMSIS CACHE PATH "Path to CMSIS_5 (or DOWNLOAD to fetch automatically" FORCE)
 endif()
