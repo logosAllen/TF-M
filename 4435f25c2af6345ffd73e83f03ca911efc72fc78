@@ -22,6 +22,30 @@
       },
       "revId": "4435f25c2af6345ffd73e83f03ca911efc72fc78",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d421eb24_d49bb50f",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-04-07T08:42:34Z",
+      "side": 0,
+      "message": "I moved it, from PRIVATE definition in tfm_spm library, to a PUBLIC definition in platform_s.\nSince tfm_spm links against platform_s it will also receive platform_s\u0027 public definitions.\nSo the definition is still available, but it is also available to other files, for example spm_hal.c for the different platforms.",
+      "parentUuid": "ad2d2f16_fcd20580",
+      "range": {
+        "startLine": 102,
+        "startChar": 19,
+        "endLine": 102,
+        "endChar": 48
+      },
+      "revId": "4435f25c2af6345ffd73e83f03ca911efc72fc78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
