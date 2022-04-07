@@ -34,22 +34,41 @@ extern "C" {
 psa_status_t tfm_its_init(void);
 
 /**
+ * \brief Sets storage file info into global variables and verify it
+ *        for feature use.
+ *
+ * \param[in] client_id     Identifier of the asset's owner (client)
+ * \param[in] uid           The identifier for the data
+
+ * \return A status indicating the success/failure of the operation
+ *
+ * \retval PSA_SUCCESS                The operation completed successfully
+ * \retval PSA_ERROR_INVALID_ARGUMENT The operation failed because of invalid
+ *                                    arguments
+ * \retval PSA_ERROR_NOT_PERMITTED    The operation failed because the file
+ *                                    exists and has write once flag
+ * \retval PSA_ERROR_GENERIC_ERROR    The operation failed because of an
+ *                                    unspecified internal failure
+ */
+psa_status_t tfm_its_set_file_id_and_verify(int32_t client_id,
+                                            psa_storage_uid_t uid);
+
+/**
  * \brief Create a new, or modify an existing, uid/value pair
  *
  * Stores data in the internal storage.
  *
  * \param[in] client_id     Identifier of the asset's owner (client)
- * \param[in] uid           The identifier for the data
- * \param[in] data_length   The size in bytes of the data in `p_data`
+ * \param[in] data_buf      The asset data buffer to be stored
+ * \param[in] size_in_total Total size in bytes of the asset data
+ * \param[in] size_to_write Size in bytes of data to write in a single call
+ * \param[in] offset        Offset in the file to write. Must be less than or
+ *                          equal to the current file size.
  * \param[in] create_flags  The flags that the data will be stored with
  *
  * \return A status indicating the success/failure of the operation
  *
  * \retval PSA_SUCCESS                     The operation completed successfully
- * \retval PSA_ERROR_NOT_PERMITTED         The operation failed because the
- *                                         provided `uid` value was already
- *                                         created with
- *                                         PSA_STORAGE_FLAG_WRITE_ONCE
  * \retval PSA_ERROR_NOT_SUPPORTED         The operation failed because one or
  *                                         more of the flags provided in
  *                                         `create_flags` is not supported or is
@@ -61,14 +80,17 @@ psa_status_t tfm_its_init(void);
  *                                         physical storage has failed (Fatal
  *                                         error)
  * \retval PSA_ERROR_INVALID_ARGUMENT      The operation failed because one
- *                                         of the provided pointers (`p_data`)
+ *                                         of the provided pointers
+ *                                         (`asset_data`, `p_data_written`)
  *                                         is invalid, for example is `NULL` or
  *                                         references memory the caller cannot
  *                                         access
  */
 psa_status_t tfm_its_set(int32_t client_id,
-                         psa_storage_uid_t uid,
-                         size_t data_length,
+                         uint8_t *data_buf,
+                         size_t size_in_total,
+                         size_t size_to_write,
+                         size_t offset,
                          psa_storage_create_flags_t create_flags);
 
 /**
@@ -82,11 +104,11 @@ psa_status_t tfm_its_set(int32_t client_id,
  * be set to zero.
  *
  * \param[in]  client_id      Identifier of the asset's owner (client)
- * \param[in]  uid            The uid value
- * \param[in]  data_offset    The starting offset of the data requested
- * \param[in]  data_size      The amount of data requested
- * \param[out] p_data_length  On success, this will contain size of the data
- *                            placed in `p_data`.
+ * \param[out] data_buf       The buffer to stored the asset data
+ * \param[in]  buf_size       The amount of data requested
+ * \param[in]  offset         The starting offset of the data requested
+ * \param[out] size_read      On success, this will contain size of the data
+ *                            placed in `data_buf`.
  *
  * \return A status indicating the success/failure of the operation
  *
@@ -107,10 +129,10 @@ psa_status_t tfm_its_set(int32_t client_id,
  *                                     associated with `uid`.
  */
 psa_status_t tfm_its_get(int32_t client_id,
-                         psa_storage_uid_t uid,
-                         size_t data_offset,
-                         size_t data_size,
-                         size_t *p_data_length);
+                         uint8_t *data_buf,
+                         size_t buf_size,
+                         size_t offset,
+                         size_t *size_read);
 
 /**
  * \brief Retrieve the metadata about the provided uid
