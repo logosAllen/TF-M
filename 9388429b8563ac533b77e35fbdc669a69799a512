@@ -39,6 +39,30 @@
       },
       "revId": "9388429b8563ac533b77e35fbdc669a69799a512",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b11dab_85554964",
+        "filename": "lib/ext/psa_arch_tests/0001-Init-non-volatile-memory-before-using-in-an521-dev-a.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-08T10:32:48Z",
+      "side": 1,
+      "message": "Hi,\nstaging CI is already running, but need to rebuild multiple times to see whether the issue is reappear.\n\nGood idea. I can try it, but maybe will waste 1KB memory. Or we can just memset the boot state area that only need 1 byte.",
+      "parentUuid": "c86cbfdb_8030e9a4",
+      "range": {
+        "startLine": 420,
+        "startChar": 14,
+        "endLine": 420,
+        "endChar": 29
+      },
+      "revId": "9388429b8563ac533b77e35fbdc669a69799a512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
