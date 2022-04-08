@@ -1,0 +1,427 @@
+From 599cf264624cb94d8537021de8803b0129a92892 Mon Sep 17 00:00:00 2001
+From: Summer Qin <summer.qin@arm.com>
+Date: Fri, 8 Apr 2022 15:52:52 +0800
+Subject: [PATCH] Init non-volatile memory before using in an521 dev apis
+
+psa arch test read data from non-volatile memory directly
+without initializing it. The data maybe randomly which may
+cause test fail. Currently implement nv memory set function
+in an521 dev apis for example.
+
+Signed-off-by: Summer Qin <summer.qin@arm.com>
+---
+ api-tests/platform/drivers/nvmem/pal_nvmem.c    | 11 +++++++++++
+ api-tests/platform/drivers/nvmem/pal_nvmem.h    |  1 +
+ .../nspe/pal_driver_intf.c                      | 12 ++++++++++++
+ .../nspe/pal_driver_intf.c                      |  9 +++++++++
+ .../nspe/pal_driver_intf.c                      |  9 +++++++++
+ .../nspe/pal_driver_intf.c                      |  9 +++++++++
+ .../nspe/pal_driver_intf.c                      |  9 +++++++++
+ .../nspe/pal_driver_intf.c                      |  9 +++++++++
+ .../nspe/pal_driver_intf.c                      |  9 +++++++++
+ .../nspe/pal_driver_intf.c                      |  9 +++++++++
+ .../nspe/pal_driver_intf.c                      |  9 +++++++++
+ .../tgt_ff_tfm_an521/nspe/pal_driver_ipc_intf.c |  9 +++++++++
+ .../nspe/pal_driver_ipc_intf.c                  |  9 +++++++++
+ .../nspe/pal_driver_ipc_intf.c                  |  9 +++++++++
+ .../nspe/pal_driver_ipc_intf.c                  |  9 +++++++++
+ api-tests/val/nspe/pal_interfaces_ns.h          |  2 ++
+ api-tests/val/nspe/val_entry.c                  |  7 +++++++
+ api-tests/val/nspe/val_framework.c              |  4 +++-
+ api-tests/val/nspe/val_peripherals.c            | 17 +++++++++++++++++
+ api-tests/val/nspe/val_peripherals.h            |  1 +
+ 20 files changed, 162 insertions(+), 1 deletion(-)
+
+diff --git a/api-tests/platform/drivers/nvmem/pal_nvmem.c b/api-tests/platform/drivers/nvmem/pal_nvmem.c
+index 502d701..f813d9d 100644
+--- a/api-tests/platform/drivers/nvmem/pal_nvmem.c
++++ b/api-tests/platform/drivers/nvmem/pal_nvmem.c
+@@ -67,3 +67,14 @@ int nvmem_read(addr_t base, uint32_t offset, void *buffer, int size)
+     return 1;
+ }
+ 
++int nvmem_memset(addr_t base, uint32_t offset, int c, int size)
++{
++    int b_cnt;
++
++    for (b_cnt = 0; b_cnt < size; b_cnt++)
++    {
++        *(uint8_t *)(base + offset + b_cnt) = c;
++    }
++
++    return 1;
++}
+diff --git a/api-tests/platform/drivers/nvmem/pal_nvmem.h b/api-tests/platform/drivers/nvmem/pal_nvmem.h
+index 1144304..02b0e97 100644
+--- a/api-tests/platform/drivers/nvmem/pal_nvmem.h
++++ b/api-tests/platform/drivers/nvmem/pal_nvmem.h
+@@ -22,5 +22,6 @@
+ 
+ int nvmem_write(addr_t base, uint32_t offset, void *buffer, int size);
+ int nvmem_read(addr_t base, uint32_t offset, void *buffer, int size);
++int nvmem_memset(addr_t base, uint32_t offset, int c, int size);
+ 
+ #endif /* PAL_NVMEM_H */
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_an521/nspe/pal_driver_intf.c b/api-tests/platform/targets/tgt_dev_apis_tfm_an521/nspe/pal_driver_intf.c
+index b88d465..b995c55 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_an521/nspe/pal_driver_intf.c
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_an521/nspe/pal_driver_intf.c
+@@ -96,6 +96,18 @@ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size)
+     }
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    if (nvmem_memset(base, offset, c, size))
++    {
++        return PAL_STATUS_SUCCESS;
++    }
++    else
++    {
++        return PAL_STATUS_ERROR;
++    }
++}
++
+ /**
+     @brief    - Writes into given non-volatile address.
+     @param    - base    : Base address of nvmem
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_an524/nspe/pal_driver_intf.c b/api-tests/platform/targets/tgt_dev_apis_tfm_an524/nspe/pal_driver_intf.c
+index 5ed3ee7..b499472 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_an524/nspe/pal_driver_intf.c
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_an524/nspe/pal_driver_intf.c
+@@ -98,6 +98,15 @@ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size)
+     }
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+     @brief    - Writes into given non-volatile address.
+     @param    - base    : Base address of nvmem
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_an539/nspe/pal_driver_intf.c b/api-tests/platform/targets/tgt_dev_apis_tfm_an539/nspe/pal_driver_intf.c
+index b4fdc25..c3c75fc 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_an539/nspe/pal_driver_intf.c
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_an539/nspe/pal_driver_intf.c
+@@ -98,6 +98,15 @@ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size)
+     }
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+     @brief    - Writes into given non-volatile address.
+     @param    - base    : Base address of nvmem
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_musca_b1/nspe/pal_driver_intf.c b/api-tests/platform/targets/tgt_dev_apis_tfm_musca_b1/nspe/pal_driver_intf.c
+index 8e93323..dd15e93 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_musca_b1/nspe/pal_driver_intf.c
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_musca_b1/nspe/pal_driver_intf.c
+@@ -98,6 +98,15 @@ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size)
+     }
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+     @brief    - Writes into given non-volatile address.
+     @param    - base    : Base address of nvmem
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_musca_s1/nspe/pal_driver_intf.c b/api-tests/platform/targets/tgt_dev_apis_tfm_musca_s1/nspe/pal_driver_intf.c
+index ffd0fe3..9b6ab25 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_musca_s1/nspe/pal_driver_intf.c
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_musca_s1/nspe/pal_driver_intf.c
+@@ -98,6 +98,15 @@ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size)
+     }
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+     @brief    - Writes into given non-volatile address.
+     @param    - base    : Base address of nvmem
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_nrf5340/nspe/pal_driver_intf.c b/api-tests/platform/targets/tgt_dev_apis_tfm_nrf5340/nspe/pal_driver_intf.c
+index 714b189..4a490e2 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_nrf5340/nspe/pal_driver_intf.c
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_nrf5340/nspe/pal_driver_intf.c
+@@ -97,6 +97,15 @@ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size)
+                                                   : PAL_STATUS_ERROR;
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+     @brief    - Writes into given non-volatile address.
+     @param    - base    : Base address of nvmem
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_nrf9160/nspe/pal_driver_intf.c b/api-tests/platform/targets/tgt_dev_apis_tfm_nrf9160/nspe/pal_driver_intf.c
+index 84f4db0..f2836d1 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_nrf9160/nspe/pal_driver_intf.c
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_nrf9160/nspe/pal_driver_intf.c
+@@ -96,6 +96,15 @@ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size)
+                                                   : PAL_STATUS_ERROR;
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+     @brief    - Writes into given non-volatile address.
+     @param    - base    : Base address of nvmem
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_psoc64/nspe/pal_driver_intf.c b/api-tests/platform/targets/tgt_dev_apis_tfm_psoc64/nspe/pal_driver_intf.c
+index a437704..58f06e6 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_psoc64/nspe/pal_driver_intf.c
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_psoc64/nspe/pal_driver_intf.c
+@@ -95,6 +95,15 @@ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size)
+     return PAL_STATUS_SUCCESS;
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+     @brief    - Writes into given non-volatile address.
+     @param    - base    : Base address of nvmem
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_stm32l562e_dk/nspe/pal_driver_intf.c b/api-tests/platform/targets/tgt_dev_apis_tfm_stm32l562e_dk/nspe/pal_driver_intf.c
+index d307584..8b018e5 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_stm32l562e_dk/nspe/pal_driver_intf.c
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_stm32l562e_dk/nspe/pal_driver_intf.c
+@@ -96,6 +96,15 @@ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size)
+     }
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+     @brief    - Writes into given non-volatile address.
+     @param    - base    : Base address of nvmem
+diff --git a/api-tests/platform/targets/tgt_ff_tfm_an521/nspe/pal_driver_ipc_intf.c b/api-tests/platform/targets/tgt_ff_tfm_an521/nspe/pal_driver_ipc_intf.c
+index dbc87a9..c89698a 100644
+--- a/api-tests/platform/targets/tgt_ff_tfm_an521/nspe/pal_driver_ipc_intf.c
++++ b/api-tests/platform/targets/tgt_ff_tfm_an521/nspe/pal_driver_ipc_intf.c
+@@ -321,6 +321,15 @@ int pal_nvmem_write_ns(addr_t base, uint32_t offset, void *buffer, int size)
+ #endif
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+  *   @brief    - Terminates the simulation at the end of all tests completion.
+  *               By default, it put cpus into power down mode.
+diff --git a/api-tests/platform/targets/tgt_ff_tfm_musca_b1/nspe/pal_driver_ipc_intf.c b/api-tests/platform/targets/tgt_ff_tfm_musca_b1/nspe/pal_driver_ipc_intf.c
+index 47768d7..d083630 100644
+--- a/api-tests/platform/targets/tgt_ff_tfm_musca_b1/nspe/pal_driver_ipc_intf.c
++++ b/api-tests/platform/targets/tgt_ff_tfm_musca_b1/nspe/pal_driver_ipc_intf.c
+@@ -318,6 +318,15 @@ int pal_nvmem_write_ns(addr_t base, uint32_t offset, void *buffer, int size)
+ #endif
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+  *   @brief    - Terminates the simulation at the end of all tests completion.
+  *               By default, it put cpus into power down mode.
+diff --git a/api-tests/platform/targets/tgt_ff_tfm_musca_s1/nspe/pal_driver_ipc_intf.c b/api-tests/platform/targets/tgt_ff_tfm_musca_s1/nspe/pal_driver_ipc_intf.c
+index 47768d7..d083630 100644
+--- a/api-tests/platform/targets/tgt_ff_tfm_musca_s1/nspe/pal_driver_ipc_intf.c
++++ b/api-tests/platform/targets/tgt_ff_tfm_musca_s1/nspe/pal_driver_ipc_intf.c
+@@ -318,6 +318,15 @@ int pal_nvmem_write_ns(addr_t base, uint32_t offset, void *buffer, int size)
+ #endif
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+  *   @brief    - Terminates the simulation at the end of all tests completion.
+  *               By default, it put cpus into power down mode.
+diff --git a/api-tests/platform/targets/tgt_ff_tfm_nrf_common/nspe/pal_driver_ipc_intf.c b/api-tests/platform/targets/tgt_ff_tfm_nrf_common/nspe/pal_driver_ipc_intf.c
+index bfcaa07..ee52e3b 100644
+--- a/api-tests/platform/targets/tgt_ff_tfm_nrf_common/nspe/pal_driver_ipc_intf.c
++++ b/api-tests/platform/targets/tgt_ff_tfm_nrf_common/nspe/pal_driver_ipc_intf.c
+@@ -251,6 +251,15 @@ int pal_nvmem_write_ns(addr_t base, uint32_t offset, void *buffer, int size)
+                                                    : PAL_STATUS_ERROR;
+ }
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size)
++{
++    (void)base;
++    (void)offset;
++    (void)c;
++    (void)size;
++    return PAL_STATUS_SUCCESS;
++}
++
+ /**
+  *   @brief    - Terminates the simulation at the end of all tests completion.
+  *               By default, it put cpus into power down mode.
+diff --git a/api-tests/val/nspe/pal_interfaces_ns.h b/api-tests/val/nspe/pal_interfaces_ns.h
+index 55f8796..9e77b9a 100644
+--- a/api-tests/val/nspe/pal_interfaces_ns.h
++++ b/api-tests/val/nspe/pal_interfaces_ns.h
+@@ -70,6 +70,8 @@ int pal_wd_timer_disable_ns(addr_t base_addr);
+ **/
+ int pal_nvmem_read_ns(addr_t base, uint32_t offset, void *buffer, int size);
+ 
++int pal_nvmem_memset_ns(addr_t base, uint32_t offset, int c, int size);
++
+ /**
+  *   @brief    - Writes into given non-volatile address.
+  *   @param    - base    : Base address of nvmem
+diff --git a/api-tests/val/nspe/val_entry.c b/api-tests/val/nspe/val_entry.c
+index 15aefb9..9782668 100644
+--- a/api-tests/val/nspe/val_entry.c
++++ b/api-tests/val/nspe/val_entry.c
+@@ -20,6 +20,9 @@
+ #include "val_peripherals.h"
+ #include "val_dispatcher.h"
+ 
++int intermediate_boot = 0;
++#define NVMEM_SIZE 0x400
++
+ /**
+     @brief    - PSA C main function, does VAL init and calls test dispatcher
+     @param    - None
+@@ -36,6 +39,10 @@ int32_t val_entry(void)
+         goto exit;
+     }
+ 
++    if (!intermediate_boot) {
++        val_nvmem_memset(VAL_NVMEM_OFFSET(NV_BOOT), 0, NVMEM_SIZE);
++    }
++
+     status = val_get_last_run_test_id(&test_id);
+     if (VAL_ERROR(status))
+     {
+diff --git a/api-tests/val/nspe/val_framework.c b/api-tests/val/nspe/val_framework.c
+index 54e5dbd..860215d 100644
+--- a/api-tests/val/nspe/val_framework.c
++++ b/api-tests/val/nspe/val_framework.c
+@@ -588,6 +588,8 @@ void val_test_exit(void)
+     }
+ }
+ 
++extern int intermediate_boot;
++
+ /**
+     @brief    - This function returns the test ID of the last test that was run
+     @param    - test_id address
+@@ -598,7 +600,7 @@ val_status_t val_get_last_run_test_id(test_id_t *test_id)
+     val_status_t    status;
+     test_count_t    test_count;
+     boot_t          boot;
+-    int             i = 0, intermediate_boot = 0;
++    int             i = 0;
+     boot_state_t    boot_state[] = {BOOT_NOT_EXPECTED,
+                                     BOOT_EXPECTED_NS,
+                                     BOOT_EXPECTED_S,
+diff --git a/api-tests/val/nspe/val_peripherals.c b/api-tests/val/nspe/val_peripherals.c
+index 4424639..1f775ae 100644
+--- a/api-tests/val/nspe/val_peripherals.c
++++ b/api-tests/val/nspe/val_peripherals.c
+@@ -233,3 +233,20 @@ val_status_t val_nvmem_write(uint32_t offset, void *buffer, int size)
+ 
+    return pal_nvmem_write_ns(memory_desc->start, offset, buffer, size);
+ }
++
++val_status_t val_nvmem_memset(uint32_t offset, int c, int size)
++{
++   memory_desc_t   *memory_desc;
++   val_status_t    status = VAL_STATUS_SUCCESS;
++
++   status = val_target_get_config(TARGET_CONFIG_CREATE_ID(GROUP_MEMORY, MEMORY_NVMEM, 0),
++                                  (uint8_t **)&memory_desc,
++                                  (uint32_t *)sizeof(memory_desc_t));
++
++   if (VAL_ERROR(status))
++   {
++        return status;
++   }
++
++   return pal_nvmem_memset_ns(memory_desc->start, offset, c, size);
++}
+diff --git a/api-tests/val/nspe/val_peripherals.h b/api-tests/val/nspe/val_peripherals.h
+index b90ef34..67fdf44 100644
+--- a/api-tests/val/nspe/val_peripherals.h
++++ b/api-tests/val/nspe/val_peripherals.h
+@@ -24,6 +24,7 @@ val_status_t val_uart_init(void);
+ val_status_t val_print(print_verbosity_t verbosity, const char *string, int32_t data);
+ val_status_t val_nvmem_read(uint32_t offset, void *buffer, int size);
+ val_status_t val_nvmem_write(uint32_t offset, void *buffer, int size);
++val_status_t val_nvmem_memset(uint32_t offset, int c, int size);
+ val_status_t val_wd_timer_init(wd_timeout_type_t timeout_type);
+ val_status_t val_wd_timer_enable(void);
+ val_status_t val_wd_timer_disable(void);
+-- 
+2.17.1
+
