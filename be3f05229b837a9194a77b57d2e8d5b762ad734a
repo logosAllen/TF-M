@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fdeb8f6_aeb9ae83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-04-08T10:48:57Z",
+      "side": 1,
+      "message": "-DTFM_APP_PATH\u003d... is used in my build command indeed. It is present in the config_default and fetch_repo to preserve the current default of building the tests. The variable is only used by the root CMakeLists.txt for add_subdirectory step.",
+      "parentUuid": "222f46d4_61ea5996",
+      "revId": "be3f05229b837a9194a77b57d2e8d5b762ad734a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1724a171_64c12aad",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00fe17f8_3022335b",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-04-08T10:48:57Z",
+      "side": 1,
+      "message": "The whole purpose of this commit is to grant the option for something other then tf-m-tests to be included here.",
+      "parentUuid": "1724a171_64c12aad",
+      "range": {
+        "startLine": 84,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "be3f05229b837a9194a77b57d2e8d5b762ad734a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f20af47a_58520123",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2022-04-08T10:37:50Z",
       "side": 1,
       "message": "I\u0027d suggest to rename this a bit.\nProbably NS_APP_PATH instead. Strictly speaking, NS or App doesn\u0027t belong to TF-M secure firmware scope.\nWhen tf-m-test is integrated, NS_APP_PATH becomes the app folder under tf-m-tests.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 135
+      },
+      "revId": "be3f05229b837a9194a77b57d2e8d5b762ad734a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd7af25_f8725e1d",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-04-08T10:48:57Z",
+      "side": 1,
+      "message": "TFM_APP_PATH was used a few releases ago, but you are right, NS_APP_PATH sounds more reasonable.",
+      "parentUuid": "f20af47a_58520123",
       "range": {
         "startLine": 176,
         "startChar": 0,
