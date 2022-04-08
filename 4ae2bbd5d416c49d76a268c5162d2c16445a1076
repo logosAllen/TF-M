@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505d493c_7206332f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-08T02:28:24Z",
+      "side": 1,
+      "message": "I used dump_used_stacks() in the psa_reply and pick the statistic data last printed after running the tests.\nI suggest remove this description from commit message before merge.",
+      "range": {
+        "startLine": 20,
+        "startChar": 51,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "4ae2bbd5d416c49d76a268c5162d2c16445a1076",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ae9b90_48f764f2",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-08T02:28:24Z",
+      "side": 1,
+      "message": "If the watermark is also intended to work in SFN model, then\nthe watermark_stack API should also be called in sfn_comp_init_assuredly function in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/ffm/backend_sfn.c#n113 for SFN model.",
+      "revId": "4ae2bbd5d416c49d76a268c5162d2c16445a1076",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
