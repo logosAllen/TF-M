@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86ed071_651688da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-04-08T10:42:38Z",
+      "side": 1,
+      "message": "I\u0027ve only tested the change I\u0027ve done on the nordic platform for the SPU exception.\n\nI\u0027ve only done this change because I assume other platform handlers would like to use the exception info as well.\n\nI can remove any change to the platform if the platform maintainers don\u0027t want this change.",
+      "revId": "eaad459f1daab9ed5320ad370dcf312289dd44ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
