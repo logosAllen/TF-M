@@ -46,6 +46,30 @@
       },
       "revId": "0462f13235c47fc491464e6bafec46e9111e858a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d3a366_50861dff",
+        "filename": "platform/ext/target/arm/mps2/an519/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-08T01:57:19Z",
+      "side": 1,
+      "message": "Do you mean adding the \"naked\" attribute is related to EXCEPTION_INFO?\nCan you explain the relateship between the EXCEPTION_INFO and \"naked\" attribute?",
+      "parentUuid": "56f250e9_1d8278cd",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "0462f13235c47fc491464e6bafec46e9111e858a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
