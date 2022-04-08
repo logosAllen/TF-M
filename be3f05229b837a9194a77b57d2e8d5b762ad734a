@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222f46d4_61ea5996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-08T09:59:29Z",
+      "side": 1,
+      "message": "This patch does not show where is used TFM_APP_PATH. I guess it is used in your customized nonsecure build system. If so, I would suggest just pass -DTFM_APP_PATH\u003d... in your build command. It should work even without setting it as a cache entry in the build system.",
+      "revId": "be3f05229b837a9194a77b57d2e8d5b762ad734a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
