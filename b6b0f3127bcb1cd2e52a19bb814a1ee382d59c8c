@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c62e1398_4b5e1c25",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-08T01:43:13Z",
+      "side": 1,
+      "message": "Hmm, this flag has already exists in line 93 https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/14693/1/platform/CMakeLists.txt#93.\nWrong flag used here?",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 69
+      },
+      "revId": "b6b0f3127bcb1cd2e52a19bb814a1ee382d59c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ebe5039_26014a28",
         "filename": "platform/ext/common/exception_info.c",
         "patchSetId": 1
