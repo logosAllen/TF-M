@@ -30,6 +30,7 @@
 #endif /* CRYPTO_HW_ACCELERATOR */
 
 #ifdef TFM_PSA_API
+#include "psa/framework_feature.h"
 #include "psa/service.h"
 #include "psa_manifest/tfm_crypto.h"
 #include "tfm_memory_utils.h"
@@ -55,6 +56,9 @@ LIST_TFM_CRYPTO_UNIFORM_SIGNATURE_API
  */
 #define TFM_CRYPTO_IOVEC_ALIGNMENT (4u)
 
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
+static int32_t g_client_id;
+#else
 /**
  * \brief Default size of the internal scratch buffer used for IOVec allocations
  *        in bytes
@@ -110,6 +114,7 @@ void tfm_crypto_clear_scratch(void)
     (void)tfm_memset(scratch.buf, 0, scratch.alloc_index);
     scratch.alloc_index = 0;
 }
+#endif
 
 static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
 {
@@ -118,7 +123,9 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
     psa_invec in_vec[PSA_MAX_IOVEC] = { {NULL, 0} };
     psa_outvec out_vec[PSA_MAX_IOVEC] = { {NULL, 0} };
     struct tfm_crypto_pack_iovec iov = {0};
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 0
     void *alloc_buf_ptr = NULL;
+#endif
 
     /* Check the number of in_vec filled */
     while ((in_len > 0) && (msg->in_size[in_len - 1] == 0)) {
@@ -144,6 +151,14 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
 
     /* Alloc/read from the second element as the first is read when parsing */
     for (i = 1; i < in_len; i++) {
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
+        in_vec[i].len = msg->in_size[i];
+        if (in_vec[i].len != 0) {
+            in_vec[i].base = psa_map_invec(msg->handle, i);
+        } else {
+            in_vec[i].base = NULL;
+        }
+#else
         /* Allocate necessary space in the internal scratch */
         status = tfm_crypto_alloc_scratch(msg->in_size[i], &alloc_buf_ptr);
         if (status != PSA_SUCCESS) {
@@ -155,6 +170,7 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
                        psa_read(msg->handle, i, alloc_buf_ptr, msg->in_size[i]);
         /* Populate the fields of the input to the secure function */
         in_vec[i].base = alloc_buf_ptr;
+#endif
     }
 
     /* Check the number of out_vec filled */
@@ -163,6 +179,14 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
     }
 
     for (i = 0; i < out_len; i++) {
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
+        out_vec[i].len = msg->out_size[i];
+        if (out_vec[i].len != 0) {
+            out_vec[i].base = psa_map_outvec(msg->handle, i);
+        } else {
+            out_vec[i].base = NULL;
+        }
+#else
         /* Allocate necessary space for the output in the internal scratch */
         status = tfm_crypto_alloc_scratch(msg->out_size[i], &alloc_buf_ptr);
         if (status != PSA_SUCCESS) {
@@ -172,14 +196,26 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
         /* Populate the fields of the output to the secure function */
         out_vec[i].base = alloc_buf_ptr;
         out_vec[i].len = msg->out_size[i];
+#endif
     }
 
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
+    g_client_id = msg->client_id;
+#else
     /* Set the owner of the data in the scratch */
     (void)tfm_crypto_set_scratch_owner(msg->client_id);
+#endif
 
     /* Call the uniform signature API */
     status = sfid_func_table[iov.srv_id](in_vec, in_len, out_vec, out_len);
 
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
+    for (i = 0; i < out_len; i++) {
+        if (out_vec[i].base != NULL) {
+            psa_unmap_outvec(msg->handle, i, out_vec[i].len);
+        }
+    }
+#else
     /* Write into the IPC framework outputs from the scratch */
     for (i = 0; i < out_len; i++) {
         psa_write(msg->handle, i, out_vec[i].base, out_vec[i].len);
@@ -187,6 +223,7 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
 
     /* Clear the allocated internal scratch before returning */
     tfm_crypto_clear_scratch();
+#endif
 
     return status;
 }
@@ -253,7 +290,12 @@ static psa_status_t tfm_crypto_module_init(void)
 psa_status_t tfm_crypto_get_caller_id(int32_t *id)
 {
 #ifdef TFM_PSA_API
+#if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
+    *id = g_client_id;
+    return PSA_SUCCESS;
+#else
     return tfm_crypto_get_scratch_owner(id);
+#endif
 #else
     int32_t res;
 
