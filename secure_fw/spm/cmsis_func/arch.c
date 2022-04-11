@@ -8,6 +8,7 @@
 #include "arch.h"
 #include "compiler_ext_defs.h"
 #include "tfm_secure_api.h"
+#include "cmsis_psa/tfm_svcalls.h"
 
 #if defined(__ICCARM__)
 #pragma required = tfm_core_svc_handler
