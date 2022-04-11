@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "185b4a7b_eb252455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-04-11T06:58:51Z",
+      "side": 1,
+      "message": "Without this commit, TFM_TEST_REPO_PATH should point to the NS app and another (new) define should be added to the test repo, like (NS_INTERFACE_PATH). I think it is more confusing to use the TFM_TEST_REPO_PATH to not point to the test repo.",
+      "parentUuid": "b1671340_5e3869b2",
+      "revId": "be3f05229b837a9194a77b57d2e8d5b762ad734a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1724a171_64c12aad",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
