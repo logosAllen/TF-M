@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1bdd675_ed9cd1fd",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-11T10:54:21Z",
+      "side": 1,
+      "message": "In current TF-M design, tf-m-tests focuses on test integration. The app/OS implementation is only included to either trigger NS tests or simply test if NS can be brought up.\nFrom my own perspective, the naming of TFM_TEST_REPO_PATH fits more current design.\n\nCan you pls specify more about your usage scenario of NS_APP_PATH?\nDoes it integrate regression tests as well?\n\nIf the NS_APP_PATH acts exactly the same as TFM_TEST_REPO_PATH does, what about using a general TEST_REPO_PATH?\nIf out-of-tree NS_APP_PATH is valid, TEST_REPO_PATH \u003d NS_APP_PATH;\nOtherwise, NS_APP_PATH \u003d TFM_TEST_REPO_PATH by default.",
+      "parentUuid": "00fe17f8_3022335b",
+      "range": {
+        "startLine": 84,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "be3f05229b837a9194a77b57d2e8d5b762ad734a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f20af47a_58520123",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
