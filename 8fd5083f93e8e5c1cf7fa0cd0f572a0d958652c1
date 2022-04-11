@@ -16,6 +16,23 @@
       "message": "CI: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/1046/",
       "revId": "8fd5083f93e8e5c1cf7fa0cd0f572a0d958652c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b7b0b3_20192e5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-11T07:26:22Z",
+      "side": 1,
+      "message": "Merge it as a hotfix to avoid blocking release.\nWill align with arch test project to update the fix to arch test.",
+      "revId": "8fd5083f93e8e5c1cf7fa0cd0f572a0d958652c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
