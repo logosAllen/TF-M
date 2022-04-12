@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fab8221_bcd54845",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-12T10:04:08Z",
+      "side": 1,
+      "message": "It is actually not easy now to rely on the current TF-M build system to integrate other software. It is not flexible. Although TF-M repo and tf-m-tests repo are separated, they are still coupled during build.\nTherefore, I\u0027d suggest to maintain your own build script as a comprehensive port. It might be more easier when your integration proceed.\n\nI\u0027ve proposed a build system restructure to decouple TF-M and tests/RTOS build process. Please check https://review.trustedfirmware.org/q/topic:%22split-build%22+(status:open%20OR%20status:merged) if you are interested.",
+      "parentUuid": "1f6b2182_89471a03",
+      "range": {
+        "startLine": 84,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "be3f05229b837a9194a77b57d2e8d5b762ad734a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f20af47a_58520123",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
