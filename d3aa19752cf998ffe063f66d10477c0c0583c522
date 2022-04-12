@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755960cc_93ec4240",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-12T10:37:46Z",
+      "side": 1,
+      "message": "It is not deleted actually. Right?",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "d3aa19752cf998ffe063f66d10477c0c0583c522",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c9b1caa_faaa7662",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-12T10:37:46Z",
+      "side": 1,
+      "message": "tfm_boot_status.h ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "d3aa19752cf998ffe063f66d10477c0c0583c522",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f76ac0b_8232ba95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-12T10:37:46Z",
+      "side": 1,
+      "message": "It is required by attestation and FWU.",
+      "range": {
+        "startLine": 12,
+        "startChar": 39,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "d3aa19752cf998ffe063f66d10477c0c0583c522",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f7c238_ba18e6a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-12T10:37:46Z",
+      "side": 1,
+      "message": "These are alternatives:\n- tfm_sprt exports the tfm_boot_status as PUBLIC. SPs calls tfm_core_get_boot_data via tfm_sprt. Therefore SPs don\u0027t have to explicitly include tfm_boot_status.\n- tfm_boot_status is private in tfm_sprt as you do in this patch. SPs have to explicitly include tfm_boot_status.",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "d3aa19752cf998ffe063f66d10477c0c0583c522",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
