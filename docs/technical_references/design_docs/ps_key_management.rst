@@ -55,46 +55,41 @@ PS will make key derivation requests to the Crypto service with calls to the
 PSA Crypto APIs. In order to derive the storage key, the following calls will be
 made::
 
-    /* Open a handle to the HUK */
-    psa_open_key(PSA_KEY_LIFETIME_PERSISTENT,
-                 TFM_CRYPTO_KEY_ID_HUK,
-                 &huk_key_handle)
+    /* Set the key attributes for the storage key */
+    psa_set_key_usage_flags(&attributes, PS_KEY_USAGE);
+    psa_set_key_algorithm(&attributes, PS_CRYPTO_ALG);
+    psa_set_key_type(&attributes, PS_KEY_TYPE);
+    psa_set_key_bits(&attributes, PSA_BYTES_TO_BITS(PS_KEY_LEN_BYTES));
 
-    /* Set up a key derivation operation with the HUK as the input key */
-    psa_key_derivation(&ps_key_generator,
-                       huk_key_handle,
-                       TFM_CRYPTO_ALG_HUK_DERIVATION,
-                       PS_KEY_SALT, PS_KEY_SALT_LEN_BYTES,
-                       PS_KEY_LABEL, PS_KEY_LABEL_LEN_BYTES,
-                       PS_KEY_LEN_BYTES)
+    /* Set up a key derivation operation with HUK derivation as the alg */
+    psa_key_derivation_setup(&op,
+                             TFM_CRYPTO_ALG_HUK_DERIVATION);
 
-    /* Create the storage key from the key generator */
-    psa_generator_import_key(ps_key_handle,
-                             PS_KEY_TYPE,
-                             PSA_BYTES_TO_BITS(PS_KEY_LEN_BYTES),
-                             &ps_key_generator)
+    /* Supply the PS key label as an input to the key derivation */
+    status = psa_key_derivation_input_bytes(&op,
+                                            PSA_KEY_DERIVATION_INPUT_LABEL,
+                                            key_label,
+                                            key_label_len);
 
-.. note:: ``TFM_CRYPTO_KEY_ID_HUK`` is a PSA Crypto key ID that is assumed in
-          this design to identify the hardware unique key.
+    /* Create the storage key from the key derivation operation */
+    status = psa_key_derivation_output_key(&attributes,
+                                           &op,
+                                           &ps_key);
 
-          ``ps_key_handle`` is a PSA Crypto key handle to a volatile key, set
-          up in the normal way. After the call to ``psa_generator_import_key``,
-          it contains the storage key.
+.. note:: ``op`` is initialized as ``PSA_KEY_DERIVATION_OPERATION_INIT`` which
+          is the type of the state data structure for key derivation operations.
 
-          ``PS_KEY_SALT`` can be ``NULL``, as it is only used in the 'extract'
-          step of HKDF, which is redundant when the input key material is a
-          cryptographically strong key. [RFC5869]_ It must be constant so that
-          the same key can be derived each boot, to decrypt previously-stored
-          data.
+          ``key_label`` is a pointer to the key label which is the input
+          parameter of ``ps_crypto_setkey``, it will be calculated in function
+          ``psa_key_derivation_input_bytes`` by HKDF.
 
-          ``PS_KEY_LABEL`` can be any string that is independent of the input
-          key material and different to the label used in any other derivation
-          from the same input key. It prevents two different contexts from
-          deriving the same output key from the same input key.
+          ``ps_key`` is a PSA Crypto key handle to a volatile key, set up in the
+          normal way. After the call to ``psa_key_derivation_output_key``, it
+          contains the storage key.
 
-In the call to ``psa_key_derivation()``, ``TFM_CRYPTO_ALG_HUK_DERIVATION`` is
-supplied as the key derivation algorithm argument. This indicates that the key
-derivation should be done from the HUK, and allows it to be implemented in a
+In the call to ``psa_key_derivation_setup()``, ``TFM_CRYPTO_ALG_HUK_DERIVATION``
+is supplied as the key derivation algorithm argument. This indicates that the
+key derivation should be done from the HUK, and allows it to be implemented in a
 platform-defined way (e.g. using a crypto accelerator). The system integrator
 should choose the most optimal algorithm for the platform, or fall back to the
 software implementation if none is available.
@@ -150,15 +145,15 @@ is the one that is proposed.
 Key use
 =======
 To encrypt and decrypt data, PS will call the PSA Crypto AEAD APIs in the same
-way as the current implementation, but ``ps_key_handle`` will refer to the
-storage key, rather than the imported HUK. For each encryption operation, the
-following call is made (and analogously for decryption)::
+way as the current implementation, but ``ps_key`` will refer to the storage key,
+rather than the imported HUK. For each encryption operation, the following call
+is made (and analogously for decryption)::
 
-    psa_aead_encrypt(ps_key_handle, PS_CRYPTO_ALG,
+    psa_aead_encrypt(ps_key, PS_CRYPTO_ALG,
                      crypto->ref.iv, PS_IV_LEN_BYTES,
                      add, add_len,
                      in, in_len,
-                     out, out_size, out_len)
+                     out, out_size, out_len);
 
 Future changes
 ==============
@@ -179,4 +174,4 @@ References
 
 --------------
 
-*Copyright (c) 2019-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2019-2022, Arm Limited. All rights reserved.*
