@@ -16,6 +16,23 @@
       "message": "nightly CI: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/70/",
       "revId": "4a957bad4ff0c56fa0e1a0a8be3cf3f4226479c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc2c8f3_97cb54a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-13T13:09:25Z",
+      "side": 1,
+      "message": "Hotfix cherrypick to unblock nightly CI",
+      "revId": "4a957bad4ff0c56fa0e1a0a8be3cf3f4226479c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
