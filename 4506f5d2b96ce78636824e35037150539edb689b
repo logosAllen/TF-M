@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da358333_dc6adb77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-13T07:52:20Z",
+      "side": 1,
+      "message": "Update outdated technical document ps_key_management.rst",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c3a58b_9a5a3c42",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-13T07:52:20Z",
+      "side": 1,
+      "message": "This is not necessary. No need to explain how a local variable is initialized.",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 80
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f46fd400_d5a47ed6",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-13T07:52:20Z",
+      "side": 1,
+      "message": "This is not correct. Key label is combination of \u0027client ID\u0027 and \u0027UID\u0027.",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d31217_607ac21e",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-13T07:52:20Z",
+      "side": 1,
+      "message": "This paragraph can be removed. This feature has been implemented already.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 65
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
