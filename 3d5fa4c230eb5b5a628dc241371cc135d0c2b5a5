@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91b8b75_0fc006ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-04-14T18:03:25Z",
+      "side": 1,
+      "message": "Looking at the definition of set_nspe_queue_replied_status(), this doesn\u0027t seem necessary, as it looks like it will do nothing if the parameter is zero:\n__STATIC_INLINE void set_nspe_queue_replied_status(\n                                            struct ns_mailbox_queue_t *ns_queue,\n                                            mailbox_queue_status_t mask)\n{\n    ns_queue-\u003ereplied_slots |\u003d mask;\n}\n",
+      "revId": "3d5fa4c230eb5b5a628dc241371cc135d0c2b5a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
