@@ -283,9 +283,10 @@ int32_t tfm_mailbox_handle_msg(void)
     /* Clean the NSPE mailbox pending status. */
     clear_nspe_queue_pend_status(ns_queue, pend_slots);
 
-    /* Set the NSPE mailbox replied status */
-    set_nspe_queue_replied_status(ns_queue, reply_slots);
-
+    if (reply_slots) {
+        /* Set the NSPE mailbox replied status */
+        set_nspe_queue_replied_status(ns_queue, reply_slots);
+    }
     tfm_mailbox_hal_exit_critical();
 
     if (reply_slots) {
