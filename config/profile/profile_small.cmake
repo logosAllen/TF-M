@@ -7,6 +7,7 @@
 
 set(TFM_PROFILE                         profile_small CACHE STRING  "Profile to use")
 set(TFM_ISOLATION_LEVEL                 1           CACHE STRING    "Isolation level")
+set(CONFIG_TFM_CONN_HANDLE_MAX_NUM      3           CACHE STRING    "The maximal number of secure services that are connected or requested at the same time")
 
 ########################## BL2 #################################################
 
