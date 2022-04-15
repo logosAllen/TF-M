@@ -93,6 +93,30 @@
       },
       "revId": "cfe30883df26962fb5fdaff06aa7ba035c119393",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619ce51d_d21fbfbf",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-15T09:26:52Z",
+      "side": 1,
+      "message": "These are two topics here:\n\n- Whether those mm-iovec APIs shall be enabled by default?\n  Imoo, if those APIs won\u0027t be called by default, they should be disabled by default.\n\n- Whether individual SP shall control mm-iovec alone?\n  I\u0027d simplify the configurations by controlling framework/SP mm-iovec together. Besides, if some SPs enable mm-iovec while others don\u0027t, the whole system trustworthy is decided by the modules with mm-iovec. The threat modeling will become more complex",
+      "parentUuid": "1bfdad31_2f89eec3",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "cfe30883df26962fb5fdaff06aa7ba035c119393",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
