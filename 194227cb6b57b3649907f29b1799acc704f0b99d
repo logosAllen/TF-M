@@ -46,6 +46,30 @@
       },
       "revId": "194227cb6b57b3649907f29b1799acc704f0b99d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60fc518d_37202292",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-15T07:05:57Z",
+      "side": 1,
+      "message": "I think it does not matter, but anyway I move the condition below.",
+      "parentUuid": "211d776a_45614314",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "194227cb6b57b3649907f29b1799acc704f0b99d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
