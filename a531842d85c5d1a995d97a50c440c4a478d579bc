@@ -16,6 +16,23 @@
       "message": "Thanks for spotting this. Indeed the ADAC module was directly accessing some private APIs that have changed during the recent development of the PSA based driver interface, while external code should be accessing the more stable public APIs defined in cc_rsa_schemes.h, such as CC_RsaPssVerify() as you\u0027re correctly using here as they wrap on the internal APIs. I am giving +1 here just to wait for Satish to have a look but +2 should be straightforward after that.",
       "revId": "a531842d85c5d1a995d97a50c440c4a478d579bc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788fc8e8_07d0fc42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-04-15T19:26:22Z",
+      "side": 1,
+      "message": "Incidentally, I think we should be adding a CI configuration to build ADAC enabled in the TF-M codebase just to check for such cases as well.",
+      "revId": "a531842d85c5d1a995d97a50c440c4a478d579bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
