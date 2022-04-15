@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225cec82_a608da0b",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-15T06:23:55Z",
+      "side": 1,
+      "message": "It only takes effect when SFN model is enabled.\nIt shall be moved below after checking SFN model flag.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "194227cb6b57b3649907f29b1799acc704f0b99d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
