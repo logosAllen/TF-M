@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa6eff0_4eec9ccc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-15T02:58:17Z",
+      "side": 1,
+      "message": "It could be confusing. I\u0027d suggest to just mention that \"It allows to set an out-of-tree NS application\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 66
+      },
+      "revId": "5f40736615a3602ee8a7da233a82335def8055bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417acafe_b202a54f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-15T02:58:17Z",
+      "side": 1,
+      "message": "May I know how it is guaranteed?",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "5f40736615a3602ee8a7da233a82335def8055bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afcb8aa4_6b600c52",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-15T02:58:17Z",
+      "side": 1,
+      "message": "Can I suggest to rephrase this description?\nImoo, it is unnecessary to mention tf-m-tests here as the two paths are irrelevant to each other.\nWhether regression test is enabled/included is independent to whether NS evaluation app is specified",
+      "range": {
+        "startLine": 176,
+        "startChar": 69,
+        "endLine": 176,
+        "endChar": 157
+      },
+      "revId": "5f40736615a3602ee8a7da233a82335def8055bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
