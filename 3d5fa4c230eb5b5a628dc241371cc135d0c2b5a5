@@ -33,6 +33,24 @@
       "message": "I\u0027d like to remain neutral in this discussion 😊\nPlease let me know when you reach a conclusion.",
       "revId": "3d5fa4c230eb5b5a628dc241371cc135d0c2b5a5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b53ef54_ad15c1b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-15T02:40:33Z",
+      "side": 1,
+      "message": "Ah, yes from the actual result, it is right. But from the code logic, I think it would be more reasonable adding reply_slots check.",
+      "parentUuid": "c91b8b75_0fc006ab",
+      "revId": "3d5fa4c230eb5b5a628dc241371cc135d0c2b5a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
