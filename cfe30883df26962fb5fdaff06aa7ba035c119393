@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df206d65_d3c47ab9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-15T08:42:45Z",
+      "side": 1,
+      "message": "A reminder here.\nBut I think we don\u0027t need to review it because the Library model also works with direct memory access.",
+      "parentUuid": "6067e6cb_80d755d6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "cfe30883df26962fb5fdaff06aa7ba035c119393",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16ccfe54_b8f50da9",
         "filename": "secure_fw/partitions/initial_attestation/tfm_initial_attestation.yaml",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-15T06:10:33Z",
       "side": 1,
       "message": "I\u0027d prefer to disable it by default",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "cfe30883df26962fb5fdaff06aa7ba035c119393",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfdad31_2f89eec3",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-15T08:42:45Z",
+      "side": 1,
+      "message": "This only tells the framework to enable the MM-IOVEC APIs for this service.\nBut the service might not use the APIs at all.\nBut if the service uses the APIs without enabling here, it is a programmer error.\n\nHowever there comes another question: should we add a configuration to enable MM-IOVEC usage for partitions?\nCurrently MM-IOVEC will be used as long as the PSA_FRAMEWORK_HAS_MM_IOVEC is enabled.\nIs it necessary to make it as:\n#if PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1 \u0026\u0026 ATTEST_ENABLE_MM_IOVEC \u003d\u003d 1?",
+      "parentUuid": "16ccfe54_b8f50da9",
       "range": {
         "startLine": 43,
         "startChar": 19,
