@@ -16,6 +16,23 @@
       "message": "Nightly CI passed: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/71/",
       "revId": "2a4ea1ddff2ee3bdcafed732976838014dc803d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46a4733_548a34ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-18T09:09:37Z",
+      "side": 1,
+      "message": "Blocked by https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/14632",
+      "revId": "2a4ea1ddff2ee3bdcafed732976838014dc803d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
