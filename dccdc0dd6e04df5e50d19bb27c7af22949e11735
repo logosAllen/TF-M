@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7437d7_827f828e",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-19T07:55:21Z",
+      "side": 1,
+      "message": "Any check against challenge_buff or token_buff length inside psa_map_xxx?",
+      "revId": "dccdc0dd6e04df5e50d19bb27c7af22949e11735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
