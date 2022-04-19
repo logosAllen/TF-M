@@ -88,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "417e42a5_5c072344",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-04-19T08:57:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b8538454_151baee6",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 80
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f46fd400_d5a47ed6",
@@ -111,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d2f453_c66a89ec",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-04-19T08:57:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f46fd400_d5a47ed6",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "795a9222_2fa0d129",
@@ -124,6 +172,30 @@
       "writtenOn": "2022-04-19T07:04:33Z",
       "side": 1,
       "message": "PSA Cryptographic spec replaces key handle with key identifier. It is complex to describe the variable with plain text.\nWhy not just putting the declarations of ``ps_key`` in the example code as well? It can explain itself.",
+      "range": {
+        "startLine": 86,
+        "startChar": 26,
+        "endLine": 86,
+        "endChar": 47
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffae92d9_15b78d63",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-04-19T08:57:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "795a9222_2fa0d129",
       "range": {
         "startLine": 86,
         "startChar": 26,
@@ -222,6 +294,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02c9f3f3_24532e40",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-04-19T08:57:49Z",
+      "side": 1,
+      "message": "I\u0027ll try to clarify it.",
+      "parentUuid": "41152753_c41b213b",
+      "range": {
+        "startLine": 88,
+        "startChar": 23,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8d9a15_8a0560cc",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-04-19T08:57:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cba27aaa_38255b57",
+      "range": {
+        "startLine": 88,
+        "startChar": 10,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38d31217_607ac21e",
         "filename": "docs/technical_references/design_docs/ps_key_management.rst",
         "patchSetId": 2
@@ -233,6 +353,30 @@
       "writtenOn": "2022-04-13T07:52:20Z",
       "side": 1,
       "message": "This paragraph can be removed. This feature has been implemented already.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 65
+      },
+      "revId": "4506f5d2b96ce78636824e35037150539edb689b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5417b225_0ada4d1a",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-04-19T08:57:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38d31217_607ac21e",
       "range": {
         "startLine": 158,
         "startChar": 0,
