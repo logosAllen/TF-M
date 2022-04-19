@@ -16,6 +16,24 @@
       "message": "I\u0027d suggest to add a conditional check for CONFIG_TFM_CONN_HANDLE_MAX_NUM, instead of setting it always.\nIt can be more clear when both Library model and SFN model are supported.",
       "revId": "66815a027030f4cff6d10d0bba1e0fa307572931",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7355f1_2687e810",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-19T02:59:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49eca826_3df1d251",
+      "revId": "66815a027030f4cff6d10d0bba1e0fa307572931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
