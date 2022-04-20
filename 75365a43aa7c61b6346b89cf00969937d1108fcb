@@ -93,6 +93,30 @@
       },
       "revId": "75365a43aa7c61b6346b89cf00969937d1108fcb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a7887a_134b7424",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-20T09:18:01Z",
+      "side": 1,
+      "message": "The comparison should be between 8 and 3 other than between 3 and library model, I think.",
+      "parentUuid": "78d3bea6_33c23bd8",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 61
+      },
+      "revId": "75365a43aa7c61b6346b89cf00969937d1108fcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
