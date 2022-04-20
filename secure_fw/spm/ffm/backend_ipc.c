@@ -21,6 +21,7 @@
 #include "load/service_defs.h"
 #include "load/spm_load_api.h"
 #include "psa/error.h"
+#include "aapcs_local.h"
 
 /* Declare the global component list */
 struct partition_head_t partition_listhead;
@@ -42,6 +43,13 @@ struct context_ctrl_t *p_spm_thread_context;
 #endif
 
 #endif
+
+#if defined(CONFIG_TFM_PARTITION_META)
+/* Indicator point to the partition meta */
+uintptr_t *partition_meta_indicator_pos;
+#endif
+
+extern uint32_t scheduler_lock;
 
 static void prv_process_metadata(struct partition_t *p_pt)
 {
@@ -246,3 +254,56 @@ const struct backend_ops_t backend_instance = {
     .wait                = ipc_wait,
     .wake_up             = ipc_wake_up,
 };
+
+uint64_t ipc_schedule(void)
+{
+    AAPCS_DUAL_U32_T ctx_ctrls;
+    struct partition_t *p_part_curr, *p_part_next;
+    struct context_ctrl_t *p_curr_ctx;
+    struct thread_t *pth_next = thrd_next();
+    struct critical_section_t cs = CRITICAL_SECTION_STATIC_INIT;
+
+    p_curr_ctx = (struct context_ctrl_t *)(CURRENT_THREAD->p_context_ctrl);
+
+    AAPCS_DUAL_U32_SET(ctx_ctrls, (uint32_t)p_curr_ctx, (uint32_t)p_curr_ctx);
+
+    p_part_curr = GET_CURRENT_COMPONENT();
+    p_part_next = GET_THRD_OWNER(pth_next);
+
+    if (scheduler_lock != SCHEDULER_LOCKED && pth_next != NULL &&
+        p_part_curr != p_part_next) {
+        /* Check if there is enough room on stack to save more context */
+        if ((p_curr_ctx->sp_limit +
+                sizeof(struct tfm_additional_context_t)) > __get_PSP()) {
+            tfm_core_panic();
+        }
+
+        CRITICAL_SECTION_ENTER(cs);
+        /*
+         * If required, let the platform update boundary based on its
+         * implementation. Change privilege, MPU or other configurations.
+         */
+        if (p_part_curr->p_boundaries != p_part_next->p_boundaries) {
+            if (tfm_hal_update_boundaries(p_part_next->p_ldinf,
+                                          p_part_next->p_boundaries)
+                                                        != TFM_HAL_SUCCESS) {
+                tfm_core_panic();
+            }
+        }
+        ARCH_FLUSH_FP_CONTEXT();
+
+        AAPCS_DUAL_U32_SET_A1(ctx_ctrls, (uint32_t)pth_next->p_context_ctrl);
+
+        CURRENT_THREAD = pth_next;
+        CRITICAL_SECTION_LEAVE(cs);
+    }
+
+#if defined(CONFIG_TFM_PARTITION_META)
+    /* Update meta indicator */
+    if (partition_meta_indicator_pos && (p_part_next->p_metadata)) {
+        *partition_meta_indicator_pos = (uintptr_t)(p_part_next->p_metadata);
+    }
+#endif
+
+    return AAPCS_DUAL_U32_AS_U64(ctx_ctrls);
+}

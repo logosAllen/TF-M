@@ -25,7 +25,7 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 /* IAR Specific */
 #if defined(__ICCARM__)
 
-#pragma required = do_schedule
+#pragma required = ipc_schedule
 #pragma required = scheduler_lock
 #pragma required = tfm_core_svc_handler
 
@@ -85,7 +85,7 @@ __attribute__((naked)) void PendSV_Handler(void)
         ".syntax unified                    \n"
 #endif
         "   push    {r0, lr}                \n"
-        "   bl      do_schedule             \n"
+        "   bl      ipc_schedule             \n"
         "   pop     {r2, r3}                \n"
         "   mov     lr, r3                  \n"
         "   cmp     r0, r1                  \n" /* ctx of curr and next thrd */
