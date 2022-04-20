@@ -19,6 +19,7 @@
 #include "psa/error.h"
 #include "psa/service.h"
 #include "spm_ipc.h"
+#include "tfm_core_utils.h"
 
 /* SFN Partition state */
 #define SFN_PARTITION_STATE_NOT_INITED        0
@@ -26,6 +27,9 @@
 
 /* Declare the global component list */
 struct partition_head_t partition_listhead;
+
+/* Current running partition. */
+struct partition_t *p_current_partition;
 
 /*
  * Send message and wake up the SP who is waiting on message queue, block the
@@ -114,16 +118,11 @@ static void spm_thread_fn(void)
 /* Parameters are treated as assuredly */
 void sfn_comp_init_assuredly(struct partition_t *p_pt, uint32_t service_set)
 {
+    uintptr_t sp;
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
 
     p_pt->p_handles = NULL;
     p_pt->state = SFN_PARTITION_STATE_NOT_INITED;
-
-    THRD_SYNC_INIT(&p_pt->waitobj);
-
-    ARCH_CTXCTRL_INIT(&p_pt->ctx_ctrl,
-                      LOAD_ALLOCED_STACK_ADDR(p_pldi),
-                      p_pldi->stack_size);
 
     watermark_stack(p_pt);
 
@@ -132,18 +131,34 @@ void sfn_comp_init_assuredly(struct partition_t *p_pt, uint32_t service_set)
      * IDLE partition, and NS Agent (TZ) needs to be specific cared here.
      */
     if (p_pldi->pid == TFM_SP_NON_SECURE_ID) {
-        THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
-                  TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_pldi->flags)));
+        sp = ((uint32_t)(LOAD_ALLOCED_STACK_ADDR(p_pldi)) +
+                            (uint32_t)p_pldi->stack_size) & ~0x7;
+        struct tfm_state_context_t *p_tctx =
+                (struct tfm_state_context_t *)arch_seal_thread_stack(sp);
+        p_tctx--;
+        spm_memset(p_tctx, 0, sizeof(*p_tctx));
 
-        thrd_start(&p_pt->thrd,
-                   POSITION_TO_ENTRY(spm_thread_fn, thrd_fn_t),
-                   POSITION_TO_ENTRY(p_pldi->entry, thrd_fn_t));
+        ARCH_CTXCTRL_EXCRET_PATTERN(p_tctx,
+                                NULL,
+                                POSITION_TO_ENTRY(spm_thread_fn, thrd_fn_t),
+                                POSITION_TO_ENTRY(p_pldi->entry, thrd_fn_t));
+        tfm_arch_set_psplim(((uint32_t)(LOAD_ALLOCED_STACK_ADDR(p_pldi)) + 7)
+                                    & ~0x7);
+        __set_PSP((uintptr_t)p_tctx);
     }
 }
 
 uint32_t sfn_system_run(void)
 {
-    return thrd_start_scheduler(&CURRENT_THREAD);
+    struct partition_t *p_part;
+    UNI_LIST_FOREACH(p_part, PARTITION_LIST_ADDR, next) {
+        if (p_part->p_ldinf->pid == TFM_SP_NON_SECURE_ID) {
+            SET_CURRENT_COMPONENT(p_part);
+            break;
+        }
+    }
+
+    return EXC_RETURN_THREAD_S_PSP;
 }
 
 static psa_signal_t sfn_wait(struct partition_t *p_pt, psa_signal_t signal_mask)

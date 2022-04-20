@@ -118,15 +118,20 @@ struct partition_t {
     void                               *p_boundaries;
     void                               *p_interrupts;
     void                               *p_metadata;
+#if CONFIG_TFM_SPM_BACKEND_SFN != 1
     struct context_ctrl_t              ctx_ctrl;
+#endif
     uint32_t                           signals_allowed;
     uint32_t                           signals_waiting;
     volatile uint32_t                  signals_asserted;
+#if CONFIG_TFM_SPM_BACKEND_SFN != 1
     struct sync_obj_t                  waitobj;
-    union {
-        struct thread_t                thrd;            /* IPC model */
-        uint32_t                       state;           /* SFN model */
-    };
+#endif
+#if CONFIG_TFM_SPM_BACKEND_SFN != 1
+    struct thread_t                thrd;            /* IPC model */
+#else
+    uint32_t                       state;           /* SFN model */
+#endif
     struct conn_handle_t               *p_handles;
     struct partition_t                 *next;
 };

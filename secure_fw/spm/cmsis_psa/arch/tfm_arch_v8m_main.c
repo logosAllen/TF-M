@@ -88,7 +88,7 @@ __naked void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
 }
 
 #endif /* CONFIG_TFM_PSA_API_CROSS_CALL == 1*/
-
+#if CONFIG_TFM_SPM_BACKEND_SFN != 1
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
@@ -117,7 +117,7 @@ __attribute__((naked)) void PendSV_Handler(void)
         "   bx      lr                                  \n"
     );
 }
-
+#endif
 #if defined(__ICCARM__)
 uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t exc_return,
                               uint32_t *psp);

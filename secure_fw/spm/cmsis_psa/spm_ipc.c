@@ -572,7 +572,7 @@ uint32_t tfm_spm_init(void)
 
     return backend_instance.system_run();
 }
-
+#if CONFIG_TFM_SPM_BACKEND_SFN != 1
 uint64_t do_schedule(void)
 {
     AAPCS_DUAL_U32_T ctx_ctrls;
@@ -625,7 +625,7 @@ uint64_t do_schedule(void)
 
     return AAPCS_DUAL_U32_AS_U64(ctx_ctrls);
 }
-
+#endif
 void update_caller_outvec_len(struct conn_handle_t *handle)
 {
     uint32_t i;
