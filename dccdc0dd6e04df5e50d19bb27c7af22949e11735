@@ -52,6 +52,24 @@
       "parentUuid": "2de1e031_925095de",
       "revId": "dccdc0dd6e04df5e50d19bb27c7af22949e11735",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c053dc_c187b000",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-20T09:25:20Z",
+      "side": 1,
+      "message": "Hmmm, I think either of us is not being clear. So:\nThe psa_map_xvec APIs, they (or SPM) don\u0027t know what is being mapped and the required length.\nThe only requirement is that the size of the in/out vector should not be zero.\n\nYou might be noted that the map APIs do not have any length param. - the second param is the vector index (0 - 3).\nThe length is in the message already: msg-\u003ein/out_size[0, 1, 3]",
+      "parentUuid": "005b62f3_fe288be2",
+      "revId": "dccdc0dd6e04df5e50d19bb27c7af22949e11735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
