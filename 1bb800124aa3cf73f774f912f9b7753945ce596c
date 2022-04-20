@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9360771e_98ae924c",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-20T09:28:21Z",
+      "side": 1,
+      "message": "This part might be improved by passing the ID to lower level APIs.",
+      "range": {
+        "startLine": 290,
+        "startChar": 13,
+        "endLine": 290,
+        "endChar": 37
+      },
+      "revId": "1bb800124aa3cf73f774f912f9b7753945ce596c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
