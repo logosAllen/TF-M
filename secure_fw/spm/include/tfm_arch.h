@@ -231,4 +231,15 @@ uint32_t tfm_arch_trigger_pendsv(void);
 void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
                            uint32_t stk_base, uint32_t stk_limit);
 
+/*
+ * Init the SP stack: stack seal, reserve init_alloc_size buffer in the
+ * stack, set PSPLIMIT.
+ */
+uint32_t tfm_arch_stack_initialize(uint32_t sp_base, size_t sp_size,
+                                   size_t init_alloc_size);
+
+/* Stack the standard stacking context. */
+void tfm_arch_stack_standard_context_to_stack(
+                                struct tfm_state_context_t *p_tctx,
+                                uintptr_t pfnra, void *param, uintptr_t pfnlr);
 #endif
