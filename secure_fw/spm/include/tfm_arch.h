@@ -230,5 +230,4 @@ uint32_t tfm_arch_trigger_pendsv(void);
  */
 void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
                            uint32_t stk_base, uint32_t stk_limit);
-
 #endif
