@@ -10,6 +10,7 @@
 #include "tfm_arch.h"
 #include "tfm_core_utils.h"
 #include "utilities.h"
+#include "config_impl.h"
 
 __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
                                            uint32_t exc_return)
@@ -27,7 +28,7 @@ __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
         "bx      r1                             \n"
     );
 }
-
+#if CONFIG_TFM_SPM_BACKEND_SFN != 1
 void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uint32_t ret_code)
 {
     struct context_ctrl_t *ctx_ctrl = (struct context_ctrl_t *)p_ctx_ctrl;
@@ -91,3 +92,30 @@ uint32_t tfm_arch_refresh_hardware_context(void *p_ctx_ctrl)
 
     return ctx_ctrl->exc_ret;
 }
+#else
+uint32_t tfm_arch_stack_initialize(uint32_t sp_base, size_t sp_size,
+                                   size_t init_alloc_size)
+{
+    uint32_t sp, sp_limit;
+
+    sp = (sp_base + (uint32_t)sp_size) & ~0x7;
+    sp = sp_base + sp_size;
+    sp = (uint32_t)arch_seal_thread_stack((uintptr_t)sp);
+    sp -= init_alloc_size;
+    spm_memset((void *)sp, 0, init_alloc_size);
+    sp_limit = (sp_base + 7) & ~0x7;
+    tfm_arch_set_psplim(sp_limit);
+    return sp;
+}
+
+void tfm_arch_stack_standard_context_to_stack(
+                                struct tfm_state_context_t *p_tctx,
+                                uintptr_t pfnra, void *param, uintptr_t pfnlr)
+{
+    p_tctx->r0 = (uint32_t)param;
+    p_tctx->ra = (uint32_t)pfnra;
+    p_tctx->lr = (uint32_t)pfnlr;
+    p_tctx->xpsr = XPSR_T32;
+    __set_PSP((uintptr_t)p_tctx);
+}
+#endif
