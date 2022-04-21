@@ -133,9 +133,15 @@ SECTIONS
     } > FLASH
 
     /**** Section for holding partition RO load data */
+    /*
+     * Sort the partition info by priority to guarantee the initing order.
+     */
     .TFM_SP_LOAD_LIST : ALIGN(4)
     {
-       KEEP(*(.part_load))
+       KEEP(*(.part_load_lowest))
+       KEEP(*(.part_load_low))
+       KEEP(*(.part_load_normal))
+       KEEP(*(.part_load_high))
     } > FLASH
     Image$$TFM_SP_LOAD_LIST$$RO$$Base = ADDR(.TFM_SP_LOAD_LIST);
     Image$$TFM_SP_LOAD_LIST$$RO$$Limit = ADDR(.TFM_SP_LOAD_LIST) + SIZEOF(.TFM_SP_LOAD_LIST);
@@ -518,12 +524,22 @@ SECTIONS
     .TFM_BSS : ALIGN(4)
     {
         __bss_start__ = .;
+
+        /* Sort the partition info by priority to guarantee the initing order */
         __partition_runtime_start__ = .;
-        KEEP(*(.bss.part_runtime))
+        KEEP(*(.bss.part_runtime_lowest))
+        KEEP(*(.bss.part_runtime_low))
+        KEEP(*(.bss.part_runtime_normal))
+        KEEP(*(.bss.part_runtime_high))
         __partition_runtime_end__ = .;
         . = ALIGN(4);
+
+        /* Sort the service info by priority to guarantee the initing order */
         __service_runtime_start__ = .;
-        KEEP(*(.bss.serv_runtime))
+        KEEP(*(.bss.serv_runtime_lowest))
+        KEEP(*(.bss.serv_runtime_low))
+        KEEP(*(.bss.serv_runtime_normal))
+        KEEP(*(.bss.serv_runtime_high))
         __service_runtime_end__ = .;
         *(.bss*)
         *(COMMON)
