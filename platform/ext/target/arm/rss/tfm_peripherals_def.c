@@ -15,6 +15,13 @@ struct platform_data_t tfm_peripheral_std_uart = {
         -1
 };
 
+struct platform_data_t tfm_peripheral_dma0_ch0 = {
+        DMA_350_BASE_S + 0x1000UL, /* The DMA0 CH0 starts at 0x1000 offset */
+        DMA_350_BASE_S + 0x1FFFUL, /* and its size is 0x1000.              */
+        PPC_SP_DO_NOT_CONFIGURE,
+        -1
+};
+
 struct platform_data_t tfm_peripheral_timer0 = {
         SYSTIMER0_ARMV8_M_BASE_S,
         SYSTIMER0_ARMV8_M_BASE_S + 0xFFF,

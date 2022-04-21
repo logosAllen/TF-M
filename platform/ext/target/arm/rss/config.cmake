@@ -20,6 +20,8 @@ set(TFM_BL1_SOFTWARE_CRYPTO             OFF        CACHE BOOL     "Whether BL1_1
 set(TFM_BL1_MEMORY_MAPPED_FLASH         ON         CACHE BOOL     "Whether BL1 can directly access flash content")
 set(TFM_BL1_PQ_CRYPTO                   ON         CACHE BOOL     "Enable LMS PQ crypto for BL2 verification. This is experimental and should not yet be used in production")
 
+set(PLATFORM_SVC_HANDLERS               ON         CACHE BOOL     "Platform supports custom SVC handlers")
+
 set(BL2                                 ON         CACHE BOOL     "Whether to build BL2")
 set(BL2_HEADER_SIZE                     0x1000     CACHE STRING   "BL2 Header size")
 set(BL2_TRAILER_SIZE                    0x800      CACHE STRING   "BL2 Trailer size")
