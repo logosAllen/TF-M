@@ -22,6 +22,8 @@
 #include "region_defs.h"
 #include "tfm_plat_defs.h"
 #include "region.h"
+#include "dma350_drv.h"
+#include "dma350_checker_layer.h"
 
 /* Throw out bus error when an access causes security violation */
 #define CMSDK_SECRESPCFG_BUS_ERR_MASK   (1UL)
@@ -50,6 +52,32 @@ const struct memory_region_limits memory_regions = {
     .veneer_limit = (uint32_t)&REGION_NAME(Image$$, VENEER_ALIGN, $$Limit),
 #endif
 };
+
+/* DMA350 checker layer has to know the TCM remaps */
+/* Subordinate TCM Interface provides system access only to TCM internal to each
+ * CPU. The memory map presented on the interface for TCM access are defined by
+ * TRM. Below address remaps by adding offset provides access to respective
+ * CPU instruction and data TCM.
+ */
+const struct dma350_remap_range_t dma350_address_remap_list[] = {
+    /* Non-secure CPU ITCM */
+    {.begin = 0x0A000000, .end = 0x0AFFFFFF, .offset = -0x0A000000},
+    /* Secure CPU ITCM */
+    {.begin = 0x1A000000, .end = 0x1AFFFFFF, .offset = -0x0A000000},
+    /* Non-secure CPU DTCM */
+    {.begin = 0x24000000, .end = 0x24FFFFFF, .offset = -0x04000000},
+    /* Secure CPU DTCM */
+    {.begin = 0x34000000, .end = 0x34FFFFFF, .offset = -0x04000000}
+};
+
+const struct dma350_remap_list_t dma350_address_remap = {
+    .size = sizeof(dma350_address_remap_list)/
+                                           sizeof(dma350_address_remap_list[0]),
+    .map = dma350_address_remap_list
+};
+
+extern struct dma350_dev_t DMA350_DMA0_DEV_S;
+extern struct dma350_ch_dev_t DMA350_DMA0_CH0_DEV_S;
 
 /* Configures the RAM region to NS callable in sacfg block's nsccfg register */
 #define RAMNSC  0x2
@@ -285,6 +313,10 @@ void sau_and_idau_cfg(void)
 
     /* Allows SAU to define the RAM region as a NSC */
     sacfg->nsccfg |= RAMNSC;
+
+    /* Configure MSC to enable secure accesses for the DMA */
+    sacfg->nsmscexp = 0x0;
+
 }
 
 /*------------------- Memory configuration functions -------------------------*/
@@ -444,4 +476,49 @@ void ppc_clear_irq(void)
     for (i = 0; i < PPC_BANK_COUNT; i++) {
         ppc_bank_drivers[i]->ClearInterrupt();
     }
+}
+
+/*------------------- DMA configuration functions -------------------------*/
+enum tfm_plat_err_t dma_init_cfg(void)
+{
+    enum dma350_error_t dma_err;
+    enum dma350_ch_error_t ch_err;
+
+    dma_err = dma350_init(&DMA350_DMA0_DEV_S);
+    if(dma_err != DMA350_ERR_NONE) {
+        ERROR_MSG("DMA350_DMA0_DEV_S init failed!");
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
+    ch_err = dma350_ch_init(&DMA350_DMA0_CH0_DEV_S);
+    if(ch_err != DMA350_CH_ERR_NONE) {
+        ERROR_MSG("DMA350_DMA0_CH0_DEV_S init failed!");
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
+    ch_err = dma350_set_ch_privileged(&DMA350_DMA0_DEV_S, 0);
+    if(ch_err != DMA350_CH_ERR_NONE)
+    {
+        ERROR_MSG("Failed to set DMA350_DMA0_DEV_S privileged!");
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
+    ch_err = dma350_set_ch_secure(&DMA350_DMA0_DEV_S, 0);
+    if(ch_err != DMA350_CH_ERR_NONE)
+    {
+        ERROR_MSG("Failed to set DMA350_DMA0_DEV_S secure!");
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
+    /* FIXME: Use combined secure interrupt because there are no channel IRQs */
+    DMA350_DMA0_DEV_S.cfg->dma_sec_ctrl->SEC_CTRL |= 0x1UL; /* INTREN_ANYCHINTR */
+    DMA350_DMA0_DEV_S.cfg->dma_nsec_ctrl->NSEC_CTRL |= 0x1UL; /* INTREN_ANYCHINTR */
+
+    /* FIXME: Check the des and src attributes in the dma350_lib and set these there */
+    dma350_ch_set_src_trans_unprivileged(&DMA350_DMA0_CH0_DEV_S);
+    dma350_ch_set_src_trans_secure(&DMA350_DMA0_CH0_DEV_S);
+    dma350_ch_set_des_trans_unprivileged(&DMA350_DMA0_CH0_DEV_S);
+    dma350_ch_set_des_trans_secure(&DMA350_DMA0_CH0_DEV_S);
+
+    return TFM_PLAT_ERR_SUCCESS;
 }
