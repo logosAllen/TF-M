@@ -42,11 +42,11 @@ struct partition_tfm_sp_ns_agent_tz_load_info_t {
 
 /* Partition load, deps, service load data. Put to a dedicated section. */
 #if defined(__ICCARM__)
-#pragma location = ".part_load"
+#pragma location = ".part_load_lowest"
 __root
 #endif
 const struct partition_tfm_sp_ns_agent_tz_load_info_t
-    tfm_sp_ns_agent_tz_load __attribute__((used, section(".part_load"))) = {
+    tfm_sp_ns_agent_tz_load __attribute__((used, section(".part_load_lowest"))) = {
     .load_info = {
         .psa_ff_ver                 = 0x0100 | PARTITION_INFO_MAGIC,
         .pid                        = TFM_SP_NON_SECURE_ID,

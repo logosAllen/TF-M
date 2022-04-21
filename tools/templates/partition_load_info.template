@@ -93,11 +93,11 @@ struct partition_{{manifest.name|lower}}_load_info_t {
 
 /* Partition load, deps, service load data. Put to a dedicated section. */
 #if defined(__ICCARM__)
-#pragma location = ".part_load"
+#pragma location = ".part_load_{{manifest.priority|lower}}"
 __root
 #endif /* __ICCARM__ */
 const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower}}_load
-    __attribute__((used, section(".part_load"))) = {
+    __attribute__((used, section(".part_load_{{manifest.priority|lower}}"))) = {
     .load_info = {
 {% if manifest.psa_framework_version == 1.0 %}
         .psa_ff_ver                 = 0x0100 | PARTITION_INFO_MAGIC,
