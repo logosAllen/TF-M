@@ -88,6 +88,24 @@
       "parentUuid": "98c053dc_c187b000",
       "revId": "dccdc0dd6e04df5e50d19bb27c7af22949e11735",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce5cdc7_d8819d2b",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-21T01:48:24Z",
+      "side": 1,
+      "message": "The map APIs only return the addresses of client buffers.\nSPM could not know the length of data read or written.\nIn isolation L1 that\u0027s not a problem because the SPs have privileged permission anyway. - I believe this is the same case in Library Model.\nFor higher isolation levels (not implemented yet), we would have the isolation boundaries setup to limit the access.",
+      "parentUuid": "be7adffb_9b714311",
+      "revId": "dccdc0dd6e04df5e50d19bb27c7af22949e11735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
