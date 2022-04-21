@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58c01ce_dca67d5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-04-21T09:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aa6eff0_4eec9ccc",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 66
+      },
+      "revId": "5f40736615a3602ee8a7da233a82335def8055bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "417acafe_b202a54f",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54aadf2_7cfb421e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-04-21T09:20:55Z",
+      "side": 1,
+      "message": "The TFM_TEST_REPO_PATH logic will take care of having a tf-m-tests repository path available. But this part might be confusing as well, so I will delete this sentence.",
+      "parentUuid": "417acafe_b202a54f",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "5f40736615a3602ee8a7da233a82335def8055bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afcb8aa4_6b600c52",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-15T02:58:17Z",
       "side": 1,
       "message": "Can I suggest to rephrase this description?\nImoo, it is unnecessary to mention tf-m-tests here as the two paths are irrelevant to each other.\nWhether regression test is enabled/included is independent to whether NS evaluation app is specified",
+      "range": {
+        "startLine": 176,
+        "startChar": 69,
+        "endLine": 176,
+        "endChar": 157
+      },
+      "revId": "5f40736615a3602ee8a7da233a82335def8055bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01d1076_15d1a195",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-04-21T09:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcb8aa4_6b600c52",
       "range": {
         "startLine": 176,
         "startChar": 69,
