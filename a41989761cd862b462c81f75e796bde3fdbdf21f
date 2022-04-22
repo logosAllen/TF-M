@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e82c08_d66f3c0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-04-22T16:58:42Z",
+      "side": 1,
+      "message": "Would be good to clean the whitespace but ok to merge.",
+      "revId": "a41989761cd862b462c81f75e796bde3fdbdf21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf3a2c0_bf803fcc",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-04-22T16:58:42Z",
+      "side": 1,
+      "message": "Could we avoid trailing whitespaces?",
+      "range": {
+        "startLine": 22,
+        "startChar": 128,
+        "endLine": 22,
+        "endChar": 142
+      },
+      "revId": "a41989761cd862b462c81f75e796bde3fdbdf21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
