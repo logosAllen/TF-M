@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579dd2f2_fcc14900",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-04-22T16:12:31Z",
+      "side": 1,
+      "message": "Typo.\nAlso, probably worth adding a comment that it needs to be ok to call this multiple times.",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
