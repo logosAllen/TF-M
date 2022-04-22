@@ -60,7 +60,18 @@ static bool is_range_valid(const struct flash_area *area,
 
     return true;
 }
+int flash_area_init(void)
+{
+    struct flash_area *area;
+    int i;
 
+    for (i = 0; i < flash_map_entry_num; i++)
+    {
+        area =(struct flash_area *) &flash_map[i];
+        DRV_FLASH_AREA(area)->Initialize((ARM_Flash_SignalEvent_t)0);
+    }
+    return 0;
+}
 /*
  * `open` a flash area.  The `area` in this case is not the individual
  * sectors, but describes the particular flash area in question.
