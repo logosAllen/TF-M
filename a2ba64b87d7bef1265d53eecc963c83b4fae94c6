@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f26da4b_62dadad5",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-22T09:40:50Z",
+      "side": 1,
+      "message": "PS is usually an APP RoT service. So in theory, it shall not be able to directly read HUK from PSA RoT domain.\nAs a result, the argument and the justifications here are bit confusing. I\u0027m not sure whether the description here actually describes the key point.   The justification below are more about using different keys.",
+      "revId": "a2ba64b87d7bef1265d53eecc963c83b4fae94c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170ef8ea_ea3f470a",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-22T09:40:50Z",
+      "side": 1,
+      "message": "Usually .. note:: and the note text can be put in different lines.\n\nhttps://sublime-and-sphinx-guide.readthedocs.io/en/latest/notes_warnings.html",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "a2ba64b87d7bef1265d53eecc963c83b4fae94c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ba652d_e7ee4f3d",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-22T09:40:50Z",
+      "side": 1,
+      "message": "From my point of view, unnecessary to describe it if the code tells.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "a2ba64b87d7bef1265d53eecc963c83b4fae94c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
