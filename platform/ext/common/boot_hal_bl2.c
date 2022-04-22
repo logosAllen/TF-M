@@ -16,19 +16,8 @@
 #include "bootutil/fault_injection_hardening.h"
 #endif /* CRYPTO_HW_ACCELERATOR */
 
-/* Flash device names must be specified by target */
-#ifdef FLASH_DEV_NAME
-extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
-#endif /* FLASH_DEV_NAME */
-#ifdef FLASH_DEV_NAME_2
-extern ARM_DRIVER_FLASH FLASH_DEV_NAME_2;
-#endif /* FLASH_DEV_NAME_2 */
-#ifdef FLASH_DEV_NAME_3
-extern ARM_DRIVER_FLASH FLASH_DEV_NAME_3;
-#endif /* FLASH_DEV_NAME_3 */
-#ifdef FLASH_DEV_NAME_SCRATCH
-extern ARM_DRIVER_FLASH FLASH_DEV_NAME_SCRATCH;
-#endif /* FLASH_DEV_NAME_SCRATCH */
+extern const const ARM_DRIVER_FLASH  *flash_driver[];
+extern const int flash_driver_entry_num;
 
 REGION_DECLARE(Image$$, ER_DATA, $$Base)[];
 REGION_DECLARE(Image$$, ARM_LIB_HEAP, $$ZI$$Limit)[];
@@ -102,6 +91,7 @@ __WEAK __attribute__((naked)) void boot_jump_to_next_image(uint32_t reset_handle
 __WEAK int32_t boot_platform_init(void)
 {
     int32_t result;
+    uint32_t i;
 
 #if defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8M_BASE__) \
  || defined(__ARM_ARCH_8_1M_MAIN__)
@@ -113,30 +103,11 @@ __WEAK int32_t boot_platform_init(void)
 #endif /* defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8M_BASE__) \
        || defined(__ARM_ARCH_8_1M_MAIN__) */
 
-#ifdef FLASH_DEV_NAME
-    result = FLASH_DEV_NAME.Initialize(NULL);
-    if (result != ARM_DRIVER_OK) {
-        return 1;
+    for (i = 0; i < flash_driver_entry_num; i++)
+    {
+        if (flash_driver[i]->Initialize(NULL) != ARM_DRIVER_OK)
+            return 1;
     }
-#endif /* FLASH_DEV_NAME */
-#ifdef FLASH_DEV_NAME_2
-    result = FLASH_DEV_NAME_2.Initialize(NULL);
-    if (result != ARM_DRIVER_OK) {
-        return 1;
-    }
-#endif /* FLASH_DEV_NAME_2 */
-#ifdef FLASH_DEV_NAME_3
-    result = FLASH_DEV_NAME_3.Initialize(NULL);
-    if (result != ARM_DRIVER_OK) {
-        return 1;
-    }
-#endif /* FLASH_DEV_NAME_3 */
-#ifdef FLASH_DEV_NAME_SCRATCH
-    result = FLASH_DEV_NAME_SCRATCH.Initialize(NULL);
-    if (result != ARM_DRIVER_OK) {
-        return 1;
-    }
-#endif /* FLASH_DEV_NAME_SCRATCH */
 
     return 0;
 }
@@ -166,6 +137,7 @@ __WEAK void boot_platform_quit(struct boot_arm_vector_table *vt)
      */
     static struct boot_arm_vector_table *vt_cpy;
     int32_t result;
+    uint32_t i;
 
 #ifdef CRYPTO_HW_ACCELERATOR
     result = crypto_hw_accelerator_finish();
@@ -174,30 +146,11 @@ __WEAK void boot_platform_quit(struct boot_arm_vector_table *vt)
     }
 #endif /* CRYPTO_HW_ACCELERATOR */
 
-#ifdef FLASH_DEV_NAME
-    result = FLASH_DEV_NAME.Uninitialize();
-    if (result != ARM_DRIVER_OK) {
-        while(1) {}
+    for (i = 0; i < flash_driver_entry_num; i++)
+    {
+        if (flash_driver[i]->Initialize(NULL) != ARM_DRIVER_OK)
+            while(1) {}
     }
-#endif /* FLASH_DEV_NAME */
-#ifdef FLASH_DEV_NAME_2
-    result = FLASH_DEV_NAME_2.Uninitialize();
-    if (result != ARM_DRIVER_OK) {
-        while(1) {}
-    }
-#endif /* FLASH_DEV_NAME_2 */
-#ifdef FLASH_DEV_NAME_3
-    result = FLASH_DEV_NAME_3.Uninitialize();
-    if (result != ARM_DRIVER_OK) {
-        while(1) {}
-    }
-#endif /* FLASH_DEV_NAME_3 */
-#ifdef FLASH_DEV_NAME_SCRATCH
-    result = FLASH_DEV_NAME_SCRATCH.Uninitialize();
-    if (result != ARM_DRIVER_OK) {
-        while(1) {}
-    }
-#endif /* FLASH_DEV_NAME_SCRATCH */
 
     vt_cpy = vt;
 #if defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8M_BASE__) \

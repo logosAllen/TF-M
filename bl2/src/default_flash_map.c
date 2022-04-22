@@ -10,6 +10,7 @@
 #include "target.h"
 #include "Driver_Flash.h"
 
+
 /* When undefined FLASH_DEV_NAME_0 or FLASH_DEVICE_ID_0 , default */
 #if !defined(FLASH_DEV_NAME_0) || !defined(FLASH_DEVICE_ID_0)
 #define FLASH_DEV_NAME_0  FLASH_DEV_NAME
@@ -50,6 +51,31 @@ extern ARM_DRIVER_FLASH FLASH_DEV_NAME_1;
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME_2;
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME_3;
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME_SCRATCH;
+#ifndef FLASH_DRIVER_LIST
+/* Default Drivers list */
+const ARM_DRIVER_FLASH *flash_driver[] = {
+&FLASH_DEV_NAME,
+#if  FLASH_DEV_NAME_0 != FLASH_DEV_NAME
+&FLASH_DEV_NAME_0,
+#endif
+#if  FLASH_DEV_NAME_1 != FLASH_DEV_NAME
+&FLASH_DEV_NAME_1,
+#endif
+#if  FLASH_DEV_NAME_2 != FLASH_DEV_NAME
+&FLASH_DEV_NAME_2,
+#endif
+#if  FLASH_DEV_NAME_3 != FLASH_DEV_NAME
+&FLASH_DEV_NAME_3,
+#endif 
+#if !defined(FLASH_DEV_NAME_SCRATCH) && FLASH_DEV_NAME_SCRATCH != FLASH_DEV_NAME
+&FLASH_DEV_NAME_SCRATCH
+#endif
+};
+#else
+/* Platform driver list */
+const ARM_DRIVER_FLASH *flash_driver[] = FLASH_DRIVER_LIST;
+#endif
+const int flash_driver_entry_num = ARRAY_SIZE(flash_driver);
 
 const struct flash_area flash_map[] = {
     {
