@@ -16,6 +16,24 @@
       "message": "CONFIG_TFM_SPM_BACKEND can be IPC or SFN.\nIt shall be selected when SFN backend only.",
       "revId": "d65d68ba44ec441b0e8b34f3d3452f093bfecde6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522428ef_275183f2",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-24T10:31:13Z",
+      "side": 1,
+      "message": "Yes, you are right, it only be selected in SFN backend.\nIn check_config.cmake, we already do the check: \ntfm_invalid_config(TFM_PROFILE STREQUAL \"profile_small\" AND CONFIG_TFM_SPM_BACKEND_IPC)\nso it won\u0027t happen in IPC backend. Also the comment also says: \n# If it is specified to select SFN model in build command, enable SFN model in Profile Small.\n# Otherwise, enable Library model in Profile Small by default.\n\nSo I think we can implement like this, what\u0027s your idea?",
+      "parentUuid": "5f3687e0_2cee4cfd",
+      "revId": "d65d68ba44ec441b0e8b34f3d3452f093bfecde6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
