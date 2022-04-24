@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfbcd144_8eb526b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-24T04:29:40Z",
+      "side": 1,
+      "message": "I\u0027d suggest to extend the descriptions both in commit message here and comment.\n\nPlease correct me if I misunderstand your purpose. Imoo, the initialization  function is called several times only when the flash area consists of both the image slots and other SP\u0027s flash regions. So the flash driver can be initialized already during other SP init. Perhaps it shall be described in more details.",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "579dd2f2_fcc14900",
         "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
         "patchSetId": 1
@@ -19,6 +42,69 @@
         "startChar": 3,
         "endLine": 136,
         "endChar": 14
+      },
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d22929a_02c962c3",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-24T04:29:40Z",
+      "side": 1,
+      "message": "The function naming might be a bit confusing, to me.\n\nThe commit message and the implementation both suggest that it is Flash \"driver\" init, without touching the content in Flash area.\n\nHowever, flash_area_init() implies that the Flash area will be initialized as well.\n\nSo probably flash_area_driver_init() can be more accurate?",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 19
+      },
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e9cf98_b42f10d6",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-24T04:29:40Z",
+      "side": 1,
+      "message": "Please check the initialization result.",
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab33b42_8b17189f",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-24T04:29:40Z",
+      "side": 1,
+      "message": "Please check the init result.",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 19
       },
       "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
