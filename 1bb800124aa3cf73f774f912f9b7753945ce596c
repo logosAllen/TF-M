@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d35298_790da468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-24T02:01:13Z",
+      "side": 1,
+      "message": "It is a new feature introduced in FF-M v1.1 extensions:\nhttps://documentation-service.arm.com/static/600067c09b9c2d1bb22cd1c5?token\u003d\nBasically, it\u0027s a feature to allow Secure Partitions to access the client buffer directly.\nThis is the buffer access model of the Library Model.\nWith this feature, Secure Partitions do not need transient buffers to store client buffers so that can save RAM size.\nAnd there is also no memory copy so the performance should be better as well.",
+      "parentUuid": "56cd2ef5_c3bf527b",
+      "revId": "1bb800124aa3cf73f774f912f9b7753945ce596c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0273c7ae_03e58189",
