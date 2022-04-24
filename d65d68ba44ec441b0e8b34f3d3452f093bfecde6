@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3687e0_2cee4cfd",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-24T07:45:49Z",
+      "side": 1,
+      "message": "CONFIG_TFM_SPM_BACKEND can be IPC or SFN.\nIt shall be selected when SFN backend only.",
+      "revId": "d65d68ba44ec441b0e8b34f3d3452f093bfecde6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
