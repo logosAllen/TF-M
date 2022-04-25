@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3daf8d6_39f1038a",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-04-25T02:10:45Z",
+      "side": 1,
+      "message": "In static load function, the partitions are inserted after the head of list, then in SFN thread, it will start each partition by traversing the list, so the first loaded partition will be initialized at last.",
+      "parentUuid": "8b81aa10_d089da57",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "a426c1d7d24fa61d36e9280a4448079668c95276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83f234eb_6ec7bef7",
         "filename": "secure_fw/partitions/ns_agent_tz/load_info_ns_agent_tz.c",
         "patchSetId": 1
