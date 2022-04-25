@@ -24,6 +24,12 @@ Environment (NSPE).
 Please refer to Arm musca S1 [7]_ platform as a reference implementation when
 you enable FP support on your platforms.
 
+.. Note::
+    Alternatively, if you intend to use FP in your own NSPE application but the
+    TF-M SPE services that you enable do not require FP, you can set the CMake
+    configuration ``CONFIG_TFM_ENABLE_FPU`` to ``ON`` and ignore any other
+    configurations described below.
+
 ============================
 FP ABI type for SPE and NSPE
 ============================
