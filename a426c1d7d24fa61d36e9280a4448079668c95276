@@ -74,6 +74,30 @@
       },
       "revId": "a426c1d7d24fa61d36e9280a4448079668c95276",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f311c20c_4dd0d221",
+        "filename": "secure_fw/partitions/ns_agent_tz/load_info_ns_agent_tz.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-25T01:56:50Z",
+      "side": 1,
+      "message": "This is just a placeholder, the order does not matter.\nSPM will fill in this section at runtime.",
+      "parentUuid": "83f234eb_6ec7bef7",
+      "range": {
+        "startLine": 85,
+        "startChar": 34,
+        "endLine": 85,
+        "endChar": 51
+      },
+      "revId": "a426c1d7d24fa61d36e9280a4448079668c95276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
