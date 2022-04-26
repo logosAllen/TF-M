@@ -16,6 +16,52 @@
       "message": "Nightly CI passed: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/79/",
       "revId": "81ffaeede5d471d33a87d19f523274cc0db486c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0908ff_7438cc4f",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-26T09:09:04Z",
+      "side": 1,
+      "message": "Please specify what\u0027s \"the runtime order\" that are guarenteed.\nAnd please also add explanation that because the runtime info is chained in reverse order after load, the runtime oder is high -\u003e low.",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 79
+      },
+      "revId": "81ffaeede5d471d33a87d19f523274cc0db486c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7597a1_952e86d8",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-26T09:09:04Z",
+      "side": 1,
+      "message": "I\u0027d suggest being cleared that it is \"priority\" low, high, etc...",
+      "range": {
+        "startLine": 224,
+        "startChar": 15,
+        "endLine": 224,
+        "endChar": 32
+      },
+      "revId": "81ffaeede5d471d33a87d19f523274cc0db486c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
