@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90c0d032_6ab364ea",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-04-26T09:31:39Z",
+      "side": 1,
+      "message": "You mean maybe here should be high-\u003elow? I\u0027ll check the runtime list order to guarantee the link is correct.",
+      "parentUuid": "af0908ff_7438cc4f",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 79
+      },
+      "revId": "81ffaeede5d471d33a87d19f523274cc0db486c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a7597a1_952e86d8",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-26T09:09:04Z",
       "side": 1,
       "message": "I\u0027d suggest being cleared that it is \"priority\" low, high, etc...",
+      "range": {
+        "startLine": 224,
+        "startChar": 15,
+        "endLine": 224,
+        "endChar": 32
+      },
+      "revId": "81ffaeede5d471d33a87d19f523274cc0db486c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556523c1_5b603505",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-04-26T09:31:39Z",
+      "side": 1,
+      "message": "part_runtime_priority_high?",
+      "parentUuid": "8a7597a1_952e86d8",
       "range": {
         "startLine": 224,
         "startChar": 15,
