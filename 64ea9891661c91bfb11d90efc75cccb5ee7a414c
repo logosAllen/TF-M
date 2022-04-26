@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b69186b_6145f824",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-26T12:19:53Z",
+      "side": 1,
+      "message": "yes, the call is done several time, as in flash area the same driver is present for different area. I shall rework the patch and propose a list of driver to initialise , the list can be platform specific. With this list , the driver is initialized once in FWU.",
+      "parentUuid": "dfbcd144_8eb526b2",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "64c845e7_d840a3b3",
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8b7fa0_9a2dd1f6",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-26T12:19:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "579dd2f2_fcc14900",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d22929a_02c962c3",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-04-24T04:29:40Z",
       "side": 1,
       "message": "The function naming might be a bit confusing, to me.\n\nThe commit message and the implementation both suggest that it is Flash \"driver\" init, without touching the content in Flash area.\n\nHowever, flash_area_init() implies that the Flash area will be initialized as well.\n\nSo probably flash_area_driver_init() can be more accurate?",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 19
+      },
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e125dc_63830dff",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-26T12:19:53Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "5d22929a_02c962c3",
       "range": {
         "startLine": 137,
         "startChar": 4,
@@ -104,6 +176,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b21f8e_32d19e79",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-26T12:19:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b8e9cf98_b42f10d6",
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dab33b42_8b17189f",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-04-24T04:29:40Z",
       "side": 1,
       "message": "Please check the init result.",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 19
+      },
+      "revId": "64ea9891661c91bfb11d90efc75cccb5ee7a414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7d9d48_c9381642",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-26T12:19:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dab33b42_8b17189f",
       "range": {
         "startLine": 183,
         "startChar": 4,
