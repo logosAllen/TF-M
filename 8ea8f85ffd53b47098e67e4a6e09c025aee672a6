@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dac7faf1_69ea44b6",
+        "filename": "docs/technical_references/design_docs/ps_key_management.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-27T06:28:26Z",
+      "side": 1,
+      "message": "Whet a SP is PSA RoT or App RoT is implementation defined.\nIn TF-M default implementation, PS is implemented as a App RoT. However, it may be configured as PSA RoT on specific platforms, such as Musca-B1 SE.\n\nTherefore, it is more accurate to consider PS as a App RoT by default.",
+      "parentUuid": "963a88cc_36d4be00",
+      "revId": "8ea8f85ffd53b47098e67e4a6e09c025aee672a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95321e7f_3f2b8d73",
         "filename": "docs/technical_references/design_docs/ps_key_management.rst",
         "patchSetId": 5
