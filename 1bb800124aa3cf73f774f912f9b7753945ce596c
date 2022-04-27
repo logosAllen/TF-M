@@ -74,6 +74,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbec6f07_a2586412",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-27T10:04:06Z",
+      "side": 1,
+      "message": "Not sure if it makes sense but I\u0027m wondering if the change can re-org a bit those MMIOVEC enabled and disabled blocks.\n\nI went through those share functions and it looks like there are a lot of difference between MMIOVEC ON and MMIOVEC OFF branches.\nSo does it make sense to use #if PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1 to wrap two groups of common functions, instead of using the preprocessor inside each function.\n\n  #if PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1\n      static int32_t g_client_id;\n\n      func_a()\n      {\n          //mmiovec enabled implementation\n      }\n   #else /* PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1 */\n      ...\n\n      func_a()\n      {\n          //mmiovec disabled implementation\n      }\n   #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1 */",
+      "revId": "1bb800124aa3cf73f774f912f9b7753945ce596c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0273c7ae_03e58189",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 2
