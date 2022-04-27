@@ -50,6 +50,29 @@
       "message": "Hi Georgios, this patch is missing the required changes in struct cc3xx_aead_operation_s as well. Could you please update it so that I can test locally? Thanks",
       "revId": "bb8de869337bfcd5ee878cc480ae59551fe99c03",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8624f46d_238e31f8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-04-27T16:03:49Z",
+      "side": 1,
+      "message": "I think we are missing to check in the finish function if we have some unprocessed data that needs to be flushed out from the cache? I see this call only to cached_crypt_gcm_update()",
+      "range": {
+        "startLine": 729,
+        "startChar": 12,
+        "endLine": 734,
+        "endChar": 58
+      },
+      "revId": "bb8de869337bfcd5ee878cc480ae59551fe99c03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
