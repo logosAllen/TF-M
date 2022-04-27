@@ -33,6 +33,23 @@
       "message": "Missing headers probably?\n\nIn file included from ../lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/common/cc_cached_crypt_state.c:1:0:\n21:50:02  ../lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/common/cc_cached_crypt_state.h:19:3: error: unknown type name \u0027bool\u0027\n21:50:02     bool always_cache_last_block;\n21:50:02     ^~~~\n21:50:02  ../lib/ext/cryptocell-312-runtime/codesafe/src/crypto_api/common/cc_cached_crypt_state.h:27:38: error: unknown type name \u0027bool\u0027; did you mean \u0027_Bool\u0027?\n21:50:02                                        bool always_cache_last_block);",
       "revId": "bb8de869337bfcd5ee878cc480ae59551fe99c03",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b58807_649be833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-04-27T15:31:22Z",
+      "side": 1,
+      "message": "Hi Georgios, this patch is missing the required changes in struct cc3xx_aead_operation_s as well. Could you please update it so that I can test locally? Thanks",
+      "revId": "bb8de869337bfcd5ee878cc480ae59551fe99c03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
