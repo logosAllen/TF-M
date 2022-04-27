@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3215a3dd_2bfaac4f",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-27T23:07:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0941f1d1_f63b8fac",
+      "range": {
+        "startLine": 207,
+        "startChar": 8,
+        "endLine": 207,
+        "endChar": 50
+      },
+      "revId": "b330c8d377bfaf7e172c2ae00049b18bfa2f187e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b077b34_1f8679bf",
@@ -71,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf2f12b_65ee33a6",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-27T23:07:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48c4267a_c483335e",
+      "range": {
+        "startLine": 211,
+        "startChar": 18,
+        "endLine": 211,
+        "endChar": 32
+      },
+      "revId": "b330c8d377bfaf7e172c2ae00049b18bfa2f187e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fde2c93c_5101a894",
@@ -88,6 +136,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1281a8f1_5528c57c",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-27T23:07:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fde2c93c_5101a894",
+      "revId": "b330c8d377bfaf7e172c2ae00049b18bfa2f187e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3be7cbf3_299be22a",
@@ -101,6 +167,30 @@
       "writtenOn": "2022-03-29T13:20:00Z",
       "side": 1,
       "message": "fih_int_encode is unnecessary.\nFIH_FAILURE is a fih_int already.",
+      "range": {
+        "startLine": 213,
+        "startChar": 15,
+        "endLine": 213,
+        "endChar": 29
+      },
+      "revId": "b330c8d377bfaf7e172c2ae00049b18bfa2f187e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a7dd82_2302d9ff",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-27T23:07:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3be7cbf3_299be22a",
       "range": {
         "startLine": 213,
         "startChar": 15,
