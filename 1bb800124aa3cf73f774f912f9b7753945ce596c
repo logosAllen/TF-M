@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52d370c_84da504f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-04-27T01:14:40Z",
+      "side": 1,
+      "message": "Yep, this change would save ~120 bytes flash size and ~5000 bytes (5KB) RAM size respectively due to the removal of the scratch area and codes. And an increment of ~580 bytes of flash due to the addition of the MM-IOVEC APIs.\nVery promising. 😉",
+      "parentUuid": "1cf8a4d0_273a3329",
+      "revId": "1bb800124aa3cf73f774f912f9b7753945ce596c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0273c7ae_03e58189",
