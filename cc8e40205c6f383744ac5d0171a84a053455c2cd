@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3257161_bc60eed4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-28T16:30:12Z",
+      "side": 1,
+      "message": "the init performs in boot_platform_init is not done in FWU partition. that\u0027s why there is a need to initialize the flash driver that are used exclusively by FWU.",
+      "parentUuid": "9eba883c_37ec6bf9",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fb7269c8_e78d7375",
@@ -94,6 +118,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2349f030_b0816a57",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-28T16:30:12Z",
+      "side": 1,
+      "message": "flash_map describes the flash area, in each element of flash_map there is a driver. It can be the same  driver several time.the purpose of flash_driver is to contain only the list of the driver so that driver initialisation can be called once. Also with FLASH_DRIVER_LIST defined  by platform, it is possible for platform to fix the list.",
+      "parentUuid": "8aa21180_bcf10f1e",
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8799e034_42a3354e",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 3
@@ -105,6 +147,30 @@
       "writtenOn": "2022-04-28T09:27:29Z",
       "side": 1,
       "message": "If my memory is correct, the previous implementation just (re-)initialize the driver specified by \"flash_area\". It looks very reasonable to me.\nMay I know why the latest implementation (re-)initialize all the drivers?",
+      "range": {
+        "startLine": 70,
+        "startChar": 20,
+        "endLine": 70,
+        "endChar": 42
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d562779_7d1953b5",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-28T16:30:12Z",
+      "side": 1,
+      "message": "same as above comment, what bother me is to re-initialize several time the same driver present in flash_map, that why I prefer a seprate list.",
+      "parentUuid": "8799e034_42a3354e",
       "range": {
         "startLine": 70,
         "startChar": 20,
@@ -138,6 +204,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db00851_46ee131b",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-28T16:30:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46c0bd0a_985d4e48",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c1028e0_a09917d1",
@@ -151,6 +241,24 @@
       "writtenOn": "2022-04-28T09:27:29Z",
       "side": 1,
       "message": "Better to check the return code.\n\n    if (flash_area_driver_init()) {\n        return PSA_ERROR_XXX;\n    }",
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc817b2_abde5e06",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-28T16:30:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c1028e0_a09917d1",
       "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
