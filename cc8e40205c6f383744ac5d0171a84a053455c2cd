@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eba883c_37ec6bf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-28T11:32:13Z",
+      "side": 1,
+      "message": "Just wondering does st platform uses MCUboot as the bootloader? In that case, the flash driver init should have been done in MCUboot. In MCUboot, it needs the read/write the flash of the secondary slot, so the initialization of the secondary slot\u0027s driver is necessary even when there is no image in the secondary slot when booting up. \nSee https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/bl2/ext/mcuboot/bl2_main.c#n105 .",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fb7269c8_e78d7375",
