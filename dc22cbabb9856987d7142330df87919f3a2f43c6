@@ -22,6 +22,30 @@
       },
       "revId": "dc22cbabb9856987d7142330df87919f3a2f43c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36833c8d_3e729bb8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-04-28T09:14:51Z",
+      "side": 1,
+      "message": "yes, you\u0027re right. Will change to just use the hardcoded define.",
+      "parentUuid": "8cb42b6c_0dffcaaa",
+      "range": {
+        "startLine": 289,
+        "startChar": 11,
+        "endLine": 289,
+        "endChar": 32
+      },
+      "revId": "dc22cbabb9856987d7142330df87919f3a2f43c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
