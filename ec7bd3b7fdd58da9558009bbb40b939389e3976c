@@ -1,0 +1,694 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f8f70a_2f526013",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 220,
+        "startChar": 61,
+        "endLine": 220,
+        "endChar": 69
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c27afd_1b180155",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 220,
+        "startChar": 32,
+        "endLine": 220,
+        "endChar": 38
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1baf49d_07354859",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 228,
+        "startChar": 59,
+        "endLine": 228,
+        "endChar": 67
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0431bb_413a5f34",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 228,
+        "startChar": 30,
+        "endLine": 228,
+        "endChar": 36
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf3d511_974dd877",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 154,
+        "startChar": 32,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0106a65_e71a6183",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 154,
+        "startChar": 61,
+        "endLine": 154,
+        "endChar": 69
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eac976d_78a6621a",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 162,
+        "startChar": 59,
+        "endLine": 162,
+        "endChar": 67
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8980387f_ae74cffd",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 162,
+        "startChar": 30,
+        "endLine": 162,
+        "endChar": 36
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ca8004_e261f1c7",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 529,
+        "startChar": 62,
+        "endLine": 529,
+        "endChar": 70
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b6400e_4df90a61",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 529,
+        "startChar": 33,
+        "endLine": 529,
+        "endChar": 39
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1affe5a_7a43865c",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 538,
+        "startChar": 31,
+        "endLine": 538,
+        "endChar": 37
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e722a90_d19ea865",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 538,
+        "startChar": 60,
+        "endLine": 538,
+        "endChar": 68
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7245ec8b_7009d938",
+        "filename": "platform/ext/common/gcc/tfm_isolation_l3.ld.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 482,
+        "startChar": 62,
+        "endLine": 482,
+        "endChar": 70
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10dd732f_8e714f08",
+        "filename": "platform/ext/common/gcc/tfm_isolation_l3.ld.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 482,
+        "startChar": 33,
+        "endLine": 482,
+        "endChar": 39
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc280b62_105afdaf",
+        "filename": "platform/ext/common/gcc/tfm_isolation_l3.ld.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 491,
+        "startChar": 60,
+        "endLine": 491,
+        "endChar": 68
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c080001e_7672eeb1",
+        "filename": "platform/ext/common/gcc/tfm_isolation_l3.ld.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 491,
+        "startChar": 31,
+        "endLine": 491,
+        "endChar": 37
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a180c789_e28f96ca",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 185,
+        "startChar": 25,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1e22ba_58a9ae49",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 185,
+        "startChar": 54,
+        "endLine": 185,
+        "endChar": 62
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96d1485_cdebec08",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "should be part_runtime_priority_xxx\nPlease double check it.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 47
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61100a2e_2c76e427",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 193,
+        "startChar": 23,
+        "endLine": 193,
+        "endChar": 29
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026794f0_f7151834",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 193,
+        "startChar": 52,
+        "endLine": 193,
+        "endChar": 60
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e91c12a_df08c6e1",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "should be serv_runtime_priority_xxx",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 47
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c05d4a_fa91a10a",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 128,
+        "startChar": 25,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226749fb_91560198",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 128,
+        "startChar": 54,
+        "endLine": 128,
+        "endChar": 62
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb2bf6e_59e11cf7",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "should be part_runtime_priority_xxx",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 47
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6baf089_e575f75f",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "placed",
+      "range": {
+        "startLine": 136,
+        "startChar": 23,
+        "endLine": 136,
+        "endChar": 29
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2320f112_d9eef06c",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 136,
+        "startChar": 52,
+        "endLine": 136,
+        "endChar": 60
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e058dd_7cf69f90",
+        "filename": "platform/ext/common/iar/tfm_isolation_l3.icf.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "should be serv_runtime_priority_xxx",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 47
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcac091_9b76f4f0",
+        "filename": "secure_fw/partitions/idle_partition/load_info_idle_sp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "2021-2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f2318c_0c82698e",
+        "filename": "secure_fw/partitions/ns_agent_tz/load_info_ns_agent_tz.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-04-29T03:47:08Z",
+      "side": 1,
+      "message": "2021-2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "ec7bd3b7fdd58da9558009bbb40b939389e3976c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
