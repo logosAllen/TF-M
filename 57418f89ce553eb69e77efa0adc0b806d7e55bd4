@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d7def1_cd09d73b",
+        "filename": "platform/ext/target/arm/corstone1000/bl2_flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-29T10:01:55Z",
+      "side": 1,
+      "message": "TEST_S is ON to enable all the secure regression tests.\nSo if a single secure test suite or extra test suite is enable, TEST_S is not selected. The structure may not be built as expected.\n\nI\u0027d suggest to use TFM_S_REG_TEST or the specific test suite flag to control this block.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "57418f89ce553eb69e77efa0adc0b806d7e55bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8cbbd63_76c9cb74",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-29T10:01:55Z",
+      "side": 1,
+      "message": "I guess TEST_S alone acts as the same.\n\nSee if(\u003cvariable\u003e) in https://cmake.org/cmake/help/latest/command/if.html#basic-expressions",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "57418f89ce553eb69e77efa0adc0b806d7e55bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857acf53_3bd9eaa2",
+        "filename": "platform/ext/target/arm/corstone1000/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-04-29T10:01:55Z",
+      "side": 1,
+      "message": "Can you please try whether TEST_S\u003dON can be removed?\nAccording to our design, EXTRA_S_TEST_SUITES_PATHS alone can enable test framework.\n\nPlease let us know if it doesn\u0027t work. We will fix it.",
+      "range": {
+        "startLine": 73,
+        "startChar": 186,
+        "endLine": 73,
+        "endChar": 197
+      },
+      "revId": "57418f89ce553eb69e77efa0adc0b806d7e55bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
