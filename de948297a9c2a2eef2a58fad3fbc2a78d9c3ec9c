@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd6b6f7_36a5ea02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-29T08:09:01Z",
+      "side": 1,
+      "message": "Thanks for your review.",
+      "parentUuid": "192a87e8_384b4fec",
+      "revId": "de948297a9c2a2eef2a58fad3fbc2a78d9c3ec9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebf00053_12a09f97",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-28T10:35:23Z",
       "side": 1,
       "message": "nit for the coding style.\nCan you please align the definitions?\nFor example: \n\n    #define BusFault_IRQnLVL       0\n    #define SecureFault_IRQnLVL    0\n    #define SVCall_IRQnLVL         0",
+      "revId": "de948297a9c2a2eef2a58fad3fbc2a78d9c3ec9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5665519_25b4456a",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-29T08:09:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ebf00053_12a09f97",
       "revId": "de948297a9c2a2eef2a58fad3fbc2a78d9c3ec9c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -58,6 +94,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "560151ad_b71279af",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-29T08:09:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc97208b_75c4ed97",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 7
+      },
+      "revId": "de948297a9c2a2eef2a58fad3fbc2a78d9c3ec9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a020fa41_d3f456fe",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-04-28T10:35:23Z",
       "side": 1,
       "message": "4-space indentation pls",
+      "range": {
+        "startLine": 257,
+        "startChar": 5,
+        "endLine": 257,
+        "endChar": 7
+      },
+      "revId": "de948297a9c2a2eef2a58fad3fbc2a78d9c3ec9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e15c85_37990fa5",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-29T08:09:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a020fa41_d3f456fe",
       "range": {
         "startLine": 257,
         "startChar": 5,
@@ -106,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9febd152_470d4501",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-29T08:09:01Z",
+      "side": 1,
+      "message": "Ok so I am thinking of an additional macro in fih , something like that \n#define FIH_DOUBLE_CHECK(A,B) do { \\\n    if (A) { \\\n        B; \\\n    } \\\n    fih_delay(); \\\n    if (A) { \\\n        B; \\\n    } \\\n}while(0)\nFIH_DOUBLE_CHECK(((scb-\u003eAIRCR \u0026 SCB_AIRCR_PRIS_Msk) !\u003d SCB_AIRCR_PRIS_Msk), FIH_RET(FIH_FAILURE));\n    FIH_DOUBLE_CHECK((NVIC_GetPriority(MemoryManagement_IRQn) !\u003d MemoryManagement_IRQnLVL), FIH_RET(FIH_FAILURE));\n    FIH_DOUBLE_CHECK((NVIC_GetPriority(BusFault_IRQn) !\u003d BusFault_IRQnLVL), FIH_RET(FIH_FAILURE));\n\nDo you agree on that approach ?",
+      "parentUuid": "e960745d_583d61da",
+      "range": {
+        "startLine": 265,
+        "startChar": 7,
+        "endLine": 266,
+        "endChar": 58
+      },
+      "revId": "de948297a9c2a2eef2a58fad3fbc2a78d9c3ec9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a213fcc1_8a8acded",
         "filename": "secure_fw/spm/cmsis_func/arch.c",
         "patchSetId": 11
@@ -117,6 +225,30 @@
       "writtenOn": "2022-04-28T10:35:23Z",
       "side": 1,
       "message": "4-space indentation pls",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 7
+      },
+      "revId": "de948297a9c2a2eef2a58fad3fbc2a78d9c3ec9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb42a0f2_b7425bc1",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-04-29T08:09:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a213fcc1_8a8acded",
       "range": {
         "startLine": 267,
         "startChar": 4,
