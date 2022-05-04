@@ -111,6 +111,30 @@
       },
       "revId": "569aa0b7722c8861f83248c6dec67d95f9ae6da2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91a8722_c1df03bb",
+        "filename": "platform/ext/target/arm/corstone1000/ci_regression_tests/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-04T09:11:13Z",
+      "side": 1,
+      "message": "Please keep the changes as it is.\nNot sure whether the fix of the log build is a trivial one. 🤞",
+      "parentUuid": "19df57fe_fd1299e6",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "569aa0b7722c8861f83248c6dec67d95f9ae6da2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
