@@ -52,6 +52,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8af5288_d2462a8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-04T08:27:08Z",
+      "side": 1,
+      "message": "Yes, I added the header and it seems to build now.",
+      "parentUuid": "b1b0f791_bc5f26f4",
+      "revId": "bb8de869337bfcd5ee878cc480ae59551fe99c03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4dd77e_0ab382ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-04T08:27:08Z",
+      "side": 1,
+      "message": "Added, yes!",
+      "parentUuid": "86b58807_649be833",
+      "revId": "bb8de869337bfcd5ee878cc480ae59551fe99c03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8624f46d_238e31f8",
@@ -65,6 +101,30 @@
       "writtenOn": "2022-04-27T16:03:49Z",
       "side": 1,
       "message": "I think we are missing to check in the finish function if we have some unprocessed data that needs to be flushed out from the cache? I see this call only to cached_crypt_gcm_update()",
+      "range": {
+        "startLine": 729,
+        "startChar": 12,
+        "endLine": 734,
+        "endChar": 58
+      },
+      "revId": "bb8de869337bfcd5ee878cc480ae59551fe99c03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e671acc4_6624a69b",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-04T08:27:08Z",
+      "side": 1,
+      "message": "This is true, we need to do a last update call in the finish function for the unprocessed data, I added this now.",
+      "parentUuid": "8624f46d_238e31f8",
       "range": {
         "startLine": 729,
         "startChar": 12,
