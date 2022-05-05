@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e204de33_5471f2e8",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T10:06:24Z",
+      "side": 1,
+      "message": "I guess all of these can be covered by TFM_S_REG_TEST as well.\n\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/lib/ext/tf-m-tests/tf-m-tests.cmake#n31\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/lib/ext/tf-m-tests/tf-m-tests.cmake#n44",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 140
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54a1b69_f12f0d9d",
+        "filename": "platform/ext/target/arm/corstone1000/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T10:06:24Z",
+      "side": 1,
+      "message": "Suggest to use ^^^^^ according to https://tf-m-user-guide.trustedfirmware.org/contributing/doc_guidelines.html#list-of-rules.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52281ec_619b310a",
+        "filename": "platform/ext/target/arm/corstone1000/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T10:06:24Z",
+      "side": 1,
+      "message": "Suggest to use bold font only.\nIt is not suggested to use more than 5 levels of heading https://tf-m-user-guide.trustedfirmware.org/contributing/doc_guidelines.html#list-of-rules",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a15cf80_cfb0fc5d",
+        "filename": "platform/ext/target/arm/corstone1000/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T10:06:24Z",
+      "side": 1,
+      "message": "nit:\n\n   .. code-block:: bash\n\ncan highlight the language",
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
