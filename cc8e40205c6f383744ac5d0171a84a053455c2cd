@@ -96,6 +96,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20998d2_263d80c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-05T11:14:04Z",
+      "side": 1,
+      "message": "Make sense to me.",
+      "parentUuid": "fd5ded5d_be96696a",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fb7269c8_e78d7375",
@@ -143,6 +167,52 @@
       "writtenOn": "2022-04-28T09:27:29Z",
       "side": 1,
       "message": "Some nits for the coding style. Sherry, please help review the implementation details.\n\n- Suggest to put an empty line before line 54 to separate this block from other code\n- Please add indentation before each element, aka 4 spaces in line 57, 59, ...\n- Single space after #if\n- As there are multiple #if/#endif pair, suggest to add /* !FLASH_DRIVER_LIST */ after #else in line 74 and #endif in line 77.",
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f92281_77e4b568",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-05T11:14:04Z",
+      "side": 1,
+      "message": "FLASH_DEV_NAME_3 is only used when #if (MCUBOOT_IMAGE_NUMBER \u003d\u003d 2). Please add that condition check.",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be65275_bc8d8303",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-05T11:14:04Z",
+      "side": 1,
+      "message": "I guess \"!\" is added by mistake here.\nAnd better use the #if defined(MCUBOOT_SWAP_USING_SCRATCH) condition for FLASH_DEV_NAME_SCRATCH.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 36
+      },
       "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
