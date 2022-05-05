@@ -89,6 +89,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddea0a78_982549a0",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-05T02:39:34Z",
+      "side": 1,
+      "message": "You\u0027re right, did a re-org.",
+      "parentUuid": "cbec6f07_a2586412",
+      "revId": "1bb800124aa3cf73f774f912f9b7753945ce596c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0273c7ae_03e58189",
@@ -102,6 +120,30 @@
       "writtenOn": "2022-04-20T09:29:26Z",
       "side": 1,
       "message": "Oops, duplicated for loop.",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 33
+      },
+      "revId": "1bb800124aa3cf73f774f912f9b7753945ce596c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a46e34_533eab57",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-05T02:39:34Z",
+      "side": 1,
+      "message": "That\u0027s intentional for the tfm_crypto_clear_scratch part.",
+      "parentUuid": "0273c7ae_03e58189",
       "range": {
         "startLine": 213,
         "startChar": 4,
@@ -159,6 +201,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c1e352_d034948c",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-05T02:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "103cc285_c33a7516",
+      "range": {
+        "startLine": 215,
+        "startChar": 12,
+        "endLine": 215,
+        "endChar": 28
+      },
+      "revId": "1bb800124aa3cf73f774f912f9b7753945ce596c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9360771e_98ae924c",
@@ -172,6 +238,30 @@
       "writtenOn": "2022-04-20T09:28:21Z",
       "side": 1,
       "message": "This part might be improved by passing the ID to lower level APIs.",
+      "range": {
+        "startLine": 290,
+        "startChar": 13,
+        "endLine": 290,
+        "endChar": 37
+      },
+      "revId": "1bb800124aa3cf73f774f912f9b7753945ce596c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deffba73_e18abfc3",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-05T02:39:34Z",
+      "side": 1,
+      "message": "Do this in seperate patches.",
+      "parentUuid": "9360771e_98ae924c",
       "range": {
         "startLine": 290,
         "startChar": 13,
