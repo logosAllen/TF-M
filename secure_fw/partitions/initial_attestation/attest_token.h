@@ -2,7 +2,7 @@
  * attest_token.h
  *
  * Copyright (c) 2018-2019, Laurence Lundblade.
- * Copyright (c) 2020, Arm Limited.
+ * Copyright (c) 2020-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -13,7 +13,7 @@
 #define __ATTEST_TOKEN_H__
 
 #include <stdint.h>
-#include "qcbor.h"
+#include "qcbor/qcbor.h"
 #ifdef SYMMETRIC_INITIAL_ATTESTATION
 #include "t_cose_mac0_sign.h"
 #else
@@ -260,7 +260,7 @@ void attest_token_encode_add_cbor(struct attest_token_encode_ctx *me,
 enum attest_token_err_t
 attest_token_encode_finish(struct attest_token_encode_ctx *me,
                            struct q_useful_buf_c *completed_token);
-    
+
 
 #ifdef __cplusplus
 }

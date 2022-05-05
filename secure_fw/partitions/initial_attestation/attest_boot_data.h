@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include "attest.h"
 #include "psa/initial_attestation.h"
-#include "qcbor.h"
+#include "qcbor/qcbor.h"
 
 #ifdef __cplusplus
 extern "C" {
