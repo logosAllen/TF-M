@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b94599c_06e34a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-05T07:29:30Z",
+      "side": 1,
+      "message": "As we are planning to use the signals for thread state control, which means wait object is not applicable after that. Hence this patch is unnecessary.\n\nAbandon it.",
+      "revId": "5cadd1ebc16705d1652232a116602574b4cdd8e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "815555cb_e4860329",
