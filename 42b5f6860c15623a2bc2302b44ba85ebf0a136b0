@@ -51,6 +51,126 @@
       "message": "This is the initial design on encrypted ITS as we discussed in the mailing list some months ago. I would really appreciate feedback here, and ",
       "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4515292_a9f0840f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T15:18:38Z",
+      "side": 1,
+      "message": "Some general comments:\n- Is it always required to encrypt the ITS data for confidentiality? Sometimes, similar to PS cases, it is only required to protect the integrity and crypto may be unnecessary. So I\u0027m wondering if the description and the naming can be more general to cover diverse levels of security requirements.\n- Please update related documents to briefly introduce this feature and how to integrate/enable it on a platform.",
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b660b1d_2dd41efb",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T15:18:38Z",
+      "side": 1,
+      "message": "Usually a default value (OFF) shall be set in config_default.cmake.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce3dc1a_2f6e6356",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T15:18:38Z",
+      "side": 1,
+      "message": "Suggest to use LENGTH to align with other nonce/tag variables.",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d88272_f60c28c7",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_hal_its_encryption.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T15:18:38Z",
+      "side": 1,
+      "message": "Please add copyright and license",
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919ecc1f_0f45e32c",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T15:18:38Z",
+      "side": 1,
+      "message": "What about defining an opaque handle to platform specific crypto context in the following APIs?\nAll those details can be defined and hidden inside platform specific context, including platform specific HW fields.\n\n    psa_status_t tfm_hal_its_aead_set_deriv_label(void *crypt_ctx,\n                                                  uint8_t *deriv_label,\n                                                  size_t deriv_label_size);",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 20
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257286ce_3fb9e8da",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T15:18:38Z",
+      "side": 1,
+      "message": "From the perspective of code structure, I\u0027d suggest to move the cryptographic implementation into a dedicated file.\nDefine a more simple interface, for example a single API, for the ITS main process to call.\n\nIt will simplify the ITS main process and the cryptographic interface.",
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
