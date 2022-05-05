@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5dcae25d_4dace13b",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T11:29:59Z",
+      "side": 1,
+      "message": "Hmmm, I read the FIH implementation again. I found that actually the macro you proposed is the exactly the same as fih_not_eq() when FIH_ENABLE_DOUBLE_VARS is disabled.\n(https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/lib/fih/inc/fih.h#n308)\nAlthough constructing NVIC_GetPriority() result into FIH_INT is unnecessary, it does make the code clean. Dummy fih_int_encode()s don\u0027t hurt.\n\nI do apologize but I\u0027m thinking whether to withdraw my comment. 😳\nPlease ignore my comment and keep the current implementation. Sorry for the confusion.",
+      "parentUuid": "9febd152_470d4501",
+      "range": {
+        "startLine": 265,
+        "startChar": 7,
+        "endLine": 266,
+        "endChar": 58
+      },
+      "revId": "de948297a9c2a2eef2a58fad3fbc2a78d9c3ec9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a213fcc1_8a8acded",
         "filename": "secure_fw/spm/cmsis_func/arch.c",
         "patchSetId": 11
