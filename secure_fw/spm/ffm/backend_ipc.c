@@ -175,7 +175,7 @@ static void ipc_comp_init_assuredly(struct partition_t *p_pt,
               TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_pldi->flags)));
 
 #if (CONFIG_TFM_PSA_API_CROSS_CALL == 1) && !defined(TFM_MULTI_CORE_TOPOLOGY)
-    if (p_pldi->pid == TFM_SP_NON_SECURE_ID) {
+    if (IS_TZ_NS_AGENT(p_pldi)) {
         SPM_THREAD_CONTEXT = &p_pt->ctx_ctrl;
     }
 #endif

@@ -131,7 +131,7 @@ void sfn_comp_init_assuredly(struct partition_t *p_pt, uint32_t service_set)
      * Built-in partitions still have thread instances: NS Agent (TZ) and
      * IDLE partition, and NS Agent (TZ) needs to be specific cared here.
      */
-    if (p_pldi->pid == TFM_SP_NON_SECURE_ID) {
+    if (IS_TZ_NS_AGENT(p_pldi)) {
         THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
                   TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_pldi->flags)));
 
