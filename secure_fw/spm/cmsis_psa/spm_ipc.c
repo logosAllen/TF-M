@@ -484,7 +484,7 @@ bool tfm_spm_is_ns_caller(void)
         tfm_core_panic();
     }
 
-    return (partition->p_ldinf->pid == TFM_SP_NON_SECURE_ID);
+    return (IS_PARTITION_NS(partition->p_ldinf));
 }
 
 int32_t tfm_spm_get_client_id(bool ns_caller)

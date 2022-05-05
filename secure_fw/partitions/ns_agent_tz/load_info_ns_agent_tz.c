@@ -52,7 +52,8 @@ const struct partition_tfm_sp_ns_agent_tz_load_info_t
         .pid                        = TFM_SP_NON_SECURE_ID,
         .flags                      = (PARTITION_PRI_LOWEST - 1)
                                     | PARTITION_MODEL_IPC
-                                    | PARTITION_MODEL_PSA_ROT,
+                                    | PARTITION_MODEL_PSA_ROT
+                                    | PARTITION_NS_AGENT,
         .entry                      = ENTRY_TO_POSITION(ns_agent_tz_main),
         .stack_size                 = CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE,
         .heap_size                  = 0,
