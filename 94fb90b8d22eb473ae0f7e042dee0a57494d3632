@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "581a926c_88c39310",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-05T11:01:32Z",
+      "side": 1,
+      "message": "This flag check can be moved to https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/14758/4/secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c#247 to avoid multiple times check of the flag while asset_info keep unchanged between tfm_its_set calls.",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 5
+      },
+      "revId": "94fb90b8d22eb473ae0f7e042dee0a57494d3632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf27d341_d6d32b62",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-05T11:01:32Z",
+      "side": 1,
+      "message": "The if condition should be removed. The ITS_FLASH_FS_FLAG_TRUNCATE flag is always checked when getting the existing FID.",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 5
+      },
+      "revId": "94fb90b8d22eb473ae0f7e042dee0a57494d3632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
