@@ -26,6 +26,7 @@
  * bit 7-0: priority
  * bit 8: 1 - PSA_ROT, 0 - APP_ROT
  * bit 9: 1 - IPC model, 0 - SFN model
+ * bit 10: 1 - indicates partition accesses NSPE, 0 - common partition
  */
 #define PARTITION_PRI_HIGHEST                   (0x0)
 #define PARTITION_PRI_HIGH                      (0xF)
@@ -36,6 +37,8 @@
 
 #define PARTITION_MODEL_PSA_ROT                 (1U << 8)
 #define PARTITION_MODEL_IPC                     (1U << 9)
+
+#define PARTITION_NS_AGENT_TZ                   (1U << 10)
 
 #define PARTITION_PRIORITY(flag)                ((flag) & PARTITION_PRI_MASK)
 #define TO_THREAD_PRIORITY(x)                   (x)
@@ -50,6 +53,8 @@
                                                      & PARTITION_MODEL_PSA_ROT))
 #define IS_PARTITION_IPC_MODEL(pldi)            (!!((pldi)->flags \
                                                          & PARTITION_MODEL_IPC))
+#define IS_PARTITION_NS(pldi)                   (!!((pldi)->flags \
+                                                       & PARTITION_NS_AGENT_TZ))
 
 /*
  * Common partition structure type, the extendable data is right after it.
@@ -58,16 +63,16 @@
  * assets data.
  */
 struct partition_load_info_t {
-    uint32_t        psa_ff_ver;         /* Encode the version with magic    */
-    int32_t         pid;                /* Partition ID                     */
-    uint32_t        flags;              /* ARoT/PRoT, SFN/IPC, priority     */
-    uintptr_t       entry;              /* Entry point                      */
-    size_t          stack_size;         /* Stack size                       */
-    size_t          heap_size;          /* Heap size                        */
-    uint32_t        ndeps;              /* Dependency number                */
-    uint32_t        nservices;          /* Service number                   */
-    uint32_t        nassets;            /* Asset numbers                    */
-    uint32_t        nirqs;              /* Number of IRQ owned by Partition */
+    uint32_t        psa_ff_ver;         /* Encode the version with magic      */
+    int32_t         pid;                /* Partition ID                       */
+    uint32_t        flags;              /* ARoT/PRoT, SFN/IPC, priority, NS/S */
+    uintptr_t       entry;              /* Entry point                        */
+    size_t          stack_size;         /* Stack size                         */
+    size_t          heap_size;          /* Heap size                          */
+    uint32_t        ndeps;              /* Dependency number                  */
+    uint32_t        nservices;          /* Service number                     */
+    uint32_t        nassets;            /* Asset numbers                      */
+    uint32_t        nirqs;              /* Number of IRQ owned by Partition   */
 } __attribute__((aligned(4)));
 
 #endif /* __PARTITION_DEFS_H__ */
