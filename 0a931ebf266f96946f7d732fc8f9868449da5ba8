@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e62a2ad_45db0322",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-05T11:21:54Z",
+      "side": 1,
+      "message": "Can you help me understand why PSA_FRAMEWORK_HAS_MM_IOVEC has an impact on the flash/its_flash.h file?",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "0a931ebf266f96946f7d732fc8f9868449da5ba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
