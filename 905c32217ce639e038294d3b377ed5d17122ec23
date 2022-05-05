@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe2e9f6f_191dfbe6",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-05T10:37:14Z",
+      "side": 1,
+      "message": "Does it make sense to implement psa_attest_get_token() respectively with PSA_FRAMEWORK_HAS_MM_IOVEC\u003d\u003d1 or not?\n\n    #if PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1\n    static psa_status_t psa_attest_get_token(const psa_msg_t *msg)\n    {\n         ...\n    }\n    #else /* PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1 */\n    static psa_status_t psa_attest_get_token(const psa_msg_t *msg)\n    {\n         ...\n    }\n    #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1 */\n\nThe two cases don\u0027t share too much code according to the code below.",
+      "revId": "905c32217ce639e038294d3b377ed5d17122ec23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
