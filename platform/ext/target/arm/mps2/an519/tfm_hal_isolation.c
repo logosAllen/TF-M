@@ -153,6 +153,8 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
 {
     uint32_t i, j;
     bool privileged;
+    bool ns_agent;
+    uint32_t partition_attrs = 0;
     const struct asset_desc_t *p_asset;
     struct platform_data_t *plat_data_ptr;
 #if TFM_LVL == 2
@@ -168,6 +170,7 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
     privileged = IS_PARTITION_PSA_ROT(p_ldinf);
 #endif
 
+    ns_agent = (p_ldinf->pid == TFM_SP_NON_SECURE_ID);
     p_asset = (const struct asset_desc_t *)LOAD_INFO_ASSET(p_ldinf);
 
     /*
@@ -227,7 +230,11 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
 #endif
     }
 
-    *pp_boundaries = (void *)(((uint32_t)privileged) & HANDLE_ATTR_PRIV_MASK);
+    partition_attrs = ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
+                        HANDLE_ATTR_PRIV_MASK;
+    partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &
+                        HANDLE_ATTR_NS_MASK;
+    *pp_boundaries = (void *)partition_attrs;
 
     return TFM_HAL_SUCCESS;
 }

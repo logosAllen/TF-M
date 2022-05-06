@@ -139,11 +139,6 @@ struct service_t {
     struct service_t *next;                        /* For list operation     */
 };
 
-enum tfm_memory_access_e {
-    TFM_MEMORY_ACCESS_RO = 1,
-    TFM_MEMORY_ACCESS_RW = 2,
-};
-
 /**
  * \brief   Get the running partition ID.
  *
@@ -307,26 +302,6 @@ int32_t tfm_spm_check_client_version(struct service_t *service,
 int32_t tfm_spm_check_authorization(uint32_t sid,
                                     struct service_t *service,
                                     bool ns_caller);
-
-/**
- * \brief                      Check the memory reference is valid.
- *
- * \param[in] buffer           Pointer of memory reference
- * \param[in] len              Length of memory reference in bytes
- * \param[in] ns_caller        From non-secure caller
- * \param[in] access           Type of access specified by the
- *                             \ref tfm_memory_access_e
- * \param[in] privileged       Privileged mode or unprivileged mode:
- *                             \ref TFM_PARTITION_UNPRIVILEGED_MODE
- *                             \ref TFM_PARTITION_PRIVILEGED_MODE
- *
- * \retval PSA_SUCCESS               Success
- * \retval SPM_ERROR_BAD_PARAMETERS  Bad parameters input
- * \retval SPM_ERROR_MEMORY_CHECK    Check failed
- */
-psa_status_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
-                              enum tfm_memory_access_e access,
-                              uint32_t privileged);
 
 /**
  * \brief                       Get the ns_caller info from runtime context.
