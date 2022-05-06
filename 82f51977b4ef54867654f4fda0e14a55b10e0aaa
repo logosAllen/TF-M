@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afa80f96_f8f415d9",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-05-06T05:56:01Z",
+      "side": 1,
+      "message": "Yeah, I did try replacing all with TFM_S_REG_TEST but it did\u0027nt work. I am still fairly new to cmake but this is my understanding. In the configuration sequence defined below, lib/ext/ configurations come below platform configuration. So when the platform config is called the variable TFM_S_REG_TEST is not yet defined so it does not go into the if condition. And also I assumed the variable TFM_S_REG_TEST is more of an internal variable and should not be set from the command line.\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/set_config.cmake",
+      "parentUuid": "e204de33_5471f2e8",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 140
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7cf46e6_751bfab5",
         "filename": "platform/ext/target/arm/corstone1000/readme.rst",
         "patchSetId": 2
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc54125e_a1ea8ce9",
+        "filename": "platform/ext/target/arm/corstone1000/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-05-06T05:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54a1b69_f12f0d9d",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52281ec_619b310a",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-05-05T10:06:24Z",
       "side": 1,
       "message": "Suggest to use bold font only.\nIt is not suggested to use more than 5 levels of heading https://tf-m-user-guide.trustedfirmware.org/contributing/doc_guidelines.html#list-of-rules",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435df45d_3659fa43",
+        "filename": "platform/ext/target/arm/corstone1000/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-05-06T05:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f52281ec_619b310a",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -104,6 +176,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4540c60c_03582aa5",
+        "filename": "platform/ext/target/arm/corstone1000/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-05-06T05:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a15cf80_cfb0fc5d",
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6092e87_41b92b21",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-05-05T10:49:36Z",
       "side": 1,
       "message": "cs1000.bin?",
+      "range": {
+        "startLine": 80,
+        "startChar": 344,
+        "endLine": 80,
+        "endChar": 353
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a175ef4a_6a258c62",
+        "filename": "platform/ext/target/arm/corstone1000/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-05-06T05:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6092e87_41b92b21",
       "range": {
         "startLine": 80,
         "startChar": 344,
