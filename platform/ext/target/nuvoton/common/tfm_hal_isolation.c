@@ -206,7 +206,7 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
 
 #ifdef TFM_PSA_API
 /*
- * Implementation of tfm_hal_bind_boundaries() on AN521:
+ * Implementation of tfm_hal_bind_boundaries() on nuvoton platform:
  *
  * The API encodes some attributes into a handle and returns it to SPM.
  * The attributes include isolation boundaries, privilege, and mmio information.
@@ -221,18 +221,22 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
  *
  * The encoding format assignment:
  * - For isolation level 3
- *      BIT | 31        24 | 23         20 | ... | 7           4 | 3        0 |
- *          | Unique Index | Region Attr 5 | ... | Region Attr 1 | Privileged |
+ *      BIT | 31        24 | 23         20 | ... | 7           4 | 3       0 |
+ *          | Unique Index | Region Attr 5 | ... | Region Attr 1 | Base Attr |
  *
  *      In which the "Region Attr i" is:
  *      BIT |       3      | 2        0 |
  *          | 1: RW, 0: RO | MMIO Index |
  *
- * - For isolation level 1/2
- *      BIT | 31                           0 |
- *          | 1: privileged, 0: unprivileged |
+ *      In which the "Base Attr" is:
+ *      BIT |               1                |                           0                     |
+ *          | 1: privileged, 0: unprivileged | 1: Trustzone-specific NSPE, 0: Secure partition |
  *
- * This is a reference implementation on AN521, and may have some limitations.
+ * - For isolation level 1/2
+ *      BIT | 31     2 |              1                |                           0                     |
+ *          | Reserved |1: privileged, 0: unprivileged | 1: Trustzone-specific NSPE, 0: Secure partition |
+ *
+ * This is a reference implementation on nuvoton platform, and may have some limitations.
  * 1. The maximum number of allowed MMIO regions is 5.
  * 2. Highest 8 bits are for index. It supports 256 unique handles at most.
  */
@@ -242,12 +246,12 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
 {
     uint32_t i, j;
     bool privileged;
+    bool ns_agent;
+    uint32_t partition_attrs = 0;
     const struct asset_desc_t *p_asset;
     struct platform_data_t *plat_data_ptr;
 #if TFM_LVL == 2
     struct mpu_armv8m_region_cfg_t localcfg;
-#elif TFM_LVL == 3
-    uint32_t partition_attrs = 0;
 #endif
 
     if (!p_ldinf || !pp_boundaries) {
@@ -260,6 +264,7 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
     privileged = IS_PARTITION_PSA_ROT(p_ldinf);
 #endif
 
+    ns_agent = (p_ldinf->pid == TFM_SP_NON_SECURE_ID);
     p_asset = (const struct asset_desc_t *)LOAD_INFO_ASSET(p_ldinf);
 
     /*
@@ -328,7 +333,6 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
 
 #if TFM_LVL == 3
     partition_attrs <<= HANDLE_PER_ATTR_BITS;
-    partition_attrs |= ((uint8_t)privileged) & HANDLE_ATTR_PRIV_MASK;
     /*
      * Highest 8 bits are reserved for index, if they are non-zero, MMIO numbers
      * must have exceeded the limit of 5.
@@ -337,10 +341,13 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
         return TFM_HAL_ERROR_GENERIC;
     }
     HANDLE_ENCODE_INDEX(partition_attrs, idx_boundary_handle);
-    *pp_boundaries = (void *)partition_attrs;
-#else
-    *pp_boundaries = (void *)(((uint32_t)privileged) & HANDLE_ATTR_PRIV_MASK);
 #endif
+
+    partition_attrs |= ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
+                        HANDLE_ATTR_PRIV_MASK;
+    partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &
+                        HANDLE_ATTR_NS_MASK;
+    *pp_boundaries = (void *)partition_attrs;
 
     return TFM_HAL_SUCCESS;
 }
