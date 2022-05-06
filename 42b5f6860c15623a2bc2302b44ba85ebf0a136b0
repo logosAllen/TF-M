@@ -158,6 +158,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17a6148d_dadb4639",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "Seems only the st platform supports setting the value of TFM_ITS_ENC_NONCE_SIZE. It should be a common flag for ITS partition.",
+      "range": {
+        "startLine": 185,
+        "startChar": 18,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba55905b_931cd5ce",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "Can you help me understand in which case it can happen?",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 86
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c47286a_ad8aa863",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "In #else, the _T3_ENC_META can simply defined as empty. Or how about adding the encrypt content directly to the _T3 macro?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 21
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75232fd_4b1dace8",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "Can you explain the reason here? I wonder why the encrypted data cannot write in multiple times.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a1ca7c_a304b970",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "What if the same value is get between resets or wrap overflow happens?",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a8e81c_e177b703",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "Need @Andrew Thoelke\u0027s help to check whether an addtional number is needed for IV.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 80
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "257286ce_3fb9e8da",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 1
@@ -169,6 +307,208 @@
       "writtenOn": "2022-05-05T15:18:38Z",
       "side": 1,
       "message": "From the perspective of code structure, I\u0027d suggest to move the cryptographic implementation into a dedicated file.\nDefine a more simple interface, for example a single API, for the ITS main process to call.\n\nIt will simplify the ITS main process and the cryptographic interface.",
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae8a9ee_ae785504",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "Agree with David Hu.\nBetter move the crypto functions into a file like its_crypto_interface.c or so.",
+      "parentUuid": "257286ce_3fb9e8da",
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e27d523_e5413b4e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "Better use \u0027add\u0027 for shot.",
+      "range": {
+        "startLine": 101,
+        "startChar": 16,
+        "endLine": 101,
+        "endChar": 19
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b56e4d0_a67b18c2",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "fid is a combination of client ID + UID. And only one UID asset can exist within a client. So seems FID is unique enough for generating a unique key for every asset. Can you explain the reason why flags and data_size is also added here?",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 83
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4f6a2b_c5e64ca3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "This is a bit confusing to me. \u0027tag\u0027 is calculated during the encryption, right?",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 58
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95987c78_3c939d99",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "Does the output buffer also contains the tag content? The PSA crypto API psa_aead_encrypt appends the generated tag to the end of the encrypted data(output_buffer).",
+      "range": {
+        "startLine": 230,
+        "startChar": 42,
+        "endLine": 230,
+        "endChar": 48
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa9363c_aa83ed24",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "I wonder whether increasing 1 each time is enough just like it is in PS partition. I have once disucssed with crypto team and get confirmed that each time increasing 1 is enough. @Andrew Thoelke Can you help checking whether increasing 1 is enough here?",
+      "range": {
+        "startLine": 414,
+        "startChar": 17,
+        "endLine": 414,
+        "endChar": 48
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785ea211_54b5ed0c",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "Coding style issue: Variable should be defined at the start of the function.",
+      "range": {
+        "startLine": 509,
+        "startChar": 8,
+        "endLine": 509,
+        "endChar": 36
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a3bb0e_1f055634",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "This is not correct. The actual size write_size should be passed.",
+      "range": {
+        "startLine": 514,
+        "startChar": 36,
+        "endLine": 514,
+        "endChar": 54
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9329dae3_a41bb821",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-06T05:13:41Z",
+      "side": 1,
+      "message": "Can you help me understand in which case they are not equal?",
+      "range": {
+        "startLine": 524,
+        "startChar": 8,
+        "endLine": 525,
+        "endChar": 47
+      },
       "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
