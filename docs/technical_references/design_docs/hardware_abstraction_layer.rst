@@ -404,29 +404,30 @@ The access permissions outside the boundary is platform-dependent.
 This API is only for platforms using :term:`MPU` as isolation hardwares.
 A generic API for all platforms will be introduced in future versions.
 
-tfm_hal_memory_has_access()
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tfm_hal_memory_check()
+^^^^^^^^^^^^^^^^^^^^^^
 **Prototype**
 
 .. code-block:: c
 
-  tfm_hal_status_t tfm_hal_memory_has_access(const uintptr_t base,
-                                             size_t size,
-                                             uint32_t attr)
+  tfm_hal_status_t tfm_hal_memory_check(void *boundaries,
+                                        uintptr_t base,
+                                        size_t size,
+                                        uint32_t access_type)
 
 **Description**
 
-This API checks if the memory region defined by ``base`` and ``size`` has the
-given access atrributes - ``attr``.
-
-The Attributes include :term:`NSPE` access, privileged mode, and read-write
-permissions.
+This API checks if a given range of memory can be accessed with specified
+access types in boundaries. The boundaries belong to a partition which
+contains asset info.
 
 **Parameter**
 
+- ``boundaries`` - The boundaries that the given memory is to be checked with.
 - ``base`` - The base address of the region.
 - ``size`` - The size of the region.
-- ``attr`` - The `Memory Access Attributes`_.
+- ``access_type`` - The memory access types to be checked between given memory
+  and boundaries. The `Memory Access Attributes`_.
 
 **Return Values**
 
