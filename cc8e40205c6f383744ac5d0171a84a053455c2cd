@@ -173,6 +173,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5fb5159_4b69e190",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-06T10:51:53Z",
+      "side": 1,
+      "message": "Please ignore me if the following doesn\u0027t make sense.\n\n- In this implementation, FLASH_DRIVER_LIST is required as an array defined in C code. Therefore, it implicitly enforces platform to define a FLASH_DRIVER_LIST macro in region_defs.h or flash_layout.h. It requires to explicitly mention it in the document (bootloader or FWU?).\n\n- I\u0027m wondering if it can be more flexible to use a flag to control this logic.\n  * Add a cmake flag PLATFORM_FLASH_LIST (\u003d OFF by default). Set it to ON in stm config.cmake\n  * If PLATFORM_FLASH_LIST is disabled by default, use this default flash_driver[] array.\n  * If PLATFORM_FLASH_LIST is ON by platform, platform provides a flash_driver[] array.",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40f92281_77e4b568",
         "filename": "bl2/src/default_flash_map.c",
         "patchSetId": 3
@@ -248,6 +271,47 @@
       "side": 1,
       "message": "flash_map describes the flash area, in each element of flash_map there is a driver. It can be the same  driver several time.the purpose of flash_driver is to contain only the list of the driver so that driver initialisation can be called once. Also with FLASH_DRIVER_LIST defined  by platform, it is possible for platform to fix the list.",
       "parentUuid": "8aa21180_bcf10f1e",
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9513db0d_89207506",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-06T10:51:53Z",
+      "side": 1,
+      "message": "Is it necessary to define a global flash_driver_entry_num here?\nAnyway it can be calculated in bl2/src/flash_map.c",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 33
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcc8ab9_e1b4c36f",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-06T10:51:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2349f030_b0816a57",
       "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
