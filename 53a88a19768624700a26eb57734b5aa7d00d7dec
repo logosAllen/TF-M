@@ -18,6 +18,46 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6834ce77_0ab52534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-06T09:49:37Z",
+      "side": 1,
+      "message": "Please check Armclang build failure",
+      "revId": "53a88a19768624700a26eb57734b5aa7d00d7dec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9623c4cc_3b1c578a",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-06T09:49:37Z",
+      "side": 1,
+      "message": "It will trigger build error with Armclang without CXX setting.",
+      "range": {
+        "startLine": 56,
+        "startChar": 64,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "53a88a19768624700a26eb57734b5aa7d00d7dec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8575321f_21fa6121",
