@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62cf2478_dbb2a193",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-06T11:17:01Z",
+      "side": 1,
+      "message": "Ah, I see.\nTest config is included at last as the test configs are determined only after all TF-M functionality configs are set.\n\nIt is extremely difficult to simplify it then. Platform specific config.cmake is included at first. Even if test config is included earlier, it shall still occur after config.cmake include. So TEST_S_REG_TEST will never takes effect in config.cmake.\nBesides, these 2 configs controls other flags. It looks like circle dependencies.\nBut the current implementation has a defect that it has to explicitly list all the secure tests it supports. It will become more and more difficult to maintain while the list grows.\nIf end users implement their own SP, it cannot support out-of-tree build any more as users have to add the corresponding test flag here.\n\nI don\u0027t know any alternative except this logic: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/lib/ext/tf-m-tests/tf-m-tests.cmake#n23\nAlthough it is very ugly, it may automatically cover all the S test flags.",
+      "parentUuid": "afa80f96_f8f415d9",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 140
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7cf46e6_751bfab5",
         "filename": "platform/ext/target/arm/corstone1000/readme.rst",
         "patchSetId": 2
