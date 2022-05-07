@@ -154,6 +154,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8402d7_ef2d98c5",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-07T11:25:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "12a46e34_533eab57",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 33
+      },
+      "revId": "1bb800124aa3cf73f774f912f9b7753945ce596c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f36b67a_b5c38e95",
