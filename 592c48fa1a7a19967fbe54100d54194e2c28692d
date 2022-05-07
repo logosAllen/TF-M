@@ -112,6 +112,86 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b57ba89_53f8eb5e",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-07T05:53:15Z",
+      "side": 1,
+      "message": "Missing the \"#if CONFIG_TFM_SPM_BACKEND_SFN !\u003d 1\"?",
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f02d1d7_e0fb45a3",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-07T05:53:15Z",
+      "side": 1,
+      "message": "Please add a emptyp line between the #endif and #if.\nAnd suggest using #if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1",
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89643f79_b4961116",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-07T05:53:15Z",
+      "side": 1,
+      "message": "Please combine them together.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe875b0f_8517ce8b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-07T05:53:15Z",
+      "side": 1,
+      "message": "Suggest using #if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1 and organize them together.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4125f7ab_6d3b4869",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 4
@@ -123,6 +203,30 @@
       "writtenOn": "2022-05-06T07:53:52Z",
       "side": 1,
       "message": "Someone please explain why this is checked here instead of in assemlby, who did this? @Kevin",
+      "range": {
+        "startLine": 273,
+        "startChar": 8,
+        "endLine": 273,
+        "endChar": 42
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a7e4e6_94f34031",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-07T05:53:15Z",
+      "side": 1,
+      "message": "I have no idea.",
+      "parentUuid": "4125f7ab_6d3b4869",
       "range": {
         "startLine": 273,
         "startChar": 8,
