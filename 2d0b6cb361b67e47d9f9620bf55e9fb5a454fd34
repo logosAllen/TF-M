@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6fa922_50fc2526",
+        "filename": "docs/platform/ext/target/arm/mps3/corstone_polaris/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-07T09:20:30Z",
+      "side": 1,
+      "message": "\"v6.18 or later version\"?",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "2d0b6cb361b67e47d9f9620bf55e9fb5a454fd34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06249118_eee45399",
+        "filename": "platform/ext/target/arm/mps3/corstone_polaris/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-07T09:20:30Z",
+      "side": 1,
+      "message": "I\u0027d suggest to implement this logic in toolchain_ARMCLANG.cmake.\n(Please ignore me if there is any unexpected issue)\n\n    if(TFM_SYSTEM_ARCHITECTURE\u003d\u003d armv8.1-m.main AND NOT DEFINED FORCE_ARCH)\n         set(TFM_SYSTEM_PROCESSOR cortex-m85)\n    endif()\n\nC Compiler is not defined when preload.cmake is included. So I understand that TFM_TOOLCHAIN_FILE is a workaround.\nHowever, TFM_TOOLCHAIN_FILE is an absolute path so it might be more complex than just \"thoolchain_ARMCLANG\". Sometimes the condition might be broken.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "2d0b6cb361b67e47d9f9620bf55e9fb5a454fd34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21884f0_5dfe0f5c",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-07T09:20:30Z",
+      "side": 1,
+      "message": "if + FATAL_ERROR alone can simplify the logic. else() is unnecessary.\nAccording to https://developer.arm.com/documentation/101754/0616/armclang-Reference/armclang-Command-line-Options/-mcpu, shall -march be unset if -mcpu is configured.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 15
+      },
+      "revId": "2d0b6cb361b67e47d9f9620bf55e9fb5a454fd34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
