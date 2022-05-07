@@ -16,6 +16,24 @@
       "message": "-DTFM_PLATFORM\u003darm/mps2/an521 -DCONFIG_TFM_STACK_WATERMARKS\u003dON -DCMAKE_BUILD_TYP\u003dDebug -DTEST_NS\u003dON -DTEST_S\u003dON -DTFM_SPM_LOG_LEVEL\u003dTFM_SPM_LOG_LEVEL_INFO\n\nPartition id: 0x00000000(ns agent tz partition)\nStack bytes: 0x00000400\nStack bytes used: 0x000001A8   *1.2 ~ *0x200bytes\nPartition id: 0x00000001(idle partition)\nStack bytes: 0x00000100\nStack bytes used: 0x00000060 * 1.2 ~\u003d *120bytes(0x78)\nPartition id: 0x00000101(its partition)\nStack bytes: 0x00000680\nStack bytes used: 0x0000038C *1.2 ~\u003d 1200(0x4B0)bytes\nPartition id: 0x00000100(ps partition)\nStack bytes: 0x00000800\nStack bytes used: 0x000003D8 *1.2 ~\u003d 1200(0x4B0)bytes\nPartition id: 0x00000105(attestation partition)\nStack bytes: 0x00000A80\nStack bytes used: 0x00000780 *1.2 ~\u003d 2400(0x960)bytes\nPartition id: 0x00000103(crypto partition)\nStack bytes: 0x00002000\nStack bytes used: 0x00000BB8 *1.2 ~\u003d 3600(0xE10)bytes",
       "revId": "9f9d6d99fcfa0d3791283c41601e2964c7f02123",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc085bc4_65ec0643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-07T03:45:03Z",
+      "side": 1,
+      "message": "Thanks a lot for the optimization and this profiling.\nMay I know the purpose of *1.2. Is it intended to calculate the possible MAX size?\n\nPlease check the following comment:\n- The data shown above is achieved in isolation level 1. Have you tried other configurations, such as level 2? Watermarks is not available in l3, can it be guaranteed that the new stack size is safe in l3?\n- The stack usage may also varies in different use case. For example, some more complex cryptographic algorithm may cost more. It is a difficult (even impossible) to cover all the cases.\n- It is a common practice to define stack size as 0xX00 (power of 2), compared to an exact 0xXYZ. 0xX00 is much easier to converted to decimal and therefore easier to maintain (increase/decrease).\n- Therefore, based on the bullets above, I\u0027d suggest to increase the number a bit more to round up a power of 2 value. For example, 0x78 --\u003e 0x80",
+      "parentUuid": "52a648e4_393c7755",
+      "revId": "9f9d6d99fcfa0d3791283c41601e2964c7f02123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
