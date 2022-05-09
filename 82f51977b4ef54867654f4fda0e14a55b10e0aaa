@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3640bc6_426d24f5",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-05-09T07:38:08Z",
+      "side": 1,
+      "message": "Atleast we want to run all the default test cases of tf-m on the platform. But I don\u0027t think the list will grow really large as it just reflects the default services in the tf-m.\n\nI am happy with the current change and don\u0027t want to over complicate it :)",
+      "parentUuid": "780509f7_30678d98",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 140
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7cf46e6_751bfab5",
         "filename": "platform/ext/target/arm/corstone1000/readme.rst",
         "patchSetId": 2
