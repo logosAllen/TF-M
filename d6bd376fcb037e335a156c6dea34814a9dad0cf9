@@ -16,6 +16,23 @@
       "message": "Nightly CI: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/90/",
       "revId": "d6bd376fcb037e335a156c6dea34814a9dad0cf9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449cd4ab_f667a08e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-05-09T02:48:34Z",
+      "side": 1,
+      "message": "Verified locally and the failed builds in nightly CI are fixed by this patch. Thanks!",
+      "revId": "d6bd376fcb037e335a156c6dea34814a9dad0cf9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
