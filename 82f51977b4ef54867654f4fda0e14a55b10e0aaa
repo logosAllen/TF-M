@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "780509f7_30678d98",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-09T07:32:29Z",
+      "side": 1,
+      "message": "It is just my own suggestion. It depends on you. 😉. If it is a reasonable alternative to you, please also check EXTRA S test case in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/lib/ext/tf-m-tests/tf-m-tests.cmake#n43.\n\nIf it is rare to update the secure tests supported on Corstone-1000, the current implementation looks still convincing.\nIf the alternative is selected, the logic will become complex and the code looks ugly.\n\nI\u0027m wondering if this block of tests config parsing in tf-m-tests.cmake can be extracted and put before platform specific preload.cmake. But I\u0027m not so confident that it can work in all the scenarios. It might require large amount of tests. We can come back later on this after the adjustment is proven.",
+      "parentUuid": "6a7fba53_4812aafe",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 140
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7cf46e6_751bfab5",
         "filename": "platform/ext/target/arm/corstone1000/readme.rst",
         "patchSetId": 2
