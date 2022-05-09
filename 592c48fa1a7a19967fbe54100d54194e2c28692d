@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "234bd065_1c71ba75",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98b62ef3_c0d611e8",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b24d09a8_81bda8e0",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-06T07:53:52Z",
       "side": 1,
       "message": "Remove?",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 26
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a15c39_c71caf46",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b24d09a8_81bda8e0",
       "range": {
         "startLine": 102,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4cf66ce_82d50076",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a0c8db2_b69f255a",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 104,
+        "endChar": 25
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "348c3472_acb31df5",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-06T07:53:52Z",
       "side": 1,
       "message": "If this API is called just once, replace it with preprocessor \u0027ARCH_CTXCTRL_EXCRET_PATTERN\u0027. Commented in backend_ipc.c already.",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 45
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df375cd_39c62d78",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "ARCH_CTXCTRL_EXCRET_PATTERN does not include the PSP setting\n__set_PSP((uintptr_t)p_tctx);",
+      "parentUuid": "348c3472_acb31df5",
       "range": {
         "startLine": 111,
         "startChar": 5,
@@ -127,6 +223,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c2ba9e_c7116914",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b57ba89_53f8eb5e",
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f02d1d7_e0fb45a3",
@@ -140,6 +254,24 @@
       "writtenOn": "2022-05-07T05:53:15Z",
       "side": 1,
       "message": "Please add a emptyp line between the #endif and #if.\nAnd suggest using #if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1",
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6446f8e6_953c00de",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f02d1d7_e0fb45a3",
       "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -167,6 +299,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9eb3ab_ad873a39",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89643f79_b4961116",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe875b0f_8517ce8b",
@@ -180,6 +336,30 @@
       "writtenOn": "2022-05-07T05:53:15Z",
       "side": 1,
       "message": "Suggest using #if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1 and organize them together.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b082887_5953b8ef",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe875b0f_8517ce8b",
       "range": {
         "startLine": 121,
         "startChar": 0,
@@ -239,6 +419,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3b817ed_09ec850c",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "Git log shows that it is added in this patch: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12448/5/secure_fw/spm/cmsis_psa/spm_ipc.c\nI suggest fix it in another patch if it is unreasonable.",
+      "parentUuid": "17a7e4e6_94f34031",
+      "range": {
+        "startLine": 273,
+        "startChar": 8,
+        "endLine": 273,
+        "endChar": 42
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "555d6d9e_08b11be2",
         "filename": "secure_fw/spm/ffm/backend_sfn.c",
         "patchSetId": 4
@@ -250,6 +454,30 @@
       "writtenOn": "2022-05-06T07:53:52Z",
       "side": 1,
       "message": "Hmmmm, is it possible to use:\n\n\u0027ARCH_CTXCTRL_EXCRET_PATTERN\u0027 here?",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 48
+      },
+      "revId": "592c48fa1a7a19967fbe54100d54194e2c28692d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486d723d_bf424927",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:13:20Z",
+      "side": 1,
+      "message": "ARCH_CTXCTRL_EXCRET_PATTERN only sets the contet. It does not set the __set_PSP((uintptr_t)p_tctx);",
+      "parentUuid": "555d6d9e_08b11be2",
       "range": {
         "startLine": 138,
         "startChar": 8,
