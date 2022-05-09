@@ -34,6 +34,24 @@
       "parentUuid": "52a648e4_393c7755",
       "revId": "9f9d6d99fcfa0d3791283c41601e2964c7f02123",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b720a10_48949f66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-09T03:42:19Z",
+      "side": 1,
+      "message": "1.2 is to reserve 20% buffer.\n\nYes, I have tried in level 2. And the difference is very minor:\n-DTFM_PLATFORM\u003darm/mps2/an521 -DCONFIG_TFM_STACK_WATERMARKS\u003dON -DCMAKE_BUILD_TYP\u003dDebug -DTEST_NS\u003dON -DTEST_S\u003dON -DTFM_SPM_LOG_LEVEL\u003dTFM_SPM_LOG_LEVEL_INFO -DTFM_ISOLATION_LEVEL\u003d2\n\nPartition id: 0x00000000(ns agent tz partition)\nStack bytes: 0x00000400\nStack bytes used: 0x00000060\nPartition id: 0x00000001\nStack bytes: 0x00000100\nStack bytes used: 0x00000060\nPartition id: 0x00000101\nStack bytes: 0x00000680\nStack bytes used: 0x0000038C\nPartition id: 0x00000100\nStack bytes: 0x00000800\nStack bytes used: 0x000003B8\nPartition id: 0x00000105\nStack bytes: 0x00000A80\nStack bytes used: 0x00000760\nPartition id: 0x00000103\nStack bytes: 0x00002000\nStack bytes used: 0x00000BC0\n\nI did not test in level 3 as the tool does not work in level 3. But from analyzing, the isolation level impact on partition stack is limited.\n\nCrypto algorithm cost the does not use the crypto stack. It uses the crypto buffer in mbedtls library.\n\nThe initial stack and stack limit is ensured to be 8 bytes aligned in the code. Besides \"0xX00 is much easier to converted to decimal and therefore easier to maintain (increase/decrease).\", any other reason to make it a power of 2?",
+      "parentUuid": "fc085bc4_65ec0643",
+      "revId": "9f9d6d99fcfa0d3791283c41601e2964c7f02123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
