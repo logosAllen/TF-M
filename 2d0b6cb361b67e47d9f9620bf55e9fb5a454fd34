@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13e89d14_19fd2ebd",
+        "filename": "platform/ext/target/arm/mps3/corstone_polaris/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-09T07:58:36Z",
+      "side": 1,
+      "message": "I didn\u0027t think over it carefully. Please ignore my comment above. Both CM55 and CM85 belong to Arm8.1-M.\n\nBut I\u0027d still suggest to put the this conditional check into toolchain_xxx.cmake.\n\n    if(TFM_SYSTEM_PROCESSOR \u003d\u003d cortex-m85 AND NOT DEFINED FORCE_ARCH)\n        set(CMAKE_C_FLAGS \"-mcpu\u003d${CMAKE_SYSTEM_PROCESSOR}\")\n    endif()\n\npreload.cmake only unconditionally set TFM_SYSTEM_PROCESSOR here.\n\n    set(TFM_SYSTEM_PROCESSOR cortex-m85)\n\ntoolchain_GNUARM.cmake and toolchain_IAR.cmake may need some exceptions.",
+      "parentUuid": "06249118_eee45399",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "2d0b6cb361b67e47d9f9620bf55e9fb5a454fd34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d21884f0_5dfe0f5c",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 1
