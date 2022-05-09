@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a7fba53_4812aafe",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-05-09T07:20:03Z",
+      "side": 1,
+      "message": "I can copy the below logic to the platform cmake.config file. Shall I do that?\n\n# By default all secure regression tests are disabled.\n# If TEST_S or TEST_S_XXX flag is passed via command line and set to ON,\n# selected corresponding features to support secure regression tests.\nforeach(CACHE_VAR ${CACHE_VARS})\n    string(REGEX MATCH \"^TEST_S.*\" _S_TEST_FOUND \"${CACHE_VAR}\")\n    if (_S_TEST_FOUND AND \"${${CACHE_VAR}}\")\n        # TFM_S_REG_TEST is a TF-M internal cmake flag to manage building\n        # tf-m-tests secure regression tests related source\n        set(TFM_S_REG_TEST ON)\n        break()\n    endif()\nendforeach()",
+      "parentUuid": "62cf2478_dbb2a193",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 140
+      },
+      "revId": "82f51977b4ef54867654f4fda0e14a55b10e0aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7cf46e6_751bfab5",
         "filename": "platform/ext/target/arm/corstone1000/readme.rst",
         "patchSetId": 2
