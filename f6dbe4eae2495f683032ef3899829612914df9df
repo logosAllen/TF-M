@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74cca840_8dae5b70",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-10T08:15:54Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary.\nThe CONFIG_TFM_PARTITION_META is not a user config and it is OFF for SFN backend while ON for IPC backend.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "f6dbe4eae2495f683032ef3899829612914df9df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc6505c_bf7a165a",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-10T08:15:54Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary.\nThe CONFIG_TFM_PARTITION_META is not a user config and it is OFF for SFN backend while ON for IPC backend.",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 35
+      },
+      "revId": "f6dbe4eae2495f683032ef3899829612914df9df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20442ff_3abe8f62",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-10T08:15:54Z",
+      "side": 1,
+      "message": "I think we can move the initialization into the system_run of IPC backend so that this file does not need to have this variable at all.",
+      "range": {
+        "startLine": 566,
+        "startChar": 4,
+        "endLine": 566,
+        "endChar": 70
+      },
+      "revId": "f6dbe4eae2495f683032ef3899829612914df9df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13939549_b7d8a6b8",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-10T08:15:54Z",
+      "side": 1,
+      "message": "Please put it after \u003cstdint.h\u003e.\nWe shall put include by alphabet order.\nI know the includes here are not. But at least, for new adding ones well should follow.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "f6dbe4eae2495f683032ef3899829612914df9df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f7f706_99f9bf75",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-10T08:15:54Z",
+      "side": 1,
+      "message": "I would put it above the \"backend_instance\".",
+      "range": {
+        "startLine": 258,
+        "startChar": 9,
+        "endLine": 258,
+        "endChar": 21
+      },
+      "revId": "f6dbe4eae2495f683032ef3899829612914df9df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289c16b6_05d4a50c",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-10T08:15:54Z",
+      "side": 1,
+      "message": "You should also introduce a local \nstruct context_ctrl_t here and then you should be able to call the existing arch functions, for example, ARCH_CTXCTRL_INIT, tfm_arch_init_context and tfm_arch_refresh_hardware_context\n\nA global one should be better, although takes some RAM.\nBecause you can then do ARCH_CTXCTRL_INIT and tfm_arch_init_context in sfn_comp_init_assuredly and call tfm_arch_refresh_hardware_context in sfn_system_run.\nThis is exactly the same routine as IPC backend.\n\nAnd a more convenient way to make current.h and the interrupt.c backend agnostic.\nA very lightweight thread.c should be implemented, it should include at least thrd_start, thrd_start_scheduler and thrd_next. Some of them might be dummy ones. Then you\u0027ll need to have a global thread struct as well.\n\nAlthough my suggestions do not reduce flash and RAM as much as your current implementation, but it would be much easier to read and maintain from development perspective.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 39
+      },
+      "revId": "f6dbe4eae2495f683032ef3899829612914df9df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
