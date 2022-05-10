@@ -32,9 +32,6 @@ endif()
 #       They are NOT the paths of CONFIGURED_MANIFEST_LISTS.
 #       They can be used to build up manifest file paths if manifest file paths are
 #       relative ones in the manifest lists.
-# - COMBINED_LIST:
-#       A combined list of the above two, with the following format:
-#           [configured_list_a, path_of_list_a, configured_list_b, path_of_list_b ... ]
 set(POSTFIX 1)
 
 foreach(MANIFEST_LIST IN LISTS TEMP_MANIFEST_LISTS)
@@ -48,11 +45,9 @@ foreach(MANIFEST_LIST IN LISTS TEMP_MANIFEST_LISTS)
 
     configure_file(${MANIFEST_LIST} ${CONFIGURED_LIST})
     list(APPEND CONFIGURED_MANIFEST_LISTS ${CONFIGURED_LIST})
-    list(APPEND COMBINED_LIST             ${CONFIGURED_LIST})
 
     get_filename_component(MANIFEST_LIST_PATH ${MANIFEST_LIST} DIRECTORY)
     list(APPEND MANIFEST_LIST_PATHS ${MANIFEST_LIST_PATH})
-    list(APPEND COMBINED_LIST       ${MANIFEST_LIST_PATH})
 
     math(EXPR POSTFIX "${POSTFIX} + 1")
 endforeach()
@@ -109,6 +104,15 @@ foreach(CONFIGURED_LIST ${CONFIGURED_MANIFEST_LISTS})
     math(EXPR INDEX "${INDEX} + 1")
 endforeach()
 
+# Do configure_file on manifest files as they may contain build configurations
+# such as stack size. They are outputed to ${CMAKE_CURRENT_BINARY_DIR} which is
+# the same as the configured manifest lists.
+foreach(MANIFEST_FILE_PATH ${MANIFEST_FILES})
+    message("manifest file: ${MANIFEST_FILE_PATH}")
+    get_filename_component(MANIFEST_NAME ${MANIFEST_FILE_PATH} NAME)
+    configure_file(${MANIFEST_FILE_PATH} ${CMAKE_CURRENT_BINARY_DIR}/${MANIFEST_NAME})
+endforeach()
+
 ############################### Command declaration ############################
 
 # Workaround for heap support
@@ -131,7 +135,7 @@ endif()
 
 add_custom_command(OUTPUT ${OUTPUT_FILES}
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tfm_parse_manifest_list.py
-                                  -m ${COMBINED_LIST}
+                                  -m ${CONFIGURED_MANIFEST_LISTS}
                                   -f ${GENERATED_FILE_LISTS}
                                   -l ${TFM_ISOLATION_LEVEL}
                                   -b ${CONFIG_TFM_SPM_BACKEND}
@@ -146,7 +150,7 @@ add_custom_command(OUTPUT ${OUTPUT_FILES}
 # is to run the script at cmake-time.
 execute_process(
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tfm_parse_manifest_list.py
-                                  -m ${COMBINED_LIST}
+                                  -m ${CONFIGURED_MANIFEST_LISTS}
                                   -f ${GENERATED_FILE_LISTS}
                                   -l ${TFM_ISOLATION_LEVEL}
                                   -b ${CONFIG_TFM_SPM_BACKEND}
