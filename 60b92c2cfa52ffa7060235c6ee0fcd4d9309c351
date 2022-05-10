@@ -16,6 +16,23 @@
       "message": "Assessed checkpatch errors.",
       "revId": "60b92c2cfa52ffa7060235c6ee0fcd4d9309c351",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eeba8bc_8feb156a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-10T09:39:05Z",
+      "side": 1,
+      "message": "Some of the achievable code size reductions with this patch:\n\ncmake .. -DTFM_PLATFORM\u003darm/mps2/an521 -DCMAKE_BUILD_TYPE\u003dRelease -DTFM_PSA_API\u003dON -DTFM_LIB_MODEL\u003dOFF -GNinja -DTFM_TOOLCHAIN_FILE\u003d../toolchain_ARMCLANG.cmake\n\nOptimized:\n   text    data     bss     dec     hex filename\n 139132     264   61632  201028   31144 bin/tfm_s.axf\nUn-optimized:\n   text    data     bss     dec     hex filename\n 142636     264   61632  204532   31ef4 bin/tfm_s.axf\n\ncmake .. -DTFM_PLATFORM\u003darm/mps2/an521 -DCMAKE_BUILD_TYPE\u003dMinSizeRel -DTFM_PSA_API\u003dON -DTFM_LIB_MODEL\u003dOFF -GNinja -DTFM_TOOLCHAIN_FILE\u003d../toolchain_ARMCLANG.cmake\n\nOptimized:\n   text    data     bss     dec     hex filename\n 124764     296   61632  186692   2d944 bin/tfm_s.axf\n\nUn-optimized:\n   text    data     bss     dec     hex filename\n 127960     296   61632  189888   2e5c0 bin/tfm_s.axf\n\ncmake .. -DTFM_PLATFORM\u003darm/mps2/an521 -DCMAKE_BUILD_TYPE\u003dRelease -DTFM_PSA_API\u003dOFF -DTFM_LIB_MODEL\u003dON -GNinja -DTFM_TOOLCHAIN_FILE\u003d../toolchain_ARMCLANG.cmake\n\nOptimized:\n   text    data     bss     dec     hex filename\n 138356     320   50716  189392   2e3d0 bin/tfm_s.axf\n\nUn-optimized:\n   text    data     bss     dec     hex filename\n 145728     320   50716  196764   3009c bin/tfm_s.axf\n\ncmake .. -DTFM_PLATFORM\u003darm/mps2/an521 -DCMAKE_BUILD_TYPE\u003dMinSizeRel -GNinja -DTFM_TOOLCHAIN_FILE\u003d../toolchain_ARMCLANG.cmake -DTFM_PROFILE\u003dprofile_small\n\nOptimized:\n   text    data     bss     dec     hex filename\n  55060     204   24588   79852   137ec bin/tfm_s.axf\n  \nUn-optimized:\n   text    data     bss     dec     hex filename\n  59988     204   24588   84780   14b2c bin/tfm_s.axf",
+      "revId": "60b92c2cfa52ffa7060235c6ee0fcd4d9309c351",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
