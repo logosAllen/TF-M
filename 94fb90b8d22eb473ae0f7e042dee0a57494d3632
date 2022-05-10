@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98794e8c_6a807334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-10T02:39:14Z",
+      "side": 1,
+      "message": "ITS is stateless already and I see no need to support connection-based mode.\nCan you post the benefit of enabling MM-IOVEC on ITS partition?",
+      "parentUuid": "f15e89bd_cf7b2bc3",
+      "revId": "94fb90b8d22eb473ae0f7e042dee0a57494d3632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "581a926c_88c39310",
