@@ -16,6 +16,23 @@
       "message": "nightly CI: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/93/\n",
       "revId": "5a14fb114e81d6e9996fede596a71d5c14b3ec96",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2421d532_a30a08c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-05-10T17:08:34Z",
+      "side": 1,
+      "message": "I don\u0027t see where this sets the new flag for ns_agent_mailbox.",
+      "revId": "5a14fb114e81d6e9996fede596a71d5c14b3ec96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
