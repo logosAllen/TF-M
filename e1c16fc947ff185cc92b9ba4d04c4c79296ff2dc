@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44903de3_8da9fb27",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-05-11T04:06:43Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "7f711c9c_89351b60",
+      "revId": "e1c16fc947ff185cc92b9ba4d04c4c79296ff2dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "628ad07b_513465c6",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-10T03:20:58Z",
       "side": 0,
       "message": "Why not moving this doc to tf-m-tests as well?",
+      "revId": "e1c16fc947ff185cc92b9ba4d04c4c79296ff2dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61974658_befc9e5e",
+        "filename": "docs/integration_guide/tfm_test_suites_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-05-11T04:06:43Z",
+      "side": 0,
+      "message": "Sorry. Maybe I misunderstanding the requirements. If I move the whole doc into test repo, in online doc website of TF-M, how to find the test partition addition doc?",
+      "parentUuid": "628ad07b_513465c6",
       "revId": "e1c16fc947ff185cc92b9ba4d04c4c79296ff2dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
