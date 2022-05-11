@@ -355,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b53a6367_8c483a0f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-11T10:44:22Z",
+      "side": 1,
+      "message": "It is only defined on nrf5340 platform.\n/platform/ext/target/nordic_nrf/common/nrf5340/CMakeLists.txt",
+      "parentUuid": "4f291289_ac867bc1",
+      "range": {
+        "startLine": 185,
+        "startChar": 18,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba55905b_931cd5ce",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
         "patchSetId": 1
@@ -390,6 +414,30 @@
       "side": 1,
       "message": "The intention for this was to allow the flexibility for platforms to use padded ciphers. We are not planning on using this so if you think that it is not useful I am happy to remove it.",
       "parentUuid": "ba55905b_931cd5ce",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 86
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611765c5_c6a03416",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-11T10:44:22Z",
+      "side": 1,
+      "message": "Then the buffer for encrypted data may be not large enough is the input data is the maxinum size. If you prefer keeping it, then there should be some restriction on the padding size I think.",
+      "parentUuid": "459e9dd8_730daa47",
       "range": {
         "startLine": 147,
         "startChar": 32,
@@ -496,6 +544,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bbcf0e1_8ba3ecdd",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-11T10:44:22Z",
+      "side": 1,
+      "message": "ITS data is usually for small data. But PS calls ITS to save PS assets. But PS has already encrypted the data. So seems no need to encrypt the PS data in ITS. How about only encrypting data for ITS data only? PS data and ITS data should be easy to be distingushed via client_id.",
+      "parentUuid": "c63bbaf3_d6d7c9f3",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94a1ca7c_a304b970",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 1
@@ -543,6 +615,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ad362d1_774fbfc4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-11T10:44:22Z",
+      "side": 1,
+      "message": "Sounds good to me. Better add a design document for the encrypt in ITS and list all the requirements for the platforms in the encryption.",
+      "parentUuid": "7ad5cbc8_73937c44",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2a8e81c_e177b703",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 1
@@ -578,6 +674,30 @@
       "side": 1,
       "message": "Sure, I would like to get his feedback on this.",
       "parentUuid": "c2a8e81c_e177b703",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 80
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca8f6aba_2ae7044d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-11T10:44:22Z",
+      "side": 1,
+      "message": "@Andrew Thoelke can you have a look at this comment?",
+      "parentUuid": "b64b0705_118e410f",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -737,6 +857,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c38f3e2_8939b7ef",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-11T10:44:22Z",
+      "side": 1,
+      "message": "Sorry, I made a mistake here :-)\nI am not an expert on cryptographic. Need Andrew Thoelke\u0027s help to check whether the additional data is good here.",
+      "parentUuid": "3537c068_db4e81f8",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 83
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f4f6a2b_c5e64ca3",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 1
@@ -784,6 +928,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dc00988_c9412795",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-11T10:44:22Z",
+      "side": 1,
+      "message": "Better add some comments to explain it is just a buffer setting. And the buffer will be filled in the encryption later.",
+      "parentUuid": "d03acc6d_7bd4e234",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 58
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95987c78_3c939d99",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 1
@@ -819,6 +987,30 @@
       "side": 1,
       "message": "In our solution it does not but I think that this needs to be generic. The tag buffer is placed in the aead_ctx and it will be populated from this function. Since we cannot use the PSA APIs here I don\u0027t want to do any assumptions here, this allows platforms to just set the pointer of the tag based on their solution.",
       "parentUuid": "95987c78_3c939d99",
+      "range": {
+        "startLine": 230,
+        "startChar": 42,
+        "endLine": 230,
+        "endChar": 48
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63cb07d0_8ebb0fc7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-11T10:44:22Z",
+      "side": 1,
+      "message": "The solution makes sense to me. Add the comments, please.",
+      "parentUuid": "5003e5ba_5736d5cd",
       "range": {
         "startLine": 230,
         "startChar": 42,
