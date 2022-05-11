@@ -185,6 +185,30 @@
       },
       "revId": "f6dbe4eae2495f683032ef3899829612914df9df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11fee810_fecee214",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-11T08:54:58Z",
+      "side": 1,
+      "message": "I think you are saying things like this:\n\n  struct context_ctrl_t ns_agent_ctrl;\n  \n  ns_agent_ctrl.sp_limit \u003d (uint32_t)(LOAD_ALLOCED_STACK_ADDR(p_pldi);\n  ns_agent_ctrl.sp       \u003d ns_agent_ctrl.sp_limit + p_pldi-\u003estack_size;\n\n  tfm_arch_init_context(\u0026ns_agent_ctrl, spm_thread_fn,\n                        NULL, p_pldi-\u003eentry);\n\n  tfm_arch_refresh_hardware_context(\u0026ns_agent_ctrl);\n\n  SET_CURRENT_COMPONENT(p_pt);\n\nYes, this re-uses the existing code much and make it easier for upcoming optimization.",
+      "parentUuid": "8a3762c6_dceb35c4",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 39
+      },
+      "revId": "f6dbe4eae2495f683032ef3899829612914df9df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
