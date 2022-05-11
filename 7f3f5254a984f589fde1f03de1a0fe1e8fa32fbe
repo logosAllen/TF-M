@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2672826d_a0d0eb93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-11T13:48:36Z",
+      "side": 1,
+      "message": "IAR is not supported at the moment.",
+      "parentUuid": "7b40e695_eefae839",
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e726c36_614b23b4",
@@ -52,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ac474b_c0743ec3",
+        "filename": "platform/ext/target/arm/mps3/corstone_polaris/preload.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-11T13:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e726c36_614b23b4",
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad6f8400_95b7968c",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-05-11T04:21:20Z",
       "side": 1,
       "message": "nit: can I suggest to switch line 207 and line 208 block?\nSet mcpu only after version \u003e\u003d 6.18",
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f2f8da_ad74f41e",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-11T13:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad6f8400_95b7968c",
       "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3f78eb2_cf6bb11f",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-11T13:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be55ad8_cc37739a",
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e543c824_c00b65fc",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 2
@@ -99,6 +171,30 @@
       "writtenOn": "2022-05-11T04:21:20Z",
       "side": 1,
       "message": "Is it reasonable to simplify line 143 as \n\n    if (*CMAKE*_SYSTEM_PROCESSOR)\n\n  since CMAKE_SYSTEM_PROCESSOR is only set after line 77 check passes? It can get rid of duplicated \"cortex-m85\" check.\n  Besides, the following mcpu settings all read CMAKE_SYSTEM_PROCESSOR instead of TFM_SYSTEM_PROCESSOR. It might align with following settings more by checking CMAKE_SYSTEM_PROCESSOR",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 87
+      },
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38d8c3f_e8af4923",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-11T13:48:36Z",
+      "side": 1,
+      "message": "Changed it to CMAKE_SYSTEM_PROCESSOR. \nThe CMAKE_SYSTEM_PROCESSOR is always defined, so its content had to be checked.",
+      "parentUuid": "e543c824_c00b65fc",
       "range": {
         "startLine": 143,
         "startChar": 4,
