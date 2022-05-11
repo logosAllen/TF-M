@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7e70f3_4ced5908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T08:53:00Z",
+      "side": 1,
+      "message": "Thanks for the comments. Will fix the ones that I have not replied to. For the ones I replied, I replied with one doubt that I have.\n\nPlease do note that this patch is failing in the open CI on PSoC and STM32 platforms for some reason that I have to investigate manually now, so it will take some more time for me to assess the comments.",
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b937730_ed95c7f7",
@@ -66,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30afca06_c106385a",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T08:53:00Z",
+      "side": 1,
+      "message": "in_vec[0] is always the tfm_crypto_pack_iovec structure, for every API. if we need to check for the length, that should be done in the dispatcher.\n\nBut I am not really sure it\u0027s meaningful to check for the length. Which situation are we trying to protect against with this check? The interfaces (NS or S) will already make sure that the length field has the correct size, i.e. this field is not directly accessible by the user of the TF-M APIs (either in NS or S).",
+      "parentUuid": "a6b0a0ae_00d6cf1c",
+      "range": {
+        "startLine": 27,
+        "startChar": 46,
+        "endLine": 27,
+        "endChar": 60
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5412cc5c_63cdb3d3",
         "filename": "secure_fw/partitions/crypto/crypto_hash.c",
         "patchSetId": 5
@@ -77,6 +118,30 @@
       "writtenOn": "2022-05-11T07:15:43Z",
       "side": 1,
       "message": "I think the out_vec[0].len should be checked to detect programmer errors.",
+      "range": {
+        "startLine": 31,
+        "startChar": 27,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd60094d_69c47723",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T08:53:00Z",
+      "side": 1,
+      "message": "Same observation as above. Do we really need to check for something that we do not expose to the user?",
+      "parentUuid": "5412cc5c_63cdb3d3",
       "range": {
         "startLine": 31,
         "startChar": 27,
@@ -123,6 +188,30 @@
       "writtenOn": "2022-05-11T07:15:43Z",
       "side": 1,
       "message": "I don\u0027t think this is necessary.\nThe \"*handle_out\" is \"handle\" originally.",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a75d8d3_307ecc59",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T08:53:00Z",
+      "side": 1,
+      "message": "I need to double check this bit, I think when I tried to remove this some of the ACK tests failed, but did not go in detail. Will double check again.",
+      "parentUuid": "0c9f7473_85bc2439",
       "range": {
         "startLine": 48,
         "startChar": 8,
