@@ -16,6 +16,97 @@
       "message": "Thanks for the comments.",
       "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b40e695_eefae839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-11T04:21:20Z",
+      "side": 1,
+      "message": "May I know if IAR has a similar issue?",
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e726c36_614b23b4",
+        "filename": "platform/ext/target/arm/mps3/corstone_polaris/preload.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-11T04:21:20Z",
+      "side": 1,
+      "message": "nit: can you please remove extra blank line 17?",
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6f8400_95b7968c",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-11T04:21:20Z",
+      "side": 1,
+      "message": "nit: can I suggest to switch line 207 and line 208 block?\nSet mcpu only after version \u003e\u003d 6.18",
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be55ad8_cc37739a",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-11T04:21:20Z",
+      "side": 1,
+      "message": "Does it make sense to add some comment here to explain the exception of cortex-m85?",
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e543c824_c00b65fc",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-11T04:21:20Z",
+      "side": 1,
+      "message": "Is it reasonable to simplify line 143 as \n\n    if (*CMAKE*_SYSTEM_PROCESSOR)\n\n  since CMAKE_SYSTEM_PROCESSOR is only set after line 77 check passes? It can get rid of duplicated \"cortex-m85\" check.\n  Besides, the following mcpu settings all read CMAKE_SYSTEM_PROCESSOR instead of TFM_SYSTEM_PROCESSOR. It might align with following settings more by checking CMAKE_SYSTEM_PROCESSOR",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 87
+      },
+      "revId": "7f3f5254a984f589fde1f03de1a0fe1e8fa32fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
