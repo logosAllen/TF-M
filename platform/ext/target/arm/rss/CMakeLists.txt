@@ -177,12 +177,17 @@ target_include_directories(platform_ns
 
 target_sources(platform_bl2
     PRIVATE
+        $<$<BOOL:${PLATFORM_HAS_BOOT_DMA}>:${CMAKE_CURRENT_SOURCE_DIR}/bl2/boot_dma.c>
         bl2/boot_hal_bl2.c
+        bl2/flash_map_bl2.c
         cmsis_drivers/Driver_Flash.c
         cmsis_drivers/Driver_USART.c
         device/source/device_definition.c
         device/source/system_core_init.c
+        libraries/dma350_lib.c
         native_drivers/atu_rss_drv.c
+        native_drivers/dma350_ch_drv.c
+        native_drivers/dma350_drv.c
         native_drivers/mhu_v2_x.c
         native_drivers/uart_pl011_drv.c
         ./otp_cc312.c
@@ -200,15 +205,22 @@ target_include_directories(platform_bl2
         native_drivers
         partition
         services/src
+        libraries
 
     PRIVATE
         ${PLATFORM_DIR}/..
         native_drivers
 )
 
-target_sources(bl2
+target_compile_definitions(platform_bl2
     PRIVATE
-        bl2/flash_map_bl2.c
+        # Needed for DMA-350 library
+        CMSIS_DEVICE_HEADER="rss.h"
+)
+
+target_compile_options(platform_bl2
+    PUBLIC
+        ${COMPILER_CMSE_FLAG}
 )
 
 target_link_libraries(platform_bl2
