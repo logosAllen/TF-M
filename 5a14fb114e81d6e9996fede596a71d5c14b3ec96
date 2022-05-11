@@ -51,6 +51,24 @@
       "parentUuid": "2421d532_a30a08c7",
       "revId": "5a14fb114e81d6e9996fede596a71d5c14b3ec96",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a6fec3_79ef2c37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-11T09:21:00Z",
+      "side": 1,
+      "message": "I probably don\u0027t get the point. According to my own understanding, this patch changes how to distinguish NS agent partition. If a request is from NS agent partition, it is a NS client call.\nI\u0027m not sure if it is related to the partition asset.\n\nFurthermore, I\u0027m wondering why IPC backend implements an exception of multi-core (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15142/3/secure_fw/spm/ffm/backend_ipc.c#177) but not in SFN backend (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15142/3/secure_fw/spm/ffm/backend_sfn.c#134) ?",
+      "parentUuid": "1d54769f_e5ff797a",
+      "revId": "5a14fb114e81d6e9996fede596a71d5c14b3ec96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
