@@ -1786,6 +1786,190 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee5460d8_a50dbf38",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T11:21:39Z",
+      "side": 1,
+      "message": "May I know where did the code call this interface?",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba064572_f05a5403",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T11:21:39Z",
+      "side": 1,
+      "message": "suggest to move behind status check operation.\nIf success, then we do this operation.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b286533e_c9d99821",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T11:21:39Z",
+      "side": 1,
+      "message": "Add the comment, otherwise it will be a little confused : )\n/* Init the handle in the operation with the one passed from the iov */",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece2473c_aab66b73",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T11:21:39Z",
+      "side": 1,
+      "message": "do not need this bracket",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15120b58_946e243d",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T11:21:39Z",
+      "side": 1,
+      "message": "over 80 columns",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 81
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b679686_ed7ddbb1",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T11:21:39Z",
+      "side": 1,
+      "message": "need to align with code in case",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08a1f3f_ff5404f3",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T11:21:39Z",
+      "side": 1,
+      "message": "over 80 columns",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 81
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84fbd7f_8c94a942",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T11:21:39Z",
+      "side": 1,
+      "message": "over 80 columns",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 88
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6b0a0ae_00d6cf1c",
         "filename": "secure_fw/partitions/crypto/crypto_hash.c",
         "patchSetId": 5
