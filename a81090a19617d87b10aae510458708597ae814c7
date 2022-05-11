@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91f6bcd_87422d7e",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-05-11T04:05:13Z",
+      "side": 1,
+      "message": "I think platform configuration shall be set firstly. For example platform specific test flags shall be open but has been set as OFF in  pre_parse.cmake --\u003e set_config.cmake in test repo.",
+      "revId": "a81090a19617d87b10aae510458708597ae814c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
