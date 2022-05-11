@@ -77,6 +77,7 @@ static enum dma350_lib_error_t dma350_runcmd(struct dma350_ch_dev_t* dev,
     return DMA350_LIB_ERR_NONE;
 }
 
+#ifndef PLATFORM_HAS_BOOT_DMA
 static uint8_t get_default_memattr(uint32_t address)
 {
     uint8_t mpu_attribute;
@@ -118,6 +119,7 @@ static uint8_t get_default_memattr(uint32_t address)
     } /* end switch */
     return mpu_attribute;
 }
+#endif /* !PLATFORM_HAS_BOOT_DMA */
 
 struct dma350_memattr {
     bool nonsecure;
@@ -126,6 +128,7 @@ struct dma350_memattr {
     uint8_t mpu_shareability;
 };
 
+#ifndef PLATFORM_HAS_BOOT_DMA
 static enum dma350_lib_error_t dma350_get_memattr(void* address,
                                                 struct dma350_memattr* memattr,
                                                 bool writable)
@@ -225,7 +228,7 @@ static enum dma350_lib_error_t dma350_get_memattr(void* address,
 
     return DMA350_LIB_ERR_NONE;
 }
-
+#endif /* !PLATFORM_HAS_BOOT_DMA */
 
 /**********************************************/
 /************** Public Functions **************/
@@ -242,10 +245,18 @@ enum dma350_lib_error_t dma350_lib_set_src(struct dma350_ch_dev_t* dev,
         return lib_err;
     }
 
+#ifdef PLATFORM_HAS_BOOT_DMA
+    /* Boot code executes in secure & privileged mode */
+    memattr.nonsecure = false;
+    memattr.unprivileged = false;
+    memattr.mpu_attribute = 0;
+    memattr.mpu_shareability = 0;
+#else
     lib_err = dma350_get_memattr((void*)src, &memattr, false);
     if(lib_err != DMA350_LIB_ERR_NONE) {
         return lib_err;
     }
+#endif /* PLATFORM_HAS_BOOT_DMA */
 
     if(memattr.nonsecure) {
         dma350_ch_set_src_trans_nonsecure(dev);
@@ -275,10 +286,18 @@ enum dma350_lib_error_t dma350_lib_set_des(struct dma350_ch_dev_t* dev,
         return lib_err;
     }
 
+#ifdef PLATFORM_HAS_BOOT_DMA
+    /* Boot code executes in secure & privileged mode */
+    memattr.nonsecure = false;
+    memattr.unprivileged = false;
+    memattr.mpu_attribute = 0;
+    memattr.mpu_shareability = 0;
+#else
     lib_err = dma350_get_memattr(des, &memattr, true);
     if(lib_err != DMA350_LIB_ERR_NONE) {
         return lib_err;
     }
+#endif /* PLATFORM_HAS_BOOT_DMA */
 
     if(memattr.nonsecure) {
         dma350_ch_set_des_trans_nonsecure(dev);
