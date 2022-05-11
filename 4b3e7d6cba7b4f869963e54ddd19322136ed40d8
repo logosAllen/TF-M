@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb92bc3_03bcc0b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "Comments for HASH module.",
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b937730_ed95c7f7",
+        "filename": "interface/src/tfm_crypto_ipc_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "The hash_update does not really update the handle.\nI\u0027d suggest removing it from the out_vec.",
+      "range": {
+        "startLine": 420,
+        "startChar": 8,
+        "endLine": 420,
+        "endChar": 64
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b0a0ae_00d6cf1c",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "I think the in_vec[0].len should be checked to detect programmer errors.",
+      "range": {
+        "startLine": 27,
+        "startChar": 46,
+        "endLine": 27,
+        "endChar": 60
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5412cc5c_63cdb3d3",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "I think the out_vec[0].len should be checked to detect programmer errors.",
+      "range": {
+        "startLine": 31,
+        "startChar": 27,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891b2fc2_63411a85",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "How about switch-case?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9f7473_85bc2439",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary.\nThe \"*handle_out\" is \"handle\" originally.",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a827028f_706e3fb4",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s correct.\n1. The original code does not do this.\n2. From the spec, the target_operation is expected to be initialized by the caller and not active.\nIf you override it, passing an active target_operation could not be detected.",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 48
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623f3b58_9c1c79ed",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "How about making the naming meaningful, for example, rls_op_and_ret, for easier understanding the code.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 4
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f916181a_3f76fc5d",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "Fail or succeed will both goto here.\nI\u0027d suggest removing this.",
+      "range": {
+        "startLine": 154,
+        "startChar": 62,
+        "endLine": 154,
+        "endChar": 67
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80867d79_bc3236da",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T07:15:43Z",
+      "side": 1,
+      "message": "I don\u0027t see any APIs really using the in_len and out_len paramters.\nPerhaps they can be removed.",
+      "range": {
+        "startLine": 366,
+        "startChar": 54,
+        "endLine": 366,
+        "endChar": 60
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
