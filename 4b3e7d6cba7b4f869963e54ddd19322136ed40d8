@@ -107,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf648276_84f5226b",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-11T09:07:45Z",
+      "side": 1,
+      "message": "The clients can bypass the interfaces provided whether it\u0027s intentional or not.\nSo they could pass wrong size iovecs.\nThe other parameters, I believe they can be check by the underlying crypto librarys, but not the struct tfm_crypto_pack_iovec.",
+      "parentUuid": "30afca06_c106385a",
+      "range": {
+        "startLine": 27,
+        "startChar": 46,
+        "endLine": 27,
+        "endChar": 60
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5412cc5c_63cdb3d3",
         "filename": "secure_fw/partitions/crypto/crypto_hash.c",
         "patchSetId": 5
