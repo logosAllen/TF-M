@@ -22,6 +22,30 @@
       },
       "revId": "7d1e81e7a45b69d4b7527ae68b389e99ff557e98",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260dd6e0_e2b4433c",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T13:21:39Z",
+      "side": 0,
+      "message": "in crypto_init.c, if the AEAD module is disabled, the AEAD dispatcher is not called at all.",
+      "parentUuid": "4b9074db_bcaefbb3",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "7d1e81e7a45b69d4b7527ae68b389e99ff557e98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

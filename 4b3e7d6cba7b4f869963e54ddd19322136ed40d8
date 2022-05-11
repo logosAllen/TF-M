@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25337d5b_0f358cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T13:21:39Z",
+      "side": 1,
+      "message": "Thanks Summer for the last set of comments. Will fix the ones I did not reply to. I will also fix all the ones on the interfaces, just I am not replying to each of them for practical reasons :)",
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60a1b126_7b7d9487",
@@ -1807,6 +1824,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9d5599_03134d2d",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T13:21:39Z",
+      "side": 1,
+      "message": "in crypto_init.c there is now a unified dispatcher that based on the function id will call the corresponding interface for each module.",
+      "parentUuid": "ee5460d8_a50dbf38",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba064572_f05a5403",
@@ -1820,6 +1861,30 @@
       "writtenOn": "2022-05-11T11:21:39Z",
       "side": 1,
       "message": "suggest to move behind status check operation.\nIf success, then we do this operation.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5120bec7_98f26fd0",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T13:21:39Z",
+      "side": 1,
+      "message": "the handle_out must be updated in any case, also in case failure. that is because it will overwrite the handle value with whatever value has been passed as input, irrespective of failure or success. In fact, if we update this only on success, it will lead to several failures in the ACK test suite.",
+      "parentUuid": "ba064572_f05a5403",
       "range": {
         "startLine": 43,
         "startChar": 8,
@@ -1878,6 +1943,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d11f43de_0c106e59",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T13:21:39Z",
+      "side": 1,
+      "message": "brackets are needed when variables have to be declared in the case: block, like this case.",
+      "parentUuid": "ece2473c_aab66b73",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15120b58_946e243d",
         "filename": "secure_fw/partitions/crypto/crypto_aead.c",
         "patchSetId": 5
@@ -1912,6 +2001,30 @@
       "writtenOn": "2022-05-11T11:21:39Z",
       "side": 1,
       "message": "need to align with code in case",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef2900c_14550005",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-11T13:21:39Z",
+      "side": 1,
+      "message": "keeping the opening bracket, the break needs to be aligned with the closing bracket as in this case.",
+      "parentUuid": "1b679686_ed7ddbb1",
       "range": {
         "startLine": 80,
         "startChar": 4,
