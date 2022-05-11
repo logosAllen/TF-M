@@ -16,6 +16,24 @@
       "message": "I think platform configuration shall be set firstly. For example platform specific test flags shall be open but has been set as OFF in  pre_parse.cmake --\u003e set_config.cmake in test repo.",
       "revId": "a81090a19617d87b10aae510458708597ae814c7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5bc0e85_18b2322c",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-11T07:29:46Z",
+      "side": 1,
+      "message": "It is good point.\nIt is a complex scenario:\n- A test flag is not set in command line or during config: this patch is not impacted.\n- A test flag is not set in command line but it is ON during config: I don\u0027t think this case is valid as all the tests shall be explicitly enabled via users.\n- A test flag is set as ON in command line but the test shall be disabled during config: actually it is not related to this change. \n     * test is disable since the SP is disabled: it is eventually determined in tf-m-tests/check_config.cmake. It is not checked in set_config.cmake.\n     * test is disabled explicitly by platform specific config: I don\u0027t think it takes effect as the config will be overridden by the command line input.\n\nAre you aware of any case in which a test flag is set as OFF in runtime config?",
+      "parentUuid": "f91f6bcd_87422d7e",
+      "revId": "a81090a19617d87b10aae510458708597ae814c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
