@@ -136,7 +136,14 @@ static enum dma350_lib_error_t dma350_get_memattr(void* address,
     uint8_t mpu_attr_idx;
     memattr->mpu_attribute = 0;
     memattr->mpu_shareability = 0;
-#if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
+#if defined (PLATFORM_HAS_BOOT_DMA)
+    /* Boot code executes in secure & privileged mode */
+    memattr->nonsecure = false;
+    memattr->unprivileged = false;
+    Selected_MPU = MPU;
+    address_info = cmse_TTT(address);
+
+#elif defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
     /* Check if address is readable by non-secure, then if by unprivileged */
     /* Secure state - alternate (NS) MPU alias availabe */
     /* Check if address is readable by privileged (NS) */
@@ -195,7 +202,7 @@ static enum dma350_lib_error_t dma350_get_memattr(void* address,
         /* Target memory not readable by non-secure */
         return DMA350_LIB_ERR_RANGE_NOT_ACCESSIBLE;
     }
-#endif
+#endif /* PLATFORM_HAS_BOOT_DMA || __ARM_FEATURE_CMSE || __ARM_FEATURE_CMSE == 3U */
     if ((Selected_MPU->CTRL & MPU_CTRL_ENABLE_Msk) &&
             address_info.flags.mpu_region_valid) {
         /* MPU is enabled, lookup attributes */
@@ -225,7 +232,6 @@ static enum dma350_lib_error_t dma350_get_memattr(void* address,
 
     return DMA350_LIB_ERR_NONE;
 }
-
 
 /**********************************************/
 /************** Public Functions **************/
