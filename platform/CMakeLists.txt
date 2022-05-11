@@ -187,6 +187,7 @@ if(BL2)
 
     target_sources(platform_bl2
         PRIVATE
+            $<$<NOT:$<BOOL:${PLATFORM_HAS_BOOT_DMA}>>:ext/common/boot_dma.c>
             ext/common/boot_hal_bl2.c
             $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${CMAKE_CURRENT_SOURCE_DIR}/ext/common/uart_stdout.c>
             $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:ext/common/template/nv_counters.c>
