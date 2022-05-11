@@ -37,6 +37,868 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60a1b126_7b7d9487",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "return API_DISPATCH();",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f47cc3_ac0abb7e",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "move it",
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6bdde0_cdcd5308",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "return API_DISPATCH();",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320324a1_691e0e79",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e18328_699b1391",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3fbd8c1_769a4138",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf4de33_a60ce7d1",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43e7f53_2f913da7",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b164fe76_664ad48a",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c749334d_87aa2d40",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932bd237_6648ea4d",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f71295_293d4d50",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 571,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3abf177_a89e3604",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d125e29_dd8be130",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c690538_e28655ef",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 644,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8ddbeb_3c35805d",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 691,
+        "startChar": 1,
+        "endLine": 693,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82149032_2e4bfad6",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 713,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaaffe55_e20f8774",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 846,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a975dd9_725a27f7",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 868,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1509401a_029b2feb",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 915,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e68e8b_55f59f8d",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 939,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a9c63f_ac2b1559",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e522ced2_5ff9fa4f",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1065,
+        "startChar": 0,
+        "endLine": 1066,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34017ac_b42959f6",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1118,
+        "startChar": 0,
+        "endLine": 1120,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b21755_99cdbfb3",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1173,
+        "startChar": 0,
+        "endLine": 1175,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a762db73_b675861b",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1273,
+        "startChar": 0,
+        "endLine": 1276,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b210b9_b20b93a5",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1297,
+        "startChar": 0,
+        "endLine": 1300,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9bca6a_b4842bfc",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1319,
+        "startChar": 0,
+        "endLine": 1322,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab203ad2_08c74a39",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "Why we wrap operation-\u003ehandle as outvec here while it didn\u0027t do like this in psa_key_derivation_input_key?",
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a33f8e2_71f0dc1c",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1341,
+        "startChar": 0,
+        "endLine": 1343,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392885a2_2e340574",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1366,
+        "startChar": 0,
+        "endLine": 1368,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c476091a_23d21366",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1390,
+        "startChar": 0,
+        "endLine": 1393,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01de6e2d_8593e127",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1413,
+        "startChar": 0,
+        "endLine": 1415,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b3d4f9_3ff636d7",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1467,
+        "startChar": 0,
+        "endLine": 1469,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1819c92_946019c0",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1578,
+        "startChar": 0,
+        "endLine": 1580,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6df563_f6b2badb",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1597,
+        "startChar": 0,
+        "endLine": 1600,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d697a1e4_2c9242f3",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1623,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1621,
+        "startChar": 0,
+        "endLine": 1623,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe78264_b67503d7",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-11T09:35:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1645,
+        "startChar": 0,
+        "endLine": 1648,
+        "endChar": 18
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b937730_ed95c7f7",
         "filename": "interface/src/tfm_crypto_ipc_api.c",
         "patchSetId": 5
