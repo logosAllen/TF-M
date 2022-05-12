@@ -169,6 +169,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de27765b_538716ba",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-12T02:56:41Z",
+      "side": 1,
+      "message": "Hi Georgios, TF-M coding style is a bit similar to that of Linux kernel.\nAs it is a TF-M common file, do you mind checking and following TF-M generic coding convention? https://tf-m-user-guide.trustedfirmware.org/contributing/coding_guide.html\n\nI\u0027d like to correct a minor issue in Sherry\u0027s comment example:\nThe first line of multi-line comment is\n\n    /*\n\nDouble * (/**) is Doxygen style comment. If the API/definition is ITS internal one (not exported to users of ITS), it is unnecessary to use Doxygen style.",
+      "parentUuid": "4b115035_75b6ecb4",
+      "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27cb8646_78b2bc57",
         "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
         "patchSetId": 3
