@@ -22,6 +22,30 @@
       },
       "revId": "9ac3422f8b17603c3b05180cb823fa4a83b1e2ca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc87f82f_c0342dda",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-12T08:23:46Z",
+      "side": 1,
+      "message": "In case of errors, let the framework unmap the outvecs. (And lens of outvec are set to zero.)\nPS: invecs are also unmapped by the framework.",
+      "parentUuid": "7ca8dc1e_26fa1534",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "9ac3422f8b17603c3b05180cb823fa4a83b1e2ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
