@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1d5e26_e91a93b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Let me firstly thank you for the valuable feedback Sherry and David, this is very helpful!\n\nBased on the comments I did some more refactoring to make the solution more generic for platforms. Now we don\u0027t enforce the pattern of differentiation of the nonce by a global counter to all platforms. We define a get_nonce function and each platform can decide how it wants to differentiate its nonces. \n\nAdditionally the context for the AEAD operation is again defined by the platform. Along with the seter functions platforms can define a context that match their need. \n\nRegarding the comment about allowing only integrity checking using a tag. The current solution can be easily extended to allow this feature I think. We will have to just define another cmake variable which will enable it. In my opinion it is better to have different functions for the tag only to avoid confusing the users on what feature they enable. \n\nRegarding the PS double encryption, Sherry proposed to filter the client_id in order to filter out PS objects. I implemented this proposal in the latest change and I did some local tests to verify that it works with good results. \n\nRegarding the documentation, I am happy to write the documents that describe the functionality and how platforms can apply this to their solution. I didn\u0027t do it yet since the design is still under review here. If the current design is accepted I will provide the documents soon.\n\nI will be unavailable until next week, but I will address any more comments soon afterwards.",
+      "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -308,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa9d7865_06096ed4",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Even though the operation context is not currently implemented this is a better approach if platforms want to do it later. So I modified my PR to follow a similar approach. I see no need to enforce an opaque context, but I can leave it as an option for platforms. With the my latest change this should be an option since every platform will define their own context, so there is a lot of flexibility.",
+      "parentUuid": "c51df154_06a1f39e",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 20
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17a6148d_dadb4639",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
         "patchSetId": 1
@@ -379,6 +403,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76ad50b8_3f4e5bae",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "I added it also in the default config. Is this what you mean?",
+      "parentUuid": "b53a6367_8c483a0f",
+      "range": {
+        "startLine": 185,
+        "startChar": 18,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba55905b_931cd5ce",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
         "patchSetId": 1
@@ -438,6 +486,30 @@
       "side": 1,
       "message": "Then the buffer for encrypted data may be not large enough is the input data is the maxinum size. If you prefer keeping it, then there should be some restriction on the padding size I think.",
       "parentUuid": "459e9dd8_730daa47",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 86
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4562c5d4_92e21d7a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "You are right, since I don\u0027t believe that this is an interesting case for anyone I removed the plaintext_size completely and I enforced the ciphertext size to be always the same as the plaintext size.",
+      "parentUuid": "611765c5_c6a03416",
       "range": {
         "startLine": 147,
         "startChar": 32,
@@ -952,6 +1024,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d964d04_a5316e82",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Since the last change this was refactored and I think that it is now more clear. Let me know if you think otherwise.",
+      "parentUuid": "1dc00988_c9412795",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 58
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95987c78_3c939d99",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 1
@@ -1011,6 +1107,30 @@
       "side": 1,
       "message": "The solution makes sense to me. Add the comments, please.",
       "parentUuid": "5003e5ba_5736d5cd",
+      "range": {
+        "startLine": 230,
+        "startChar": 42,
+        "endLine": 230,
+        "endChar": 48
+      },
+      "revId": "42b5f6860c15623a2bc2302b44ba85ebf0a136b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f091f8f6_e5fbea9a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "This is also refactored to get the tag as a parameter. I think that this helps to make the code more self-explanatory :)",
+      "parentUuid": "63cb07d0_8ebb0fc7",
       "range": {
         "startLine": 230,
         "startChar": 42,

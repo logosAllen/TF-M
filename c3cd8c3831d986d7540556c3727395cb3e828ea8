@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9020004e_91b606c6",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_hal_its_encryption.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Because of the last change all these functions can be platform specific since the context is now defined by the platform.",
+      "parentUuid": "493bca60_1f80c490",
+      "range": {
+        "startLine": 142,
+        "startChar": 13,
+        "endLine": 142,
+        "endChar": 45
+      },
+      "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abf59a39_963b9511",
         "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_hal_its_encryption.c",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-11T10:44:22Z",
       "side": 1,
       "message": "The implementation of this API should be the same on different platform, right?",
+      "range": {
+        "startLine": 156,
+        "startChar": 13,
+        "endLine": 156,
+        "endChar": 39
+      },
+      "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4520b346_4c712ccf",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_hal_its_encryption.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Same as before, it can now be platform specific.",
+      "parentUuid": "abf59a39_963b9511",
       "range": {
         "startLine": 156,
         "startChar": 13,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e0f7c40_42f44d29",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_hal_its_encryption.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Same as before, it can now be platform specific.",
+      "parentUuid": "b40b060f_7f066261",
+      "range": {
+        "startLine": 170,
+        "startChar": 13,
+        "endLine": 170,
+        "endChar": 37
+      },
+      "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f785ba8d_88f8014e",
         "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_hal_its_encryption.c",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-11T10:44:22Z",
       "side": 1,
       "message": "The implementation of this API should be the same on different platform, right?",
+      "range": {
+        "startLine": 188,
+        "startChar": 13,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749ad726_bdaaa57e",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_hal_its_encryption.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Same as before, it can now be platform specific.",
+      "parentUuid": "f785ba8d_88f8014e",
       "range": {
         "startLine": 188,
         "startChar": 13,
@@ -112,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "574fa57d_a6d020a6",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Should be done now.",
+      "parentUuid": "ac7276ce_249eddb9",
+      "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f645177f_c4fbf862",
         "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
         "patchSetId": 3
@@ -129,6 +243,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b7cf038_fe1edcdd",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Sure, I added this.",
+      "parentUuid": "f645177f_c4fbf862",
+      "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d73d0924_d7ad916a",
         "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
         "patchSetId": 3
@@ -140,6 +272,30 @@
       "writtenOn": "2022-05-11T10:44:22Z",
       "side": 1,
       "message": "This macro can be removed. Compile this file only when TFM_ITS_ENCRYPT is enabled in cmake build system should be a better solution.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66d3eca_2d2f9038",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Sure, done",
+      "parentUuid": "d73d0924_d7ad916a",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -181,6 +337,24 @@
       "side": 1,
       "message": "Hi Georgios, TF-M coding style is a bit similar to that of Linux kernel.\nAs it is a TF-M common file, do you mind checking and following TF-M generic coding convention? https://tf-m-user-guide.trustedfirmware.org/contributing/coding_guide.html\n\nI\u0027d like to correct a minor issue in Sherry\u0027s comment example:\nThe first line of multi-line comment is\n\n    /*\n\nDouble * (/**) is Doxygen style comment. If the API/definition is ITS internal one (not exported to users of ITS), it is unnecessary to use Doxygen style.",
       "parentUuid": "4b115035_75b6ecb4",
+      "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3ab9e5_03a95c73",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-05-12T14:47:31Z",
+      "side": 1,
+      "message": "Thank you for the feedback I hope that I followed the coding style now. Is there any clang-format file that enforces the coding style? It is handy to enforce the rules with this.",
+      "parentUuid": "de27765b_538716ba",
       "revId": "c3cd8c3831d986d7540556c3727395cb3e828ea8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
