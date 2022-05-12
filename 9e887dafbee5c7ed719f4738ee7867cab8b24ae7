@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8776249d_edcfe927",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-12T13:04:45Z",
+      "side": 1,
+      "message": "You are right David, if we want to use PRELOAD_COMPILE_FOR_CPU_NOT_ARCH, then an exception should be added to toolchain_GNUARM.cmake, that cortex_m85 is not supported with gnuarm at the moment.\n\nAnd if we go with PRELOAD_FORCE_USE_MCPU_ARMCLANG, then it might have to be changed in the future, if gnuarm/others add cortex_m85 support.\n\nPersonally I\u0027d go with PRELOAD_COMPILE_FOR_CPU_NOT_ARCH now, and delete the exception from toolchain_GNUARM.cmake later if the support comes out.",
+      "parentUuid": "2395f227_352889a5",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 1
+      },
+      "revId": "9e887dafbee5c7ed719f4738ee7867cab8b24ae7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "beda603b_673b4382",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 3
@@ -126,6 +150,30 @@
       "writtenOn": "2022-05-12T08:24:42Z",
       "side": 1,
       "message": "Again, I don\u0027t think these files are the place for hardcoded exceptions. Much better to have a generic switch if we need to be able to use mcpu instead of march",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 7
+      },
+      "revId": "9e887dafbee5c7ed719f4738ee7867cab8b24ae7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdea20d_cba6d891",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-12T13:04:45Z",
+      "side": 1,
+      "message": "If the PRELOAD_COMPILE_FOR_CPU_NOT_ARCH flag is chosen, then there has to be a hardcoded exception here, as said above.",
+      "parentUuid": "beda603b_673b4382",
       "range": {
         "startLine": 80,
         "startChar": 0,
