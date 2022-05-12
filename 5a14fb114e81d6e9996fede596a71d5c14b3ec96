@@ -69,6 +69,24 @@
       "parentUuid": "1d54769f_e5ff797a",
       "revId": "5a14fb114e81d6e9996fede596a71d5c14b3ec96",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bc7360_49cccaee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-12T00:54:31Z",
+      "side": 1,
+      "message": "Summer\u0027s description is beyond the scope of this patch, hence I put comments.\n\nThis patch just added a flag for Trustzone-specific NS Agent, not all NS Agents.\n\nHence the ID based NS Agent checking should be kept.",
+      "parentUuid": "c0a6fec3_79ef2c37",
+      "revId": "5a14fb114e81d6e9996fede596a71d5c14b3ec96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
