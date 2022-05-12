@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf65d2e_b9b468e4",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-12T09:15:22Z",
+      "side": 1,
+      "message": "IPC \u003d\u003d 1",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d5b833_4548db55",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-12T09:15:22Z",
+      "side": 1,
+      "message": "IPC \u003d\u003d 1",
+      "range": {
+        "startLine": 193,
+        "startChar": 28,
+        "endLine": 193,
+        "endChar": 35
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fbf196_5c7aaa20",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-12T09:15:22Z",
+      "side": 1,
+      "message": "Is it possible to make it common for both backends?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 46
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4ce224_72c843a9",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-12T09:15:22Z",
+      "side": 1,
+      "message": "I\u0027d suggest removing it as CONFIG_TFM_PARTITION_META is required by IPC backend.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fd3a49_0243fdee",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-12T09:15:22Z",
+      "side": 1,
+      "message": "What\u0027s this header for?\nBesides, it\u0027s been removed in the last code. Please rebase.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0259fef0_c99083ca",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-12T09:15:22Z",
+      "side": 1,
+      "message": "I believe you should use ARCH_CTXCTRL_INIT to initializes the ns_agent_ctrl",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 77
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996bfe38_069cc65a",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-12T09:15:22Z",
+      "side": 1,
+      "message": "THRD_GENERAL_EXIT",
+      "range": {
+        "startLine": 136,
+        "startChar": 30,
+        "endLine": 136,
+        "endChar": 34
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
