@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1255361_0f6aafa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-12T08:46:41Z",
+      "side": 1,
+      "message": "The patch would lose the connection-based service support because there would be only one single conntection handle for one Secure Partition.\nAbandon it for the time being.",
+      "revId": "a6bea1e2ebbca554bee54e8e699bb946a02fa142",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d184cc5_0a178e99",
