@@ -93,6 +93,30 @@
       },
       "revId": "7d1e81e7a45b69d4b7527ae68b389e99ff557e98",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168986c0_637a8aa6",
+        "filename": "secure_fw/partitions/crypto/crypto_asymmetric.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-12T10:17:04Z",
+      "side": 0,
+      "message": "The API below will already check the size of the output, no need to replicate  these checks at this level as well.",
+      "parentUuid": "45e3daed_7bb1a366",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 5
+      },
+      "revId": "7d1e81e7a45b69d4b7527ae68b389e99ff557e98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
