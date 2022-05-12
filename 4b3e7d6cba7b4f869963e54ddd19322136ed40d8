@@ -1848,6 +1848,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "872cb4ee_1943d1e7",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T02:10:01Z",
+      "side": 1,
+      "message": "Oh, thanks, I see it : )",
+      "parentUuid": "fa9d5599_03134d2d",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba064572_f05a5403",
@@ -1885,6 +1909,30 @@
       "side": 1,
       "message": "the handle_out must be updated in any case, also in case failure. that is because it will overwrite the handle value with whatever value has been passed as input, irrespective of failure or success. In fact, if we update this only on success, it will lead to several failures in the ACK test suite.",
       "parentUuid": "ba064572_f05a5403",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ede526_8179efac",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T02:10:01Z",
+      "side": 1,
+      "message": "But I see it only does \u0027*handle_out \u003d handle\u0027 operation in success situation in tfm_crypto_aead_encrypt_setup function before. What\u0027s the difference?",
+      "parentUuid": "5120bec7_98f26fd0",
       "range": {
         "startLine": 43,
         "startChar": 8,
@@ -1965,6 +2013,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75dc49a_cc6881ea",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T02:10:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d11f43de_0c106e59",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15120b58_946e243d",
@@ -2025,6 +2097,30 @@
       "side": 1,
       "message": "keeping the opening bracket, the break needs to be aligned with the closing bracket as in this case.",
       "parentUuid": "1b679686_ed7ddbb1",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37945b1f_536400ff",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T02:10:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fef2900c_14550005",
       "range": {
         "startLine": 80,
         "startChar": 4,
