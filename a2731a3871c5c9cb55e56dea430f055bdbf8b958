@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d7f8df_bc72ed40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-12T08:37:39Z",
+      "side": 1,
+      "message": "-DTFM_PLATFORM\u003darm/mps2/an521 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_ARMCLANG.cmake -DTEST_NS\u003dON -DTEST_S\u003dON -DTFM_ISOLATION_LEVEL\u003d2 -DCMAKE_BUILD_TYPE\u003dDebug -DCONFIG_TFM_STACK_WATERMARKS\u003dON\n\nPartition id: 0x00000000\nStack bytes: 0x00000400\nStack bytes used: 0x00000060 *1.2 \u003d 0x80\nPartition id: 0x00000001\nStack bytes: 0x00000100\nStack bytes used: 0x00000060 *1.2 \u003d 0x80\nPartition id: 0x00000101\nStack bytes: 0x00000680\nStack bytes used: 0x000004B4 *1.2 \u003d 0x5C0\nPartition id: 0x00000100\nStack bytes: 0x00000800\nStack bytes used: 0x000004C8 *1.2 \u003d 0x600\nPartition id: 0x00000105\nStack bytes: 0x00000A80\nStack bytes used: 0x0000085C  *1.2 \u003d 0xA20\nPartition id: 0x00000103\nStack bytes: 0x00002000\nStack bytes used: 0x00001058  *1.2 \u003d 0x1400",
+      "revId": "a2731a3871c5c9cb55e56dea430f055bdbf8b958",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
