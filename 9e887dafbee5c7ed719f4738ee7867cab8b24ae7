@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65c68297_3d279e79",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-05-12T08:45:14Z",
+      "side": 1,
+      "message": "Since it\u0027s generic I\u0027d prefer to have this for all compilers (though iar is hard to test, so it\u0027d be okay to leave it as a TODO there for now).\n\nThe MCPU makes it seem armclang-specific though, which is misleading. PRELOAD_COMPILE_FOR_CPU_NOT_ARCH? Open to suggestions",
+      "parentUuid": "a7e0733b_01a66c79",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 1
+      },
+      "revId": "9e887dafbee5c7ed719f4738ee7867cab8b24ae7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "beda603b_673b4382",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 3
