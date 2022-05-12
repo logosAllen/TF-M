@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bba5ffc7_62c2d64b",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "interesting about why add this?",
+      "range": {
+        "startLine": 61,
+        "startChar": 51,
+        "endLine": 61,
+        "endChar": 59
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60a1b126_7b7d9487",
         "filename": "interface/src/tfm_crypto_func_api.c",
         "patchSetId": 5
@@ -2179,6 +2202,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5c47125_6a1524c1",
+        "filename": "secure_fw/partitions/crypto/crypto_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80 columns",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 81
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75250b25_b2c5d19d",
+        "filename": "secure_fw/partitions/crypto/crypto_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "do we need these two?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbd59ba_a395abbb",
+        "filename": "secure_fw/partitions/crypto/crypto_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80 columns",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 84
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6b0a0ae_00d6cf1c",
         "filename": "secure_fw/partitions/crypto/crypto_hash.c",
         "patchSetId": 5
@@ -2367,6 +2459,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0937bb59_99b5759e",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "tfm defines its own out_vec in tfm_crypto_call_srv, and has not assigned a valid value for it.",
+      "parentUuid": "7a75d8d3_307ecc59",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a827028f_706e3fb4",
         "filename": "secure_fw/partitions/crypto/crypto_hash.c",
         "patchSetId": 5
@@ -2436,6 +2552,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8d58a02_17729745",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80 columns",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 81
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80867d79_bc3236da",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 5
@@ -2452,6 +2591,282 @@
         "startChar": 54,
         "endLine": 366,
         "endChar": 60
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39ea953_bcc7f204",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80 columns",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 81
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211bf9ce_20ae4073",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "suggest to use macros defined in interface/include/tfm_crypto_defs.h, otherwise it will be a little confused.",
+      "range": {
+        "startLine": 385,
+        "startChar": 28,
+        "endLine": 385,
+        "endChar": 30
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0780eac8_13a7cddd",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "I think this can be removed, right?",
+      "range": {
+        "startLine": 393,
+        "startChar": 38,
+        "endLine": 393,
+        "endChar": 43
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972f2a35_bff85e01",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80 columns",
+      "range": {
+        "startLine": 145,
+        "startChar": 49,
+        "endLine": 145,
+        "endChar": 83
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5303ed4c_ea2ec9f5",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "suggest to rename it as handle_in, it will be better to reflect the where is the handle come from and aligns with \u0027handle_out\u0027",
+      "range": {
+        "startLine": 150,
+        "startChar": 13,
+        "endLine": 150,
+        "endChar": 19
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fa19b8_5514de4c",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "better to use \u0027handle\u0027 to align",
+      "range": {
+        "startLine": 166,
+        "startChar": 45,
+        "endLine": 166,
+        "endChar": 59
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658bcd2f_a3692784",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 85
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bdf711_b182b3ba",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 83
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44bfe44_b9b4d6fc",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 83
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54450656_0da016b4",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "Suggest move \u0027int32_t partition_id \u003d MBEDTLS_SVC_KEY_ID_GET_OWNER_ID(*encoded_key);\u0027 definition here since only key derivation output key uses it.",
+      "range": {
+        "startLine": 235,
+        "startChar": 55,
+        "endLine": 235,
+        "endChar": 68
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2fec3de_056ba84e",
+        "filename": "secure_fw/partitions/crypto/crypto_key_management.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 83
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650b95c2_97938c95",
+        "filename": "secure_fw/partitions/crypto/crypto_key_management.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-12T07:54:24Z",
+      "side": 1,
+      "message": "over 80",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 81
       },
       "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
