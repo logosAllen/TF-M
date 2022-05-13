@@ -16,6 +16,155 @@
       "message": "Let me firstly thank you for the valuable feedback Sherry and David, this is very helpful!\n\nBased on the comments I did some more refactoring to make the solution more generic for platforms. Now we don\u0027t enforce the pattern of differentiation of the nonce by a global counter to all platforms. We define a get_nonce function and each platform can decide how it wants to differentiate its nonces. \n\nAdditionally the context for the AEAD operation is again defined by the platform. Along with the seter functions platforms can define a context that match their need. \n\nRegarding the comment about allowing only integrity checking using a tag. The current solution can be easily extended to allow this feature I think. We will have to just define another cmake variable which will enable it. In my opinion it is better to have different functions for the tag only to avoid confusing the users on what feature they enable. \n\nRegarding the PS double encryption, Sherry proposed to filter the client_id in order to filter out PS objects. I implemented this proposal in the latest change and I did some local tests to verify that it works with good results. \n\nRegarding the documentation, I am happy to write the documents that describe the functionality and how platforms can apply this to their solution. I didn\u0027t do it yet since the design is still under review here. If the current design is accepted I will provide the documents soon.\n\nI will be unavailable until next week, but I will address any more comments soon afterwards.",
       "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11926587_0112e9b9",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_hal_its_encryption.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T09:15:00Z",
+      "side": 1,
+      "message": "Better add\n#ifndef __TFM_HAL..._H__\n#define __TFM_HAL..._H__\nhere to avoid possible multiple include.",
+      "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb6d539_ec2788f1",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T09:15:00Z",
+      "side": 1,
+      "message": "I am not an expert in cryptographic.\nIs this API a general one in AEAD encryption? Is label input a general requiredment for aead encryption? I noticed that PSA aead encrypt API does not require a label input. \n\npsa_status_t psa_aead_encrypt(psa_key_id_t key,\n                              psa_algorithm_t alg,\n                              const uint8_t *nonce,\n                              size_t nonce_length,\n                              const uint8_t *additional_data,\n                              size_t additional_data_length,\n                              const uint8_t *plaintext,\n                              size_t plaintext_length,\n                              uint8_t *ciphertext,\n                              size_t ciphertext_size,\n                              size_t *ciphertext_length)",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 54
+      },
+      "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7533d37d_ba5fd9f3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T09:15:00Z",
+      "side": 1,
+      "message": "This field is not stored in into the file metadata. I think there is no need to include this field in this struct.",
+      "range": {
+        "startLine": 185,
+        "startChar": 12,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2adf3a81_8106b01a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T09:15:00Z",
+      "side": 1,
+      "message": "Need @Andrew Thoelke\u0027s help to check whether the add content is OK.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe23d9d4_d7fe9bed",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T09:15:00Z",
+      "side": 1,
+      "message": "The size_max field of the file should has been set outside of this function.",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 37
+      },
+      "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a903ab3_85416463",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T09:15:00Z",
+      "side": 1,
+      "message": "Better add\n#ifndef __ITS_..._H__\n#define __ITS_..._H__\nto avoid multiple include.",
+      "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9eb3f2e_a3a14f59",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T09:15:00Z",
+      "side": 1,
+      "message": "This check can be moved after getting the file info: line 401.",
+      "range": {
+        "startLine": 424,
+        "startChar": 4,
+        "endLine": 427,
+        "endChar": 9
+      },
+      "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
