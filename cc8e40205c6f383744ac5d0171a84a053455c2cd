@@ -171,6 +171,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7241619b_3106b7e8",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-05-13T21:37:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3aacc60_ca0090b9",
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26d5fef0_000d5c88",
@@ -213,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7055378_d2f21227",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-05-13T21:37:50Z",
+      "side": 1,
+      "message": "ok ,for FLASH_DRIVER_LIST documentation. For the flag in cmake; it forces platform to have a dedicated file.c for this purpose. I think , it is not really more flexible with the cmake flag.",
+      "parentUuid": "c5fb5159_4b69e190",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40f92281_77e4b568",
         "filename": "bl2/src/default_flash_map.c",
         "patchSetId": 3
@@ -224,6 +266,30 @@
       "writtenOn": "2022-05-05T11:14:04Z",
       "side": 1,
       "message": "FLASH_DEV_NAME_3 is only used when #if (MCUBOOT_IMAGE_NUMBER \u003d\u003d 2). Please add that condition check.",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7e78eb_ad6812d1",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-05-13T21:37:50Z",
+      "side": 1,
+      "message": "also for FLASH_DEV_NAME_1",
+      "parentUuid": "40f92281_77e4b568",
       "range": {
         "startLine": 67,
         "startChar": 5,
@@ -247,6 +313,30 @@
       "writtenOn": "2022-05-05T11:14:04Z",
       "side": 1,
       "message": "I guess \"!\" is added by mistake here.\nAnd better use the #if defined(MCUBOOT_SWAP_USING_SCRATCH) condition for FLASH_DEV_NAME_SCRATCH.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd07481f_9ba4caa8",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-05-13T21:37:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9be65275_bc8d8303",
       "range": {
         "startLine": 70,
         "startChar": 4,
@@ -329,6 +419,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "2349f030_b0816a57",
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9007d9b_73588242",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-05-13T21:37:50Z",
+      "side": 1,
+      "message": "I think ,it is needed for the same reason as flash_map_entry_num is needed.",
+      "parentUuid": "9513db0d_89207506",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 33
+      },
       "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
