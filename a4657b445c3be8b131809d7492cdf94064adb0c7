@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4caff0_8f6589d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-13T07:07:51Z",
+      "side": 1,
+      "message": "I am not changing the concept \u0027SPRTL\u0027 and ‘SPRT\u0027.\n\nJust the folder name \u0027sprt\u0027 is strange if one user did not read our design document, hence I want rename the folder to make the purpose clearer: This folder is a runtime library for partitions.\n\nAnd for those names contains sprt already in files or variables, I want to keep them.\n\nLast comment from David I changed the sprt -\u003e rt -- When I first saw the comment I think that is rational but after the patch is created I think it is a minor one. So forget it, as I have already changed that.",
+      "parentUuid": "fce4a2f7_9431191b",
+      "revId": "a4657b445c3be8b131809d7492cdf94064adb0c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9affd099_8e5b2297",
