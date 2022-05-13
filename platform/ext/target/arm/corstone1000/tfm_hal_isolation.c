@@ -10,11 +10,7 @@
 #include "tfm_multi_core.h"
 #include "tfm_hal_isolation.h"
 #include "mpu_config.h"
-
-#define HANDLE_ATTR_PRIV_POS            1U
-#define HANDLE_ATTR_PRIV_MASK           (0x1UL << HANDLE_ATTR_PRIV_POS)
-#define HANDLE_ATTR_NS_POS              0U
-#define HANDLE_ATTR_NS_MASK             (0x1UL << HANDLE_ATTR_NS_POS)
+#include "mmio_defs.h"
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 
@@ -85,38 +81,6 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     arm_mpu_enable();
 
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
-    return TFM_HAL_SUCCESS;
-}
-
-enum tfm_hal_status_t tfm_hal_memory_check(void *boundaries,
-                                           uintptr_t base,
-                                           size_t size,
-                                           uint32_t access_type)
-{
-    enum tfm_status_e status;
-    uint32_t flags;
-
-    if ((access_type & TFM_HAL_ACCESS_READWRITE) == TFM_HAL_ACCESS_READWRITE) {
-        flags |= MEM_CHECK_MPU_READWRITE;
-    } else if (access_type & TFM_HAL_ACCESS_READABLE) {
-        flags |= MEM_CHECK_MPU_READ;
-    } else {
-        return TFM_HAL_ERROR_INVALID_INPUT;
-    }
-
-    if (!((uint32_t)boundaries & HANDLE_ATTR_PRIV_MASK)) {
-        flags |= MEM_CHECK_MPU_UNPRIV;
-    }
-
-    if ((uint32_t)boundaries & HANDLE_ATTR_NS_MASK) {
-        flags |= MEM_CHECK_NONSECURE;
-    }
-
-    status = tfm_has_access_to_region((const void *)base, size, flags);
-    if (status != TFM_SUCCESS) {
-         return TFM_HAL_ERROR_MEM_FAULT;
-    }
-
     return TFM_HAL_SUCCESS;
 }
 

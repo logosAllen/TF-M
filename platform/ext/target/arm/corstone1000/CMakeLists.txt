@@ -76,6 +76,7 @@ target_sources(platform_s
         fw_update_agent/uefi_capsule_parser.c
         fw_update_agent/fwu_agent.c
         $<$<BOOL:${TFM_S_REG_TEST}>:${CMAKE_CURRENT_SOURCE_DIR}/target_cfg.c>
+        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_multi_core.c
 )
 
 if (PLATFORM_IS_FVP)
