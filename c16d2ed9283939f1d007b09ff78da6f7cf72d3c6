@@ -33,6 +33,41 @@
       "message": "Nightly CI passed https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/400/",
       "revId": "c16d2ed9283939f1d007b09ff78da6f7cf72d3c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625831e2_c7e29591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T09:26:43Z",
+      "side": 1,
+      "message": "Sorry, this is a per-patch test. Started a nightly test https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/98/",
+      "parentUuid": "6f3d5bec_93bf4410",
+      "revId": "c16d2ed9283939f1d007b09ff78da6f7cf72d3c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67593e49_fefd0eee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T09:26:43Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/98/",
+      "revId": "c16d2ed9283939f1d007b09ff78da6f7cf72d3c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
