@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ab068e_bf940bc5",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:21:17Z",
+      "side": 1,
+      "message": "A regression test suite can be added to verify whether the new secure partition works as expected.",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 554,
+        "endChar": 12
+      },
+      "revId": "3e98ea5c1aa609eeac934bb1ee2ce98b7b1fe732",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9698540_7671ee15",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:21:17Z",
+      "side": 1,
+      "message": "Refer to `this document \u003chttps://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/tfm_test_suites_addition.rst\u003e`_ for the details of adding a regression test suite.",
+      "range": {
+        "startLine": 554,
+        "startChar": 14,
+        "endLine": 555,
+        "endChar": 105
+      },
+      "revId": "3e98ea5c1aa609eeac934bb1ee2ce98b7b1fe732",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7525b7_96421ead",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:21:17Z",
+      "side": 1,
+      "message": "require a dedicated RoT service.",
+      "range": {
+        "startLine": 557,
+        "startChar": 21,
+        "endLine": 557,
+        "endChar": 48
+      },
+      "revId": "3e98ea5c1aa609eeac934bb1ee2ce98b7b1fe732",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da80f4e1_05dc4fa6",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:21:17Z",
+      "side": 1,
+      "message": "the RoT service for test",
+      "range": {
+        "startLine": 557,
+        "startChar": 73,
+        "endLine": 558,
+        "endChar": 8
+      },
+      "revId": "3e98ea5c1aa609eeac934bb1ee2ce98b7b1fe732",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
