@@ -49,7 +49,6 @@ target_link_libraries(tfm_psa_rot_partition_psa_proxy
     PRIVATE
         tfm_secure_api
         psa_interface
-        secure_fw
         platform_s
 )
 

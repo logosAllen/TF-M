@@ -76,8 +76,6 @@ target_link_libraries(platform_s
         platform_region_defs
         tfm_fih_headers
     PRIVATE
-        psa_interface
-        tfm_secure_api
         tfm_partition_defs
         tfm_spm
         $<$<BOOL:${PLATFORM_DEFAULT_ATTEST_HAL}>:tfm_sprt>

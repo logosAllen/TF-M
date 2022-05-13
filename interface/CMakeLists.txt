@@ -39,11 +39,6 @@ add_dependencies(psa_interface
     tfm_generated_files
 )
 
-target_link_libraries(psa_interface
-    INTERFACE
-        tfm_partition_defs
-)
-
 target_compile_definitions(psa_interface
     INTERFACE
         $<$<BOOL:${TFM_PSA_API}>:TFM_PSA_API>
