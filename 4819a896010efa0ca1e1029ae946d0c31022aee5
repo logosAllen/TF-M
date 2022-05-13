@@ -16,6 +16,172 @@
       "message": "Fixed comments. Will go through the remaining ones later today. Please double check I did not miss anything.",
       "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f72b14_0e1a1412",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:14:10Z",
+      "side": 1,
+      "message": "Need more spaces ? :)",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 51
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36eb9d5_dbd43812",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:14:10Z",
+      "side": 1,
+      "message": "I\u0027d suggest to use uint8_t value instead of bit masking.\nThose algorithms are naturally exclusive. It is unnecessary to use bit mask to distinguish them.",
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb69521_7eb74b1f",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:14:10Z",
+      "side": 1,
+      "message": "It is off-topic and nitpicking:\nDo you mind adding parameters in API_DISPATCH()?\n\n    #define API_DISPATCH(in_vec, out_vec)                        \\\n            tfm_ns_interface_dispatch(                           \\\n            (veneer_fn)tfm_crypto_psa_library_dispatcher_veneer, \\\n            (uint32_t)(in_vec), IOVEC_LEN(in_vec),               \\\n            (uint32_t)(out_vec), IOVEC_LEN(out_vec))\n\nIn current macro definition, it implicitly enforces all the functions below to declare input/output vectors as in_vec/out_vec respectively.\nSpecifying the in_vec and out_vec as parameters can make function implementation more flexible.\n\nPlease feel free to ignore it if you think it is irrelevant to this patch",
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c91246_6e13edba",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:14:10Z",
+      "side": 1,
+      "message": "I\u0027d suggest to avoid using \"library\" term here.\nIt might confuse users between \"crypto in library model\" and \"crypto library\".",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7210caec_881165f4",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:14:10Z",
+      "side": 1,
+      "message": "I must miss something. Why not putting the implementation in each case into a static inline function?\nIt can be a bit complex to review and maintain a code block in each case.",
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9757e8f_5b77b790",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:14:10Z",
+      "side": 1,
+      "message": "Imoo, it can be unnecessary to mention \"library\" here.\nMbed TLS can be considered as a \"library\" while this interface belongs to Crypto partition.\n\nCan we just name it\n\n    tfm_crypto_psa_alg_dispatcher()",
+      "range": {
+        "startLine": 245,
+        "startChar": 28,
+        "endLine": 245,
+        "endChar": 35
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "339ab92a_f1848167",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:14:10Z",
+      "side": 1,
+      "message": "Why not checking if key_id in iov is valid?",
+      "range": {
+        "startLine": 380,
+        "startChar": 4,
+        "endLine": 380,
+        "endChar": 20
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff96303_489fb35c",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-13T11:14:10Z",
+      "side": 1,
+      "message": "I fully agree to this idea to dispatch diverse algorithms.\n\nI\u0027m just wondering if the function_id encoding can use specific uint8_t value, instead of bit mask.\nUsing bit mask in the upper 8 bits of function_id implies that only 8 groups of algorithms can be supported.\nIf there is a new algorithm group, or an existing algorithm groups is divided into 2 (such as key derivation and key agreement), this encoding will run out of bits.\n\nI\u0027d suggest to define a group of internal values for those algorithms. For example,\n\n    #define KEY_MODULE_ID      0x1\n    #define HASH_MODULE_ID     0x2\n    ...\n\ninstead of hard-coding those shifts here.\n\nFurthermore, those if/else can be simplified into switch/case, with definition of bit shift\n\n     #define CRYPTO_MODULE_ID_MASK     0xFF\n     #define CRYPTO_MODULE_ID_SHIFT    24\n\n     module_id \u003d (iov-\u003efunction_id \u003e\u003e CRYPTO_MODULE_ID_SHIFT) \u0026 CRYPTO_MODULE_ID_MASK);\n\n     switch(module) {\n     case(KEY_MODULE_ID):\n         ...\n     case(HASH_MODULE_ID):\n         ...",
+      "range": {
+        "startLine": 391,
+        "startChar": 28,
+        "endLine": 391,
+        "endChar": 30
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
