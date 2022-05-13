@@ -73,7 +73,7 @@ const struct memory_region_limits memory_regions = {
 #endif /* BL2 */
 };
 
-static struct mpu_armv8m_dev_t dev_mpu = { MPU_BASE };
+static struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 
 /* Allows software, via SAU, to define the code region as a NSC */
 #define NSCCFG_CODENSC  1
@@ -229,12 +229,12 @@ enum tfm_plat_err_t nvic_interrupt_target_state_cfg(void)
 
 enum mpu_armv8m_error_t mpu_enable(uint32_t privdef_en, uint32_t hfnmi_en)
 {
-    return mpu_armv8m_enable(&dev_mpu, privdef_en, hfnmi_en);
+    return mpu_armv8m_enable(&dev_mpu_s, privdef_en, hfnmi_en);
 }
 
 enum mpu_armv8m_error_t mpu_disable(void)
 {
-    return mpu_armv8m_disable(&dev_mpu);
+    return mpu_armv8m_disable(&dev_mpu_s);
 }
 
 enum mpu_armv8m_error_t mpu_region_enable(
@@ -244,17 +244,17 @@ enum mpu_armv8m_error_t mpu_region_enable(
         return MPU_ARMV8M_ERROR;
     }
 
-    return mpu_armv8m_region_enable(&dev_mpu, region_cfg);
+    return mpu_armv8m_region_enable(&dev_mpu_s, region_cfg);
 }
 
 enum mpu_armv8m_error_t mpu_region_disable(uint32_t region_nr)
 {
-    return mpu_armv8m_region_disable(&dev_mpu, region_nr);
+    return mpu_armv8m_region_disable(&dev_mpu_s, region_nr);
 }
 
 enum mpu_armv8m_error_t mpu_clean(void)
 {
-    return mpu_armv8m_clean(&dev_mpu);
+    return mpu_armv8m_clean(&dev_mpu_s);
 }
 
 /*----------------- NVIC interrupt enabling for S peripherals ----------------*/
