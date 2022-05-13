@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "463856b0_fd0a3e0d",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-13T05:38:25Z",
+      "side": 1,
+      "message": "Any suggestions from your preference?",
+      "parentUuid": "788acc7f_53197a32",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 46
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d4ce224_72c843a9",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
