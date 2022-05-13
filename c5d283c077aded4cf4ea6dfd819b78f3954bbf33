@@ -190,6 +190,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd1d63a_ff67c610",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-13T05:49:44Z",
+      "side": 1,
+      "message": "I have no preferences.\nI was literally asking the question - I don\u0027t even know if it is possibile.",
+      "parentUuid": "463856b0_fd0a3e0d",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 46
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d4ce224_72c843a9",
@@ -368,6 +392,30 @@
       "side": 1,
       "message": "NULL is the parameter for spm_thread_fn function. There is no parameter required for spm_thread_fn.",
       "parentUuid": "996bfe38_069cc65a",
+      "range": {
+        "startLine": 136,
+        "startChar": 30,
+        "endLine": 136,
+        "endChar": 34
+      },
+      "revId": "c5d283c077aded4cf4ea6dfd819b78f3954bbf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e853382_d58cdb77",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-13T05:49:44Z",
+      "side": 1,
+      "message": "Ah, sorry, my bad.\nI thought it was the pfnlr parameter.",
+      "parentUuid": "5c9d4ed4_7deb52f3",
       "range": {
         "startLine": 136,
         "startChar": 30,
