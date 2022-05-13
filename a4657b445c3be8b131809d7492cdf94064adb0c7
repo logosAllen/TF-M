@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce4a2f7_9431191b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-13T06:43:48Z",
+      "side": 1,
+      "message": "Are you renaming all the SPRT or the directory name only?",
+      "revId": "a4657b445c3be8b131809d7492cdf94064adb0c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9affd099_8e5b2297",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-13T06:43:48Z",
+      "side": 1,
+      "message": "Runtime",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 15
+      },
+      "revId": "a4657b445c3be8b131809d7492cdf94064adb0c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aec3bfc_5f76266a",
+        "filename": "secure_fw/partitions/lib/runtime/include/sprt_main.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-13T06:43:48Z",
+      "side": 1,
+      "message": "runtime_main.h",
+      "revId": "a4657b445c3be8b131809d7492cdf94064adb0c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
