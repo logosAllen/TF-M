@@ -7,11 +7,11 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "mmio_defs.h"
 #include "tfm_api.h"
 #include "tfm_hal_defs.h"
 #include "tfm_hal_isolation.h"
 #include "tfm_multi_core.h"
-#include "mmio_defs.h"
 
 enum tfm_hal_status_t tfm_hal_memory_check(uintptr_t boundary, uintptr_t base,
                                            size_t size, uint32_t access_type)

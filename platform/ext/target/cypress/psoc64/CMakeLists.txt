@@ -117,7 +117,7 @@ target_sources(platform_s
         ${PLATFORM_DIR}/ext/common/tfm_hal_nvic.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
-        ${PLATFORM_DIR}/ext/common/tfm_hal_isolation_multi_core.c
+        ${PLATFORM_DIR}/ext/common/tfm_hal_memcheck_multi_core.c
 )
 
 target_compile_definitions(platform_s
