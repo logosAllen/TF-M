@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d6448b_f32933c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-16T08:39:00Z",
+      "side": 1,
+      "message": "The intention and solution are good. The only thing is I had expected to limit the FIH usage in platform only. Hence we got two solutions here:\n\n- First move some part into platform folder, because these part is coupled with system code (CMSIS e.g.) which is not common. Moving part of the code into platform/common make it as the platform adapter layer for SPM; then apply this patch.\n- Get this patch merged first, and then change the SPM code.\n\nI tend to support the first bullet, and arrage the change may need to cost weeks. Any feedback?",
+      "revId": "cad0288c03e424e0e3eebfb82534d406547da680",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc1ad35c_a7cd8836",
