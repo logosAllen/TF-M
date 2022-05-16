@@ -5,10 +5,10 @@
  *
  */
 
+#include <stdbool.h>
 #include "mmio_defs.h"
 #include "tfm_api.h"
 #include "tfm_hal_defs.h"
-#include "tfm_multi_core.h"
 #include "load/spm_load_api.h"
 
 enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
