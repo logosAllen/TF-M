@@ -11,7 +11,6 @@
 #include "target_cfg.h"
 #include "tfm_api.h"
 #include "tfm_hal_defs.h"
-#include "tfm_multi_core.h"
 #include "tfm_plat_defs.h"
 #include "tfm_peripherals_def.h"
 #include "load/asset_defs.h"

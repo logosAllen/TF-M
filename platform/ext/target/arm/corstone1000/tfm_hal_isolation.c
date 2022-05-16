@@ -5,9 +5,9 @@
  *
  */
 
+#include <stdbool.h>
 #include "tfm_api.h"
 #include "tfm_hal_defs.h"
-#include "tfm_multi_core.h"
 #include "tfm_hal_isolation.h"
 #include "mpu_config.h"
 #include "mmio_defs.h"
