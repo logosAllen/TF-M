@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e069455_521f35f2",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-16T15:51:36Z",
+      "side": 1,
+      "message": "Added the PRELOAD_COMPILE_FOR_CPU_NOT_ARCH flag, and the comments in the toolchain_GNUARM.cmake.",
+      "parentUuid": "51b728b1_5b3c0469",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 1
+      },
+      "revId": "9e887dafbee5c7ed719f4738ee7867cab8b24ae7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "beda603b_673b4382",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 3
@@ -245,6 +269,30 @@
       "writtenOn": "2022-05-12T08:24:42Z",
       "side": 1,
       "message": "We try not to use CMAKE_SYSTEM_PROCESSOR anymore where possible, and in any case testing the string equality is the empty string isn\u0027t the right thing to do (since the empty string is FALSE anyway)",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 7
+      },
+      "revId": "9e887dafbee5c7ed719f4738ee7867cab8b24ae7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d7529b_4863576e",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-16T15:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af0f9ec_f89c0e63",
       "range": {
         "startLine": 146,
         "startChar": 0,
