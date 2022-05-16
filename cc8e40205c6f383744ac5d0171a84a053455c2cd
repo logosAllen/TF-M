@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52c1a5ac_71862368",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-16T04:42:49Z",
+      "side": 1,
+      "message": "Actually you can implement the platform specific flash_driver[] in any existing file, wrapped by PLATFORM_FLASH_LIST. It is optional to add a dedicated file but I do agree it is more clear implementation.\n\nAnyway, it is one of my suggestions. :) Feel free to ignore it.",
+      "parentUuid": "a7055378_d2f21227",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40f92281_77e4b568",
         "filename": "bl2/src/default_flash_map.c",
         "patchSetId": 3
@@ -437,6 +461,30 @@
       "side": 1,
       "message": "I think ,it is needed for the same reason as flash_map_entry_num is needed.",
       "parentUuid": "9513db0d_89207506",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 33
+      },
+      "revId": "cc8e40205c6f383744ac5d0171a84a053455c2cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6797612_c9180b23",
+        "filename": "bl2/src/default_flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-16T04:42:49Z",
+      "side": 1,
+      "message": "ACK.\n\nI proposed this as I suggested above to implement platform specific flash_driver[] in a platform specific .c.\nBoth are just my own suggestions.",
+      "parentUuid": "d9007d9b_73588242",
       "range": {
         "startLine": 78,
         "startChar": 10,
