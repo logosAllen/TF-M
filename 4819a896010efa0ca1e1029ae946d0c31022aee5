@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ba964f_a49b94fb",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1f72b14_0e1a1412",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 51
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36eb9d5_dbd43812",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-05-13T11:14:10Z",
       "side": 1,
       "message": "I\u0027d suggest to use uint8_t value instead of bit masking.\nThose algorithms are naturally exclusive. It is unnecessary to use bit mask to distinguish them.",
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e8d033_7a7e328c",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d36eb9d5_dbd43812",
       "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -75,6 +117,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55c3c66_20e0bf6d",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffb69521_7eb74b1f",
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13c91246_6e13edba",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-05-13T11:14:10Z",
       "side": 1,
       "message": "I\u0027d suggest to avoid using \"library\" term here.\nIt might confuse users between \"crypto in library model\" and \"crypto library\".",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f93cc5_c3e7038e",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-16T12:01:08Z",
+      "side": 1,
+      "message": "Agree, will rename to tfm_crypto_api_shim_layer",
+      "parentUuid": "13c91246_6e13edba",
       "range": {
         "startLine": 17,
         "startChar": 17,
@@ -117,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bf4b087_1bf00008",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-16T12:01:08Z",
+      "side": 1,
+      "message": "I am not really sure that would really help? To have a static inline function per block, we would need to have a function with the same parameters (in_vec, out_vec) per each block. And then perform the unpacking of the parameters in each inline function to finally call the low level API. But that does not really add much in terms of readability or maintenability, as you would just be moving the code in the block to a static inline function but the code would be the same.\n\nIn theory, we could save much of the code below just by directly passing the parameters from in_vec/out_vec to the low level APIs, that would reduce source code lines, but would reduce readability in my view:\n\nI.e.\n\ncase TFM_CRYPTO_AEAD_ENCRYPT_SID:\nstatus \u003d psa_aead_encrypt(*encoded_key,\n                          iov-\u003ealg,\n                          aead_pack_input-\u003enonce,\n                          aead_pack_input-\u003enonce_length,\n                          in_vec[2].base, in_vec[2].len,\n                          in_vec[1].base, in_vec[1].len,\n                          out_vec[0].base, out_vec[0].len,\n                          \u0026out_vec[0].len);\n    break;\n\nso all in all I think the proposed solution is the best compromise in terms of readability.",
+      "parentUuid": "7210caec_881165f4",
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9757e8f_5b77b790",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 7
@@ -128,6 +230,30 @@
       "writtenOn": "2022-05-13T11:14:10Z",
       "side": 1,
       "message": "Imoo, it can be unnecessary to mention \"library\" here.\nMbed TLS can be considered as a \"library\" while this interface belongs to Crypto partition.\n\nCan we just name it\n\n    tfm_crypto_psa_alg_dispatcher()",
+      "range": {
+        "startLine": 245,
+        "startChar": 28,
+        "endLine": 245,
+        "endChar": 35
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f9c430_fb1e60f9",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-16T12:01:08Z",
+      "side": 1,
+      "message": "Agree, will change to tfm_crypto_api_dispatcher() (as indeed this is more of an api_dispatcher function)",
+      "parentUuid": "e9757e8f_5b77b790",
       "range": {
         "startLine": 245,
         "startChar": 28,
@@ -163,6 +289,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d3c8aeb_87fbea9b",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-16T12:01:08Z",
+      "side": 1,
+      "message": "This is tricky. As part of each submodule that might use an encoded key, not every function will actually need to use it so some APIs might reach here with an invalid key id. The fact is that to know which API needs a valid key_id or not, I would have to add a flag in the input structure and check that flag at this stage, adding quite a few overhead in terms of code size. \n\nThis is not a problem though because the code here is just concatenating whatever it receives in input with the partition id (it\u0027s just a few cycles overhead). So we take the hit, do the concatenation every time and eventually the value will be just discarded downstream from here if the API will not need to use it.",
+      "parentUuid": "339ab92a_f1848167",
+      "range": {
+        "startLine": 380,
+        "startChar": 4,
+        "endLine": 380,
+        "endChar": 20
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ff96303_489fb35c",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 7
@@ -174,6 +324,30 @@
       "writtenOn": "2022-05-13T11:14:10Z",
       "side": 1,
       "message": "I fully agree to this idea to dispatch diverse algorithms.\n\nI\u0027m just wondering if the function_id encoding can use specific uint8_t value, instead of bit mask.\nUsing bit mask in the upper 8 bits of function_id implies that only 8 groups of algorithms can be supported.\nIf there is a new algorithm group, or an existing algorithm groups is divided into 2 (such as key derivation and key agreement), this encoding will run out of bits.\n\nI\u0027d suggest to define a group of internal values for those algorithms. For example,\n\n    #define KEY_MODULE_ID      0x1\n    #define HASH_MODULE_ID     0x2\n    ...\n\ninstead of hard-coding those shifts here.\n\nFurthermore, those if/else can be simplified into switch/case, with definition of bit shift\n\n     #define CRYPTO_MODULE_ID_MASK     0xFF\n     #define CRYPTO_MODULE_ID_SHIFT    24\n\n     module_id \u003d (iov-\u003efunction_id \u003e\u003e CRYPTO_MODULE_ID_SHIFT) \u0026 CRYPTO_MODULE_ID_MASK);\n\n     switch(module) {\n     case(KEY_MODULE_ID):\n         ...\n     case(HASH_MODULE_ID):\n         ...",
+      "range": {
+        "startLine": 391,
+        "startChar": 28,
+        "endLine": 391,
+        "endChar": 30
+      },
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00db962_8d28e6c0",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-16T12:01:08Z",
+      "side": 1,
+      "message": "Reworked this piece to be more readable and using uint8_t encoding instead of bit masking",
+      "parentUuid": "9ff96303_489fb35c",
       "range": {
         "startLine": 391,
         "startChar": 28,
