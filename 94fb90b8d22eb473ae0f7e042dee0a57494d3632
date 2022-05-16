@@ -303,6 +303,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a990d00e_f4fd8043",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-16T07:17:02Z",
+      "side": 1,
+      "message": "I suggest adding a parameter into tfm_its_get function like: \n    tfm_its_get(..., bool IsTruncate) // IsTruncate indicates whether it is the first get operation and add back the g_fid and g_file_info static variable.\nSo that we can avoid calling the tfm_its_get_asset_info in this file. tfm_its_get_asset_info reads the file system information, so I think it should be under the tfm_its_set/get API. It would be better if we seperate the partition layer and the service layer as much as possible.",
+      "parentUuid": "d72514fd_d9fe903c",
+      "range": {
+        "startLine": 243,
+        "startChar": 13,
+        "endLine": 243,
+        "endChar": 35
+      },
+      "revId": "94fb90b8d22eb473ae0f7e042dee0a57494d3632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4473a32_e55398ce",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
         "patchSetId": 4
@@ -338,6 +362,30 @@
       "side": 1,
       "message": "This parameter is passed to its_flash_fs_file_write finally.\nAnd in the original code, param of its_flash_fs_file_write changes every time.",
       "parentUuid": "d4473a32_e55398ce",
+      "range": {
+        "startLine": 256,
+        "startChar": 52,
+        "endLine": 256,
+        "endChar": 66
+      },
+      "revId": "94fb90b8d22eb473ae0f7e042dee0a57494d3632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dd5e22_50e7055f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-16T07:17:02Z",
+      "side": 1,
+      "message": "Checked again. The \u0027max_size\u0027 is ignored in the later loops. It should work then.",
+      "parentUuid": "e7243554_59491b13",
       "range": {
         "startLine": 256,
         "startChar": 52,
