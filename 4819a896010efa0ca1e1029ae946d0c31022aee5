@@ -219,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47a2a111_f3b2f357",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-17T04:50:29Z",
+      "side": 1,
+      "message": "My purpose is to simplify the main dispatch routine. Therefore it is more flexible and easier to maintain the main dispatch routine and each operation function.\n\nThe multi-line case block can be wrapped into a static inline function to simplify the block under the \"case\":\n \n    STATIC_INLINE psa_status_t aead_encrypt(*iov, in_vec[], out_vec[])\n    {\n        const struct tfm_crypto_aead_pack_input *aead_pack_input \u003d\n                                                                 \u0026iov-\u003eaead_in;\n        const uint8_t *nonce \u003d aead_pack_input-\u003enonce;\n        size_t nonce_length \u003d aead_pack_input-\u003enonce_length;\n\n        const uint8_t *plaintext \u003d in_vec[1].base;\n        size_t plaintext_length \u003d in_vec[1].len;\n        uint8_t *ciphertext \u003d out_vec[0].base;\n        size_t ciphertext_size \u003d out_vec[0].len;\n        const uint8_t *additional_data \u003d in_vec[2].base;\n        size_t additional_data_length \u003d in_vec[2].len;\n        /* Initialise ciphertext_length to zero. */\n        out_vec[0].len \u003d 0;\n\n        return psa_aead_encrypt(*encoded_key, iov-\u003ealg, nonce, nonce_length,\n                                additional_data, additional_data_length,\n                                plaintext, plaintext_length,\n                                ciphertext, ciphertext_size, \u0026out_vec[0].len);\n    }\n\nI\u0027m also wondering if the multi-part operation can be wrapped together with tfm_crypto_operation_handling(), to simplify the routine.\n\n    STATIC_INLINE psa_status_t aead_decrypt_setup(*iov, *encoded_key)\n    {\n        uint32_t handle \u003d iov-\u003eop_handle;\n        uint32_t *handle_out \u003d NULL;\n        psa_aead_operation_t *operation \u003d NULL;\n\n        status \u003d tfm_crypto_operation_handling(TFM_CRYPTO_AEAD_OPERATION,\n                                               TFM_CRYPTO_FUNCTION_TYPE_SETUP,\n                                               handle, \u0026handle_out, out_vec,\n                                               (void **)\u0026operation);\n        if (status !\u003d PSA_SUCCESS) {\n            return status;\n        }\n\n        status \u003d psa_aead_decrypt_setup(operation, *encoded_key, iov-\u003ealg);\n        if (status !\u003d PSA_SUCCESS) {\n            /* Release the operation context, ignore if the operation fails. */\n            (void)tfm_crypto_operation_release(handle_out);\n        }\n\n        return status;\n    }\n\nTherefore, eventually the main routine is simplified. Each case block can be maintained in its static inline function respectively.\nThe switch/case for operation handling can be simplified as well.\n\n    psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],\n                                           psa_outvec out_vec[],\n                                           mbedtls_svc_key_id_t *encoded_key)\n    {\n        const struct tfm_crypto_pack_iovec *iov \u003d in_vec[0].base;\n    \n        switch (iov-\u003efunction_id) {\n            case TFM_CRYPTO_AEAD_ENCRYPT_SID:\n                 return aead_encrypt(...);\n            ...\n            case TFM_CRYPTO_AEAD_DECRYPT_SETUP_SID:\n                 return aead_decrypt_setup(...);\n            ...\n            default:\n                 return PSA_ERROR_NOT_SUPPORTED;\n        }\n\n        return PSA_ERROR_CORRUPTION_DETECTED;\n    }\n\nEach multi-part operation inline function may contain duplicated calling of operation handling and release. But these duplicated code can be made up by the removal of switch/case of function_type.",
+      "parentUuid": "7bf4b087_1bf00008",
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9757e8f_5b77b790",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 7
