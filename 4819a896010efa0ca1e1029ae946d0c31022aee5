@@ -291,6 +291,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c20aa22_bd312fc7",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-17T11:50:14Z",
+      "side": 1,
+      "message": "I see your point, but would like to stress that if a developer needs to change anything that is specific to any API, the relevant code is currently all contained in the relevant brackets of the switch/block construct. No need to touch anything outside of that. In fact, most of the code in the brackets is just explicitly mapping in_vec/out_vec to a variable name, that\u0027s why I am bit perplexed in having separate functions just for that. Those functions will just look like (another)wrapper on top of the API exposed by the low level library.\n\n@Summer, what do you think?",
+      "parentUuid": "8c069883_c81b7300",
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9757e8f_5b77b790",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 7
