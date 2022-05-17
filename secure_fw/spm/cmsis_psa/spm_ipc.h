@@ -380,11 +380,6 @@ psa_handle_t tfm_spm_to_user_handle(struct conn_handle_t *handle_instance);
  */
 struct conn_handle_t *tfm_spm_to_handle_instance(psa_handle_t user_handle);
 
-/**
- * \brief Move to handler mode by a SVC for specific purpose
- */
-void tfm_core_handler_mode(void);
-
 void update_caller_outvec_len(struct conn_handle_t *handle);
 
 /*
