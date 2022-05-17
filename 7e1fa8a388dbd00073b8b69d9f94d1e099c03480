@@ -335,6 +335,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c47ffca_13105b6e",
+        "filename": "secure_fw/partitions/crypto/crypto_cipher.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-17T13:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1aa84d_04807277",
+      "revId": "7e1fa8a388dbd00073b8b69d9f94d1e099c03480",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b2141f8_24023668",
@@ -372,6 +390,30 @@
       "side": 1,
       "message": "Good catch, yes the operation needs to be freed.",
       "parentUuid": "6b2141f8_24023668",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 31
+      },
+      "revId": "7e1fa8a388dbd00073b8b69d9f94d1e099c03480",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de31688a_c2b2f6ed",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-17T13:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5ebc2a_0158805c",
       "range": {
         "startLine": 134,
         "startChar": 8,
