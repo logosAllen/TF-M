@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d011618d_1ac30cb6",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-17T08:36:55Z",
+      "side": 1,
+      "message": "I think this was added in the original service to accomodate the case where multiple consecutive aborts must always return SUCCESS.",
+      "parentUuid": "0d8148a1_19204983",
+      "range": {
+        "startLine": 68,
+        "startChar": 40,
+        "endLine": 68,
+        "endChar": 65
+      },
+      "revId": "7e1fa8a388dbd00073b8b69d9f94d1e099c03480",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8182f94_10e4d896",
         "filename": "secure_fw/partitions/crypto/crypto_aead.c",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-17T04:50:29Z",
       "side": 1,
       "message": "Are the two branches actually identical?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 62
+      },
+      "revId": "7e1fa8a388dbd00073b8b69d9f94d1e099c03480",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e3ae8a_252546c4",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-17T08:36:55Z",
+      "side": 1,
+      "message": "in the release_operation_and_return we ignore the return value of the operation_release(), while in the else {} branch we return the status from the operation_release().",
+      "parentUuid": "e8182f94_10e4d896",
       "range": {
         "startLine": 136,
         "startChar": 0,

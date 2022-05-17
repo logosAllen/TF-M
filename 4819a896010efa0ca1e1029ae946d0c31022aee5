@@ -237,6 +237,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e47978e7_3fe405e1",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-17T08:36:55Z",
+      "side": 1,
+      "message": "I will give it a try on the second half of your comment, i.e check if code size does not increase with moving the operation_handling in each block instead of having it centralized as it is right now.\n\nRegarding the first part, i.e. moving to static functions, I am not really sure that improves readability, in fact we\u0027re just moving some code lines from the block to the static function. But if this is a strong requirement on your side, I will accomodate that change as well.",
+      "parentUuid": "47a2a111_f3b2f357",
+      "revId": "4819a896010efa0ca1e1029ae946d0c31022aee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9757e8f_5b77b790",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 7
