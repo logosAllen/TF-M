@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0872adf1_ddb53902",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-17T10:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b227d7e_b4a7c921",
+      "range": {
+        "startLine": 15,
+        "startChar": 39,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "7e1fa8a388dbd00073b8b69d9f94d1e099c03480",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "692f9a1f_9675ce53",
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b06ff5a_86d0b844",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-17T10:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "692f9a1f_9675ce53",
+      "range": {
+        "startLine": 19,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "7e1fa8a388dbd00073b8b69d9f94d1e099c03480",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4c9aff5_0ed9a145",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-05-17T09:02:02Z",
       "side": 1,
       "message": "Do we need to add the check?\n\nif (status \u003d\u003d PSA_SUCCESS) {\n    *data_length \u003d out_vec[0].len;\n}\n\notherwise it will be no meaningful to do value copy operation.",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 34
+      },
+      "revId": "7e1fa8a388dbd00073b8b69d9f94d1e099c03480",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88032039_0332fdac",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-17T10:34:45Z",
+      "side": 1,
+      "message": "I believe this is not strictly required. In case of failure, we will just get whatever the backend has decided is the proper value for len. The backend might indeed provide the default value from the FF framework, or might initalise those fields by itself. I don\u0027t think we should put the logic for handling those cases in the interfaces here which should just act as a transport mechanism from/to the service and the backend.",
+      "parentUuid": "f4c9aff5_0ed9a145",
       "range": {
         "startLine": 144,
         "startChar": 2,
