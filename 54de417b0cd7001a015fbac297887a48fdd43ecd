@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad022662_21e2934d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000512
+      },
+      "writtenOn": "2022-05-18T09:40:54Z",
+      "side": 1,
+      "message": "Hi David,\n\n* I think checking CONFIG_TFM_ENABLE_FPU alone should be enough in most cases, let me fix these.\n* Regarding CONFIG_TFM_FP\u003dhard, it applies to both SPE and NSPE as of TF-M v1.6.0. The floating point compiler flags are applied to platform_ns[1].\n\n[1] https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/CMakeLists.txt?h\u003dTF-Mv1.6.0#n139",
+      "parentUuid": "3e4b4359_6d3e8e4f",
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b39fddaf_3717a0d2",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2022-05-18T07:39:38Z",
       "side": 1,
       "message": "I think this is optional as tfm_spm links platform_s.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 65
+      },
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e5e899_e553e2d0",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000512
+      },
+      "writtenOn": "2022-05-18T09:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b39fddaf_3717a0d2",
       "range": {
         "startLine": 112,
         "startChar": 8,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dace82be_6519d9c3",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000512
+      },
+      "writtenOn": "2022-05-18T09:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bdd2142_166550d7",
+      "range": {
+        "startLine": 270,
+        "startChar": 80,
+        "endLine": 270,
+        "endChar": 81
+      },
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15b10a5_43dfa8d2",
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c0d020_9497ce57",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000512
+      },
+      "writtenOn": "2022-05-18T09:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15b10a5_43dfa8d2",
+      "range": {
+        "startLine": 273,
+        "startChar": 80,
+        "endLine": 273,
+        "endChar": 83
+      },
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26c31d5b_f873dbaa",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-05-18T07:45:46Z",
       "side": 1,
       "message": "Is CONFIG_TFM_FP check still necessary here?",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 18
+      },
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83471fbc_cf5ab502",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000512
+      },
+      "writtenOn": "2022-05-18T09:40:54Z",
+      "side": 1,
+      "message": "Good catch, it\u0027s not needed anymore. I\u0027ve also cleaned some other checks.",
+      "parentUuid": "26c31d5b_f873dbaa",
       "range": {
         "startLine": 213,
         "startChar": 5,
