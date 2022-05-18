@@ -5351,6 +5351,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38f5d7c_88e92fe4",
+        "filename": "secure_fw/partitions/crypto/crypto_key_management.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-18T14:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2fec3de_056ba84e",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 83
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650b95c2_97938c95",
@@ -5364,6 +5388,30 @@
       "writtenOn": "2022-05-12T07:54:24Z",
       "side": 1,
       "message": "over 80",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 81
+      },
+      "revId": "4b3e7d6cba7b4f869963e54ddd19322136ed40d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec12c68d_c95adfaf",
+        "filename": "secure_fw/partitions/crypto/crypto_key_management.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-18T14:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "650b95c2_97938c95",
       "range": {
         "startLine": 51,
         "startChar": 0,

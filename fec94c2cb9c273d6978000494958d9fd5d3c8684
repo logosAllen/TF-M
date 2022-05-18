@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c7f837_961f9dbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-18T14:45:59Z",
+      "side": 1,
+      "message": "Reworked the operation handling function should be clearly separated now. Re-measured again code size reduction and this brings profile small from ~60KB to ~55KB",
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
