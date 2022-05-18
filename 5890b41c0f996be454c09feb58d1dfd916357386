@@ -166,6 +166,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e740d4cc_df8bb1d1",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-18T10:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "170ad32f_8c7cf543",
+      "range": {
+        "startLine": 372,
+        "startChar": 12,
+        "endLine": 372,
+        "endChar": 25
+      },
+      "revId": "5890b41c0f996be454c09feb58d1dfd916357386",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e31b9172_f8eb39fc",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "Will check if code does not increase and will put it back there in case.",
       "parentUuid": "e31b9172_f8eb39fc",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 6
+      },
+      "revId": "5890b41c0f996be454c09feb58d1dfd916357386",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2982a0_a1edfc51",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-18T10:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cb53d44_88c423e5",
       "range": {
         "startLine": 398,
         "startChar": 0,
