@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39fddaf_3717a0d2",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-18T07:39:38Z",
+      "side": 1,
+      "message": "I think this is optional as tfm_spm links platform_s.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 65
+      },
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bdd2142_166550d7",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-18T07:39:38Z",
+      "side": 1,
+      "message": "Over 80 charactors.",
+      "range": {
+        "startLine": 270,
+        "startChar": 80,
+        "endLine": 270,
+        "endChar": 81
+      },
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15b10a5_43dfa8d2",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-18T07:39:38Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 273,
+        "startChar": 80,
+        "endLine": 273,
+        "endChar": 83
+      },
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
