@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4b4359_6d3e8e4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-18T07:45:46Z",
+      "side": 1,
+      "message": "Hi Lingkai,\n\nThanks a lot for the enhancement. Some general comments:\n- What\u0027s the relationship between __FPU_USED and CONFIG_TFM_ENABLE_FPU? Are they overlapped?\n- The commit message and some comments claim that CONFIG_TFM_FP\u003dhard and CONFIG_TFM_ENABLE_FPU\u003dON enables FP usage in TF-M SPE. Does it mean that CONFIG_TFM_FP shall be considered as TF-M SPE specific config flag after CONFIG_TFM_ENABLE_FPU is introduced?",
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b39fddaf_3717a0d2",
@@ -65,6 +82,29 @@
         "startChar": 80,
         "endLine": 273,
         "endChar": 83
+      },
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c31d5b_f873dbaa",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-18T07:45:46Z",
+      "side": 1,
+      "message": "Is CONFIG_TFM_FP check still necessary here?",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 18
       },
       "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
