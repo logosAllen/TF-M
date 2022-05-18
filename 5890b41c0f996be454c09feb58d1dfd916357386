@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46155c58_2af33f62",
+        "filename": "secure_fw/partitions/crypto/crypto_alloc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-18T07:28:36Z",
+      "side": 1,
+      "message": "I have the same feeling.\nIf each operation setup can be implemented in separated functions, they can be distributed in each operation functions, as I suggested in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15139/comment/7210caec_881165f4/.\n\nI guess the code size will increase just a bit. But the implementation should become more flexible and readable.",
+      "parentUuid": "1a7b7894_8eca340f",
+      "range": {
+        "startLine": 196,
+        "startChar": 13,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "5890b41c0f996be454c09feb58d1dfd916357386",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27e54ca9_8e4f32c1",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 11
