@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dad0e4_8711ba99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T05:31:05Z",
+      "side": 1,
+      "message": "Can you please update the Profile Small doc to add some description about MMIOVEC?\nProfile Small + Library model specifies the buffer sharing which requires developers to pay attention.  https://tf-m-user-guide.trustedfirmware.org/technical_references/design_docs/profiles/tfm_profile_small.html#buffer-sharing-allowed",
+      "revId": "876183325bb045c71c7fd1b95302262611aa7e0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
