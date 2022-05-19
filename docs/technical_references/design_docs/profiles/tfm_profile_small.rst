@@ -380,6 +380,10 @@ isolation.
 Users can set ``-DCONFIG_TFM_SPM_BACKEND=SFN`` in build command to select SFN
 model instead.
 
+``-DPSA_FRAMEWORK_HAS_MM_IOVEC`` is enabled by default. It reduces memory
+footprint by avoiding the transient copy from input vectors and copy to output
+vectors.
+
 Crypto service configuration
 ----------------------------
 
