@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "717d6ea6_30458e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T05:17:31Z",
+      "side": 1,
+      "message": "Thanks Lingkai.\n\nRegarding the 2nd question, since CONFIG_TFM_ENABLE_FPU is brought up to enable the case in which NSPE FPU is used but SPE FPU is not, which flag shall NSPE set in that case?\n\nThe compiler flags takes effect when CONFIG_TFM_FP\u003dhard (https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/toolchain_GNUARM.cmake?h\u003dTF-Mv1.6.0#n160). As the comment and commit message says, developers can enable CONFIG_TFM_ENABLE_FPU\u003dON and leave CONFIG_TFM_FP\u003dsoft to use FP in NSPE only.\nBut if the compiler flags are forced to \"soft\" by TF-M cmake, how is NSPE SW enabled to use FP?",
+      "parentUuid": "ad022662_21e2934d",
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b39fddaf_3717a0d2",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 1
