@@ -43,6 +43,108 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be01c3b6_6754dcfc",
+        "filename": "secure_fw/partitions/initial_attestation/attest_asymmetric_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T08:03:13Z",
+      "side": 1,
+      "message": "Is this include required?",
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b146b6_3ac3ee3b",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T08:03:13Z",
+      "side": 1,
+      "message": "Is this include required?",
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42e6c77_396413c0",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nand.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T08:03:13Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb4818b_f4493bce",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nand.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T08:03:13Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3522ac_8673175d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T08:03:13Z",
+      "side": 1,
+      "message": "Better to keep the empty line",
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b644eb4_6617f9db",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T08:03:13Z",
+      "side": 1,
+      "message": "Actually it is recommended to add an empty line between \u003c\u003e and \"\" includes.",
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5618babd_d11bdd01",
         "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
         "patchSetId": 1
