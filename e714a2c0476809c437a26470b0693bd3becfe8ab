@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5352f7_accdb3b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "circular dependency in Secure Partitions",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c4fced_8166aa4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "service of Partition B?",
+      "range": {
+        "startLine": 11,
+        "startChar": 36,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "401dc491_ec0db6e1",
@@ -14,6 +60,224 @@
       "writtenOn": "2022-05-19T02:08:03Z",
       "side": 1,
       "message": "Adding Crypto dependency in ITS, which causes a circular Crypto -\u003e ITS -\u003e Crypto, the tool fails with error log:\n\nCircular exist in dependency chain: TFM_SP_PS, TFM_SP_CRYPTO, TFM_SP_ITS, TFM_SP_CRYPTO\n\nAdding Platform dependency in ITS, Platform dependency in PS, which causes a circular PS -\u003e ITS -\u003e Platform -\u003e PS, the tool fails with error log:\n\nCircular exist in dependency chain: TFM_SP_PS, TFM_SP_CRYPTO, TFM_SP_ITS, TFM_SP_PLATFORM, TFM_SP_PS\n\nAdding TFM_SECURE_CLIENT_2 weak dependency in Crypto, which causes a circular TFM_SP_CRYPTO -\u003e TFM_SP_SECURE_CLIENT_2 -\u003e TFM_SP_CRYPTO, the tool ails with error log:\n\nCircular exist in dependency chain: TFM_SP_PS, TFM_SP_CRYPTO, TFM_SP_SECURE_CLIENT_2, TFM_SP_CRYPTO\n",
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09058410_54ab9e66",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "detects",
+      "range": {
+        "startLine": 158,
+        "startChar": 18,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4beaeb2e_82124e42",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "If a circular dependency is detected, the script exits.",
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e70558_35d6107e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "Map of services and their owner Partitions",
+      "range": {
+        "startLine": 162,
+        "startChar": 33,
+        "endLine": 162,
+        "endChar": 70
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f5787b_022205a2",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "Why not use get(\u0027dependencies\u0027, [])?",
+      "range": {
+        "startLine": 168,
+        "startChar": 23,
+        "endLine": 169,
+        "endChar": 60
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf9621a_90c5a8b3",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "This kind of codes makes it hard to read.\nI\u0027d suggest put it in the regular style.",
+      "range": {
+        "startLine": 173,
+        "startChar": 28,
+        "endLine": 175,
+        "endChar": 76
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41001a71_731c4822",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "Please add a blank line.",
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23080a7_e857b125",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "dict of partitions and their dependencies\nlist of dependencies in current chain\n\n\"to\" sounds like an empty container.",
+      "range": {
+        "startLine": 190,
+        "startChar": 7,
+        "endLine": 191,
+        "endChar": 72
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad0c944_9d7f30d5",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "Circular dependency exists in chain:",
+      "range": {
+        "startLine": 196,
+        "startChar": 13,
+        "endLine": 196,
+        "endChar": 47
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170d5404_4b1e2089",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "append?",
+      "range": {
+        "startLine": 197,
+        "startChar": 42,
+        "endLine": 197,
+        "endChar": 60
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1351677_5c2e112e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T06:57:03Z",
+      "side": 1,
+      "message": "append?",
+      "range": {
+        "startLine": 203,
+        "startChar": 50,
+        "endLine": 203,
+        "endChar": 68
+      },
       "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
