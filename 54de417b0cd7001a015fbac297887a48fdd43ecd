@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66f6d38c_cd8d8228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000512
+      },
+      "writtenOn": "2022-05-19T08:45:11Z",
+      "side": 1,
+      "message": "Thanks David.\n\n\u003e But if the compiler flags are forced to \"soft\" by TF-M cmake, how is NSPE SW enabled to use FP?\n\nIndeed, TF-M\u0027s CONFIG_TFM_FP currently applies the same FP flags to both SPE and the demo/test-purpose NSPE, so SPE \u003d\u003d soft and *example/test* NSPE \u003d\u003d hard doesn\u0027t seem to exist inside the trusted-firmware-m repo. But user projects usually build their own NSPE, and they can use hard FP in their own NSPE builds.\n\nIn summary, this patch intends to cover the case where\n* when building TF-M, set CONFIG_TFM_ENABLE_FPU\u003dON and CONFIG_TFM_FP\u003dsoft\n* when building a user-provided NSPE, enable hard float flag in their project",
+      "parentUuid": "717d6ea6_30458e41",
+      "revId": "54de417b0cd7001a015fbac297887a48fdd43ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b39fddaf_3717a0d2",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 1
