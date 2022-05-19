@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401dc491_ec0db6e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-05-19T02:08:03Z",
+      "side": 1,
+      "message": "Adding Crypto dependency in ITS, which causes a circular Crypto -\u003e ITS -\u003e Crypto, the tool fails with error log:\n\nCircular exist in dependency chain: TFM_SP_PS, TFM_SP_CRYPTO, TFM_SP_ITS, TFM_SP_CRYPTO\n\nAdding Platform dependency in ITS, Platform dependency in PS, which causes a circular PS -\u003e ITS -\u003e Platform -\u003e PS, the tool fails with error log:\n\nCircular exist in dependency chain: TFM_SP_PS, TFM_SP_CRYPTO, TFM_SP_ITS, TFM_SP_PLATFORM, TFM_SP_PS\n\nAdding TFM_SECURE_CLIENT_2 weak dependency in Crypto, which causes a circular TFM_SP_CRYPTO -\u003e TFM_SP_SECURE_CLIENT_2 -\u003e TFM_SP_CRYPTO, the tool ails with error log:\n\nCircular exist in dependency chain: TFM_SP_PS, TFM_SP_CRYPTO, TFM_SP_SECURE_CLIENT_2, TFM_SP_CRYPTO\n",
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
