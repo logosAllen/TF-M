@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad5b200_c649de4d",
+        "filename": "secure_fw/include/build_config_check.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-19T02:58:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2af66a5a_a7bc9f67",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "67486e2adae1b5955051efc3ed648ec24be02250",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb96d308_21d9b25b",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca978fcc_a799f487",
+        "filename": "secure_fw/include/build_config_check.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-19T02:58:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb96d308_21d9b25b",
+      "range": {
+        "startLine": 23,
+        "startChar": 43,
+        "endLine": 23,
+        "endChar": 50
+      },
+      "revId": "67486e2adae1b5955051efc3ed648ec24be02250",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "708474d2_1f7deb08",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-19T02:42:40Z",
       "side": 1,
       "message": "how about put them in the beggining?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "67486e2adae1b5955051efc3ed648ec24be02250",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b21512_88fbae3e",
+        "filename": "secure_fw/include/build_config_check.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-19T02:58:39Z",
+      "side": 1,
+      "message": "It is okay here as this is a header file. It makes the further maintainance easier.",
+      "parentUuid": "708474d2_1f7deb08",
       "range": {
         "startLine": 38,
         "startChar": 0,
