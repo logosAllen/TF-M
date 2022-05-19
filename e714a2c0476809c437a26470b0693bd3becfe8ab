@@ -152,6 +152,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14fd6e6a_1739a144",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-05-19T09:23:50Z",
+      "side": 1,
+      "message": "\"Get\" method returns the pointer of value. When appending weak dependencies to dependencies, it would directly add all weak dependencies to dependencies in the initial partition lists. Thus build error will be caused.",
+      "parentUuid": "37f5787b_022205a2",
+      "range": {
+        "startLine": 168,
+        "startChar": 23,
+        "endLine": 169,
+        "endChar": 60
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbf9621a_90c5a8b3",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 2
@@ -163,6 +187,30 @@
       "writtenOn": "2022-05-19T06:57:03Z",
       "side": 1,
       "message": "This kind of codes makes it hard to read.\nI\u0027d suggest put it in the regular style.",
+      "range": {
+        "startLine": 173,
+        "startChar": 28,
+        "endLine": 175,
+        "endChar": 76
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "127072be_fc1f3f26",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-05-19T09:23:50Z",
+      "side": 1,
+      "message": "List Comprehension is quite common in Python scripts to make the code more concise. \nAnyway, My personal idea is that the regular style is a little bit redundant with several levels of indentation.",
+      "parentUuid": "dbf9621a_90c5a8b3",
       "range": {
         "startLine": 173,
         "startChar": 28,
@@ -261,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b756aea2_a46c36aa",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-05-19T09:23:50Z",
+      "side": 1,
+      "message": "Better to align with line 203?",
+      "parentUuid": "170d5404_4b1e2089",
+      "range": {
+        "startLine": 197,
+        "startChar": 42,
+        "endLine": 197,
+        "endChar": 60
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1351677_5c2e112e",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 2
@@ -272,6 +344,30 @@
       "writtenOn": "2022-05-19T06:57:03Z",
       "side": 1,
       "message": "append?",
+      "range": {
+        "startLine": 203,
+        "startChar": 50,
+        "endLine": 203,
+        "endChar": 68
+      },
+      "revId": "e714a2c0476809c437a26470b0693bd3becfe8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15888c47_0ce6c7d9",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-05-19T09:23:50Z",
+      "side": 1,
+      "message": "Append directly adds next dependency into dependency_chain list. Once validation on current dependency is done and the \"for\" loop goes into next validation, \"next_dependency\" will exist in the dependency_chain, which is unexpected.",
+      "parentUuid": "e1351677_5c2e112e",
       "range": {
         "startLine": 203,
         "startChar": 50,
