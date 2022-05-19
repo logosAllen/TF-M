@@ -1,5 +1,7 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+# or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -73,6 +75,13 @@ include(config/cp_config_default.cmake)
 
 # Load defaults, setting options not already set
 include(config/config_default.cmake)
+
+# Derive TFM_MULTI_CORE_TOPOLOGY from the ns_agent partition chosen
+if (TFM_PARTITION_NS_AGENT_MAILBOX)
+    set(TFM_MULTI_CORE_TOPOLOGY ON)
+else()
+    set(TFM_MULTI_CORE_TOPOLOGY OFF)
+endif()
 
 # Fetch tf-m-tests repo during config, if NS or regression test is required.
 # Therefore tf-m-tests configs can be set with TF-M configs since their configs
