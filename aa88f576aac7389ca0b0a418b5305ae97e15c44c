@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeec66c8_0677649a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T05:37:08Z",
+      "side": 1,
+      "message": "If you could fix alignments and copyright year...",
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1244044_046076e6",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T05:37:08Z",
+      "side": 1,
+      "message": "Alignment please.",
+      "range": {
+        "startLine": 370,
+        "startChar": 15,
+        "endLine": 370,
+        "endChar": 19
+      },
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5618babd_d11bdd01",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T05:37:08Z",
+      "side": 1,
+      "message": "Alignment",
+      "range": {
+        "startLine": 197,
+        "startChar": 11,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8318a8_d362ad87",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T05:37:08Z",
+      "side": 1,
+      "message": "Alignments",
+      "range": {
+        "startLine": 341,
+        "startChar": 17,
+        "endLine": 341,
+        "endChar": 21
+      },
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "269d534c_060dea2b",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-19T05:37:08Z",
+      "side": 1,
+      "message": "alignments",
+      "range": {
+        "startLine": 349,
+        "startChar": 17,
+        "endLine": 349,
+        "endChar": 21
+      },
+      "revId": "aa88f576aac7389ca0b0a418b5305ae97e15c44c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
