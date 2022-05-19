@@ -16,6 +16,115 @@
       "message": "Reworked the operation handling function should be clearly separated now. Re-measured again code size reduction and this brings profile small from ~60KB to ~55KB",
       "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aebb18ee_f7027e8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-19T12:22:41Z",
+      "side": 1,
+      "message": "Thanks Antonio for the improvement on the size. Crypto is a classic module which contains a few places to be updated continously. I am not sure about the future planning, if we have bandwidth this time I think it is worthy of investigating deeper.",
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6ec21f_2db05e3c",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-19T12:22:41Z",
+      "side": 1,
+      "message": "Noticed that in the following files such as \u0027tfm_crypto_aead_interface\u0027, we created a \u0027function_type\u0027 to know the types for different processing. This can be encoded into the ID statically so that we can avoid the first round switch:\n\n  8bit: function_type, 8bit: group id, 16bit: function id\n\nThe only problem is switch/case relies on the number after each \u0027case\u0027 to decide if a \u0027tbb\u0027 instruction can be applied. This can be solved by adding AND before each case, or defining another set of internal enum types for this code. Or just drop the enum type but uses composite struct instead.",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f50f586_8017d741",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-19T12:22:41Z",
+      "side": 1,
+      "message": "As mentioned, this runtime function_type assignment can be done statically in function id. Then we just need to:\n\n  status \u003d tfm_crypto_operation_handling(GET_TYPE(iov-\u003efunction_id), ...);\n  // We need to return PASS for TFM_CRYPTO_FUNCTION_TYPE_NON_MULTIPART\n  if (status !\u003d PSA_STATUS) ...",
+      "range": {
+        "startLine": 40,
+        "startChar": 17,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9599bd2f_9f4bb30f",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-19T12:22:41Z",
+      "side": 1,
+      "message": "Most of the input and output are using the same vector. If the compiler optimizes this much, it won\u0027t be a problem. Or I think using a type cast when calling function should be okay.",
+      "range": {
+        "startLine": 200,
+        "startChar": 23,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77741dc6_cc74bf40",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-19T12:22:41Z",
+      "side": 1,
+      "message": "For these direct conversions there does not need to claim a variable, but just type cast. To provide readability, we can define a MACRO:\n\n  #define CAST_AS(purpose, type, var)  ((type)var)",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
