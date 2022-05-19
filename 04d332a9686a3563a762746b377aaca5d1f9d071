@@ -33,6 +33,24 @@
       "message": "In the failed CI run, I see\n\n```\n02:44:08  Checking commits: 04d332a9 \n02:44:08  secure_fw/spm/cmsis_func/arch.c:267: WARNING:BLOCK_COMMENT_STYLE: Block comments use a trailing */ on a separate line\n02:44:08  total: 0 errors, 1 warnings, 122 lines checked\n```\n\nIs this the reason it failed? I\u0027ll fix it.",
       "revId": "04d332a9686a3563a762746b377aaca5d1f9d071",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78427d7e_d3e6ac02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T08:46:19Z",
+      "side": 1,
+      "message": "It is recommended to write a multi-line comment as\n\n    /*\n     * The starting /* on a separate line above\n     * The ending */ on a separate line below\n     */",
+      "parentUuid": "72dad2e3_9d888ccb",
+      "revId": "04d332a9686a3563a762746b377aaca5d1f9d071",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
