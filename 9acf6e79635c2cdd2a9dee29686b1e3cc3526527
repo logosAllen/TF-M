@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142b1fdc_89e41923",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-19T08:34:46Z",
+      "side": 1,
+      "message": "It is a bit confusing that p_boudnaries is a handle defined as a pointer but it is directly bit masked. Is there any detailed description of this handle?\n\nIt usually makes more sense that\n- either it checks the content which this handle points to\n- or this input parameter is defined as uintptr_t to indicate it is handled as a integer.",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "9acf6e79635c2cdd2a9dee29686b1e3cc3526527",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
