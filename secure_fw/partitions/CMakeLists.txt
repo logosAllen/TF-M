@@ -1,5 +1,7 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+# or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -52,3 +54,18 @@ target_compile_definitions(tfm_partition_defs
     INTERFACE
         $<$<STREQUAL:${TEST_PSA_API},IPC>:PSA_API_TEST_IPC>
 )
+
+if (NOT CONFIG_TFM_PARTITION_QUIET)
+    message(STATUS "----------- Display partition configuration - start ------------")
+    message(STATUS "TFM_PARTITION_AUDIT_LOG is set to ${TFM_PARTITION_AUDIT_LOG}")
+    message(STATUS "TFM_PARTITION_CRYPTO is set to ${TFM_PARTITION_CRYPTO}")
+    message(STATUS "TFM_PARTITION_FIRMWARE_UPDATE is set to ${TFM_PARTITION_FIRMWARE_UPDATE}")
+    message(STATUS "TFM_PARTITION_INITIAL_ATTESTATION is set to ${TFM_PARTITION_INITIAL_ATTESTATION}")
+    message(STATUS "TFM_PARTITION_INTERNAL_TRUSTED_STORAGE is set to ${TFM_PARTITION_INTERNAL_TRUSTED_STORAGE}")
+    message(STATUS "TFM_PARTITION_NS_AGENT_MAILBOX is set to ${TFM_PARTITION_NS_AGENT_MAILBOX}")
+    message(STATUS "TFM_PARTITION_NS_AGENT_TZ is set to ${TFM_PARTITION_NS_AGENT_TZ}")
+    message(STATUS "TFM_PARTITION_PLATFORM is set to ${TFM_PARTITION_PLATFORM}")
+    message(STATUS "TFM_PARTITION_PROTECTED_STORAGE is set to ${TFM_PARTITION_PROTECTED_STORAGE}")
+    message(STATUS "TFM_PARTITION_PSA_PROXY is set to ${TFM_PARTITION_PSA_PROXY}")
+    message(STATUS "----------- Display partition configuration - end ------------")
+endif()
