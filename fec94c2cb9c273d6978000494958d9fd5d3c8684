@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb1fb8f0_a3e2774d",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-19T12:37:49Z",
+      "side": 1,
+      "message": "Hi Ken, I had originally tried this approach too (encoding the function type in the ID statically) but that somehow increased the final code size wrt to this solution. I did not investigate deeper.\n\nBut I think now what you mention about the \u0027tbb\u0027 instruction can be playing a role here. Can you elaborate a bit more on the strategy above to solve this issue in your view? not very clear to me the approaches you\u0027re proposing.",
+      "parentUuid": "5f6ec21f_2db05e3c",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f50f586_8017d741",
         "filename": "secure_fw/partitions/crypto/crypto_aead.c",
         "patchSetId": 13
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-19T12:22:41Z",
       "side": 1,
       "message": "As mentioned, this runtime function_type assignment can be done statically in function id. Then we just need to:\n\n  status \u003d tfm_crypto_operation_handling(GET_TYPE(iov-\u003efunction_id), ...);\n  // We need to return PASS for TFM_CRYPTO_FUNCTION_TYPE_NON_MULTIPART\n  if (status !\u003d PSA_STATUS) ...",
+      "range": {
+        "startLine": 40,
+        "startChar": 17,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4728bf4f_78444f5d",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-19T12:37:49Z",
+      "side": 1,
+      "message": "Will check accordingly when I try again the function encoding.",
+      "parentUuid": "3f50f586_8017d741",
       "range": {
         "startLine": 40,
         "startChar": 17,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af1b828f_d1af095e",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-19T12:37:49Z",
+      "side": 1,
+      "message": "yes the compiler is optimizing this out. I tried both using type cases during the call or with this solution and the code size is the same.",
+      "parentUuid": "9599bd2f_9f4bb30f",
+      "range": {
+        "startLine": 200,
+        "startChar": 23,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77741dc6_cc74bf40",
         "filename": "secure_fw/partitions/crypto/crypto_hash.c",
         "patchSetId": 13
@@ -117,6 +189,30 @@
       "writtenOn": "2022-05-19T12:22:41Z",
       "side": 1,
       "message": "For these direct conversions there does not need to claim a variable, but just type cast. To provide readability, we can define a MACRO:\n\n  #define CAST_AS(purpose, type, var)  ((type)var)",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de360282_26ee3c30",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-19T12:37:49Z",
+      "side": 1,
+      "message": "The compiler is optimizing these anyway. I believe the proposed strategy looks clearer than doing:\n\nstatus \u003d psa_hash_compare( iov-\u003ealg, CAST_AS(const uint8_t *, in_vec[1].base), CAST_AS(size_t, in_vec[1].len), CAST_AS(const uint8_t *, in_vec[2].base), CAST_AS(size_t, in_vec[2].len));",
+      "parentUuid": "77741dc6_cc74bf40",
       "range": {
         "startLine": 158,
         "startChar": 23,
