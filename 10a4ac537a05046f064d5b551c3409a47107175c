@@ -39,6 +39,24 @@
       "message": "I\u0027d suggest to implement it as while()/do {} or for ().\ndo {}/while() may cause trouble when size_remaining is 0 (by accident)",
       "revId": "10a4ac537a05046f064d5b551c3409a47107175c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d774983_f5609036",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T05:51:14Z",
+      "side": 1,
+      "message": "Unfortunately, you have to call tfm_its_get at least once.\nThere is a case where an invalid UID and zero-size buffer are passed.\nThen the Service will return PSA_SUCCESS directly. But the expected return is INVALID_UID which is returned by tfm_its_get.\nI believe tfm_its_get can handle zero-size correctly.",
+      "parentUuid": "b3df4d2f_9e327e34",
+      "revId": "10a4ac537a05046f064d5b551c3409a47107175c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
