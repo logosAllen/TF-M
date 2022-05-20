@@ -16,6 +16,24 @@
       "message": "In this case, let\u0027s discuss the solution that convert yaml to json.",
       "revId": "501cc838eb66cdb1b5eb9350448fa8379dcf90bd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342f177d_699d6ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T09:19:00Z",
+      "side": 1,
+      "message": "Yeah, actually the FF-M defines Secure Partition manifest with JSON format.\nI think we are using yaml because it supports comments.",
+      "parentUuid": "f7429b7d_25b1b0a1",
+      "revId": "501cc838eb66cdb1b5eb9350448fa8379dcf90bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
