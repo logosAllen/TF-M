@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c9a2433_46adcf31",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T01:54:36Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "830ee205_32a0d5a5",
+      "range": {
+        "startLine": 222,
+        "startChar": 25,
+        "endLine": 222,
+        "endChar": 41
+      },
+      "revId": "0a1e75a1d16eebefa337680df3d37b4680d8b61f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "261fc68c_21842d31",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-19T07:47:16Z",
       "side": 1,
       "message": "By using offset\u003d\u003d0 to check whether it is the first loop, overwriting the input argument can be avoided.",
+      "range": {
+        "startLine": 268,
+        "startChar": 8,
+        "endLine": 268,
+        "endChar": 19
+      },
+      "revId": "0a1e75a1d16eebefa337680df3d37b4680d8b61f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6974e4_e3732b54",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T01:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261fc68c_21842d31",
       "range": {
         "startLine": 268,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ff1614_d56112b7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T01:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db9b99a_e0dd59af",
+      "range": {
+        "startLine": 286,
+        "startChar": 32,
+        "endLine": 286,
+        "endChar": 40
+      },
+      "revId": "0a1e75a1d16eebefa337680df3d37b4680d8b61f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acc47781_432a4484",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-19T07:47:16Z",
       "side": 1,
       "message": "buf_size is a bit confusing. How about size_to_read?",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 16
+      },
+      "revId": "0a1e75a1d16eebefa337680df3d37b4680d8b61f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d7ef11_1b366464",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T01:54:36Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "acc47781_432a4484",
       "range": {
         "startLine": 304,
         "startChar": 8,
