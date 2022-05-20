@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8601b7c5_45d4493e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-20T04:02:35Z",
+      "side": 1,
+      "message": "PSA_FRAMEWORK_HAS_MM_IOVEC is explicitly set to 1 for MMIOVEC enabled.\nTherefore !\u003d1 shall indicate that MMIOVEC disabled.",
+      "range": {
+        "startLine": 32,
+        "startChar": 55,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "1ab9f316fdfe7ebed747eb5e03a95a04f8b5c441",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59d2ff97_f89adf22",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
         "patchSetId": 9
