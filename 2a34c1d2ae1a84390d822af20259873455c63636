@@ -16,6 +16,24 @@
       "message": "CI build failed on tf-m-build-docs, this patch did not have any changes on documentation, and logs for build failure below, could someone check or restart the docs build\n```\n05:08:27  \n05:08:27  waiting for workers...\n05:08:31  \n05:08:31  Sphinx parallel build error:\n05:08:31  FileNotFoundError: [Errno 2] No such file or directory: \u0027/home/buildslave/workspace/tf-m-build-docs/trusted-firmware-m/build/docs/user_guide/html/_plantuml/2e/2e543ab108b8fd319380c04fb89296f3ed73479a.png.new\u0027 -\u003e \u0027/home/buildslave/workspace/tf-m-build-docs/trusted-firmware-m/build/docs/user_guide/html/_plantuml/2e/2e543ab108b8fd319380c04fb89296f3ed73479a.png\u0027\n05:08:31  CMakeFiles/tfm_docs_userguide_html.dir/build.make:179: recipe for target \u0027CMakeFiles/tfm_docs_userguide_html\u0027 failed\n05:08:31  make[3]: *** [CMakeFiles/tfm_docs_userguide_html] Error 2\n05:08:31  CMakeFiles/Makefile2:137: recipe for target \u0027CMakeFiles/tfm_docs_userguide_html.dir/all\u0027 failed\n05:08:31  make[2]: *** [CMakeFiles/tfm_docs_userguide_html.dir/all] Error 2\n05:08:31  CMakeFiles/Makefile2:149: recipe for target \u0027CMakeFiles/tfm_docs_userguide_html.dir/rule\u0027 failed\n```",
       "revId": "2a34c1d2ae1a84390d822af20259873455c63636",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d74cdd_ae5f2356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-20T10:59:26Z",
+      "side": 1,
+      "message": "Let me re-run the CI. It shall be CI related issue.",
+      "parentUuid": "44ef1d5c_dc3effa2",
+      "revId": "2a34c1d2ae1a84390d822af20259873455c63636",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
