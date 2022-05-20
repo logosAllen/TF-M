@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bbe8db_040e2a82",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T03:05:57Z",
+      "side": 1,
+      "message": "Perhaps check_circular_dependency.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 29
+      },
+      "revId": "2cc9ad47909f7ad59cdb850a894062bd7043093c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f452c1_9c716699",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T03:05:57Z",
+      "side": 1,
+      "message": "Could simply to \"validated\".",
+      "range": {
+        "startLine": 177,
+        "startChar": 13,
+        "endLine": 177,
+        "endChar": 28
+      },
+      "revId": "2cc9ad47909f7ad59cdb850a894062bd7043093c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f7735a_8355952d",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T03:05:57Z",
+      "side": 1,
+      "message": "\"partition\" is recommanded.",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 19
+      },
+      "revId": "2cc9ad47909f7ad59cdb850a894062bd7043093c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31bd8ff2_e7501d00",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T03:05:57Z",
+      "side": 1,
+      "message": "\"partition\" is recommanded.",
+      "range": {
+        "startLine": 183,
+        "startChar": 30,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "2cc9ad47909f7ad59cdb850a894062bd7043093c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050fb1f1_cbcd4d44",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-20T03:05:57Z",
+      "side": 1,
+      "message": "Recursively validates if the given partition and its dependencies have a circular dependency with the given dependency_chain. Exits ...",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 59
+      },
+      "revId": "2cc9ad47909f7ad59cdb850a894062bd7043093c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
