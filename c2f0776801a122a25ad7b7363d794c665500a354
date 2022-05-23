@@ -51,6 +51,24 @@
       "parentUuid": "e45f3325_f8631474",
       "revId": "c2f0776801a122a25ad7b7363d794c665500a354",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe0a096_5d1c4300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-23T08:48:08Z",
+      "side": 1,
+      "message": "Yep. At the very beginning, NS and SPE control (control FPU enabled/disabled) were separated. But later, it was suggested that NS and SPE FP shall be enabled/disabled together. Therefore, two flags were combined into.",
+      "parentUuid": "3bc96929_ea3e80c7",
+      "revId": "c2f0776801a122a25ad7b7363d794c665500a354",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
