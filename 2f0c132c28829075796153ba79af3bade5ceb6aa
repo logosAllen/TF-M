@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea15c3e1_882b5718",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-05-23T06:19:02Z",
+      "side": 1,
+      "message": "It is more user-friendly to include current partition in the error log, making it easy to find the start and the end of circular.",
+      "parentUuid": "92c30e9e_1f970692",
+      "range": {
+        "startLine": 198,
+        "startChar": 37,
+        "endLine": 198,
+        "endChar": 40
+      },
+      "revId": "2f0c132c28829075796153ba79af3bade5ceb6aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c2426fa_c2afb2c4",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 6
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Please ignore this 😊",
       "parentUuid": "5c2426fa_c2afb2c4",
+      "range": {
+        "startLine": 207,
+        "startChar": 47,
+        "endLine": 207,
+        "endChar": 51
+      },
+      "revId": "2f0c132c28829075796153ba79af3bade5ceb6aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db000fdd_9a46eb25",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-05-23T06:19:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5116b025_787b1d89",
       "range": {
         "startLine": 207,
         "startChar": 47,
