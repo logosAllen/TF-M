@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f9527a4_d60710cf",
+        "filename": "platform/ext/common/spm_boot.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-23T12:02:08Z",
+      "side": 1,
+      "message": "As CMSIS covered most part of the hardware related settings including these arch settings, it is okay to put them here.\n\nThe arch part in spm folder needs to be refined, they should contain the very fundamental architecture settings, such as APCS/ABI handling.",
+      "parentUuid": "deb3496a_0c0c6d80",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62e0fe4c_0d82ed7d",
         "filename": "secure_fw/include/platform_interface.h",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2022-05-23T09:05:40Z",
       "side": 1,
       "message": "If it is a HAL, better to move it to platform/",
+      "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5e4c6f_079838ae",
+        "filename": "secure_fw/include/platform_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-23T12:02:08Z",
+      "side": 1,
+      "message": "It is intentionally not a HAL.\n\nHAL is hardware abstract level to cover hardware-specific differences.\n\nThis part is more like a system support layer for SPM, which are settings based on CMSIS other than SystemInit. I tend to call it \u0027System Support\u0027 or \u0027System Abstract\u0027 items, while CMSIS is the system, which means it is sharable between all CMSIS based platforms.",
+      "parentUuid": "62e0fe4c_0d82ed7d",
       "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
