@@ -22,6 +22,30 @@
       },
       "revId": "9acf6e79635c2cdd2a9dee29686b1e3cc3526527",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e12a4d_1248cc98",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-23T07:03:59Z",
+      "side": 1,
+      "message": "We use \u0027void *\u0027 to act as an opaque type, which is friendly when a user does not encode the handle with integers but with a pointer allocated in the HAL implementation (But we used integers for encoding).\n\nI think the confusion here is the \u0027p_boundaries\u0027, which indicates it is a pointer but we used it as an integer. Here we did like this is for aligning with the existing API parameters in bind/switch boundaries.\n\nI think maybe a front patch to convert every \u0027void *p_boundaries\u0027 into \u0027void *boundaries\u0027 can be better.\n\nAnd uintptr_t can work as well as \u0027void *\u0027. The advantage of \u0027void *\u0027 is it does not need a type cast when the user wants to return a pointer:\n\n  return \u0026current_set;\n\nThe description about boundaries in TFM docs: https://tf-m-user-guide.trustedfirmware.org/technical_references/design_docs/hardware_abstraction_layer.html?highlight\u003dbind_boundaries\n\n  The platform maintains the platform-specific settings for SPM further \n  usage, such as updating partition hardware boundaries or checking \n  resource accessibility. The platform needs to manage the settings with \n  an internal mechanism, and returns a handle to SPM. SPM delivers this \n  handle back to platform when necessary. And SPM checks this handle to \n  decide if the platform-specific settings need to be updated. Hence \n  multiple partitions \n  can have the same handle if they have the same platform-specific settings.",
+      "parentUuid": "142b1fdc_89e41923",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "9acf6e79635c2cdd2a9dee29686b1e3cc3526527",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
