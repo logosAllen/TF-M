@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b77beb6_9efd5418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-23T09:10:30Z",
+      "side": 1,
+      "message": "Thanks Summer. This patch would need some bit of manual validation or real hardware with Cryptocell if possible. In particular, enabling the new driver interface by adding -DCC312_LEGACY_DRIVER_API_ENABLED\u003dOFF and checking that ACK tests and regression tests are all passing fine (although the nightly CI might have a config for this so double check that first).\n\nAlso, do you know what are the saving in terms of flash size in musca-s1/b1 when using the current config files? I think the software fallback in the driver is enabled for most of the driver APIs (you need to check patch 0004 - for that), so there might be some room to disable further fallback in the driver hence saving a bit more (please ping me for the details as it might be long to explain here).\n",
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "084f54a1_7c81b9cb",
@@ -71,6 +88,23 @@
         "endLine": 78,
         "endChar": 49
       },
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5cf11c_aead568e",
+        "filename": "lib/ext/mbedcrypto/0005-Add-MBEDTLS_PSA_CRYPTO_CONFIG_FILE.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-23T09:10:30Z",
+      "side": 1,
+      "message": "Should we open a PR on mbed TLS for this or is it specific to our implementation only?",
       "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
