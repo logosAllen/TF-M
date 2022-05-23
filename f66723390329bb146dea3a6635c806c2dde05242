@@ -89,6 +89,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847abaae_518fd11a",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-23T15:21:44Z",
+      "side": 1,
+      "message": "After discussing it, it is okay if we can only use the armclang v6.18 or later versions. So removed it from here.",
+      "parentUuid": "c8385dca_1745a348",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "f66723390329bb146dea3a6635c806c2dde05242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcee12dd_ec0c0f32",
@@ -102,6 +126,30 @@
       "writtenOn": "2022-05-17T04:53:24Z",
       "side": 1,
       "message": "It can be wrapped with `` to highlight as a parameter.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "f66723390329bb146dea3a6635c806c2dde05242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7125d2_6ea8ebcf",
+        "filename": "docs/platform/ext/target/arm/mps3/corstone_polaris/README.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-23T15:21:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dcee12dd_ec0c0f32",
       "range": {
         "startLine": 20,
         "startChar": 4,
@@ -129,6 +177,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a7fc8d_5db26364",
+        "filename": "platform/ext/target/arm/mps3/corstone_polaris/preload.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-23T15:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf4cf12_fbc34688",
+      "revId": "f66723390329bb146dea3a6635c806c2dde05242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73d79aa9_7870cced",
@@ -142,6 +208,30 @@
       "writtenOn": "2022-05-16T16:05:11Z",
       "side": 1,
       "message": "Do we need this here still? IIRC the point of having this option was to minimise the amount of exceptions in here.\n\nI know there\u0027s a version check on armclang, but I\u0027d rather we just required a new version of armclang in the polaris check_config.cmake and keep this file cleaner.\n\nThe check for the m85 in the GNUARM toolchain is fine, since there\u0027s no real workaround there",
+      "range": {
+        "startLine": 206,
+        "startChar": 42,
+        "endLine": 206,
+        "endChar": 48
+      },
+      "revId": "f66723390329bb146dea3a6635c806c2dde05242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a01928e_e4e6f169",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-23T15:21:44Z",
+      "side": 1,
+      "message": "Added a check_config.cmake and removed it from here.",
+      "parentUuid": "73d79aa9_7870cced",
       "range": {
         "startLine": 206,
         "startChar": 42,
@@ -175,6 +265,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbc7b5c_b90d5f04",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-23T15:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7497888_767e0f45",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "f66723390329bb146dea3a6635c806c2dde05242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef6d20e0_90f83097",
@@ -188,6 +302,30 @@
       "writtenOn": "2022-05-16T16:05:11Z",
       "side": 1,
       "message": "Since this can\u0027t be a configurable config option, it\u0027s a bit tricky what to do here. I\u0027d put in a warning that it\u0027s falling back to using -march since it\u0027s not supported.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "f66723390329bb146dea3a6635c806c2dde05242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "812d369b_40ca9493",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-05-23T15:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef6d20e0_90f83097",
       "range": {
         "startLine": 81,
         "startChar": 0,
