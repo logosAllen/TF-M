@@ -16,6 +16,126 @@
       "message": "nightly CI: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/107/",
       "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82be486_c3bed074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-23T06:38:23Z",
+      "side": 1,
+      "message": "Is HW accelerator case covered in nightly CI?",
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084f54a1_7c81b9cb",
+        "filename": "interface/include/psa/crypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-23T06:38:23Z",
+      "side": 1,
+      "message": "Are those configs below aligned with current TF-M Mbed TLS configs.",
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad0c437f_7874372a",
+        "filename": "interface/include/psa/crypto_config_profile_small.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-23T06:38:23Z",
+      "side": 1,
+      "message": "It can be skipped from my very own point of view.\nThe PRF and PSK_TO_MS can be implemented by TLS if required.\n\n@Sherry, please double check this.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 49
+      },
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b2956d_c9e52a5a",
+        "filename": "lib/ext/mbedcrypto/0005-Add-MBEDTLS_PSA_CRYPTO_CONFIG_FILE.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-23T06:38:23Z",
+      "side": 1,
+      "message": "May I know the purpose to add additional config file check?",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba1008c_f9b907bf",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-23T06:38:23Z",
+      "side": 1,
+      "message": "Shall it be disabled as well?",
+      "range": {
+        "startLine": 642,
+        "startChar": 8,
+        "endLine": 642,
+        "endChar": 40
+      },
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a34c464_475461d5",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_large.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-23T06:38:23Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
