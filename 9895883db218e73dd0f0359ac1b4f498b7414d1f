@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f89406_19410729",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-23T05:57:45Z",
+      "side": 1,
+      "message": "tiny one:\n\nEven though the whole project gives up 80 chars in one row requirement but SPM code still has want to keep the requirement. Please try to fix it if other reviewers request an update.",
+      "range": {
+        "startLine": 216,
+        "startChar": 75,
+        "endLine": 216,
+        "endChar": 81
+      },
+      "revId": "9895883db218e73dd0f0359ac1b4f498b7414d1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
