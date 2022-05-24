@@ -70,6 +70,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c50533_b908bdbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 1,
+      "message": "yes, but it is builded failed in HW accelerator. I am digging this issue.",
+      "parentUuid": "d82be486_c3bed074",
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed208421_f08fba0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 1,
+      "message": "Hi Antonio, Thanks for reminding me. I haven\u0027t compared the memory usage.\nActually, there are some build errors in configuration with HW. I am trying to fix it now.\nWill reach you when need some help : )",
+      "parentUuid": "f85c5abf_8ccd14e0",
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "084f54a1_7c81b9cb",
@@ -83,6 +119,24 @@
       "writtenOn": "2022-05-23T06:38:23Z",
       "side": 1,
       "message": "Are those configs below aligned with current TF-M Mbed TLS configs.",
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15a2d57_24df1eb0",
+        "filename": "interface/include/psa/crypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 1,
+      "message": "yes, I check what current mbedtls_config_default.h used and then enable the needed PSA_WANT_XXX here and disable no needed MBEDTLS_XXX in original mbedtls_config_default.h.",
+      "parentUuid": "084f54a1_7c81b9cb",
       "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -129,6 +183,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "568b0cdd_ef2300ee",
+        "filename": "lib/ext/mbedcrypto/0005-Add-MBEDTLS_PSA_CRYPTO_CONFIG_FILE.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 1,
+      "message": "You are right! This patch is already merged in mbedtls repo. But currently the mbedtls version (v3.1.0) that tfm used is not included this patch.\nSo, I made a workaround here.",
+      "parentUuid": "4c5cf11c_aead568e",
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40b2956d_c9e52a5a",
         "filename": "lib/ext/mbedcrypto/0005-Add-MBEDTLS_PSA_CRYPTO_CONFIG_FILE.patch",
         "patchSetId": 1
@@ -140,6 +212,30 @@
       "writtenOn": "2022-05-23T06:38:23Z",
       "side": 1,
       "message": "May I know the purpose to add additional config file check?",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4cffe9_6fe00dcb",
+        "filename": "lib/ext/mbedcrypto/0005-Add-MBEDTLS_PSA_CRYPTO_CONFIG_FILE.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 1,
+      "message": "Just like mbedtls_config.h file.  \nIf the symbol #MBEDTLS_PSA_CRYPTO_CONFIG_FILE is defined, it specifies an alternative header to include instead of default include/psa/crypto_config.h.",
+      "parentUuid": "40b2956d_c9e52a5a",
       "range": {
         "startLine": 19,
         "startChar": 13,
@@ -175,6 +271,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fa398b1_6aa7141e",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 1,
+      "message": "No. because in new PSA config, it says:\n/*\n * SECP224K1 is buggy via the PSA API in Mbed TLS\n * (https://github.com/Mbed-TLS/mbedtls/issues/3541). Thus, do not enable it by\n * default.\n */\n//#define PSA_WANT_ECC_SECP_K1_224                1\n\nSo, I think before mbedtls team solves this issue, we still need to enable it in mbedtls_config.h.",
+      "parentUuid": "1ba1008c_f9b907bf",
+      "range": {
+        "startLine": 642,
+        "startChar": 8,
+        "endLine": 642,
+        "endChar": 40
+      },
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a34c464_475461d5",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_large.h",
         "patchSetId": 1
@@ -186,6 +306,24 @@
       "writtenOn": "2022-05-23T06:38:23Z",
       "side": 1,
       "message": "ditto",
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7bef9a_1101d2fb",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_large.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 1,
+      "message": "same",
+      "parentUuid": "2a34c464_475461d5",
       "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }

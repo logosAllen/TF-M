@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2618ed75_fbdc2259",
+        "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 0,
+      "message": "The handling of MBEDTLS_CONFIG_FILE has been moved into build_info.h.\nand it do include \"mbedtls/check_config.h\" in build_info.h \nPlease see here: https://github.com/Mbed-TLS/mbedtls/blob/3304f253d7aa4b5b18e772c455b2113f7af29ca5/include/mbedtls/build_info.h#L84\nSo, personally, I think no need to include it in mbedtls_config.h whether using new PSA config style or not.",
+      "parentUuid": "637b1c5b_aefcfef4",
+      "revId": "b1dcfe48b8549663d162e9f6e1183767a325040a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a059b97_b0b583df",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2347acd_c6a72ab4",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 0,
+      "message": "I just disable the configs that could be covered by PSA config. \nBut, personally I think there are some other configs except MBEDTLS_PSA_CRYPTO_CONFIG are still needed in mbedtls_config.h.\n\nMaybe I think it will be better to remove all the disabled configs and just retain the enabled configs in mbedtls_config.h. That will make mbedtls_config.h more light and easy to maintain.",
+      "parentUuid": "7a059b97_b0b583df",
+      "revId": "b1dcfe48b8549663d162e9f6e1183767a325040a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f1014d2_3dab5540",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2022-05-23T06:38:23Z",
       "side": 0,
       "message": "Is this check also removed in Mbed TLS original config file?",
+      "revId": "b1dcfe48b8549663d162e9f6e1183767a325040a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43de54fb_5b74477f",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-24T03:57:48Z",
+      "side": 0,
+      "message": "Yes, it already be included in build_info.h.",
+      "parentUuid": "1f1014d2_3dab5540",
       "revId": "b1dcfe48b8549663d162e9f6e1183767a325040a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
