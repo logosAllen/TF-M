@@ -34,6 +34,24 @@
       "parentUuid": "a5936cf9_8e1ea440",
       "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8bc08a_5ff75b02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-24T10:54:42Z",
+      "side": 1,
+      "message": "Hi Kevin,\n\nI have profiled the AEAD module using as use case the tests run in the TF-M Crypto Regression. This amounts to around 65 calls to different Crypto APIs, and they cover pretty much all the APIs in the AEAD module. I believe this will give a good representation of other modules as well.\n\nWithout this optimisation, the average number of cycles spent in the shim layer is 150.5 cycles.\n\nWith this optimiastion, the average number of cycles spent in the shim layer is 153.5 cycles. The average increase seems to me negligible.",
+      "parentUuid": "71b05ccf_62848239",
+      "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
