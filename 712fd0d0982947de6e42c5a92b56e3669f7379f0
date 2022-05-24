@@ -33,6 +33,23 @@
       "message": "Hi Bence, can you please check the CI failures?",
       "revId": "712fd0d0982947de6e42c5a92b56e3669f7379f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7788220e_6b8ed880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-24T10:07:07Z",
+      "side": 1,
+      "message": "According to the CI failures, it looks like either we have to add CPU_NOT_ARCH to those failed platform\u0027s preload.cmake, or tweak the logic in toolchain_armclang/gnuarm.cmake further.",
+      "revId": "712fd0d0982947de6e42c5a92b56e3669f7379f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
