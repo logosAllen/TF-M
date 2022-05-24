@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d81b86e_6bd33fe2",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-05-24T07:25:05Z",
+      "side": 0,
+      "message": "Does this patch only refine the an521 platform? Some platforms have specific link scripts.",
+      "range": {
+        "startLine": 213,
+        "startChar": 34,
+        "endLine": 213,
+        "endChar": 46
+      },
+      "revId": "995a97473ebf4f78ac98328735975348fb619501",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
