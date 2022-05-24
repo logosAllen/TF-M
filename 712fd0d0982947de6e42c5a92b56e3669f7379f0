@@ -50,6 +50,24 @@
       "message": "According to the CI failures, it looks like either we have to add CPU_NOT_ARCH to those failed platform\u0027s preload.cmake, or tweak the logic in toolchain_armclang/gnuarm.cmake further.",
       "revId": "712fd0d0982947de6e42c5a92b56e3669f7379f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc35229f_557cc255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-05-24T10:08:17Z",
+      "side": 1,
+      "message": "We shouldn\u0027t expect this patch to have any effect on any platform other than polaris, I think there\u0027s an error in the toolchain files.",
+      "parentUuid": "7788220e_6b8ed880",
+      "revId": "712fd0d0982947de6e42c5a92b56e3669f7379f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
