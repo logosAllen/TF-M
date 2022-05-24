@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2016-2021 ARM Limited
+; * Copyright (c) 2016-2022 ARM Limited
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@
 ; </h>
 
                 IMPORT |Image$$ARM_LIB_STACK$$ZI$$Limit|
-
+                IMPORT __use_no_heap
 ; Vector Table Mapped to Address 0 at Reset
 
                 AREA    RESET, DATA, READONLY
