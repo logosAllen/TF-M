@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9c91245_9f0efdee",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-24T01:55:27Z",
+      "side": 1,
+      "message": "Nope. since the main.c is not changed.",
+      "parentUuid": "d1c208dd_cc11171b",
+      "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e2b4d0f_f83d3ae1",
         "filename": "secure_fw/spm/cmsis_psa/main.c",
         "patchSetId": 1
@@ -130,6 +148,24 @@
       "writtenOn": "2022-05-23T09:05:40Z",
       "side": 1,
       "message": "What\u0027s the execution mode here?",
+      "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf247b93_ed00debd",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-24T01:55:27Z",
+      "side": 1,
+      "message": "Privileged Thread mode I believe.",
+      "parentUuid": "6e2b4d0f_f83d3ae1",
       "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
