@@ -16,6 +16,24 @@
       "message": "Release 1.5.0 documentation needs update:\nin /docs/releases/1.5.0.rst\n-  :doc:`Corstone-Polaris \u003c/platform/ext/target/arm/mps3/corstone_polaris/README\u003e`                                                             +  :doc:`Corstone-Polaris \u003c/platform/ext/target/arm/mps3/corstone310_fvp/README\u003e`",
       "revId": "fc4240e585ccb05f62236ca737239ae0e10829c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864cba46_62c60a1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-05-24T14:37:36Z",
+      "side": 1,
+      "message": "The comment above relates to the previous patch:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15116/2",
+      "parentUuid": "783c34c2_b3e974db",
+      "revId": "fc4240e585ccb05f62236ca737239ae0e10829c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
