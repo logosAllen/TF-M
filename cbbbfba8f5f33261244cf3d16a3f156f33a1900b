@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48f1edf_db3db84e",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-24T07:47:24Z",
+      "side": 1,
+      "message": "Can I ask about more details?\nI notice that AN552 defines both TFM_SYSTEM_PROCESSOR\u003dcorext-m55 and both TFM_SYSTEM_ARCHITECTURE. Does Armclang prefer cpu\u003dcortex-m55 or arch\u003dArmv8.1-M? What about GNUARM?\n\nIs it really necessary to check both PRELOAD_COMPILE_FOR_CPU_NOT_ARCH and TFM_SYSTEM_PROCESSOR here?\nMy point is:\n    - TFM_SYSTEM_PROCESSOR is always defined in this case\n    - TFM_SYSTEM_PROCESSOR is always checked before TFM_SYSTEM_ARCHITECTURE is.\n\nTherefore TFM_SYSTEM_PROCESSOR will always take effect, even if PRELOAD_COMPILE_FOR_CPU_NOT_ARCH is not enabled.\n\nIf a platform only defines TFM_SYSTEM_PROCESSOR but without enabling PRELOAD_COMPILE_FOR_CPU_NOT_ARCH, it will break the logic here.\nIs it intended?",
+      "range": {
+        "startLine": 205,
+        "startChar": 41,
+        "endLine": 205,
+        "endChar": 73
+      },
+      "revId": "cbbbfba8f5f33261244cf3d16a3f156f33a1900b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
