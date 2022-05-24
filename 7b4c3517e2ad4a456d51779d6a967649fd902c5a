@@ -248,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a05b7ee0_a9972b2c",
+        "filename": "lib/ext/mbedcrypto/0005-Add-MBEDTLS_PSA_CRYPTO_CONFIG_FILE.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-24T09:13:19Z",
+      "side": 1,
+      "message": "Is this a fix from Mbed TLS or implemented by us?",
+      "parentUuid": "4b4cffe9_6fe00dcb",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ba1008c_f9b907bf",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
         "patchSetId": 1
@@ -283,6 +307,30 @@
       "side": 1,
       "message": "No. because in new PSA config, it says:\n/*\n * SECP224K1 is buggy via the PSA API in Mbed TLS\n * (https://github.com/Mbed-TLS/mbedtls/issues/3541). Thus, do not enable it by\n * default.\n */\n//#define PSA_WANT_ECC_SECP_K1_224                1\n\nSo, I think before mbedtls team solves this issue, we still need to enable it in mbedtls_config.h.",
       "parentUuid": "1ba1008c_f9b907bf",
+      "range": {
+        "startLine": 642,
+        "startChar": 8,
+        "endLine": 642,
+        "endChar": 40
+      },
+      "revId": "7b4c3517e2ad4a456d51779d6a967649fd902c5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bd50e2_e518da1d",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-24T09:13:19Z",
+      "side": 1,
+      "message": "Imoo, it could be more reasonable to disable it then based on your comment.\n\nIf PSA interface cannot support it, it won\u0027t take effect even though it is enabled here in config_default.h. It just increase code size.",
+      "parentUuid": "8fa398b1_6aa7141e",
       "range": {
         "startLine": 642,
         "startChar": 8,
