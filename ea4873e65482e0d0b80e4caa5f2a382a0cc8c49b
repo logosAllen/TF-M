@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b11811_f8dcfd6b",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-05-25T06:42:14Z",
+      "side": 1,
+      "message": "I think this should be TFM_S_REG_TEST rather then TEST_S_REG_TEST.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "ea4873e65482e0d0b80e4caa5f2a382a0cc8c49b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
