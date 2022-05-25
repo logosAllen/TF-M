@@ -341,6 +341,7 @@ The memory is accessible from :term:`NSPE`
 
 APIs
 ----
+
 tfm_hal_set_up_static_boundaries()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **Prototype**
@@ -351,48 +352,96 @@ tfm_hal_set_up_static_boundaries()
 
 **Description**
 
-This API sets up the static isolation boundaries which are constant throughout
-the runtime of the system.
+Sets up the static isolation boundaries which are constant throughout the
+system runtime.
 
-The boundaries include:
+These boundaries include:
 
-- The SPE boundary between the :term:`SPE` and the :term:`NSPE`
-- The PSA RoT isolation boundary between the PSA Root of Trust and the
-  Application Root of Trust which is for isolation level 2 and 3 only.
+- The boundary between the :term:`SPE` and the :term:`NSPE`
+- The boundary to protect the SPM execution. For example, the PSA RoT
+  isolation boundary between the PSA Root of Trust and the Application Root of
+  Trust which is for isolation level 2 and 3 only.
 
-Please refer to the :term:`PSA-FF-M` for the definitions of the isolation
-boundaries.
+Refer to the :term:`PSA-FF-M` for the definitions of the isolation boundaries.
 
 **Return Values**
 
-- ``TFM_HAL_SUCCESS`` - the isolation boundaries have been set up.
-- ``TFM_HAL_ERROR_GENERIC`` - failed to set up the isolation boundaries.
+- ``TFM_HAL_SUCCESS`` - Isolation boundaries have been set up.
+- ``TFM_HAL_ERROR_GENERIC`` - Failed to set up the static boundaries.
 
-tfm_hal_update_boundaries()
+tfm_hal_bind_boundary()
+^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  enum tfm_hal_status_t tfm_hal_bind_boundary(
+                                  const struct partition_load_info_t *p_ldinf,
+                                  void **pr_boundary);
+
+**Description**
+
+This API binds partition with a boundary defined by platform. The partition
+information needed by HAL implementation is given by ``p_ldinf``. The boundary
+is saved in the partition runtime data by :term:`SPM`, and is given back to
+the platform when a selected partition's boundary is going to be activated.
+
+The boundary also represents the access capacity of one partition, hence
+the platform can use a boundary to check if access towards a given memory
+region is possible.
+
+**Parameter**
+
+- ``p_ldinf`` - Load information of the partition that is under loading.
+- ``pr_boundary`` - Pointer for holding a partition's boundary.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - The boundary has been binded successfully.
+- ``TFM_HAL_ERROR_GENERIC`` - Failed to bind the handle.
+
+.. Note::
+
+  The platform maintains the platform-specific settings for SPM further usage,
+  such as updating partition hardware boundaries or checking resource
+  accessibility. The platform needs to manage the settings with an internal
+  mechanism, and returns a handle to SPM. SPM delivers this handle back to
+  platform when necessary. And SPM checks this handle to decide if the
+  platform-specific settings need to be updated. Hence multiple partitions can
+  have the same handle if they have the same platform-specific settings.
+
+tfm_hal_activate_boundary()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **Prototype**
 
 .. code-block:: c
 
-  enum tfm_hal_status_t tfm_hal_update_boundaries(
+  enum tfm_hal_status_t tfm_hal_activate_boundary(
                               const struct partition_load_info_t *p_ldinf,
-                              void *p_boundaries);
+                              void *boundary);
 
 **Description**
 
-This API updates the partition isolation boundary for isolation level 2 and 3.
-The isolation boundary includes the thread privilege and the partition private
-data.
-In isolation level 2, the :term:`SPM` only updates the partition thread
-privilege. In isolation level 3, the :term:`SPM` updates the partition thread
-privilege, and protects each partition's private data.
+This API activates the boundary for the partition that is going to run. In the
+existing implementation, this API gets called when system running under
+isolation levels ``2`` and ``3``, as level ``1`` does not set up boundaries
+between partitions. It is the HAL implementation's duty to record the current
+activated boundary and deactivate it when necessary.
+
+The ``boundary`` is a platform-defined data contains hardware-specific
+indications, such as the execution privilege. For example, under isolation
+level ``2``, the :term:`SPM` requires to activate the partition thread
+execution privilege. Under isolation level ``3``, the :term:`SPM` requires
+to activate the partition thread execution privilege and protection for each
+MMIO assets.
 
 The access permissions outside the boundary is platform-dependent.
 
 **Parameter**
 
-- ``p_ldinf`` - Partition load information.
-- ``p_boundaries`` - Platform boundary handle for the partition.
+- ``p_ldinf`` - The load information of the partition that is going to be run.
+- ``boundary`` - The boundary for the owner partition of ``p_ldinf``. This
+                 value is created by function ``tfm_hal_bind_boundary``.
 
 **Return Values**
 
@@ -435,40 +484,6 @@ permissions.
   permissions.
 - ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs.
 - ``TFM_HAL_ERROR_GENERIC`` - An error occurred.
-
-tfm_hal_bind_boundaries()
-^^^^^^^^^^^^^^^^^^^^^^^^^
-**Prototype**
-
-.. code-block:: c
-
-  enum tfm_hal_status_t tfm_hal_bind_boundaries(
-                                    const struct partition_load_info_t *p_ldinf,
-                                    void **pp_boundaries);
-
-**Description**
-
-This API binds partition with the platform via a boundary handle.
-
-**Parameter**
-
-- ``p_ldinf`` - Partition load information.
-- ``pp_boundaries`` - Pointer of a the partition's platform boundary handle.
-
-**Return Values**
-
-- ``TFM_HAL_SUCCESS`` - the handle has been binded successfully.
-- ``TFM_HAL_ERROR_GENERIC`` - failed to bind the handle.
-
-.. Note::
-
-  The platform maintains the platform-specific settings for SPM further usage,
-  such as updating partition hardware boundaries or checking resource
-  accessibility. The platform needs to manage the settings with an internal
-  mechanism, and returns a handle to SPM. SPM delivers this handle back to
-  platform when necessary. And SPM checks this handle to decide if the
-  platform-specific settings need to be updated. Hence multiple partitions can
-  have the same handle if they have the same platform-specific settings.
 
 Log API
 =======
