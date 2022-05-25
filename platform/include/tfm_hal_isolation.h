@@ -51,7 +51,7 @@ fih_int tfm_hal_verify_static_boundaries(void);
  * \brief  Update the isolation boundaries.
  *
  * \param[in]   p_ldinf         Partition load information.
- * \param[in]   p_boundaries    Platform boundary handle for partition.
+ * \param[in]   boundary    Platform boundary handle for partition.
  *
  * \return TFM_HAL_SUCCESS          The isolation boundaries update succeeded.
  *         TFM_HAL_ERROR_GENERIC    Failed to update the isolation boundaries.
@@ -59,8 +59,8 @@ fih_int tfm_hal_verify_static_boundaries(void);
  * \note   When FIH_ENABLE_DOUBLE_VARS is enabled, the return code will be
  *         wrapped and protected in \ref fih_int structure.
  */
-fih_int tfm_hal_update_boundaries(const struct partition_load_info_t *p_ldinf,
-                                  void *p_boundaries);
+fih_int tfm_hal_activate_boundary(const struct partition_load_info_t *p_ldinf,
+                                  void *boundary);
 #else /* TFM_FIH_PROFILE_ON */
 /**
  * \brief  Sets up the static isolation boundaries which are constant throughout
@@ -76,14 +76,14 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void);
  * \brief  Update the isolation boundaries.
  *
  * \param[in]   p_ldinf         Partition load information.
- * \param[in]   p_boundaries    Platform boundary handle for partition.
+ * \param[in]   boundary    Platform boundary handle for partition.
  *
  * \return TFM_HAL_SUCCESS          The isolation boundaries update succeeded.
  *         TFM_HAL_ERROR_GENERIC    Failed to update the isolation boundaries.
  */
-enum tfm_hal_status_t tfm_hal_update_boundaries(
+enum tfm_hal_status_t tfm_hal_activate_boundary(
                             const struct partition_load_info_t *p_ldinf,
-                            void *p_boundaries);
+                            void *boundary);
 #endif /* TFM_FIH_PROFILE_ON */
 
 /**
@@ -119,14 +119,14 @@ enum tfm_hal_status_t tfm_hal_memory_has_access(uintptr_t base,
  *         the same platform-specific settings, depending on isolation level.
  *
  * \param[in]   p_ldinf           Partition load information.
- * \param[in]   pp_boundaries     Pointer of the boundary handle
+ * \param[in]   p_boundary     Pointer of the boundary handle
  *
  * \return TFM_HAL_SUCCESS          - A platform handle binding success.
  *         TFM_HAL_ERROR_GENERIC    - Error occured while binding.
  */
-enum tfm_hal_status_t tfm_hal_bind_boundaries(
+enum tfm_hal_status_t tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
-                                    void **pp_boundaries);
+                                    void **p_boundary);
 
 #ifdef __cplusplus
 }
