@@ -153,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "131eeeaa_0379cc18",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-25T12:06:26Z",
+      "side": 1,
+      "message": "reworked accordingly to Ken\u0027s comment.",
+      "parentUuid": "4728bf4f_78444f5d",
+      "range": {
+        "startLine": 40,
+        "startChar": 17,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9599bd2f_9f4bb30f",
@@ -237,6 +261,30 @@
       "side": 1,
       "message": "The compiler is optimizing these anyway. I believe the proposed strategy looks clearer than doing:\n\nstatus \u003d psa_hash_compare( iov-\u003ealg, CAST_AS(const uint8_t *, in_vec[1].base), CAST_AS(size_t, in_vec[1].len), CAST_AS(const uint8_t *, in_vec[2].base), CAST_AS(size_t, in_vec[2].len));",
       "parentUuid": "77741dc6_cc74bf40",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8f4531_93df617c",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-25T12:06:26Z",
+      "side": 1,
+      "message": "verified that this gets compiled away.",
+      "parentUuid": "de360282_26ee3c30",
       "range": {
         "startLine": 158,
         "startChar": 23,
