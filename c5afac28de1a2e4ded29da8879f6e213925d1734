@@ -204,6 +204,24 @@
       "parentUuid": "bf247b93_ed00debd",
       "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5310d29c_5fc443a1",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-25T01:45:59Z",
+      "side": 1,
+      "message": "Yeah, MSP is set by the previous image (BL2).\nPs: main() is already using MSP.",
+      "parentUuid": "9047f86d_2a20b334",
+      "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
