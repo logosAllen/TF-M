@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bf0a91_25ba5f75",
+        "filename": "secure_fw/partitions/crypto/crypto_alloc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-25T12:05:17Z",
+      "side": 1,
+      "message": "Removed coupling with out_vec and overall reworked to keep bare minimum functionalities in this API.",
+      "parentUuid": "21971084_b38ffc23",
+      "range": {
+        "startLine": 196,
+        "startChar": 13,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "5890b41c0f996be454c09feb58d1dfd916357386",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27e54ca9_8e4f32c1",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Initializing with success values is usually more prone to error attacks which can skip checks later in the function and still return the initial value (for example glitching the Program Counter to jump directly to the return statement). I also think it makes the code easier to debug (no accidental PSA_SUCCESS returned), plus it follows the same standard mbed TLS is following so I guess it would have been convenient to align.",
       "parentUuid": "27e54ca9_8e4f32c1",
+      "range": {
+        "startLine": 370,
+        "startChar": 26,
+        "endLine": 370,
+        "endChar": 55
+      },
+      "revId": "5890b41c0f996be454c09feb58d1dfd916357386",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a2c85d_7aeabf48",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-25T12:05:17Z",
+      "side": 1,
+      "message": "Replied.",
+      "parentUuid": "f96247d8_b9b126fa",
       "range": {
         "startLine": 370,
         "startChar": 26,
