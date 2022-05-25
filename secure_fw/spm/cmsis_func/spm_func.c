@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2017-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -44,10 +46,6 @@ struct iovec_params_t {
 
 #ifndef TFM_LVL
 #error TFM_LVL is not defined!
-#endif
-
-#ifdef TFM_MULTI_CORE_TOPOLOGY
-#error Multi core is not supported by Function mode
 #endif
 
 REGION_DECLARE_T(Image$$, TFM_SECURE_STACK, $$ZI$$Base, uint32_t);
