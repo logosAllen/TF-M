@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,8 +14,8 @@
 #include "cmsis_compiler.h"
 #include "utilities.h"
 
-#if !TFM_MULTI_CORE_TOPOLOGY
-#error "Armv6-M/Armv7-M can only support multi-core TF-M now."
+#ifdef TFM_PARTITION_NS_AGENT_TZ
+#error "Armv6-M/Armv7-M does not have TrustZone."
 #endif
 
 #if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)

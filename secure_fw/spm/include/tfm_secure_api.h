@@ -10,7 +10,7 @@
 #ifndef __TFM_SECURE_API_H__
 #define __TFM_SECURE_API_H__
 
-#ifndef TFM_MULTI_CORE_TOPOLOGY
+#if defined(TFM_PARTITION_NS_AGENT_TZ) || !defined(TFM_PSA_API)
 #include <arm_cmse.h>
 #endif
 #include "tfm_arch.h"
@@ -24,8 +24,7 @@
 #include "tfm_core_svc.h"
 #endif /* TFM_PSA_API */
 
-#ifdef TFM_PSA_API
-#ifndef TFM_MULTI_CORE_TOPOLOGY
+#if defined(TFM_PARTITION_NS_AGENT_TZ)
 /*!
  * \def __tfm_psa_secure_gateway_attributes__
  *
@@ -42,8 +41,7 @@
 #define __tfm_psa_secure_gateway_attributes__ \
         __attribute__((cmse_nonsecure_entry, naked, section("SFN")))
 #endif /* __GNUC__ && !__ARMCC_VERSION */
-#endif /* TFM_MULTI_CORE_TOPOLOGY */
-#else /* TFM_PSA_API */
+#elif !defined(TFM_PSA_API)
 /*!
  * \def __tfm_secure_gateway_attributes__
  *
