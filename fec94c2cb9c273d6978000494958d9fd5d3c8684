@@ -224,6 +224,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67e3c5b_9f696510",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-25T12:07:12Z",
+      "side": 1,
+      "message": "Replied/resolved.",
+      "parentUuid": "af1b828f_d1af095e",
+      "range": {
+        "startLine": 200,
+        "startChar": 23,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "fec94c2cb9c273d6978000494958d9fd5d3c8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77741dc6_cc74bf40",
