@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3a60594_3a3e0b47",
+        "filename": "secure_fw/include/platform_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-25T02:19:27Z",
+      "side": 1,
+      "message": "The name HAL is not accurate in our implementation actually, as it aims at hardware differences, while the \u0027system\u0027 (CMSIS in our case) covers most of such differences.\n\nDoing extended hardware settings (Init SAU e.g.) actually references CMSIS defined functions and symbols everywhere, this can be a common part for other CMSIS based platform referencing.\n\nI think we could emphasize HAL is for all platform-specific items, and cover calling to CMSIS into HAL. This needs to differentiate the HAL namespace into details, such as:\n\n  hal_system_ for covering specific systems(CMSIS here).\n\nLet me try to comment in the code.",
+      "parentUuid": "8df93a61_8c07bc81",
+      "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1c208dd_cc11171b",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 1
@@ -238,6 +256,24 @@
       "side": 1,
       "message": "Do you mean BL2 set up MSP?\nCould it be more reasonable to let Thread mode use PSP?",
       "parentUuid": "5310d29c_5fc443a1",
+      "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a0c45b_879196ad",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-25T02:19:27Z",
+      "side": 1,
+      "message": "The MSP set by BL2 is for BL2 usage.\nHere we use the default MSP in VTOR.\nIf we assign a PSP for the current thread, it is not natural to recycle this PSP by the scheduler, some special handling needs to happen:\n\n  schedule():\n  if (current_thread \u003d\u003d BOOTING_THREAD)\n     /* The context needs to be dropped, as it wont be used anymore */\n\nAnd if we let the booting thread (SPM init) uses MSP， this special handling can be skipped.",
+      "parentUuid": "cb0a64a2_5d6ee773",
       "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
