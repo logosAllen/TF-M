@@ -312,6 +312,24 @@
       "parentUuid": "c9ff7d81_98208945",
       "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595e7085_96a7ecc4",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-25T03:18:17Z",
+      "side": 1,
+      "message": "When reset, hardware fetches VTOR. For BL2 launches TFM and TFM launches NSPE cases the launcher needs to \u0027simulate\u0027 what hardware is doing: set MSP with value in VTOR and jump to RESET under thread mode + MSP.\n\nIn short, the boot code assumes MSP is VTOR[0].",
+      "parentUuid": "b91eb5e1_c86f1919",
+      "revId": "c5afac28de1a2e4ded29da8879f6e213925d1734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
