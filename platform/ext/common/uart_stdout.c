@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020 ARM Limited
+ * Copyright (c) 2017-2022 ARM Limited
  *
  * Licensed under the Apace License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,10 @@
 #include "target_cfg.h"
 #include "device_cfg.h"
 
-#define ASSERT_HIGH(X)  assert(X == ARM_DRIVER_OK)
+#define ASSERT_HIGH( X )            \
+    if( ! (X) ) {                   \
+        __asm("b . \n");            \
+    }
 
 /* Imports USART driver */
 #if DOMAIN_NS == 1U
