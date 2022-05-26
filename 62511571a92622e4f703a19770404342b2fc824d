@@ -33,6 +33,24 @@
       "message": "Thanks Summer for this critical improvement.\nOverall the change looks good to me. Just two minor comments:\n- Can those new psa_crypto_config.h moved under lib/ext/mbedcrypto with existing crypto_config.h. Those config header files are actually mebd TLS specific files while interface/psa is PSA standard include.\n- Does it make sense to define a common include file to collect those includes in cc files? Those includes look duplicated.",
       "revId": "62511571a92622e4f703a19770404342b2fc824d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9835c5d_062e4198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-05-26T08:47:10Z",
+      "side": 1,
+      "message": "okay, will refine CC files",
+      "parentUuid": "a9388c55_70984b6a",
+      "revId": "62511571a92622e4f703a19770404342b2fc824d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
