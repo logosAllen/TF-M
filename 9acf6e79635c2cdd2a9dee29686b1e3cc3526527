@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9809f10_16c1998b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-05-26T12:13:06Z",
+      "side": 1,
+      "message": "Would it be possible to create a common `tfm_hal_isolation.c` under `platform/ext/common/template`? I did not check in detail, but it seems all platform use the same implementation. (Just some platform does not support level 3 isolation.)\nBy putting under the template directory it is clear that any platform can create a different solution, but would make much easier to maintain files under the platform layer.",
+      "revId": "9acf6e79635c2cdd2a9dee29686b1e3cc3526527",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "142b1fdc_89e41923",
