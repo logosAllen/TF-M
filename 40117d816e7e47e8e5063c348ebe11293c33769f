@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a9fbe5_7706b0c8",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-26T03:26:40Z",
+      "side": 1,
+      "message": "This is duplicated with paramater description.",
+      "range": {
+        "startLine": 384,
+        "startChar": 62,
+        "endLine": 385,
+        "endChar": 64
+      },
+      "revId": "40117d816e7e47e8e5063c348ebe11293c33769f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8911dab4_e9a2f63e",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-26T03:26:40Z",
+      "side": 1,
+      "message": "it is used to refer to a boundary in subsequent calls to tfm_hal_activate_boundary()",
+      "range": {
+        "startLine": 386,
+        "startChar": 59,
+        "endLine": 387,
+        "endChar": 74
+      },
+      "revId": "40117d816e7e47e8e5063c348ebe11293c33769f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1530337_95a7ed1c",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-26T03:26:40Z",
+      "side": 1,
+      "message": "This is not happening in this patch, please add this later.",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 18
+      },
+      "revId": "40117d816e7e47e8e5063c348ebe11293c33769f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4abc5c_e1bb286c",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-26T03:26:40Z",
+      "side": 1,
+      "message": "of a Secure Partition",
+      "range": {
+        "startLine": 425,
+        "startChar": 32,
+        "endLine": 425,
+        "endChar": 70
+      },
+      "revId": "40117d816e7e47e8e5063c348ebe11293c33769f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81031a2_db6d6f47",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-26T03:26:40Z",
+      "side": 1,
+      "message": "It is also called in isolation level 1.\nPlease remove this description.",
+      "range": {
+        "startLine": 425,
+        "startChar": 72,
+        "endLine": 428,
+        "endChar": 19
+      },
+      "revId": "40117d816e7e47e8e5063c348ebe11293c33769f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267df1ad_489969ca",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-26T03:26:40Z",
+      "side": 1,
+      "message": "What is \"record\", \"activate\" and \"deactivate\"?\nThey are too vague.\nPerhaps the below description is clear enough?",
+      "range": {
+        "startLine": 428,
+        "startChar": 30,
+        "endLine": 429,
+        "endChar": 51
+      },
+      "revId": "40117d816e7e47e8e5063c348ebe11293c33769f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
