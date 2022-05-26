@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "235d205a_e4ed2507",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-26T09:31:24Z",
+      "side": 1,
+      "message": "NON_MULTIPART function types are the ones that don\u0027t need to allocate or lookup an operation context, i.e. are all those functions that don\u0027t operate on a context. This is all manually hardcoded in this macro here per each function.",
+      "parentUuid": "e427762b_fc3f9434",
+      "range": {
+        "startLine": 60,
+        "startChar": 32,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a9d79e_6e40d5ef",
@@ -108,6 +132,24 @@
       "writtenOn": "2022-05-26T03:10:47Z",
       "side": 1,
       "message": "Is this patch only for tfm use or for mbedtls (have you make a pull request to mbedtls repo)?",
+      "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f247b1aa_e0b0fd4e",
+        "filename": "lib/ext/mbedcrypto/0005-Fix-key_id-and-owner_id-accessor-macros.patch",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-26T09:31:24Z",
+      "side": 1,
+      "message": "This has been already merged in mbed TLS and will be available from 3.2 release",
+      "parentUuid": "18a9d79e_6e40d5ef",
       "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -135,6 +177,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a0be69_08037d06",
+        "filename": "secure_fw/partitions/crypto/crypto_asymmetric.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-26T09:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3f46b24_fa84a458",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4b66212_ad7a81cd",
@@ -148,6 +214,24 @@
       "writtenOn": "2022-05-26T03:10:47Z",
       "side": 1,
       "message": "remove the blank line",
+      "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0d1397_cfe320d1",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-26T09:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4b66212_ad7a81cd",
       "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -175,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd66b805_124922d1",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-26T09:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bc596d3_e8f9fdac",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 81
+      },
+      "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7540995d_ce159f4e",
@@ -188,6 +296,30 @@
       "writtenOn": "2022-05-26T03:10:47Z",
       "side": 1,
       "message": "handle ?",
+      "range": {
+        "startLine": 186,
+        "startChar": 23,
+        "endLine": 186,
+        "endChar": 30
+      },
+      "revId": "a721ba1e54e194d8c0c90310049c8a8c82279106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5a3245_00c2cac2",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_api.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-05-26T09:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7540995d_ce159f4e",
       "range": {
         "startLine": 186,
         "startChar": 23,
