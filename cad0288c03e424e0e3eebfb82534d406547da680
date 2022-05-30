@@ -95,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "415d4d9d_bd3d064c",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-05-30T06:09:52Z",
+      "side": 1,
+      "message": "Looks like these priorities are the same across archtectures.\nIs it possible to put them in the tfm_arch.h?\nBesides, why are they called \"LVL\"?",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 175,
+        "endChar": 33
+      },
+      "revId": "cad0288c03e424e0e3eebfb82534d406547da680",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09f13582_5f73166e",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
         "patchSetId": 14
