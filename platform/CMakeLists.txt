@@ -1,5 +1,7 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+# or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -11,12 +13,6 @@ cmake_policy(SET CMP0079 NEW)
 add_library(platform_s STATIC)
 add_library(platform_region_defs INTERFACE)
 add_library(platform_common_interface INTERFACE)
-
-# under the multicore topology, NS is declared in the same place as the PSA
-# interface so that it picks up the compiler definitions for the NS CPU
-if(NOT TFM_MULTI_CORE_TOPOLOGY)
-    add_library(platform_ns STATIC EXCLUDE_FROM_ALL)
-endif()
 
 if (BL2)
     add_library(platform_bl2 STATIC)
