@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8435b0d_32014377",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_asymmetric_encryption.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-05-31T06:32:19Z",
+      "side": 1,
+      "message": "nit: Shall attributes be validated before referring to it?",
+      "range": {
+        "startLine": 267,
+        "startChar": 39,
+        "endLine": 267,
+        "endChar": 49
+      },
+      "revId": "01e8440a5b71e3834628a7ca77bcb0a81855a81e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
