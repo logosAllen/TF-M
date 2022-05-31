@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99006c5c_72e50da7",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-31T09:44:21Z",
+      "side": 1,
+      "message": "Updated, but not 100% picking.",
+      "parentUuid": "8911dab4_e9a2f63e",
+      "range": {
+        "startLine": 386,
+        "startChar": 59,
+        "endLine": 387,
+        "endChar": 74
+      },
+      "revId": "40117d816e7e47e8e5063c348ebe11293c33769f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1530337_95a7ed1c",
         "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
         "patchSetId": 1
@@ -83,6 +107,30 @@
       "writtenOn": "2022-05-26T06:52:46Z",
       "side": 1,
       "message": "p_boundary is more clear.\n\"pr\" is vague actually.",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 6
+      },
+      "revId": "40117d816e7e47e8e5063c348ebe11293c33769f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce37d09_789f8f5f",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-31T09:44:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f38c9ef7_ca5b1af4",
       "range": {
         "startLine": 396,
         "startChar": 4,
@@ -198,6 +246,30 @@
       "writtenOn": "2022-05-26T06:52:46Z",
       "side": 1,
       "message": "I\u0027m wondering if those boundary descriptions can be collected in a dedicated section.\nIt could be more clear to developers to provide an instance example of \"boundary\".\n\nIn Summer\u0027s patch to update memory check, some HAL common function implementations bitmask the boundary with flags. It implicitly requires vendors to follow the common definition of boundary.",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 436,
+        "endChar": 12
+      },
+      "revId": "40117d816e7e47e8e5063c348ebe11293c33769f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e8fd83_8f7f92a1",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-05-31T09:44:21Z",
+      "side": 1,
+      "message": "Added several paragraphs at the chapter beginning place.",
+      "parentUuid": "edeb50a6_a4d29b39",
       "range": {
         "startLine": 430,
         "startChar": 0,
