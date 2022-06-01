@@ -17,6 +17,10 @@
 #include "rss_comms_protocol_v0.h"
 #endif /* RSS_MHU_PROTOCOL_V0_ENABLED */
 
+#ifdef RSS_MHU_PROTOCOL_V1_ENABLED
+#include "rss_comms_protocol_v1.h"
+#endif /* RSS_MHU_PROTOCOL_V0_ENABLED */
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -34,6 +38,9 @@ __PACKED_STRUCT serialized_psa_msg_t {
 #ifdef RSS_MHU_PROTOCOL_V0_ENABLED
         struct serialized_psa_msg_v0_t v0;
 #endif /* RSS_MHU_PROTOCOL_V0_ENABLED */
+#ifdef RSS_MHU_PROTOCOL_V1_ENABLED
+        struct serialized_psa_msg_v1_t v1;
+#endif /* RSS_MHU_PROTOCOL_V1_ENABLED */
     } msg;
 };
 
@@ -44,6 +51,9 @@ __PACKED_STRUCT serialized_psa_reply_t {
 #ifdef RSS_MHU_PROTOCOL_V0_ENABLED
         struct serialized_psa_reply_v0_t v0;
 #endif /* RSS_MHU_PROTOCOL_V0_ENABLED */
+#ifdef RSS_MHU_PROTOCOL_V1_ENABLED
+        struct serialized_psa_reply_v1_t v1;
+#endif /* RSS_MHU_PROTOCOL_V1_ENABLED */
     } reply;
 };
 

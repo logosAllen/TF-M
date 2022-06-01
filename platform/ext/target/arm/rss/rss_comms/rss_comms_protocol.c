@@ -31,6 +31,12 @@ enum tfm_plat_err_t rss_protocol_deserialize_msg(struct client_request_t *req,
         return rss_protocol_v0_deserialize_msg(req, &msg->msg.v0,
                                                msg_len - sizeof(struct serialized_rss_comms_header_t));
 #endif
+#ifdef RSS_MHU_PROTOCOL_V1_ENABLED
+    case 1:
+        SPMLOG_DBGMSG("[COMMS] Deserializing as v1 message\r\n");
+        return rss_protocol_v1_deserialize_msg(req, &msg->msg.v1,
+                                               msg_len - sizeof(struct serialized_rss_comms_header_t));
+#endif
     default:
         return TFM_PLAT_ERR_UNSUPPORTED;
     }
@@ -52,6 +58,14 @@ enum tfm_plat_err_t rss_protocol_serialize_reply(struct client_request_t *req,
 #ifdef RSS_MHU_PROTOCOL_V0_ENABLED
     case 0:
         err = rss_protocol_v0_serialize_reply(req, &reply->reply.v0, reply_size);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
+        break;
+#endif
+#ifdef RSS_MHU_PROTOCOL_V1_ENABLED
+    case 1:
+        err = rss_protocol_v1_serialize_reply(req, &reply->reply.v1, reply_size);
         if (err != TFM_PLAT_ERR_SUCCESS) {
             return err;
         }
@@ -80,6 +94,14 @@ enum tfm_plat_err_t rss_protocol_serialize_error(struct serialized_rss_comms_hea
 #ifdef RSS_MHU_PROTOCOL_V0_ENABLED
     case 0:
         err = rss_protocol_v0_serialize_error(error, &reply->reply.v0, reply_size);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
+        break;
+#endif
+#ifdef RSS_MHU_PROTOCOL_V1_ENABLED
+    case 1:
+        err = rss_protocol_v1_serialize_error(error, &reply->reply.v1, reply_size);
         if (err != TFM_PLAT_ERR_SUCCESS) {
             return err;
         }
