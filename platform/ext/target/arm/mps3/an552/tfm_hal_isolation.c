@@ -257,10 +257,10 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
 
 enum tfm_hal_status_t tfm_hal_update_boundaries(
                              const struct partition_load_info_t *p_ldinf,
-                             void *p_boundaries)
+                             void *boundaries)
 {
     CONTROL_Type ctrl;
-    bool privileged = !!((uint32_t)p_boundaries & HANDLE_ATTR_PRIV_MASK);
+    bool privileged = !!((uint32_t)boundaries & HANDLE_ATTR_PRIV_MASK);
 
     /* Privileged level is required to be set always */
     ctrl.w = __get_CONTROL();

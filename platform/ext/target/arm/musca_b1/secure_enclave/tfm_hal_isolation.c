@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -52,9 +52,9 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
 
 enum tfm_hal_status_t tfm_hal_update_boundaries(
                              const struct partition_load_info_t *p_ldinf,
-                             void *p_boundaries)
+                             void *boundaries)
 {
     (void)p_ldinf;
-    (void)p_boundaries;
+    (void)boundaries;
     return TFM_HAL_SUCCESS;
 }

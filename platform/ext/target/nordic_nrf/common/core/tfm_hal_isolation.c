@@ -144,13 +144,13 @@ tfm_hal_bind_boundaries(const struct partition_load_info_t *p_ldinf,
 
 enum tfm_hal_status_t
 tfm_hal_update_boundaries(const struct partition_load_info_t *p_ldinf,
-                          void *p_boundaries)
+                          void *boundaries)
 {
     /* Privileged level is required to be set always */
     CONTROL_Type ctrl;
     ctrl.w = __get_CONTROL();
 
-    ctrl.b.nPRIV = ((uint32_t)p_boundaries & HANDLE_ATTR_PRIV_MASK) ? 0 : 1;
+    ctrl.b.nPRIV = ((uint32_t)boundaries & HANDLE_ATTR_PRIV_MASK) ? 0 : 1;
 
     __set_CONTROL(ctrl.w);
 

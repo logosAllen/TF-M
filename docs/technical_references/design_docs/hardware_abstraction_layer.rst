@@ -376,7 +376,7 @@ tfm_hal_update_boundaries()
 
   enum tfm_hal_status_t tfm_hal_update_boundaries(
                               const struct partition_load_info_t *p_ldinf,
-                              void *p_boundaries);
+                              void *boundaries);
 
 **Description**
 
@@ -392,7 +392,7 @@ The access permissions outside the boundary is platform-dependent.
 **Parameter**
 
 - ``p_ldinf`` - Partition load information.
-- ``p_boundaries`` - Platform boundary handle for the partition.
+- ``boundaries`` - Platform boundary handle for the partition.
 
 **Return Values**
 

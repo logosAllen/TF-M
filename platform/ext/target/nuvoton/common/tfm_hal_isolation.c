@@ -348,10 +348,10 @@ enum tfm_hal_status_t tfm_hal_bind_boundaries(
 
 enum tfm_hal_status_t tfm_hal_update_boundaries(
                              const struct partition_load_info_t *p_ldinf,
-                             void *p_boundaries)
+                             void *boundaries)
 {
     CONTROL_Type ctrl;
-    uint32_t local_handle = (uint32_t)p_boundaries;
+    uint32_t local_handle = (uint32_t)boundaries;
     bool privileged = !!(local_handle & HANDLE_ATTR_PRIV_MASK);
 #if TFM_LVL == 3
     struct mpu_armv8m_region_cfg_t localcfg;

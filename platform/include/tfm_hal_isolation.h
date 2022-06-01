@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -51,7 +51,7 @@ fih_int tfm_hal_verify_static_boundaries(void);
  * \brief  Update the isolation boundaries.
  *
  * \param[in]   p_ldinf         Partition load information.
- * \param[in]   p_boundaries    Platform boundary handle for partition.
+ * \param[in]   boundaries      Platform boundary handle for partition.
  *
  * \return TFM_HAL_SUCCESS          The isolation boundaries update succeeded.
  *         TFM_HAL_ERROR_GENERIC    Failed to update the isolation boundaries.
@@ -60,7 +60,7 @@ fih_int tfm_hal_verify_static_boundaries(void);
  *         wrapped and protected in \ref fih_int structure.
  */
 fih_int tfm_hal_update_boundaries(const struct partition_load_info_t *p_ldinf,
-                                  void *p_boundaries);
+                                  void *boundaries);
 #else /* TFM_FIH_PROFILE_ON */
 /**
  * \brief  Sets up the static isolation boundaries which are constant throughout
@@ -76,14 +76,14 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void);
  * \brief  Update the isolation boundaries.
  *
  * \param[in]   p_ldinf         Partition load information.
- * \param[in]   p_boundaries    Platform boundary handle for partition.
+ * \param[in]   boundaries      Platform boundary handle for partition.
  *
  * \return TFM_HAL_SUCCESS          The isolation boundaries update succeeded.
  *         TFM_HAL_ERROR_GENERIC    Failed to update the isolation boundaries.
  */
 enum tfm_hal_status_t tfm_hal_update_boundaries(
                             const struct partition_load_info_t *p_ldinf,
-                            void *p_boundaries);
+                            void *boundaries);
 #endif /* TFM_FIH_PROFILE_ON */
 
 /**

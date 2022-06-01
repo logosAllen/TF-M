@@ -115,7 +115,7 @@ struct conn_handle_t {
 /* Partition runtime type */
 struct partition_t {
     const struct partition_load_info_t *p_ldinf;
-    void                               *p_boundaries;
+    void                               *boundaries;
     void                               *p_interrupts;
     void                               *p_metadata;
     uint32_t                           signals_allowed;
