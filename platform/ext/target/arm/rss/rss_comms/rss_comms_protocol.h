@@ -17,6 +17,10 @@
 #include "rss_comms_protocol_embed.h"
 #endif /* RSS_COMMS_PROTOCOL_EMBED_ENABLED */
 
+#ifdef RSS_COMMS_PROTOCOL_POINTER_ACCESS_ENABLED
+#include "rss_comms_protocol_pointer_access.h"
+#endif /* RSS_MHU_PROTOCOL_V0_ENABLED */
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -25,6 +29,9 @@ enum rss_comms_protocol_version_t {
 #ifdef RSS_COMMS_PROTOCOL_EMBED_ENABLED
     RSS_COMMS_PROTOCOL_EMBED = 0,
 #endif /* RSS_COMMS_PROTOCOL_EMBED_ENABLED */
+#ifdef RSS_COMMS_PROTOCOL_POINTER_ACCESS_ENABLED
+    RSS_COMMS_PROTOCOL_POINTER_ACCESS = 1,
+#endif /* RSS_COMMS_PROTOCOL_POINTER_ACCESS_ENABLED */
 };
 
 
@@ -41,6 +48,9 @@ __PACKED_STRUCT serialized_psa_msg_t {
 #ifdef RSS_COMMS_PROTOCOL_EMBED_ENABLED
         struct rss_embed_msg_t embed;
 #endif /* RSS_COMMS_PROTOCOL_EMBED_ENABLED */
+#ifdef RSS_COMMS_PROTOCOL_POINTER_ACCESS_ENABLED
+        struct rss_pointer_access_msg_t pointer_access;
+#endif /* RSS_COMMS_PROTOCOL_POINTER_ACCESS_ENABLED */
     } msg;
 };
 
@@ -51,6 +61,9 @@ __PACKED_STRUCT serialized_psa_reply_t {
 #ifdef RSS_COMMS_PROTOCOL_EMBED_ENABLED
         struct rss_embed_reply_t embed;
 #endif /* RSS_COMMS_PROTOCOL_EMBED_ENABLED */
+#ifdef RSS_COMMS_PROTOCOL_POINTER_ACCESS_ENABLED
+        struct rss_pointer_access_reply_t pointer_access;
+#endif /* RSS_COMMS_PROTOCOL_POINTER_ACCESS_ENABLED */
     } reply;
 };
 
