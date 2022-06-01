@@ -17,11 +17,14 @@ target_sources(platform_s
         rss_comms_queue.c
         rss_comms_protocol.c
         rss_comms_protocol_v0.c
+        rss_comms_protocol_v1.c
+        rss_comms_atu.c
 )
 
 target_compile_definitions(platform_s
     PRIVATE
         RSS_MHU_PROTOCOL_V0_ENABLED
+        RSS_MHU_PROTOCOL_V1_ENABLED
 )
 
 target_compile_definitions(platform_s
