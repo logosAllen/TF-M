@@ -16,6 +16,23 @@
       "message": "nightly CI is passed: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/120/",
       "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46d7522_1f2a0e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-01T02:40:45Z",
+      "side": 1,
+      "message": "Hi @Gilles, TF-M is switching to Mbed TLS new PSA config scheme in this patch. Could you please take a look？",
+      "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
