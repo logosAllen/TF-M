@@ -15,6 +15,7 @@
 #include "tfm_pools.h"
 #include "rss_comms_protocol.h"
 #include <string.h>
+#include "rss_comms_atu.h"
 
 /* Declared statically to avoid using huge amounts of stack space. Maybe revisit
  * if functions not being reentrant becomes a problem.
@@ -93,6 +94,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void)
     return TFM_PLAT_ERR_SUCCESS;
 
 out_free_req:
+    comms_atu_free_regions(req->atu_regions);
     tfm_pool_free(req_pool, req);
 
 out_return_err:
@@ -134,6 +136,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
     SPMLOG_DBGMSG("[COMMS] Sent reply\r\n");
 
 out:
+    comms_atu_free_regions(req->atu_regions);
     tfm_pool_free(req_pool, req);
     return err;
 }
