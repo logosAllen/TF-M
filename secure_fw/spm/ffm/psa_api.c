@@ -27,9 +27,14 @@
 #include "tfm_hal_platform.h"
 #include "tfm_psa_call_pack.h"
 #include "tfm_hal_isolation.h"
+#include "tfm_plat_defs.h"
 
 #define GET_STATELESS_SERVICE(index)    (stateless_services_ref_tbl[index])
 extern struct service_t *stateless_services_ref_tbl[];
+
+#ifndef TFM_SPM_DMA_MIN_SIZE
+#define TFM_SPM_DMA_MIN_SIZE 1024
+#endif /* TFM_SPM_DMA_MIN_SIZE */
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
 
@@ -539,6 +544,23 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
 }
 #endif
 
+static int tfm_spm_partition_copy_buf(void *dst, const void *src, size_t len) {
+    enum tfm_plat_err_t plat_err;
+
+    if (len > TFM_SPM_DMA_MIN_SIZE) {
+        plat_err = tfm_spm_hal_dma_memcpy(dst, src, len);
+        if (plat_err == TFM_PLAT_ERR_SUCCESS) {
+            return 0;
+        } else if (plat_err != TFM_PLAT_ERR_UNSUPPORTED) {
+            return 1;
+        }
+    }
+
+    /* Fallback to memcpy if the system has no DMA, or the buf is short */
+    spm_memcpy(dst, src, len);
+    return 0;
+}
+
 size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
                                   void *buffer, size_t num_bytes)
 {
@@ -600,7 +622,10 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
     bytes = num_bytes > handle->msg.in_size[invec_idx] ?
                         handle->msg.in_size[invec_idx] : num_bytes;
 
-    spm_memcpy(buffer, handle->invec[invec_idx].base, bytes);
+    if (tfm_spm_partition_copy_buf(buffer, handle->invec[invec_idx].base, bytes))
+    {
+        tfm_core_panic();
+    }
 
     /* There maybe some remaining data */
     handle->invec[invec_idx].base =
@@ -731,8 +756,12 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
         tfm_core_panic();
     }
 
-    spm_memcpy((char *)handle->outvec[outvec_idx].base +
-               handle->outvec[outvec_idx].len, buffer, num_bytes);
+    if (tfm_spm_partition_copy_buf((char *)handle->outvec[outvec_idx].base +
+                                   handle->outvec[outvec_idx].len, buffer,
+                                   num_bytes))
+    {
+        tfm_core_panic();
+    }
 
     /* Update the write number */
     handle->outvec[outvec_idx].len += num_bytes;

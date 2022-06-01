@@ -192,4 +192,17 @@ enum irq_target_state_t tfm_spm_hal_set_irq_target_state(
 bool tfm_spm_hal_has_access_to_region(const void *p, size_t s, int flags);
 #endif /* !defined(__SAUREGION_PRESENT) || (__SAUREGION_PRESENT == 0) */
 
+/**
+ * \brief Copies a block of memory using a platform DMA
+ *
+ * \param[out] dst   The pointer to copy to data to.
+ * \param[in] src    The pointer to copy data from.
+ * \param[in] len    The length of the data to copy, in bytes.
+ *
+ * \return TFM_PLAT_ERR_SUCCESS on success, TFM_PLAT_ERR_UNSUPPORTED if the
+ *         platform does not have a DMA, other error codes otherwise.
+ */
+enum tfm_plat_err_t tfm_spm_hal_dma_memcpy(void *dst, const void *src,
+                                           size_t len);
+
 #endif /* __TFM_SPM_HAL_H__ */

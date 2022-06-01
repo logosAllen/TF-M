@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -149,5 +149,10 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
     }
     return TFM_PLAT_ERR_SUCCESS;
 }
-
 #endif /* TFM_PSA_API */
+
+enum tfm_plat_err_t tfm_spm_hal_dma_memcpy(void *dst, const void *src,
+                                           size_t len)
+{
+    return TFM_PLAT_ERR_UNSUPPORTED;
+}

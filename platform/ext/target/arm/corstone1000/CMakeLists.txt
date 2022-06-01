@@ -201,6 +201,7 @@ target_sources(tfm_spm
     PRIVATE
         tfm_hal_isolation.c
         tfm_hal_platform.c
+        spm_hal.c
         $<$<BOOL:${TFM_S_REG_TEST}>:${CMAKE_CURRENT_SOURCE_DIR}/target_cfg.c>
 )
 

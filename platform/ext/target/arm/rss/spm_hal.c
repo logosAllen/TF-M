@@ -12,6 +12,9 @@
 #include "Driver_MPC.h"
 #include "utilities.h"
 #include "exception_info.h"
+#include "dma350_privileged_config.h"
+#include "dma350_lib.h"
+#include "device_definition.h"
 
 /* Get address of memory regions to configure MPU */
 extern const struct memory_region_limits memory_regions;
@@ -142,3 +145,17 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
 }
 
 #endif /* TFM_PSA_API */
+
+enum tfm_plat_err_t tfm_spm_hal_dma_memcpy(void *dst, const void *src,
+                                           size_t len)
+{
+    enum dma350_error_t err;
+
+    err = dma350_memcpy(&DMA350_DMA0_CH0_DEV_S, (void *)src, dst, len,
+                        DMA350_LIB_EXEC_BLOCKING);
+    if (err != DMA350_ERR_NONE) {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
