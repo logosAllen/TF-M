@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e737e6_80ee2f93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T06:21:19Z",
+      "side": 1,
+      "message": "It makes sense to me to sort out the control scope of TFM_MULTI_CORE_TOPOLOGY and mailbox SP flag.\n\nBut I\u0027d prefer to keep TFM_MULTI_CORE_TOPOLOGY to control multi-core build.\nMajor features, such IPC model and different S/NS configs are selected due to multi-core topology, instead of a mailbox SP.\n\nThe mailbox SP is one of the multi-core specific implementations/configurations.\nA multi-core platform shall enable TFM_MULTI_CORE_TOPOLOGY to select the TF-M multi-core framework but it can actually use another mailbox implementation other than mailbox SP.\nSome (further) heterogeneous multi-core systems may bring in variants of mailbox implementation.",
+      "revId": "5ebb3485ca078d75258f668f674d0e7f3de1d28d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
