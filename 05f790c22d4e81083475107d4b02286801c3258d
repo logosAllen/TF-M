@@ -16,6 +16,24 @@
       "message": "I guess #ifndef TFM_MULTI_CORE_TOPOLOGY can be moved into #ifdef TFM_PSA_API, as library model doesn\u0027t support multi-core. It may clear the logic better.",
       "revId": "05f790c22d4e81083475107d4b02286801c3258d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ffacf3_4fdb2b4a",
+        "filename": "secure_fw/spm/include/tfm_secure_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-02T17:35:03Z",
+      "side": 0,
+      "message": "It at least means that that if..endif block overs fewer lines, which seems like a good thing.",
+      "parentUuid": "d6ec607a_e4b5f34b",
+      "revId": "05f790c22d4e81083475107d4b02286801c3258d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
