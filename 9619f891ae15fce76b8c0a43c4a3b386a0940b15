@@ -16,6 +16,46 @@
       "message": "Good idea.\nI\u0027m wondering if this can be done via tooling, during manifest parse. Therefore all the SPs can be dumped automatically.\nOtherwise, those SPs shall be added manually.",
       "revId": "9619f891ae15fce76b8c0a43c4a3b386a0940b15",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b5f4c7_e600275e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-02T06:56:17Z",
+      "side": 1,
+      "message": "What about those test partitions?",
+      "revId": "9619f891ae15fce76b8c0a43c4a3b386a0940b15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e5bd66_747702b0",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-02T06:56:17Z",
+      "side": 1,
+      "message": "Is it possible to apply a foreach TFM_PARTITION_* things?",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "9619f891ae15fce76b8c0a43c4a3b386a0940b15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
