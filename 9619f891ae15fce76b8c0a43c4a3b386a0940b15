@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb07dfbf_99b818cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-02T17:18:44Z",
+      "side": 1,
+      "message": "That makes sense, but I don\u0027t feel confident making that change- does it make sense to marge this patch now and replace it with a tool change later?",
+      "parentUuid": "bcf62648_fb6f680d",
+      "revId": "9619f891ae15fce76b8c0a43c4a3b386a0940b15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45e5bd66_747702b0",
         "filename": "secure_fw/partitions/CMakeLists.txt",
         "patchSetId": 1
