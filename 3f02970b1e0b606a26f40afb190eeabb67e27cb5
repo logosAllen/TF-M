@@ -70,6 +70,24 @@
       "parentUuid": "746e7f60_4f88c701",
       "revId": "3f02970b1e0b606a26f40afb190eeabb67e27cb5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc105cae_8af94786",
+        "filename": "platform/ext/common/tfm_hal_isolation_multi_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T02:43:20Z",
+      "side": 0,
+      "message": "Mark\u0027s concern makes sense to me.\n\nAs the HAL documents claim that \"boundary\" is implementation defined (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15306/3/docs/technical_references/design_docs/hardware_abstraction_layer.rst#287), HANDLE_ATTR_PRIV_MASK and HANDLE_ATTR_NS_MASK shall be platform specific as well.\n\nThe changes to tfm_hal_isolation_mpu_v8m.c bring similar issue. The HANDLE_ATTR_NS_MASK and HANDLE_ATTR_NS_MASK added in the patch brings confusion about the \"boundary\" concept.\nThe current tfm_hal_isolation_mpu_v8m.c doesn\u0027t include \"mmio_defs.h\" as all the TFM_HAL_XXX macros are common definitions.\n\nI\u0027d suggest to sort out the \"boundary\" concept at first. If it is fully platform specific implementation, all the related HAL API implementation shall be put under platform.\nIt might be a bit more complex to put those under \"template\" folder. Template folders consist of very low-level critical implementation and it is likely that each vendor has different implementations, such as HUK, NV counters and IAK. Those isolations are actually quite similar among Arm platforms.\nIt also may confuse developers by putting MPU operations into \"template\" folder.",
+      "parentUuid": "ac38a4f5_90c1979f",
+      "revId": "3f02970b1e0b606a26f40afb190eeabb67e27cb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
