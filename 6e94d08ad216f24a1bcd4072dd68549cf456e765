@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38fbb1ef_2832129d",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T09:17:54Z",
+      "side": 1,
+      "message": "Have you tried to enable MBEDTLS_PLATFORM_NO_STD_FUNCTIONS?",
+      "parentUuid": "4ab10a59_739ab5f9",
+      "range": {
+        "startLine": 1944,
+        "startChar": 8,
+        "endLine": 1944,
+        "endChar": 43
+      },
+      "revId": "6e94d08ad216f24a1bcd4072dd68549cf456e765",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "260d3757_f680718f",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 1
