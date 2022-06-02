@@ -16,6 +16,24 @@
       "message": "OpenCI passed but I\u0027m wondering if this empty macro is still required in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/ffm/backend_ipc.c#n143.",
       "revId": "e4e6f027e137f4a4bed9038c0778cba9006ef88b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72bae8ed_becdf9c6",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_rpc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-02T17:30:02Z",
+      "side": 0,
+      "message": "I guess that Kevin would be the best person to answer that...",
+      "parentUuid": "d91d950f_b4745ceb",
+      "revId": "e4e6f027e137f4a4bed9038c0778cba9006ef88b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
