@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31434e54_c470a64e",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T07:46:55Z",
+      "side": 1,
+      "message": "What about:\n\n    A boundary isolates components and domains. For example:\n        - boundaries between SPM and Secure Partitions.\n        - boundaries between ARoT domain and PRoT domain.",
+      "range": {
+        "startLine": 287,
+        "startChar": 66,
+        "endLine": 289,
+        "endChar": 74
+      },
+      "revId": "50c370bb8d7f78d2f80cbbbcb426ed0a53b8bc33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb583b51_867e6d0e",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T07:46:55Z",
+      "side": 1,
+      "message": "It can make the two types more clear by converting them into a list:\n\n    There are two types of boundaries\n        - Static boundaries: set up when the system is initializing and keeps persistent after the initialization.\n        - Partition boundaries: switched from one to another when the system is running.",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 8
+      },
+      "revId": "50c370bb8d7f78d2f80cbbbcb426ed0a53b8bc33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d83213f_2237a275",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T07:46:55Z",
+      "side": 1,
+      "message": "Perhaps it requires some further clarification here.\n\nThose API below describe the \"boundary\" as `void *boundary`. So is platform implementation expected to use the boundary as a pointer (actually use its content) or as a value (actually use its variable directly)?",
+      "revId": "50c370bb8d7f78d2f80cbbbcb426ed0a53b8bc33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffee54ca_d0b9ac3c",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T07:46:55Z",
+      "side": 1,
+      "message": "Partition*s*",
+      "range": {
+        "startLine": 315,
+        "startChar": 16,
+        "endLine": 315,
+        "endChar": 26
+      },
+      "revId": "50c370bb8d7f78d2f80cbbbcb426ed0a53b8bc33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564e02d4_ce605636",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T07:46:55Z",
+      "side": 1,
+      "message": "2 and 3?",
+      "revId": "50c370bb8d7f78d2f80cbbbcb426ed0a53b8bc33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4be8ab6_1c2347b0",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T07:46:55Z",
+      "side": 1,
+      "message": "make execution more efficiently.",
+      "range": {
+        "startLine": 318,
+        "startChar": 19,
+        "endLine": 318,
+        "endChar": 39
+      },
+      "revId": "50c370bb8d7f78d2f80cbbbcb426ed0a53b8bc33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32134d9_a9d44528",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T07:46:55Z",
+      "side": 1,
+      "message": "context switch change",
+      "range": {
+        "startLine": 318,
+        "startChar": 57,
+        "endLine": 318,
+        "endChar": 75
+      },
+      "revId": "50c370bb8d7f78d2f80cbbbcb426ed0a53b8bc33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
