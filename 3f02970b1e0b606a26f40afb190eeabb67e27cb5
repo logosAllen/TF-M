@@ -106,6 +106,24 @@
       "parentUuid": "dc105cae_8af94786",
       "revId": "3f02970b1e0b606a26f40afb190eeabb67e27cb5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b6d86c_b3b369dd",
+        "filename": "platform/ext/common/tfm_hal_isolation_multi_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T06:52:15Z",
+      "side": 0,
+      "message": "If I understand correctly, the implementation here violates the document\u0027s description:\n\n- The document highlights that \"boundary\" is platform specific implementation while this patch set (including the previous patch) bring those common definitions of those 2 bits.\n- The document raise an example that \"the address of isolation hardware description data can be encoded as the boundary value\". But the common implementation actually implements \"boundary\" as a bit mask. If developers do follow the document to implement the \"boundary\" based on addresses, they probably will be confused by this patch.",
+      "parentUuid": "92f2be57_abfd0353",
+      "revId": "3f02970b1e0b606a26f40afb190eeabb67e27cb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
