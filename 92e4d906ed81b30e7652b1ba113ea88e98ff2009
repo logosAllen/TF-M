@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b9782d_bf3fe30a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T05:29:15Z",
+      "side": 1,
+      "message": "I guess the order is implementation in current CMakeLists.txt. But in theory, platform_ns doesn\u0027t rely on interface. So it is actually not fully guaranteed. It may be broken (I admit it is unlikely/rare) if the CMake implementation changes.",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "92e4d906ed81b30e7652b1ba113ea88e98ff2009",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79e1c9f_29f4e531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-02T05:29:15Z",
+      "side": 1,
+      "message": "Hmmm, overall speaking, I\u0027d prefer to keep the current implementation.\nI totally agree that the current implementation shall be improved. But I\u0027m not sure if it makes sense to add platform_ns library in \"interface\" folder. Those two are irrelevant and therefore it is confusing to add platform_ns in interface. It makes more sense to me to keep platform_ns under platform.\n\nEventually the multi-core build shall be enhanced by entirely splitting NS/S builds to remove this  (blowing my split patch: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13198/13/interface/CMakeLists.txt).\n",
+      "revId": "92e4d906ed81b30e7652b1ba113ea88e98ff2009",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
