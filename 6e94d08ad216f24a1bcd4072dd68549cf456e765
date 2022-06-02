@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ee53fb_8b7ef780",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-02T08:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e58425b_04141150",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "6e94d08ad216f24a1bcd4072dd68549cf456e765",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eca9a20_86563c8a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-30T04:07:59Z",
       "side": 1,
       "message": "May I know the purpose to specially define it?",
+      "range": {
+        "startLine": 1944,
+        "startChar": 8,
+        "endLine": 1944,
+        "endChar": 43
+      },
+      "revId": "6e94d08ad216f24a1bcd4072dd68549cf456e765",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab10a59_739ab5f9",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-02T08:11:44Z",
+      "side": 1,
+      "message": "If MBEDTLS_PLATFORM_STD_CALLOC is not defined, then in mbedcrypto\\include\\mbedtls\\platform.h:\n\n#if !defined(MBEDTLS_PLATFORM_STD_CALLOC)\n#define MBEDTLS_PLATFORM_STD_CALLOC   calloc /**\u003c The default \\c calloc function to use. */\n#endif\n\nThe macro is defined as calloc which uses heap. In platform.c, this macro is used to initialize the mbedtls_calloc_func variable:\n\nvoid * (*mbedtls_calloc_func)( size_t, size_t ) \u003d MBEDTLS_PLATFORM_STD_CALLOC;\n\nThe mbedtls_calloc_func is set as buffer_alloc_calloc which is defined in mbedcrypto-src\\library\\memory_buffer_alloc.c later. So the \u0027calloc\u0027 is just used at the initialization.\n\nBe defining the macro here, the macro assignment(to calloc) in platform.h can be avoided. So that the calloc can be removed.",
+      "parentUuid": "6eca9a20_86563c8a",
       "range": {
         "startLine": 1944,
         "startChar": 8,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de95d7fb_ca22e990",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-02T08:11:44Z",
+      "side": 1,
+      "message": "Removed in the next patch set.",
+      "parentUuid": "260d3757_f680718f",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 11
+      },
+      "revId": "6e94d08ad216f24a1bcd4072dd68549cf456e765",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f8a0b7e_40e29964",
         "filename": "platform/ext/target/arm/corstone1000/partition/region_defs.h",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-30T04:07:59Z",
       "side": 1,
       "message": "Why not just removing this macro?",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "6e94d08ad216f24a1bcd4072dd68549cf456e765",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2d5a20_e5cfe387",
+        "filename": "platform/ext/target/arm/corstone1000/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-02T08:11:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f8a0b7e_40e29964",
       "range": {
         "startLine": 29,
         "startChar": 8,
