@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c9fe2f_50c4e7f6",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 0,
+      "message": "Why are several platform support options getting removed? SSE2 is of course not relevant to TF-M, but NO_xxx_DIVISION is.",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 9
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4700941a_2bc12b3b",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 0,
+      "message": "Why remove the ALT macros? Their functionality is replaced by PSA accelerators, but not everyone has already written PSA accelerator drivers. Hardware vendors who have a working ALT implementation likely want to continue using it.",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 25
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d2436e_db7403fd",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 0,
+      "message": "Why are the padding options still defined?\n\nOnly PKCS7 is used in practice. And the PSA config mechanism should set `MBEDTLS_CIPHER_PADDING_PKCS7` if needed.",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 0
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be56a89_e63e483a",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 0,
+      "message": "Note that MBEDTLS_AES_C is needed for CTR_DRBG. You should set it here, otherwise someone who doesn\u0027t need AES (e.g. they only want asymmetric crypto) and disables PSA_WANT_KEY_TYPE_AES will get a compilation error.",
+      "range": {
+        "startLine": 1064,
+        "startChar": 8,
+        "endLine": 1064,
+        "endChar": 21
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5710e0c5_b7ec6965",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 0,
+      "message": "Why remove all these settings? Some of them are relevant space/time/functionality compromises.",
+      "range": {
+        "startLine": 1911,
+        "startChar": 7,
+        "endLine": 1911,
+        "endChar": 8
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

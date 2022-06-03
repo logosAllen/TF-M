@@ -50,6 +50,161 @@
       "message": "LGTM. Wait for the review form Crypto stakeholders.",
       "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b7f64c_0679997b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 1,
+      "message": "I\u0027ve reviewed the configuration header changes. I didn\u0027t review the cmake changes.\n\nI have a few questions about the configurations. In some places, the choices seem weird to me.",
+      "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a17522_b552a896",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/crypto_config_profile_large.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 1,
+      "message": "This is a multi-algorithm configuration (both RSA and ECC with multiple curves, multiple hashes), so why not chachapoly?",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 9
+      },
+      "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d11b2c3_89283d85",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/crypto_config_profile_large.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 1,
+      "message": "Brainpool curves are rarely used and very slow. Is it really necessary to have them? (Removing them won\u0027t save much code size though.)",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd661b6_65598f62",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/crypto_config_profile_large.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 1,
+      "message": "Since you\u0027re disabling obsolete algorithms even in the “large” configuration, curves of size \u003c255 should probably be disabled.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ee2bc1_aba9e7ff",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/crypto_config_profile_small.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 1,
+      "message": "Do you really need ECB? In the PSA API, it has a relatively high code size overhead.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473309f2_371cbf1e",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 1,
+      "message": "You may want to switch to the PSA API at some point. It has its own HKDF implementation. The PSA HKDF calls a hash accelerator driver if there is one (or a dedicated HKDF accelerator, or an HMAC accelerator, if one of those is present). The mbedtls HKDF can only be accelerated with an ALT implementation of the hash.",
+      "range": {
+        "startLine": 371,
+        "startChar": 8,
+        "endLine": 371,
+        "endChar": 22
+      },
+      "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fb27e7_c407ac08",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-03T14:59:39Z",
+      "side": 1,
+      "message": "Preexisting: why enable PKCS5 and PKCS12? They\u0027re uncommon on platforms that have secure storage.",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 23
+      },
+      "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
