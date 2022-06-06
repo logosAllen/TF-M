@@ -22,6 +22,30 @@
       },
       "revId": "dcdc8ca7c89add4bacdcd99b8200947ae6c11442",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d42e65_46de3302",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_small.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-06T11:12:22Z",
+      "side": 1,
+      "message": "We discussed here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15283/6/lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h#b1064",
+      "parentUuid": "95c97efa_900f15b2",
+      "range": {
+        "startLine": 325,
+        "startChar": 8,
+        "endLine": 325,
+        "endChar": 21
+      },
+      "revId": "dcdc8ca7c89add4bacdcd99b8200947ae6c11442",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
