@@ -34,6 +34,24 @@
       "parentUuid": "d91d950f_b4745ceb",
       "revId": "e4e6f027e137f4a4bed9038c0778cba9006ef88b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9379178_1e95c179",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_rpc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-06T01:40:20Z",
+      "side": 0,
+      "message": "This makes the tfm_rpc_client_call_reply \"used\".\nThere would be a compile warning.\nSo I believe it should be kept.",
+      "parentUuid": "72bae8ed_becdf9c6",
+      "revId": "e4e6f027e137f4a4bed9038c0778cba9006ef88b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
