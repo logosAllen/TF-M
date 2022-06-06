@@ -46,6 +46,30 @@
       },
       "revId": "1090bea1d70db28e11ddd01ac8b50daa195bdc38",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d15b04_09726229",
+        "filename": "platform/ext/target/cypress/psoc64/libs/mtb-pdl-cat1/mtb-pdl-cat1_ns_lib/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-06T02:28:10Z",
+      "side": 1,
+      "message": "Hmmm. Currently all TF-M configs take effect globally. So (although I\u0027m not sure if it makes sense) TFM_MULTI_CORE_TOPOLOGY is still enabled while building NS side. I\u0027m not sure of the detailed build routine here but perhaps you can add a message dump to check if TFM_MULTI_CORE_TOPOLOGY is activated here.\n\nIf NS is built separately in your downstream project, NS can be built with the original library directly, instead of sharing this from TF-M.",
+      "parentUuid": "3a30f81d_2087818f",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "1090bea1d70db28e11ddd01ac8b50daa195bdc38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
