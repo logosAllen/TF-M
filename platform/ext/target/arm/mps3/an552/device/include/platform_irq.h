@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -36,8 +36,8 @@ typedef enum _IRQn_Type {
     TIMER0_IRQn                        = 3,    /* TIMER 0 Interrupt */
     TIMER1_IRQn                        = 4,    /* TIMER 1 Interrupt */
     TIMER2_IRQn                        = 5,    /* TIMER 2 Interrupt */
-    /* Reserved                        = 6,       Reserved */
-    /* Reserved                        = 7,       Reserved */
+    TFM_FPU_S_TEST_IRQn                = 6,    /* TFM FPU Secure Test Interrupt */
+    TFM_FPU_NS_TEST_IRQn               = 7,    /* TFM FPU Non-Secure Test Interrupt */
     /* Reserved                        = 8,       Reserved */
     MPC_IRQn                           = 9,    /* MPC Combined (Secure) Interrupt */
     PPC_IRQn                           = 10,   /* PPC Combined (Secure) Interrupt */
