@@ -170,6 +170,16 @@ enum tfm_plat_err_t nvic_interrupt_target_state_cfg(void)
     NVIC_ClearTargetState(UARTTX1_IRQn);
 #endif
 
+#if defined(TEST_S_FPU) || defined(TEST_NS_FPU)
+    /* Set FPU secure test handler */
+    NVIC_ClearTargetState(TFM_FPU_S_TEST_IRQn);
+#endif
+
+#if defined(TEST_NS_FPU)
+    /* Set FPU non-secure test handler */
+    NVIC_SetTargetState(TFM_FPU_NS_TEST_IRQn);
+#endif
+
     return TFM_PLAT_ERR_SUCCESS;
 }
 
@@ -195,6 +205,15 @@ enum tfm_plat_err_t nvic_interrupt_enable(void)
 
     NVIC_ClearPendingIRQ(MPC_IRQn);
     NVIC_EnableIRQ(MPC_IRQn);
+
+#if defined(TEST_S_FPU) || defined(TEST_NS_FPU)
+    /* Enable FPU Change Interrupt */
+    NVIC_EnableIRQ(TFM_FPU_S_TEST_IRQn);
+#endif
+
+#if defined(TEST_NS_FPU)
+    NVIC_EnableIRQ(TFM_FPU_NS_TEST_IRQn);
+#endif
 
     /* PPC interrupt enabling */
     ppc_clear_irq();
