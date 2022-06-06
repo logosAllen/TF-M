@@ -5,65 +5,109 @@
  *
  */
 
+#include <stdint.h>
 
-#include <stdbool.h>
-#include "device_definition.h"
-#include "systimer_armv8-m_drv.h"
+#ifdef TEST_NS_FPU
 
-#define NR_FP_REG                               (32U)
-#define REL_VALUE_FP_REGS_INVALIDATED           (0xDEADBEEF)
-#define REL_VALUE_FP_REGS_NOT_INVALIDATED       (0xBEEFDEAD)
-
-void non_secure_timer_set_reload_value(uint32_t value)
+__attribute__((used)) static uint32_t is_zero(uint32_t *p, uint32_t n)
 {
-    systimer_armv8_m_set_autoinc_reload(&SYSTIMER1_ARMV8_M_DEV_NS, value);
-}
 
-void non_secure_timer_stop(void)
-{
-    systimer_armv8_m_uninit(&SYSTIMER1_ARMV8_M_DEV_NS);
-    systimer_armv8_m_clear_autoinc_interrupt(&SYSTIMER1_ARMV8_M_DEV_NS);
-    systimer_armv8_m_disable_timer(&SYSTIMER1_ARMV8_M_DEV_NS);
+    while(n && p[n - 1] == 0) {
+        n--;
+    }
+    return n;
 }
 
 /*
- * Check whether FP registers are invalidated.
- * Return:
- *   True - FP registers are invalidated
- *   False - FP registers are not invalidated
+ * Change FP caller and callee registers. For interrupt triggerred by secure
+ * thread, all FP registers should be checked whether cleared.
  */
-#if defined (__GNUC__)
-__attribute__((noinline))
-#endif
-bool is_fp_regs_invalidated(void)
+__attribute__((naked)) void TFM_FPU_NS_TEST_Handler(void)
 {
-    static uint32_t fp_buffer[NR_FP_REG] = {0};
-    uint32_t i;
-
-    /* Dump FP data from FP registers to buffer */
     __asm volatile(
-        "vstm      %0, {S0-S31}            \n"
-        :
-        :"r"(fp_buffer)
-        :"memory"
+        /*
+        * If LR.BIT[6] equals 1, the interrupt is triggerred by secure thread.
+        */
+        "ands      r0, lr, #0x40           \n"
+        "cmp       r0, 0x40                \n"
+        "bne       change_regs             \n"
+        "push      {r7, lr}                \n"
+        "vpush     {d0-d15}                \n"
+        "mov       r0, sp                  \n"
+        "mov       r1, #16                 \n"
+        "bl        is_zero                 \n"
+        "vpop      {d0-d15}                \n"
+        "pop       {r7, lr}                \n"
+        "cmp       r0, #0                  \n"
+        "bne       panic                   \n"
+    "change_regs:                          \n"
+        "mov       r0, #0x000000E0         \n"
+        "vmov      s0, r0                  \n"
+        "mov       r0, #0x000000E1         \n"
+        "vmov      s1, r0                  \n"
+        "mov       r0, #0x000000E2         \n"
+        "vmov      s2, r0                  \n"
+        "mov       r0, #0x000000E3         \n"
+        "vmov      s3, r0                  \n"
+        "mov       r0, #0x000000E4         \n"
+        "vmov      s4, r0                  \n"
+        "mov       r0, #0x000000E5         \n"
+        "vmov      s5, r0                  \n"
+        "mov       r0, #0x000000E6         \n"
+        "vmov      s6, r0                  \n"
+        "mov       r0, #0x000000E7         \n"
+        "vmov      s7, r0                  \n"
+        "mov       r0, #0x000000E8         \n"
+        "vmov      s8, r0                  \n"
+        "mov       r0, #0x000000E9         \n"
+        "vmov      s9, r0                  \n"
+        "mov       r0, #0x000000EA         \n"
+        "vmov      s10, r0                 \n"
+        "mov       r0, #0x000000EB         \n"
+        "vmov      s11, r0                 \n"
+        "mov       r0, #0x000000EC         \n"
+        "vmov      s12, r0                 \n"
+        "mov       r0, #0x000000ED         \n"
+        "vmov      s13, r0                 \n"
+        "mov       r0, #0x000000EE         \n"
+        "vmov      s14, r0                 \n"
+        "mov       r0, #0x000000EF         \n"
+        "vmov      s15, r0                 \n"
+        "mov       r0, #0x000000F0         \n"
+        "vmov      s16, r0                 \n"
+        "mov       r0, #0x000000F1         \n"
+        "vmov      s17, r0                 \n"
+        "mov       r0, #0x000000F2         \n"
+        "vmov      s18, r0                 \n"
+        "mov       r0, #0x000000F3         \n"
+        "vmov      s19, r0                 \n"
+        "mov       r0, #0x000000F4         \n"
+        "vmov      s20, r0                 \n"
+        "mov       r0, #0x000000F5         \n"
+        "vmov      s21, r0                 \n"
+        "mov       r0, #0x000000F6         \n"
+        "vmov      s22, r0                 \n"
+        "mov       r0, #0x000000F7         \n"
+        "vmov      s23, r0                 \n"
+        "mov       r0, #0x000000F8         \n"
+        "vmov      s24, r0                 \n"
+        "mov       r0, #0x000000F9         \n"
+        "vmov      s25, r0                 \n"
+        "mov       r0, #0x000000FA         \n"
+        "vmov      s26, r0                 \n"
+        "mov       r0, #0x000000FB         \n"
+        "vmov      s27, r0                 \n"
+        "mov       r0, #0x000000FC         \n"
+        "vmov      s28, r0                 \n"
+        "mov       r0, #0x000000FD         \n"
+        "vmov      s29, r0                 \n"
+        "mov       r0, #0x000000FE         \n"
+        "vmov      s30, r0                 \n"
+        "mov       r0, #0x000000FF         \n"
+        "vmov      s31, r0                 \n"
+        "bx        lr                      \n"
+    "panic:                                \n"
+        "b         .                       \n"
     );
-
-    for(i = 0; i < NR_FP_REG; i++) {
-        if (fp_buffer[i] != 0){
-            return false;
-        }
-    }
-    return true;
 }
-
-void TIMER1_Handler()
-{
-    /* Check whether FP regs is invalidated */
-    if (is_fp_regs_invalidated()) {
-        non_secure_timer_set_reload_value(REL_VALUE_FP_REGS_INVALIDATED);
-    } else {
-        non_secure_timer_set_reload_value(REL_VALUE_FP_REGS_NOT_INVALIDATED);
-    }
-
-    non_secure_timer_stop();
-}
+#endif
