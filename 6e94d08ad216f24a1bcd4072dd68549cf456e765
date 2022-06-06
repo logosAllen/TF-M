@@ -217,6 +217,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6119aef_5a795662",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-06T09:43:09Z",
+      "side": 1,
+      "message": "Well, I have already checked the MBEDTLS_PLATFORM_NO_STD_FUNCTIONS macro. As I posted in the comment, no matter this macro is enabled or not, in the platform.h, these three macros are assign with calloc, free and printf. So I think there is no difference on enabling MBEDTLS_PLATFORM_NO_STD_FUNCTIONS or not on solving the heap issue.\nDo you have specific suggestions?",
+      "parentUuid": "c362d026_ff5efaf5",
+      "range": {
+        "startLine": 1944,
+        "startChar": 8,
+        "endLine": 1944,
+        "endChar": 43
+      },
+      "revId": "6e94d08ad216f24a1bcd4072dd68549cf456e765",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "260d3757_f680718f",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 1
