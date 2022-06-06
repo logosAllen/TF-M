@@ -111,6 +111,7 @@ target_sources(platform_s
         tfm_peripherals_def.c
         tfm_hal_isolation.c
         tfm_hal_platform.c
+        $<$<OR:$<BOOL:${TEST_S_FPU}>,$<BOOL:${TEST_NS_FPU}>>:${CMAKE_CURRENT_SOURCE_DIR}/test_interrupt.c>
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
         $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
@@ -122,11 +123,6 @@ target_sources(tfm_sprt
         # SLIH test Partition and FLIH test Partition access the timer as ARoT Partitions.
         # Put the driver to SPRT so that both SLIH and FLIH tests can access it.
         $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/native_drivers/systimer_armv8-m_drv.c>
-
-        # FPU client test partition access the timer as ARoT Partitions.
-        # Put the driver to SPRT so that FPU tests can access it.
-        $<$<BOOL:${TEST_NS_FPU}>:${CMAKE_CURRENT_SOURCE_DIR}/native_drivers/systimer_armv8-m_drv.c>
-        $<$<BOOL:${TEST_NS_FPU}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
 )
 
 # Adding new defined handler function to the library where the weak handler
@@ -152,6 +148,7 @@ target_compile_options(platform_s
 target_compile_definitions(platform_s
     PUBLIC
         $<$<BOOL:${TEST_NS_FPU}>:TEST_NS_FPU>
+        $<$<BOOL:${TEST_S_FPU}>:TEST_S_FPU>
 )
 
 #========================= Platform Non-Secure ================================#
@@ -164,6 +161,7 @@ target_sources(platform_ns
         device/source/system_core_init.c
         native_drivers/uart_cmsdk_drv.c
         native_drivers/systimer_armv8-m_drv.c
+        $<$<OR:$<BOOL:${TEST_S_FPU}>,$<BOOL:${TEST_NS_FPU}>>:${CMAKE_CURRENT_SOURCE_DIR}/test_interrupt.c>
 )
 
 target_include_directories(platform_ns
@@ -179,15 +177,7 @@ target_include_directories(platform_ns
         device/source/armclang
         native_drivers
         partition
-)
-
-# Adding new defined handler function to the library where the weak handler
-# funtion symbol are, to override weak handler funtion.
-# Otherwise the weak handler funtion cannot be replaced by the new defined
-# hanlder function which symbol is in another library.
-target_sources(tfm_ns
-    PRIVATE
-        $<$<BOOL:${TEST_NS_FPU}>:${CMAKE_CURRENT_SOURCE_DIR}/ns_fp_test_interrupt.c>
+        ${CMAKE_SOURCE_DIR}/platform/ext/cmsis
 )
 
 #========================= Platform BL2 =======================================#
