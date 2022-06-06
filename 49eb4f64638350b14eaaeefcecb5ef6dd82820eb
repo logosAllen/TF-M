@@ -142,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "feef6596_b07007b2",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/crypto_config_profile_large.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-06T11:46:01Z",
+      "side": 1,
+      "message": "Just a consideration: Agree we could enable Chacha20-Poly1305 in principle. Our main point here is that TF-M being a reference implementation, especially with profile large (I think) we don\u0027t have a specific use case to fulfill and we leave to integrators the customisation of the crypto configuration based on their requirements. On the other hand though, flash size numbers are usually taken very frequently out of context to estimate and measure the overall size of TF-M without differentiating on each component, hence I\u0027d be a bit reluctant on enabling an additional AEAD by default when we have AEAD already provided through AES based modes.",
+      "parentUuid": "2f4856cb_11d7c29e",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 9
+      },
+      "revId": "49eb4f64638350b14eaaeefcecb5ef6dd82820eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d11b2c3_89283d85",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/crypto_config_profile_large.h",
         "patchSetId": 6
