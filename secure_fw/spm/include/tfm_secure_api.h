@@ -10,7 +10,7 @@
 #ifndef __TFM_SECURE_API_H__
 #define __TFM_SECURE_API_H__
 
-#ifndef TFM_MULTI_CORE_TOPOLOGY
+#if defined(TFM_PARTITION_NS_AGENT_TZ) || !defined(TFM_PSA_API)
 #include <arm_cmse.h>
 #endif
 #include "tfm_arch.h"
