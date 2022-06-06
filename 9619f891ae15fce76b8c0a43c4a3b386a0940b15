@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e7f73e7_b4332043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-06T06:32:40Z",
+      "side": 1,
+      "message": "I think it\u0027s only two lines of codes:\n1. Adding a \"logging.info\" here: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/tools/tfm_parse_manifest_list.py#n283\n2. Adding another one here: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/tools/tfm_parse_manifest_list.py#n309",
+      "parentUuid": "cb07dfbf_99b818cb",
+      "revId": "9619f891ae15fce76b8c0a43c4a3b386a0940b15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45e5bd66_747702b0",
         "filename": "secure_fw/partitions/CMakeLists.txt",
         "patchSetId": 1
