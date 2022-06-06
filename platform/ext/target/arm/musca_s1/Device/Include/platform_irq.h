@@ -124,6 +124,8 @@ typedef enum IRQn
   PWM_1_IRQn                =   74, /*  PWM1 interrupt                      */
   PWM_2_IRQn                =   75, /*  PWM2 interrupt                      */
   IOMUX_IRQn                =   76, /*  IOMUX interrupt                     */
+  TFM_FPU_S_TEST_IRQn       =   77, /*  TFM FPU Secure Test Interrupt       */
+  TFM_FPU_NS_TEST_IRQn      =   78, /*  TFM FPU Non-Secure Test Interrupt   */
 } IRQn_Type;
 
 #ifdef __cplusplus
