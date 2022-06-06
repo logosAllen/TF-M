@@ -41,13 +41,6 @@ uint32_t tfm_plat_test_secure_timer_get_reload_value(void)
     return timer_cmsdk_get_reload_value(&CMSDK_TIMER0_DEV_S);
 }
 
-void tfm_plat_test_secure_timer_nvic_configure(void)
-{
-    NVIC_SetPriority(TFM_TIMER0_IRQ, DEFAULT_IRQ_PRIORITY);
-    NVIC_ClearTargetState(TFM_TIMER0_IRQ);
-    NVIC_EnableIRQ(TFM_TIMER0_IRQ);
-}
-
 void tfm_plat_test_non_secure_timer_start(void)
 {
     if (!timer_cmsdk_is_initialized(&CMSDK_TIMER1_DEV_NS)) {
@@ -61,10 +54,4 @@ void tfm_plat_test_non_secure_timer_start(void)
 uint32_t tfm_plat_test_non_secure_timer_get_reload_value(void)
 {
     return timer_cmsdk_get_reload_value(&CMSDK_TIMER1_DEV_NS);
-}
-
-void tfm_plat_test_non_secure_timer_nvic_configure(void)
-{
-    NVIC_SetPriority(TFM_TIMER1_IRQ, 1);
-    NVIC_EnableIRQ(TFM_TIMER1_IRQ);
 }
