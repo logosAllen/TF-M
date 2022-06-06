@@ -70,6 +70,30 @@
       },
       "revId": "1090bea1d70db28e11ddd01ac8b50daa195bdc38",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6106676_911a6135",
+        "filename": "platform/ext/target/cypress/psoc64/libs/mtb-pdl-cat1/mtb-pdl-cat1_ns_lib/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-06T16:57:43Z",
+      "side": 1,
+      "message": "Oh, I see. You\u0027re wondering whether we could just unconditionally include preload_ns.cmake.\n\nYes, we certainly could in this case, because we know that PSoC always sets TFM_MULTI_CORE_TOPOLOGY anyway. Given that this block is common in a number of CMakeLists.txt files, though, and that the test is needed in some of those, I think it\u0027s useful to keep it identical in all places.\n\nAlso note that a later patch in the set replaces this test with a test of whether the preload_ns.cmake file exists.",
+      "parentUuid": "93d15b04_09726229",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "1090bea1d70db28e11ddd01ac8b50daa195bdc38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
