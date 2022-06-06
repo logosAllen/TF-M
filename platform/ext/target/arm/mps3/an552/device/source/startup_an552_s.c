@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2009-2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2009-2022 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -73,6 +73,7 @@ DEFAULT_IRQ_HANDLER(SLOWCLK_Timer_Handler)
 DEFAULT_IRQ_HANDLER(TFM_TIMER0_IRQ_Handler)
 DEFAULT_IRQ_HANDLER(TIMER1_Handler)
 DEFAULT_IRQ_HANDLER(TIMER2_Handler)
+DEFAULT_IRQ_HANDLER(TFM_FPU_S_TEST_Handler)
 DEFAULT_IRQ_HANDLER(MPC_Handler)
 DEFAULT_IRQ_HANDLER(PPC_Handler)
 DEFAULT_IRQ_HANDLER(MSC_Handler)
@@ -204,7 +205,7 @@ extern const pFunc __VECTOR_TABLE[];
   TFM_TIMER0_IRQ_Handler,            /*   3: TIMER 0 Handler */
   TIMER1_Handler,                    /*   4: TIMER 1 Handler */
   TIMER2_Handler,                    /*   5: TIMER 2 Handler */
-  0,                                 /*   6: Reserved */
+  TFM_FPU_S_TEST_Handler,            /*   6: TFM FPU Secure Test Handler */
   0,                                 /*   7: Reserved */
   0,                                 /*   8: Reserved */
   MPC_Handler,                       /*   9: MPC Combined (Secure) Handler */
