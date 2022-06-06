@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "892f7133_bed9cd9c",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-06T07:00:35Z",
+      "side": 0,
+      "message": "I removed all the commented macros. My ideas is that the config macros are too much here, I just want to keep the enabled macros to make the config files shorter. \nWe can add it again here when it is enabled some day.",
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4700941a_2bc12b3b",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
         "patchSetId": 6
@@ -37,6 +54,30 @@
       "writtenOn": "2022-06-03T14:59:39Z",
       "side": 0,
       "message": "Why remove the ALT macros? Their functionality is replaced by PSA accelerators, but not everyone has already written PSA accelerator drivers. Hardware vendors who have a working ALT implementation likely want to continue using it.",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 25
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4799e9c9_49a61035",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-06T07:00:35Z",
+      "side": 0,
+      "message": "We have a separate mbedtls config for accelerator here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15283/6/lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h#572\n\nhttps://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/master/platform/ext/accelerator/cc312/mbedtls_accelerator_config.h\n\nSo removed the disabled macros here.",
+      "parentUuid": "4700941a_2bc12b3b",
       "range": {
         "startLine": 355,
         "startChar": 0,
@@ -72,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "947ff4d7_fbf2dcb5",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-06T07:00:35Z",
+      "side": 0,
+      "message": "I see the implemented supported cipher padding types are defined as followed:\n/** Supported cipher padding types. */\ntypedef enum {\n    MBEDTLS_PADDING_PKCS7 \u003d 0,     /**\u003c PKCS7 padding (default).        */\n    MBEDTLS_PADDING_ONE_AND_ZEROS, /**\u003c ISO/IEC 7816-4 padding.         */\n    MBEDTLS_PADDING_ZEROS_AND_LEN, /**\u003c ANSI X.923 padding.             */\n    MBEDTLS_PADDING_ZEROS,         /**\u003c Zero padding (not reversible). */\n    MBEDTLS_PADDING_NONE,          /**\u003c Never pad (full blocks only).   */\n} mbedtls_cipher_padding_t;\n\nDo you mean MBEDTLS_PADDING_ONE_AND_ZEROS, MBEDTLS_PADDING_ZEROS_AND_LEN and MBEDTLS_PADDING_ZEROS are not used and no need to define in user config?\n\nI think we can define PSA_WANT_ALG_CBC_PKCS7 in the PSA config mechanism if we want to enable PKCS7 padding?",
+      "parentUuid": "53d2436e_db7403fd",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 0
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1be56a89_e63e483a",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
         "patchSetId": 6
@@ -95,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a505317_6151d6bb",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-06T07:00:35Z",
+      "side": 0,
+      "message": "That\u0027s true! Thanks for pointing it out.",
+      "parentUuid": "1be56a89_e63e483a",
+      "range": {
+        "startLine": 1064,
+        "startChar": 8,
+        "endLine": 1064,
+        "endChar": 21
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5710e0c5_b7ec6965",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
         "patchSetId": 6
@@ -106,6 +195,30 @@
       "writtenOn": "2022-06-03T14:59:39Z",
       "side": 0,
       "message": "Why remove all these settings? Some of them are relevant space/time/functionality compromises.",
+      "range": {
+        "startLine": 1911,
+        "startChar": 7,
+        "endLine": 1911,
+        "endChar": 8
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5458be_493b2c3f",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-06T07:00:35Z",
+      "side": 0,
+      "message": "Because I found tfm do not use it currently. I remove all unused macros to short the config file. Of course we can add it when we need it.",
+      "parentUuid": "5710e0c5_b7ec6965",
       "range": {
         "startLine": 1911,
         "startChar": 7,
