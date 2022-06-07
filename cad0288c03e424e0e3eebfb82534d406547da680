@@ -142,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3de2b7fe_55587691",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-06-07T12:56:05Z",
+      "side": 1,
+      "message": "Since the define without LVL alredy exists , I add LVL to mean  Level",
+      "parentUuid": "415d4d9d_bd3d064c",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 175,
+        "endChar": 33
+      },
+      "revId": "cad0288c03e424e0e3eebfb82534d406547da680",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09f13582_5f73166e",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
         "patchSetId": 14
