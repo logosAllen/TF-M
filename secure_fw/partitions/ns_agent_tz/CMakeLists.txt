@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2021, Arm Limited. All rights reserved.
+# Copyright (c) 2021-2022, Arm Limited. All rights reserved.
 # Copyright (c) 2021-2022 Cypress Semiconductor Corporationn (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
@@ -33,7 +33,8 @@ target_sources(tfm_partitions
 # instead this single file is added to the tfm_s target.
 target_sources(tfm_s
     PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/tfm_psa_api_veneers.c
+        $<$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8-m.main>:${CMAKE_CURRENT_SOURCE_DIR}/psa_api_veneers_v8m.c>
+        $<$<NOT:$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8-m.main>>:${CMAKE_CURRENT_SOURCE_DIR}/psa_api_veneers.c>
 )
 
 target_compile_definitions(tfm_partition_defs
