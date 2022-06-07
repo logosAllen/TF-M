@@ -70,6 +70,24 @@
       "parentUuid": "d9379178_1e95c179",
       "revId": "e4e6f027e137f4a4bed9038c0778cba9006ef88b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3b40a8_75800f14",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_rpc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-07T01:33:43Z",
+      "side": 0,
+      "message": "I\u0027d suggest to keep the dummy tfm_rpc_client_call_reply() in non-multi-core branch.",
+      "parentUuid": "c8bda9d8_813aa0eb",
+      "revId": "e4e6f027e137f4a4bed9038c0778cba9006ef88b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
