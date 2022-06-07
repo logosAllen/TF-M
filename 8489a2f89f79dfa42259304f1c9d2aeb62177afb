@@ -16,6 +16,23 @@
       "message": "Remove the vote - can you pls tweak the multi-line copyright to fix the docs build issue?",
       "revId": "8489a2f89f79dfa42259304f1c9d2aeb62177afb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e23fdff_fca49b87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-06-07T06:24:31Z",
+      "side": 1,
+      "message": "Hi Chris, \n\nSorry to put a -1 here to block merging!\nCould you please fix the docs first? Otherwise CI job to build docs would be blocked. \n\nThanks!",
+      "revId": "8489a2f89f79dfa42259304f1c9d2aeb62177afb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

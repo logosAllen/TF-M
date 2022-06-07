@@ -57,6 +57,30 @@
       },
       "revId": "819bd63dced0675a2b18fa84c6491bf3af750232",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531e1d29_01f2732a",
+        "filename": "docs/platform/ext/readme.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-06-07T06:24:31Z",
+      "side": 1,
+      "message": "As commented by David, please have each line wrapped in **, otherwise there will be warnings of \"Unexpected indentation\" and \"Inline emphasis start-string without end-string\". Then the warnings will be finally treated as error.",
+      "parentUuid": "9ac137fb_4a2a7693",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 1
+      },
+      "revId": "819bd63dced0675a2b18fa84c6491bf3af750232",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
