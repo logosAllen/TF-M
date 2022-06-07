@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c9e9608_b3f55184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-06-07T06:21:55Z",
+      "side": 1,
+      "message": "Sorry I misunderstood the warning! \nActually it is caused by https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15365/3/docs/platform/ext/readme.rst#296. Each line needs to be wrapped in **, otherwise there will be warnings of \"Unexpected indentation\" and \"Inline emphasis start-string without end-string\". Then the warnings will be finally treated as error.",
+      "parentUuid": "8aed5720_497f00ee",
+      "revId": "75c33a312e6177213b758b38424f55b259e659a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "881a1115_6b892a48",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 4
