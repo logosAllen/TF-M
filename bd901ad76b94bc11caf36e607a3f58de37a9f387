@@ -16,6 +16,24 @@
       "message": "Hi Summer, thanks for this. Please do a manual check on Musca-S1 if possible with legacy driver interface and PSA driver interfaces enabled (-DCC312_LEGACY_DRIVER_API_ENABLED\u003dOFF), possibly both with TF-M Crypto regression and PSA ACK test suite. Thanks!",
       "revId": "bd901ad76b94bc11caf36e607a3f58de37a9f387",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d67e2d_80b7e97b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-07T09:18:17Z",
+      "side": 1,
+      "message": "Hi Antonio,\nThanks for reminding me : )\nI manual tested it with your suggestion configurations and both of them are passed.\nAlso, I do the nightly CI and is passed too: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/128/",
+      "parentUuid": "15030369_140d2e35",
+      "revId": "bd901ad76b94bc11caf36e607a3f58de37a9f387",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
