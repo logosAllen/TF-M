@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d08ee44_0f162215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-08T14:42:03Z",
+      "side": 1,
+      "message": "@Georgios, this patch expands on your solution but applies both to GCM and CCM at the level of the public API (not internal API or crypto_api) as I noticed that both modes are affected by the same problem. I will keep investigating a longer term solution for this behaviour that would involve modify the low level driver, but for that more analysis and planning is required from our side.",
+      "revId": "bda5ffe2de8f5305f931ad7775cb79578aa0d34b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
