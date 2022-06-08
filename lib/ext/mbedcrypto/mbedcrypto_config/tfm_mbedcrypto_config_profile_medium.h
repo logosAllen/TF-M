@@ -478,6 +478,12 @@
  */
 #define MBEDTLS_PLATFORM_C
 
+#define MBEDTLS_PLATFORM_PRINTF_ALT
+#define MBEDTLS_PLATFORM_STD_PRINTF        NULL /**< Default printf to use, can be undefined */
+
+#define MBEDTLS_PLATFORM_STD_CALLOC        NULL /**< Default allocator to use, can be undefined */
+#define MBEDTLS_PLATFORM_STD_FREE            NULL /**< Default free to use, can be undefined */
+
 /**
  * \def MBEDTLS_PSA_CRYPTO_C
  *
