@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc6536d_cbd0b96f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-06-09T15:52:47Z",
+      "side": 1,
+      "message": "LGTM. Would you consider alternative like below? IMHO, the generative expressions are hard to read.\n\nif(TFM_S_REG_TEST OR TFM_NS_REG_TEST)\n    target_sources(platform_s  PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c)\n    target_sources(platform_ns PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c)\nendif()",
+      "revId": "d805dea9ab425df39f76b304ee496d1c89598b16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
