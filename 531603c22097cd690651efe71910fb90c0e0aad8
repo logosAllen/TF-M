@@ -88,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54b8687_357e4e18",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-09T14:12:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4799e9c9_49a61035",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 25
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53d2436e_db7403fd",
@@ -125,6 +149,30 @@
       "side": 0,
       "message": "I see the implemented supported cipher padding types are defined as followed:\n/** Supported cipher padding types. */\ntypedef enum {\n    MBEDTLS_PADDING_PKCS7 \u003d 0,     /**\u003c PKCS7 padding (default).        */\n    MBEDTLS_PADDING_ONE_AND_ZEROS, /**\u003c ISO/IEC 7816-4 padding.         */\n    MBEDTLS_PADDING_ZEROS_AND_LEN, /**\u003c ANSI X.923 padding.             */\n    MBEDTLS_PADDING_ZEROS,         /**\u003c Zero padding (not reversible). */\n    MBEDTLS_PADDING_NONE,          /**\u003c Never pad (full blocks only).   */\n} mbedtls_cipher_padding_t;\n\nDo you mean MBEDTLS_PADDING_ONE_AND_ZEROS, MBEDTLS_PADDING_ZEROS_AND_LEN and MBEDTLS_PADDING_ZEROS are not used and no need to define in user config?\n\nI think we can define PSA_WANT_ALG_CBC_PKCS7 in the PSA config mechanism if we want to enable PKCS7 padding?",
       "parentUuid": "53d2436e_db7403fd",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 0
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb86e6ee_d41d2926",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-09T14:12:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "947ff4d7_fbf2dcb5",
       "range": {
         "startLine": 623,
         "startChar": 0,
@@ -182,6 +230,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d5dd75_626ff012",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-09T14:12:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7a505317_6151d6bb",
+      "range": {
+        "startLine": 1064,
+        "startChar": 8,
+        "endLine": 1064,
+        "endChar": 21
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5710e0c5_b7ec6965",
@@ -219,6 +291,30 @@
       "side": 0,
       "message": "Because I found tfm do not use it currently. I remove all unused macros to short the config file. Of course we can add it when we need it.",
       "parentUuid": "5710e0c5_b7ec6965",
+      "range": {
+        "startLine": 1911,
+        "startChar": 7,
+        "endLine": 1911,
+        "endChar": 8
+      },
+      "revId": "531603c22097cd690651efe71910fb90c0e0aad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe7c6c6_73f118b2",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2022-06-09T14:12:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9d5458be_493b2c3f",
       "range": {
         "startLine": 1911,
         "startChar": 7,
