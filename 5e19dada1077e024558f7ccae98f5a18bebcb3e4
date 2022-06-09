@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8298fd01_515798c9",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-09T08:51:48Z",
+      "side": 0,
+      "message": "Is there anyone else using this definition?\nI don\u0027t see where it is used after the removal here.\nGNU c lib?\nHow does the definition \"linked\" to the c lib?",
+      "range": {
+        "startLine": 213,
+        "startChar": 34,
+        "endLine": 213,
+        "endChar": 46
+      },
+      "revId": "5e19dada1077e024558f7ccae98f5a18bebcb3e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
