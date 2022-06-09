@@ -404,11 +404,8 @@ void spm_assert_signal(void *p_pt, psa_signal_t signal);
  *
  * fn_addr      - the target function to be called.
  * frame_addr   - customized ABI frame type for the function call.
- * switch_stack - indicator if need to switch stack.
  */
-void spm_interface_cross_dispatcher(uintptr_t fn_addr,
-                                    uintptr_t frame_addr,
-                                    uint32_t  switch_stack);
+void spm_interface_cross_dispatcher(uintptr_t fn_addr, uintptr_t frame_addr);
 
 /* Execute a customized ABI function in C */
 psa_status_t cross_call_entering_c(uintptr_t fn_addr, uintptr_t frame_addr);
