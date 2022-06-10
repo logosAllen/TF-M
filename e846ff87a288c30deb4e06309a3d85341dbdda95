@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458c2d3b_a672ca2f",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-10T08:38:42Z",
+      "side": 1,
+      "message": "As these reload/post functions get called sequentially in one place, what is the purpose for separating a load procedure into 3 parts?",
+      "range": {
+        "startLine": 149,
+        "startChar": 12,
+        "endLine": 149,
+        "endChar": 34
+      },
+      "revId": "e846ff87a288c30deb4e06309a3d85341dbdda95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
