@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea16530b_04181a57",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-10T01:38:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71d6d9b3_f6e0f84f",
+      "range": {
+        "startLine": 67,
+        "startChar": 45,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "992adea498737c28c919bfc0c34f761dfd102f97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aff4f527_7a6323ae",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-09T16:31:46Z",
       "side": 1,
       "message": "sp_usage is a bit confusing. How about sp_start or sp_top",
+      "range": {
+        "startLine": 69,
+        "startChar": 28,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "992adea498737c28c919bfc0c34f761dfd102f97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dc626e_fbd95bc4",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-10T01:38:11Z",
+      "side": 1,
+      "message": "start is okay",
+      "parentUuid": "aff4f527_7a6323ae",
       "range": {
         "startLine": 69,
         "startChar": 28,
