@@ -51,6 +51,24 @@
       "message": "Thanks David and Anton.\n\nThe advantage of Generator expressions is that they are evaluated at generate-time, instead of configure-time.\nYou can see this in the output of cmake as:\n-- Configuring done\n-- Generating done\n\nFor this case I don\u0027t think they have any advantage other than the oneline.\n\nFor the record I only re-used the most commonly used expression for this among the various platforms.\nI could see that there was a mixed use in how to add this specific source file among the various platforms, so I think a general clean-up could be in order.\n\nThis one seems to be the \"most correct\" one of the ones used. But I suspect there is an even better way to deal with this.\n\nFor the record this change is not needed in TF-M itself, but rather in internal projects where this source file causes issues when included.\n",
       "revId": "d805dea9ab425df39f76b304ee496d1c89598b16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabb3a03_a764a553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-06-10T11:23:20Z",
+      "side": 1,
+      "message": "In other words. I\u0027m gonna leave it like this for the PR. I prefer to stay consistent with the other platforms as much as possible.",
+      "parentUuid": "2519a77b_eab6e4da",
+      "revId": "d805dea9ab425df39f76b304ee496d1c89598b16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
