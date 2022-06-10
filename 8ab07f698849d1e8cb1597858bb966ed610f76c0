@@ -22,6 +22,30 @@
       },
       "revId": "8ab07f698849d1e8cb1597858bb966ed610f76c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d297d9_dc722dae",
+        "filename": "bl2/ext/mcuboot/signing_layout.c.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-10T10:51:54Z",
+      "side": 1,
+      "message": "Yes it\u0027s bl2/ext/mcuboot/CMakeLists.txt that uses this file as an input to bl2/ext/mcuboot/scripts/wrapper/wrapper.py, so all within the TF-M tree. It\u0027s the same pattern as used on line 21.",
+      "parentUuid": "55f6c84a_e4ca2491",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "8ab07f698849d1e8cb1597858bb966ed610f76c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
