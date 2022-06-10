@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206345ce_9ad7acdc",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-10T02:13:33Z",
+      "side": 1,
+      "message": "Why isn\u0027t it \u003e\u003d or \u003c instead of \"\u003c\u003d\"",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "60f08462c9c9cab452100d9f63a438f6a6e90a39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
