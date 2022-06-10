@@ -16,6 +16,24 @@
       "message": "@Georgios, this patch expands on your solution but applies both to GCM and CCM at the level of the public API (not internal API or crypto_api) as I noticed that both modes are affected by the same problem. I will keep investigating a longer term solution for this behaviour that would involve modify the low level driver, but for that more analysis and planning is required from our side.",
       "revId": "bda5ffe2de8f5305f931ad7775cb79578aa0d34b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b383df1b_8dcc39b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-06-10T09:58:47Z",
+      "side": 1,
+      "message": "Hey, I am using a more generic solution at the moment. More or less a simple state machine. I didn\u0027t realize that I didn\u0027t send this here already. Let\u0027s discuss it today in our call.",
+      "parentUuid": "3d08ee44_0f162215",
+      "revId": "bda5ffe2de8f5305f931ad7775cb79578aa0d34b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
