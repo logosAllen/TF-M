@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15463282_c7c4eda8",
+        "filename": "platform/ext/common/spm_boot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-10T06:06:06Z",
+      "side": 1,
+      "message": "The other parts looks okay. As we have code in cmsis_psa already, let\u0027s move this file under cmsis_psa, then it should be all fine.",
+      "revId": "2217fac0d6955d44bc31a5a38faab2ccd754ebe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
