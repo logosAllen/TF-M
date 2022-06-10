@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f6c84a_e4ca2491",
+        "filename": "bl2/ext/mcuboot/signing_layout.c.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-10T08:38:30Z",
+      "side": 1,
+      "message": "So this file is CMAKE build system specific, which means this file is used inside TFM only?",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "8ab07f698849d1e8cb1597858bb966ed610f76c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
