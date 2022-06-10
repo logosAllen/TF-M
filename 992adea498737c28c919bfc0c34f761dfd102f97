@@ -3,6 +3,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1749f6cc_9f35a152",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-10T08:39:37Z",
+      "side": 1,
+      "message": "Unnecessary blank line",
+      "revId": "992adea498737c28c919bfc0c34f761dfd102f97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb833968_c337c7f7",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-10T08:39:37Z",
+      "side": 1,
+      "message": "What about:\n\n    xxx sp \u003d 0;   // I don\u0027t know the type\n    xxx sp_limit \u003d 0;\n\n    if (!((frame_addr \u003e  SPM_THREAD_CONTEXT-\u003esp_limit) \u0026\u0026\n          (frame_addr \u003c\u003d SPM_THREAD_CONTEXT-\u003esp_usage))) {\n        sp \u003d SPM_THREAD_CONTEXT-\u003esp;\n        sp_limit \u003d SPM_THREAD_CONTEXT-\u003esp_limit;\n    }\n\n    arch_non_preempt_call(fn_addr, frame_addr, sp, sp_limit);",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "992adea498737c28c919bfc0c34f761dfd102f97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f19a78_28934e66",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-10T08:39:37Z",
+      "side": 1,
+      "message": "I\u0027d like to ask for some clarification here:\n\nAssumed an array size consists of 100 elements. The last address in this array is \u0026array[99].\nIf it is a SP stack, shall it stay in the valid range of the stack address.",
+      "range": {
+        "startLine": 38,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "992adea498737c28c919bfc0c34f761dfd102f97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71d6d9b3_f6e0f84f",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 1
