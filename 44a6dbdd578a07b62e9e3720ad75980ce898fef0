@@ -16,6 +16,24 @@
       "message": "Put -1 to block the merge.\n\nHi David, Bence is working on this issue in another thread: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15112.\nCan you please align with Bence on the solution? It is preferred to review a single patch. ",
       "revId": "44a6dbdd578a07b62e9e3720ad75980ce898fef0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e126d04c_fa902bbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-06-10T09:17:04Z",
+      "side": 1,
+      "message": "Hi David,\nI think we have to split Bence\u0027s patch into 2 parts. One part is a bugfix for the cmake 3.16 build problem (this patch). Without this change, tf-m can\u0027t be built by armclang on ubuntu 20.04 lts with default cmake version (3.16.3).\nThe other part is a new feature, add an option to build with -mcpu or -march flag for each toolchains.\nWe already discussed this with Bence and Gabor Abonyi.",
+      "parentUuid": "4229dbf9_dcb31c96",
+      "revId": "44a6dbdd578a07b62e9e3720ad75980ce898fef0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
