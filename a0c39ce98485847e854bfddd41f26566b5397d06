@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "557e64a9_c9ff5f38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-10T09:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1004b76_4bdf6f8c",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "a0c39ce98485847e854bfddd41f26566b5397d06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42332663_7f276858",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1316eb26_073a373c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-10T09:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42332663_7f276858",
+      "range": {
+        "startLine": 13,
+        "startChar": 29,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "a0c39ce98485847e854bfddd41f26566b5397d06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fd5deb3_30d667ca",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-10T08:51:15Z",
       "side": 1,
       "message": "What about Armv8-M baseline?",
+      "range": {
+        "startLine": 36,
+        "startChar": 48,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "a0c39ce98485847e854bfddd41f26566b5397d06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff7ae7f_4812faed",
+        "filename": "secure_fw/partitions/ns_agent_tz/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-10T09:24:38Z",
+      "side": 1,
+      "message": "Nice catch, missed.\nAdded.\nAnd I think using \"else()\" is much clearer.",
+      "parentUuid": "2fd5deb3_30d667ca",
       "range": {
         "startLine": 36,
         "startChar": 48,
