@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4166450b_1516d111",
+        "filename": "secure_fw/partitions/ns_agent_tz/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-10T10:18:16Z",
+      "side": 1,
+      "message": "It is recommended to use generator-expressions in target_xxx.\nI\u0027d suggest to implement it like\n\n   $\u003c$\u003cIN_LIST:${ARM_V8M_ARCH},${TFM_SYSTEM_ARCHITECTURE}\u003e,psa_api_veneers_v8m.c\u003e",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 7
+      },
+      "revId": "c8d765999eb79601700aa08419cc154f321ebe4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360277bd_6b0b0250",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-10T10:18:16Z",
+      "side": 1,
+      "message": "v8m postfix is actually argue since v8.1m belongs to v8m arch as well.\nOn the other hand, _v8_0m postfix sounds a bit strange.\n\nCan we just name those 2 files as xxxx_assembly.c and xxxx_c.c to highlight their difference?",
+      "revId": "c8d765999eb79601700aa08419cc154f321ebe4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
