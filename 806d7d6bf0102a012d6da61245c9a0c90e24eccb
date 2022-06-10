@@ -16,6 +16,24 @@
       "message": "I\u0027m wondering if those undef can be collected in https://github.com/ARM-software/psa-arch-tests/blob/6e1549dde62d12c92fc2df90ebbbe2d2d77cc76a/api-tests/platform/targets/common/nspe/crypto/pal_crypto_config_check.h.\n\nIf ARCH_TEST_ECC_CURVE_SECP192R1 or ARCH_TEST_ECC_CURVE_SECP224R1 is defined, we can just undef them with a #warning in pal_crypto_config_check.h.\nTherefore we can avoid touching all the platform config.h.",
       "revId": "806d7d6bf0102a012d6da61245c9a0c90e24eccb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1c66f8_08801db7",
+        "filename": "lib/ext/psa_arch_tests/0002-Disable-obsolete-algorithms.patch",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-10T07:21:22Z",
+      "side": 1,
+      "message": "Yes, your suggestion is simple and touch less files to be changed.\nBut, psa arch test enables -Werror and I perfer not to break this compiler rule of psa arch test.",
+      "parentUuid": "1af6d0b4_77232637",
+      "revId": "806d7d6bf0102a012d6da61245c9a0c90e24eccb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
