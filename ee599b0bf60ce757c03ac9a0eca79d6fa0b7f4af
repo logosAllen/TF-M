@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "076d324f_4de3024e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-10T06:43:42Z",
+      "side": 1,
+      "message": "This patch saves\n684 bytes flash:\n    680 bytes flash in c lib and 4 bytes in linker generated.\n4224 bytes ram:\n    96 bytes in c lib and 4128 bytes in linker generated.\nThe data is got with:\n -DTFM_PLATFORM\u003darm/mps2/an521 -DTFM_PROFILE\u003dprofile_small -DCMAKE_BUILD_TYPE\u003dMinSizeRel -DTFM_TOOLCHAIN_FILE\u003dtoolchain_ARMCLANG.cmake -DCONFIG_TFM_SPM_BACKEND\u003dSFN\nconfiguration.\n\n",
+      "revId": "ee599b0bf60ce757c03ac9a0eca79d6fa0b7f4af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36c220a2_f3fc7d82",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 5
@@ -49,6 +66,30 @@
       "writtenOn": "2022-06-10T03:06:23Z",
       "side": 1,
       "message": "Since heap is required only by GCC, is it possible to add compiler check here?",
+      "range": {
+        "startLine": 273,
+        "startChar": 57,
+        "endLine": 273,
+        "endChar": 68
+      },
+      "revId": "ee599b0bf60ce757c03ac9a0eca79d6fa0b7f4af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262f5a24_6f7a48b3",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-10T06:43:42Z",
+      "side": 1,
+      "message": "Make sense.",
+      "parentUuid": "36c220a2_f3fc7d82",
       "range": {
         "startLine": 273,
         "startChar": 57,
