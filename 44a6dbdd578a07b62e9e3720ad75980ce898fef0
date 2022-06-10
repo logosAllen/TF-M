@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4229dbf9_dcb31c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-10T09:01:22Z",
+      "side": 1,
+      "message": "Put -1 to block the merge.\n\nHi David, Bence is working on this issue in another thread: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15112.\nCan you please align with Bence on the solution? It is preferred to review a single patch. ",
+      "revId": "44a6dbdd578a07b62e9e3720ad75980ce898fef0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
