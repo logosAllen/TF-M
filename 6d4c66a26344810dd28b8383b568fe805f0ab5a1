@@ -16,6 +16,24 @@
       "message": "The patch looks ok to me, although I have a curiosity: why do you need assembly to perform this operation? generated C code from the compiler would be too bloated / slow? Doesn\u0027t seem to be particularly complex, i.e. a loop from base to limit that clears the memory.",
       "revId": "6d4c66a26344810dd28b8383b568fe805f0ab5a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a708d32f_e500fb3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-10T11:49:06Z",
+      "side": 1,
+      "message": "I think it\u0027s because it\u0027s called from boot_jump_to_next_image(). The stack has already been set to the initial SP for the next image, and this function itself will wipe out any data belonging to the bootloader. So the function needs to be implemented using only registers.",
+      "parentUuid": "1859af99_66cac008",
+      "revId": "6d4c66a26344810dd28b8383b568fe805f0ab5a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
