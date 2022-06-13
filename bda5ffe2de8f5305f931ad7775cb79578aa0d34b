@@ -34,6 +34,24 @@
       "parentUuid": "3d08ee44_0f162215",
       "revId": "bda5ffe2de8f5305f931ad7775cb79578aa0d34b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7889d0f_4741a816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-13T09:38:58Z",
+      "side": 1,
+      "message": "As discussed today, let\u0027s get this solution in and it will get removed anyway when the low level driver gets update to support arbitrary chunks.",
+      "parentUuid": "b383df1b_8dcc39b9",
+      "revId": "bda5ffe2de8f5305f931ad7775cb79578aa0d34b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
