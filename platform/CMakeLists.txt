@@ -270,4 +270,5 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${TEST_PSA_API}>:PSA_API_TEST_${TEST_PSA_API}>
         $<$<BOOL:${FORWARD_PROT_MSG}>:FORWARD_PROT_MSG=${FORWARD_PROT_MSG}>
         $<$<BOOL:${TFM_CODE_SHARING}>:CODE_SHARING>
+        $<$<BOOL:${PLATFORM_EXTRA_NV_COUNTERS}>:PLATFORM_EXTRA_NV_COUNTERS>
 )

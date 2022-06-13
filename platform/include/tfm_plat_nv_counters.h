@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -26,6 +26,11 @@
 #include <stdint.h>
 #include "tfm_plat_defs.h"
 
+#ifdef PLATFORM_EXTRA_NV_COUNTERS
+#include "platform_extra_nv_counters.h"
+#endif /* PLATFORM_EXTRA_NV_COUNTERS */
+
+#ifndef PLATFORM_EXTRA_NV_COUNTERS
 enum tfm_nv_counter_t {
     PLAT_NV_COUNTER_PS_0 = 0,  /* Used by PS service */
     PLAT_NV_COUNTER_PS_1,      /* Used by PS service */
@@ -41,6 +46,7 @@ enum tfm_nv_counter_t {
     PLAT_NV_COUNTER_BOUNDARY = UINT32_MAX  /* Fix  tfm_nv_counter_t size
                                               to 4 bytes */
 };
+#endif /* PLATFORM_EXTRA_NV_COUNTERS */
 
 #ifdef __cplusplus
 extern "C" {

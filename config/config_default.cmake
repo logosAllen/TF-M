@@ -99,6 +99,8 @@ set(PLATFORM_PSA_ADAC_SECURE_DEBUG      FALSE       CACHE BOOL      "Whether to 
 set(PLATFORM_PSA_ADAC_SOURCE_PATH       "DOWNLOAD"  CACHE PATH      "Path to source dir of psa-adac.")
 set(PLATFORM_PSA_ADAC_VERSION           "427923cc0152578d536fb2065154d5d0dd874910" CACHE STRING "The version of psa-adac to use.")
 
+set(PLATFORM_EXTRA_NV_COUNTERS          FALSE       CACHE BOOL      "Whether a platfrom defines extra NV counters in platform_extra_nv_counters.h")
+
 set(BL1_HEADER_SIZE                     0x000       CACHE STRING    "BL1 Header size")
 set(BL1_TRAILER_SIZE                    0x000       CACHE STRING    "BL1 Trailer size")
 
