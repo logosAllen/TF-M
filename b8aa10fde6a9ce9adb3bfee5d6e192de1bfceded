@@ -93,6 +93,30 @@
       },
       "revId": "b8aa10fde6a9ce9adb3bfee5d6e192de1bfceded",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34b533a_6eb26630",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-13T16:23:32Z",
+      "side": 1,
+      "message": "Hmm, this looks like it would be a significant change since mcuboot_config is declared in bl2/ext/mcuboot/CMakeLists.txt and used in various places.",
+      "parentUuid": "4cd09cae_f2ac64c3",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 26
+      },
+      "revId": "b8aa10fde6a9ce9adb3bfee5d6e192de1bfceded",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
