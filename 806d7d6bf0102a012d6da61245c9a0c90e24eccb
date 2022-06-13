@@ -69,6 +69,24 @@
       "parentUuid": "ac1c66f8_08801db7",
       "revId": "806d7d6bf0102a012d6da61245c9a0c90e24eccb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3e86b6_260d0bcd",
+        "filename": "lib/ext/psa_arch_tests/0002-Disable-obsolete-algorithms.patch",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-13T09:41:36Z",
+      "side": 1,
+      "message": "I believe we should engage with ACK team and get this merged there as well so that we don\u0027t carry around ad hoc patches.",
+      "parentUuid": "47db4d2e_2d484a92",
+      "revId": "806d7d6bf0102a012d6da61245c9a0c90e24eccb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
