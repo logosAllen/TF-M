@@ -87,6 +87,24 @@
       "parentUuid": "47db4d2e_2d484a92",
       "revId": "806d7d6bf0102a012d6da61245c9a0c90e24eccb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071274f6_360b7f61",
+        "filename": "lib/ext/psa_arch_tests/0002-Disable-obsolete-algorithms.patch",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-13T10:05:30Z",
+      "side": 1,
+      "message": "I had aligned with psa arch test team, they agreed to update the test algorithms.\nRaised a issue to log this in psa arch test repo: https://github.com/ARM-software/psa-arch-tests/issues/324",
+      "parentUuid": "2f3e86b6_260d0bcd",
+      "revId": "806d7d6bf0102a012d6da61245c9a0c90e24eccb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
