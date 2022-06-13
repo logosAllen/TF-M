@@ -22,6 +22,30 @@
       },
       "revId": "ffd521a877ad53d25c25398afdb723482800edd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92f221c_f0ded353",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-13T11:06:35Z",
+      "side": 1,
+      "message": "This check is only to prevent us running out of NV counters and ROTPKs, which are statically allocated. The RSS branch allocates another one which lets us raise this limit.\n\nI _really_ don\u0027t like the idea of a platform name check in the general cmake checker, and I also disagree that it\u0027d be invalid on the AN521 - potentially partitioning the NS image into multiple to allow splitting updates would be reasonable.",
+      "parentUuid": "8086439f_55c66494",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "ffd521a877ad53d25c25398afdb723482800edd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
