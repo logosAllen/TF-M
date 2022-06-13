@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8086439f_55c66494",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-13T10:30:07Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it shall be checked against different numbers, in different  usage scenarios.\n\nMy point is, for example on AN521, it should make no sense to set image number as 4. But it can pass this check after this change.\nDoes it make sense to make exception for RSS-like platforms?\n\n    if (RSS)\n         Not greater than 4\n    else\n         Not greater than 3",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "ffd521a877ad53d25c25398afdb723482800edd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
