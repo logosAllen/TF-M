@@ -39,6 +39,24 @@
       "message": "v8m postfix is actually argue since v8.1m belongs to v8m arch as well.\nOn the other hand, _v8_0m postfix sounds a bit strange.\n\nCan we just name those 2 files as xxxx_assembly.c and xxxx_c.c to highlight their difference?",
       "revId": "c8d765999eb79601700aa08419cc154f321ebe4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c2d3579_579a8fd8",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-13T03:31:25Z",
+      "side": 1,
+      "message": "Currently, the assembly implementation is very specific for v8.0m, hence I\u0027d like to indicate v8.0m for assembly, and for other archs, I agree the version indicator is unnecessary.\n\nName them with assembly.c and c.c would make the reader think it is optional that they could implement as either of them. Unless we found some indicator to say assembly is a limited choice.\n\nI got two options:\n\n1st to remove the v and m in the name:\n\npsa_api_veneers.c\npsa_api_veneers_8_0_specific.c\n\n2nd:\n\npsa_api_veneers.c\npsa_api_veneers_inline_asm.c // as we are using inline asm, which is not a real asm so avoid only word \u0027assembly\u0027 in name.",
+      "parentUuid": "360277bd_6b0b0250",
+      "revId": "c8d765999eb79601700aa08419cc154f321ebe4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
