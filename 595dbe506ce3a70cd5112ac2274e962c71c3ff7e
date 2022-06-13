@@ -39,6 +39,30 @@
       },
       "revId": "595dbe506ce3a70cd5112ac2274e962c71c3ff7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7f27e2_6431cfd5",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-13T02:09:23Z",
+      "side": 1,
+      "message": "In that case, a platform-specific memory check is proposed, decided by the implementation. I will add some descriptions in the documentation.",
+      "parentUuid": "e1217b51_f426c23b",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "595dbe506ce3a70cd5112ac2274e962c71c3ff7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
