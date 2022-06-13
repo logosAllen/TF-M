@@ -16,6 +16,63 @@
       "message": "Sorry, one last thing:\n\nChange spm_boot.c -\u003e boot.c",
       "revId": "490931767df04cdb1219cd02487d2aada091ad04",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a91a10d_a76d7d62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-13T09:08:12Z",
+      "side": 1,
+      "message": "Looks good to me except minor comments.",
+      "revId": "490931767df04cdb1219cd02487d2aada091ad04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0117d0fa_a12bafab",
+        "filename": "secure_fw/include/platform_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-13T09:08:12Z",
+      "side": 1,
+      "message": "Adding a macro like __PLATFORM_INTERFACE_H_ to avoid multiple include should be better.",
+      "revId": "490931767df04cdb1219cd02487d2aada091ad04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914a5586_467242c1",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-13T09:08:12Z",
+      "side": 1,
+      "message": "Naked functions cannot use extended asm(using parameters in the asm string.)",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "490931767df04cdb1219cd02487d2aada091ad04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
