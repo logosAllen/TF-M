@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82289cf8_bf6b58e1",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-13T15:14:27Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s necessarily a good idea - we want this to be available to everything in the bl2 platform code, and I\u0027m not sure that adding these defines to `bl2_crypto_hw` will have the same effect\n\nIf you\u0027re talking about just moving the statement but keeping the same target, I think this should be avoided as much as possible as it makes things harder to keep debug.\n\n(I\u0027m aware that the cc312/cmakelists.txt is an absolute _disaster_ for modifying other targets in an obscure sub-cmakelists, but it\u0027s on the list of things to fix sometime. I don\u0027t think we should do it any more than necessary)\n\nSeparately, having two different FIH libraries in TF-M is a real pain (since now bl2 actually relies on mcuboot, which we try to avoid usually, or alternatively there\u0027s no way to FIH protect our platform code). I wonder if we can work out a way to use the TF-M FIH library in mcuboot code?",
+      "parentUuid": "aef3d79a_0f108788",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "b8aa10fde6a9ce9adb3bfee5d6e192de1bfceded",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e900fad9_0a03639b",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-13T08:13:53Z",
       "side": 1,
       "message": "I\u0027m wondering if it can be wrapped by a *bl2*_config, to decouple platform_bl2 from mcuboot a bit.",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 26
+      },
+      "revId": "b8aa10fde6a9ce9adb3bfee5d6e192de1bfceded",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd09cae_f2ac64c3",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-13T15:14:27Z",
+      "side": 1,
+      "message": "Yeah, I guess this target could be renamed to `bl2_config`",
+      "parentUuid": "e900fad9_0a03639b",
       "range": {
         "startLine": 171,
         "startChar": 12,
