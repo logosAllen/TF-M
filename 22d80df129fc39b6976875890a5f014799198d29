@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f12618_57c7da6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-14T11:02:03Z",
+      "side": 1,
+      "message": "Yes, I added the docs in a separate patch here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15461",
+      "parentUuid": "428fca8e_3ddd06df",
+      "revId": "22d80df129fc39b6976875890a5f014799198d29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed18ba58_3f6d47d0",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-14T05:27:19Z",
       "side": 1,
       "message": "Can it be moved to platform specific config.cmake or config check file?\nTherefore the config can be terminated at the very beginning. Also it is more obvious to developers.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "22d80df129fc39b6976875890a5f014799198d29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb30cc6_efaaf98e",
+        "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-14T11:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed18ba58_3f6d47d0",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a6942d8_4a2d5dde",
+        "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-14T11:02:03Z",
+      "side": 1,
+      "message": "Yes BL1 and BL2 are mandatory on RSS since the images must be loaded into RAM and authenticated. So, I\u0027ve now removed the other cases of if(BL1) and if(BL2) from this file to simplify it and added invalid config checks.",
+      "parentUuid": "04820fb2_aedf399b",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 20
+      },
+      "revId": "22d80df129fc39b6976875890a5f014799198d29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f1dd4d4_9cdb706c",
         "filename": "platform/ext/target/arm/rss/native_drivers/mpc_sie_drv.h",
         "patchSetId": 3
@@ -77,6 +143,30 @@
       "writtenOn": "2022-06-14T02:29:51Z",
       "side": 1,
       "message": "__MPC_SIE_DRV_H__",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "22d80df129fc39b6976875890a5f014799198d29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592145a8_6a639661",
+        "filename": "platform/ext/target/arm/rss/native_drivers/mpc_sie_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-14T11:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f1dd4d4_9cdb706c",
       "range": {
         "startLine": 24,
         "startChar": 8,
