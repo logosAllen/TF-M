@@ -16,6 +16,24 @@
       "message": "Looks good, expecting if we could do follow-up patches to:\n\n- Move the existing tfm_rpc.h tfm_multi_core* into partition scope, such as secure_fw/partitions/lib/mailbox can be a place. These are out of SPM scope after mailbox agent is created. For tfm_multi_core_mem_check.c, may need to create a dedicated HAL for it. Note that this HAL is different from the SPM HAL: that is for SPM, this one is for mailbox agent for checking if the memory belongs to NSPE.\n\n- Make those Trustzone-specific settings and interfaces into a dedicated header. There is an ongoing patch is doing this: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15468.\n\nTend to merge this one first, then let\u0027s see what can follow.",
       "revId": "ff8f7e151dc4fe0e955b55f25c02826eaeae263b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17d2a0a_8284c28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-14T16:31:15Z",
+      "side": 1,
+      "message": "Yes, I do think this helps to highlight places where we may want to move code around in the future",
+      "parentUuid": "47f7d223_6ed7bb2c",
+      "revId": "ff8f7e151dc4fe0e955b55f25c02826eaeae263b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
