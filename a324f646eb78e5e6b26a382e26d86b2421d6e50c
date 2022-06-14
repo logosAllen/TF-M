@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c894e6f_9dbdbef1",
+        "filename": "platform/ext/common/boot_hal_bl1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-14T08:01:30Z",
+      "side": 1,
+      "message": "Not very related to this patch. But in naked attribute functions(asm with parameters), extended asm is not allowed.",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "a324f646eb78e5e6b26a382e26d86b2421d6e50c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
