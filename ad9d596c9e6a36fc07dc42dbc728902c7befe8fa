@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd68dbf_67dadeb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-14T07:47:26Z",
+      "side": 1,
+      "message": "Can the check implementation put into nv counter file or platform specific nv counter file instead?\nWhat about letting platform SP include the default one or platform specific one during build, according PLATFORM_(EXTRA?)_NV_COUNTERS?\n\nIt might decouple default (dummy) NV counter implementation from platform SP and get rid of WEAK function.",
+      "revId": "ad9d596c9e6a36fc07dc42dbc728902c7befe8fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
