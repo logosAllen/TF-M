@@ -16,6 +16,24 @@
       "message": "Shall the last two .h changes be combined to the new style config patch?",
       "revId": "1876e36b0717ac5d1c83854e529bfef4b24dda1e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6aa2ff7_de977201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-14T09:42:46Z",
+      "side": 1,
+      "message": "It could be, but the new style config patch purpose is to migrate to psa config and not do any changes in the configuration.\nThis patch I double check and do some configuration changes according to profiler design documentation.\nSo, I would perfer to change them here to algin with the documentation : )",
+      "parentUuid": "9987a145_3146088c",
+      "revId": "1876e36b0717ac5d1c83854e529bfef4b24dda1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
