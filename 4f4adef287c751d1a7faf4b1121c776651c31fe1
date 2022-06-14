@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0259eb79_f7146954",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-14T07:40:58Z",
+      "side": 1,
+      "message": "\"Extra\" sounds like platforms can add more IDs besides default ones. But it looks like they are just exclusive.\n\nMay I know why it requires a specific PLATFORM_EXTRA_NV_COUNTERS?\nCan it be replaced by setting PLATFORM_DEFAULT_NV_COUNTERS \u003d OFF, like other platform default settings?\n\n#if PLATFORM_DEFAULT_NV_COUNTERS \u003d ON\n    using the default IDs\n#else\n    #include \"platform_nv_counter.h\"\n#endif",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "4f4adef287c751d1a7faf4b1121c776651c31fe1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc68a70_4cb147fe",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-14T07:40:58Z",
+      "side": 1,
+      "message": "Why not #else?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "4f4adef287c751d1a7faf4b1121c776651c31fe1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
