@@ -46,6 +46,30 @@
       },
       "revId": "ffd521a877ad53d25c25398afdb723482800edd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0126c44_551aa21f",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-14T06:50:45Z",
+      "side": 1,
+      "message": "\u003e This check is only to prevent us running out of NV counters and ROTPKs, which are statically allocated\n\nSo should it check against the NS counter related variables instead? Is the number of images 1-2-1 mapping to the NV counters? I thought number of images was limited based on the usage scenarios.\n\n\u003e I _really_ don\u0027t like the idea of a platform name check in the general cmake checker\n\nSorry it is a pseudo pseudo-code 😜\nI was actually wondering if the image number check (or the NV counter number check?) can vary in various usage scenarios.\nFor example, are the limitations the same when BL2/BL1/NS on or off?\n\nFurthermore, no matter whether it checks image number or the NV counter number, it sounds like a platform specific limitation. Is it necessary to put a hard-coded limitation as a general check here?",
+      "parentUuid": "c92f221c_f0ded353",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "ffd521a877ad53d25c25398afdb723482800edd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
