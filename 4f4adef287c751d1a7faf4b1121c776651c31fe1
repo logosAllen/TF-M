@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46fce178_1ecf7519",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-14T08:20:57Z",
+      "side": 1,
+      "message": "Yeah, so usually the platform default toggle wouldn\u0027t change the headers, though in this case it\u0027d work.\n\nI think a second define might be useful here - there\u0027s a case where a platform just wants to implement the default NV counters, but wants to do so in (for example) CC312 OTP. In that case, if we shared the #define, they\u0027d also need to create this new header and redefine the default IDs.\n\nHowever, I agree that EXTRA is a little strange. Any suggestions?",
+      "parentUuid": "0259eb79_f7146954",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "4f4adef287c751d1a7faf4b1121c776651c31fe1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cc68a70_4cb147fe",
         "filename": "platform/include/tfm_plat_nv_counters.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-14T07:40:58Z",
       "side": 1,
       "message": "Why not #else?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "4f4adef287c751d1a7faf4b1121c776651c31fe1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8bd925_3326e00a",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-14T08:20:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3cc68a70_4cb147fe",
       "range": {
         "startLine": 31,
         "startChar": 0,
