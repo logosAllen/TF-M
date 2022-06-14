@@ -57,6 +57,24 @@
       "parentUuid": "360277bd_6b0b0250",
       "revId": "c8d765999eb79601700aa08419cc154f321ebe4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604a2194_14c0d049",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-14T08:32:38Z",
+      "side": 1,
+      "message": "Since the main difference is with or without re-entry detection, maybe we should emphasise that in the file name instead of the language for architecture.\nFor example, psa_api_veneer_reent_detect.c",
+      "parentUuid": "6c2d3579_579a8fd8",
+      "revId": "c8d765999eb79601700aa08419cc154f321ebe4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
