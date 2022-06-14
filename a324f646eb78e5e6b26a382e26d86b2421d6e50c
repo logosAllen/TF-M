@@ -46,6 +46,30 @@
       },
       "revId": "a324f646eb78e5e6b26a382e26d86b2421d6e50c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40b3192_dc6ef58a",
+        "filename": "platform/ext/common/boot_hal_bl1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-14T08:57:16Z",
+      "side": 1,
+      "message": "I agree with Raef here. The \"no extended ASM in naked functions\" recommendation from GCC should be taken as a suggestion to be extremely careful on the usage rather than completely banning it. As long as we know what we\u0027re doing it\u0027s ok to have it, IMO.",
+      "parentUuid": "19f89390_01d4d7c9",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "a324f646eb78e5e6b26a382e26d86b2421d6e50c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
