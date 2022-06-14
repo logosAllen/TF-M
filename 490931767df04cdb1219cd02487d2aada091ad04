@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7d9ba06_5aec9766",
+        "filename": "secure_fw/include/platform_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-14T02:22:51Z",
+      "side": 1,
+      "message": "Nice catch.",
+      "parentUuid": "0117d0fa_a12bafab",
+      "revId": "490931767df04cdb1219cd02487d2aada091ad04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "914a5586_467242c1",
         "filename": "secure_fw/spm/cmsis_psa/main.c",
         "patchSetId": 4
@@ -65,6 +83,30 @@
       "writtenOn": "2022-06-13T09:08:12Z",
       "side": 1,
       "message": "Naked functions cannot use extended asm(using parameters in the asm string.)",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "490931767df04cdb1219cd02487d2aada091ad04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72eaea51_290690d2",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-14T02:22:51Z",
+      "side": 1,
+      "message": "These codes are copied from tfm_core_svcalls_ipc.c\nIt worked well.\nCould you elaborate more about what\u0027s the problem?",
+      "parentUuid": "914a5586_467242c1",
       "range": {
         "startLine": 14,
         "startChar": 23,
