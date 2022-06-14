@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd756147_eb075561",
+        "filename": "secure_fw/spm/cmsis_psa/spm_cross_call.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-14T02:32:01Z",
+      "side": 1,
+      "message": "nit:\nIt can be further simplified:\n\n    if ((frame_addr \u003c\u003d SPM_THREAD_CONTEXT-\u003esp_limit) ||\n        (frame_addr \u003e SPM_THREAD_CONTEXT-\u003esp_start))",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 56
+      },
+      "revId": "65efc4d8280f1e01474b16a25f61b4479dcaf57d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941fc688_52fedff9",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-14T02:32:01Z",
+      "side": 1,
+      "message": "Personally, I\u0027d prefer to keep the left side implementation, if this macro is not used widely.\nThe left side looks more straightforward and easier to me. Otherwise, I have to search for the macro definition and compare it with this line element by element.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "65efc4d8280f1e01474b16a25f61b4479dcaf57d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0d0f70_90db9422",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-14T02:32:01Z",
+      "side": 1,
+      "message": "base?",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "65efc4d8280f1e01474b16a25f61b4479dcaf57d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fca1d4f_c5bf8166",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-14T02:32:01Z",
+      "side": 1,
+      "message": "Suggest to wrap it with ()",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 54
+      },
+      "revId": "65efc4d8280f1e01474b16a25f61b4479dcaf57d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
