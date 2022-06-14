@@ -16,6 +16,23 @@
       "message": "Perhaps it is also necessary to add a category in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/platform/ext/platform_introduction.rst",
       "revId": "757ed82a893b32526382dce4e0a68fed6e43e815",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e2fd02_d18364a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-14T07:49:24Z",
+      "side": 1,
+      "message": "A minor question: it looks like all the patches and the document focus on low-level drivers and boot sequence.\nWhat about the runtime processing in RSS? How does RSS communicate with and serve other agents?",
+      "revId": "757ed82a893b32526382dce4e0a68fed6e43e815",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
