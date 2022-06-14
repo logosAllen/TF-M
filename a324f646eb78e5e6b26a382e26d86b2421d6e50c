@@ -22,6 +22,30 @@
       },
       "revId": "a324f646eb78e5e6b26a382e26d86b2421d6e50c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f89390_01d4d7c9",
+        "filename": "platform/ext/common/boot_hal_bl1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-14T08:30:28Z",
+      "side": 1,
+      "message": "It\u0027s actually exactly what this patch is about :) The previous version had issues where because of the extended ASM it was generating some stack instructions which then obviously failed.\n\nNow it\u0027s only the single integer input, it seems to generate output that\u0027s acceptable. I\u0027d like to remove the extended ASM as well, but it seems that the only portable way to refer to variables is via linker labels, which is tricky for a single platform variable.",
+      "parentUuid": "8c894e6f_9dbdbef1",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "a324f646eb78e5e6b26a382e26d86b2421d6e50c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
