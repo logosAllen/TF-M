@@ -39,6 +39,23 @@
       "message": "This is a regression from 1.5 to 1.6, resulting in one of our samples not building anymore.\n\nFor referenc this is the example:\nhttps://developer.nordicsemi.com/nRF_Connect_SDK/doc/latest/nrf/samples/tfm/tfm_secure_peripheral/README.html#tfm-secure-peripheral-partition\n\n",
       "revId": "bbd10febd9dc36205c281080136c17628d2c97c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ac742a_387f6b48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-14T03:51:16Z",
+      "side": 1,
+      "message": "Thanks for the fix.",
+      "revId": "bbd10febd9dc36205c281080136c17628d2c97c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
