@@ -521,17 +521,13 @@ uint32_t tfm_spm_init(void)
 
         p_pldi = partition->p_ldinf;
 
-        if (p_pldi->nservices) {
-            service_setting = load_services_assuredly(
+        service_setting = load_services_assuredly(
                                 partition,
                                 &services_listhead,
                                 stateless_services_ref_tbl,
                                 sizeof(stateless_services_ref_tbl));
-        }
 
-        if (p_pldi->nirqs) {
-            load_irqs_assuredly(partition);
-        }
+        load_irqs_assuredly(partition);
 
         /* Bind the partition with platform. */
 #if TFM_FIH_PROFILE_ON
