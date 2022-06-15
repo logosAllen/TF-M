@@ -33,12 +33,6 @@ psa_status_t cc3xx_ecdh_calc_secret_wrst(
     CCError_t status;
     CCEcdhTempData_t EcdhTempData;
 
-    if (NULL == ctx || NULL == secret) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        ret = PSA_ERROR_INVALID_ARGUMENT;
-        goto exit;
-    }
-
     status = CC_EcdhSvdpDh(&ctx->publ_key,
                            &ctx->priv_key,
                            secret,
@@ -65,12 +59,6 @@ psa_status_t cc3xx_ecdh_calc_secret_mont(
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
     CCError_t status;
     CCEcMontTempBuff_t EcMontTempBuff;
-
-    if (NULL == priv_key || NULL == publ_key || NULL == secret) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        ret = PSA_ERROR_INVALID_ARGUMENT;
-        goto exit;
-    }
 
     status = CC_EcMontScalarmult(secret,
                                  secret_size,

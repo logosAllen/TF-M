@@ -40,22 +40,11 @@ psa_status_t cc3xx_get_entropy(uint32_t flags, size_t *estimate_bits,
     uint32_t *entrSource_ptr;
     uint32_t estimate_bytes;
 
-    if (output == NULL) {
-        CC_PAL_LOG_ERR("output cannot be NULL\n");
-        status = PSA_ERROR_INVALID_ARGUMENT;
-        goto end;
-    }
-
-    if (estimate_bits == NULL) {
-        CC_PAL_LOG_ERR("estimate_bits cannot be NULL\n");
-        status = PSA_ERROR_INVALID_ARGUMENT;
-        goto end;
-    }
+    assert(output);
+    assert(estimate_bits);
 
     if (output_size == 0) {
-        CC_PAL_LOG_ERR("output_size cannot be 0\n");
-        status = PSA_ERROR_INVALID_ARGUMENT;
-        goto end;
+        return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     CC_PalMemSetZero(&rndWorkBuff, sizeof(CCRndWorkBuff_t));
