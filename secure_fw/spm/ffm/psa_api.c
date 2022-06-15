@@ -449,7 +449,8 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
      * It is a PROGRAMMER ERROR if the signal_mask does not include any assigned
      * signals.
      */
-    if ((partition->signals_allowed & signal_mask) == 0) {
+    if ((partition->signals_allowed) &&
+	(partition->signals_allowed & signal_mask) == 0) {
         tfm_core_panic();
     }
 
