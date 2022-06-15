@@ -118,6 +118,30 @@
       },
       "revId": "ffd521a877ad53d25c25398afdb723482800edd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d0c00f_f527c06d",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-15T08:14:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure why it\u0027d be more flexible if we did it in the preprocessor instead of in cmake - this variable can only change via cmake configuration. The only difference is that we\u0027ve got a full config-checking system in cmake that we already use, instead of a random macro somewhere (there are a couple places this matters, would you suggest checks in all of them?)\n\nI\u0027m not sure why this has become such a point of contention, updating this number seems like a simple change. Is there something I\u0027m missing? Some memory/performance penalty?\n\nIt\u0027d be nice to make it more general, but I don\u0027t think it\u0027s possible to simply create more enums with macros (there\u0027s no generic REPEATFOR concept in C macros, you can repeat a certain number of times but then we\u0027re right back here...)",
+      "parentUuid": "4b4b9f83_b94a12fd",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "ffd521a877ad53d25c25398afdb723482800edd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
