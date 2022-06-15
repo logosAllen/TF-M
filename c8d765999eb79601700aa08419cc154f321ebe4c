@@ -75,6 +75,24 @@
       "parentUuid": "6c2d3579_579a8fd8",
       "revId": "c8d765999eb79601700aa08419cc154f321ebe4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33abafba_3fa2386f",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-15T02:46:30Z",
+      "side": 1,
+      "message": "Well, I think that\u0027s not precise and the differences are not only about re-entry detection.\nI don\u0027t think using the coding language is good either.\nHaving two versions is because that v8.0m requires some extra codes that have to be written in asm.\n\nI now name it as xx_v80m.c. I\u0027ve seen xx_v81mxx.",
+      "parentUuid": "604a2194_14c0d049",
+      "revId": "c8d765999eb79601700aa08419cc154f321ebe4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
