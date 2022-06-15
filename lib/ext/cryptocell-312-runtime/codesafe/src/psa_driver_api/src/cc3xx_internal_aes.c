@@ -16,18 +16,13 @@
 
 #include "cc_pal_types.h"
 #include "cc_pal_mem.h"
-#include "cc_pal_abort.h"
+#include "cc_pal_log.h"
 
 /**
  * \ingroup internal_aes
  */
 void cc3xx_aes_init(AesContext_t *ctx)
 {
-    if (NULL == ctx) {
-        CC_PalAbort("ctx cannot be NULL");
-        return;
-    }
-
     ctx->padType            = CRYPTO_PADDING_NONE;
     ctx->dataBlockType      = FIRST_BLOCK;
     ctx->inputDataAddrType  = DLLI_ADDR;
@@ -39,11 +34,6 @@ void cc3xx_aes_init(AesContext_t *ctx)
  */
 void cc3xx_aes_free(AesContext_t *ctx)
 {
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return;
-    }
-
     CC_PalMemSet(ctx, 0, sizeof(AesContext_t));
 }
 
@@ -53,16 +43,6 @@ static psa_status_t aes_setkey(
         size_t key_bits,
         cryptoDirection_t direction)
 {
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    if (NULL == key) {
-        CC_PAL_LOG_ERR("key cannot be NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     ctx->dir = direction;
     ctx->cryptoKey = USER_KEY;
 
@@ -123,11 +103,6 @@ psa_status_t cc3xx_aes_crypt(
 
     if (0 == length) {
         return PSA_SUCCESS;
-    }
-
-    if (NULL == ctx || NULL == input || NULL == output || NULL == iv) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     if (mode != CIPHER_CTR && length % AES_BLOCK_SIZE) {

@@ -26,12 +26,8 @@
 static psa_status_t add_pkcs_padding(
         uint8_t *output,
         size_t output_size,
-        size_t   data_size)
+        size_t data_size)
 {
-    if (NULL == output) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     uint8_t padding_size = output_size - data_size;
 
     for (size_t i = 0; i < padding_size; i++) {
@@ -49,10 +45,6 @@ static psa_status_t get_pkcs_padding(
     size_t i, pad_idx;
     uint8_t padding_len, bad = 0;
 
-    if(NULL == input || NULL == data_len) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     padding_len = input[input_len - 1];
     *data_len = input_len - padding_len;
 
@@ -67,7 +59,7 @@ static psa_status_t get_pkcs_padding(
         bad |= ( input[i] ^ padding_len ) * ( i >= pad_idx );
     }
 
-    return( PSA_ERROR_INVALID_PADDING * ( bad != 0 ) );
+    return ((bad != 0) ? PSA_ERROR_INVALID_PADDING : PSA_SUCCESS);
 }
 
 static psa_status_t cipher_setup(
@@ -174,6 +166,10 @@ psa_status_t cc3xx_cipher_encrypt_setup(
         const uint8_t *key, size_t key_length,
         psa_algorithm_t alg)
 {
+    assert(operation);
+    assert(attributes);
+    assert(key);
+
     return cipher_setup(operation,
                         attributes,
                         key, key_length,
@@ -187,6 +183,10 @@ psa_status_t cc3xx_cipher_decrypt_setup(
         const uint8_t *key, size_t key_length,
         psa_algorithm_t alg)
 {
+    assert(operation);
+    assert(attributes);
+    assert(key);
+
     return cipher_setup(operation,
                         attributes,
                         key, key_length,
@@ -199,6 +199,9 @@ psa_status_t cc3xx_cipher_set_iv(
         const uint8_t *iv, size_t iv_length)
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
+
+    assert(operation);
+    assert(iv);
 
     if (iv_length > AES_IV_SIZE) {
         return PSA_ERROR_NOT_SUPPORTED;
@@ -266,6 +269,11 @@ psa_status_t cc3xx_cipher_update(
         const uint8_t *input, size_t input_length,
         uint8_t *output, size_t output_size, size_t *output_length)
 {
+    assert(operation);
+    assert(input);
+    assert(output);
+    assert(output_length);
+
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
     size_t block_size = operation->block_size;
     size_t expected_output_size;
@@ -475,6 +483,10 @@ psa_status_t cc3xx_cipher_finish(
         return PSA_ERROR_BUFFER_TOO_SMALL;
     }
 
+    assert(operation);
+    assert(output);
+    assert(output_length);
+
     *output_length = 0;
 
     switch (operation->key_type) {
@@ -591,6 +603,8 @@ psa_status_t cc3xx_cipher_finish(
 
 psa_status_t cc3xx_cipher_abort(cc3xx_cipher_operation_t *operation)
 {
+    assert(operation);
+
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:

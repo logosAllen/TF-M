@@ -13,7 +13,6 @@
  */
 
 #include "cc_common.h"
-#include "cc_pal_abort.h"
 #include "cc_pal_mem.h"
 #include "cc_pal_types.h"
 #include "chacha20_alt.h"
@@ -144,10 +143,6 @@ psa_status_t cc3xx_chacha20_poly1305_gen_otk(
     uint8_t chachaOutState[CHACHA_BLOCK_SIZE_BYTES] = {0};
     size_t out_size = 0;
 
-    if (context == NULL || otk == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     if (otk_size < 32) {
         return PSA_ERROR_BUFFER_TOO_SMALL;
     }
@@ -188,10 +183,6 @@ psa_status_t cc3xx_chacha20_poly1305_set_otk(
 {
     CCError_t rc = CC_FAIL;
 
-    if (state == NULL || otk == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     rc = PolyInit(state, otk, otk_length);
     if (rc != CC_OK) {
         return PSA_ERROR_HARDWARE_FAILURE;
@@ -205,10 +196,6 @@ psa_status_t cc3xx_chacha20_poly1305_set_lengths(
     size_t ad_length,
     size_t plaintext_length)
 {
-    if (context == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     context->ad_len = ad_length;
     context->plaintext_len = plaintext_length;
     context->curr_ad_len = 0;
@@ -224,10 +211,6 @@ psa_status_t cc3xx_chacha20_poly1305_update_ad(
 {
     bool isPolyAeadMode = false;
     CCError_t rc = CC_FAIL;
-
-    if (context == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     if (context->curr_ad_len + input_length > context->ad_len) {
         return PSA_ERROR_INVALID_ARGUMENT;
@@ -260,10 +243,6 @@ psa_status_t cc3xx_chacha20_poly1305_update(
     bool isPolyAeadMode = false;
     CCError_t rc = CC_FAIL;
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
-
-    if (context == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     /* We still need to get calls to update AD to expected values */
     if (context->curr_ad_len != context->ad_len) {
@@ -336,10 +315,6 @@ psa_status_t cc3xx_chacha20_poly1305_finish(
     /* As the update don't store data, the finish will only return the tag */
     CCError_t rc = CC_FAIL;
 
-    if (context == NULL || tag == NULL ||
-        tag_length == NULL || tag_size < CC_POLY_BLOCK_SIZE_IN_BYTES) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
     *tag_length = 0;
 
     rc = PolyFinish(&context->poly, tag, tag_size);
@@ -361,7 +336,7 @@ psa_status_t cc3xx_chacha20_poly1305_verify(
     size_t tag_length = 0;
     int diff, i;
 
-    if (tag == NULL || tag_size != CC_POLY_BLOCK_SIZE_IN_BYTES) {
+    if (tag_size != CC_POLY_BLOCK_SIZE_IN_BYTES) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
