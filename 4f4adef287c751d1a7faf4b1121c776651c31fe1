@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf68210e_92b0a734",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-15T06:14:14Z",
+      "side": 1,
+      "message": "Hmmm, so can cmake automatically make PLATFORM_DEFAULT_NV_COUTNER and  PLATFORM_EXTRA_NV_COUTNER exclusive?\nAssumed a platform implements its own NV counter IDs. It has to select PLATFORM_EXTRA_NV_COUTNER and also disable PLATFORM_DEFAULT_NV_COUTNER.\nIt could be more straightforward and convenient to require platform to enable PLATFORM_EXTRA_NV_COUTNER and then PLATFORM_DEFAULT_NV_COUTNER is disabled automatically.\n\n\u003e However, I agree that EXTRA is a little strange. Any suggestions\nHmmm, it is difficult to me (that is why I suggested to use PLATFORM_DEFAULT_NV_COUNTERS\u003dOFF 😜)",
+      "parentUuid": "46fce178_1ecf7519",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "4f4adef287c751d1a7faf4b1121c776651c31fe1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cc68a70_4cb147fe",
         "filename": "platform/include/tfm_plat_nv_counters.h",
         "patchSetId": 1
