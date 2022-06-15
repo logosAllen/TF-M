@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a82e569_2bed078d",
+        "filename": "secure_fw/partitions/firmware_update/tfm_firmware_update.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-15T06:04:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2fb67e05_c9653d2e",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "73c30384dec9fa36766039e3200d1f9902a59071",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8cb1c79_ed5e8d06",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-10T03:21:38Z",
       "side": 1,
       "message": "😉",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 20
+      },
+      "revId": "73c30384dec9fa36766039e3200d1f9902a59071",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968ec4da_c455cb02",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-15T06:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8cb1c79_ed5e8d06",
       "range": {
         "startLine": 527,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7fc425_db70b82c",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-15T06:04:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ebab321_8f8cdba1",
+      "range": {
+        "startLine": 538,
+        "startChar": 13,
+        "endLine": 538,
+        "endChar": 44
+      },
+      "revId": "73c30384dec9fa36766039e3200d1f9902a59071",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fb9495c_ce7b125f",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-06-10T03:21:38Z",
       "side": 1,
       "message": "Should this be removed as well?\nI don\u0027t see the Partition returns any TFM_ERROR_INVALID_PARAMETER?",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 5
+      },
+      "revId": "73c30384dec9fa36766039e3200d1f9902a59071",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a077bb_5b746654",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-15T06:04:28Z",
+      "side": 1,
+      "message": "In library model, TFM_ERROR_INVALID_PARAMETER is returned with the vectors are out of range like https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/cmsis_func/spm_func.c#n219",
+      "parentUuid": "3fb9495c_ce7b125f",
       "range": {
         "startLine": 43,
         "startChar": 4,
