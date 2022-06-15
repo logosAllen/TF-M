@@ -177,6 +177,30 @@
       },
       "revId": "74894d317a0562cefd2b556d09f3fe1788687d5f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ccae3d_97f1e5b8",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-15T13:24:17Z",
+      "side": 1,
+      "message": "Thanks. We need to check the related logic and discuss with you later.",
+      "parentUuid": "935195c5_7cddd899",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 42
+      },
+      "revId": "74894d317a0562cefd2b556d09f3fe1788687d5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
