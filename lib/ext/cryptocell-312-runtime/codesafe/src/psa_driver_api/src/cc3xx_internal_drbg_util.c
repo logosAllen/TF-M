@@ -90,10 +90,6 @@ cc3xx_hmac_drbg_init_with_params(mbedtls_hmac_drbg_context *hmac_drbg_ctx,
     size_t hash_bytes_used = 0;
     const mbedtls_md_info_t *md_info = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
 
-    if (hmac_drbg_ctx == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     mbedtls_hmac_drbg_init(hmac_drbg_ctx);
 
     if (hash_bits > pDomain->ordSizeInBits) {
@@ -126,12 +122,7 @@ psa_status_t cc3xx_hmac_drbg_get_ctx(CCRndContext_t *rnd_ctx,
 
     int error;
 
-    if (hmac_drbg_ctx == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    } else {
-        rnd_ctx->rndState = hmac_drbg_ctx;
-    }
-
+    rnd_ctx->rndState = hmac_drbg_ctx;
     rnd_ctx->entropyCtx = &global_entropy_ctx;
 
     error = CC_RndSetGenerateVectorFunc(rnd_ctx, mbedtls_hmac_drbg_random);

@@ -13,9 +13,9 @@
  */
 #include "aesgcm_driver.h"
 #include "cc_common.h"
-#include "cc_pal_abort.h"
 #include "cc_pal_mem.h"
 #include "cc_pal_types.h"
+#include "cc_pal_log.h"
 
 #include "cc3xx_internal_gcm.h"
 #include "psa/crypto.h"
@@ -51,11 +51,6 @@ static psa_status_t gcm_setkey(
         size_t key_bits,
         cryptoDirection_t direction)
 {
-    if (NULL == ctx || NULL == key) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     if (CRYPTO_DIRECTION_NUM_OF_ENC_MODES <= direction) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
@@ -145,11 +140,6 @@ static psa_status_t gcm_init(AesGcmContext_t *context,
 
     /* Check the IV size validity */
     if ((CC3XX_GCM_IV_MAX_SIZE_BYTES < ivSize) || (0 == ivSize)) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* Check iv pointer */
-    if (NULL == pIv) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -602,21 +592,11 @@ psa_status_t cc3xx_gcm_decrypt(
 
 void cc3xx_gcm_init(AesGcmContext_t *ctx)
 {
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return;
-    }
-
     CC_PalMemSetZero(ctx, sizeof(AesGcmContext_t));
 }
 
 void cc3xx_gcm_free(AesGcmContext_t *ctx)
 {
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return;
-    }
-
     CC_PalMemSetZero(ctx, sizeof(AesGcmContext_t));
 }
 
@@ -643,11 +623,6 @@ psa_status_t cc3xx_gcm_set_nonce(
     size_t tag_size)
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
-
-    if (NULL == ctx || NULL == nonce) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     /* Check the IV size validity */
     if ((CC3XX_GCM_IV_MAX_SIZE_BYTES < nonce_size) || (0 == nonce_size)) {
@@ -686,11 +661,6 @@ psa_status_t cc3xx_gcm_set_lengths(
     size_t aadSize,
     size_t dataSize)
 {
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     if ((aadSize > CC3XX_GCM_AAD_MAX_SIZE_BYTES) ||
         (dataSize > CC3XX_GCM_DATA_IN_MAX_SIZE_BYTES)) {
         return PSA_ERROR_INVALID_ARGUMENT;
@@ -709,11 +679,6 @@ psa_status_t cc3xx_gcm_update_ad(
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 
-    if (NULL == ctx || NULL == aad) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     ret = gcm_process_aad(ctx, aad, aad_size);
     if (ret != PSA_SUCCESS) {
         CC_PAL_LOG_ERR("gcm_process_aad failed: %d", ret);
@@ -730,11 +695,6 @@ psa_status_t cc3xx_gcm_update(
     uint8_t *output)
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
-
-    if (NULL == ctx || NULL == input || NULL == output) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     ret = gcm_process_cipher(ctx, size, input, output);
     if (ret != PSA_SUCCESS) {
@@ -754,11 +714,6 @@ psa_status_t cc3xx_gcm_finish(
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 
     *tag_len = 0;
-
-    if (NULL == ctx || NULL == tag) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     ret = gcm_process_lenA_lenC(ctx);
     if (ret != PSA_SUCCESS) {
