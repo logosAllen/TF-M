@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40b0d09_8d6a0009",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-15T10:00:11Z",
+      "side": 1,
+      "message": "Hmmm, after going through load_service_assuredly() implementation (https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/cmsis_psa/static_loader.c#n118), I\u0027m wondering whether `if (p_pldi-\u003enservices)` can be removed.\n\nIn load_service_assuredly(), service_setting is set as 0 if nservices \u003d\u003d 0.",
+      "range": {
+        "startLine": 525,
+        "startChar": 30,
+        "endLine": 525,
+        "endChar": 53
+      },
+      "revId": "709fc2e74e4d7c646bd19142a47c2dd11d45d779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
