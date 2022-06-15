@@ -31,6 +31,12 @@ psa_status_t cc3xx_key_agreement(
         uint8_t *output, size_t output_size, size_t *output_length,
         psa_algorithm_t alg)
 {
+    assert(attributes);
+    assert(priv_key);
+    assert(publ_key);
+    assert(output);
+    assert(output_length);
+
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
     psa_key_type_t key_type = psa_get_key_type(attributes);
     psa_key_bits_t key_bits = psa_get_key_bits(attributes);

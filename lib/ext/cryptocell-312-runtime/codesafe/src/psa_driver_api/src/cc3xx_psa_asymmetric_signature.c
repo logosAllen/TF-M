@@ -28,7 +28,6 @@
 #include "cc_ecpki_domain.h"
 #include "cc_ecpki_ecdsa.h"
 #include "cc_ecpki_local.h"
-#include "cc_pal_abort.h"
 #include "cc_pal_mem.h"
 #include "cc_pal_types.h"
 #include "cc_rsa_schemes.h"
@@ -430,6 +429,12 @@ psa_status_t cc3xx_sign_hash(const psa_key_attributes_t *attributes,
                              size_t input_length, uint8_t *signature,
                              size_t signature_size, size_t *signature_length)
 {
+    assert(attributes);
+    assert(key);
+    assert(input);
+    assert(signature);
+    assert(signature_length);
+
     if (alg != PSA_ALG_RSA_PKCS1V15_SIGN_RAW &&
         input_length != PSA_HASH_LENGTH(PSA_ALG_SIGN_GET_HASH(alg))) {
         return PSA_ERROR_INVALID_ARGUMENT;
@@ -458,6 +463,11 @@ psa_status_t cc3xx_verify_hash(const psa_key_attributes_t *attributes,
                                size_t hash_length, const uint8_t *signature,
                                size_t signature_length)
 {
+    assert(attributes);
+    assert(key);
+    assert(hash);
+    assert(signature);
+
     if (alg != PSA_ALG_RSA_PKCS1V15_SIGN_RAW &&
         hash_length != PSA_HASH_LENGTH(PSA_ALG_SIGN_GET_HASH(alg))) {
         return PSA_ERROR_INVALID_ARGUMENT;
@@ -489,6 +499,12 @@ psa_status_t cc3xx_sign_message(const psa_key_attributes_t *attributes,
     psa_status_t ret;
     uint8_t hash[HASH_SHA512_BLOCK_SIZE_IN_BYTES];
     size_t hash_len;
+
+    assert(attributes);
+    assert(key);
+    assert(input);
+    assert(signature);
+    assert(signature_length);
 
     if (!PSA_KEY_TYPE_IS_ASYMMETRIC(psa_get_key_type(attributes))) {
         return PSA_ERROR_NOT_SUPPORTED;
@@ -523,6 +539,11 @@ psa_status_t cc3xx_verify_message(const psa_key_attributes_t *attributes,
                                   size_t input_length, const uint8_t *signature,
                                   size_t signature_length)
 {
+    assert(attributes);
+    assert(key);
+    assert(input);
+    assert(signature);
+
     if (!PSA_KEY_TYPE_IS_ASYMMETRIC(psa_get_key_type(attributes))) {
         return PSA_ERROR_NOT_SUPPORTED;
     }

@@ -63,14 +63,6 @@
  */
 static void skip_leading_zero(uint8_t **ptr, size_t *ptr_size)
 {
-    if (ptr == NULL || ptr_size == NULL) {
-        return;
-    }
-
-    if (*ptr == NULL) {
-        return;
-    }
-
     if ((*ptr)[0] == 0 && ((*ptr)[1] & 0x80)) {
         (*ptr)++;
         *ptr_size -= 1;

@@ -48,11 +48,6 @@ static size_t psa_get_hash_block_size(psa_algorithm_t alg)
  */
 static psa_status_t cmac_init(AesContext_t *ctx)
 {
-    if (ctx == NULL) {
-        CC_PAL_LOG_ERR("NULL pointer exception\n");
-        return (PSA_ERROR_INVALID_ARGUMENT);
-    }
-
     CC_PalMemSetZero(ctx, sizeof(AesContext_t));
 
     ctx->mode               = CIPHER_CMAC;
@@ -71,11 +66,6 @@ static psa_status_t cmac_init(AesContext_t *ctx)
 static psa_status_t cmac_setkey(AesContext_t *ctx, const unsigned char *key,
                                 unsigned int keybits)
 {
-    if (ctx == NULL || key == NULL) {
-        CC_PAL_LOG_ERR("Null pointer, ctx or key are NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     switch (keybits) {
     case 128:
         ctx->keySizeId = KEY_SIZE_128_BIT;
@@ -217,10 +207,6 @@ static psa_status_t cmac_finish(cc3xx_cipher_operation_t *cmac_ctx,
     drvError_t ret = CC_FAIL;
     CCBuffInfo_t inBuffInfo;
     CCBuffInfo_t outBuffInfo;
-
-    if (cmac_ctx == NULL || output == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     ret = SetDataBuffersInfo((const uint8_t *)&(cmac_ctx)->unprocessed_data,
                              cmac_ctx->unprocessed_size, &inBuffInfo, NULL,
@@ -426,6 +412,10 @@ psa_status_t cc3xx_mac_sign_setup(cc3xx_mac_operation_t *operation,
                                   const uint8_t *key_buffer,
                                   size_t key_buffer_size, psa_algorithm_t alg)
 {
+    assert(operation);
+    assert(attributes);
+    assert(key_buffer);
+
     return mac_setup(operation, attributes, key_buffer, key_buffer_size, alg);
 }
 
@@ -434,21 +424,25 @@ psa_status_t cc3xx_mac_verify_setup(cc3xx_mac_operation_t *operation,
                                     const uint8_t *key_buffer,
                                     size_t key_buffer_size, psa_algorithm_t alg)
 {
+    assert(operation);
+    assert(attributes);
+    assert(key_buffer);
+
     return mac_setup(operation, attributes, key_buffer, key_buffer_size, alg);
 }
 
 psa_status_t cc3xx_mac_update(cc3xx_mac_operation_t *operation,
                               const uint8_t *input, size_t input_length)
 {
-    if (operation == NULL || input == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
+    assert(operation);
+    assert(input);
+
     if (PSA_ALG_FULL_LENGTH_MAC(operation->alg) == PSA_ALG_CMAC) {
         return cmac_update(&(operation->cmac), input, input_length);
     } else if (PSA_ALG_IS_HMAC(operation->alg)) {
         return cc3xx_hash_update(&(operation->hmac), input, input_length);
     } else {
-        return PSA_ERROR_BAD_STATE;
+        return PSA_ERROR_INVALID_ARGUMENT;
     }
 }
 
@@ -458,12 +452,16 @@ psa_status_t cc3xx_mac_sign_finish(cc3xx_mac_operation_t *operation,
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
 
+    assert(operation);
+    assert(mac);
+    assert(mac_length);
+
     if (PSA_ALG_FULL_LENGTH_MAC(operation->alg) == PSA_ALG_CMAC) {
         status = cmac_finish(&(operation->cmac), mac);
     } else if (PSA_ALG_IS_HMAC(operation->alg)) {
         status = hmac_finish(operation, mac, mac_size);
     } else {
-        return PSA_ERROR_BAD_STATE;
+        return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     if (status != PSA_SUCCESS) {
@@ -480,6 +478,9 @@ psa_status_t cc3xx_mac_verify_finish(cc3xx_mac_operation_t *operation,
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
     uint8_t actual_mac[PSA_MAC_MAX_SIZE];
+
+    assert(operation);
+    assert(mac);
 
     if (mac_length > sizeof(actual_mac)) {
         return (PSA_ERROR_INVALID_ARGUMENT);
@@ -504,10 +505,7 @@ cleanup:
 
 psa_status_t cc3xx_mac_abort(cc3xx_mac_operation_t *operation)
 {
-    /* if alg is not set the operation has not been setup yet, nothing to do */
-    if (operation->alg == 0) {
-        return PSA_SUCCESS;
-    }
+    assert(operation);
     CC_PalMemSetZero(operation, sizeof(cc3xx_mac_operation_t));
     return PSA_SUCCESS;
 }

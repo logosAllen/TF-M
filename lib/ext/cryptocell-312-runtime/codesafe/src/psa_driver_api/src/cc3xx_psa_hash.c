@@ -126,15 +126,11 @@ static psa_status_t hash_update(cc3xx_hash_operation_t *pHashUserCtx,
 psa_status_t cc3xx_hash_setup(cc3xx_hash_operation_t *operation,
                               psa_algorithm_t alg)
 {
+    assert(operation);
+
     /* Init context */
-    HashContext_t *pHashCtx = NULL;
+    HashContext_t *pHashCtx = &(operation->ctx);
 
-    if (NULL == operation) {
-        CC_PAL_LOG_ERR("hash operation is NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    pHashCtx = &(operation->ctx);
     CC_PalMemSetZero(pHashCtx, sizeof(HashContext_t));
     switch (alg) {
 #ifdef CC3XX_CONFIG_SUPPORT_SHA1
@@ -165,10 +161,8 @@ psa_status_t cc3xx_hash_setup(cc3xx_hash_operation_t *operation,
 psa_status_t cc3xx_hash_clone(const cc3xx_hash_operation_t *source_operation,
                               cc3xx_hash_operation_t *target_operation)
 {
-    if (source_operation == NULL || target_operation == NULL) {
-        CC_PAL_LOG_ERR("source or target operation is NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
+    assert(source_operation);
+    assert(target_operation);
     CC_PalMemCopy(target_operation, source_operation,
                   sizeof(cc3xx_hash_operation_t));
     return PSA_SUCCESS;
@@ -179,10 +173,7 @@ psa_status_t cc3xx_hash_update(cc3xx_hash_operation_t *operation,
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
 
-    if (NULL == operation) {
-        CC_PAL_LOG_ERR("ctx is NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
+    assert(operation);
 
     if (0 == input_length) {
         /* This is a valid situation, no need to call cc3xx_hash_update.
@@ -192,10 +183,7 @@ psa_status_t cc3xx_hash_update(cc3xx_hash_operation_t *operation,
     }
 
     /* if len not zero, but pointer is NULL */
-    if (NULL == input) {
-        CC_PAL_LOG_ERR("input is NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
+    assert(input);
 
     while (input_length > MAX_HASH_CHUNK_SIZE) {
         status = hash_update(operation, (uint8_t *)input, MAX_HASH_CHUNK_SIZE);
@@ -228,9 +216,9 @@ psa_status_t cc3xx_hash_finish(cc3xx_hash_operation_t *operation,
     CCBuffInfo_t inBuffInfo;
     HashContext_t *pHashCtx = NULL;
 
-    if (operation == NULL || hash == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
+    assert(operation);
+    assert(hash);
+    assert(hash_length);
 
     pHashCtx = &(operation->ctx);
     if (pHashCtx->prevDataInSize != 0) {
@@ -295,12 +283,7 @@ psa_status_t cc3xx_hash_finish(cc3xx_hash_operation_t *operation,
 
 psa_status_t cc3xx_hash_abort(cc3xx_hash_operation_t *operation)
 {
-    /* The object has not been used yet, there is nothing to do */
-    if (operation->ctx.mode == HASH_NULL_MODE ||
-        operation->ctx.mode == HASH_RESERVE32B) {
-        return PSA_SUCCESS;
-    }
-
+    assert(operation);
     CC_PalMemSetZero(operation, sizeof(cc3xx_hash_operation_t));
     return PSA_SUCCESS;
 }

@@ -29,7 +29,6 @@
 #include "cc_ecpki_error.h"
 #include "cc_ecpki_kg.h"
 #include "cc_ecpki_local.h"
-#include "cc_pal_abort.h"
 #include "cc_pal_mem.h"
 #include "cc_pal_types.h"
 #include "cc_rsa_error.h"
@@ -319,6 +318,10 @@ psa_status_t cc3xx_generate_key(const psa_key_attributes_t *attributes,
                                 uint8_t *key_buffer, size_t key_buffer_size,
                                 size_t *key_buffer_length)
 {
+    assert(attributes);
+    assert(key_buffer);
+    assert(key_buffer_length);
+
     psa_key_type_t key_type = psa_get_key_type(attributes);
     psa_status_t err = PSA_ERROR_NOT_SUPPORTED;
 
@@ -355,6 +358,11 @@ psa_status_t cc3xx_export_public_key(const psa_key_attributes_t *attributes,
                                      size_t key_buffer_size, uint8_t *data,
                                      size_t data_size, size_t *data_length)
 {
+    assert(attributes);
+    assert(key_buffer);
+    assert(data);
+    assert(data_length);
+
     psa_key_type_t key_type = psa_get_key_type(attributes);
     psa_key_type_t key_bits = psa_get_key_bits(attributes);
     psa_ecc_family_t curve = PSA_KEY_TYPE_ECC_GET_FAMILY(key_type);

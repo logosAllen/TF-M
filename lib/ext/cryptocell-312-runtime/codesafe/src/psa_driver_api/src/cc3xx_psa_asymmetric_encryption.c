@@ -260,8 +260,18 @@ psa_status_t cc3xx_asymmetric_encrypt(const psa_key_attributes_t *attributes,
                                       size_t *output_length)
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+
+    assert(attributes);
+    assert(key_buffer);
+    assert(input);
+    assert(salt);
+    assert(output);
+    assert(output_length);
+
     size_t key_bits = psa_get_key_bits(attributes);
     psa_key_type_t type = psa_get_key_type(attributes);
+
+    *output_length = 0;
 
     if ((alg == PSA_ALG_RSA_PKCS1V15_CRYPT) || PSA_ALG_IS_RSA_OAEP(alg)) {
         /* Check that the output buffer is large enough */
@@ -295,6 +305,13 @@ psa_status_t cc3xx_asymmetric_decrypt(const psa_key_attributes_t *attributes,
                                       size_t *output_length)
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+
+    assert(attributes);
+    assert(key_buffer);
+    assert(input);
+    assert(salt);
+    assert(output);
+    assert(output_length);
 
     *output_length = 0;
 

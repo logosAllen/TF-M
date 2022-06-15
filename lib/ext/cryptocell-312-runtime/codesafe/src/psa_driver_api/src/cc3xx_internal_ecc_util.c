@@ -9,7 +9,6 @@
 #include "psa/crypto.h"
 
 #include "cc_ecpki_error.h"
-#include "cc_pal_abort.h"
 #include "cc_pal_mem.h"
 #include "cc_pal_types.h"
 
@@ -242,11 +241,6 @@ psa_status_t cc3xx_ecc_cc_publ_to_psa_publ(CCEcpkiUserPublKey_t *pUserPublKey,
 {
     CCError_t cc_err;
 
-    if (publ_key == NULL || publ_key_length == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-
     cc_err = CC_EcpkiPubKeyExport(pUserPublKey, CC_EC_PointUncompressed,
                                   publ_key, publ_key_length);
 
@@ -309,11 +303,6 @@ psa_status_t cc3xx_ecc_psa_priv_to_cc_priv(CCEcpkiDomainID_t DomainId,
     CCError_t status;
     const CCEcpkiDomain_t *pDomain;
 
-    if (NULL == priv_key || NULL == pUserPrivKey) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     pDomain = CC_EcpkiGetEcDomain(DomainId);
     if (NULL == pDomain) {
         CC_PAL_LOG_ERR("Domain ID %d is not supported\n", DomainId);
@@ -339,12 +328,6 @@ psa_status_t cc3xx_ecc_psa_publ_to_cc_publ(CCEcpkiDomainID_t DomainId,
     CCError_t status;
     const CCEcpkiDomain_t *pDomain;
     CCEcpkiBuildTempData_t BuildTempData;
-
-    if (NULL == publ_key || NULL == pUserPublKey) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        ret = PSA_ERROR_INVALID_ARGUMENT;
-        goto exit;
-    }
 
     pDomain = CC_EcpkiGetEcDomain(DomainId);
     if (NULL == pDomain) {

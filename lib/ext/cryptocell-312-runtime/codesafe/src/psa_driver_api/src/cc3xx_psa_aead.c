@@ -14,7 +14,6 @@
  */
 
 #include "aes_driver.h"
-#include "cc_pal_abort.h"
 #include "cc_pal_mem.h"
 #include "cc_pal_types.h"
 
@@ -291,9 +290,7 @@ static psa_status_t aead_one_shot_with_multipart(
                                            input_length - expected_tag_length;
 
     size_t finalisation_length = 0; /* Length produced in the final step */
-    if (output_length == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
+
     *output_length = 0;
 
     /* Check buffer sizes */
@@ -398,6 +395,14 @@ cc3xx_aead_encrypt(const psa_key_attributes_t *attributes,
                    size_t ciphertext_size, size_t *ciphertext_length)
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+
+    assert(attributes);
+    assert(key_buffer);
+    assert(nonce);
+    assert(plaintext);
+    assert(ciphertext);
+    assert(ciphertext_length);
+
 #ifndef CC3XX_CONFIG_AEAD_ONE_SHOT_USE_MULTIPART
     psa_algorithm_t ref_alg;
 
@@ -459,6 +464,14 @@ psa_status_t cc3xx_aead_decrypt(
         uint8_t *plaintext, size_t plaintext_size, size_t *plaintext_length)
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+
+    assert(attributes);
+    assert(key_buffer);
+    assert(nonce);
+    assert(ciphertext);
+    assert(plaintext);
+    assert(plaintext_length);
+
 #ifndef CC3XX_CONFIG_AEAD_ONE_SHOT_USE_MULTIPART
     psa_algorithm_t ref_alg;
 
@@ -518,6 +531,10 @@ psa_status_t cc3xx_aead_encrypt_setup(
         const uint8_t *key_buffer, size_t key_buffer_size,
         psa_algorithm_t alg)
 {
+    assert(operation);
+    assert(attributes);
+    assert(key_buffer);
+
     return aead_setup(operation,
                       attributes,
                       key_buffer, key_buffer_size,
@@ -531,6 +548,10 @@ psa_status_t cc3xx_aead_decrypt_setup(
         const uint8_t *key_buffer, size_t key_buffer_size,
         psa_algorithm_t alg)
 {
+    assert(operation);
+    assert(attributes);
+    assert(key_buffer);
+
     return aead_setup(operation,
                       attributes,
                       key_buffer, key_buffer_size,
@@ -544,6 +565,9 @@ psa_status_t cc3xx_aead_set_nonce(
         size_t nonce_length)
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
+
+    assert(operation);
+    assert(nonce);
 
     switch (operation->key_type) {
     case PSA_KEY_TYPE_AES:
@@ -643,6 +667,8 @@ psa_status_t cc3xx_aead_set_lengths(
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 
+    assert(operation);
+
     switch (operation->key_type) {
     case PSA_KEY_TYPE_AES:
         switch (operation->alg) {
@@ -705,10 +731,14 @@ psa_status_t cc3xx_aead_update_ad(
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 
+    assert(operation);
+
     /* There is no associated data */
     if (input_size == 0) {
         return PSA_SUCCESS;
     }
+
+    assert(input);
 
     switch (operation->key_type) {
     case PSA_KEY_TYPE_AES:
@@ -773,6 +803,11 @@ psa_status_t cc3xx_aead_update(
         size_t output_size,
         size_t *output_length)
 {
+    assert(operation);
+    assert(input);
+    assert(output);
+    assert(output_length);
+
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 #if defined(CC3XX_CONFIG_ENABLE_AEAD_AES_CACHED_MODE)
     /* The following quantities are required to manage cached mode */
@@ -780,10 +815,6 @@ psa_status_t cc3xx_aead_update(
     size_t curr_cache_size = operation->curr_cache_size;
     size_t size_to_cache = 0;
 #endif /* CC3XX_CONFIG_ENABLE_AEAD_AES_CACHED_MODE */
-
-    if (output_length == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
     *output_length = 0;
 
 #if defined(CC3XX_CONFIG_ENABLE_AEAD_AES_CACHED_MODE)
@@ -930,6 +961,10 @@ psa_status_t cc3xx_aead_finish(
         size_t tag_size,
         size_t *tag_length)
 {
+    assert(operation);
+    assert(tag);
+    assert(tag_length);
+
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 #if defined(CC3XX_CONFIG_ENABLE_AEAD_AES_CACHED_MODE)
     /* Quantities required for cached operation */
@@ -939,6 +974,8 @@ psa_status_t cc3xx_aead_finish(
     if (ciphertext_size < curr_cache_size) {
         return PSA_ERROR_BUFFER_TOO_SMALL;
     }
+    assert(ciphertext);
+    assert(ciphertext_length);
 #endif /* CC3XX_CONFIG_ENABLE_AEAD_AES_CACHED_MODE */
 
     if (operation->tag_length > tag_size) {
@@ -1037,6 +1074,9 @@ psa_status_t cc3xx_aead_verify(
         const uint8_t *tag,
         size_t tag_size)
 {
+    assert(operation);
+    assert(tag);
+
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
     size_t tag_length = 0;
 #if defined(CC3XX_CONFIG_ENABLE_AEAD_AES_CACHED_MODE)
@@ -1047,6 +1087,8 @@ psa_status_t cc3xx_aead_verify(
     if (plaintext_size < curr_cache_size) {
         return PSA_ERROR_BUFFER_TOO_SMALL;
     }
+    assert(plaintext);
+    assert(plaintext_length);
 
     /* This can be non zero only for AES */
     if (curr_cache_size) {
@@ -1139,6 +1181,7 @@ psa_status_t cc3xx_aead_verify(
 
 psa_status_t cc3xx_aead_abort(cc3xx_aead_operation_t *operation)
 {
+    assert(operation);
     switch (operation->key_type) {
     case PSA_KEY_TYPE_AES:
         switch (operation->alg) {
