@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b79005_b8647ce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000359
+      },
+      "writtenOn": "2022-06-15T09:43:55Z",
+      "side": 1,
+      "message": "This check is required for idle_partition. Idle partition calls psa_wait. signals_allowed in idle_partition is set to 0. This condition evaluates to 0 and results in psa_panic().\n\nI have experienced this issue on platforms when performing slih test where idle partition gets scheduled and this condition causes psa_panic().\nYou may see tests passing at your end as because of bug in tfm_spm_init(), if idle partition is loaded after some other partition, the signals_allowed get erroneously set to non zero. If idle partition is first in the list of to be loaded partitions, the signals allowed will be 0 in partition structure resulting in psa_panic from idle partition thread.\n\nI can think of following solutions :-\n- Remove the call of dummy psa_wait() from idle partition. Only allow the partitions with signals allowed should call this function.\n- Add a check here as I have done in my patch\n\nI am new to TF-M, so am not sure what to do in the thread of idle partition.",
+      "parentUuid": "930903f2_eb81bf18",
+      "revId": "74894d317a0562cefd2b556d09f3fe1788687d5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37a1d82d_558df5d1",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-15T08:29:40Z",
       "side": 1,
       "message": "I believe `signals_allowed \u0026 signal_mask` already covers `signals_allowed \u003d\u003d 0` case.\nIn the meantime, the additional check increases latency in normal cases.\nI feel disinclined to add this check.",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 42
+      },
+      "revId": "74894d317a0562cefd2b556d09f3fe1788687d5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd64ee0_efe6a755",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000359
+      },
+      "writtenOn": "2022-06-15T09:43:55Z",
+      "side": 1,
+      "message": "It does not. For eg, for idle partition, signals_allowed is 0. A dummy psa_wait is called from the idle_parttion with signals_mask as 0xffffffff. Without this condition\n\nsignal_allowed \u0026 signal_mask  results in 0, the condition is true and partition enters in a panic state.\n\nI have experienced this issue on platforms when performing slih test where idle partition gets scheduled and this condition causes psa_panic()",
+      "parentUuid": "37a1d82d_558df5d1",
       "range": {
         "startLine": 453,
         "startChar": 2,
