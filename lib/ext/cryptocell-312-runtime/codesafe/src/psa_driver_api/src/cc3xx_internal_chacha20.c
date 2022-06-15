@@ -9,7 +9,7 @@
 
 #include "cc_pal_types.h"
 #include "cc_pal_mem.h"
-#include "cc_pal_abort.h"
+#include "cc_pal_log.h"
 
 /** \file cc3xx_internal_chacha20.c
  *
@@ -132,12 +132,7 @@ psa_status_t cc3xx_chacha20_update(
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
 
-    if (ctx == NULL || input == NULL || output == NULL || output_len == NULL) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
     *output_len = 0;
-
     if (input_len == 0) {
         return PSA_SUCCESS;
     }
@@ -214,9 +209,6 @@ psa_status_t cc3xx_chacha20_finish(
     (void)ctx;
     (void)output;
     (void)output_size;
-    if (output_length == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     *output_length = 0;
 
