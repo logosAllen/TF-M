@@ -22,6 +22,30 @@
       },
       "revId": "7f7ae0b9b63ed0d20545e52d6dd5f73c097c4021",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61c68bf_33cf6b2b",
+        "filename": "platform/ext/target/arm/rss/bl1/boot_hal_bl1.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-15T10:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f8e809_09b1bfb5",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "7f7ae0b9b63ed0d20545e52d6dd5f73c097c4021",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
