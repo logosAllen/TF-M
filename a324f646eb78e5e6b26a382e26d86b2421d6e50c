@@ -70,6 +70,30 @@
       },
       "revId": "a324f646eb78e5e6b26a382e26d86b2421d6e50c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5c6f5c_a447fd17",
+        "filename": "platform/ext/common/boot_hal_bl1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-15T06:21:39Z",
+      "side": 1,
+      "message": "I have once checked the issue in the help-gnu-toolchain stack channel. Some feedback:\n\"\"\"\nTechnically, only basic asms are supported and extended asms are not.  Unfortunately, this was a rationalisation after the fact, once people realised how many problems there were in trying to support extended asms.  So the rule that only basic asms are allowed was never enforced by diagnostics.\nSome extended asms happen to work, but that\u0027s mostly by chance.  Using basic asms is much better if possible, even if the operands to extended asm are just constants.\n\"\"\"\nI agree to keep it as long as it can work(even by chance).",
+      "parentUuid": "f40b3192_dc6ef58a",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "a324f646eb78e5e6b26a382e26d86b2421d6e50c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
