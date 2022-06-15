@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75ec6bb1_92229255",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-15T08:07:02Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t think we can easily do that in the cmake config (we have this pattern in quite a few places now)\n\nI think I\u0027m actually going to shelve this patch for a bit and think - the original request has been solved by something else, and I\u0027m not inclined to:\n\n* Add some NV counters for NS, configurable by a cmake parameter how many\n* Later on, consider allowing a partition manifest to request an NV counter, so we can automatically configure this.",
+      "parentUuid": "cf68210e_92b0a734",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "4f4adef287c751d1a7faf4b1121c776651c31fe1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cc68a70_4cb147fe",
         "filename": "platform/include/tfm_plat_nv_counters.h",
         "patchSetId": 1
