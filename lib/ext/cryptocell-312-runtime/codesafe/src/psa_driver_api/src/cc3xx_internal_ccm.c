@@ -16,9 +16,9 @@
 
 #include "aesccm_driver.h"
 #include "cc_common.h"
-#include "cc_pal_abort.h"
 #include "cc_pal_mem.h"
 #include "cc_pal_types.h"
+#include "cc_pal_log.h"
 
 #include "cc3xx_internal_ccm.h"
 #include <psa/crypto.h>
@@ -42,11 +42,6 @@ static psa_status_t ccm_setkey(
         size_t key_bits,
         cryptoDirection_t direction)
 {
-    if (NULL == ctx || NULL == key) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     if (CRYPTO_DIRECTION_NUM_OF_ENC_MODES <= direction) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
@@ -78,10 +73,6 @@ static psa_status_t ccm_get_security_level(uint8_t SizeOfT,
                                            uint8_t SecurityField,
                                            uint8_t *pSecurityLevel)
 {
-    if (pSecurityLevel == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     /* The security level field for AES-CCM* as defined in ieee-802.15.4-2011,
      * Table 58. System spec requirement CCM*-3: The CCM* shall support only the
      * security levels that include encryption (1XX values). */
@@ -143,11 +134,6 @@ static psa_status_t ccm_init(AesCcmContext_t *context,
 
     /* check the Encrypt / Decrypt flag validity */
     if (encryptDecryptFlag >= CRYPTO_DIRECTION_NUM_OF_ENC_MODES) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* check Nonce pointer */
-    if (pNonce == NULL) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -266,7 +252,7 @@ static psa_status_t ccm_ass_data(AesCcmContext_t *context,
     CCBuffInfo_t inBuffInfo;
     CCBuffInfo_t outBuffInfo;
 
-    if (pAssocData == NULL) {
+    if (pAssocData == NULL && assocDataSize) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -479,15 +465,6 @@ static psa_status_t ccm_finish(AesCcmContext_t *context, unsigned char *macBuf,
     CCBuffInfo_t inBuffInfo;
     CCBuffInfo_t outBuffInfo;
 
-    if (sizeOfT == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    /* if the users Data In pointer is illegal return an error */
-    if (macBuf == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     qFieldSize = 15 - context->sizeOfN;
 
     /* encrypt (decrypt) the CCM-MAC value */
@@ -698,21 +675,11 @@ psa_status_t cc3xx_decrypt_ccm(
 
 void cc3xx_ccm_init(AesCcmContext_t *ctx)
 {
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return;
-    }
-
     CC_PalMemSetZero(ctx, sizeof(AesCcmContext_t));
 }
 
 void cc3xx_ccm_free(AesCcmContext_t *ctx)
 {
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return;
-    }
-
     CC_PalMemSetZero(ctx, sizeof(AesCcmContext_t));
 }
 
@@ -737,11 +704,6 @@ psa_status_t cc3xx_ccm_set_lengths(
         size_t aadSize,
         size_t dataSize)
 {
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     ctx->aadSize = aadSize;
     ctx->dataSize = dataSize;
 
@@ -763,11 +725,6 @@ psa_status_t cc3xx_ccm_set_nonce(
     CCBuffInfo_t outBuffInfo;
     uint8_t securityLevelField;
     uint8_t securityField;
-
-    if (NULL == ctx || NULL == pNonce) {
-        CC_PAL_LOG_ERR("Null pointer exception\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     if (ccmMode == CC3XX_CCM_MODE_CCM) {
         if ((sizeOfT < 4) || (sizeOfT > 16) || ((sizeOfT & 1) != 0)) {
@@ -851,11 +808,6 @@ psa_status_t cc3xx_ccm_update_ad(
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     ret = ccm_ass_data(ctx, add, aadSize);
     if (ret != PSA_SUCCESS) {
         CC_PAL_LOG_ERR("ccm_ass_data failed: %d", ret);
@@ -872,11 +824,6 @@ psa_status_t cc3xx_ccm_update(
         uint8_t *output)
 {
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
-
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     ret = ccm_text_data(ctx, input, dataSize, output);
     if (ret != PSA_SUCCESS) {
@@ -896,11 +843,6 @@ psa_status_t cc3xx_ccm_finish(
     psa_status_t ret = PSA_ERROR_CORRUPTION_DETECTED;
 
     *tag_len = 0;
-
-    if (NULL == ctx) {
-        CC_PAL_LOG_ERR("ctx cannot be NULL\n");
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     ret = ccm_finish(ctx, macBuf, &sizeOfT);
     if (ret != PSA_SUCCESS) {
