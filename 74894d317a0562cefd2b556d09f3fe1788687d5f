@@ -16,6 +16,29 @@
       "message": "I think this is unnecessary additional check.",
       "revId": "74894d317a0562cefd2b556d09f3fe1788687d5f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a1d82d_558df5d1",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-15T08:29:40Z",
+      "side": 1,
+      "message": "I believe `signals_allowed \u0026 signal_mask` already covers `signals_allowed \u003d\u003d 0` case.\nIn the meantime, the additional check increases latency in normal cases.\nI feel disinclined to add this check.",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 42
+      },
+      "revId": "74894d317a0562cefd2b556d09f3fe1788687d5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
