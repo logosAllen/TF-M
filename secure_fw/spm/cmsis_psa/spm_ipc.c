@@ -527,7 +527,9 @@ uint32_t tfm_spm_init(void)
                                 &services_listhead,
                                 stateless_services_ref_tbl,
                                 sizeof(stateless_services_ref_tbl));
-        }
+        } else {
+	    service-setting = 0;
+	}
 
         if (p_pldi->nirqs) {
             load_irqs_assuredly(partition);
