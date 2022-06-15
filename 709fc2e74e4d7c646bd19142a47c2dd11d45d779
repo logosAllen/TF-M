@@ -70,6 +70,30 @@
       },
       "revId": "709fc2e74e4d7c646bd19142a47c2dd11d45d779",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e46e3b_a14e7540",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-15T12:04:11Z",
+      "side": 1,
+      "message": "Hmmm, doing it inside laod_services_assuredly looks nicer, so does load_irqs_assuredly. This makes the procedure here looks sequential. As these APIs are \u0027assured\u0027 API, so no need to check the return values.",
+      "parentUuid": "0b423930_fb51caa5",
+      "range": {
+        "startLine": 525,
+        "startChar": 30,
+        "endLine": 525,
+        "endChar": 53
+      },
+      "revId": "709fc2e74e4d7c646bd19142a47c2dd11d45d779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
