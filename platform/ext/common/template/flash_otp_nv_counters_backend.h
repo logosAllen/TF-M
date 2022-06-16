@@ -10,13 +10,29 @@
 
 #include "cmsis_compiler.h"
 
-#define FLASH_NV_COUNTER_AM 3
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 #define OTP_NV_COUNTERS_INITIALIZED 0xC0DE8112U
 #define OTP_NV_COUNTERS_IS_VALID    0x3072C0DEU
+
+enum flash_nv_counter_id_t {
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
+    FLASH_NV_COUNTER_ID_PS_0 = 0,
+    FLASH_NV_COUNTER_ID_PS_1,
+    FLASH_NV_COUNTER_ID_PS_2,
+#endif
+#if(PLATFORM_NS_NV_COUNTERS > 0)
+    FLASH_NV_COUNTER_ID_NS_0,
+#endif
+#if(PLATFORM_NS_NV_COUNTERS > 1)
+    FLASH_NV_COUNTER_ID_NS_1,
+#endif
+#if(PLATFORM_NS_NV_COUNTERS > 2)
+    FLASH_NV_COUNTER_ID_NS_2,
+#endif
+    FLASH_NV_COUNTER_ID_MAX,
+};
 
 __PACKED_STRUCT flash_otp_nv_counters_region_t {
     /* Must be the first item */
@@ -61,7 +77,7 @@ __PACKED_STRUCT flash_otp_nv_counters_region_t {
 
 #ifdef PLATFORM_DEFAULT_NV_COUNTERS
     __PACKED_STRUCT {
-        uint32_t flash_nv_counters[FLASH_NV_COUNTER_AM];
+        uint32_t flash_nv_counters[FLASH_NV_COUNTER_ID_MAX];
     };
 #endif /* PLATFORM_DEFAULT_NV_COUNTERS */
 
