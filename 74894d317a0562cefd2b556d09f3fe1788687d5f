@@ -201,6 +201,30 @@
       },
       "revId": "74894d317a0562cefd2b556d09f3fe1788687d5f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59ee40e_092f3a4c",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-16T05:11:08Z",
+      "side": 1,
+      "message": "I think this fix is OK. Two more things:\n1. Please use spaces for indentions and more indentions.\n2. Please add some explanations to the above comments, things like:\n\"signals_allowed can be 0 for TF-M internal partitions for special usages. Regular Secure Partitions should have at least one signal.\"",
+      "parentUuid": "48ccae3d_97f1e5b8",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 42
+      },
+      "revId": "74894d317a0562cefd2b556d09f3fe1788687d5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
