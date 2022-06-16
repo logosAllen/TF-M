@@ -163,16 +163,14 @@ platform_sp_nv_counter_increment(psa_invec  *in_vec,  uint32_t num_invec,
 
 #else /* TFM_PSA_API */
 
-static enum tfm_platform_err_t
-platform_sp_system_reset_ipc(const psa_msg_t *msg)
+psa_status_t tfm_sp_platform_system_reset_sfn(const psa_msg_t *msg)
 {
     (void)msg; /* unused parameter */
 
     return platform_sp_system_reset();
 }
 
-static enum tfm_platform_err_t
-platform_sp_nv_counter_ipc(const psa_msg_t *msg)
+psa_status_t tfm_sp_platform_nv_counter_sfn(const psa_msg_t *msg)
 {
     enum tfm_plat_err_t err = TFM_PLAT_ERR_SYSTEM_ERR;
     size_t in_len = PSA_MAX_IOVEC, out_len = PSA_MAX_IOVEC, num = 0;
@@ -197,7 +195,7 @@ platform_sp_nv_counter_ipc(const psa_msg_t *msg)
         }
 
         num = psa_read(msg->handle, 0, &counter_id, msg->in_size[0]);
-        if (num != msg->in_size[0]) {
+        if (num != sizeof(counter_id)) {
             return TFM_PLATFORM_ERR_SYSTEM_ERROR;
         }
 
@@ -219,7 +217,7 @@ platform_sp_nv_counter_ipc(const psa_msg_t *msg)
         }
 
         num = psa_read(msg->handle, 0, &counter_id, msg->in_size[0]);
-        if (num != msg->in_size[0]) {
+        if (num != sizeof(counter_id)) {
             return TFM_PLATFORM_ERR_SYSTEM_ERROR;
         }
 
@@ -251,8 +249,8 @@ platform_sp_nv_counter_ipc(const psa_msg_t *msg)
     return TFM_PLATFORM_ERR_SUCCESS;
 }
 
-static enum tfm_platform_err_t
-platform_sp_ioctl_ipc(const psa_msg_t *msg)
+psa_status_t
+tfm_sp_platform_ioctl_sfn(const psa_msg_t *msg)
 {
     void *input = NULL;
     void *output = NULL;
@@ -314,65 +312,17 @@ platform_sp_ioctl_ipc(const psa_msg_t *msg)
 
     return ret;
 }
-
-static void platform_signal_handle(psa_signal_t signal, plat_func_t pfn)
-{
-    psa_msg_t msg;
-    psa_status_t status;
-
-    status = psa_get(signal, &msg);
-    switch (msg.type) {
-    case PSA_IPC_CONNECT:
-        psa_reply(msg.handle, PSA_SUCCESS);
-        break;
-    case PSA_IPC_CALL:
-    case TFM_PLATFORM_API_ID_NV_READ:
-    case TFM_PLATFORM_API_ID_NV_INCREMENT:
-        status = (psa_status_t)pfn(&msg);
-        psa_reply(msg.handle, status);
-        break;
-    case PSA_IPC_DISCONNECT:
-        psa_reply(msg.handle, PSA_SUCCESS);
-        break;
-    default:
-        psa_panic();
-    }
-}
-
 #endif /* TFM_PSA_API */
 
 enum tfm_platform_err_t platform_sp_init(void)
 {
     /* Initialise the non-volatile counters */
     enum tfm_plat_err_t err;
+
     err = tfm_plat_init_nv_counter();
     if (err != TFM_PLAT_ERR_SUCCESS) {
-#ifdef TFM_PSA_API
-        psa_panic();
-#else
         return TFM_PLATFORM_ERR_SYSTEM_ERROR;
-#endif
-    }
-#ifdef TFM_PSA_API
-    psa_signal_t signals;
-
-    while (1) {
-        signals = psa_wait(PSA_WAIT_ANY, PSA_BLOCK);
-        if (signals & TFM_SP_PLATFORM_SYSTEM_RESET_SIGNAL) {
-            platform_signal_handle(TFM_SP_PLATFORM_SYSTEM_RESET_SIGNAL,
-                                   platform_sp_system_reset_ipc);
-        } else if (signals & TFM_SP_PLATFORM_IOCTL_SIGNAL) {
-            platform_signal_handle(TFM_SP_PLATFORM_IOCTL_SIGNAL,
-                                   platform_sp_ioctl_ipc);
-       } else if (signals & TFM_SP_PLATFORM_NV_COUNTER_SIGNAL) {
-            platform_signal_handle(TFM_SP_PLATFORM_NV_COUNTER_SIGNAL,
-                                   platform_sp_nv_counter_ipc);
-        } else {
-            psa_panic();
-        }
     }
 
-#else
     return TFM_PLATFORM_ERR_SUCCESS;
-#endif /* TFM_PSA_API */
 }
