@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5729cc34_6c7b46f4",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-06-16T10:56:15Z",
+      "side": 1,
+      "message": "2022 only?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756dd0df_7cb07b3c",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-06-16T10:56:15Z",
+      "side": 1,
+      "message": "I am not sure if it is possible but just asking. Do we need to add check for page size is not less than 4KB? as ATUBC.PS value \u003c 0xC are not supported. Can we set such incorrect atu build configuration in first place? Thank you",
+      "range": {
+        "startLine": 348,
+        "startChar": 4,
+        "endLine": 348,
+        "endChar": 36
+      },
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0279a678_a86cbb37",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-06-16T10:56:15Z",
+      "side": 1,
+      "message": "Do we need to add check to assure there is no overlap in ATU regions?",
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
