@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd334b4_3572cbc6",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-16T17:27:47Z",
+      "side": 1,
+      "message": "Do we need a\n\n(void)is_read;\n\nfor some toolchains to avoid a warning? Or maybe remove that parameter altogether...",
+      "revId": "4a4c4f2784b91495eb2db77c8f27237f03ecb863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
