@@ -62,6 +62,24 @@
       "message": "Do we need to add check to assure there is no overlap in ATU regions?",
       "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14ec64b_ad3dc72b",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-16T11:12:21Z",
+      "side": 1,
+      "message": "I think overlapping the physical addresses might be legitimate, though we\u0027d want to avoid doing it for the logical ones. Might be too heavyweight a check for a driver, though.",
+      "parentUuid": "0279a678_a86cbb37",
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
