@@ -115,6 +115,30 @@
       },
       "revId": "490931767df04cdb1219cd02487d2aada091ad04",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02354689_2a1c5acd",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-16T06:56:54Z",
+      "side": 1,
+      "message": "We can not use constraints after the assembly, those \"::\" thing.",
+      "parentUuid": "72eaea51_290690d2",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "490931767df04cdb1219cd02487d2aada091ad04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
