@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99713bf4_0a411a1b",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-06-16T12:59:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "851c9f15_01f980f5",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "756dd0df_7cb07b3c",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "This would only happen if the HW was out-of-spec. I think it\u0027s fair for the SW to assume that the HW is in-spec.",
       "parentUuid": "756dd0df_7cb07b3c",
+      "range": {
+        "startLine": 348,
+        "startChar": 4,
+        "endLine": 348,
+        "endChar": 36
+      },
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84196f2_69844a23",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-06-16T12:59:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff155f7c_d0afb486",
       "range": {
         "startLine": 348,
         "startChar": 4,
@@ -144,6 +192,24 @@
       "side": 1,
       "message": "Yes logical regions must not overlap, but multiple logical regions can map to the same physical address. I think defining only non-overlapping logical regions should be the responsibility of higher-level software, since it would be very inefficient for the driver to compare against every defined region each time. If an overlapping region is defined it causes bus faults, so an error won\u0027t go missed anyway.",
       "parentUuid": "c14ec64b_ad3dc72b",
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22c6ab6_a415a24f",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-06-16T12:59:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2866c43c_d10b1537",
       "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
