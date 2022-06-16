@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d6fb88_a41788de",
+        "filename": "platform/ext/common/tfm_hal_isolation_multi_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-16T13:55:49Z",
+      "side": 1,
+      "message": "This is calling a function in secure_fw/spm/cmsis_psa/tfm_multi_core_mem_check.c, so it\u0027s a bit of a layer violation between platform and spm.\n\nIt also looks like the multi-core mem check implementation is more to do with the lack of TT instruction on v6/7-M, so might be more appropriately named tfm_hal_isolation_v6m_v7m",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "bbd82e9ba0b5bbcdbfc2ba2297892150eb52d2f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
