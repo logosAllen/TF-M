@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af21a93_fa16164f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-16T07:32:27Z",
+      "side": 1,
+      "message": "not?",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "7d58c4fbe7b796cd66aab01b3ba96a65cb25aae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4696f4b_2853e113",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-16T07:32:27Z",
+      "side": 1,
+      "message": "Sorry for the nitpicking.\nOtherwise, LGTM.",
+      "revId": "7d58c4fbe7b796cd66aab01b3ba96a65cb25aae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c00803_d2cb5c10",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-16T07:32:27Z",
+      "side": 1,
+      "message": "Please add one more:\nThis is guranteed by the manifest tool.",
+      "range": {
+        "startLine": 450,
+        "startChar": 64,
+        "endLine": 450,
+        "endChar": 65
+      },
+      "revId": "7d58c4fbe7b796cd66aab01b3ba96a65cb25aae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
