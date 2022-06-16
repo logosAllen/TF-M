@@ -16,6 +16,24 @@
       "message": "Can the check implementation put into nv counter file or platform specific nv counter file instead?\nWhat about letting platform SP include the default one or platform specific one during build, according PLATFORM_(EXTRA?)_NV_COUNTERS?\n\nIt might decouple default (dummy) NV counter implementation from platform SP and get rid of WEAK function.",
       "revId": "ad9d596c9e6a36fc07dc42dbc728902c7befe8fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aeb3424_7e231db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-16T13:29:38Z",
+      "side": 1,
+      "message": "Since I think adding per-platform NV counters isn\u0027t want we want to do right now, I\u0027ve moved this check to be a static function, as we want permissions to be the same on all platforms",
+      "parentUuid": "4cd68dbf_67dadeb7",
+      "revId": "ad9d596c9e6a36fc07dc42dbc728902c7befe8fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
