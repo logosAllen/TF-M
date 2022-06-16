@@ -16,6 +16,29 @@
       "message": "Nightly CI test started: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/137/",
       "revId": "779175bee36767078c22d72b07e7d19838e81992",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7efc50_74ebfa02",
+        "filename": "secure_fw/partitions/firmware_update/tfm_firmware_update.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-16T05:29:15Z",
+      "side": 1,
+      "message": "Please update it to tfm_secure_partition_addition.rst.\n(Should have mentioned in the previous comment.)",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "779175bee36767078c22d72b07e7d19838e81992",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
