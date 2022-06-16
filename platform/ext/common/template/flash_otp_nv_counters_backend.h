@@ -10,7 +10,7 @@
 
 #include "cmsis_compiler.h"
 
-#define FLASH_NV_COUNTER_AM 3
+#define FLASH_NV_COUNTER_AM (3 + PLATFORM_NS_NV_COUNTERS)
 
 #ifdef __cplusplus
 extern "C" {

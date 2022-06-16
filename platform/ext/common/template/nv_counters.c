@@ -29,6 +29,15 @@ enum flash_nv_counter_id_t {
     FLASH_NV_COUNTER_ID_PS_0 = 0,
     FLASH_NV_COUNTER_ID_PS_1,
     FLASH_NV_COUNTER_ID_PS_2,
+#if(PLATFORM_NS_NV_COUNTERS > 0)
+    FLASH_NV_COUNTER_ID_NS_0,
+#endif
+#if(PLATFORM_NS_NV_COUNTERS > 1)
+    FLASH_NV_COUNTER_ID_NS_1,
+#endif
+#if(PLATFORM_NS_NV_COUNTERS > 2)
+    FLASH_NV_COUNTER_ID_NS_2,
+#endif
     FLASH_NV_COUNTER_ID_MAX,
 };
 
@@ -77,7 +86,7 @@ static enum tfm_plat_err_t read_nv_counter_otp(enum tfm_otp_element_id_t id,
 }
 #endif /* BL2 || BL1 */
 
-#ifdef TFM_PARTITION_PROTECTED_STORAGE
+#if defined(TFM_PARTITION_PROTECTED_STORAGE) || PLATFORM_NS_NV_COUNTERS > 0
 static enum tfm_plat_err_t read_nv_counter_flash(enum flash_nv_counter_id_t counter_id,
                                                  uint32_t size, uint8_t *val)
 {
@@ -97,7 +106,7 @@ static enum tfm_plat_err_t read_nv_counter_flash(enum flash_nv_counter_id_t coun
 
     return TFM_PLAT_ERR_SUCCESS;
 }
-#endif /* TFM_PARTITION_PROTECTED_STORAGE */
+#endif /* defined(TFM_PARTITION_PROTECTED_STORAGE) || PLATFORM_NS_NV_COUNTERS > 0 */
 
 enum tfm_plat_err_t tfm_plat_read_nv_counter(enum tfm_nv_counter_t counter_id,
                                              uint32_t size, uint8_t *val)
@@ -129,6 +138,19 @@ enum tfm_plat_err_t tfm_plat_read_nv_counter(enum tfm_nv_counter_t counter_id,
     case (PLAT_NV_COUNTER_BL1_0):
         return read_nv_counter_otp(PLAT_OTP_ID_NV_COUNTER_BL1_0, size, val);
 #endif /* BL1 */
+
+#if (PLATFORM_NS_NV_COUNTERS > 0)
+    case (PLAT_NV_COUNTER_NS_0):
+        return read_nv_counter_flash(FLASH_NV_COUNTER_ID_NS_0, size, val);
+#endif
+#if (PLATFORM_NS_NV_COUNTERS > 1)
+    case (PLAT_NV_COUNTER_NS_1):
+        return read_nv_counter_flash(FLASH_NV_COUNTER_ID_NS_1, size, val);
+#endif
+#if (PLATFORM_NS_NV_COUNTERS > 2)
+    case (PLAT_NV_COUNTER_NS_2):
+        return read_nv_counter_flash(FLASH_NV_COUNTER_ID_NS_2, size, val);
+#endif
 
     default:
         return TFM_PLAT_ERR_UNSUPPORTED;
@@ -170,7 +192,7 @@ static enum tfm_plat_err_t set_nv_counter_otp(enum tfm_otp_element_id_t id,
 }
 #endif /* BL2 || BL1 */
 
-#ifdef TFM_PARTITION_PROTECTED_STORAGE
+#if defined(TFM_PARTITION_PROTECTED_STORAGE) || PLATFORM_NS_NV_COUNTERS > 0
 static enum tfm_plat_err_t set_nv_counter_flash(enum flash_nv_counter_id_t counter_id,
                                                 uint32_t value)
 {
@@ -205,7 +227,7 @@ static enum tfm_plat_err_t set_nv_counter_flash(enum flash_nv_counter_id_t count
 
     return TFM_PLAT_ERR_SUCCESS;
 }
-#endif /* TFM_PARTITION_PROTECTED_STORAGE */
+#endif /* defined(TFM_PARTITION_PROTECTED_STORAGE) || PLATFORM_NS_NV_COUNTERS > 0 */
 
 enum tfm_plat_err_t tfm_plat_set_nv_counter(enum tfm_nv_counter_t counter_id,
                                             uint32_t value)
@@ -233,6 +255,20 @@ enum tfm_plat_err_t tfm_plat_set_nv_counter(enum tfm_nv_counter_t counter_id,
     case (PLAT_NV_COUNTER_BL1_0):
         return set_nv_counter_otp(PLAT_OTP_ID_NV_COUNTER_BL1_0, value);
 #endif /* BL1 */
+
+#if (PLATFORM_NS_NV_COUNTERS > 0)
+    case (PLAT_NV_COUNTER_NS_0):
+        return set_nv_counter_flash(FLASH_NV_COUNTER_ID_NS_0, value);
+#endif
+#if (PLATFORM_NS_NV_COUNTERS > 1)
+    case (PLAT_NV_COUNTER_NS_1):
+        return set_nv_counter_flash(FLASH_NV_COUNTER_ID_NS_1, value);
+#endif
+#if (PLATFORM_NS_NV_COUNTERS > 2)
+    case (PLAT_NV_COUNTER_NS_2):
+        return set_nv_counter_flash(FLASH_NV_COUNTER_ID_NS_2, value);
+#endif
+
     default:
         return TFM_PLAT_ERR_UNSUPPORTED;
     }
