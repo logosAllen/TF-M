@@ -34,6 +34,24 @@
       "parentUuid": "8baec083_ae611c54",
       "revId": "231934e325a1641859ad57a681560633d6f7f8c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b295bf8_9a81fa42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-16T05:13:48Z",
+      "side": 1,
+      "message": "Copied from cppcheck log\n\n    11:35:19  ******* analyzing files with cppcheck ***************\n    11:35:19  \n    11:35:19  /home/buildslave/workspace/tf-m-cppcheck/trusted-firmware-m/secure_fw/spm/cmsis_psa/spm_ipc.c:499:30: style: Variable \u0027service_setting\u0027 is assigned a value that is never used. [unreadVariable]\n    11:35:19      uint32_t service_setting \u003d 0;\n    11:35:19                               ^\n    11:35:19  /home/buildslave/workspace/tf-m-cppcheck/trusted-firmware-m/secure_fw/spm/cmsis_psa/spm_ipc.c:522:16: style: Variable \u0027p_pldi\u0027 is assigned a value that is never used. [unreadVariable]\n    11:35:19          p_pldi \u003d partition-\u003ep_ldinf;\n    11:35:19                 ^\n    11:35:19  cppcheck failed.\n    11:35:19  Check log for errors",
+      "parentUuid": "3ed53039_c11be0aa",
+      "revId": "231934e325a1641859ad57a681560633d6f7f8c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
