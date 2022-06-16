@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "851c9f15_01f980f5",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-16T12:38:50Z",
+      "side": 1,
+      "message": "It was created in 2021, though I\u0027m not sure it was published anywhere before 2022. I think either is fine in that case.",
+      "parentUuid": "5729cc34_6c7b46f4",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "756dd0df_7cb07b3c",
         "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-16T10:56:15Z",
       "side": 1,
       "message": "I am not sure if it is possible but just asking. Do we need to add check for page size is not less than 4KB? as ATUBC.PS value \u003c 0xC are not supported. Can we set such incorrect atu build configuration in first place? Thank you",
+      "range": {
+        "startLine": 348,
+        "startChar": 4,
+        "endLine": 348,
+        "endChar": 36
+      },
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff155f7c_d0afb486",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-16T12:38:50Z",
+      "side": 1,
+      "message": "This would only happen if the HW was out-of-spec. I think it\u0027s fair for the SW to assume that the HW is in-spec.",
+      "parentUuid": "756dd0df_7cb07b3c",
       "range": {
         "startLine": 348,
         "startChar": 4,
@@ -78,6 +126,24 @@
       "side": 1,
       "message": "I think overlapping the physical addresses might be legitimate, though we\u0027d want to avoid doing it for the logical ones. Might be too heavyweight a check for a driver, though.",
       "parentUuid": "0279a678_a86cbb37",
+      "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2866c43c_d10b1537",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-16T12:38:50Z",
+      "side": 1,
+      "message": "Yes logical regions must not overlap, but multiple logical regions can map to the same physical address. I think defining only non-overlapping logical regions should be the responsibility of higher-level software, since it would be very inefficient for the driver to compare against every defined region each time. If an overlapping region is defined it causes bus faults, so an error won\u0027t go missed anyway.",
+      "parentUuid": "c14ec64b_ad3dc72b",
       "revId": "023c1cb544698a2fc2979df3ebbb93c1039137c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
