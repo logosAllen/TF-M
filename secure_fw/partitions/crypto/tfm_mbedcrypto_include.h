@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -16,5 +16,7 @@
  */
 #include "crypto_spe.h"
 #include "psa/crypto.h"
+
+#include "crypto_check_config.h"
 
 #endif /* __TFM_MBEDCRYPTO_INCLUDE_H__ */
