@@ -9,8 +9,8 @@
 
 #include "cmsis_compiler.h"
 #include "config_impl.h"
-#include "security_defs.h"
 #include "svc_num.h"
+#include "trustzone_defs.h"
 #include "utilities.h"
 
 #include "psa/client.h"

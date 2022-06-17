@@ -8,7 +8,7 @@
 #ifndef __TFM_CORE_TRUSTZONE_H__
 #define __TFM_CORE_TRUSTZONE_H__
 
-#include "security_defs.h"
+#include "trustzone_defs.h"
 
 /* This file holds specification or design defined TrustZone settings. */
 
