@@ -5,10 +5,10 @@
  *
  */
 
-#ifndef __SECURITY_DEFS_H__
-#define __SECURITY_DEFS_H__
+#ifndef __TRUSTZONE_DEFS_H__
+#define __TRUSTZONE_DEFS_H__
 
-/* Generic security-related definitions */
+/* Trustzone-related definitions */
 
 /*
  * Stack SEAL is involved since Security Extension exists, it becomes
@@ -33,4 +33,4 @@
         __attribute__((cmse_nonsecure_entry, naked, section("SFN")))
 #endif /* __GNUC__ && !__ARMCC_VERSION */
 
-#endif /* __SECURITY_DEFS_H__ */
+#endif /* __TRUSTZONE_DEFS_H__ */

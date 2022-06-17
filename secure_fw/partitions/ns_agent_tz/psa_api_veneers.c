@@ -8,8 +8,8 @@
 #include <stdint.h>
 
 #include "config_impl.h"
-#include "security_defs.h"
 #include "tfm_psa_call_pack.h"
+#include "trustzone_defs.h"
 
 #include "psa/client.h"
 

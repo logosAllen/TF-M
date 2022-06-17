@@ -6,8 +6,8 @@
  */
 
 #include "compiler_ext_defs.h"
-#include "security_defs.h"
 #include "tfm_arch.h"
+#include "trustzone_defs.h"
 #include "utilities.h"
 #include "config_impl.h"
 

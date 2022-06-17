@@ -6,9 +6,9 @@
  */
 
 #include "compiler_ext_defs.h"
-#include "security_defs.h"
 #include "tfm_arch.h"
 #include "tfm_hal_platform.h"
+#include "trustzone_defs.h"
 
 #if defined(__ICCARM__)
 static uint32_t ns_agent_tz_init_c(void);
