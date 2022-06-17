@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cce7c86_8b82ba9f",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T07:56:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "abd334b4_3572cbc6",
+      "revId": "4a4c4f2784b91495eb2db77c8f27237f03ecb863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddc3e037_2a211023",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8623545_13a681f7",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T07:56:15Z",
+      "side": 1,
+      "message": "Those IDs are always defined, because it\u0027s much easier to have the IDs be valid always for this reason. It also prevents inconsistencies where the header is included in different places, and because the compile definitions are different the IDs have different values.\n\nIf PS is not defined, it\u0027ll fail in the access step with a \"not supported\"",
+      "parentUuid": "ddc3e037_2a211023",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "4a4c4f2784b91495eb2db77c8f27237f03ecb863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c36f52fe_07074396",
         "filename": "secure_fw/partitions/platform/platform_sp.c",
         "patchSetId": 2
@@ -54,6 +96,30 @@
       "writtenOn": "2022-06-17T06:28:14Z",
       "side": 1,
       "message": "I\u0027m wondering if those (counter_id， client_id) pair can be implemented in an array.\n\nTherefore, Platform SP here just needs to fetch the pair from the array, according to counter_id and then compare the client_id from args with the client_id in the pair.\n\nThe benefit is, this function can get rid of specific counter_id and client_id definitions. For example, it is unnecessary to refer to TFM_SP_PS macro here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "4a4c4f2784b91495eb2db77c8f27237f03ecb863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bef2a4d_086e3d20",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T07:56:15Z",
+      "side": 1,
+      "message": "You lose some flexibility with an array. For example, you cannot allow multiple clients access to a counter, you cannot grant clients read-only access to a counter.\n\nYou\u0027d still need to refer to the client id surely, since the second part of the array would be client_id.\n\nThe main downside here is the code-size is possibly larger than the array (though we save on having to bounds-check the counters, as the default is failure).\n\nI can drop this change from the PS if you think it\u0027s not worth it.",
+      "parentUuid": "c36f52fe_07074396",
       "range": {
         "startLine": 48,
         "startChar": 0,
