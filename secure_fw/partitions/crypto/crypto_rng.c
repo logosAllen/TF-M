@@ -13,6 +13,7 @@
 
 #include "tfm_crypto_api.h"
 #include "tfm_crypto_defs.h"
+#include "crypto_check_config.h"
 
 /*!
  * \addtogroup tfm_crypto_api_shim_layer

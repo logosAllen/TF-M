@@ -28,6 +28,7 @@ set(CRYPTO_ENGINE_BUF_SIZE              0x400       CACHE STRING    "Heap size f
 set(CRYPTO_ASYM_SIGN_MODULE_DISABLED    ON          CACHE BOOL      "Disable PSA Crypto asymmetric key signature module")
 set(CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED ON          CACHE BOOL      "Disable PSA Crypto asymmetric key encryption module")
 set(CRYPTO_SINGLE_PART_FUNCS_DISABLED   ON          CACHE BOOL      "Only enable multi-part operations in Hash, MAC, AEAD and symmetric ciphers, to optimize memory footprint in resource-constrained devices")
+set(CRYPTO_CIPHER_MODULE_DISABLED       ON          CACHE BOOL      "Disable PSA Crypto asymmetric key encryption module")
 
 set(SYMMETRIC_INITIAL_ATTESTATION       ON          CACHE BOOL      "Use symmetric crypto for inital attestation")
 
