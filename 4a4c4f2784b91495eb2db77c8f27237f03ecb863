@@ -16,6 +16,52 @@
       "message": "Do we need a\n\n(void)is_read;\n\nfor some toolchains to avoid a warning? Or maybe remove that parameter altogether...",
       "revId": "4a4c4f2784b91495eb2db77c8f27237f03ecb863",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc3e037_2a211023",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-17T06:28:14Z",
+      "side": 1,
+      "message": "Is #ifdef TFM_PARTITION_PROTECTED_STORAGE necessary here, like the current code does? (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15483/2/secure_fw/partitions/platform/platform_sp.c#b18)\n\nThose definitions may be undefined if PS is not defined.",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "4a4c4f2784b91495eb2db77c8f27237f03ecb863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36f52fe_07074396",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-17T06:28:14Z",
+      "side": 1,
+      "message": "I\u0027m wondering if those (counter_id， client_id) pair can be implemented in an array.\n\nTherefore, Platform SP here just needs to fetch the pair from the array, according to counter_id and then compare the client_id from args with the client_id in the pair.\n\nThe benefit is, this function can get rid of specific counter_id and client_id definitions. For example, it is unnecessary to refer to TFM_SP_PS macro here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "4a4c4f2784b91495eb2db77c8f27237f03ecb863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
