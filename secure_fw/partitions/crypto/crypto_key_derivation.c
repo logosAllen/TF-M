@@ -17,6 +17,7 @@
 
 #include "tfm_crypto_api.h"
 #include "tfm_crypto_defs.h"
+#include "crypto_check_config.h"
 
 #include "tfm_plat_crypto_keys.h"
 

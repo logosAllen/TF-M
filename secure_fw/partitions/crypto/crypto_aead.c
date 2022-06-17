@@ -12,6 +12,7 @@
 
 #include "tfm_crypto_api.h"
 #include "tfm_crypto_defs.h"
+#include "crypto_check_config.h"
 
 /*!
  * \defgroup tfm_crypto_api_shim_layer Set of functions implementing a thin shim
