@@ -22,6 +22,30 @@
       },
       "revId": "bbd82e9ba0b5bbcdbfc2ba2297892150eb52d2f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18779156_3ef73aa3",
+        "filename": "platform/ext/common/tfm_hal_isolation_multi_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-17T08:40:35Z",
+      "side": 1,
+      "message": "Actually multi_core is more accurate from my point of view.\nIt is assumed that secure core may not fully access/understand other cores\u0027 memory configuration in multi-core system (https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/technical_references/design_docs/dual-cpu/tfm_multi_core_access_check.rst#n20). The secure core may only be aware of whether a memory address is secure or not.\n\nIt is due to multi-core system assumption, instead of specific arch limitation.",
+      "parentUuid": "82d6fb88_a41788de",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "bbd82e9ba0b5bbcdbfc2ba2297892150eb52d2f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
