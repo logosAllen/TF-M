@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9525bc4_ca5f2da9",
+        "filename": "interface/src/tfm_platform_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T11:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448f2a59_8f856858",
+      "revId": "bd7afdde2d76b73949544ee9e480e4d7e49173e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0964e91_814023d8",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba59bf3e_17bf5ff6",
+        "filename": "interface/src/tfm_platform_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T11:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0964e91_814023d8",
+      "revId": "bd7afdde2d76b73949544ee9e480e4d7e49173e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9166c60e_b4fac1be",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-06-17T10:21:06Z",
       "side": 1,
       "message": "why not status !\u003d PSA_SUCCESS",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 28
+      },
+      "revId": "bd7afdde2d76b73949544ee9e480e4d7e49173e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8ef2a1_ce9e7e8f",
+        "filename": "interface/src/tfm_platform_ipc_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T11:04:53Z",
+      "side": 1,
+      "message": "This is copied from the secure API and the other functions in this file, where it was added by Mate in 2019. I assume that he put it in as a way to return either platform errors or PSA errors transparently, but I don\u0027t actually know.",
+      "parentUuid": "9166c60e_b4fac1be",
       "range": {
         "startLine": 100,
         "startChar": 8,
@@ -81,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9166e18_9fbcec89",
+        "filename": "interface/src/tfm_platform_ipc_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T11:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875d3176_bb05176c",
+      "range": {
+        "startLine": 103,
+        "startChar": 40,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "bd7afdde2d76b73949544ee9e480e4d7e49173e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7018cbb5_fdea1c95",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-06-17T10:21:06Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "bd7afdde2d76b73949544ee9e480e4d7e49173e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e38aa8d_b7e4f310",
+        "filename": "interface/src/tfm_platform_ipc_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T11:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7018cbb5_fdea1c95",
       "range": {
         "startLine": 133,
         "startChar": 8,
@@ -127,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b8fc4b_8780a545",
+        "filename": "interface/src/tfm_platform_ipc_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T11:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f77fa6fa_033ba063",
+      "range": {
+        "startLine": 136,
+        "startChar": 40,
+        "endLine": 136,
+        "endChar": 41
+      },
+      "revId": "bd7afdde2d76b73949544ee9e480e4d7e49173e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4089c4c_6a9ed0ee",
@@ -140,6 +272,30 @@
       "writtenOn": "2022-06-17T10:21:06Z",
       "side": 1,
       "message": "add a space too",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 7
+      },
+      "revId": "bd7afdde2d76b73949544ee9e480e4d7e49173e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a058422_b0ec2b8e",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T11:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4089c4c_6a9ed0ee",
       "range": {
         "startLine": 157,
         "startChar": 6,
