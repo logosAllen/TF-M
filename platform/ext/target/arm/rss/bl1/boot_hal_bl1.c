@@ -18,6 +18,7 @@
 #include "tfm_plat_otp.h"
 #include "trng.h"
 #include "kmu_drv.h"
+#include "lcm_drv.h"
 #include "device_definition.h"
 #include "platform_regs.h"
 #ifdef CRYPTO_HW_ACCELERATOR
@@ -60,6 +61,10 @@ int32_t boot_platform_init(void)
             (uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Base);
 
     __set_MSPLIM(msp_stack_bottom);
+
+    /* Enable system reset for the RSS */
+    struct rss_sysctrl_t *rss_sysctrl = (void *)RSS_SYSCTRL_BASE_S;
+    rss_sysctrl->reset_mask |= (1U << 8U);
 
     result = init_atu_regions();
     if (result) {
