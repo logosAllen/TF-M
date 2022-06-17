@@ -64,11 +64,6 @@ uint32_t tfm_hal_get_ns_entry_point(void)
     return *((uint32_t *)(memory_regions.non_secure_code_start + 4));
 }
 
-void tfm_hal_system_reset(void)
-{
-    NVIC_SystemReset();
-}
-
 void tfm_hal_system_halt(void)
 {
     /*
