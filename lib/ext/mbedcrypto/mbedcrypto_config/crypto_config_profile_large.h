@@ -116,4 +116,6 @@
 #include "mbedtls_accelerator_config.h"
 #endif
 
+#include "crypto_check_config.h"
+
 #endif /* PROFILE_L_PSA_CRYPTO_CONFIG_H */
