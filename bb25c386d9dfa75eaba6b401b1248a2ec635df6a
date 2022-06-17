@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7169780b_ae7c1837",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T08:15:11Z",
+      "side": 1,
+      "message": "Yeah that\u0027s correct.\n\nI\u0027ll shuffle the `flash_nv_counter_id_t` enum (which is what\u0027s used to index this array) into this header, and we can then allocate based on the max value of that which will be much better.",
+      "parentUuid": "65d27ff3_b272e629",
+      "range": {
+        "startLine": 13,
+        "startChar": 29,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "bb25c386d9dfa75eaba6b401b1248a2ec635df6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f8ffd81_8ac5761b",
         "filename": "platform/include/tfm_plat_nv_counters.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-16T17:23:01Z",
       "side": 1,
       "message": "Must they also be after all the secure counters? If so, that\u0027s worth adding to this comment to help out whoever adds the next counter",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "bb25c386d9dfa75eaba6b401b1248a2ec635df6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b7913a_c195b542",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-17T08:15:11Z",
+      "side": 1,
+      "message": "No, it\u0027s just because we do arithmetic on them - the NS caller supplies zero-indexed values, and we add that value to the value of `PLAT_NV_COUNTER_NS_0` to get the actual value. There\u0027s no security issue if the wrong counter comes out of this maths, but it won\u0027t work for NS which we should avoid.",
+      "parentUuid": "2f8ffd81_8ac5761b",
       "range": {
         "startLine": 44,
         "startChar": 7,
