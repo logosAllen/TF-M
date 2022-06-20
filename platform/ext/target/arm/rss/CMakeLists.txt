@@ -76,6 +76,10 @@ target_add_scatter_file(bl1_2
         $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/gcc/rss_bl1_2.ld>
 )
 
+
+install(FILES       platform_builtin_key_ids.h
+        DESTINATION ${TFM_INSTALL_PATH}/interface/include)
+
 #========================= Platform Secure ====================================#
 
 add_subdirectory(rss_comms)
@@ -122,6 +126,7 @@ target_sources(platform_s
         nv_counters.c
         attest_hal.c
         tfm_hal_platform_reset.c
+        provisioning.c
 )
 
 target_sources(tfm_sprt
@@ -211,6 +216,9 @@ target_include_directories(platform_bl2
 target_sources(bl2
     PRIVATE
         bl2/flash_map_bl2.c
+        bl2/flash_map_bl2.c
+        bl2/boot_hal_bl2.c
+        bl2/provisioning.c
 )
 
 target_link_libraries(platform_bl2
