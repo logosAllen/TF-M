@@ -16,6 +16,24 @@
       "message": "Better add the TFM_PARTITION_PROTECTED_STORAGE check for PS NV counters here.",
       "revId": "63720255f0d18cd8609c6ed14a4a0b15db2b29f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdf805c_ee5b3aa8",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-20T08:04:23Z",
+      "side": 1,
+      "message": "There\u0027s no need to, and it prevents problems where compile definitions vary (see my answer to David\u0027s suggestion of the same thing for more detail).",
+      "parentUuid": "c387a82a_9aa7065c",
+      "revId": "63720255f0d18cd8609c6ed14a4a0b15db2b29f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
