@@ -93,6 +93,30 @@
       },
       "revId": "69a145faeec4bbb6be12bfbeea8ac02f8aef956f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c05cd8e_7f6d4d1d",
+        "filename": "platform/ext/target/arm/mps3/an552/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-20T05:59:11Z",
+      "side": 1,
+      "message": "What about\n\n    #if defined(TEST_NS_FPU) || defined(TEST_S_FPU)\n    /* Set secure handle */\n    NVIC_ClearTargetState(TFM_FPU_S_TEST_IRQn);\n    #endif\n    #if defined(TEST_NS_FPU)\n    /* Set non-secure handle */\n    NVIC_SetTargetState(TFM_FPU_NS_TEST_IRQn);\n    #endif",
+      "parentUuid": "b7640950_203bbe8d",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 6
+      },
+      "revId": "69a145faeec4bbb6be12bfbeea8ac02f8aef956f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
