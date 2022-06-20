@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f761c73_377a936c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-20T08:29:05Z",
+      "side": 1,
+      "message": "I didn\u0027t have psoc board on hands, so trigger a nightly CI:https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/140/",
+      "parentUuid": "0e2da3c2_9a3fc810",
+      "revId": "b95c5fae39b55422cfbb6b1ea963ebe6a8722448",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e37e9e47_480161d2",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-20T05:31:46Z",
       "side": 1,
       "message": "You can use two lines for this table item so we can make the comment aligned.",
+      "range": {
+        "startLine": 234,
+        "startChar": 60,
+        "endLine": 234,
+        "endChar": 69
+      },
+      "revId": "b95c5fae39b55422cfbb6b1ea963ebe6a8722448",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f78260f_b17b47fd",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-20T08:29:05Z",
+      "side": 1,
+      "message": "I think I can do this change here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15549/1/platform/ext/common/tfm_hal_isolation.c#123\n\nIn the following patch, I try made this function as a common one",
+      "parentUuid": "e37e9e47_480161d2",
       "range": {
         "startLine": 234,
         "startChar": 60,
