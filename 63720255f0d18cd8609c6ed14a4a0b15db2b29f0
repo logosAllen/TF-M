@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c387a82a_9aa7065c",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-20T06:39:06Z",
+      "side": 1,
+      "message": "Better add the TFM_PARTITION_PROTECTED_STORAGE check for PS NV counters here.",
+      "revId": "63720255f0d18cd8609c6ed14a4a0b15db2b29f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
