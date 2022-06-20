@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48324d3b_76fd99ce",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-20T07:09:26Z",
+      "side": 1,
+      "message": "#ifdef TFM_PARTITION_PROTECTED_STORAGE ?",
+      "revId": "db4eef1d79e30ecd3158f49753cee68a07ba9622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
