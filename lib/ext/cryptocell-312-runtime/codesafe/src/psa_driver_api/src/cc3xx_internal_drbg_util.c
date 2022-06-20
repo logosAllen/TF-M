@@ -85,7 +85,6 @@ cc3xx_hmac_drbg_init_with_params(mbedtls_hmac_drbg_context *hmac_drbg_ctx,
                                  const uint8_t *key_buffer, size_t key_len,
                                  const CCEcpkiDomain_t *pDomain)
 {
-
     int error;
     /* This seed should be double the size of the maximum order size to store
      * the hash +  */
