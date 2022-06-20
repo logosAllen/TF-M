@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f417407_89adcc09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-20T15:58:16Z",
+      "side": 1,
+      "message": "This makes sense to me, thanks.\n\nThree platforms have their own linker scripts that also have this same issue - nordic_nrf, Nuvoton m2351 and Nuvoton m2354. It may make sense to make this change there, too.",
+      "revId": "2f5ce11b4a20cc003db27ae38d3dd41a0b1f428e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
