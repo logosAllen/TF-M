@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d05ec9_076711d6",
+        "filename": "platform/ext/target/arm/corstone1000/Native_Driver/mhu_v2_x.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-06-21T05:31:34Z",
+      "side": 1,
+      "message": "The change needed because the pointer could be 64bit in 64bit machine?",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "55f5a938b75998e06e44a7e0e7eec35d8897eef4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
