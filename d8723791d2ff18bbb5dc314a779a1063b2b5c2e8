@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f369edc7_0ac6a7bb",
+        "filename": "secure_fw/spm/cmsis_psa/boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-21T08:59:49Z",
+      "side": 1,
+      "message": "Thanks for the question - the motivation now is to make the main function show necessary \u0027steps\u0027 only for a boot, without involving many other practical functions about setting hardware, which affects the readability.\n\nAnd a further plan, yes, we want to support potential platform implementation.",
+      "parentUuid": "7acc5eb1_54b89967",
+      "revId": "d8723791d2ff18bbb5dc314a779a1063b2b5c2e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7201f2a_8e706895",
         "filename": "secure_fw/spm/cmsis_psa/boot.c",
         "patchSetId": 6
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "I\u0027d suggest to keep it as tfm_init_core(). I cannot find out any platform specific implementation in this function. All the platform specific implementation has been hidden under the HAL functions.",
       "parentUuid": "a7201f2a_8e706895",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "d8723791d2ff18bbb5dc314a779a1063b2b5c2e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c7fb93_0a875f75",
+        "filename": "secure_fw/spm/cmsis_psa/boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-21T08:59:49Z",
+      "side": 1,
+      "message": "If the core here means CMSIS-Core, then it makes sense, it is not for the physical core.",
+      "parentUuid": "2eac1694_658e0880",
       "range": {
         "startLine": 27,
         "startChar": 8,
