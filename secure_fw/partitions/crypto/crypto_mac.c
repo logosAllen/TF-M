@@ -13,6 +13,50 @@
 #include "tfm_crypto_api.h"
 #include "tfm_crypto_defs.h"
 
+static inline psa_status_t mac_compute(psa_invec in_vec[],
+                                       psa_outvec out_vec[],
+                                       mbedtls_svc_key_id_t *encoded_key)
+{
+#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
+    (void)in_vec;
+    (void)out_vec;
+    (void)encoded_key;
+
+    return PSA_ERROR_NOT_SUPPORTED;
+#else
+    const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
+    const uint8_t *input = in_vec[1].base;
+    size_t input_length = in_vec[1].len;
+    uint8_t *mac = out_vec[0].base;
+    size_t mac_size = out_vec[0].len;
+
+    return psa_mac_compute(*encoded_key, iov->alg, input, input_length,
+                           mac, mac_size, &out_vec[0].len);
+#endif
+}
+
+static inline psa_status_t mac_verify(psa_invec in_vec[],
+                                      psa_outvec out_vec[],
+                                      mbedtls_svc_key_id_t *encoded_key)
+{
+#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
+    (void)in_vec;
+    (void)out_vec;
+    (void)encoded_key;
+
+    return PSA_ERROR_NOT_SUPPORTED;
+#else
+    const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
+    const uint8_t *input = in_vec[1].base;
+    size_t input_length = in_vec[1].len;
+    const uint8_t *mac = in_vec[2].base;
+    size_t mac_length = in_vec[2].len;
+
+    return psa_mac_verify(*encoded_key, iov->alg, input, input_length,
+                          mac, mac_length);
+#endif
+}
+
 /*!
  * \addtogroup tfm_crypto_api_shim_layer
  *
@@ -111,6 +155,9 @@ psa_status_t tfm_crypto_mac_interface(psa_invec in_vec[],
     break;
     case TFM_CRYPTO_MAC_COMPUTE_SID:
     {
+#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
+        return PSA_ERROR_NOT_SUPPORTED;
+#else
         const uint8_t *input = in_vec[1].base;
         size_t input_length = in_vec[1].len;
         uint8_t *mac = out_vec[0].base;
@@ -118,10 +165,14 @@ psa_status_t tfm_crypto_mac_interface(psa_invec in_vec[],
 
         status = psa_mac_compute(*encoded_key, iov->alg, input, input_length,
                                  mac, mac_size, &out_vec[0].len);
+        break;
+#endif
     }
-    break;
     case TFM_CRYPTO_MAC_VERIFY_SID:
     {
+#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
+        return PSA_ERROR_NOT_SUPPORTED;
+#else
         const uint8_t *input = in_vec[1].base;
         size_t input_length = in_vec[1].len;
         const uint8_t *mac = in_vec[2].base;
@@ -129,8 +180,9 @@ psa_status_t tfm_crypto_mac_interface(psa_invec in_vec[],
 
         status = psa_mac_verify(*encoded_key, iov->alg, input, input_length,
                                 mac, mac_length);
+        break;
+#endif
     }
-    break;
     default:
         status = PSA_ERROR_NOT_SUPPORTED;
     }
