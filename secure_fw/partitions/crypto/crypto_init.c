@@ -36,36 +36,6 @@
 #error "MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER must be selected in Mbed TLS config file"
 #endif
 
-/**
- * \brief Type describing the properties of each function identifier, i.e. the
- *        group ID and the function type
- */
-struct tfm_crypto_api_descriptor {
-    uint8_t group_id     : 6; /*!< Value from \ref tfm_crypto_group_id */
-    uint8_t function_type: 2; /*!< Value from \ref tfm_crypto_function_type */
-};
-
-/**
- * \brief This table contains the description of each of the function IDs
- *        defined by \ref tfm_crypto_function_id
- */
-#define X(_function_id, _group_id, _function_type) \
-    [_function_id] = {.group_id = _group_id, .function_type = _function_type},
-static const struct tfm_crypto_api_descriptor tfm_crypto_api_descriptor[] = {
-    TFM_CRYPTO_SERVICE_API_DESCRIPTION
-};
-#undef X
-
-enum tfm_crypto_function_type get_function_type_from_descriptor(enum tfm_crypto_function_id func)
-{
-    return tfm_crypto_api_descriptor[func].function_type;
-}
-
-enum tfm_crypto_group_id get_group_id_from_descriptor(enum tfm_crypto_function_id func)
-{
-    return tfm_crypto_api_descriptor[func].group_id;
-}
-
 #ifdef TFM_PSA_API
 #include <string.h>
 #include "psa/framework_feature.h"
