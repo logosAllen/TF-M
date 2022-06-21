@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e756d2_75bc8dc9",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-06-21T09:44:28Z",
+      "side": 1,
+      "message": "I think that the operation-\u003eiv needs to be checked for NULL here. or maybe after we check the expected IV size. I say that because I saw that you removed the null check in the aes_crypt functions which makes it an unchecked argument I think.",
+      "revId": "103b1515f4d8e35875e15e2cc3190d02ab80828e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded1fd33_f092755e",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-06-21T09:44:28Z",
+      "side": 1,
+      "message": "It\u0027s better if the assertions are placed on the top of the function as in the other cases. This is a good example of this because the data_len which is set some lines before this check is actually using the operation before this check.",
+      "revId": "103b1515f4d8e35875e15e2cc3190d02ab80828e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8e1354_a82dc0a8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-06-21T09:44:28Z",
+      "side": 1,
+      "message": "This is not checked for NULL i think. We probably need an assertion on the top of the function.",
+      "revId": "103b1515f4d8e35875e15e2cc3190d02ab80828e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
