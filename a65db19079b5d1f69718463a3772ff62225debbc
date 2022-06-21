@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6efc8d_1040449f",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-21T04:20:23Z",
+      "side": 1,
+      "message": "Better to align with other lines",
+      "revId": "a65db19079b5d1f69718463a3772ff62225debbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5b7550_255784c8",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-21T04:20:23Z",
+      "side": 1,
+      "message": "Extra blank line",
+      "revId": "a65db19079b5d1f69718463a3772ff62225debbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83b7a2f_4dafd461",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-21T04:20:23Z",
+      "side": 1,
+      "message": "Can it be replaced by Mbed TLS config of output level?",
+      "range": {
+        "startLine": 348,
+        "startChar": 5,
+        "endLine": 348,
+        "endChar": 62
+      },
+      "revId": "a65db19079b5d1f69718463a3772ff62225debbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
