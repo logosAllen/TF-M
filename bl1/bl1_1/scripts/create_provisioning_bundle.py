@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2021, Arm Limited. All rights reserved.
+# Copyright (c) 2021-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -7,6 +7,7 @@
 
 import argparse
 import struct
+import secrets
 
 def struct_pack(objects, pad_to=0):
     defstring = "<"
@@ -45,6 +46,7 @@ bundle = struct_pack([
     bl1_2_padded_hash,
     bl2_signed_hash,
     bl1_2,
+    secrets.token_bytes(32),
 ])
 
 with open(args.bundle_output_file, "wb") as out_file:
