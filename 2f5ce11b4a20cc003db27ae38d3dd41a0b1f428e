@@ -16,6 +16,24 @@
       "message": "This makes sense to me, thanks.\n\nThree platforms have their own linker scripts that also have this same issue - nordic_nrf, Nuvoton m2351 and Nuvoton m2354. It may make sense to make this change there, too.",
       "revId": "2f5ce11b4a20cc003db27ae38d3dd41a0b1f428e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa28880_e41504dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-21T01:41:55Z",
+      "side": 1,
+      "message": "Yep. I\u0027d suggest to remove the multi-core part from Nordic/Nuvonton platforms as they are implemented as single-core platforms now.\nOtherwise, it may require developers to update those scripts always when touching common multi-core directives.",
+      "parentUuid": "7f417407_89adcc09",
+      "revId": "2f5ce11b4a20cc003db27ae38d3dd41a0b1f428e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
