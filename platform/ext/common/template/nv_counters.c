@@ -38,7 +38,11 @@ enum tfm_plat_err_t tfm_plat_init_nv_counter(void)
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
     return init_otp_nv_counters_flash();
+#else
+    return TFM_PLAT_ERR_SUCCESS;
+#endif
 }
 
 #if defined(BL2) || defined(BL1)
