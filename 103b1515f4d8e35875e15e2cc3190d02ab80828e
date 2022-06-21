@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad436a9d_98feb64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-21T10:51:09Z",
+      "side": 1,
+      "message": "Of course. I just wanted to find a way to enforce a paradigm here where the NULL pointer checking is performed only in debug builds (release builds won\u0027t have assert defined usually). But having a CC_PAL_ASSERT() makes absolutely sense. Plus, usually for us the driver runs in the TF-M framework hence the assert must be provided either in the context of TF-M runtime library (i.e. a TF-M specific implementation of assert() or assert-like functionalities. But we must also consider of course those cases where the driver is not used within the TF-M runtime. let\u0027s discuss next sync up meeting.",
+      "parentUuid": "96e5fc61_72af21ca",
+      "revId": "103b1515f4d8e35875e15e2cc3190d02ab80828e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4e756d2_75bc8dc9",
