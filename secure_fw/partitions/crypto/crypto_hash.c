@@ -24,30 +24,58 @@ psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
                                        psa_outvec out_vec[])
 {
     const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
-    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+    psa_status_t status = PSA_ERROR_NOT_SUPPORTED;
     psa_hash_operation_t *operation = NULL;
-    uint32_t handle = iov->op_handle;
-    uint32_t *handle_out = NULL;
-    /* Used to save the target_operation during cloning */
-    uint32_t handle_clone = 0;
-    enum tfm_crypto_function_type function_type =
-                        TFM_CRYPTO_GET_FUNCTION_TYPE(iov->function_id);
+    uint32_t *p_handle = NULL;
+    uint16_t sid = iov->function_id;
 
-    if (function_type != TFM_CRYPTO_FUNCTION_TYPE_NON_MULTIPART) {
-        handle_out = (out_vec && out_vec[0].base != NULL) ?
-                                                out_vec[0].base : &handle;
-        *handle_out = handle;
-        status = tfm_crypto_operation_handling(TFM_CRYPTO_HASH_OPERATION,
-                                               function_type,
-                                               handle_out,
-                                               (void **)&operation);
-        if (status != PSA_SUCCESS) {
-            return (iov->function_id == TFM_CRYPTO_HASH_ABORT_SID) ?
-                    PSA_SUCCESS : status;
-        }
+    if (sid == TFM_CRYPTO_HASH_COMPUTE_SID) {
+#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
+        return PSA_ERROR_NOT_SUPPORTED;
+#else
+        const uint8_t *input = in_vec[1].base;
+        size_t input_length = in_vec[1].len;
+        uint8_t *hash = out_vec[0].base;
+        size_t hash_size = out_vec[0].len;
+
+        /* Initialize hash_length to zero */
+        out_vec[0].len = 0;
+
+        return psa_hash_compute(iov->alg, input, input_length,
+                                hash, hash_size, &out_vec[0].len);
+#endif
     }
 
-    switch (iov->function_id) {
+    if (sid == TFM_CRYPTO_HASH_COMPARE_SID) {
+#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
+        return PSA_ERROR_NOT_SUPPORTED;
+#else
+        const uint8_t *input = in_vec[1].base;
+        size_t input_length = in_vec[1].len;
+        const uint8_t *hash = in_vec[2].base;
+        size_t hash_length = in_vec[2].len;
+
+        return psa_hash_compare(iov->alg, input, input_length,
+                                hash, hash_length);
+#endif
+    }
+
+    if (sid == TFM_CRYPTO_HASH_SETUP_SID) {
+        p_handle = out_vec[0].base;
+        *p_handle = iov->op_handle;
+        status = tfm_crypto_operation_alloc(TFM_CRYPTO_HASH_OPERATION,
+                                            out_vec[0].base,
+                                            (void **)&operation);
+    } else {
+        status = tfm_crypto_operation_lookup(TFM_CRYPTO_HASH_OPERATION,
+                                             iov->op_handle,
+                                             (void **)&operation);
+    }
+    if ((status != PSA_SUCCESS) && (sid != TFM_CRYPTO_HASH_ABORT_SID)) {
+        return status;
+    }
+
+    switch (sid) {
     case TFM_CRYPTO_HASH_SETUP_SID:
     {
         status = psa_hash_setup(operation, iov->alg);
@@ -61,9 +89,8 @@ psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
         const uint8_t *input = in_vec[1].base;
         size_t input_length = in_vec[1].len;
 
-        status = psa_hash_update(operation, input, input_length);
+        return psa_hash_update(operation, input, input_length);
     }
-    break;
     case TFM_CRYPTO_HASH_FINISH_SID:
     {
         uint8_t *hash = out_vec[1].base;
@@ -73,6 +100,8 @@ psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
 
         status = psa_hash_finish(operation, hash, hash_size, &out_vec[1].len);
         if (status == PSA_SUCCESS) {
+            p_handle = out_vec[0].base;
+            *p_handle = iov->op_handle;
             goto release_operation_and_return;
         }
     }
@@ -84,6 +113,8 @@ psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
 
         status = psa_hash_verify(operation, hash, hash_length);
         if (status == PSA_SUCCESS) {
+            p_handle = out_vec[0].base;
+            *p_handle = iov->op_handle;
             goto release_operation_and_return;
         }
     }
@@ -91,77 +122,41 @@ psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
     case TFM_CRYPTO_HASH_ABORT_SID:
     {
         status = psa_hash_abort(operation);
-
-        if (status != PSA_SUCCESS) {
-            goto release_operation_and_return;
-        } else {
-            status = tfm_crypto_operation_release(handle_out);
-        }
+        p_handle = out_vec[0].base;
+        *p_handle = iov->op_handle;
+        goto release_operation_and_return;
     }
-    break;
     case TFM_CRYPTO_HASH_CLONE_SID:
     {
         psa_hash_operation_t *target_operation = NULL;
-
         /* handle_out is initialised here for the hash clone as a special
          * case which don't rely on the standard flow for handling
          * multipart operation contexts
          */
-        *handle_out = handle_clone;
+        uint32_t handle_clone = TFM_CRYPTO_INVALID_HANDLE;
 
         /* Allocate the target operation context in the secure world */
         status = tfm_crypto_operation_alloc(TFM_CRYPTO_HASH_OPERATION,
-                                            handle_out,
+                                            &handle_clone,
                                             (void **)&target_operation);
         if (status != PSA_SUCCESS) {
             return status;
         }
         status = psa_hash_clone(operation, target_operation);
         if (status != PSA_SUCCESS) {
-            goto release_operation_and_return;
+            (void)tfm_crypto_operation_release(&handle_clone);
         }
     }
     break;
-    case TFM_CRYPTO_HASH_COMPUTE_SID:
-    {
-#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
-    return PSA_ERROR_NOT_SUPPORTED;
-#else
-        const uint8_t *input = in_vec[1].base;
-        size_t input_length = in_vec[1].len;
-        uint8_t *hash = out_vec[0].base;
-        size_t hash_size = out_vec[0].len;
-        /* Initialize hash_length to zero */
-        out_vec[0].len = 0;
-
-        status = psa_hash_compute(iov->alg, input, input_length,
-                                  hash, hash_size, &out_vec[0].len);
-        break;
-#endif
-    }
-    case TFM_CRYPTO_HASH_COMPARE_SID:
-    {
-#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
-        return PSA_ERROR_NOT_SUPPORTED;
-#else
-        const uint8_t *input = in_vec[1].base;
-        size_t input_length = in_vec[1].len;
-        const uint8_t *hash = in_vec[2].base;
-        size_t hash_length = in_vec[2].len;
-
-        status = psa_hash_compare(iov->alg, input, input_length,
-                                  hash, hash_length);
-        break;
-#endif
-    }
     default:
-        status = PSA_ERROR_NOT_SUPPORTED;
+        return PSA_ERROR_NOT_SUPPORTED;
     }
 
     return status;
+
 release_operation_and_return:
     /* Release the operation context, ignore if the release fails. */
-    (void)tfm_crypto_operation_release(handle_out);
+    (void)tfm_crypto_operation_release(p_handle);
     return status;
 }
 #else /* !TFM_CRYPTO_HASH_MODULE_DISABLED */
