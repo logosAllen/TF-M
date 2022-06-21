@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3934363_b5144f94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-21T05:42:03Z",
+      "side": 1,
+      "message": "I changed it back to use assembly, but create a common version to use instructions in v8.1m. The toolchain CMSE makes us hard to gurantee the control of the secure context before jumping to NS, such as:\n\n- It consumes extra stack to backup callee registers, while the NS launch here is single journey hence no need to consume more stacks.\n- It does not clear CONTROL.FPCA because toolchain assume the ABI for SPE/NSPE is the same, or even it sets it by vpush FP_callee. This is not ideal, because we leave the NS CP10/11 for NSPE setting, hence there is a short period when NS booting that FPCA\u003d\u003d1 but CP10/11 is not set, any exception would cause a NOCP fault.",
+      "revId": "d6f06d77622019d10c3a023ffbc2da80a8e8acec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
