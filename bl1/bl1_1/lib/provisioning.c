@@ -24,7 +24,7 @@ __PACKED_STRUCT bl1_assembly_and_test_provisioning_data_t {
     uint8_t bl1_2_image_hash[32];
     uint8_t bl2_image_hash[32];
     uint8_t bl1_2_image[BL1_2_CODE_SIZE];
-    uint8_t bl1_rotpk_0[32];
+    uint8_t bl1_rotpk_0[56];
 };
 
 static const struct bl1_assembly_and_test_provisioning_data_t *bl1_assembly_and_test_prov_data =
