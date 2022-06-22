@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "558647c9_fe1c3039",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-22T02:15:04Z",
+      "side": 1,
+      "message": "Hi Bence,\nso far TF-M doesn\u0027t enable any support for X509 in crypto service.\nX509 is considered as a protocol level feature, which is expected to be supported in applications or TLS library.",
+      "parentUuid": "04cecb2d_d3d735ac",
+      "revId": "e3e2754e96e3cd01c661bcb859865a9b2bc85398",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7d18db2_080331d6",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
         "patchSetId": 8
