@@ -68,6 +68,29 @@
       "message": "This line and the ones above until the empty line should be unnecessary,\nif you always want to use the default functions.\nplatform.h will simply define eg. mbedtls_snprintf to snpritnf, as long as MBEDTLS_PLATFORM_SNPRINTF_ALT is not defined.",
       "revId": "e3e2754e96e3cd01c661bcb859865a9b2bc85398",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12694ab_ef2443ef",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-22T02:57:46Z",
+      "side": 1,
+      "message": "As heap is only required by GCC, better to enable this only for GCC.",
+      "range": {
+        "startLine": 273,
+        "startChar": 57,
+        "endLine": 273,
+        "endChar": 68
+      },
+      "revId": "e3e2754e96e3cd01c661bcb859865a9b2bc85398",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
