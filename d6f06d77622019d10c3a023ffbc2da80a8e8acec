@@ -16,6 +16,75 @@
       "message": "I changed it back to use assembly, but create a common version to use instructions in v8.1m. The toolchain CMSE makes us hard to gurantee the control of the secure context before jumping to NS, such as:\n\n- It consumes extra stack to backup callee registers, while the NS launch here is single journey hence no need to consume more stacks.\n- It does not clear CONTROL.FPCA because toolchain assume the ABI for SPE/NSPE is the same, or even it sets it by vpush FP_callee. This is not ideal, because we leave the NS CP10/11 for NSPE setting, hence there is a short period when NS booting that FPCA\u003d\u003d1 but CP10/11 is not set, any exception would cause a NOCP fault.",
       "revId": "d6f06d77622019d10c3a023ffbc2da80a8e8acec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80c6c14_41cef24a",
+        "filename": "secure_fw/include/security_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-22T02:55:04Z",
+      "side": 1,
+      "message": "This is related with TT instruction.\nWhat has it to do with the veneers?",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "d6f06d77622019d10c3a023ffbc2da80a8e8acec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40d981c_83962d36",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-22T02:55:04Z",
+      "side": 1,
+      "message": "Is this only available in main extensions？\nAnd does \u0027s\u0027 necessary?",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "d6f06d77622019d10c3a023ffbc2da80a8e8acec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33545ea2_43248613",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-22T02:55:04Z",
+      "side": 1,
+      "message": "Put this here is confusing, suggest removing it.",
+      "range": {
+        "startLine": 50,
+        "startChar": 56,
+        "endLine": 50,
+        "endChar": 77
+      },
+      "revId": "d6f06d77622019d10c3a023ffbc2da80a8e8acec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
