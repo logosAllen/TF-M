@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d9a10d_c516ce44",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-23T10:07:28Z",
+      "side": 1,
+      "message": "Can I suggest to use a TZ flag to replace this conditional check pair?\nSuch as TFM_TZ_ENABLED to cover both Library model and IPC model?",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "633224bb4d492670d5dc98341e4197f3bc33d7e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
