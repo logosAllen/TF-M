@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a96bf60_fc357bf1",
+        "filename": "secure_fw/spm/include/tfm_nspm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-23T08:43:04Z",
+      "side": 1,
+      "message": "Sorry for being annoying.\nBut I\u0027d still suggest to bring in new TZ and mailbox flags to wrap TZ/mailbox SP flags, instead of directly using SP flags to replace multi-core flag.\n\ncmse related definitions are TZ specific, no matter if TF-M is IPC or Library model.\nPutting a SP flag alongside a framework model flag sounds a bit weird to me (they are not at the same config level).\n\nThis conditional check pair can be simplified by a TFM_TZ_ENABLED.\n\n#ifdef TFM_TZ_ENABLED\ncmse_xxxx\n#endif\n\nDuring config setting,\n\n    By default TFM_TZ_ENABLED \u003d ON\n\n    if Library model \u0026\u0026 !TFM_TZ_ENABLED\n        FATAL ERROR\n\n    if IPC model \u0026\u0026 TFM_TZ_ENABLED\n        select TFM_PARTITION_NS_AGENT_TZ",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "879bb6bed239dfb5325288435e7cb042be22ec71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
