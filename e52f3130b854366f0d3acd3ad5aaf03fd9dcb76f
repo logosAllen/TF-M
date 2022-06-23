@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "410f0036_952d7149",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-23T09:26:38Z",
+      "side": 1,
+      "message": "This patch involves dedicated test interrupts respectively for NS and S, which get triggered by software (STIR) instead of a timer.",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "e52f3130b854366f0d3acd3ad5aaf03fd9dcb76f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9f037522_e02b36b3",
@@ -14,6 +37,98 @@
       "writtenOn": "2022-06-23T05:38:48Z",
       "side": 1,
       "message": "Per-patch job pass. https://ci.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/4685/\nFP related configs in nightly job build pass. https://ci.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/4684/\n\nbuild with https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/15605/1",
+      "revId": "e52f3130b854366f0d3acd3ad5aaf03fd9dcb76f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba8069d_6f4e5418",
+        "filename": "platform/ext/target/arm/mps3/an552/ns_fp_test_interrupt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-23T09:26:38Z",
+      "side": 1,
+      "message": "I think you can add this NS IRQ handler and the S IRQ hander into the plat_test.c, that is the platform file for test purpose.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "e52f3130b854366f0d3acd3ad5aaf03fd9dcb76f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e25ab0d_c929acb7",
+        "filename": "platform/ext/target/arm/mps3/an552/ns_fp_test_interrupt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-23T09:26:38Z",
+      "side": 1,
+      "message": "This is for doxygen. We dont need to gen docs inside SPM to support doxygen, just /*\n               */ is okay.",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "e52f3130b854366f0d3acd3ad5aaf03fd9dcb76f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051bbc36_5e93bd75",
+        "filename": "platform/ext/target/arm/mps3/an552/ns_fp_test_interrupt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-23T09:26:38Z",
+      "side": 1,
+      "message": "You can\u0027t assume we are using f16 and f16 is 8,1-specific.\n\nYou can define a C function above:\n\n__used static uint32_t is_zero(uint32_t *p, size_t n)\n{\n    while(n \u0026\u0026 p[n - 1] \u003d\u003d 0) {\n        n--;\n    }\n    return !n;\n}\n\nAnd in assemlby, you can use vpush\n\n  vpush sp, {d0-d15}\n  push {r7, lr}\n  mov  r0, sp\n  mov  r1, #32\n  bl   is_zero\n  cmp  r0, #0\n  bne  handler_panic\n\nAnd the subsequent set you can define a buffer and vstm.",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "e52f3130b854366f0d3acd3ad5aaf03fd9dcb76f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc705c4c_0423af98",
+        "filename": "platform/ext/target/arm/mps3/an552/tfm_interrupts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-23T09:26:38Z",
+      "side": 1,
+      "message": "Move this into the plat_test.c",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 50
+      },
       "revId": "e52f3130b854366f0d3acd3ad5aaf03fd9dcb76f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
