@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f779b512_a772a079",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-23T04:53:06Z",
+      "side": 1,
+      "message": "\u003cstdio.h\u003e is needed for snprintf.",
+      "parentUuid": "2f803bf5_b0b9c476",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 18
+      },
+      "revId": "919533e139c806cbb6c0cb33945e0fc570b0410f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0f3d2b5_b0fe1295",
         "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-22T06:37:18Z",
       "side": 1,
       "message": "Could we use the following definition?\n#define MBEDTLS_PLATFORM_STD_MEM_HDR   \u003cstdlib.h\u003e",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 19
+      },
+      "revId": "919533e139c806cbb6c0cb33945e0fc570b0410f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d9f50c_314794d4",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-23T04:53:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0f3d2b5_b0fe1295",
       "range": {
         "startLine": 413,
         "startChar": 0,
