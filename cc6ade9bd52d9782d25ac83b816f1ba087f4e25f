@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213cb891_d091818f",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/crypto_check_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-23T11:04:33Z",
+      "side": 1,
+      "message": "Can I suggest to move PS check into PS header files?\nTherefore you can avoid adding PS cmake config into Crypto library.\n\nI guess Crypto PSA macros are available in PS files so probably you can directly check PS_AEAD_ALG in PS xxx.h.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "cc6ade9bd52d9782d25ac83b816f1ba087f4e25f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
