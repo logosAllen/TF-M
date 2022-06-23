@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe5e50f_99debd75",
+        "filename": "platform/ext/target/arm/rss/bl2/boot_hal_bl2.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-06-23T11:28:23Z",
+      "side": 1,
+      "message": "Would it be helpful if we can add some comments here so we know bit0 is used here?",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "694eabd849574bb489e689ad15ecae573c2e9e00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62202110_0d823bef",
+        "filename": "platform/ext/target/arm/rss/bl2/boot_hal_bl2.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-06-23T11:28:23Z",
+      "side": 1,
+      "message": "volatile required just to be safe?",
+      "revId": "694eabd849574bb489e689ad15ecae573c2e9e00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
