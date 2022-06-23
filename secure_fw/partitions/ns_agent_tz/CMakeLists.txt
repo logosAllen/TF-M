@@ -7,7 +7,7 @@
 #
 #-------------------------------------------------------------------------------
 
-if (NOT TFM_TZ_ENABLED)
+if (NOT TFM_PARTITION_NS_AGENT_TZ)
     return()
 endif()
 
