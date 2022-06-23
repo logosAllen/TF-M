@@ -1,6 +1,8 @@
 ;/*
 ; * Copyright (c) 2009-2022 Arm Limited
 ; * Copyright (c) 2020 Nordic Semiconductor ASA
+; * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+; * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -35,9 +37,6 @@ MEMORY
 #endif
 }
 
-#ifdef TFM_MULTI_CORE_TOPOLOGY
-#define VENEERS()
-#else
 #define VENEERS() \
     /* \
      * We need a dummy section to "reset" the location counter to FLASH if the \
@@ -75,7 +74,6 @@ MEMORY
  \
     ASSERT ((Load$$LR$$LR_VENEER$$Limit - Load$$LR$$LR_VENEER$$Base) \
             <= CMSE_VENEER_REGION_SIZE, "Veneer region overflowed")
-#endif
 
 /* For builds without BL2, or when BL2 will be booting a single
  * combined S and NS image, we force placing the veneers section
