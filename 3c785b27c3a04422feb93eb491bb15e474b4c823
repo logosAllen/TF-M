@@ -16,6 +16,24 @@
       "message": "Please do not remove this line. \nThe vmov instruction will cause a build error when FP is not enabled. \nhttps://ci.trustedfirmware.org/job/tf-m-build-config/664689/",
       "revId": "3c785b27c3a04422feb93eb491bb15e474b4c823",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe2d93c_5bd5ff72",
+        "filename": "platform/ext/target/arm/mps3/an552/tfm_interrupts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-06-23T02:23:56Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "0cd0ac65_8e27b7ae",
+      "revId": "3c785b27c3a04422feb93eb491bb15e474b4c823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
