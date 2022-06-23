@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5577e15f_fdad3090",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-23T10:23:43Z",
+      "side": 1,
+      "message": "I guess a more high level TFM_TZ_ENABLED can hide the details between different models.\nThe TZ SP flag can be transparent to users and build system can handle it automatically without further checks.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 101
+      },
+      "revId": "f4dd2b821c0ef110e88b88670ad8e6367fffe81c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec506be_2a23f7c6",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-23T10:23:43Z",
+      "side": 1,
+      "message": "Can I suggest to create a dedicated group for those 2 partitions?\nThey are TF-M specific partitions and may be put above with other high-level system config.\nThe partitions below are \"standard\" PSA definitions.",
+      "revId": "f4dd2b821c0ef110e88b88670ad8e6367fffe81c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cb6fe5_683989a8",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-23T10:23:43Z",
+      "side": 1,
+      "message": "Is there any place in which MULTI_CORE_TOPOLOGY is used?",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "f4dd2b821c0ef110e88b88670ad8e6367fffe81c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbb7ccf_c95f208f",
+        "filename": "secure_fw/partitions/ns_agent_tz/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-23T10:23:43Z",
+      "side": 1,
+      "message": "It can be removed if the checks are performed in config_check.cmake.\nIt can be skipped either if TFM_PARTITION_NS_AGENT_TZ, as an internal flag, is automatically set by TFM_TZ_ENABLED \u0026\u0026 TFM_PSA_API",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "f4dd2b821c0ef110e88b88670ad8e6367fffe81c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
