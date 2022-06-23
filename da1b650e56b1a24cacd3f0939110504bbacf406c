@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "227a51b2_c9a731dd",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-23T13:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a90a829c_1db2a6e7",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 5
+      },
+      "revId": "da1b650e56b1a24cacd3f0939110504bbacf406c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c640b542_2c965a8b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-23T10:38:02Z",
       "side": 1,
       "message": "get_page_size returns the bit count of the page address space (for example, it returns 13 for the RSS, instead of 8192). Part of this I guess is the return type, but get_supported_region_count returns the amount of regions (not 5 for example), so I think standardising these two would be good, and IMO the correct thing is to change this to return a uint16_t and return the actual size in bytes of a page, since that\u0027s what people will expect from the name I think.",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "da1b650e56b1a24cacd3f0939110504bbacf406c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a3ccb6_24a3b177",
+        "filename": "platform/ext/target/arm/rss/native_drivers/atu_rss_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-23T13:15:59Z",
+      "side": 1,
+      "message": "Changed it to page size in bytes. But the PS value is still useful internally for calculating addresses so kept the macro around for this. Deleted the other two macros since they didn\u0027t seem useful.",
+      "parentUuid": "c640b542_2c965a8b",
       "range": {
         "startLine": 75,
         "startChar": 8,
