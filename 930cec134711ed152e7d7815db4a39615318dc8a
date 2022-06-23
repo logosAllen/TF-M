@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3685ad5a_c38809bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-23T08:38:21Z",
+      "side": 1,
+      "message": "The review of the patch is ongoing in mbed TLS so for the details I believe we should concentrate on that discussion.\n\nFor this in TF-M, just make sure that when this bit gets built, a warning gets printed highlighting that is not suitable for production but just for experimental reasons.",
+      "revId": "930cec134711ed152e7d7815db4a39615318dc8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
