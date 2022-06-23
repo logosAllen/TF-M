@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3031a4_cfb2fa70",
+        "filename": "bl1/bl1_1/scripts/create_provisioning_bundle.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-23T09:24:59Z",
+      "side": 1,
+      "message": "Looks like the changes here and to provisioning.c replace most of https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15613. Does it make sense to combine them into one change?",
+      "revId": "3e4ce0dabafb4aa90e9bedb22900637f58d753a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
