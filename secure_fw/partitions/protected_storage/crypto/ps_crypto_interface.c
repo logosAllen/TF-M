@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -13,8 +13,12 @@
 #include "tfm_crypto_defs.h"
 #include "psa/crypto.h"
 
-#ifndef PS_CRYPTO_AEAD_ALG
-#define PS_CRYPTO_AEAD_ALG PSA_ALG_GCM
+#if defined(PS_CRYPTO_AEAD_GCM) && !defined(PSA_WANT_ALG_GCM)
+#error "PS_CRYPTO_AEAD_ALG uses GCM, but GCM mode is not defined!"
+#endif
+
+#if defined(PS_CRYPTO_AEAD_CCM) && !defined(PSA_WANT_ALG_CCM)
+#error "PS_CRYPTO_AEAD_ALG uses CCM, but CCM mode is not defined!"
 #endif
 
 /* The PSA key type used by this implementation */
