@@ -70,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d6a3d4_3aaa44af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-24T10:54:57Z",
+      "side": 1,
+      "message": "Agree with the explanation.",
+      "parentUuid": "f68ae4fb_ea25852f",
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab3e083d_b76757f1",
@@ -182,6 +200,53 @@
         "startChar": 10,
         "endLine": 66,
         "endChar": 55
+      },
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d09a479_ba208793",
+        "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-24T10:54:57Z",
+      "side": 1,
+      "message": "That is true, but in PSA they are specific dedicated functions so I would list them in this list as well to avoid any possible confusion.",
+      "parentUuid": "568b411a_e2c80279",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f77bf2_89b6d5e2",
+        "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-24T10:54:57Z",
+      "side": 1,
+      "message": "I agree with this explanation. It\u0027s a good point of view indeed, multipart allows to avoid allocating huge buffers all at once hence might be better for lower resource devices. It will have a drawback on performance, but I guess the main justification for profile small is to reduce flash size, as the name says.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 71
       },
       "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
