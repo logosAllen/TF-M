@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c37d59c_60bdb6f8",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-24T10:50:59Z",
+      "side": 1,
+      "message": "Seems the imm requires main extension.",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba62c87b_6d17d91e",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-24T10:50:59Z",
+      "side": 1,
+      "message": "VPR required MVE extension which is optional. Does it need to  check whether the platform support MVE here?",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ed58cc_8b8d6b4a",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-24T10:50:59Z",
+      "side": 1,
+      "message": "If FPCCR_S.TS is 0:\n\"\"\"\nWhen set to 0 the Floating-point registers are treated as Non-secure even when the PE is in Secure state\nand, therefore, the callee saved registers are never pushed to the stack. \"\"\"\nIn this case, is it still necessary to clear the s16-s31 registers?",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005366d6_76ff453c",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-24T10:50:59Z",
+      "side": 1,
+      "message": "FPSCR is part of the float point context and it is not banked, should it be cleared here?",
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872d119c_6edf3087",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-24T10:50:59Z",
+      "side": 1,
+      "message": "is \"s\" needed here? Seems there is no conditional instructions following.",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa2174d_40aa2155",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-24T10:50:59Z",
+      "side": 1,
+      "message": "Similarly if FPCCR_S.TS is 0:\n\nIn this case, is it still necessary to clear the d816-d15 registers?",
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7395cd_e1f42c7a",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-24T10:50:59Z",
+      "side": 1,
+      "message": "FPSCR is part of the float point context, should it be cleared here?",
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c54352e_a014fd68",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-24T10:50:59Z",
+      "side": 1,
+      "message": "Is \"s\" needed here?",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
