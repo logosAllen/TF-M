@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68ae4fb_ea25852f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-24T10:47:09Z",
+      "side": 1,
+      "message": "I put a justification here https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15610/2/docs/technical_references/design_docs/profiles/tfm_profile_small.rst#189. Please help review if it makes sense.\n\nIn other words:\n- sing-part operations alone cannot support streaming data scenario, without a large enough buffer. \n-It is difficult to decide the buffer size for single-part in static allocation. Eventually implementation may have to allocate (very) large buffers in NS and S.  Buffers used in the crypto routine can all be shorten with multi-part operation.",
+      "parentUuid": "6c90771a_91748539",
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab3e083d_b76757f1",
@@ -98,6 +116,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "224ec054_fae92e87",
+        "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-24T10:47:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d0f2ee0_be2af9ae",
+      "range": {
+        "startLine": 65,
+        "startChar": 22,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b20e7f4c_a3a0b7ea",
@@ -123,6 +165,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "568b411a_e2c80279",
+        "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-24T10:47:09Z",
+      "side": 1,
+      "message": "Hmmm, imoo, usually, in theory, AEAD can be covered by symmetric cipher and MAC definitions.\nOf course, in PSA definition, AEAD is list as a separated operation group.",
+      "parentUuid": "b20e7f4c_a3a0b7ea",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "429b0155_4d36b22f",
         "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
         "patchSetId": 2
@@ -134,6 +200,30 @@
       "writtenOn": "2022-06-24T09:29:23Z",
       "side": 1,
       "message": "suggest to add this switch in all profile_xxx.rst file to keep align.",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 101
+      },
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa8d661_fb9dd1b4",
+        "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-24T10:47:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "429b0155_4d36b22f",
       "range": {
         "startLine": 532,
         "startChar": 0,
