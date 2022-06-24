@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84acc0f1_124f0864",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-24T07:31:20Z",
+      "side": 1,
+      "message": "nit: perhaps this description can be specified a bit.\n\nTrustZone is a HW based technology. If I understand correctly, it is always \"enabled\" if the security extension is integrated.\nWhile TF-M actually enables the SW interface to support NS call S via TrustZone.\n\nSo I would describe it like\n“Enable non-secure clients to call RoT service via TrustZone”\n\nIt might be accurate enough though. Feel free to add your own words.\n@Ken, any input here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 69,
+        "endLine": 27,
+        "endChar": 85
+      },
+      "revId": "a05120718f1d8876bb256bce9d7b4bd64041007f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01074f1_d1917418",
         "filename": "platform/ext/target/nordic_nrf/common/core/gcc/nordic_nrf_s.ld",
         "patchSetId": 10
