@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce534af9_59432858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-06-24T09:54:10Z",
+      "side": 1,
+      "message": "CI failure is due to the cmake option changes, to enable fpu the following flags are needed:\n-DCONFIG_TFM_FLOAT_ABI\u003dhard -DCONFIG_TFM_FP\u003dON",
+      "revId": "3ebd4d74b400a4c62a20e0ed51bbd8bb9b60da17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
