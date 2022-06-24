@@ -65,6 +65,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39fe229_7f176c7c",
+        "filename": "secure_fw/include/security_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-24T03:10:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d740349_890c26a6",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "d6f06d77622019d10c3a023ffbc2da80a8e8acec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40d981c_83962d36",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Currently, if someone chooses 8.1, it does not apply baseline.\n\n\u0027s\u0027 maybe unnecessary here, as adding it may help the compiler to find proper encoding -- well, as here is not baseline anymore, lets skip it.",
       "parentUuid": "d40d981c_83962d36",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "d6f06d77622019d10c3a023ffbc2da80a8e8acec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d5d4b8_85605bd9",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-24T03:10:17Z",
+      "side": 1,
+      "message": "it does not apply baseline.\n- What does this mean? TF-M does not support 8.1 base-line?",
+      "parentUuid": "459fd142_972db5c8",
       "range": {
         "startLine": 29,
         "startChar": 12,
