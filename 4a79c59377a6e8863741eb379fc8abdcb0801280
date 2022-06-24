@@ -54,6 +54,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab3e083d_b76757f1",
+        "filename": "config/profile/profile_small.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-24T09:29:23Z",
+      "side": 1,
+      "message": "multi?",
+      "range": {
+        "startLine": 23,
+        "startChar": 45,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0f2ee0_be2af9ae",
+        "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-24T09:29:23Z",
+      "side": 1,
+      "message": "multi",
+      "range": {
+        "startLine": 65,
+        "startChar": 22,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b20e7f4c_a3a0b7ea",
         "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
         "patchSetId": 2
@@ -70,6 +116,52 @@
         "startChar": 10,
         "endLine": 66,
         "endChar": 55
+      },
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429b0155_4d36b22f",
+        "filename": "docs/technical_references/design_docs/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-24T09:29:23Z",
+      "side": 1,
+      "message": "suggest to add this switch in all profile_xxx.rst file to keep align.",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 101
+      },
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583cf2ab_75fc14ea",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-24T09:29:23Z",
+      "side": 1,
+      "message": "I think it can be simply refined like this:\n#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED\n        return PSA_ERROR_NOT_SUPPORTED;\n#endif",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
       },
       "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
