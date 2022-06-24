@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6029586b_1446700a",
+        "filename": "secure_fw/spm/cmsis_psa/boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-24T03:17:15Z",
+      "side": 1,
+      "message": "I don\u0027t think there is anything to do with CMSIS-core.\nAt least it is my understanding. It\u0027s more like the physical CPU to me.",
+      "parentUuid": "42c7fb93_0a875f75",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "d8723791d2ff18bbb5dc314a779a1063b2b5c2e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78c4dbb2_c0b6144f",
         "filename": "secure_fw/spm/cmsis_psa/boot.c",
         "patchSetId": 6
@@ -120,6 +144,30 @@
       "writtenOn": "2022-06-17T08:54:24Z",
       "side": 1,
       "message": "nit: usually the wrapped arguments can be aligned with the first arg.\n\n        tfm_arch_set_msplim((uint32_t)\u0026REGION_NAME(Image$$, ARM_LIB_STACK,\n                                                   $$ZI$$Base));",
+      "range": {
+        "startLine": 38,
+        "startChar": 47,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "d8723791d2ff18bbb5dc314a779a1063b2b5c2e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d8004b_2238721d",
+        "filename": "secure_fw/spm/cmsis_psa/boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-24T03:17:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78c4dbb2_c0b6144f",
       "range": {
         "startLine": 38,
         "startChar": 47,
