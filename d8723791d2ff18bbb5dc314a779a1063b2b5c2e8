@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a7a9dd8_93021399",
+        "filename": "secure_fw/spm/cmsis_psa/boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-24T03:56:29Z",
+      "side": 1,
+      "message": "I\u0027m not very sure. If you look over other OS or RTOS, it is fundamental and essential to provide a common boot sequence (at least on the same arch). Vendors and developers can fill their platform specific implementation in each step. But the common boot sequence shall be consistent among different platforms (on the same arch). Therefore platforms don\u0027t have to worry about common OS kernel details, which rarely depends on platforms.\n\nFurthermore, I\u0027d like to ask for more specific background about other \"practical functions\" and \"potential platform implementation\". I\u0027m inclined to improve HAL and callbacks in the common boot sequence, to help platforms to fit their variants in, other than asking platforms to implement a new boot sequence.",
+      "parentUuid": "f369edc7_0ac6a7bb",
+      "revId": "d8723791d2ff18bbb5dc314a779a1063b2b5c2e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7201f2a_8e706895",
         "filename": "secure_fw/spm/cmsis_psa/boot.c",
         "patchSetId": 6
@@ -121,6 +139,30 @@
       "side": 1,
       "message": "I don\u0027t think there is anything to do with CMSIS-core.\nAt least it is my understanding. It\u0027s more like the physical CPU to me.",
       "parentUuid": "42c7fb93_0a875f75",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "d8723791d2ff18bbb5dc314a779a1063b2b5c2e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e450988_2efca69a",
+        "filename": "secure_fw/spm/cmsis_psa/boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-24T03:56:29Z",
+      "side": 1,
+      "message": "I cannot find any CMSIS keyword from this function implementation.\nThe underlying implementation may be eventually based on CMSIS. But it is irrelevant to this function.",
+      "parentUuid": "6029586b_1446700a",
       "range": {
         "startLine": 27,
         "startChar": 8,
