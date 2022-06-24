@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad739cfc_9c028ffa",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-24T21:15:16Z",
+      "side": 1,
+      "message": "I was able to build for PSoC with no ns_agents, yes. I didn\u0027t try to run it.",
+      "parentUuid": "becb36ea_a79a6acb",
+      "revId": "a05120718f1d8876bb256bce9d7b4bd64041007f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fd7443f_aabe188b",
         "filename": "config/check_config.cmake",
         "patchSetId": 10
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5634affc_cd45a03b",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-24T21:15:16Z",
+      "side": 1,
+      "message": "It already gets set to ON in config/config_default.cmake - isn\u0027t that enough?",
+      "parentUuid": "9fd7443f_aabe188b",
+      "revId": "a05120718f1d8876bb256bce9d7b4bd64041007f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84acc0f1_124f0864",
         "filename": "config/config_default.cmake",
         "patchSetId": 10
@@ -48,6 +84,30 @@
       "writtenOn": "2022-06-24T07:31:20Z",
       "side": 1,
       "message": "nit: perhaps this description can be specified a bit.\n\nTrustZone is a HW based technology. If I understand correctly, it is always \"enabled\" if the security extension is integrated.\nWhile TF-M actually enables the SW interface to support NS call S via TrustZone.\n\nSo I would describe it like\n“Enable non-secure clients to call RoT service via TrustZone”\n\nIt might be accurate enough though. Feel free to add your own words.\n@Ken, any input here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 69,
+        "endLine": 27,
+        "endChar": 85
+      },
+      "revId": "a05120718f1d8876bb256bce9d7b4bd64041007f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f15777_f8cf7e7c",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-24T21:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84acc0f1_124f0864",
       "range": {
         "startLine": 27,
         "startChar": 69,
@@ -81,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d719a754_30204169",
+        "filename": "platform/ext/target/nordic_nrf/common/core/gcc/nordic_nrf_s.ld",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-24T21:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01074f1_d1917418",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "a05120718f1d8876bb256bce9d7b4bd64041007f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf07c8ea_2c1f8d92",
@@ -104,6 +188,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd71c77_bbc80f24",
+        "filename": "platform/ext/target/nuvoton/m2351/device/source/armclang/m2351_s.sct",
+        "patchSetId": 10
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-24T21:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf07c8ea_2c1f8d92",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 21
+      },
+      "revId": "a05120718f1d8876bb256bce9d7b4bd64041007f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29ce3254_cab35be8",
@@ -117,6 +225,30 @@
       "writtenOn": "2022-06-24T14:19:26Z",
       "side": 1,
       "message": "nit: #ifdef is neater for the simple case",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "a05120718f1d8876bb256bce9d7b4bd64041007f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07edc90e_86e74efa",
+        "filename": "secure_fw/spm/include/tfm_nspm.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-24T21:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ce3254_cab35be8",
       "range": {
         "startLine": 17,
         "startChar": 0,
