@@ -16,6 +16,23 @@
       "message": "Test patch: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/15612",
       "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb049626_d27cfb71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-24T06:57:57Z",
+      "side": 1,
+      "message": "Pass staging CI: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/410/",
+      "revId": "4a79c59377a6e8863741eb379fc8abdcb0801280",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
