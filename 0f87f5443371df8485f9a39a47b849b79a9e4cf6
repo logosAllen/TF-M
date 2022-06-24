@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a30cd18_1ac9eb03",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-24T08:57:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it makes much sense to compare a PS flag with a Mbed TLS specific flag.\n\nFrom the point of view of PS, the underlying crypto library shall be transparent. Otherwise, if a platform integrates a crypto library other than mbed tls, the check here will fail.\n\nI\u0027m not sure if this check is essential. If the required alg or mode is not enabled, errors will be returned and PS operation will fail. Nothing to loose if encryption fails as asset is not stored in PS.\n\nIs it a bit different from checks between TF-M Crypto and Mbed TLS settings. We shall try our best to avoid misaligned configurations inside Crypto. Those configuration settings are complex, especially when it is related to both TF-M Crypto and Mbed TLS. Therefore, we don\u0027t expect developers to fully understand the mapping between TF-M Crypto and Mbed TLS configurations. It is why those checks are introduced.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "0f87f5443371df8485f9a39a47b849b79a9e4cf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
