@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b0f8da_1b3d06de",
+        "filename": "platform/ext/target/arm/mps3/an552/device/include/platform_irq.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-06-27T08:20:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ae50844_b6d19543",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 86
+      },
+      "revId": "fedc7c3bac924eba68d4db4f10e7f0119ea9c8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071dadf5_5cf7ee1e",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b6086e_21034066",
+        "filename": "platform/ext/target/arm/mps3/an552/device/source/startup_an552_ns.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-06-27T08:20:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "071dadf5_5cf7ee1e",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 79
+      },
+      "revId": "fedc7c3bac924eba68d4db4f10e7f0119ea9c8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "643c5132_7e13cd55",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-06-24T12:45:29Z",
       "side": 1,
       "message": "I would move it the end of the tfm_hal_platform_init function, to separate test and prod code.",
+      "revId": "fedc7c3bac924eba68d4db4f10e7f0119ea9c8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ed8ec9_2c11ed42",
+        "filename": "platform/ext/target/arm/mps3/an552/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-06-27T08:20:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "643c5132_7e13cd55",
       "revId": "fedc7c3bac924eba68d4db4f10e7f0119ea9c8dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
