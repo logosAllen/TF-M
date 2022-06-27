@@ -42,6 +42,8 @@ extern "C" {
  */
 #define PSA_DOORBELL            (0x00000008u)
 
+#define PSA_SIG_CONNECT_ACK     (0x00000002u)
+
 /* PSA message types */
 /* An IPC message type that indicates a new connection. */
 #define PSA_IPC_CONNECT         (-1)
