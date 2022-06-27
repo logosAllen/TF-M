@@ -52,6 +52,24 @@
       "parentUuid": "cf1f607e_dcc75225",
       "revId": "778957b5e2615a8cf538ead136c705a36720bdbc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40df72d1_c4e9c06d",
+        "filename": "platform/ext/target/arm/rss/manifest/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-27T12:29:55Z",
+      "side": 1,
+      "message": "Ah, right.\n\nI am confused by the meaning of the DEPENDENCIES property now though. If that can be removed, it does not look like a real dependency? I also assumed that the dependencies influenced the order on which the services were going to be initialised, but if I understand correctly that\u0027s not the case.\n\nAnyway, the patch here is correct. I am basically just wondering if we should remove the ITS dependency from the general crypto service manifest at some point.",
+      "parentUuid": "2216a5d2_814f80c1",
+      "revId": "778957b5e2615a8cf538ead136c705a36720bdbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
