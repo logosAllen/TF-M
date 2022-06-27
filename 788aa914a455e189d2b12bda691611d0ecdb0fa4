@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84785d1_78081f11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T06:33:59Z",
+      "side": 1,
+      "message": "Besides the manifest, I\u0027d suggest to introduce a wrapper function in attestation partition to decouple it from measure boot service.\n\n    - Add a config CONFIG_TFM_PLATFORM_MEASURE_BOOT (I guess there is one already).\n      RSS enables this flag in platform config.cmake\n    - If CONFIG_TFM_PLATFORM_MEASURE_BOOT is one, attest_encode_sw_components_array() calls a platform-defined tfm_platform_measure_boot_sw_components().\n      tfm_platform_measure_boot_sw_components() is implemented in RSS platform folder. RSS calls measure boot service inside the function.\n    - Otherwise, attest_encode_sw_components_array() is implemented as default one.\n    - RSS provides a specific initial attestation manifest to bind the dependencies.\n\nIt is not a good practice to add a 3rd-party partition specific configurations and implementation inside a fundamental PSA RoT service.",
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf5ca43_2e331457",
+        "filename": "secure_fw/partitions/initial_attestation/attest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T06:33:59Z",
+      "side": 1,
+      "message": "Is it called somewhere inside initial attestation?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1430c6_17183233",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T06:33:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure about if it is a \"public\".\nIf it is only used inside initial attestation, it is not public from my own point of view.\nWhen other services call initial attestation or platforms port initial attestation, it is transparent to them.",
+      "range": {
+        "startLine": 533,
+        "startChar": 3,
+        "endLine": 533,
+        "endChar": 10
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb078d6_0aca342d",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T06:33:59Z",
+      "side": 1,
+      "message": "Is it used inside initial attestation token generation?",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 31
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810e6ecf_a4e3c622",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T06:33:59Z",
+      "side": 1,
+      "message": "I\u0027d suggest to split the input and output.\n\n    size_t buf_size,\n    size_t *boot_record_len\n\nIt sometimes brings trouble to mix the input/output size/length. It is not an interface across 2 PEs/modes. Feel free to use more arguments/registers to make the code more straightforward.",
+      "range": {
+        "startLine": 551,
+        "startChar": 19,
+        "endLine": 551,
+        "endChar": 34
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3ae943_75a3f691",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T06:33:59Z",
+      "side": 1,
+      "message": "weak_dependencies is for test purpose only. Only regression test is allowed to use this field.\nhttps://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/docs/tfm_test_partitions_addition.rst#n47\n\nI\u0027d suggest to provide specific initial attestation manifest in RSS, to override the default one.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
