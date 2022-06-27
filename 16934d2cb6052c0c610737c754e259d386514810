@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015d8cc5_2070e1e5",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T02:55:56Z",
+      "side": 1,
+      "message": "The logic looks good to me.\n\nJust a minor comment: if later another component adds default NV counter definitions or other OTP stuff in the backend.c, does it mean the component config flag shall be added as well like\n\n    $\u003c$\u003cOR:$\u003cAND:$\u003cBOOL:${DEFAULT_NV}\u003e,\u003c$OR:$\u003cBOOL:${PS}\u003e,$\u003cnew one\u003e\u003e\u003e,$\u003cBOOL:${DEFAULT_OTP}\u003e\u003e:backend.c\u003e\n\nIf so, as this line cannot be wrapped, the logic and this line may become more and more difficult to read or understand.\nAny alternative to make it more easy to extend?",
+      "revId": "16934d2cb6052c0c610737c754e259d386514810",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7f9978_bff04d26",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T02:55:56Z",
+      "side": 1,
+      "message": "Is this include necessary when TFM_PARTITION_PROTECTED_STORAGE is OFF?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "16934d2cb6052c0c610737c754e259d386514810",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
