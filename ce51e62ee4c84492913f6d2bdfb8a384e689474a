@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "414e1e48_cab6c5a1",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T02:18:04Z",
+      "side": 1,
+      "message": "This file is for arch version other than v80m, which has no baseline support.",
+      "parentUuid": "3c37d59c_60bdb6f8",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba62c87b_6d17d91e",
         "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
         "patchSetId": 4
@@ -89,6 +113,72 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7ddf364_20d0e2f9",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T02:18:04Z",
+      "side": 1,
+      "message": "S16-S31 can be skipped, but not for the reason you listed here.\n\nTS controls if callee would be pushed WHEN EXCEPTION happens. This code is for jumping to NS, we need to considerate if there are data left in FP registers.\n\nBut not like v8.0m, v8.1 clear costs only one instruction here and no harm to clear more, let\u0027s clear all registers here.",
+      "parentUuid": "f1ed58cc_8b8d6b4a",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09717260_a79cd8c2",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T02:18:04Z",
+      "side": 1,
+      "message": "Dont need to:\n\nMVE got two versions, integer version and FP version. All FP releated features (FPU and FPMVE) would have VPU.",
+      "parentUuid": "ba62c87b_6d17d91e",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e463d8c9_39409773",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T02:18:04Z",
+      "side": 1,
+      "message": "From the investigating on toolchain code I guess it is regarded as low priority, but let\u0027s try to clear it for v8.1:\n\n- VPR collects FPSCR, but needs a pattern to clear bits and then vmsr to it.\n- So use FPSCR_nzcvqc is nicer, only one MSR instruction could set.",
+      "parentUuid": "005366d6_76ff453c",
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "872d119c_6edf3087",
         "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
         "patchSetId": 4
@@ -100,6 +190,30 @@
       "writtenOn": "2022-06-24T10:50:59Z",
       "side": 1,
       "message": "is \"s\" needed here? Seems there is no conditional instructions following.",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c60399_952b56b3",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T02:18:04Z",
+      "side": 1,
+      "message": "This file is also for baseline compatibility, need to support the most fundamental instructions. See:\n\nhttps://developer.arm.com/documentation/dui0497/a/the-cortex-m0-instruction-set/instruction-set-summary?lang\u003den",
+      "parentUuid": "872d119c_6edf3087",
       "range": {
         "startLine": 29,
         "startChar": 12,
@@ -129,6 +243,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecbead6e_537bf2f9",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T02:18:04Z",
+      "side": 1,
+      "message": "Can be skipped here, but is not because TS bit.",
+      "parentUuid": "6fa2174d_40aa2155",
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de7395cd_e1f42c7a",
         "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
         "patchSetId": 4
@@ -146,6 +278,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a920f378_908e1540",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T02:18:04Z",
+      "side": 1,
+      "message": "This is less significant:\n\n- Only FPSCR_nzcvqc needs to be considerate, but access these partial bit instead of FULL FPSCR is doable in v8.1 only. Other bits contains control bits, which is dangerous to modify them.\n\n- VMRS/VMSR to this register raises FPCA again.\n\nHence I tend to no touching it here.",
+      "parentUuid": "de7395cd_e1f42c7a",
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c54352e_a014fd68",
         "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
         "patchSetId": 4
@@ -157,6 +307,30 @@
       "writtenOn": "2022-06-24T10:50:59Z",
       "side": 1,
       "message": "Is \"s\" needed here?",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "ce51e62ee4c84492913f6d2bdfb8a384e689474a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a803e86d_ee56c1d3",
+        "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T02:18:04Z",
+      "side": 1,
+      "message": "For mainline it can be removed - the habit for baseline.",
+      "parentUuid": "1c54352e_a014fd68",
       "range": {
         "startLine": 50,
         "startChar": 12,
