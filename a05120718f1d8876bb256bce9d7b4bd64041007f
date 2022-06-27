@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8739b311_35ba7662",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T03:20:31Z",
+      "side": 1,
+      "message": "It is enough logically. (that is why I said \"even more perfect\" :) )\n\nMy purpose was to make the Library model + TZ pair more clear. By default, Library model is OFF. I was wondering enforcing TZ as ON in Library model specific config might make it more clear.",
+      "parentUuid": "5634affc_cd45a03b",
+      "revId": "a05120718f1d8876bb256bce9d7b4bd64041007f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84acc0f1_124f0864",
         "filename": "config/config_default.cmake",
         "patchSetId": 10
