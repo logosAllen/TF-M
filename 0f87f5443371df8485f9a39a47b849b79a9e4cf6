@@ -94,6 +94,30 @@
       },
       "revId": "0f87f5443371df8485f9a39a47b849b79a9e4cf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ab4e36_f733a8d5",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-27T06:10:01Z",
+      "side": 1,
+      "message": "In my opinion, the check is essential. If tfm set PS_CRYPTO_AEAD_ALG to PSA_ALG_GCM, but not enable PSA_WANT_ALG_GCM. The build is okay, but it will run to stuck. It may cause user some time to debug the reason. While with these check, it can avoid the careless mistake.\n\n\nI agreed David\u0027s comment that \"From the point of view of PS, the underlying crypto library shall be transparent. Otherwise, if a platform integrates a crypto library other than mbed tls, the check here will fail.\" After a second thinking, I would like to add these check in crypto partition, although it may involves ps partition switch \"TFM_PARTITION_PROTECTED_STORAGE\" into crypto partition, I think it is okay. Since \"TFM_PARTITION_PROTECTED_STORAGE\" and \"PS_CRYPTO_AEAD_ALG\" are tfm default cmake config, we just use them to judge in cmake file.\n\nWhat\u0027s your opinion?",
+      "parentUuid": "90199346_d4fb79e4",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "0f87f5443371df8485f9a39a47b849b79a9e4cf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
