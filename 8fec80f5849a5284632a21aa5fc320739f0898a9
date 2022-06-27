@@ -22,6 +22,30 @@
       },
       "revId": "8fec80f5849a5284632a21aa5fc320739f0898a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ccdb9a_48ef3203",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-27T19:27:17Z",
+      "side": 1,
+      "message": "Hmmm. It\u0027s going to end up being three lines if we restrict it to 80 characters, which isn\u0027t ideal. This is the wording form our legal department. I guess changing the line breaks would probably be ok, but I wonder whether it might be better to use two lines, one of which is 82 characters rather than 3, all less than 80.",
+      "parentUuid": "31687442_66bdda08",
+      "range": {
+        "startLine": 3,
+        "startChar": 54,
+        "endLine": 3,
+        "endChar": 69
+      },
+      "revId": "8fec80f5849a5284632a21aa5fc320739f0898a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
