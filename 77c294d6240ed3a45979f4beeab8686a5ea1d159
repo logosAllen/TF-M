@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20cf23a7_b54daaa0",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-27T19:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bcccefe_abd5eb5a",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 76
+      },
+      "revId": "77c294d6240ed3a45979f4beeab8686a5ea1d159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af7bcff7_8da25776",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d41be70_9a451d2b",
+        "filename": "secure_fw/partitions/ns_agent_tz/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-27T19:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af7bcff7_8da25776",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "77c294d6240ed3a45979f4beeab8686a5ea1d159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3329ead7_12cf1f35",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-27T04:54:51Z",
       "side": 1,
       "message": "tab",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "77c294d6240ed3a45979f4beeab8686a5ea1d159",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3294c292_24a293e8",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-27T19:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3329ead7_12cf1f35",
       "range": {
         "startLine": 46,
         "startChar": 0,
