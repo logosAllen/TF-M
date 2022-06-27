@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64ec428_f4017df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-27T04:21:17Z",
+      "side": 1,
+      "message": "LGTM.\n\nJust a minor suggestion: can TZ_ENABLED be set as OFF automatically by MULTI_CORE/NS_ANGENT_MAILBOAX in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/tfm_ipc_config_default.cmake?\n\n    if (MULTI_CORE/MAILBOX)\n        set(TFM_TZ_ENABLED OFF ...)\n    endif\n\nTherefore, we can leave those dual-core platform config.cmake as it is and they don\u0027t have to maunally set TZ_ENABLED as OFF (at least so far)",
+      "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
