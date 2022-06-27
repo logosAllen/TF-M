@@ -16,6 +16,24 @@
       "message": "Is this needed to override any specific default config of the crypto service? Could you highlight which one(s) just for reference?",
       "revId": "778957b5e2615a8cf538ead136c705a36720bdbc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1f607e_dcc75225",
+        "filename": "platform/ext/target/arm/rss/manifest/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-27T09:44:55Z",
+      "side": 1,
+      "message": "I think it\u0027s the dependency on ITS as described in the commit message. 😉",
+      "parentUuid": "f5d32599_e1d91e4a",
+      "revId": "778957b5e2615a8cf538ead136c705a36720bdbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
