@@ -377,7 +377,6 @@ void spm_fill_message(struct conn_handle_t *conn_handle,
     /* Clear message buffer before using it */
     spm_memset(&conn_handle->msg, 0, sizeof(psa_msg_t));
 
-    THRD_SYNC_INIT(&conn_handle->ack_evnt);
     conn_handle->service = service;
     conn_handle->p_client = GET_CURRENT_COMPONENT();
     conn_handle->caller_outvec = caller_outvec;
@@ -517,7 +516,7 @@ void update_caller_outvec_len(struct conn_handle_t *handle)
      * Or if it is a SFN message, it does not have owner thread state either.
      */
     if ((!is_tfm_rpc_msg(handle)) && (handle->sfn_magic != TFM_MSG_MAGIC_SFN)) {
-        TFM_CORE_ASSERT(handle->ack_evnt.owner->state == THRD_STATE_BLOCK);
+        TFM_CORE_ASSERT(handle->p_client->thrd.state == THRD_STATE_BLOCK);
     }
 
     for (i = 0; i < PSA_MAX_IOVEC; i++) {
