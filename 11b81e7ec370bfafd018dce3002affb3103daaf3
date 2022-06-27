@@ -33,6 +33,24 @@
       "message": "A sidenote:\n\nI won\u0027t require an update in this patch but this switch name is likely to be changed when we start to update the configuration system, to ease the config implementation. The name should follow a pattern like CONFIG_TFM_*, can be CONFIG_TFM_TRUSTZONE or similar.\n\n",
       "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc18bb52_5d21e9a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-27T20:10:00Z",
+      "side": 1,
+      "message": "I like the idea, but I think if we go that way then it would make sense to remove TZ_ENABLED from config_default.cmake and to just set it in the three model-specific cmake files, like the two ns_agent partition flags. That then also addresses your other comment...\n\nBut to me it\u0027s then a little strange because we\u0027d be setting TZ_ENABLED in those three files and also then testing it to decide whether to enable ns_agent_tz. Or we get rid of that second test and everything becomes based on multi-core again:\n\nif (TFM_MULTI_CORE_TOPOLOGY)\n    set(TFM_PARTITION_NS_AGENT_MAILBOX ON  CACHE BOOL \"Enable Non-Secure Mailbox Agent partition\")\n    set(TFM_TZ_ENABLED                 OFF         CACHE BOOL      \"Enable use of TrustZone to transition between NSPE and SPE\")\n    set(TFM_PARTITION_NS_AGENT_TZ      OFF  CACHE BOOL \"Enable Non-Secure TrustZone Agent partition\")\nelse()\n    set(TFM_PARTITION_NS_AGENT_MAILBOX OFF  CACHE BOOL \"Enable Non-Secure Mailbox Agent partition\")\n    set(TFM_TZ_ENABLED                 ON          CACHE BOOL      \"Enable use of TrustZone to transition between NSPE and SPE\")\n    set(TFM_PARTITION_NS_AGENT_TZ      ON  CACHE BOOL \"Enable Non-Secure TrustZone Agent partition\")\nendif()\n\nThat feels a little odd to me, because it seems to put TZ_ENABLED at the wrong level of the hierarchy.\n\nI also tried to figure out how to turn TZ_ENABLED off for v6/v7 platforms, but I wasn\u0027t convinced that I could do that reliably :-)",
+      "parentUuid": "e64ec428_f4017df0",
+      "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
