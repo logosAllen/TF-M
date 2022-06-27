@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed5308d_8ee6fd0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T00:34:47Z",
+      "side": 1,
+      "message": "I assumed CONFIG_TFM_ENABLE_CP10CP11 is for enabling hardware;\nAnd CONFIG_TFM_FLOAT_ABI for ABI type, so this flag should be useless anymore?",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "3ebd4d74b400a4c62a20e0ed51bbd8bb9b60da17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ce534af9_59432858",
