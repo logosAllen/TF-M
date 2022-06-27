@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31687442_66bdda08",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-27T12:27:56Z",
+      "side": 1,
+      "message": "Hi Chris, better way to update this line change?\n\nWe dont have 80char limit in TFM wide, but for SPM I\u0027d like to require a 80 column as it brings better code viewing experience (and easier gerrit review).",
+      "range": {
+        "startLine": 3,
+        "startChar": 54,
+        "endLine": 3,
+        "endChar": 69
+      },
+      "revId": "8fec80f5849a5284632a21aa5fc320739f0898a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
