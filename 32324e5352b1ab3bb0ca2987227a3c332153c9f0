@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50b201b_7071eae2",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-28T02:51:19Z",
+      "side": 1,
+      "message": "do we need to add PSA_WANT_KEY_TYPE_AES check here?",
+      "range": {
+        "startLine": 1045,
+        "startChar": 9,
+        "endLine": 1045,
+        "endChar": 25
+      },
+      "revId": "32324e5352b1ab3bb0ca2987227a3c332153c9f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
