@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7892379d_d58c34d8",
+        "filename": "bl1/bl1_1/shared_lib/interface/crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-28T14:01:49Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7a0e68_417f35b7",
+        "filename": "bl1/bl1_2/lib/pq_crypto/mbedtls-pq-cfg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-28T14:01:49Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5914db69_71deda49",
+        "filename": "bl1/bl1_2/lib/pq_crypto/pq_crypto_mbedtls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-28T14:01:49Z",
+      "side": 1,
+      "message": "Is it okay to use one that can be optimized out? Why not use mbedtls\u0027s version?",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447fd52e_bc4f210b",
+        "filename": "bl1/config/bl1_config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-28T14:01:49Z",
+      "side": 1,
+      "message": "Should be ON by default?",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0188d9_57e63d0e",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-28T14:01:49Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218683b8_57419d3e",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-28T14:01:49Z",
+      "side": 1,
+      "message": "Is this a fault hardening thing? Since otherwise it looks guaranteed to be equal as there\u0027s no way of breaking out of the loop early.",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
