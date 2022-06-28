@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865e0234_fdcded45",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-28T06:12:11Z",
+      "side": 1,
+      "message": "Can I suggest to print vecs according to in_len/out_len length?\n\n    if (in_len \u003e 0) {\n        SPMLOG_DBGMSGVAL(\"in_vec[0].len\u003d\", req-\u003ein_vec[0].len);\n    }\n    if (in_len \u003e 1) {\n        SPMLOG_DBGMSGVAL(\"in_vec[1].len\u003d\", req-\u003ein_vec[1].len);\n    }\n\nOtherwise, the invalid lengths can be confusing even though in_len/out_len specifies the length.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 59
+      },
+      "revId": "c1adf95d9d270503d8d307d4782ac60635affd54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf431ef_cfd0b04f",
+        "filename": "platform/ext/target/arm/rss/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-28T06:12:11Z",
+      "side": 1,
+      "message": "Is cmse_check_address_range() available in platforms implementation if TZ is not enabled?\nCMSE is based on TZ.",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "c1adf95d9d270503d8d307d4782ac60635affd54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
