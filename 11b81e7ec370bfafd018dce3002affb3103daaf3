@@ -69,6 +69,24 @@
       "parentUuid": "cc18bb52_5d21e9a1",
       "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6a32ee_4b9cd12e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-28T03:45:35Z",
+      "side": 1,
+      "message": "Thanks Chris. I\u0027m wondering who shall set TZ_ENABLED and NS_AGENT_MAILBOX.\nI\u0027m inclined to let platform/usage scenario decide it and prevent end users touching them via build command line. Otherwise, misconfiguration may break the platform implementation. It makes more sense in single Armv8-M platform as TZ is a always enabled hardware feature.\n\nImo, TZ_ENABLED and NS_AGENT_MAILBOX(MULTI_CORE_TOPOLOGY now) shall be hard-coded in platform specific config.make. Therefore, TZ_ENABLED and NS_AGENT_MAILBOX becomes TF-M internal cmake config and transparent to end users. It can simplify the TF-M config (remove it from config_default.cmake) and may make the logic less strange.\n\nThe config may look like\n\nIn tfm_library_default_config.cmake, enable TZ_ENABLED unconditionally\n\n    set(CONFIG_TFM_TZ_ENABELD ON)\n\nIn tfm_sfn/ipc_default_config.cmake, depends on whether NS_AGENT_MAILBOX is on.\n\n    if (NS_AGENT_MAILBOX/MULIT_CORE_TOPOLOGY)\n        set(CONFIG_TFM_TZ_ENABLED OFF)\n    else()\n        set(CONFIG_TFM_TZ_ENABLED ON)\n    endif()\n\n    if (CONFIG_TFM_TZ_ENABLED)\n        set(TFM_PARTITION_NS_AGENT_TZ ON)\n    else()\n        set(TFM_PARTITION_NS_AGENT_TZ OFF)\n    endif()\n\nIn a single-core Armv8-M platform\n\n    // do nothing\n\nIn a multi-core or mixed topology\n\n    set(NS_AGENT_MAILBOX/MULIT_CORE_TOPOLOGY ON)\n\nIn config_default.cmake\n\n    // do nothing\n\nIn config_check.cmake\n\n    invalid_check(check what?)",
+      "parentUuid": "bcd0c323_e9603317",
+      "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
