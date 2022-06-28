@@ -34,6 +34,24 @@
       "parentUuid": "70aac4a6_f932abf7",
       "revId": "f559a0949802c4352aa2daca997bf74dbd91e4cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a8f311_acc865ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-28T07:25:01Z",
+      "side": 1,
+      "message": "\"weak_dependenies\" is what I invented for these.\nBut it is not exactly the same as what we are talking about here.\nIt does not specify what are the conditions and most importantly it is not compatible with FF-M.",
+      "parentUuid": "ed961372_c7ad8e1f",
+      "revId": "f559a0949802c4352aa2daca997bf74dbd91e4cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
