@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac064e4e_f4d1c5f1",
+        "filename": "bl1/bl1_1/shared_lib/interface/crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-28T15:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7892379d_d58c34d8",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbfebd41_f20fe1cb",
@@ -71,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68aac03_15bfa0f9",
+        "filename": "bl1/bl1_2/lib/interface/pq_crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-28T15:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2f3b18_47ca35cc",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 55
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c7a0e68_417f35b7",
@@ -94,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa70de39_d490a0d6",
+        "filename": "bl1/bl1_2/lib/pq_crypto/mbedtls-pq-cfg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-28T15:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c7a0e68_417f35b7",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5914db69_71deda49",
@@ -107,6 +179,30 @@
       "writtenOn": "2022-06-28T14:01:49Z",
       "side": 1,
       "message": "Is it okay to use one that can be optimized out? Why not use mbedtls\u0027s version?",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94fd551_70ae81a5",
+        "filename": "bl1/bl1_2/lib/pq_crypto/pq_crypto_mbedtls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-28T15:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5914db69_71deda49",
       "range": {
         "startLine": 17,
         "startChar": 4,
@@ -142,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fd3ee11_00d12abe",
+        "filename": "bl1/bl1_2/lib/pq_crypto/pq_crypto_mbedtls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-28T15:43:54Z",
+      "side": 1,
+      "message": "We need to use CC312 hardware hashing, and the only way to do that without redefining symbols is to include the CC runtime driver and entirety of mbedtls in ROM, which I don\u0027t want to do.\n\nInstead, we have a thin wrapper around the mbedtls hash functions that redirects them to the ROM CC driver.",
+      "parentUuid": "aa123787_d9484431",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "447fd52e_bc4f210b",
         "filename": "bl1/config/bl1_config_default.cmake",
         "patchSetId": 2
@@ -153,6 +273,30 @@
       "writtenOn": "2022-06-28T14:01:49Z",
       "side": 1,
       "message": "Should be ON by default?",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cd6781_ecd17b55",
+        "filename": "bl1/config/bl1_config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-28T15:43:54Z",
+      "side": 1,
+      "message": "I\u0027m going to turn in on by default for RSS. Not sure it should be blanked default on as it\u0027s experimental.",
+      "parentUuid": "447fd52e_bc4f210b",
       "range": {
         "startLine": 20,
         "startChar": 40,
@@ -186,6 +330,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8007a3ac_3174de47",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-28T15:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f0188d9_57e63d0e",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "218683b8_57419d3e",
@@ -199,6 +367,30 @@
       "writtenOn": "2022-06-28T14:01:49Z",
       "side": 1,
       "message": "Is this a fault hardening thing? Since otherwise it looks guaranteed to be equal as there\u0027s no way of breaking out of the loop early.",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda554d1_c06b1c1b",
+        "filename": "platform/ext/accelerator/cc312/bl1/cc312_rom_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-28T15:43:54Z",
+      "side": 1,
+      "message": "Yes it\u0027s a fault hardening thing - someone (I want to say David hu?) requested it on the original BL1 review, and it\u0027s copied from the oneshot sha256 below.",
+      "parentUuid": "218683b8_57419d3e",
       "range": {
         "startLine": 57,
         "startChar": 8,
