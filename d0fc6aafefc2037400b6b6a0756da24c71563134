@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec8ceda_6c3780a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-28T23:04:57Z",
+      "side": 1,
+      "message": "Actually, I\u0027m not convinced that this version works.\n\nTFM_TZ_ENABLED is set in config_default.cmake, which is read after tfm_ipc_config_default.cmake, so I don\u0027t think TFM_PARTITION_NS_AGENT_TZ gets set (which makes the CI verfification a little odd, to say the least)",
+      "revId": "d0fc6aafefc2037400b6b6a0756da24c71563134",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

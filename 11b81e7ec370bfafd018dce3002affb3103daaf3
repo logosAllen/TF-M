@@ -87,6 +87,24 @@
       "parentUuid": "bcd0c323_e9603317",
       "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ce78f8_15aa2a93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-28T23:04:57Z",
+      "side": 1,
+      "message": "I am starting to think that TFM_TZ_ENABLED is a bit misleading. Incorporating Ken\u0027s comment about config leads me to CONFIG_TFM_USE_TRUSTZONE, which makes it clear that it determines whether to *use* TZ.\n\nI agree that it doesn\u0027t make much sense for them to be set on the command line - they should probably be fixed for the platform.\n\nI don\u0027t like the idea of deriving TZ from multi-core firstly because conceptually they seem to be at the same level (\"how do the NSPE and SPE run?\") and secondly because would mean that the TZ flag is pointless and we\u0027re effectively back to just using the multi-core flag, with no way towards any of the other possibilities we\u0027ve envisioned. We could require all platforms to specify both multi-core and TZ (or at least whichever they need to be ON), which is a little inconvenient for the majority, but does make sense conceptually and would allow us to reliably derive the ns_agent settings in the model-specific cmakefiles.",
+      "parentUuid": "9b6a32ee_4b9cd12e",
+      "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
