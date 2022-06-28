@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c0358d_47815e54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-06-28T09:19:08Z",
+      "side": 1,
+      "message": "Hi David,\n\nMeasured boot is closely related to the attestation service (it is a part of it originally).\nI think enabling a separate measured boot partition - which is still closely linked to the service - when the complexity of the measured boot functionalities increases is just a natural step forward.\nWhen this extra complexity is not required it is simply disabled and the attestation partition uses the original method (TFM_PARTITION_MEASURED_BOOT is off by deafult).\nThe only platform specific part of the measured boot partition would be the number of measurement slots. Please correct me Maulik if I\u0027m wrong.\n\nTherefore I would keep this dependecy at a platform independent level, and keep using the the measured boot API in the attestation service if the partition is enabled.\n\nWhat do you think?",
+      "parentUuid": "e84785d1_78081f11",
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf5ca43_2e331457",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-27T06:33:59Z",
       "side": 1,
       "message": "Is it called somewhere inside initial attestation?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7972cfd8_18573758",
+        "filename": "secure_fw/partitions/initial_attestation/attest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-06-28T09:19:08Z",
+      "side": 1,
+      "message": "Not yet, it is here for future use cases (such as providing support for CCA attestation - for attestation key derivation to be more specific).\nShould we remove it for now, or is it okay to keep it?",
+      "parentUuid": "faf5ca43_2e331457",
       "range": {
         "startLine": 76,
         "startChar": 0,
