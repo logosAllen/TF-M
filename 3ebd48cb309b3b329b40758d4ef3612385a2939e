@@ -16,6 +16,23 @@
       "message": "CI failure on STM32 seems to be a known issue affecting the CI right now.",
       "revId": "3ebd48cb309b3b329b40758d4ef3612385a2939e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37bef9b_b86c9d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-28T13:53:31Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/blue/organizations/jenkins/tf-m-nightly-for-test/detail/tf-m-nightly-for-test/148/pipeline/112/ nightly run for PSA driver interface specific builds available in CI.",
+      "revId": "3ebd48cb309b3b329b40758d4ef3612385a2939e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
