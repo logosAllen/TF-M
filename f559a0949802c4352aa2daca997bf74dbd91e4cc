@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70aac4a6_f932abf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-28T07:04:52Z",
+      "side": 1,
+      "message": "Indeed, the check shall be added to align with manifest dependencies.\n\nHowever, it might be necessary to enhance conditional dependence in the manifest.\nPlatform service and NV counter are required only if PS_ROLLBACK_PROTECTION is enabled.\nSimilarly, Crypto service is only required when PS_ENCRYPTION is enabled.\nSo I\u0027m wondering if PSA spec supports combination of multiple conditions.",
+      "revId": "f559a0949802c4352aa2daca997bf74dbd91e4cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
