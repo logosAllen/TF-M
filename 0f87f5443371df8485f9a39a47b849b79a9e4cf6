@@ -166,6 +166,30 @@
       },
       "revId": "0f87f5443371df8485f9a39a47b849b79a9e4cf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16325ceb_62628bc4",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-28T09:55:01Z",
+      "side": 1,
+      "message": "My key point is: the check implementation in this patch has serious side effects.\n\nI\u0027d clarify that I\u0027m not persuading you to not check PS AEAD alg against crypto settings. Instead, I\u0027d expect a more reasonable implementation. I have concerns about the current implementation, not the check concept itself.\n\nHere are my observations on the current implementation:\n- You insist to use PSA_WANT_XXX to check PS configs. However, PSA_WANT_XXX is mbed TLS specific configs and mbed TLS shall be transparent to and decoupled from PS. It is neither sensible to include Mbed TLS specific config to add PSA_WANT_XXX definitions.\n- You link PS to Crypto service but Crypto doesn\u0027t depend on PS. It violates the dependencies defined in PSA specs.\n\nI will be very happy if PS AEAD alg check is implemented with a more sensible mechanism, which requires:\n- A proper set of flags to indicate the AEAD algs supported in TF-M Crypto service, rather than in the underlying crypto library.\n- Crypto service and its build shall not be affected by PS specific check.\n\nBut I\u0027m not sure the two condition above can be satisfied.\nI\u0027d rather get rid of this check if the check itself brings more troubles, compared to the benefit it has.",
+      "parentUuid": "25534a02_99a3f0c1",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "0f87f5443371df8485f9a39a47b849b79a9e4cf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
