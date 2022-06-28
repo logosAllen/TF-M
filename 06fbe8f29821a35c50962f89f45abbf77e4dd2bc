@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "665fe060_1bc5ecbe",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-28T08:21:53Z",
+      "side": 1,
+      "message": "\"The boundary contains the partition\u0027s memory accessibility information\"",
+      "range": {
+        "startLine": 341,
+        "startChar": 22,
+        "endLine": 342,
+        "endChar": 13
+      },
+      "revId": "06fbe8f29821a35c50962f89f45abbf77e4dd2bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fb46bf_dbd2f3bb",
+        "filename": "docs/technical_references/design_docs/hardware_abstraction_layer.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-28T08:21:53Z",
+      "side": 1,
+      "message": "memory access check shall be performed based on boundary.",
+      "range": {
+        "startLine": 342,
+        "startChar": 21,
+        "endLine": 343,
+        "endChar": 25
+      },
+      "revId": "06fbe8f29821a35c50962f89f45abbf77e4dd2bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "560a277c_daec3dbe",
         "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
         "patchSetId": 12
