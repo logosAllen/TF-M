@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ff1d957_3ad456f7",
+        "filename": "secure_fw/partitions/initial_attestation/attest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-06-28T09:26:57Z",
+      "side": 1,
+      "message": "For me, if the code is going to be used in the future, we should keep it. If this function is not being called right now, I expect the compiler to optimise it out. Let us wait for other opinions.",
+      "parentUuid": "7972cfd8_18573758",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad1430c6_17183233",
         "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
         "patchSetId": 1
