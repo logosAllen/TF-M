@@ -51,6 +51,24 @@
       "parentUuid": "e64ec428_f4017df0",
       "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd0c323_e9603317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-28T02:00:54Z",
+      "side": 1,
+      "message": "TZ_ENABLED should be a switch being set due to dependencies, but this is not doable at the current stage as there is no configuration dependency set system (only invalid_config?).\n\nSomething like this:\n\n   if NS_AGENT_TZ \u003d\u003d ON\n       TZ_ENABLED \u003d\u003d ON /* Turn on depending feature */",
+      "parentUuid": "cc18bb52_5d21e9a1",
+      "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
