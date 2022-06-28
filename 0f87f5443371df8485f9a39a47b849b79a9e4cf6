@@ -190,6 +190,30 @@
       },
       "revId": "0f87f5443371df8485f9a39a47b849b79a9e4cf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1713228b_cf65bf9b",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-28T10:13:15Z",
+      "side": 1,
+      "message": "to clarify, the following requirement:\n\n\"A proper set of flags to indicate the AEAD algs supported in TF-M Crypto service, rather than in the underlying crypto library.\"\n\nCan\u0027t be fulfilled (and shouldn\u0027t be implemented just for this purpose). The TF-M Crypto service is just a shim layer towards the underlying library that implements the PSA Crypto APIs. It\u0027s the library that gets configured (in our case using the PSA_WANT_* defines). The only configuration options allowed in the shim layer are the enable/disable of each module of the shim, but the shim itself won\u0027t have knowledge of the algorithms supported or implemented by the underlying library without directing access the configuration at build time of the library.\n\nIf the decision is to avoid looking into the configuration of the library, the solution is then to move the check on the AEAD algorithm at runtime only (i.e. add a better print in the PS log that will clarify that it hangs due to unsupported request to the crypto service).",
+      "parentUuid": "16325ceb_62628bc4",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "0f87f5443371df8485f9a39a47b849b79a9e4cf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
