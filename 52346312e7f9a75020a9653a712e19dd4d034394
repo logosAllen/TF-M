@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "847e1940_b9839b79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-06-28T01:13:23Z",
+      "side": 1,
+      "message": "This version doesn\u0027t work because of the ordering of the various cmake files.\n\ntfm_ipc_config_default.cmake is read before config_default.cmake, which sets TFM_TZ_ENABLED, so TFM_PARTITION_NS_AGENT_TZ doesn\u0027t get set to ON.\n",
+      "revId": "52346312e7f9a75020a9653a712e19dd4d034394",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
