@@ -16,6 +16,24 @@
       "message": "The restructure looks great to me.\nJust 2 minor issues:\n- The 2nd level indexes in the side bar have different behaviors:\n  \"Platform selection\" and \"Design documents\" are pure content table with extending button.\n  \"Building\" and \"Integration Guide\" has content but they also have extending button. It might mislead readers that they are just table of content as well (After I read \"Platform selection\", I directly clicked the extending button of \"Building\" and looked for building instructions for a while)\n- Should \"Running TF-M examples\" be still put under \"Building\"? It is more like Arm platform specific platform instructions. Shall we move it under Arm platform folder?",
       "revId": "7cb1c16d9613f4c51fde8c817c071be188e6cdab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d3325c_615ed37b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-06-29T10:12:32Z",
+      "side": 1,
+      "message": "Thanks David for the notes to strucute. \nThis is a continuation of restructuring work with minimum content change to avoid debates and quick review. \nFuture work on content improvement is planned with many updates like:\nThe \"Running TF-M examples\" planned to replace with \"Build Hello world\" and move \"TF-M tests\" into a separate section (+ PSA Arch tests)",
+      "parentUuid": "70adc009_dd1646d7",
+      "revId": "7cb1c16d9613f4c51fde8c817c071be188e6cdab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
