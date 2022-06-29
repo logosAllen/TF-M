@@ -105,6 +105,24 @@
       "parentUuid": "9b6a32ee_4b9cd12e",
       "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a79f54_22b5be87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T03:54:59Z",
+      "side": 1,
+      "message": "\u003e leads me to CONFIG_TFM_USE_TRUSTZONE\nIt sounds much better.\n\n\u003e We could require all platforms to specify both multi-core and TZ\nIt makes sense to me based on the assumption that TZ and mailbox may be both enabled in future. I\u0027m either unable to find out a scalable enough solution to cover both current and future configs.\nJust a minor issue from my point of view that it might be a bit strange to let Armv6/Armv7 dual-core platform to explicitly disable CONFIG_TFM_USE_TRUSTZONE. Does it make sense to disable it automatically if the arch doesn\u0027t support trustzone? Technically it is possible as preload.cmake is included at the very first.",
+      "parentUuid": "f2ce78f8_15aa2a93",
+      "revId": "11b81e7ec370bfafd018dce3002affb3103daaf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
