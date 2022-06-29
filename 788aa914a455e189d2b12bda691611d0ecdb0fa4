@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06bd1e48_b3d85968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T07:43:24Z",
+      "side": 1,
+      "message": "Hi David, I agree to you that measured boot is a critical part of Initial attestation functionalities. The default measurement boot does be implemented inside initial attestation implementation actually (To be honest, I personally think it can be more flexible and it looks to trouble you).\n\nAs Initial Attestation is a fundamental PSA RoT service defined in PSA, I\u0027d prefer to keep its implementation as general as possible. Measurement boot, including measurement boot service and the current implementation, is eventually a platform specific implementation. It concerns me that platform specific boot data structure and description schemes are directly embedded into Initial Attestation.\n\nIf you look at other RoT service implementation, if a service depends on another one (Crypto-\u003eITS, PS-\u003eITS), it just simply calls the API function, without involving the callee service\u0027s internal details.\n\nI\u0027d suggest to add a PLATFORM_DEFAULT_ATTEST_SW_COMPONENT flag and define a PAL function (for example attest_encode_sw_components_array()), to better isolate initial attestation from other SPs.\nIt is set ON by default and initial attestation will follow the current implementation under this PAL.\nRSS can disable this flag and implement its specific SW component encoding in PAL function. It can put under measurement boot service or RSS platform.\n\nI\u0027d like to highlight that other developers may follow your current proposal to add their own measurement boot or boot data fetch in initial attestation. It may also bring side effect and impact your implementation. A more sensible way is to avoid any platform specific code here.",
+      "parentUuid": "75c0358d_47815e54",
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf5ca43_2e331457",
@@ -97,6 +115,30 @@
       "side": 1,
       "message": "For me, if the code is going to be used in the future, we should keep it. If this function is not being called right now, I expect the compiler to optimise it out. Let us wait for other opinions.",
       "parentUuid": "7972cfd8_18573758",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52999262_e8a5080f",
+        "filename": "secure_fw/partitions/initial_attestation/attest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T07:43:24Z",
+      "side": 1,
+      "message": "Agree to Maulik. It is a good practice to add new code until it is actually used.",
+      "parentUuid": "8ff1d957_3ad456f7",
       "range": {
         "startLine": 76,
         "startChar": 0,
