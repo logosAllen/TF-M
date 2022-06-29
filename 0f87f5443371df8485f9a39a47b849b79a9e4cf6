@@ -262,6 +262,30 @@
       },
       "revId": "0f87f5443371df8485f9a39a47b849b79a9e4cf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f230ad_68089899",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-29T07:25:55Z",
+      "side": 1,
+      "message": "Thanks, David and Antonio.\nHave not find a suitable way to compare PS AEAD alg selection against Crypto service general flags, will abandon this patch for current stage.\nWill continue investigate it in the future.",
+      "parentUuid": "4dba8e7d_bab4510e",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "0f87f5443371df8485f9a39a47b849b79a9e4cf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
