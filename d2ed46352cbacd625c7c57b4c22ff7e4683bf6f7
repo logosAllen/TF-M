@@ -332,6 +332,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c021baab_99f12891",
+        "filename": "bl1/bl1_2/lib/pq_crypto/pq_crypto_mbedtls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-29T08:44:14Z",
+      "side": 1,
+      "message": "ah of course missed the part where this is integrated with the rest of mbed TLS based flow. All good then, thanks!",
+      "parentUuid": "46197d6b_3cfca566",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "d2ed46352cbacd625c7c57b4c22ff7e4683bf6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "447fd52e_bc4f210b",
