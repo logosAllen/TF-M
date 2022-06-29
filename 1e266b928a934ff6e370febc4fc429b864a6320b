@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28747e58_e1ec992e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T09:26:18Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move this partition document into measured boot service folder and put a reference in RSS platform doc.",
+      "revId": "1e266b928a934ff6e370febc4fc429b864a6320b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1783b1c_1830a69a",
+        "filename": "docs/integration_guide/services/tfm_measured_boot_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T09:26:18Z",
+      "side": 1,
+      "message": "Imo, it is unnecessary to highlight the \"TF-M\" prefix.\nIt is not a TF-M native secure partition or PSA defined secure partition.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "1e266b928a934ff6e370febc4fc429b864a6320b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7a8d51_95bad57f",
+        "filename": "docs/integration_guide/services/tfm_measured_boot_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T09:26:18Z",
+      "side": 1,
+      "message": "Please move measured boot interfaces file under the SP own folder and export them to build/interface folder during build.\nIt is preferred to hold TF-M native definitions or PSA definitions under interface folder.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "1e266b928a934ff6e370febc4fc429b864a6320b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea21a280_7b627ce1",
+        "filename": "docs/integration_guide/services/tfm_measured_boot_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T09:26:18Z",
+      "side": 1,
+      "message": "unnecessary to add tfm prefix.",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "1e266b928a934ff6e370febc4fc429b864a6320b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
