@@ -16,6 +16,57 @@
       "message": "all comments assessed",
       "revId": "e1a0870e2f4f050adf49837e7e37910cfb894eb4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbb2004_1f665a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-06-29T11:38:09Z",
+      "side": 1,
+      "message": "It\u0027s nice to have good!",
+      "revId": "e1a0870e2f4f050adf49837e7e37910cfb894eb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aadc5977_b524247a",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-06-29T11:38:09Z",
+      "side": 1,
+      "message": "It should be PSA_WANT_KEY_TYPE_AES I think. Actually there are many instances of this in this file. You can replace them all if you want.",
+      "revId": "e1a0870e2f4f050adf49837e7e37910cfb894eb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e8de30_29e67877",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-06-29T11:38:09Z",
+      "side": 1,
+      "message": "It should be PSA_WANT_KEY_TYPE_CHACHA20. Multiple instances of this as well.",
+      "revId": "e1a0870e2f4f050adf49837e7e37910cfb894eb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
