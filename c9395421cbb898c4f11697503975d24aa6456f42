@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1fdb484_ad5a943f",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T09:25:33Z",
+      "side": 1,
+      "message": "Please avoid adding this partition ID here. It is supposed to be platform specific and assigned by platform developers case by case.",
+      "range": {
+        "startLine": 199,
+        "startChar": 3,
+        "endLine": 199,
+        "endChar": 65
+      },
+      "revId": "c9395421cbb898c4f11697503975d24aa6456f42",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b7475d_d2b5fe98",
+        "filename": "secure_fw/partitions/measured_boot/tfm_measured_boot_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T09:25:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it is necessary to support Library model in current RSS usage scenario.",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "c9395421cbb898c4f11697503975d24aa6456f42",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
