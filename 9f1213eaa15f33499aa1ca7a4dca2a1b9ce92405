@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbe718b_9ad48999",
+        "filename": "platform/ext/target/arm/mps3/an552/test_interrupt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-06-29T07:56:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6d33d3a_f269d45e",
+      "range": {
+        "startLine": 105,
+        "startChar": 23,
+        "endLine": 105,
+        "endChar": 26
+      },
+      "revId": "9f1213eaa15f33499aa1ca7a4dca2a1b9ce92405",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30185d27_d41ee282",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-29T07:35:07Z",
       "side": 1,
       "message": "As mentioned, if you want to check non_zero, you may need to change the function name.",
+      "range": {
+        "startLine": 106,
+        "startChar": 19,
+        "endLine": 106,
+        "endChar": 43
+      },
+      "revId": "9f1213eaa15f33499aa1ca7a4dca2a1b9ce92405",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed64ccab_008fba76",
+        "filename": "platform/ext/target/arm/mps3/an552/test_interrupt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-06-29T07:56:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30185d27_d41ee282",
       "range": {
         "startLine": 106,
         "startChar": 19,
