@@ -72,6 +72,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f07dbcb_a64c05e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-29T17:22:14Z",
+      "side": 1,
+      "message": "I would say that the implementation we are adding here is actually the more general, portable one.\n\nAs I understand it, the current attestation implementation looks for boot measurements stored by MCUBoot in the shared boot data region in TLV format. It\u0027s a smaller implementation, so good for code size, but only works if:\n- BL1 does not create boot measurements\n- BL2 is implemented with MCUBoot, which stores measurements in the shared boot data region\n- There are no boot measurements sent to the SPE from the NSPE/other processors\nThose three seem to be true for all the platforms we currently support, but not for RSS.\n\nSo the implementation we\u0027re adding here is more flexible. The attestation service uses the measured boot partition as its database of boot measurements. It calls the tfm_measured_boot_read_measurement() API to fetch the values in the format defined by the service API. It doesn\u0027t need any details about how those measurements were put into the measured boot partition or about how they were originally encoded by the bootloader(s).\n\nIn fact, the most general solution would be for the measured boot service to be the only way for attestation to get boot measurements. :) The MCUBoot data sharing could be hidden behind the standard measured boot API. But it won\u0027t be acceptable because it\u0027d add quite a bit of code size for platforms that only want the MCUBoot measurements.\n\nSo I think what we have here is a reasonable compromise: the attestation service has two boot measurement backends, one that collects TLVs from the shared boot data and one that calls a service to get values. Looking at the code, maybe it can be cleaned up a bit to more clearly separate out the two backends.",
+      "parentUuid": "fff9b517_84a42fdc",
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf5ca43_2e331457",
@@ -249,6 +267,30 @@
       "writtenOn": "2022-06-27T06:33:59Z",
       "side": 1,
       "message": "weak_dependencies is for test purpose only. Only regression test is allowed to use this field.\nhttps://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/docs/tfm_test_partitions_addition.rst#n47\n\nI\u0027d suggest to provide specific initial attestation manifest in RSS, to override the default one.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de70cd97_aa17e0a8",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-29T17:22:14Z",
+      "side": 1,
+      "message": "Agree that putting this in an RSS platform manifest is better than the weak dependency and we should change it in this patch. But I also think this is a bit of a limitation of the manifests that we should address at some point, that dependencies cannot be conditional on build config. There have been a few instances where this has been a problem:\n- On the mailing list, Chris wanted to configure PS_ROLLBACK_PROTECTION\u003dOFF. It should be possible to configure PS this way, rollback protection isn\u0027t mandatory, but the dependencies in the manifest block it from working.\n- If ITS is disabled then the Crypto manifest has to be modified to remove the ITS dependency. This was needed for the RSS platform, but it\u0027s also quite possible that someone could make an IoT device with only OTP and no flash, and duplicating the manifests is quite a heavyweight solution.\n- We ran into this problem with the test partition and fixed it with the weak_dependencies, but the solution doesn\u0027t help anyone other than the tests.",
+      "parentUuid": "fb3ae943_75a3f691",
       "range": {
         "startLine": 49,
         "startChar": 0,
