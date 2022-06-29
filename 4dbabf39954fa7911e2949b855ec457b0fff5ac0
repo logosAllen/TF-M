@@ -16,6 +16,24 @@
       "message": "Does Corstone-1000 also need the OTP in BL1 or is it not used there?",
       "revId": "4dbabf39954fa7911e2949b855ec457b0fff5ac0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb45d071_e7061da4",
+        "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-29T16:33:59Z",
+      "side": 1,
+      "message": "Last time I checked CS1000 was using platform_bl2 for their BL1, so this should cover it.",
+      "parentUuid": "3e8f49ec_6676b4b0",
+      "revId": "4dbabf39954fa7911e2949b855ec457b0fff5ac0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
