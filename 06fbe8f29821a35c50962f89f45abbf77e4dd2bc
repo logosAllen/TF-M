@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63f64674_fcc642bc",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-29T02:27:17Z",
+      "side": 1,
+      "message": "I\u0027m referring to this particular change.\nThe original code was:\nif ((attr \u0026 TFM_HAL_ACCESS_READABLE) \u0026\u0026 (attr \u0026 TFM_HAL_ACCESS_WRITABLE))",
+      "parentUuid": "70f06533_ccdba23c",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 76
+      },
+      "revId": "06fbe8f29821a35c50962f89f45abbf77e4dd2bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2223a5bf_84c79856",
         "filename": "platform/ext/target/arm/mps2/an521/mmio_defs.h",
         "patchSetId": 12
