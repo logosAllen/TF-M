@@ -34,6 +34,24 @@
       "parentUuid": "3e8f49ec_6676b4b0",
       "revId": "4dbabf39954fa7911e2949b855ec457b0fff5ac0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831eb940_4cf962a4",
+        "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-06-29T16:35:56Z",
+      "side": 1,
+      "message": "I\u0027ve also checked - it builds fine and has the right symbols in output",
+      "parentUuid": "eb45d071_e7061da4",
+      "revId": "4dbabf39954fa7911e2949b855ec457b0fff5ac0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
