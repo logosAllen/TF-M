@@ -201,6 +201,8 @@ SECTIONS
         *psa_lifecycle.*(.rodata*)
         *tfm_log_raw.*(.text*)             /* NXP */
         *tfm_log_raw.*(.rodata*)
+        *tfm_psa_call_pack.*(.text*)
+        *psa_interface_svc.*(.text*)
         . = ALIGN(32);
     } > FLASH
     Image$$TFM_UNPRIV_CODE$$RO$$Base = ADDR(.TFM_UNPRIV_CODE);
