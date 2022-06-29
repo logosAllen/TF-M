@@ -256,6 +256,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0df24e5_ee16e7c0",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-29T03:15:48Z",
+      "side": 1,
+      "message": "Define a composite type READWRITE can save one more time AND operation here. A tiny opt.",
+      "parentUuid": "63f64674_fcc642bc",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 76
+      },
+      "revId": "06fbe8f29821a35c50962f89f45abbf77e4dd2bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2223a5bf_84c79856",
         "filename": "platform/ext/target/arm/mps2/an521/mmio_defs.h",
         "patchSetId": 12
