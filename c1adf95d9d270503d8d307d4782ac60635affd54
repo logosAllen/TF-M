@@ -93,6 +93,30 @@
       },
       "revId": "c1adf95d9d270503d8d307d4782ac60635affd54",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123d9ced_70f0ac9b",
+        "filename": "platform/ext/target/arm/rss/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-29T06:15:15Z",
+      "side": 1,
+      "message": "ACK. Sorry I forgot that it was a Armv8-m core",
+      "parentUuid": "08d0c96c_85c7597b",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "c1adf95d9d270503d8d307d4782ac60635affd54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
