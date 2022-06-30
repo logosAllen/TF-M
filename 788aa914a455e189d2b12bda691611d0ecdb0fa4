@@ -90,6 +90,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "735ede78_14121691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-30T09:00:10Z",
+      "side": 1,
+      "message": "Hi Jaime, thanks a lot for the details.\nI fully agree with you that measurement boot is more general and we can make two backends temporarily.\nAs I commented previously, how those measurements are organized and fetch is out of scope of initial attestation (that\u0027s why I thought the current TLV based implementation was not flexible).\n\nIt would be very nice if the code can be cleaned up a bit. I guess, at the very beginning, a simple PAL function can be defined to hide the SW component differences to enable the integration of measured boot service quickly.\nLater we can abstract the whole measurements fetch operations.",
+      "parentUuid": "5f07dbcb_a64c05e9",
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf5ca43_2e331457",
@@ -315,6 +333,30 @@
       "side": 1,
       "message": "The weak_dependencies can help in this case as well.\nThe question is: do you want the Secure Partitions to be portable and re-usable in other PSA projects?\nIf it is intended to be TF-M-specific Secure Partitions, then it\u0027s fine to apply the \"weak_dependencies\".\nPortability is the main concern of weak_dependencies.",
       "parentUuid": "de70cd97_aa17e0a8",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712faa09_83958bec",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-06-30T09:00:10Z",
+      "side": 1,
+      "message": "I\u0027m concerned about whether dependency actually takes effect if weak dependency is allowed in actual production. If a \"weak\" dependency is not enabled, from the perspective of this SP, can it figure out whether it is allowed or not? It may not fully understand the whole use case.\nA \"strong\" dependency is more reliable in actual use case.\n\nCurrent PSA FF-M manifest definition cannot satisfy more and more use cases. We are collecting those requirements and will feedback to PSA FF-M.",
+      "parentUuid": "82224ddf_3a710452",
       "range": {
         "startLine": 49,
         "startChar": 0,
