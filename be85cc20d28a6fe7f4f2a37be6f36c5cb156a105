@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abc70a0_39bd337f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-06-30T09:15:04Z",
+      "side": 1,
+      "message": "Deref of ${PLATFORM_DIR} in some places.",
+      "revId": "be85cc20d28a6fe7f4f2a37be6f36c5cb156a105",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19597041_220ba751",
+        "filename": "platform/ext/target/lairdconnectivity/common/core/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-06-30T09:15:04Z",
+      "side": 1,
+      "message": "${PLATFORM_DIR}",
+      "revId": "be85cc20d28a6fe7f4f2a37be6f36c5cb156a105",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a4371f_bb632a26",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-06-30T09:15:04Z",
+      "side": 1,
+      "message": "${PLATFORM_DIR}",
+      "revId": "be85cc20d28a6fe7f4f2a37be6f36c5cb156a105",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
