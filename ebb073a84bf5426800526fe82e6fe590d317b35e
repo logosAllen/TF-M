@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2528cd_800461b1",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-06-30T09:49:07Z",
+      "side": 0,
+      "message": "This is not required anymore.\nconfigure_file() is optional on manifest lists.\nAnd it is performed only to get the paths of manifests.\nIn those cases, the paths must be absolute path.\nThe rule has been documented in the next patch.",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "ebb073a84bf5426800526fe82e6fe590d317b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
