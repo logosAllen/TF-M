@@ -16,6 +16,24 @@
       "message": "I wonder if docs/platform/arm/index.rst should be docs/platform/ext/arm/index.rst because the rest of the patch seems to move files from platform/arm to platform/ext/arm",
       "revId": "bcbd9f66bfdb1e86ffc05182e4cdca1070710041",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d280e44_85adaf22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-06-30T06:55:51Z",
+      "side": 1,
+      "message": "I think it\u0027s other way around. All platforms\u0027 documentation moved 2 levels up: remove \u0027ext/target\u0027 from paths as unnecessary.",
+      "parentUuid": "3d69fd01_2b9d27cf",
+      "revId": "bcbd9f66bfdb1e86ffc05182e4cdca1070710041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
