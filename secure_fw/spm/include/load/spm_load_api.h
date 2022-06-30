@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -21,12 +21,18 @@
 /* Length of extendable variables in partition load type */
 #define LOAD_INFO_EXT_LENGTH                        (2)
 /* Argument "pldinf" must be a "struct partition_load_info_t *". */
+#if CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
+#define LOAD_INFO_IRQS_LENGTH(pldinf)                                  \
+    (pldinf)->nirqs * sizeof(struct irq_load_info_t)
+#else
+#define LOAD_INFO_IRQS_LENGTH(pldinf)                       (0)
+#endif
 #define LOAD_INFSZ_BYTES(pldinf)                                       \
     (sizeof(*(pldinf)) + LOAD_INFO_EXT_LENGTH * sizeof(uintptr_t) +    \
      (pldinf)->ndeps * sizeof(uint32_t) +                              \
      (pldinf)->nservices * sizeof(struct service_load_info_t) +        \
      (pldinf)->nassets * sizeof(struct asset_desc_t) +                 \
-     (pldinf)->nirqs * sizeof(struct irq_load_info_t))
+     LOAD_INFO_IRQS_LENGTH(pldinf))
 
 /* 'Allocate' stack based on load info */
 #define LOAD_ALLOCED_STACK_ADDR(pldinf)    (*((uintptr_t *)(pldinf + 1)))

@@ -67,7 +67,9 @@ struct partition_load_info_t {
     uint32_t        ndeps;              /* Dependency number                */
     uint32_t        nservices;          /* Service number                   */
     uint32_t        nassets;            /* Asset numbers                    */
+#if CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
     uint32_t        nirqs;              /* Number of IRQ owned by Partition */
+#endif
 } __attribute__((aligned(4)));
 
 #endif /* __PARTITION_DEFS_H__ */

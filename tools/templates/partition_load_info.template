@@ -123,7 +123,9 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
         .ndeps                      = {{(manifest.name|upper + "_NDEPS")}},
         .nservices                  = {{(manifest.name|upper + "_NSERVS")}},
         .nassets                    = {{(manifest.name|upper + "_NASSETS")}},
+{% if config_impl['CONFIG_TFM_FLIH_API'] == '1' or config_impl['CONFIG_TFM_SLIH_API'] == '1' %}
         .nirqs                      = {{(manifest.name|upper + "_NIRQS")}},
+{% endif %}
     },
 {% if config_impl['CONFIG_TFM_SPM_BACKEND_IPC'] == '1' or manifest.model == "IPC" %}
     .stack_addr                     = (uintptr_t){{manifest.name|lower}}_stack,
