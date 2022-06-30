@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce3f5bb_f9fbe0f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-30T13:54:53Z",
+      "side": 1,
+      "message": "The change looks like it works, but it does mean that it\u0027s effectively mandatory for each platform to configure these two CMake flags. I don\u0027t think we currently have any other build flags like that? If so, it probably should be documented somehow.",
+      "revId": "0b063fa8fc472dbe3c14f555cc24b021ca1f2451",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83814f9e_a6cfc959",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-06-30T13:54:53Z",
+      "side": 1,
+      "message": "Looks like this default doesn\u0027t have any effect since it\u0027s after the PARTITION flags are configured.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 115
+      },
+      "revId": "0b063fa8fc472dbe3c14f555cc24b021ca1f2451",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
