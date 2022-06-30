@@ -33,6 +33,24 @@
       "message": "Hmmm, I\u0027m wondering whether we shall also check PSA_WANT_KEY_TYPE_AES or CHACHA is enabled.\nThose configs above are cipher modes. CCM is considered as pure AEAD mode but actually AES-CCM is also used as cipher alg.\n\nBut I\u0027m not sure how to pair mode to CHACHA.",
       "revId": "c74ad5977499b7e3b2c54ad50b5c756e135a66d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d0e7d6_c31cbb29",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-06-30T10:04:25Z",
+      "side": 1,
+      "message": "I think I am missing something here in general. Those PSA_WANT_* shouldn\u0027t be mandatory, but it looks like that we\u0027re requiring all of them to be enabled?\n\ni.e. if \u003ctfm_module_enabled\u003e AND (any of those PSA_WANT_* id disabled) then throw an error.",
+      "parentUuid": "97a67594_de9f661f",
+      "revId": "c74ad5977499b7e3b2c54ad50b5c756e135a66d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
