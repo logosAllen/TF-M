@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f1508e_610b93ce",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-30T06:53:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "978c17e6_b3d5a329",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "38ace6d0138aae490bd233c811d08e956ef1edd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa2753b5_7fca2152",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-30T06:38:35Z",
       "side": 1,
       "message": "I\u0027d suggest to skip this check. It shall be covered by Mbed TLS internal check.\nThis file shall only focus on TFM_CRYPTO_XXX \u003c-\u003e PSA_WANT_XXX. Otherwise, this check file can become longer and longer.",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 42
+      },
+      "revId": "38ace6d0138aae490bd233c811d08e956ef1edd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc42393_1a27e78b",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-06-30T06:53:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa2753b5_7fca2152",
       "range": {
         "startLine": 72,
         "startChar": 12,
