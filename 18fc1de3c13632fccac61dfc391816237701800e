@@ -79,6 +79,30 @@
       "message": "I\u0027d suggest to put this into another note block",
       "revId": "18fc1de3c13632fccac61dfc391816237701800e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c064a05_7c3333b1",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-07-01T05:58:06Z",
+      "side": 1,
+      "message": "I only find 2 versions of 10.3 in ARM Developer website -- 10.3-2021.07 \u0026 10.3-2021.10.\n2021.07 version is not recommended for FPU because of the vulnerability.",
+      "parentUuid": "96098fda_9839f896",
+      "range": {
+        "startLine": 33,
+        "startChar": 37,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "18fc1de3c13632fccac61dfc391816237701800e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
