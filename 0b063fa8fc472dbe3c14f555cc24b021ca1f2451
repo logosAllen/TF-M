@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ff5b3db_6400eb0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-01T07:03:32Z",
+      "side": 1,
+      "message": "Imo, eventually USE_TRUSTZONE and MULTI_CORE_TOPOLOGY shall be set only by platform config.cmake. So it looks sensible to me to remove MULTI_CORE_TOPOLOGY default setting from config_default.cmake (it shall be fixed in platform configuration and unnecessary to export it to end users)\n\nPerhaps we can set default values in ipc/library/sfn default cmake. Therefore only dual-core platforms have to explicitly configure USE_TRUSTZONE and MULTI_CORE_TOPOLOGY. Single-core platforms are kept as it is now.",
+      "parentUuid": "8ce3f5bb_f9fbe0f9",
+      "revId": "0b063fa8fc472dbe3c14f555cc24b021ca1f2451",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83814f9e_a6cfc959",
         "filename": "config/config_default.cmake",
         "patchSetId": 13
