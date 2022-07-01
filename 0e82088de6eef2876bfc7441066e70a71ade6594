@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db537e2c_667aed46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-01T02:37:56Z",
+      "side": 1,
+      "message": "Think more on how to make the code more neat:\n\n- \u0027#ifdef\u0027 affects code reading a bit. Check if we can put the load irqs into a dedicated file. and use contional source adding in the build system.\n- \u0027#ifdef\u0027 in a structure is the same issue. Use prefined preprocessor to deal with configurable members, such as:\n\n\nOPTIONAL_FIELD(IRQ_USED, uint32_t, nirqs);\n\nAnd move this OPTIONAL into a dedicated header file.\n\nThis IRQ_USED should be derived by the configuration system, depends on parsing the manifests.\n\nMark this task as low priority, before checked with configuration system update.",
+      "revId": "0e82088de6eef2876bfc7441066e70a71ade6594",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
