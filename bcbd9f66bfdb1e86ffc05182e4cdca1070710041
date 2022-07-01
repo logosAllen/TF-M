@@ -34,6 +34,69 @@
       "parentUuid": "3d69fd01_2b9d27cf",
       "revId": "bcbd9f66bfdb1e86ffc05182e4cdca1070710041",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98361e12_88f921f3",
+        "filename": "docs/platform/arm/index.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-01T07:16:53Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it is necessary to mention AN521 and AN519.",
+      "revId": "bcbd9f66bfdb1e86ffc05182e4cdca1070710041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea4828a_b5b13f10",
+        "filename": "docs/platform/arm/index.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-01T07:16:53Z",
+      "side": 1,
+      "message": "If I understand correctly, both can run on both FVP and MPS3 platform.\nSo probably need Mark help to clarify the description here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "bcbd9f66bfdb1e86ffc05182e4cdca1070710041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9752bc9e_309556a2",
+        "filename": "docs/platform/arm/index.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-01T07:16:53Z",
+      "side": 1,
+      "message": "trailing space",
+      "range": {
+        "startLine": 12,
+        "startChar": 42,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "bcbd9f66bfdb1e86ffc05182e4cdca1070710041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
