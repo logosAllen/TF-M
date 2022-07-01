@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b163b99a_74e04e46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-01T01:33:41Z",
+      "side": 1,
+      "message": "\u0027waitobj\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "0cde396166d6532f9088cd929e37ccfeebb6092d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2dd8f07_41560c2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-01T01:33:41Z",
+      "side": 1,
+      "message": "model",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "0cde396166d6532f9088cd929e37ccfeebb6092d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9cc488_d5cba18c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-01T01:33:41Z",
+      "side": 1,
+      "message": "The thread state is controlled by the \u0027waitobj\u0027, and this \u0027waitobj\u0027 is affected by the signals and replies. If replies can be represented in signals, the \u0027waitobj\u0027 can be removed, which improves efficiency.\n\nThis patch creates an internal signal for replies and updated related code place.",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "0cde396166d6532f9088cd929e37ccfeebb6092d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
