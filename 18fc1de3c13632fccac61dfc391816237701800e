@@ -16,6 +16,69 @@
       "message": "FPU docs built from this patch is here. \nhttps://ci.trustedfirmware.org/job/tf-m-build-docs/7078/artifact/trusted-firmware-m/build/docs/user_guide/html/index.html",
       "revId": "18fc1de3c13632fccac61dfc391816237701800e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96098fda_9839f896",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-01T03:50:38Z",
+      "side": 1,
+      "message": "So do other 10.3 versions throw this warning?",
+      "range": {
+        "startLine": 33,
+        "startChar": 37,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "18fc1de3c13632fccac61dfc391816237701800e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efdf388a_1dd55809",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-01T03:50:38Z",
+      "side": 1,
+      "message": "Why use MAY?\n\nI guess \"may report\" is good enough.",
+      "range": {
+        "startLine": 33,
+        "startChar": 48,
+        "endLine": 33,
+        "endChar": 67
+      },
+      "revId": "18fc1de3c13632fccac61dfc391816237701800e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8e1c42_2571baaf",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-01T03:50:38Z",
+      "side": 1,
+      "message": "I\u0027d suggest to put this into another note block",
+      "revId": "18fc1de3c13632fccac61dfc391816237701800e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
