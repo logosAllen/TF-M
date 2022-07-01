@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b4783c_a8e3f9dd",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-01T02:10:21Z",
+      "side": 1,
+      "message": "How about NV_COUNTER_ID_SIZE?\nThe check at line #197 is using it, probably should align with it.",
+      "range": {
+        "startLine": 203,
+        "startChar": 19,
+        "endLine": 203,
+        "endChar": 37
+      },
+      "revId": "a77925f209c95eec155291a9da8f8549f82801c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d379a3_9e09c1ba",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-01T02:10:21Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 225,
+        "startChar": 19,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "a77925f209c95eec155291a9da8f8549f82801c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6d52fd_4233d38c",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-01T02:10:21Z",
+      "side": 1,
+      "message": "Should be INPUT_BUFFER_SIZE.\nPlease note in the SFN backend, the messages do not have a copy for Secure Partitions. After psa_read, the msg-\u003ein_size would be changed. Using msg-\u003ein_size to check the read bytes would be invalid.\n\nWould you mind checking all the psa_read occurrences to make sure this did not happen?",
+      "range": {
+        "startLine": 295,
+        "startChar": 19,
+        "endLine": 295,
+        "endChar": 34
+      },
+      "revId": "a77925f209c95eec155291a9da8f8549f82801c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386311f0_dd4321f7",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-01T02:10:21Z",
+      "side": 1,
+      "message": "Should be psa_status_t as well.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 23
+      },
+      "revId": "a77925f209c95eec155291a9da8f8549f82801c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b328d5a1_e64746e2",
+        "filename": "secure_fw/partitions/platform/tfm_platform.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-01T02:10:21Z",
+      "side": 1,
+      "message": "As the max number of stateless_handle is limited (32), usually it\u0027s recommended to use one single stateless service in one Secure Partition only.\nAnd use the \"type\" parameter in psa_call (\"type\" member in psa_message_t) to distinguish different stateless services within the Secure Partition.\n\nThere would be some tricky issues, but easy to fix.\n\nBesides, please update the stateless_handle assignments into the secure_partition_addition document.",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "a77925f209c95eec155291a9da8f8549f82801c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
