@@ -6,4 +6,5 @@ Introduction
     :titlesonly:
     :hidden:
 
-.. include:: readme.rst
+    Trusted Firmware M <readme>
+    Secure Partition Manager <spm>
