@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c89c32_7ef02b7f",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-03T07:57:42Z",
+      "side": 1,
+      "message": "Those checks can be moved to cp_check.cmake.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 91
+      },
+      "revId": "af57959e1a60d3f7869d51e7647ec7a27a18b54a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe83071_bdc65571",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-03T07:57:42Z",
+      "side": 1,
+      "message": "I know very little about FP/MVE. The following configs look quite complicated to me.\n\nI\u0027d suggest to put default configs into cp_config_default.cmake.\nBesides, is it valid if I enabled CONFIG_TFM_FP but keep CONFIG_TFM_FLOAT_ABI \u003d\u003d soft?",
+      "revId": "af57959e1a60d3f7869d51e7647ec7a27a18b54a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8625d99_2f5c355f",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-03T07:57:42Z",
+      "side": 1,
+      "message": "It can be simplified as\n\n   if (defined(__FPU_USED) \u0026\u0026 (__FPU_USED \u003d\u003d 1U) ||\n       deinefed(__ARM_FEATURE_MVE) \u0026\u0026 (__ARM_FEATURE_MVE \u003e\u003d 1U)) \u0026\u0026\n      (CONFIG_TFM_FLOAT_ABI \u003e\u003d1 )",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 92
+      },
+      "revId": "af57959e1a60d3f7869d51e7647ec7a27a18b54a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359ad031_25d0a164",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-03T07:57:42Z",
+      "side": 1,
+      "message": "This new logic can be simplified as\n\n    if(CONFIG_TFM_FP)",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 29
+      },
+      "revId": "af57959e1a60d3f7869d51e7647ec7a27a18b54a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
