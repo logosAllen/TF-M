@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fed36d4_7a49cebe",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-04T09:58:06Z",
+      "side": 1,
+      "message": "Good point!\nFixed.",
+      "parentUuid": "98ed5de9_42898134",
+      "range": {
+        "startLine": 55,
+        "startChar": 82,
+        "endLine": 55,
+        "endChar": 93
+      },
+      "revId": "13cf28848a67edcfe8bd03983c573b33d8c6691d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2628d4f3_46641f40",
         "filename": "secure_fw/spm/include/load/spm_load_api.h",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-04T08:17:35Z",
       "side": 1,
       "message": "No need to change now.",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "13cf28848a67edcfe8bd03983c573b33d8c6691d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e639c42_74e667e1",
+        "filename": "secure_fw/spm/include/load/spm_load_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-04T09:58:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2628d4f3_46641f40",
       "range": {
         "startLine": 2,
         "startChar": 21,
