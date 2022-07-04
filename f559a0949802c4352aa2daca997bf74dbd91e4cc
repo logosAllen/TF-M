@@ -52,6 +52,23 @@
       "parentUuid": "ed961372_c7ad8e1f",
       "revId": "f559a0949802c4352aa2daca997bf74dbd91e4cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be785b8_be904163",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-04T03:18:28Z",
+      "side": 1,
+      "message": "I guess it is the most sensible way so far, while which implies that PS_ROLLBACK_PROTECTION shall be always enabled instead of being optional.\nAlthough it is reasonable in terms of PS SP use case, I\u0027d suggest to put a comment here for future enhancement.",
+      "revId": "f559a0949802c4352aa2daca997bf74dbd91e4cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
