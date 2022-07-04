@@ -114,8 +114,9 @@ __attribute__((naked)) void PendSV_Handler(void)
         "   stm     r2!, {r4-r7}                        \n"
         "   mov     r5, lr                              \n"
         "   subs    r2, #32                             \n" /* set SP to top */
-        "   stm     r0!, {r2, r3, r4, r5}               \n" /* Save curr ctx */
-        "   ldm     r1!, {r2, r3, r4, r5}               \n" /* Load next ctx */
+        "   stm     r0!, {r2, r5}                       \n" /* Save curr ctx */
+        "   ldm     r1!, {r2, r5}                       \n" /* Load next ctx */
+        "   ldr     r3, [r1]                            \n"
         "   mov     lr, r5                              \n"
         "   adds    r2, #16                             \n" /* Pop r4-r11 */
         "   ldm     r2!, {r4-r7}                        \n"

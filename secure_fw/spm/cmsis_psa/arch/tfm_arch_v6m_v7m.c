@@ -101,8 +101,8 @@ __attribute__((naked)) void PendSV_Handler(void)
         "   stm     r2!, {r4-r7}            \n"
         "   mov     r5, lr                  \n"
         "   subs    r2, #32                 \n" /* reset r2(SP) to top */
-        "   stm     r0!, {r2, r3, r4, r5}   \n" /* Save struct context_ctrl_t */
-        "   ldm     r1!, {r2, r3, r4, r5}   \n" /* Load ctx of next thread */
+        "   stm     r0!, {r2, r5}           \n" /* Save struct context_ctrl_t */
+        "   ldm     r1!, {r2, r5}           \n" /* Load ctx of next thread */
         "   mov     lr, r5                  \n"
         "   adds    r2, #16                 \n" /* Start of popping r4-r11 */
         "   ldm     r2!, {r4-r7}            \n"
