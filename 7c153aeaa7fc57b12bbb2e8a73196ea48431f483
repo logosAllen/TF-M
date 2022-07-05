@@ -16,6 +16,46 @@
       "message": "Removed any SPM model descriptions to avoid more confusions.",
       "revId": "7c153aeaa7fc57b12bbb2e8a73196ea48431f483",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39735e51_4bd63ef2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-05T12:07:35Z",
+      "side": 1,
+      "message": "Suggest moving this document under \u0027Design Documents\u0027 for further sorting out the right place for it.",
+      "revId": "7c153aeaa7fc57b12bbb2e8a73196ea48431f483",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47594014_334ef8a0",
+        "filename": "docs/introduction/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-05T12:07:35Z",
+      "side": 1,
+      "message": "Not sure if this is the right place for SPM intro because it breaks the high-level introduction of TF-M. I think the better places would be a topic in The Design docs.",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "7c153aeaa7fc57b12bbb2e8a73196ea48431f483",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
