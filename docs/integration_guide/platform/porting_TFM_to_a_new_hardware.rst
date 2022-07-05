@@ -227,6 +227,12 @@ config.cmake:
     This file is use to setup default build configuration for TF-M, see example
     below. [config_cmake_]
 
+install.cmake
+-------------
+
+    If there are platform-specific files that need to be installed, this file
+    can be provided to do that.
+
 
 startup files:
 ---------------
