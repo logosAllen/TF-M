@@ -16,6 +16,138 @@
       "message": "Tried my best to address or answer most of the comments.\nPlease have a look again.",
       "revId": "41d27ace7ea35450f92833a5716d493b847643ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f88fba0_a8cfc504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-05T11:24:27Z",
+      "side": 1,
+      "message": "Thanks, Kevin. \nA few minor (cosmetic) comments below. Also suggest to group short, relevant sentences into a paragraph for easier reading.",
+      "revId": "41d27ace7ea35450f92833a5716d493b847643ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7368c14d_00519dfd",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-05T11:24:27Z",
+      "side": 1,
+      "message": "a bit confusing is it a single option or 2 variants. In case of 2 options then how about split it in 2 lines and link them via \u0027OR;.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "41d27ace7ea35450f92833a5716d493b847643ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b459f361_97c2ee12",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-05T11:24:27Z",
+      "side": 1,
+      "message": "A bit difficult to follow due to similarities: \u0027manifest_list\u0027 vs \u0027manifest list\u0027 vs \u0027manifest-list\u0027. Suggest to merge the previous this and following sentences into a paragraph.",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 33
+      },
+      "revId": "41d27ace7ea35450f92833a5716d493b847643ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71125a47_5108c010",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-05T11:24:27Z",
+      "side": 1,
+      "message": "An inline format does not work inside emphasize. Suggest removing one of them.",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 38
+      },
+      "revId": "41d27ace7ea35450f92833a5716d493b847643ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83e76cf_76eb7915",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-05T11:24:27Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 213,
+        "startChar": 26,
+        "endLine": 213,
+        "endChar": 44
+      },
+      "revId": "41d27ace7ea35450f92833a5716d493b847643ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244ce705_0d70b829",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-05T11:24:27Z",
+      "side": 1,
+      "message": "How about `CMake.configure_filse()` or similar to mention the relation with CMake.",
+      "range": {
+        "startLine": 268,
+        "startChar": 8,
+        "endLine": 268,
+        "endChar": 24
+      },
+      "revId": "41d27ace7ea35450f92833a5716d493b847643ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
