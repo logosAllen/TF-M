@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fef5643_bbbebb3e",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-05T02:42:53Z",
+      "side": 1,
+      "message": "Because I found tfm_mbedcrypto_alt.c is also include tfm_mbedcrypto_include.h file. \ntfm_mbedcrypto_alt.c is added as source file in crypto_service_mbedtcrypto library which do not define xxx_MODULE_DISABLED macros.\nSo, I select the easy way to add crypto_check_config.h in the crypto partition files that need it.",
+      "parentUuid": "1f31f03a_96a3727b",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "b696878db518cedbd68e9cff889f6dbbcc29d407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d525179_961a4bba",
         "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
         "patchSetId": 10
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "169d86f8_81d592bb",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-05T02:42:53Z",
+      "side": 1,
+      "message": "some cipher modes are not enabled by tfm, but I would like to suggest to add all cipher modes check here like mbedtls does.",
+      "parentUuid": "5d525179_961a4bba",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "b696878db518cedbd68e9cff889f6dbbcc29d407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "432ef523_6ef6bb9a",
         "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
         "patchSetId": 10
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-04T08:59:37Z",
       "side": 1,
       "message": "It is an AEAD alg instead of a pure Cipher operation.",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "b696878db518cedbd68e9cff889f6dbbcc29d407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2fa547_d267b14b",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-05T02:42:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "432ef523_6ef6bb9a",
       "range": {
         "startLine": 39,
         "startChar": 14,
