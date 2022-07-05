@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cb81491_b0a53de7",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T03:03:16Z",
+      "side": 1,
+      "message": "I see. Thanks.\nI\u0027d suggest then to include this check header file in a common crypto file, which is always built. Perhaps cyrpto_init.c?\n\nActually it is unnecessary to include this header file in every alg c file.\nIt doesn\u0027t define any new definitions. Therefore .c file doesn\u0027t include anything from it.\nEach .h is included only once actually. So the check is actually executed once when a first crypto .c is built. The following includes in other .c actually don\u0027t take effect.",
+      "parentUuid": "7fef5643_bbbebb3e",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "b696878db518cedbd68e9cff889f6dbbcc29d407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d525179_961a4bba",
         "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
         "patchSetId": 10
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "some cipher modes are not enabled by tfm, but I would like to suggest to add all cipher modes check here like mbedtls does.",
       "parentUuid": "5d525179_961a4bba",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "b696878db518cedbd68e9cff889f6dbbcc29d407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a783630_31f19995",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T03:03:16Z",
+      "side": 1,
+      "message": "I don\u0027t we have to. Mbed TLS is a crypto library and therefore it shall support all the available modes.\n\nTF-M is a reference implementation which shall focus on common usage scenarios and use cases, such as TLS. It is necessary enough to focus on mandatory algs and modes.",
+      "parentUuid": "169d86f8_81d592bb",
       "range": {
         "startLine": 29,
         "startChar": 5,
