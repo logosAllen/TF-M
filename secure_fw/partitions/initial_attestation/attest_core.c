@@ -648,11 +648,19 @@ attest_create_token(struct q_useful_buf_c *challenge,
 
 #ifdef INCLUDE_TEST_CODE /* Remove them from release build */
     attest_get_option_flags(challenge, &option_flags, &key_select);
+    if (option_flags) {
+        /* If any option flags are provided (TOKEN_OPT_OMIT_CLAIMS or
+         * TOKEN_OPT_SHORT_CIRCUIT_SIGN) always select ECDSA with SHA-256
+         * for testing purposes.
+         */
+        cose_algorithm_id = T_COSE_ALGORITHM_ES256;
+    } else
 #endif
-
-    attest_err = attest_get_t_cose_algorithm(&cose_algorithm_id);
-    if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
-        return attest_err;
+    {
+        attest_err = attest_get_t_cose_algorithm(&cose_algorithm_id);
+        if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
+            return attest_err;
+        }
     }
 
     /* Get started creating the token. This sets up the CBOR and COSE contexts
