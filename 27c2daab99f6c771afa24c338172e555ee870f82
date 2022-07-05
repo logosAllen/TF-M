@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51fa043f_ae28f0fe",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "\"TF-M Secure Partition Manager\" alone is good enough.",
+      "parentUuid": "d8ea0771_7ae51c8d",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 4
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f832e29_c82d9c54",
         "filename": "docs/introduction/spm.rst",
         "patchSetId": 2
@@ -161,6 +185,316 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16c94ef2_ae32bdb7",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "First of all, if the two items below has a formal name \"runtime model\", it is confusing or unnecessary then to call them as \"backend\".\nSecondly, it might be more confusing to call them \"model\" as well.\nFrom my own point of view, \"model\" is an abbrev of \"runtime model\" and therefore it is very straightforward to use \"model\".\n\"backend\" then sounds redundant.\n\nSo I\u0027m wondering whether \"backend\" is the TF-M specific implementation scheme of PSA \"runtime model\".\nI guess there is some background design purpose of \"backend\".\nDoes it make sense to firstly describe the term of \"TF-M SPM models\" and explain why they are implemented as \"backend\". Besides, avoid mixing \"model\" and \"backend\" in this document.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755a7b15_ac17f024",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "It is unclear about \"rich\" security requirements.\n\"designed for ultra resource-constrained devices\" is clear enough under TF-M  context.",
+      "range": {
+        "startLine": 30,
+        "startChar": 73,
+        "endLine": 30,
+        "endChar": 77
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21196ee2_87379b07",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "It is why the following VS. section shall be put above.",
+      "range": {
+        "startLine": 33,
+        "startChar": 60,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32fad324_ff2ee857",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a715a0f1_12e95cc5",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "might?\nCan you specify the isolation situation?",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53a884a_bee3926f",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "It would be more clear without mixing \"models\" and \"backend\"",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3fe747_6b5a04f1",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "whether",
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86ac36b_b7d317f0",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "\"compared to SFN backend\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f50f765_9f619959",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "better to specify the type of performance: latency?",
+      "range": {
+        "startLine": 45,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f69882_926db7d3",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "memory footprint can be more accurate.",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba6ecf4_8c6ba203",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "it supports higher level of isolation.\n\n\"richer security requirements\" is a very unclear definition.",
+      "range": {
+        "startLine": 45,
+        "startChar": 64,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1940ee16_5cb7c803",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move this section at the beginning.",
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cb03cb_369b604d",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "If so, I\u0027d prefer to call all of those terms as \"TF-M SPM models\", which is more easily distinguished from SP models.",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c573d999_ae0087c8",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "Is this a link?",
+      "range": {
+        "startLine": 68,
+        "startChar": 19,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b6a1818_8c80bb2b",
         "filename": "docs/introduction/spm.rst",
         "patchSetId": 2
@@ -172,6 +506,81 @@
       "writtenOn": "2022-07-04T07:24:59Z",
       "side": 1,
       "message": "Better to add a table here.",
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2152ed8d_14c1749a",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "Agree",
+      "parentUuid": "4b6a1818_8c80bb2b",
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919f8945_db676b01",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "I guess we shall specify the default selection in TF-M, if users don\u0027t care. Right?",
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af78c483_7537f7c5",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "Select backend in build command",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4aca623_278ff55c",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-05T02:42:35Z",
+      "side": 1,
+      "message": "Please put some build command examples here.",
       "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
