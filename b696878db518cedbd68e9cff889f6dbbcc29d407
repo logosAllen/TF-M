@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab0dcde_c47f6c57",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-05T07:47:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3cb81491_b0a53de7",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "b696878db518cedbd68e9cff889f6dbbcc29d407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d525179_961a4bba",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "I don\u0027t we have to. Mbed TLS is a crypto library and therefore it shall support all the available modes.\n\nTF-M is a reference implementation which shall focus on common usage scenarios and use cases, such as TLS. It is necessary enough to focus on mandatory algs and modes.",
       "parentUuid": "169d86f8_81d592bb",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "b696878db518cedbd68e9cff889f6dbbcc29d407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f4b31d_75f39d33",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-05T07:47:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a783630_31f19995",
       "range": {
         "startLine": 29,
         "startChar": 5,
