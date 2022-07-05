@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2e267ff_facc196d",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Well, it\u0027s a little complicated because of historical reasons.\nLibrary/IPC \"model\" and the SFN/IPC model of Secure Partitions.\nI believe FF-M has never called the IPC \"model\" nor has any runtime model.\n\"Backend\" is TF-M specific and a little new.\nPeople get used to using the \"IPC model\".\nThat was OK before FF-M v1.1 which introduced the model of Secure Partitions.\nTo reduce confusion, I am personally trying to get rid of the \"models\" of SPM.\n\nLooks like explaining more would cause even more confusion.\nI\u0027ll simplify the descriptions then.",
+      "parentUuid": "16c94ef2_ae32bdb7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "755a7b15_ac17f024",
         "filename": "docs/introduction/spm.rst",
         "patchSetId": 2
@@ -219,6 +243,30 @@
       "writtenOn": "2022-07-05T02:42:35Z",
       "side": 1,
       "message": "It is unclear about \"rich\" security requirements.\n\"designed for ultra resource-constrained devices\" is clear enough under TF-M  context.",
+      "range": {
+        "startLine": 30,
+        "startChar": 73,
+        "endLine": 30,
+        "endChar": 77
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb038f1e_c449b65a",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "755a7b15_ac17f024",
       "range": {
         "startLine": 30,
         "startChar": 73,
@@ -275,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9aad3b7_f6a38c09",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32fad324_ff2ee857",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a715a0f1_12e95cc5",
@@ -288,6 +360,30 @@
       "writtenOn": "2022-07-05T02:42:35Z",
       "side": 1,
       "message": "might?\nCan you specify the isolation situation?",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7af4fb_8899ef27",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a715a0f1_12e95cc5",
       "range": {
         "startLine": 40,
         "startChar": 34,
@@ -334,6 +430,24 @@
       "writtenOn": "2022-07-05T02:42:35Z",
       "side": 1,
       "message": "whether",
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dead6e8c_5b2026d3",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1f3fe747_6b5a04f1",
       "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -407,6 +521,78 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f636d58_e9744328",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0f69882_926db7d3",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533d55aa_71999207",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f50f765_9f619959",
+      "range": {
+        "startLine": 45,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59638ea_b56dc709",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b86ac36b_b7d317f0",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ba6ecf4_8c6ba203",
@@ -420,6 +606,30 @@
       "writtenOn": "2022-07-05T02:42:35Z",
       "side": 1,
       "message": "it supports higher level of isolation.\n\n\"richer security requirements\" is a very unclear definition.",
+      "range": {
+        "startLine": 45,
+        "startChar": 64,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5d8b3b_26c1b990",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ba6ecf4_8c6ba203",
       "range": {
         "startLine": 45,
         "startChar": 64,
@@ -528,6 +738,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ccf3a7_ed8bdc91",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "The table is already there.\nAnyway, I\u0027ll remove this section.",
+      "parentUuid": "2152ed8d_14c1749a",
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "919f8945_db676b01",
@@ -541,6 +769,24 @@
       "writtenOn": "2022-07-05T02:42:35Z",
       "side": 1,
       "message": "I guess we shall specify the default selection in TF-M, if users don\u0027t care. Right?",
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e71206_4088e298",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "919f8945_db676b01",
       "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -568,6 +814,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e33e320_fb04c792",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af78c483_7537f7c5",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4aca623_278ff55c",
@@ -581,6 +851,24 @@
       "writtenOn": "2022-07-05T02:42:35Z",
       "side": 1,
       "message": "Please put some build command examples here.",
+      "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2a8400_01c3fa57",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-05T03:29:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4aca623_278ff55c",
       "revId": "27c2daab99f6c771afa24c338172e555ee870f82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
