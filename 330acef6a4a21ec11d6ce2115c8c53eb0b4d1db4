@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2702ff_e6542976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-06T23:39:10Z",
+      "side": 1,
+      "message": "Thanks for the good patch",
+      "revId": "330acef6a4a21ec11d6ce2115c8c53eb0b4d1db4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc524a27_21766e60",
+        "filename": "lib/ext/mbedcrypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-06T23:39:10Z",
+      "side": 1,
+      "message": "Better avoid assuming that ${CMAKE_SOURCE_DIR} is equal to TF-M root folder. It\u0027s true at the moment but not necessary in future. \nHow about reducing to: include(remote_library) ?",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "330acef6a4a21ec11d6ce2115c8c53eb0b4d1db4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
