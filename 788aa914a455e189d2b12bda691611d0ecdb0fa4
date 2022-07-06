@@ -108,6 +108,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c28cab_a71dca11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-07-06T14:49:35Z",
+      "side": 1,
+      "message": "\u003e platform specific boot data structure and description\n\u003e schemes are directly embedded into Initial Attestation.\n\nActually the data/description structure of the measurements is not platform specific. It is determined by the currently used attestation token format, described in: https://datatracker.ietf.org/doc/draft-tschofenig-rats-psa-token/05/\n(3.4.1. Software Components section)\n\nThe difference between the two implementations (original and mboot partititon) is the source of the sw measurements. In case of the mboot partition we are just calling its API as you suggested - the extra code is required for encoding as in the original version the retrieved sw measurements are already encoded, but the mboot partition gives back raw data.\n\nI really like Jamie\u0027s approach with the different backends.\n\nWe could move out a few things from the attestation partition, but it will get more complicated if the attestation partition starts supporting different token profiles. By moving the implementation of attest_encode_sw_components_array() to PAL we are moving attestation specific code, and when the structure of the token changes maybe both the partition code and platform code need to be updated.\n\nIt really makes it difficult that the measuremnts in the TLV area are already in an encoded format.",
+      "parentUuid": "735ede78_14121691",
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf5ca43_2e331457",
