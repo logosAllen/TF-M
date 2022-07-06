@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "341eaec8_984c515b",
+        "filename": "docs/introduction/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-06T03:09:51Z",
+      "side": 1,
+      "message": "Right.\nI\u0027m seeking the right place as well.\nBut it is definitely not a design doc, at least it was not my intent to write this document.\nIt IS an \"introduction\".",
+      "parentUuid": "47594014_334ef8a0",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "7c153aeaa7fc57b12bbb2e8a73196ea48431f483",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "271a9d89_8751b474",
         "filename": "docs/introduction/spm.rst",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-05T15:57:25Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 4,
+        "startChar": 5,
+        "endLine": 4,
+        "endChar": 14
+      },
+      "revId": "7c153aeaa7fc57b12bbb2e8a73196ea48431f483",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592d9b3f_7824c5f6",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-06T03:09:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "271a9d89_8751b474",
       "range": {
         "startLine": 4,
         "startChar": 5,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de54aba3_3ea8fd24",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-06T03:09:51Z",
+      "side": 1,
+      "message": "Well, the implementations of the FF-M APIs can be divided into two layers.\nThe top layer is codes that implement the common behaviours of the APIs.\nAnd then comes to the different parts, which are called the backends now.\n\nMaybe I should put the above contents to the document?",
+      "parentUuid": "fa9fe253_5826be9a",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "7c153aeaa7fc57b12bbb2e8a73196ea48431f483",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da44a20c_f55704c1",
         "filename": "docs/introduction/spm.rst",
         "patchSetId": 3
@@ -117,6 +189,24 @@
       "writtenOn": "2022-07-05T15:57:25Z",
       "side": 1,
       "message": "Maybe move this table above line 17 because it describes both IPC and SFN backends.",
+      "revId": "7c153aeaa7fc57b12bbb2e8a73196ea48431f483",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfcc93f9_0413cfd2",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-06T03:09:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "da44a20c_f55704c1",
       "revId": "7c153aeaa7fc57b12bbb2e8a73196ea48431f483",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -134,6 +224,30 @@
       "writtenOn": "2022-07-05T15:57:25Z",
       "side": 1,
       "message": "\"require\"",
+      "range": {
+        "startLine": 60,
+        "startChar": 54,
+        "endLine": 60,
+        "endChar": 62
+      },
+      "revId": "7c153aeaa7fc57b12bbb2e8a73196ea48431f483",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a7cbc1_e25bfcfb",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-06T03:09:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f992e497_d1802c52",
       "range": {
         "startLine": 60,
         "startChar": 54,
