@@ -39,6 +39,30 @@
       },
       "revId": "dea5c2c2a4073e5d84ff0885c8187b9016bd1fac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96ceae2_61376830",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-07-06T13:30:55Z",
+      "side": 1,
+      "message": "This is in the BL2 (mcuboot) config check section, focusing on the MCUBOOT_DATA_SHARING.\nThis check really means that MCUBOOT_DATA_SHARING requires FWU and/or TFM_BOOT_STORE_MEASUREMENTS to be enabled, otherwise\nit is pointless to enable it -\u003e a configuration error must have happened.\n\nLine 96 is true, but tfm_invalid_config((... OR TFM_BOOT_STORE_MEASUREMENTS) AND NOT MCUBOOT_DATA_SHARING）is not necessarily.\nTheoretically one can build TF-M with disbaled BL2 and enabled TFM_BOOT_STORE_MEASUREMENTS.\nI understand how you view dependencies, as an alternative solution we can split this check:\nline 96 covers the FWU part and an extra check could cober the TFM_BOOT_STORE_MEASUREMENTS part:\ntfm_invalid_config(TFM_BOOT_STORE_MEASUREMENTS AND BL2 AND NOT MCUBOOT_DATA_SHARING）.\n\nBut this will be ceovered by a future check: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15637/4/config/check_config.cmake\nI would consider deleting this check after the above commit as it is redundant.",
+      "parentUuid": "55e9b8c4_d0eb5c77",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 111
+      },
+      "revId": "dea5c2c2a4073e5d84ff0885c8187b9016bd1fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
