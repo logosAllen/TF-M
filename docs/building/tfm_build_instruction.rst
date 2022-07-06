@@ -105,7 +105,7 @@ types are:
  - ``Release``
  - ``MinSizeRel``
 
-``Release`` is default.
+``MinSizeRel`` is default.
 
 Debug symbols are added by default to all builds, but can be removed
 from ``Release`` and ``MinSizeRel`` builds by setting
