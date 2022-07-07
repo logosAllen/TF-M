@@ -16,6 +16,24 @@
       "message": "May I know the usage of this file?",
       "revId": "e2a72f5e0965e37f34acab736ae4ab3eda9129c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f2577b_a87d3866",
+        "filename": "bl1/bl1_2/bl1_dummy_rotpk.prv",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-07T10:28:04Z",
+      "side": 0,
+      "message": "Ah oops, I accidentally committed a build artefact, removed it now. It\u0027s the development key for signing a boot image to be loaded by BL1. Due to the way LMS works, the key is updated after each image is signed.",
+      "parentUuid": "6394f1e0_05a63c76",
+      "revId": "e2a72f5e0965e37f34acab736ae4ab3eda9129c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
