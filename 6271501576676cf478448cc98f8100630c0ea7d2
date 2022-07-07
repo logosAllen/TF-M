@@ -59,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17e7d85_40952e51",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-07-07T21:37:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a6d576d_e8ee3d03",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 125
+      },
+      "revId": "6271501576676cf478448cc98f8100630c0ea7d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ceebce_bc507e69",
@@ -96,6 +120,30 @@
       "side": 1,
       "message": "okay, will separate this check part into test",
       "parentUuid": "d1ceebce_bc507e69",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 97
+      },
+      "revId": "6271501576676cf478448cc98f8100630c0ea7d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d935099_b6388494",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-07-07T21:37:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a85c6aa_0ffd7846",
       "range": {
         "startLine": 77,
         "startChar": 0,
