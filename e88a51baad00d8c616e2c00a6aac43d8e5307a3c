@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49117bd_21060c6d",
+        "filename": "lib/ext/mbedcrypto/0007-Add-MBEDTLS_CHACHA20_C-and-MBEDTLS_POLY1305_C.patch",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-07T05:08:35Z",
+      "side": 1,
+      "message": "May I know why those flags are required? Fix what issue?\n\nMBEDTLS_CHACHA20_C has been set in https://github.com/Mbed-TLS/mbedtls/blob/mbedtls-3.1.0/include/mbedtls/config_psa.h#L319.\nSo I\u0027m wondering if it is necessary.\n\nBesides, it looks like MBEDTLS_PSA_BUILTIN_ALG_CHACHA20_POLY1305 alone can enable those Poly1305 AEAD ops. I cannot find any MBEDTLS_POLY1305_C in https://github.com/Mbed-TLS/mbedtls/blob/mbedtls-3.1.0/include/mbedtls/config_psa.h. So perhaps it is either unnecessary?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "e88a51baad00d8c616e2c00a6aac43d8e5307a3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
