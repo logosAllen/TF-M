@@ -46,6 +46,30 @@
       },
       "revId": "e88a51baad00d8c616e2c00a6aac43d8e5307a3c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d9efd4_0f72a1d6",
+        "filename": "lib/ext/mbedcrypto/0007-Add-MBEDTLS_CHACHA20_C-and-MBEDTLS_POLY1305_C.patch",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-07T07:35:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "20cb464a_f571a371",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "e88a51baad00d8c616e2c00a6aac43d8e5307a3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
