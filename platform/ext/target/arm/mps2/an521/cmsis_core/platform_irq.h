@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2018 ARM Limited
+ * Copyright (c) 2016-2022 ARM Limited
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -44,12 +44,14 @@ typedef enum _IRQn_Type {
                                          *(Secure) Interrupt */
     INVALID_INSTR_CACHE_IRQn    = 13,   /* CPU Instruction Cache Invalidation
                                          * Interrupt*/
+    TFM_FPU_S_TEST_IRQn         = 14,   /* TFM FPU Secure Test Interrupt */
     SYS_PPU_IRQn                = 15,   /* SYS PPU */
     CPU0_PPU_IRQn               = 16,   /* CPU0 PPU */
     CPU1_PPU_IRQn               = 17,   /* CPU1 PPU */
     CPU0_DBG_PPU_IRQn           = 18,   /* CPU0 DBG PPU */
     CPU1_DBG_PPU_IRQn           = 19,   /* CPU1 DBG PPU */
     CRYPT_PPU_IRQn              = 20,   /* CRYPT PPU */
+    TFM_FPU_NS_TEST_IRQn        = 21,   /* TFM FPU Non-Secure Test Interrupt */
     RAM0_PPU_IRQn               = 22,   /* RAM0 PPU */
     RAM1_PPU_IRQn               = 23,   /* RAM1 PPU */
     RAM2_PPU_IRQn               = 24,   /* RAM2 PPU */
