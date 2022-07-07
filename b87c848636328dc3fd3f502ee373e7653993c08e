@@ -22,6 +22,30 @@
       },
       "revId": "b87c848636328dc3fd3f502ee373e7653993c08e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6308b9_814da911",
+        "filename": "platform/ext/target/arm/rss/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-07T08:17:26Z",
+      "side": 1,
+      "message": "Ah missed that, thanks!",
+      "parentUuid": "bd9913fe_1a31472e",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 40
+      },
+      "revId": "b87c848636328dc3fd3f502ee373e7653993c08e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
