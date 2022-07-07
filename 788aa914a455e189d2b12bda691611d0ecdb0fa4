@@ -126,6 +126,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "748a9754_e41d932c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-07T04:30:18Z",
+      "side": 1,
+      "message": "Hi David, regarding the platform specific measurements, I actually refer to the TLV encoding and using SHA alg as measurement description in this change. If I understand correctly, neither of them is mentioned in PSA Initial Attestation. Therefore, I\u0027d take them as a platform/use case specific, which is out of scope of Initial Attestation.\n\nIMHO, the TLV and measured boot specific implementation (SHA description), which are not specified in PSA, shall be eventually moved out of Initial Attestation \"core\" code. As Jamie suggested, they can be implemented as \"backends\" of Initial Attestation core functionalities.\n\nI didn\u0027t mean that all the code added by this change shall be removed entirely. I\u0027d suggest to abstract the Initial Attestation encoding and hide the measured boot specific implementation in the PAL function, at first.\n\nLater the interface of Initial Attestation shall be restructure to support diverse backends. The common encoding can be abstracted. It can be discussed later.",
+      "parentUuid": "13c28cab_a71dca11",
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf5ca43_2e331457",
