@@ -70,6 +70,24 @@
       "parentUuid": "fe59d271_bde42d15",
       "revId": "23d5fde779a3662fd1e829238eb3cae8d224c60d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d810035_5383ebea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-08T02:35:02Z",
+      "side": 1,
+      "message": "It does be a bit misaligned through the code. Some platform specific cmake is included in the dedicated cmake file.\n\nI\u0027d prefer to combine general install.cmake and platform specific install.cmake since\n- It can makes the root CMakeLists simple and clean.\n- If any further install is added, the changes can be transparent to the main build routine.",
+      "parentUuid": "d627f755_ecdadec9",
+      "revId": "23d5fde779a3662fd1e829238eb3cae8d224c60d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
