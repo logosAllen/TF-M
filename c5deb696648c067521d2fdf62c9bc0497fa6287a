@@ -16,6 +16,24 @@
       "message": "Hi Summer, thanks this is a good change. The other part of this activity would be to make sure that the integration in the psa_crypto_driver_wrappers.c layer never falls back to pure software, i.e. only the CryptoCell stack is exercised, as we discussed offline. Please do let me know if you have any specific question!",
       "revId": "c5deb696648c067521d2fdf62c9bc0497fa6287a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27a3e24_dc83af7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-08T09:23:18Z",
+      "side": 1,
+      "message": "Hi Antonio, thanks for your point. I know the direction now.",
+      "parentUuid": "42bc6626_5024c6ee",
+      "revId": "c5deb696648c067521d2fdf62c9bc0497fa6287a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
