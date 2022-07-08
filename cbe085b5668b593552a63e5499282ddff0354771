@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4150f966_411fa8a6",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-08T01:52:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ac57766_d4331a03",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "cbe085b5668b593552a63e5499282ddff0354771",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f74d6035_3ca9a24b",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-07-07T09:13:03Z",
       "side": 1,
       "message": "Add comments to introduce what and how it works?",
+      "revId": "cbe085b5668b593552a63e5499282ddff0354771",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42dded62_7e0e6618",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-08T01:52:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f74d6035_3ca9a24b",
       "revId": "cbe085b5668b593552a63e5499282ddff0354771",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4af03e27_c7b5ec0d",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-08T01:52:39Z",
+      "side": 1,
+      "message": "It\u0027s been there for a while - for windows.\nThe original code was line #318.\nI guess on Windows, the output of os.path.join uses \u0027\\\u0027.\nThe replacement is to unify the outputs?",
+      "parentUuid": "9676d04b_a901cc65",
+      "range": {
+        "startLine": 293,
+        "startChar": 46,
+        "endLine": 293,
+        "endChar": 53
+      },
+      "revId": "cbe085b5668b593552a63e5499282ddff0354771",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67c708c1_9b851445",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 2
@@ -77,6 +143,30 @@
       "writtenOn": "2022-07-07T09:13:03Z",
       "side": 1,
       "message": "always",
+      "range": {
+        "startLine": 308,
+        "startChar": 50,
+        "endLine": 308,
+        "endChar": 57
+      },
+      "revId": "cbe085b5668b593552a63e5499282ddff0354771",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e500c5_723c8b70",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-08T01:52:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67c708c1_9b851445",
       "range": {
         "startLine": 308,
         "startChar": 50,
