@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98c173f8_3e5d9bff",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-08T09:36:14Z",
+      "side": 1,
+      "message": "I\u0027m not sure.\nHow about removing the titles and bold the arguments and keep the rest as is.",
+      "parentUuid": "77b558fb_25ab8e26",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "8e5fce9bb86277682e2d2fcc00f36ca4930eb06c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3aa977a_57d566d9",
         "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
         "patchSetId": 7
@@ -54,6 +78,24 @@
       "writtenOn": "2022-07-08T07:57:27Z",
       "side": 1,
       "message": "Can I suggest to remove some blank lines?\nThe current writing breaks an entire option descriptions into multiple lines but each line only consists of a single short sentence. A bit difficult to read.",
+      "revId": "8e5fce9bb86277682e2d2fcc00f36ca4930eb06c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1d2422_aadd4091",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-08T09:36:14Z",
+      "side": 1,
+      "message": "They are intentional to make the rendered one break into more lines.\nPersonally think that would be more readable.\nI\u0027ll try to remove some of them.",
+      "parentUuid": "e3aa977a_57d566d9",
       "revId": "8e5fce9bb86277682e2d2fcc00f36ca4930eb06c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -106,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "310b9987_d010189b",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-08T09:36:14Z",
+      "side": 1,
+      "message": "This is an attribute.\nEach manifest list file must have one and only one.\nPerhaps this attribute should be renamed to avoid confusion.",
+      "parentUuid": "02ae23c7_33cb683f",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 17
+      },
+      "revId": "8e5fce9bb86277682e2d2fcc00f36ca4930eb06c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdbffda7_474aab9c",
         "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
         "patchSetId": 7
@@ -117,6 +183,24 @@
       "writtenOn": "2022-07-08T07:57:27Z",
       "side": 1,
       "message": "Better to add a standalone use case",
+      "revId": "8e5fce9bb86277682e2d2fcc00f36ca4930eb06c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed10950_ed670e61",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-08T09:36:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdbffda7_474aab9c",
       "revId": "8e5fce9bb86277682e2d2fcc00f36ca4930eb06c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
