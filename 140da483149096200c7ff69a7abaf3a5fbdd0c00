@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adaff18_303c0184",
+        "filename": "lib/ext/mbedcrypto/0009-Use-PSA-driver-for-CC3XX-driver.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-07-09T14:59:22Z",
+      "side": 1,
+      "message": "can you squash this patch into 0003? they are logically the same change, no need to carry around two separate patches.\n\nSaving looks very good, I haven\u0027t double checked yet but looks like we\u0027re getting in size to the same level of the ALT interface",
+      "revId": "140da483149096200c7ff69a7abaf3a5fbdd0c00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
