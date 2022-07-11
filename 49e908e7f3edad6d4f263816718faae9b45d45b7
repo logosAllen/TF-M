@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9264f2e_168aaef3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "This patch created a mechanism to manage the heap in a contiguous memory area. It manages the small slices of memory chunks by list operations. It is initially designed for FF-M compliance partition usage and is possible to be used on modules other than partitions.\n\nThe logic is not thread-safe initially, hence do not share heap between threads.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9816148e_1de2def5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "Other reviewers, please check specially the integer overflow/underflow part.\n\nI should applied all checkings to make subsequent add/sub in range but still need more people to check.",
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2071ff0_ed42d7a4",
         "filename": "secure_fw/partitions/lib/runtime/CMakeLists.txt",
         "patchSetId": 6
@@ -14,6 +54,70 @@
       "writtenOn": "2022-07-07T08:14:16Z",
       "side": 1,
       "message": "Better to use a control flag to enable/disable heap",
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907e8e36_70cf52d9",
+        "filename": "secure_fw/partitions/lib/runtime/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "This name was for sprt specific. Now let\u0027s name it:\n\ntfm_heap.c",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1610e596_31f447c5",
+        "filename": "secure_fw/partitions/lib/runtime/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "CONFIG_TFM_PARTITION_HEAP",
+      "parentUuid": "f2071ff0_ed42d7a4",
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe32efe_929954ac",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "GUARD_CHUNKS",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 21
+      },
       "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -41,6 +145,191 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb8ccbf_4dacfdf7",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81db5fa6_deca361c",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbcf2f71_db68cae3",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "change the type into uint16_t.",
+      "range": {
+        "startLine": 50,
+        "startChar": 47,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7389c8_557c376f",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "then these can be saved.",
+      "range": {
+        "startLine": 61,
+        "startChar": 32,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147144f8_adabb15a",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "rename this to: size_in_bytes\n\nAnd claim a new variable:\n uint16_t size;",
+      "range": {
+        "startLine": 174,
+        "startChar": 55,
+        "endLine": 174,
+        "endChar": 59
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f94ac60_c284d3b9",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "Add one more checking:\n\n if (size \u003d\u003d 0 || size_in_bytes \u003e\u003d (size_t)UINT16_MAX)\n    return NULL;",
+      "range": {
+        "startLine": 178,
+        "startChar": 15,
+        "endLine": 178,
+        "endChar": 16
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f12705d_bb034140",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "size \u003d CHUNK_BODY_SIZE_ALIGNED(size_in_bytes);",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 39
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1075694b_b3adf5a4",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "with size is uint16_t, here the conversion can be saved.",
+      "range": {
+        "startLine": 185,
+        "startChar": 44,
+        "endLine": 185,
+        "endChar": 58
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2ee1f6_a9d783e2",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "I think this check is covered in function: find_chunk_by_size",
+      "range": {
+        "startLine": 185,
+        "startChar": 27,
+        "endLine": 185,
+        "endChar": 43
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77c2c748_8567f7cd",
@@ -54,6 +343,41 @@
       "writtenOn": "2022-07-07T08:14:16Z",
       "side": 1,
       "message": "I\u0027d suggest to think over about the step to merge the remaining bytes with right free chunk if possible.",
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651ef820_6a50aca1",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "Are you mentioning that the free chunk after splitting could be merged with the right side free chunk?\n\nThe free chunks have the largest size they could have when freeing, hence there is no possibility that there are two free neighbour chunks.",
+      "parentUuid": "77c2c748_8567f7cd",
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40532504_23e68768",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "tfm_heap.h",
       "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -83,6 +407,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e815f2d_48fcc5f0",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "That would create dependency on PSA headers.\n\nWhat about this: as this function is actually more like the standard libc functionalities, let\u0027s use signed digit numbers for return values:\n\n\u003e\u003d 0 means success, and the negative value means errors.",
+      "parentUuid": "ff2459b7_2e14a568",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fdf6a3_c61e0334",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "this is the only chunk types, hence let\u0027s use: chunk_t",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec73f96d_d1c77378",
         "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.h",
         "patchSetId": 6
@@ -94,6 +465,30 @@
       "writtenOn": "2022-07-07T08:14:16Z",
       "side": 1,
       "message": "uint32_t\n\nIt is recommended to specify the type width, instead of using int, whose width may vary.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "343c970a_ed006857",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec73f96d_d1c77378",
       "range": {
         "startLine": 25,
         "startChar": 4,
@@ -144,6 +539,29 @@
         "startLine": 28,
         "startChar": 4,
         "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09534bf8_27bdf7b0",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-11T03:33:47Z",
+      "side": 1,
+      "message": "tfm_heap_init\n\nExpand the scope from partition specific to whole tfm, in case there are wider usage.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
         "endChar": 18
       },
       "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
