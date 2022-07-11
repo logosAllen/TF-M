@@ -52,6 +52,24 @@
       "parentUuid": "c0972f4f_5b68b166",
       "revId": "2e59d80289beb34ece74b79f7ddb04c6cdeaf21e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d2b624_2bceee7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-11T11:07:46Z",
+      "side": 1,
+      "message": "We still have this issue if we have more non-flash NV counters, but I guess we can defer fixing it until then.",
+      "parentUuid": "cf277d15_f1d49d2e",
+      "revId": "2e59d80289beb34ece74b79f7ddb04c6cdeaf21e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
