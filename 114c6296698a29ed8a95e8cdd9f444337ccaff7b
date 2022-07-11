@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0be1104_572ee3f4",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-11T09:47:26Z",
+      "side": 1,
+      "message": "Hmmm...\nI don\u0027t know.\n@Ken.",
+      "parentUuid": "783fc525_cf2396c6",
+      "range": {
+        "startLine": 11,
+        "startChar": 57,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "114c6296698a29ed8a95e8cdd9f444337ccaff7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d1a012b_c4bee04d",
         "filename": "docs/introduction/spm.rst",
         "patchSetId": 4
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38d837e5_b5699d08",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-11T09:47:26Z",
+      "side": 1,
+      "message": "Sounds much better.",
+      "parentUuid": "9d1a012b_c4bee04d",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "114c6296698a29ed8a95e8cdd9f444337ccaff7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24e474e7_82124bde",
         "filename": "docs/introduction/spm.rst",
         "patchSetId": 4
@@ -77,6 +125,24 @@
       "writtenOn": "2022-07-11T09:38:08Z",
       "side": 1,
       "message": "if ``CONFIG_TFM_SPM_BACKEND`` is not specified in build command.",
+      "revId": "114c6296698a29ed8a95e8cdd9f444337ccaff7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d6a140_179c17b6",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-11T09:47:26Z",
+      "side": 1,
+      "message": "Right.\n``IPC`` is the default value. does sound wired.",
+      "parentUuid": "24e474e7_82124bde",
       "revId": "114c6296698a29ed8a95e8cdd9f444337ccaff7b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
