@@ -16,6 +16,23 @@
       "message": "nightly CI: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/156/",
       "revId": "1c079380b8f24db83b06bd29c9de93e87233bddf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e608958_2e3e10d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-07-11T07:37:26Z",
+      "side": 1,
+      "message": "@Summer, there is one thing to keep an eye on. We don\u0027t really want to use the PSA driver in the BL2 case for the time being, so the change to disable the ALT implementation does not need to affect the BL2 case but just runtime firmware. I think the builds failing right now (corstone1000) are due to some RAM overflowing due to this.",
+      "revId": "1c079380b8f24db83b06bd29c9de93e87233bddf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
