@@ -34,6 +34,24 @@
       "parentUuid": "678aec53_927600ab",
       "revId": "2e59d80289beb34ece74b79f7ddb04c6cdeaf21e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf277d15_f1d49d2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-11T11:07:03Z",
+      "side": 1,
+      "message": "Hmm. I guess that NS NV counters in flash is indistinguishable from storing it in ITS, and therefore isn\u0027t a useful addition. I\u0027ll update my patch to put it in OTP.",
+      "parentUuid": "c0972f4f_5b68b166",
+      "revId": "2e59d80289beb34ece74b79f7ddb04c6cdeaf21e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
