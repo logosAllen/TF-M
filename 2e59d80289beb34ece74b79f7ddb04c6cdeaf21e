@@ -16,6 +16,24 @@
       "message": "Does the current code break if PS is disabled? as far as I know the linker should remove all of the functions as we\u0027ve got ifdefs in the OTP file.\n\nThis will cause issues with the NS NV counters that are being added in another change. We can put a fix in that change, but this conditional is getting _very_ complex at this point.\n",
       "revId": "2e59d80289beb34ece74b79f7ddb04c6cdeaf21e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0972f4f_5b68b166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-11T10:52:04Z",
+      "side": 1,
+      "message": "The problem is that flash_otp_nv_counters_backend.c uses the TFM_OTP_NV_COUNTERS_* defines, so fails at compile time if they aren\u0027t present in the platform even if the functions are never called due to no PS. I would say it\u0027s preferable not to build the file anyway as well, since it proves it isn\u0027t accidentally being used.\n\nWouldn\u0027t it be better for the NS NV counters to only use OTP anyway? It doesn\u0027t seem like it would be useful to provide that service if they\u0027re only in flash.",
+      "parentUuid": "678aec53_927600ab",
+      "revId": "2e59d80289beb34ece74b79f7ddb04c6cdeaf21e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
