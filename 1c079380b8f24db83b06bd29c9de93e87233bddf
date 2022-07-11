@@ -33,6 +33,24 @@
       "message": "@Summer, there is one thing to keep an eye on. We don\u0027t really want to use the PSA driver in the BL2 case for the time being, so the change to disable the ALT implementation does not need to affect the BL2 case but just runtime firmware. I think the builds failing right now (corstone1000) are due to some RAM overflowing due to this.",
       "revId": "1c079380b8f24db83b06bd29c9de93e87233bddf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf578718_865338fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-11T09:56:37Z",
+      "side": 1,
+      "message": "yeah, you are right! will try to refine it.",
+      "parentUuid": "3e608958_2e3e10d0",
+      "revId": "1c079380b8f24db83b06bd29c9de93e87233bddf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
