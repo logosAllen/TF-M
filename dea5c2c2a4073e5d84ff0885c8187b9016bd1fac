@@ -87,6 +87,30 @@
       },
       "revId": "dea5c2c2a4073e5d84ff0885c8187b9016bd1fac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef95649d_d422b679",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-11T03:51:49Z",
+      "side": 1,
+      "message": "Hi Maulik, could you please take a look at Dávid\u0027s suggestion?\nCan I suggest to refine this check logic from the perspective of TF-M developers?",
+      "parentUuid": "04bb7c24_c8d0bfa1",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 111
+      },
+      "revId": "dea5c2c2a4073e5d84ff0885c8187b9016bd1fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
