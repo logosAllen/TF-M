@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678aec53_927600ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-11T10:38:53Z",
+      "side": 1,
+      "message": "Does the current code break if PS is disabled? as far as I know the linker should remove all of the functions as we\u0027ve got ifdefs in the OTP file.\n\nThis will cause issues with the NS NV counters that are being added in another change. We can put a fix in that change, but this conditional is getting _very_ complex at this point.\n",
+      "revId": "2e59d80289beb34ece74b79f7ddb04c6cdeaf21e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
