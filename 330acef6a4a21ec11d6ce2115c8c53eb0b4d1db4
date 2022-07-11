@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9df4a106_4352830a",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-11T07:38:39Z",
+      "side": 1,
+      "message": "This part is obsolete and was removed. Thanks!",
+      "parentUuid": "5250959b_b58b6cac",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "330acef6a4a21ec11d6ce2115c8c53eb0b4d1db4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9be225a_cd1f10f3",
         "filename": "cmake/remote_library.cmake",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-07T08:11:16Z",
       "side": 1,
       "message": "I couldn\u0027t understand this.\nCould you interpret in another way?",
+      "range": {
+        "startLine": 76,
+        "startChar": 74,
+        "endLine": 77,
+        "endChar": 85
+      },
+      "revId": "330acef6a4a21ec11d6ce2115c8c53eb0b4d1db4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03e08b0_c5af63ff",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-11T07:38:39Z",
+      "side": 1,
+      "message": "Comment has been updated.",
+      "parentUuid": "b9be225a_cd1f10f3",
       "range": {
         "startLine": 76,
         "startChar": 74,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5e0fff1_99e76e24",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-11T07:38:39Z",
+      "side": 1,
+      "message": "Renamed to extract_key_value. I hope with new comment it will be more clear solution.",
+      "parentUuid": "906a9d38_7452d794",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "330acef6a4a21ec11d6ce2115c8c53eb0b4d1db4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eac0b6e7_d959e632",
         "filename": "cmake/remote_library.cmake",
         "patchSetId": 1
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-07T08:11:16Z",
       "side": 1,
       "message": "What would happen if there is no VALUE following the KEY?\nWould the value bet set to \"\"?",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 52
+      },
+      "revId": "330acef6a4a21ec11d6ce2115c8c53eb0b4d1db4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1bd400_351fa31e",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-11T07:38:39Z",
+      "side": 1,
+      "message": "Validation has been added.",
+      "parentUuid": "eac0b6e7_d959e632",
       "range": {
         "startLine": 95,
         "startChar": 8,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ba82059_ffb668fd",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-11T07:38:39Z",
+      "side": 1,
+      "message": "Thanks, comment has been updated.",
+      "parentUuid": "1a859e3b_d2df0e79",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 11
+      },
+      "revId": "330acef6a4a21ec11d6ce2115c8c53eb0b4d1db4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc524a27_21766e60",
         "filename": "lib/ext/mbedcrypto/CMakeLists.txt",
         "patchSetId": 1
@@ -146,6 +266,30 @@
       "writtenOn": "2022-07-06T23:39:10Z",
       "side": 1,
       "message": "Better avoid assuming that ${CMAKE_SOURCE_DIR} is equal to TF-M root folder. It\u0027s true at the moment but not necessary in future. \nHow about reducing to: include(remote_library) ?",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "330acef6a4a21ec11d6ce2115c8c53eb0b4d1db4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2000cdca_26b961bf",
+        "filename": "lib/ext/mbedcrypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-11T07:38:39Z",
+      "side": 1,
+      "message": "Thanks for better solution. CMakeLists.txt has been updated.",
+      "parentUuid": "cc524a27_21766e60",
       "range": {
         "startLine": 10,
         "startChar": 11,
