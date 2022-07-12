@@ -16,6 +16,24 @@
       "message": "Enabling C++ may involve extra toolchain library dependencies such as new/delete support, not sure if this can work well - It could work under isolation level 1 but for higher levels there may be problems.",
       "revId": "f6113eb1976cf1ffe9f9b4068816494219279065",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2da9052_919a2490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2022-07-12T10:16:48Z",
+      "side": 1,
+      "message": "Hi Ken. Other than the changes here to add a section to the linker script, this shouldn\u0027t have any impact on output binaries unless CPP is actually used when compiling. It\u0027s more of a helper for downstream users implementing their own secure partitions which may require CPP (Tensorflow Lite Micro, etc.). Currently, we have to manually patch TF-M every time for this. That said, it is more of a convenience so I understand hesitation to include it since C++ isn\u0027t being used upstream.",
+      "parentUuid": "f115aaef_7645643c",
+      "revId": "f6113eb1976cf1ffe9f9b4068816494219279065",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
