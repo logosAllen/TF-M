@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5ff2b7a_ad56cc98",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-12T10:25:45Z",
+      "side": 1,
+      "message": "Sorry, which header?",
+      "parentUuid": "0c7d124f_238e6a45",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "b85df7cc4c3536a0f09652b32e1ebdf676a4e970",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70012dc2_16e35401",
         "filename": "platform/ext/common/boot_hal_bl2.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-07T16:35:18Z",
       "side": 1,
       "message": "Should use BOOT_MEASUREMENT_SLOT_MAX and include boot_measurement.h, as done in boot_hal_bl1.c.",
+      "range": {
+        "startLine": 327,
+        "startChar": 17,
+        "endLine": 327,
+        "endChar": 45
+      },
+      "revId": "b85df7cc4c3536a0f09652b32e1ebdf676a4e970",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f82223_60b386a7",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-12T10:25:45Z",
+      "side": 1,
+      "message": "I see that BOOT_MEASUREMENT_SLOT_MAX is specific to rss (target/arm/rss/../boot_measurement.h) while MEASURED_BOOT_SLOT_INDEX_MAX is generic to other platforms. The rss enumeration of boot_measurement_slot_t might not be same for others so I think both are ok.",
+      "parentUuid": "70012dc2_16e35401",
       "range": {
         "startLine": 327,
         "startChar": 17,
