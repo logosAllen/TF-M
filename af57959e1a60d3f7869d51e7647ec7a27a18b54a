@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aaf83c09_8d00c1c5",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-12T06:07:22Z",
+      "side": 1,
+      "message": "Thanks.\nI\u0027m wondering if this config pair (CONFIG_TFM_FP \u003d ON with soft float-abi) is sensible in actual usage scenarios. Any use case of config pair? For FP usage in NS?",
+      "parentUuid": "9f45fe8b_a480d099",
+      "revId": "af57959e1a60d3f7869d51e7647ec7a27a18b54a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8625d99_2f5c355f",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
         "patchSetId": 8

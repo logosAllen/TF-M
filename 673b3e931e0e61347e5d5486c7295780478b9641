@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13eff89_823d2270",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-12T06:07:22Z",
+      "side": 1,
+      "message": "CONFIG_TFM_USE_FP/CONFIG_TFM_ENABLE_FP might be more clear according to its description \"Enable/disable\".",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "673b3e931e0e61347e5d5486c7295780478b9641",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97e3809_b61f7b03",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-12T06:07:22Z",
+      "side": 1,
+      "message": "Sorry that I know little about the FP/CP10/11.\nDoes it mean that HW is enabled but SW/ABI is not enabled?",
+      "revId": "673b3e931e0e61347e5d5486c7295780478b9641",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9998e635_c8f34933",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-12T06:07:22Z",
+      "side": 1,
+      "message": "If MVE is not specified, will toolchain set up the +mve by default?\n\nOn the other hand, I\u0027d prefer a warning or a not to highlight that MVE is not support yet in Armclang to users, rather than silently disabling it, if MVE is selected explicitly.",
+      "revId": "673b3e931e0e61347e5d5486c7295780478b9641",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2973870_38e24623",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-12T06:07:22Z",
+      "side": 1,
+      "message": "May I know the default setting if nomve or nomve.fp is not specified?\nDoes it implies that GCC will automatically add +mve postfix for Armv8.1-M if nomve is not specified?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 69
+      },
+      "revId": "673b3e931e0e61347e5d5486c7295780478b9641",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
