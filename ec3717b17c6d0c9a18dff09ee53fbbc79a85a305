@@ -34,6 +34,23 @@
       "parentUuid": "e6d2c52c_00f3d269",
       "revId": "ec3717b17c6d0c9a18dff09ee53fbbc79a85a305",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bdd7c4d_98d4761e",
+        "filename": "lib/ext/psa_arch_tests/0004-SHA-384-and-SHA-512-are-not-supported-in-CC3XX-PSA-d.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-07-13T09:18:51Z",
+      "side": 1,
+      "message": "let\u0027s try to get this merged in psa-arch-tests as well. This is a limitation of the hardware so the test should not be testing these two particular algorithms for the tfm_musca_s1 platform in psa-arch-tests",
+      "revId": "ec3717b17c6d0c9a18dff09ee53fbbc79a85a305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
