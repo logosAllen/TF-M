@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64296bf_643e3d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-07-13T09:07:19Z",
+      "side": 1,
+      "message": "As the common TGU-MPC driver is only temporary then I think this makes sense.",
+      "revId": "2339402b9e69ec7b08e851bfc8aa17500a18f823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8edd9bf_c849cefb",
@@ -72,6 +89,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4fd509_c28fb76a",
+        "filename": "platform/ext/target/arm/mps3/corstone310_fvp/cmsis_drivers/Driver_TGU_Common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-07-13T09:07:19Z",
+      "side": 1,
+      "message": "I see, makes sense.",
+      "parentUuid": "31934729_cc19e852",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "2339402b9e69ec7b08e851bfc8aa17500a18f823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4818e2c_ab11a13c",
@@ -85,6 +126,30 @@
       "writtenOn": "2022-07-13T06:50:53Z",
       "side": 1,
       "message": "I would also change this to int32_t, as ARM_DRIVER_ERROR_UNSUPPORTED is -4.",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "2339402b9e69ec7b08e851bfc8aa17500a18f823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03cfc602_699e9a3a",
+        "filename": "platform/ext/target/arm/mps3/corstone310_fvp/cmsis_drivers/Driver_TGU_Common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-07-13T09:07:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4818e2c_ab11a13c",
       "range": {
         "startLine": 97,
         "startChar": 7,
