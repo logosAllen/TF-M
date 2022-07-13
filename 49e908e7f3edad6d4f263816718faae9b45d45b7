@@ -643,6 +643,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "608ef5cb_3bdbeb83",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-13T06:14:55Z",
+      "side": 1,
+      "message": "I think no need, too. It is not possible that p_chunk is free and p_chunk\u0027s right chunk is also free since they already are merged in free operation if right chunk is free.",
+      "parentUuid": "a31d1720_2d38b539",
+      "revId": "49e908e7f3edad6d4f263816718faae9b45d45b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40532504_23e68768",
         "filename": "secure_fw/partitions/lib/runtime/tfm_libsprt_c_heap.h",
         "patchSetId": 6
