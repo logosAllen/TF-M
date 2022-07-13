@@ -54,6 +54,24 @@
 
 #endif
 
+#if defined(CONFIG_TFM_ENABLE_FPU)
+__attribute__((naked, used))
+static void clear_fp_context(void)
+{
+    __ASM volatile(
+        "   vmov   d0, r0, r0                                 \n"
+        "   vmov   d0, r0, r0                                 \n"
+        "   vmov   d0, r0, r0                                 \n"
+        "   vmov   d0, r0, r0                                 \n"
+        "   vmov   d0, r0, r0                                 \n"
+        "   vmov   d0, r0, r0                                 \n"
+        "   vmov   d0, r0, r0                                 \n"
+        "   vmov   d0, r0, r0                                 \n"
+        "   bx     lr                                         \n"
+    );
+}
+#endif
+
 __tz_naked_veneer
 uint32_t tfm_psa_framework_version_veneer(void)
 {
@@ -70,17 +88,35 @@ uint32_t tfm_psa_framework_version_veneer(void)
         "   mrs    r3, control                                \n"
         "   push   {r2, r3}                                   \n"
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+        "   push   {r3, r12}                                  \n"
+#endif
         "   push   {r0-r4, lr}                                \n"
         "   ldr    r0, =tfm_spm_client_psa_framework_version  \n"
         "   mov    r1, sp                                     \n"
         "   bl     spm_interface_cross_dispatcher             \n"
         "   pop    {r0-r3}                                    \n"
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+        "   pop    {r1, r2}                                   \n"
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   push   {r4, lr}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+#endif
+        "   push   {r12, lr}                                  \n"
         "   bl     psa_framework_version_sfn                  \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+#endif
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #else
         "   svc    "M2S(TFM_SVC_PSA_FRAMEWORK_VERSION)"       \n"
@@ -112,17 +148,35 @@ uint32_t tfm_psa_version_veneer(uint32_t sid)
         "   mrs    r3, control                                \n"
         "   push   {r2, r3}                                   \n"
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+        "   push   {r3, r12}                                  \n"
+#endif
         "   push   {r0-r4, lr}                                \n"
         "   ldr    r0, =tfm_spm_client_psa_version            \n"
         "   mov    r1, sp                                     \n"
         "   bl     spm_interface_cross_dispatcher             \n"
         "   pop    {r0-r3}                                    \n"
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+        "   pop    {r1, r2}                                   \n"
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   push   {r4, lr}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+#endif
+        "   push   {r12, lr}                                  \n"
         "   bl     psa_version_sfn                            \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+#endif
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #else
         "   svc    "M2S(TFM_SVC_PSA_VERSION)"                 \n"
@@ -161,17 +215,36 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
         "   push   {r2, r3}                                   \n"
         "   mov    r3, r12                                    \n"
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+        "   push   {r3, r12}                                  \n"
+#endif
         "   push   {r0-r4, lr}                                \n"
         "   ldr    r0, =tfm_spm_client_psa_call               \n"
         "   mov    r1, sp                                     \n"
         "   bl     spm_interface_cross_dispatcher             \n"
         "   pop    {r0-r3}                                    \n"
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+        "   pop    {r1, r2}                                   \n"
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   push   {r4, lr}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+#endif
+        "   push   {r12, lr}                                  \n"
         "   bl     psa_call_pack_sfn                          \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+#endif
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #else
         "   svc    "M2S(TFM_SVC_PSA_CALL)"                    \n"
@@ -207,17 +280,35 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
         "   push   {r2, r3}                                   \n"
         "   mov    r3, r12                                    \n"
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+        "   push   {r3, r12}                                  \n"
+#endif
         "   push   {r0-r4, lr}                                \n"
         "   ldr    r0, =tfm_spm_client_psa_connect            \n"
         "   mov    r1, sp                                     \n"
         "   bl     spm_interface_cross_dispatcher             \n"
         "   pop    {r0-r3}                                    \n"
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+        "   pop    {r1, r2}                                   \n"
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   push   {r4, lr}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+#endif
+        "   push   {r12, lr}                                  \n"
         "   bl     psa_connect_sfn                            \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+#endif
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #else
         "   svc    "M2S(TFM_SVC_PSA_CONNECT)"                 \n"
@@ -249,17 +340,35 @@ void tfm_psa_close_veneer(psa_handle_t handle)
         "   mrs    r3, control                                \n"
         "   push   {r2, r3}                                   \n"
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+        "   push   {r3, r12}                                  \n"
+#endif
         "   push   {r0-r4, lr}                                \n"
         "   ldr    r0, =tfm_spm_client_psa_close              \n"
         "   mov    r1, sp                                     \n"
         "   bl     spm_interface_cross_dispatcher             \n"
         "   pop    {r0-r3}                                    \n"
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+        "   pop    {r1, r2}                                   \n"
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   push   {r4, lr}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmrs   r12, FPSCR                                 \n"
+#endif
+        "   push   {r12, lr}                                  \n"
         "   bl     psa_close_sfn                              \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   bl     clear_fp_context                           \n"
+#endif
         "   pop    {r2, r3}                                   \n"
+#if defined(CONFIG_TFM_ENABLE_FPU)
+        "   vmsr   FPSCR, r2                                  \n"
+#endif
         "   mov    lr, r3                                     \n"
 #else
         "   svc    "M2S(TFM_SVC_PSA_CLOSE)"                   \n"
