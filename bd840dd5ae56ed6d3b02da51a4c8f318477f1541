@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ac8e39_98315fe6",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-13T16:31:06Z",
+      "side": 1,
+      "message": "Is this necessary? The default is already 0 in config_default",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "bd840dd5ae56ed6d3b02da51a4c8f318477f1541",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
