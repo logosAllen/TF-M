@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31934729_cc19e852",
+        "filename": "platform/ext/target/arm/mps3/corstone310_fvp/cmsis_drivers/Driver_TGU_Common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000530
+      },
+      "writtenOn": "2022-07-13T07:19:58Z",
+      "side": 1,
+      "message": "The common CMSIS driver headers should be changed than, the TGU driver is implementing those functions.",
+      "parentUuid": "6790e275_5ae90b0a",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "2339402b9e69ec7b08e851bfc8aa17500a18f823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4818e2c_ab11a13c",
         "filename": "platform/ext/target/arm/mps3/corstone310_fvp/cmsis_drivers/Driver_TGU_Common.h",
         "patchSetId": 2
