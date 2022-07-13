@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26e1634_6862e5de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-13T09:33:23Z",
+      "side": 1,
+      "message": "This change makes sense if we consider this bootloader implementation as TF-M specific and bootloaders are always configured/built with TF-M.\n\nIMO, it may affect other usage scenarios if bootloaders rely on TF-M SP flags.\nIn many actual use cases, the bootloaders are built and programmed into boards in manufactory. Users can only develop applications/firmware like TF-M on those boards. It is difficult then to presume TF-M configurations in bootloader setting stage, from the perspective of those use cases.\n\nI\u0027m wondering if bootloader can own its dedicated flags to control those boot data, to decouple a little from TF-M specific SP flags. In the use cases mentioned, the users then shall check whether the pre-installed bootloader supports their expected TF-M features.",
+      "revId": "15152c3c5b4665b9f86e02793c4d52a14ee5005e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123be746_1eafd831",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-13T09:33:23Z",
+      "side": 1,
+      "message": "Hmmm, it is a bit weird to configure TF-M SP in BL2.\nOf course it is fine when BL2 and TF-M are configured and built together.\nBut in many use cases, BL2 is configured, built and programmed in device prior to TF-M development/implementation.",
+      "range": {
+        "startLine": 18,
+        "startChar": 40,
+        "endLine": 18,
+        "endChar": 67
+      },
+      "revId": "15152c3c5b4665b9f86e02793c4d52a14ee5005e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
