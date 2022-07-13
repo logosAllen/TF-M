@@ -22,6 +22,53 @@
       },
       "revId": "2339402b9e69ec7b08e851bfc8aa17500a18f823",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6790e275_5ae90b0a",
+        "filename": "platform/ext/target/arm/mps3/corstone310_fvp/cmsis_drivers/Driver_TGU_Common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-07-13T06:50:53Z",
+      "side": 1,
+      "message": "Sorry, I was not clear in the first sentence. So I think the not supported functions should look the same, so I would change the return type of these two to int32_t as well.",
+      "parentUuid": "c8edd9bf_c849cefb",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "2339402b9e69ec7b08e851bfc8aa17500a18f823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4818e2c_ab11a13c",
+        "filename": "platform/ext/target/arm/mps3/corstone310_fvp/cmsis_drivers/Driver_TGU_Common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-07-13T06:50:53Z",
+      "side": 1,
+      "message": "I would also change this to int32_t, as ARM_DRIVER_ERROR_UNSUPPORTED is -4.",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "2339402b9e69ec7b08e851bfc8aa17500a18f823",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
