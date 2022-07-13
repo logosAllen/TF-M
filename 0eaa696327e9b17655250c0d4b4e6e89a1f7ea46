@@ -16,6 +16,23 @@
       "message": "Need Ken, Jianliang and Xinyu\u0027s input.\nI\u0027m wondering if it makes sense to provide two function implementations with/without FPU respectively. The frequent #ifdef ENABLE_FPU make it very difficult to read/maintain the code.",
       "revId": "0eaa696327e9b17655250c0d4b4e6e89a1f7ea46",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb863f9_1d81a736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-13T10:17:26Z",
+      "side": 1,
+      "message": "FYI about another patch which touches the FP configs https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13163",
+      "revId": "0eaa696327e9b17655250c0d4b4e6e89a1f7ea46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
