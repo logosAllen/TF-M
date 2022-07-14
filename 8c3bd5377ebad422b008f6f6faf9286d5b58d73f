@@ -107,6 +107,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd0ac8d_2006e19c",
+        "filename": "secure_fw/spm/cmsis_psa/static_loader.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-14T07:22:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "febab94d_a7937bbc",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 51
+      },
+      "revId": "8c3bd5377ebad422b008f6f6faf9286d5b58d73f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b209164_aceb6fe2",
@@ -192,6 +216,30 @@
       "side": 1,
       "message": "I believe Ken is just asking the question.\nThe answer is obviously yes.\nBut I don\u0027t prefer to be \"extreme\".\nThat would make the code a little ... messy while the return might not that big.",
       "parentUuid": "d580ea23_f56fdc57",
+      "range": {
+        "startLine": 186,
+        "startChar": 29,
+        "endLine": 186,
+        "endChar": 34
+      },
+      "revId": "8c3bd5377ebad422b008f6f6faf9286d5b58d73f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fa89c2_c5726d8a",
+        "filename": "secure_fw/spm/cmsis_psa/static_loader.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-14T07:22:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e16a2ef_56f20347",
       "range": {
         "startLine": 186,
         "startChar": 29,
