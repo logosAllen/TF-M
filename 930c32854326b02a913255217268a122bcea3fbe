@@ -33,6 +33,24 @@
       "message": "Is it necessary to add a MEASURE_BOOT_API for platform_bl2?\n\nplatform_bl2 in RSS might get MEASURE_BOOT_API from platform_bl1. But it might be more general to configure platform_bl2 independently.",
       "revId": "930c32854326b02a913255217268a122bcea3fbe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ead8f30_e74a280d",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-14T15:16:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "091cbf50_dd8ae497",
+      "revId": "930c32854326b02a913255217268a122bcea3fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

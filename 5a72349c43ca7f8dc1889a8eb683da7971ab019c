@@ -69,6 +69,30 @@
       },
       "revId": "5a72349c43ca7f8dc1889a8eb683da7971ab019c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1313912f_c75d46ac",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-14T15:16:26Z",
+      "side": 1,
+      "message": "Ack. Also fixed in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15634",
+      "parentUuid": "4c0d2939_a7c7bf66",
+      "range": {
+        "startLine": 260,
+        "startChar": 29,
+        "endLine": 260,
+        "endChar": 56
+      },
+      "revId": "5a72349c43ca7f8dc1889a8eb683da7971ab019c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
