@@ -16,6 +16,69 @@
       "message": "LGTM. ",
       "revId": "30df011521af74129d6a18ad13760162c2990881",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c43fe3b_30aa4a22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T03:30:34Z",
+      "side": 1,
+      "message": "APSR is not that important, we don\u0027t need to clear it in v8.0m code.",
+      "revId": "30df011521af74129d6a18ad13760162c2990881",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1749cf9b_878316e3",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T03:30:34Z",
+      "side": 1,
+      "message": "clear_fp_caller_content",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "30df011521af74129d6a18ad13760162c2990881",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c161bf39_1b4d6e98",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T03:30:34Z",
+      "side": 1,
+      "message": "backup control here is for FPCA and SFPA actually, which can be covered in your\n\n #if defined(CONFIG_TFM_ENABLE_FPU)\n\nTry to make the logic nicer.",
+      "range": {
+        "startLine": 88,
+        "startChar": 23,
+        "endLine": 88,
+        "endChar": 62
+      },
+      "revId": "30df011521af74129d6a18ad13760162c2990881",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
