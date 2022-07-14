@@ -19,17 +19,17 @@ add_library(platform_ns STATIC EXCLUDE_FROM_ALL)
 
 target_sources(platform_ns
     PRIVATE
-        $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${CMAKE_CURRENT_SOURCE_DIR}/../ext/common/uart_stdout.c>
-        $<$<AND:$<NOT:$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>>,$<BOOL:${TEST_NS_ATTESTATION}>>:${CMAKE_CURRENT_SOURCE_DIR}/../ext/common/template/tfm_initial_attest_pub_key.c>
+        $<$<BOOL:${PLATFORM_DEFAULT_UART_STDOUT}>:${PLATFORM_DIR}/ext/common/uart_stdout.c>
+        $<$<AND:$<NOT:$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>>,$<BOOL:${TEST_NS_ATTESTATION}>>:${PLATFORM_DIR}/ext/common/template/tfm_initial_attest_pub_key.c>
     PUBLIC
-        $<$<OR:$<BOOL:${TEST_S_FPU}>,$<BOOL:${TEST_NS_FPU}>>:${CMAKE_SOURCE_DIR}/platform/ext/common/test_interrupt.c>
+        $<$<OR:$<BOOL:${TEST_S_FPU}>,$<BOOL:${TEST_NS_FPU}>>:${PLATFORM_DIR}/ext/common/test_interrupt.c>
 )
 
 target_link_libraries(platform_ns
     PUBLIC
         platform_common_interface
         platform_region_defs
-        tfm_fih_headers
+        platform_ns_fih_headers
         tfm_ns_interface
 )
 
@@ -47,4 +47,24 @@ target_compile_definitions(platform_ns
 target_compile_options(platform_ns
     PUBLIC
         ${COMPILER_CP_FLAG}
+)
+
+########################### Dummy definitions from FIH ############################
+
+add_library(platform_ns_fih_headers INTERFACE)
+
+target_include_directories(platform_ns_fih_headers
+    INTERFACE
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/lib/fih/inc>
+)
+
+# Turn off TF-M FIH in non-secure build. Only include the dummy definitions
+target_compile_definitions(platform_ns_fih_headers
+    INTERFACE
+        TFM_FIH_PROFILE_OFF
+)
+
+target_compile_options(platform_ns_fih_headers
+    INTERFACE
+        $<$<C_COMPILER_ID:GNU>:-Wno-unused-value>
 )
