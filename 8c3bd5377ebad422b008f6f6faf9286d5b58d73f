@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "febab94d_a7937bbc",
+        "filename": "secure_fw/spm/cmsis_psa/static_loader.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T01:57:12Z",
+      "side": 1,
+      "message": "Well. As these are existing switches let\u0027s stop creating new one, unless we think the new swithces make more sense.",
+      "parentUuid": "a03d310c_051ff1a8",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 51
+      },
+      "revId": "8c3bd5377ebad422b008f6f6faf9286d5b58d73f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b209164_aceb6fe2",
         "filename": "secure_fw/spm/cmsis_psa/static_loader.c",
         "patchSetId": 9
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "In patch set 1, I have removed the nirqs field. But @Kevin prefer keep it the field. So I added it back(even though I do not know why 😊).",
       "parentUuid": "6b209164_aceb6fe2",
+      "range": {
+        "startLine": 186,
+        "startChar": 29,
+        "endLine": 186,
+        "endChar": 34
+      },
+      "revId": "8c3bd5377ebad422b008f6f6faf9286d5b58d73f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0abed88_3103002e",
+        "filename": "secure_fw/spm/cmsis_psa/static_loader.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T01:57:12Z",
+      "side": 1,
+      "message": "There needs to be a neat way to do this instead of ifdefs.\n\nI think it was because comparing to remove one member with ifdef, it would be nicer to keep that member before we figure out a nice solution.",
+      "parentUuid": "d580ea23_f56fdc57",
       "range": {
         "startLine": 186,
         "startChar": 29,
