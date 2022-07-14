@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05639538_83c5ca8a",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "nit: context -\u003e content\n\nSkip it if there is no need a new patchset.",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea321616_7b96f36b",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "What is the value in R0? It is the return value, hence it is probably not ZERO. \u0027D better use ZERO, because there may be some specialin handling on NAN pattern (Not a number pattern in FP, it is a pattern to indicate an invalid number).",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13089bbc_f33091e6",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "if r0 is ZERO, here you can skip this assignment.",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9db14f_8bc1fef9",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "Here you can re-use the original lines, to save extra pushing when no FPU:\n\n        \"   ldr    r2, [sp]                                   \\n\"\n        \"   ldr    r3, \u003d\"M2S(STACK_SEAL_PATTERN)\"             \\n\"\n        \"   cmp    r2, r3                                     \\n\"\n        \"   bne    reent_panic1                               \\n\"",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 65
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9a59d1_1ca86c72",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "Do not do it here. Move this after the next line. See the next comment.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 6
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b78766_0ef53fb1",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "#if defined(CONFIG_TFM_ENABLE_FPU)\n        \"   mrs    r4, control                                \\n\"\n#endif\n\nAs r4 is stacked already, we can borrow r4 for usage.\n\nAs fpscr_nzcvqc is not operational on v80m, let\u0027s skip it for v80m. The reason is setting full FPSCR costs more cycles to flush the new settings, which is a performance drop. And the bits in FPSCR are sharable between S/NS, and the information exposed in nzcvqc is not that significant for a generic application.",
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efb5a06_85bda83f",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "Call clear_caller_context before poping, because you need to clear FP registers.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd398a5_faa5b4b2",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "Move this after line 101:\n\n#if defined(CONFIG_TFM_ENABLE_FPU)\n        \"   bl     clear_caller_content                       \\n\"\n        \"   msr    control, r4 (Because vmov cause FPCA\u003d1)    \\n\"\n        \"   isb                                               \\n\"\n#endif",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 6
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed72dd33_99e9e87c",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "Still the same, save control into r4 after the push {r4, lr};",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb34129_61f734c4",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "just set control from r4 is fine here.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e487dd_87a73317",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "isb is for msr control. Remove it if there is no msr operation.\n\nControl is set by EXC_RETURN in SVC mode, hence for SVC call there is no need to backup control.",
+      "range": {
+        "startLine": 129,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 62
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96ff0a4_a6d91b66",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-14T07:35:35Z",
+      "side": 1,
+      "message": "Should be similiar with comments above, plese try to apply them to all other functions.",
+      "range": {
+        "startLine": 216,
+        "startChar": 23,
+        "endLine": 216,
+        "endChar": 62
+      },
+      "revId": "d302e54b4941234e1c12c9cda843df5f85f03da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
