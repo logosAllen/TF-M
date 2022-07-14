@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d29c51f_7a941017",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-07-14T15:02:27Z",
+      "side": 1,
+      "message": "Changed to CONFIG_TFM_ENABLE_[FP|MVE|MVE_FP]",
+      "parentUuid": "b13eff89_823d2270",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "673b3e931e0e61347e5d5486c7295780478b9641",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d97e3809_b61f7b03",
         "filename": "config/cp_config_default.cmake",
         "patchSetId": 10
@@ -37,6 +61,24 @@
       "writtenOn": "2022-07-12T06:07:22Z",
       "side": 1,
       "message": "Sorry that I know little about the FP/CP10/11.\nDoes it mean that HW is enabled but SW/ABI is not enabled?",
+      "revId": "673b3e931e0e61347e5d5486c7295780478b9641",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6254f44_34bd8f0a",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-07-14T15:02:27Z",
+      "side": 1,
+      "message": "To execute FP and MVE instructions the processor must be configured to allow access to the coprocessors. CPACR.CP10 and CPACR.CP11 must be configured to allow either privilege or all accesses. Without this step executing FP/MVE instruction results in NOCP Usage Fault.\nAlso from V8-M onwards NSACR must be configured (if needed) to allow non-secure access to coprocessors as well.\nSo when CONFIG_TFM_ENABLE_CP10CP11 is set, this configuration is done. Without it the code may contain instructions that lead to faults.",
+      "parentUuid": "d97e3809_b61f7b03",
       "revId": "673b3e931e0e61347e5d5486c7295780478b9641",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5c6b814_6d3f3eb3",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-07-14T15:02:27Z",
+      "side": 1,
+      "message": "If I understand correctly, if a feature is available to a processor, then it is enabled by default. E.g. using Armclang with -mcpu\u003dcortex-m55 (first supported V8.1-M CPU in TF-M) it would mean MVE is enabled by default. https://developer.arm.com/documentation/101754/0616/armclang-Reference/Other-Compiler-specific-Features/Supported-architecture-feature-combinations-for-specific-processors?lang\u003den\n\nI have added the warning.",
+      "parentUuid": "9998e635_c8f34933",
+      "revId": "673b3e931e0e61347e5d5486c7295780478b9641",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2973870_38e24623",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 10
@@ -71,6 +131,30 @@
       "writtenOn": "2022-07-12T06:07:22Z",
       "side": 1,
       "message": "May I know the default setting if nomve or nomve.fp is not specified?\nDoes it implies that GCC will automatically add +mve postfix for Armv8.1-M if nomve is not specified?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 69
+      },
+      "revId": "673b3e931e0e61347e5d5486c7295780478b9641",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd78f694_bd3b9cfb",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-07-14T15:02:27Z",
+      "side": 1,
+      "message": "From the documentation (https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html) regarding -mcpu: \"Many of the supported CPUs implement optional architectural extensions. Where this is so the architectural extensions are normally enabled by default.\" So if -mcpu is used, the default setting means every supported cpu extensions are ON.\n\nIn case of -march:\"Many of the architectures support extensions. These can be added by appending ‘+extension’ to the architecture name.\" So +mve is not automatic, it is done by us in line 120.",
+      "parentUuid": "d2973870_38e24623",
       "range": {
         "startLine": 102,
         "startChar": 0,
