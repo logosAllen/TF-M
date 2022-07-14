@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f36217f_c5a108a6",
+        "filename": "platform/ext/target/arm/rss/partition/platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-14T14:50:53Z",
+      "side": 1,
+      "message": "Hopefully better?",
+      "parentUuid": "be803a44_cf4116dc",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "bb7f66aea242be986c6588a8a0293e0e2144dd67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f567bd45_a4eea3f3",
         "filename": "platform/ext/target/arm/rss/partition/platform_base_address.h",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-14T12:12:29Z",
       "side": 1,
       "message": "Since we now map and unmap the regions after the images are loaded, this could actually just be HOST_ACCESS_BASE_S. Not sure if it\u0027s better this way though",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 8
+      },
+      "revId": "bb7f66aea242be986c6588a8a0293e0e2144dd67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5835c9_d74cf811",
+        "filename": "platform/ext/target/arm/rss/partition/platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-14T14:50:53Z",
+      "side": 1,
+      "message": "I wanted to do this because it would make the image signing simpler, but unfortunately MCUBoot gets upset if two images have overlapping load addresses.",
+      "parentUuid": "f567bd45_a4eea3f3",
       "range": {
         "startLine": 130,
         "startChar": 0,
