@@ -16,6 +16,23 @@
       "message": "trigger nightly ci: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/160/",
       "revId": "93832ef2d56c5a090e897b177fc4f5726dc4d4d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8cf5e7_4477a184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-15T07:43:20Z",
+      "side": 1,
+      "message": "nightly ci is passed: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/162/\n\n#160 has issue on board, so retrigger in 162, and it is passed.",
+      "revId": "93832ef2d56c5a090e897b177fc4f5726dc4d4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
