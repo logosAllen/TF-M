@@ -16,6 +16,23 @@
       "message": "Requires a patch to the test repo as well, https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/15894",
       "revId": "f078732dad33f742997f42171cf2fd4686b2dcda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399e26e1_0147e5b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-15T02:59:38Z",
+      "side": 1,
+      "message": "The changes LGTM.\nPlease ensure the funtionalities before merging by running the staging CI with the patch in the test repo.",
+      "revId": "f078732dad33f742997f42171cf2fd4686b2dcda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
