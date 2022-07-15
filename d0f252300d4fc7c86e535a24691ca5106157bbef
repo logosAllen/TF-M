@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b0949b_5240d639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-15T08:07:52Z",
+      "side": 1,
+      "message": "Verify with build command:\ncmake -G Ninja -S . -B cmake_build -DTFM_PLATFORM\u003darm/musca_s1 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_ARMCLANG.cmake -DTFM_LIB_MODEL\u003dFalse -DTFM_ISOLATION_LEVEL\u003d1 -DCMAKE_BUILD_TYPE\u003dDebug -DCC312_LEGACY_DRIVER_API_ENABLED\u003dOFF ../\n\nit can save 7.85KB in ROM size.",
+      "revId": "d0f252300d4fc7c86e535a24691ca5106157bbef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
