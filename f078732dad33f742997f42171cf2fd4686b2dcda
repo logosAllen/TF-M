@@ -33,6 +33,24 @@
       "message": "The changes LGTM.\nPlease ensure the funtionalities before merging by running the staging CI with the patch in the test repo.",
       "revId": "f078732dad33f742997f42171cf2fd4686b2dcda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ba19b2_c43f32b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-15T09:45:40Z",
+      "side": 1,
+      "message": "Trigger staging CI: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/417/",
+      "parentUuid": "399e26e1_0147e5b7",
+      "revId": "f078732dad33f742997f42171cf2fd4686b2dcda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
