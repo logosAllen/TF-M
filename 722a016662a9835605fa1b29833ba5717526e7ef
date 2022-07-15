@@ -102,6 +102,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55421e43_60eda859",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-15T03:14:59Z",
+      "side": 1,
+      "message": "Please remove the extra blank line.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "722a016662a9835605fa1b29833ba5717526e7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea74e37_82af4e99",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-15T03:14:59Z",
+      "side": 1,
+      "message": "I\u0027d suggest putting this in the reverse:\n\"It assumes that patches have not been applied if it\u0027s not possible to revert them.\", which matches the comments in the code and what the code does.\n\nI had trouble in understanding until I read the code.",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 84
+      },
+      "revId": "722a016662a9835605fa1b29833ba5717526e7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9b073c_37a3376f",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-15T03:14:59Z",
+      "side": 1,
+      "message": "ARE?\nOr PATCHES_APPLIED?\nIf \"IS\" is only to indicate the type of the variable, I think it\u0027s OK to use \"IS\" as well.",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "722a016662a9835605fa1b29833ba5717526e7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a5c559_6604fd9b",
         "filename": "cmake/remote_library.cmake",
         "patchSetId": 2
@@ -119,6 +188,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "062c040c_e2495b60",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-15T03:14:59Z",
+      "side": 1,
+      "message": "My understanding is that the check is to try to revert (-R) the patches.\nSo git couldn\u0027t revert them, then they must have not been applied.\nBut that does not indicate that they could be successfully applied.\nThere is still the probability that it fails (line #42).",
+      "parentUuid": "96a5c559_6604fd9b",
+      "revId": "722a016662a9835605fa1b29833ba5717526e7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3d01e29_7c73fd87",
         "filename": "cmake/remote_library.cmake",
         "patchSetId": 2
@@ -130,6 +217,29 @@
       "writtenOn": "2022-07-14T02:06:35Z",
       "side": 1,
       "message": "space",
+      "range": {
+        "startLine": 77,
+        "startChar": 94,
+        "endLine": 77,
+        "endChar": 95
+      },
+      "revId": "722a016662a9835605fa1b29833ba5717526e7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e042f5a_e90ec26c",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-15T03:14:59Z",
+      "side": 1,
+      "message": "Extra space.",
       "range": {
         "startLine": 77,
         "startChar": 94,
