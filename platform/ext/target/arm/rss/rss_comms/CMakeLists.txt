@@ -19,6 +19,7 @@ target_sources(platform_s
         rss_comms_protocol_v0.c
         rss_comms_protocol_v1.c
         rss_comms_atu.c
+        rss_comms_permissions_hal.c
 )
 
 target_compile_definitions(platform_s
