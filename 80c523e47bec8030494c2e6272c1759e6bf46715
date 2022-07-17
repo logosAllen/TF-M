@@ -16,6 +16,24 @@
       "message": "does this pass ACK tests now?",
       "revId": "80c523e47bec8030494c2e6272c1759e6bf46715",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67246c9b_3cac13c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-17T02:36:35Z",
+      "side": 1,
+      "message": "Yep. Passed staging CI: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/161/",
+      "parentUuid": "657875d0_19be289a",
+      "revId": "80c523e47bec8030494c2e6272c1759e6bf46715",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
