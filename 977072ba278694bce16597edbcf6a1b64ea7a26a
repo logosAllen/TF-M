@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f5af22_93443db6",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-18T10:31:26Z",
+      "side": 1,
+      "message": "err is a tfm_plat_err_t but the return type of this function is tfm_platform_err_t. Aside from SUCCESS, the values will not cast correctly.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 15
+      },
+      "revId": "977072ba278694bce16597edbcf6a1b64ea7a26a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
