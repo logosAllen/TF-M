@@ -68,6 +68,24 @@
       "message": "Just want to confirm with you: is there any changes in psa/crypto_xxx.h files between mbedtls 3.1.0 and 3.2.1 ?",
       "revId": "d608e1680d8cd78eee6978ccf443db877d33bd76",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa011e50_1d60ed28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-07-18T06:44:54Z",
+      "side": 1,
+      "message": "Thanks for reminding me. There are only comment changes and something around the pake APIs that are not yet implemented, but it makes sense to align nevertheless. I will push a new patch.",
+      "parentUuid": "1c242433_9f8a4ed8",
+      "revId": "d608e1680d8cd78eee6978ccf443db877d33bd76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
