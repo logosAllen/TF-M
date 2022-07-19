@@ -24,6 +24,10 @@ if (TFM_EXTRA_MANIFEST_LIST_FILES)
     list(APPEND TEMP_MANIFEST_LISTS ${TFM_EXTRA_MANIFEST_LIST_FILES})
 endif()
 
+if (TFM_EXTRAS_REPO_EXTRA_PARTITIONS)
+    list(APPEND TEMP_MANIFEST_LISTS ${TFM_EXTRAS_REPO_PATH}/partitions/${TFM_EXTRAS_REPO_EXTRA_PARTITIONS}/${TFM_EXTRAS_REPO_EXTRA_PARTITIONS}_manifest_list.yaml)
+endif()
+
 # Build up the manifest list arrays:
 # - CONFIGURED_MANIFEST_LISTS:
 #       Array of Manifest lists under build directory which are the output of configure_file().

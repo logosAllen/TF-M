@@ -184,6 +184,10 @@ set(PSA_ARCH_TESTS_VERSION              "f7e8495"   CACHE STRING    "The version
 
 set(NS_EVALUATION_APP_PATH              ""          CACHE PATH      "Path to TFM NS Evaluation Application")
 
+set(TFM_EXTRAS_REPO_PATH                ""          CACHE STRING    "Path to tf-m-extras (or DOWNLOAD to fetch automatically")
+set(TFM_EXTRAS_REPO_VERSION             ""          CACHE STRING    "The version of tf-m-extras to use")
+set(TFM_EXTRAS_REPO_EXTRA_PARTITIONS    ""          CACHE STRING    "List of extra secure partition directory name(s)")
+
 ################################################################################
 ################################################################################
 
