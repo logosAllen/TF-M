@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4209090a_b2cd7f7a",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-19T02:01:40Z",
+      "side": 0,
+      "message": "I think it is no need to remove these since they are CACHE type, and config_default.cmake is loaded at last.",
+      "revId": "cebc375b70a748937ffb9a39f3cad242752918e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2449e34d_7c3b7302",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 16
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-19T02:01:40Z",
+      "side": 0,
+      "message": "same",
+      "revId": "cebc375b70a748937ffb9a39f3cad242752918e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
