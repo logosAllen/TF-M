@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b5e1bb_922cd76a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-19T17:47:50Z",
+      "side": 1,
+      "message": "The description should be more general. This is a build system improvement to allow automatic fetching of the tf-m-extras repo",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e318f95e_c6dc7a3f",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-19T17:47:50Z",
+      "side": 1,
+      "message": "See what other reviewers think, but I would call this FETCH_TFM_EXTRAS_REPO since there could be other uses for it than just the partitions.",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 30
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6f5846_6f48b764",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-19T17:47:50Z",
+      "side": 1,
+      "message": "Not sure if there\u0027s any benefit of doing this as an include(). I think you could just put the contents of fetch_repo.cmake here",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 65
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1de7b28_1eab2444",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-19T17:47:50Z",
+      "side": 1,
+      "message": "We should not FORCE these cache variables because it will override any user/platform setting. This should go in the RSS config.cmake",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 133
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab5a2ca_af99e2f2",
+        "filename": "lib/ext/tf-m-extras/repo_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-19T17:47:50Z",
+      "side": 1,
+      "message": "TFM_EXTRAS_REPO_PATH to be aligned with tf-m-tests",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ccb5442_52acc90e",
+        "filename": "lib/ext/tf-m-extras/repo_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-19T17:47:50Z",
+      "side": 1,
+      "message": "delete one whitespace to align with above line",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
