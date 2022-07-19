@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d55f258b_3dd2ccea",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-07-19T17:02:15Z",
+      "side": 1,
+      "message": "I think I would go for \"PATCHES_APPLIED\"",
+      "parentUuid": "1328d03c_a35c0b14",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "722a016662a9835605fa1b29833ba5717526e7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a5c559_6604fd9b",
         "filename": "cmake/remote_library.cmake",
         "patchSetId": 2
@@ -565,6 +589,30 @@
       "side": 1,
       "message": "It depends, but unsupported variable with empty string could be introduced by fixing fetch_remote_library function.\n\nI changed the error message.",
       "parentUuid": "2f54eae8_7c4d4580",
+      "range": {
+        "startLine": 182,
+        "startChar": 41,
+        "endLine": 182,
+        "endChar": 68
+      },
+      "revId": "722a016662a9835605fa1b29833ba5717526e7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85f1639_c142a234",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-07-19T17:02:15Z",
+      "side": 1,
+      "message": "You can probably just remove the second line. The fact that it\u0027s \"unsupported\" implies the possibility of changing the code to support it",
+      "parentUuid": "aa8ff403_d4ce879d",
       "range": {
         "startLine": 182,
         "startChar": 41,
