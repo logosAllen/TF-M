@@ -184,6 +184,8 @@ set(PSA_ARCH_TESTS_VERSION              "f7e8495"   CACHE STRING    "The version
 
 set(NS_EVALUATION_APP_PATH              ""          CACHE PATH      "Path to TFM NS Evaluation Application")
 
+set(TFM_EXTRAS_REPO_PATH                ""          CACHE STRING    "Path to tf-m-extras (or DOWNLOAD to fetch automatically")
+
 ################################################################################
 ################################################################################
 

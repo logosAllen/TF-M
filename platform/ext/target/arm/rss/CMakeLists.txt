@@ -245,3 +245,22 @@ target_compile_definitions(platform_bl1
     PUBLIC
         $<$<AND:$<BOOL:${CONFIG_TFM_BOOT_STORE_MEASUREMENTS}>,$<BOOL:${TFM_PARTITION_MEASURED_BOOT}>>:MEASURED_BOOT_API>
 )
+
+#========================= Platform specific extra partitions =================#
+# Append manifest list and path for measured boot partition if enabled for the corresponding platform.
+if (TFM_PARTITION_MEASURED_BOOT)
+    set(MEASURED_BOOT_PARTITION_DIR "measured_boot")
+    set(MEASURED_BOOT_SOURCE_PATH ${TFM_EXTRAS_REPO_PATH}/partitions/${MEASURED_BOOT_PARTITION_DIR})
+
+    # Only add measured boot partition manifest file and path if not already provided as input
+    if(NOT "${TFM_EXTRA_MANIFEST_LIST_FILES}" MATCHES "${MEASURED_BOOT_PARTITION_DIR}")
+        list(APPEND TEMP_EXTRA_MANIFEST_LIST_FILES ${MEASURED_BOOT_SOURCE_PATH}/measured_boot_manifest_list.yaml)
+    endif()
+
+    if(NOT "${TFM_EXTRA_PARTITION_PATHS}" MATCHES "${MEASURED_BOOT_PARTITION_DIR}")
+        list(APPEND TEMP_EXTRA_PARTITION_PATHS ${MEASURED_BOOT_SOURCE_PATH})
+    endif()
+endif()
+
+set(TFM_EXTRA_MANIFEST_LIST_FILES_INT  ${TEMP_EXTRA_MANIFEST_LIST_FILES}  CACHE INTERNAL  "Extra manifest list file(s), used to list extra Secure Partition manifests.")
+set(TFM_EXTRA_PARTITION_PATHS_INT      ${TEMP_EXTRA_PARTITION_PATHS}      CACHE INTERNAL  "List of extra Secure Partitions directories. An extra Secure Parition folder contains source code, CMakeLists.txt and manifest files.")
