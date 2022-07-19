@@ -191,6 +191,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b43fdff6_7abb8432",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/platform_irq.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-19T06:27:33Z",
+      "side": 1,
+      "message": "Can you explain why dummy interrupt is defined here?\nInterrupt 14 and 21 are both reserved on an521. The bits in interrupt registers like ISER, ITNS for unimplemented interrupts are RES0. So interrupt functions like NVIC_EnableIRQ probably do not work on these dummy interrupts.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "3da0bc80cf6bb633bbba9300752135d30e8527e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e21c7843_78796892",
         "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
         "patchSetId": 4
