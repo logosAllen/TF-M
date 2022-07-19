@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75980a8a_4ceea55e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-19T05:41:31Z",
+      "side": 1,
+      "message": "The title is confusing to me.\nWhat exactly this patch is doing?",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "3da0bc80cf6bb633bbba9300752135d30e8527e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74cdffd_e4e08cc1",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-19T05:41:31Z",
+      "side": 1,
+      "message": "Why is it INTERFANCE here?",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 13
+      },
+      "revId": "3da0bc80cf6bb633bbba9300752135d30e8527e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd177511_be73f7a7",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/cmsis_cpu.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-19T05:41:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be a immutable fact whether FPU present rather than decided by FPU tests?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "3da0bc80cf6bb633bbba9300752135d30e8527e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13948a8_14c058a0",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/platform_irq.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-19T05:41:31Z",
+      "side": 1,
+      "message": "IRQ shouldn\u0027t depend on use case.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "3da0bc80cf6bb633bbba9300752135d30e8527e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e21c7843_78796892",
         "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
         "patchSetId": 4
