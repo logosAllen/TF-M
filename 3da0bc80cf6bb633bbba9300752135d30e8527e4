@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24ed3ae7_af66f99c",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/platform_irq.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-19T06:56:02Z",
+      "side": 1,
+      "message": "Please check with the platform team if those reserved interrupts are implemented.\n \nTriggering the timer interrupt by STIR should be a good choice.",
+      "parentUuid": "35312ad1_b21856fe",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "3da0bc80cf6bb633bbba9300752135d30e8527e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e21c7843_78796892",
         "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
         "patchSetId": 4
