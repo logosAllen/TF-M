@@ -24,6 +24,10 @@ if (TFM_EXTRA_MANIFEST_LIST_FILES)
     list(APPEND TEMP_MANIFEST_LISTS ${TFM_EXTRA_MANIFEST_LIST_FILES})
 endif()
 
+if (TFM_EXTRA_MANIFEST_LIST_FILES_INT)
+    list(APPEND TEMP_MANIFEST_LISTS ${TFM_EXTRA_MANIFEST_LIST_FILES_INT})
+endif()
+
 # Build up the manifest list arrays:
 # - CONFIGURED_MANIFEST_LISTS:
 #       Array of Manifest lists under build directory which are the output of configure_file().
