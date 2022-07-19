@@ -264,6 +264,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82762919_13e3b5ad",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-19T13:00:32Z",
+      "side": 1,
+      "message": "As discussed in previous comemnt (attest.h), this will be required later for key derivation",
+      "parentUuid": "ad1430c6_17183233",
+      "range": {
+        "startLine": 533,
+        "startChar": 3,
+        "endLine": 533,
+        "endChar": 10
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bb078d6_0aca342d",
         "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
         "patchSetId": 1
@@ -287,6 +311,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e03f7fb5_188eb72a",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-19T13:00:32Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "8bb078d6_0aca342d",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 31
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "810e6ecf_a4e3c622",
         "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
         "patchSetId": 1
@@ -298,6 +346,30 @@
       "writtenOn": "2022-06-27T06:33:59Z",
       "side": 1,
       "message": "I\u0027d suggest to split the input and output.\n\n    size_t buf_size,\n    size_t *boot_record_len\n\nIt sometimes brings trouble to mix the input/output size/length. It is not an interface across 2 PEs/modes. Feel free to use more arguments/registers to make the code more straightforward.",
+      "range": {
+        "startLine": 551,
+        "startChar": 19,
+        "endLine": 551,
+        "endChar": 34
+      },
+      "revId": "788aa914a455e189d2b12bda691611d0ecdb0fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0400333c_f1ead983",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-19T13:00:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "810e6ecf_a4e3c622",
       "range": {
         "startLine": 551,
         "startChar": 19,
