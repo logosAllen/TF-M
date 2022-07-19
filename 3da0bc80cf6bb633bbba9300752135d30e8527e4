@@ -286,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7215995c_15c75051",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/platform_irq.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-19T08:52:53Z",
+      "side": 1,
+      "message": "Your comments contain so much information:\n\n- As Sherry mentioned, using reserved IRQs may be risky and lead to failure. So we can find some available but not used IRQ.\n- Find a place to define the IRQ number to be used. The quickest way is to define it in CMakelist.txt: CONFIG_TFM_S_TEST_IRQNUM and CONFIG_TFM_NS_TEST_IRQNUM. Otherwise, we need to find a place to create a platform-specific header. Check which one is easier.\n- Support RAM Vector first. For S1, make sure the CI can pass and create follow-up patches to drop FPU test (Not FPU functionality, just test).",
+      "parentUuid": "de20d9db_b94435a1",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "3da0bc80cf6bb633bbba9300752135d30e8527e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e21c7843_78796892",
         "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
         "patchSetId": 4
