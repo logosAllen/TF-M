@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc6cdc08_13b5570c",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-07-19T16:52:51Z",
+      "side": 0,
+      "message": "But because it\u0027s loaded last, these defaults don\u0027t actually have the desired effect in other cmakefiles (that are loaded earlier), particularly config/tfm_sfn_config_default.cmake and config/tfm_ipc_config_default.cmake.\n\nThis was the approach I tried with patchset 12.",
+      "parentUuid": "4209090a_b2cd7f7a",
+      "revId": "cebc375b70a748937ffb9a39f3cad242752918e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2449e34d_7c3b7302",
         "filename": "config/config_default.cmake",
         "patchSetId": 16
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-19T02:01:40Z",
       "side": 0,
       "message": "same",
+      "revId": "cebc375b70a748937ffb9a39f3cad242752918e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bd234a_28074f0e",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 16
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-07-19T16:52:51Z",
+      "side": 0,
+      "message": "See above",
+      "parentUuid": "2449e34d_7c3b7302",
       "revId": "cebc375b70a748937ffb9a39f3cad242752918e9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
