@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -18,4 +18,7 @@ if(TEST_PSA_API)
 endif()
 if (${PLATFORM_PSA_ADAC_SECURE_DEBUG})
     add_subdirectory(psa-adac)
+endif()
+if ("${TFM_EXTRAS_REPO_PATH}" STREQUAL "DOWNLOAD")
+    add_subdirectory(tf-m-extras)
 endif()
