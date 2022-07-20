@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -39,4 +39,26 @@ uint32_t tfm_hal_get_ns_VTOR(void)
 {
     /* Boot of Host processor not implemented yet. */
     return 0;
+}
+
+void tfm_hal_system_reset(void)
+{
+    NVIC_SystemReset();
+}
+
+void tfm_hal_system_halt(void)
+{
+    /*
+     * Disable IRQs to stop all threads, not just the thread that
+     * halted the system.
+     */
+    __disable_irq();
+
+    /*
+     * Enter sleep to reduce power consumption and do it in a loop in
+     * case a signal wakes up the CPU.
+     */
+    while (1) {
+        __WFE();
+    }
 }
