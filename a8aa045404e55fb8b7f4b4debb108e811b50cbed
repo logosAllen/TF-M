@@ -16,6 +16,24 @@
       "message": "CI failure looks strange, as if it failed before completed (same for all 3 commits):\n+ cd trusted-firmware-m\n+ export GIT_REF_ARG\u003d\n+ [ ! -z a8aa045404e55fb8b7f4b4debb108e811b50cbed ]\n+ export GIT_REF_ARG\u003dHEAD\n+ ../tf-m-ci-scripts/run-cppcheck.sh -r HEAD\nerror: patch failed: CMakeLists.txt:328\nerror: CMakeLists.txt: patch does not apply\n\nCould somebody help me understand it?",
       "revId": "a8aa045404e55fb8b7f4b4debb108e811b50cbed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af08093a_65f29ec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-07-20T14:27:14Z",
+      "side": 1,
+      "message": "Ok. Seems I just need to rebase. The patches the CI applies diverged from the head of my commits.",
+      "parentUuid": "c203e818_7e4d3fec",
+      "revId": "a8aa045404e55fb8b7f4b4debb108e811b50cbed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
