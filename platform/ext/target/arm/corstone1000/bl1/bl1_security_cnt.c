@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,7 +8,7 @@
 #include "bootutil/security_cnt.h"
 #include "tfm_plat_nv_counters.h"
 #include "tfm_plat_defs.h"
-#include "bootutil/fault_injection_hardening.h"
+#include "fih.h"
 #include <stdint.h>
 #include "tfm_plat_provisioning.h"
 #include "fwu_agent.h"
