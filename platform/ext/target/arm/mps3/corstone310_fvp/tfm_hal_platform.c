@@ -77,3 +77,25 @@ uint32_t tfm_hal_get_ns_entry_point(void)
 {
     return *((uint32_t *)(memory_regions.non_secure_code_start+ 4));
 }
+
+void tfm_hal_system_reset(void)
+{
+    NVIC_SystemReset();
+}
+
+void tfm_hal_system_halt(void)
+{
+    /*
+     * Disable IRQs to stop all threads, not just the thread that
+     * halted the system.
+     */
+    __disable_irq();
+
+    /*
+     * Enter sleep to reduce power consumption and do it in a loop in
+     * case a signal wakes up the CPU.
+     */
+    while (1) {
+        __WFE();
+    }
+}
