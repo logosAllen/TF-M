@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61eb8462_1b28957a",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-20T02:59:37Z",
+      "side": 1,
+      "message": "Note: They (the different implementations) might need to be centralized in one place.",
+      "parentUuid": "94534384_838b6646",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 13
+      },
+      "revId": "3da0bc80cf6bb633bbba9300752135d30e8527e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd177511_be73f7a7",
         "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/cmsis_cpu.h",
         "patchSetId": 4
