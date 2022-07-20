@@ -1,12 +1,12 @@
 /*
- * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
-#ifndef __FAULT_INJECTION_HARDENING_H__
-#define __FAULT_INJECTION_HARDENING_H__
+#ifndef __FIH_H__
+#define __FIH_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -532,4 +532,4 @@ typedef int32_t fih_int;
 }
 #endif /* __cplusplus */
 
-#endif /* __FAULT_INJECTION_HARDENING_H__ */
+#endif /* __FIH_H__ */
