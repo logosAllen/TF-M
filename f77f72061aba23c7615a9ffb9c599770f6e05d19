@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4b9c90_e3cfd6bc",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "duplicate",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9623d2af_f917d52f",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "could we simply write as:\n*usage \u003d PSA_KEY_USAGE_DERIVE;",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ca783a_cba86356",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "remove the blank line",
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a405aead_bceb4d2a",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "80",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 87
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83fc0b0_e0f06f6b",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "80",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffab38f8_41ad607f",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "should be \nif () {",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 0
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b51904_28aba2e4",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "should be TFM_BUILTIN_KEY_LOADER_H better?",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b30347_845191f3",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "attr",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ce2885_5fb7bf54",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "over 80",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 84
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad72e43_a40f9a60",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 85
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328a96e7_d5c44207",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "please align",
+      "range": {
+        "startLine": 80,
+        "startChar": 7,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c6abfa_f2f71938",
+        "filename": "secure_fw/partitions/crypto/tfm_builtin_keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "please add license and copyright for this file",
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e52809a_520fa6f7",
+        "filename": "secure_fw/partitions/crypto/tfm_builtin_keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "aligned",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 3
+      },
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ddae84a_c174d67b",
+        "filename": "secure_fw/partitions/crypto/tfm_builtin_keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-07-21T07:26:45Z",
+      "side": 1,
+      "message": "remove one extra line",
+      "revId": "f77f72061aba23c7615a9ffb9c599770f6e05d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
