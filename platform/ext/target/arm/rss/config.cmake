@@ -35,3 +35,5 @@ set(CONFIG_TFM_USE_TRUSTZONE            OFF        CACHE BOOL     "Enable use of
 set(TFM_MULTI_CORE_TOPOLOGY             ON         CACHE BOOL     "Whether to build for a dual-cpu architecture")
 set(TFM_PLAT_SPECIFIC_MULTI_CORE_COMM   ON         CACHE BOOL     "Whether to use a platform specific inter-core communication instead of mailbox in dual-cpu topology")
 set(TEST_NS_MULTI_CORE                  OFF        CACHE BOOL     "Whether to build NS regression multi-core tests")
+
+set(TFM_NS_NV_COUNTER_AMOUNT            3          CACHE STRING    "How many NS NV counters are enabled")
