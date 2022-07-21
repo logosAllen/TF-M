@@ -1,5 +1,8 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon
+# company) or an affiliate of Cypress Semiconductor Corporation. All rights
+# reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -103,6 +106,9 @@ def manifest_validation(manifest, pid):
     # "type" validatoin
     if manifest['type'] not in ['PSA-ROT', 'APPLICATION-ROT']:
         raise Exception('Invalid type of {}'.format(manifest['name']))
+
+    if 'ns_agent' not in manifest:
+        manifest['ns_agent'] = False
 
     # Every PSA Partition must have at least either a secure service or an IRQ
     if (pid == None or pid >= TFM_PID_BASE) \
