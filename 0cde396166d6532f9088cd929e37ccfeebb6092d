@@ -139,6 +139,30 @@
       },
       "revId": "0cde396166d6532f9088cd929e37ccfeebb6092d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade9dbe5_1647919f",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-07-21T06:48:11Z",
+      "side": 1,
+      "message": "In patch set 1 I added \"if (signal)\" here, if the check is unnecessary, the signal seems has no effect.",
+      "parentUuid": "3ba593a2_5ffeb7f2",
+      "range": {
+        "startLine": 155,
+        "startChar": 47,
+        "endLine": 155,
+        "endChar": 67
+      },
+      "revId": "0cde396166d6532f9088cd929e37ccfeebb6092d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
