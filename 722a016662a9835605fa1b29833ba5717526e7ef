@@ -625,6 +625,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "beaa3f2a_e8fba345",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-22T13:52:33Z",
+      "side": 1,
+      "message": "From the perspective of users, it might be more helpful to just mention how to avoid empty key to workaround the issue.\nA TODO can be put here to highlight the issue to particular developers who will read this code.",
+      "parentUuid": "b85f1639_c142a234",
+      "range": {
+        "startLine": 182,
+        "startChar": 41,
+        "endLine": 182,
+        "endChar": 68
+      },
+      "revId": "722a016662a9835605fa1b29833ba5717526e7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "325015fe_8df6d8a0",
         "filename": "lib/ext/mbedcrypto/CMakeLists.txt",
         "patchSetId": 2
