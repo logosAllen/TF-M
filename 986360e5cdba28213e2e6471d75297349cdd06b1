@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a993bb98_98c85f1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-22T12:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4b5e1bb_922cd76a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e318f95e_c6dc7a3f",
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc2603af_421d6994",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-22T12:13:16Z",
+      "side": 1,
+      "message": "I think fetching of extras repo should be enabled with an bool option \"FETCH_TFM_EXTRAS_REPO\". Else as Kevin doubted, it won\u0027t fetch because we are checking the value before setting it and hence we will never fetch.",
+      "parentUuid": "50e34480_f3e32186",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 30
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a6f5846_6f48b764",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 1
@@ -84,6 +132,30 @@
       "writtenOn": "2022-07-19T17:47:50Z",
       "side": 1,
       "message": "Not sure if there\u0027s any benefit of doing this as an include(). I think you could just put the contents of fetch_repo.cmake here",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 65
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04356f75_19012f7a",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-22T12:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a6f5846_6f48b764",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -143,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b149dd4_c9755d25",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-22T12:13:16Z",
+      "side": 1,
+      "message": "${TFM_EXTRAS_SOURCE_PATH} is not populated when platform/ext/target/arm/rss/config.cmake is parsed, hence we cannot provide full path to manifest list in toos/CMakeLists.txt\n\nAs a workaround to not FORCE cache variables as it overrides user platform setting, I have created internal CACHE list in this file. It can solve following purpose. \n    a. User can have partition enabled either via input -DTFM_PARTITION_MEASURED_BOOT  or via platform specific config.cmake file.\n    b. Since tf-m-extras can host many partitions (possibly for different platforms), this can concatenate or loop through all the partitions it hosts (depending if enabled per user/platform) and can provide the appended list to the tools/CMakeLists.\n    c. It will be single place to maintain this appended list for all partitions hosted by extras repo but only enabled by specific platform.",
+      "parentUuid": "1fc1e6fd_b4651e60",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 133
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ab5a2ca_af99e2f2",
         "filename": "lib/ext/tf-m-extras/repo_config_default.cmake",
         "patchSetId": 1
@@ -154,6 +250,30 @@
       "writtenOn": "2022-07-19T17:47:50Z",
       "side": 1,
       "message": "TFM_EXTRAS_REPO_PATH to be aligned with tf-m-tests",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3575ca62_628778d6",
+        "filename": "lib/ext/tf-m-extras/repo_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-22T12:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ab5a2ca_af99e2f2",
       "range": {
         "startLine": 9,
         "startChar": 4,
@@ -177,6 +297,30 @@
       "writtenOn": "2022-07-19T17:47:50Z",
       "side": 1,
       "message": "delete one whitespace to align with above line",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "986360e5cdba28213e2e6471d75297349cdd06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8fbc77_98276cb5",
+        "filename": "lib/ext/tf-m-extras/repo_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-22T12:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ccb5442_52acc90e",
       "range": {
         "startLine": 10,
         "startChar": 54,
