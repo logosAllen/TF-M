@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c850e9_64efc1f9",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-22T09:28:28Z",
+      "side": 1,
+      "message": "This could be simplified to (NOT IS_PATCHES_APPLIED EQUAL 0)",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "751fa5c78a997e78eeb5a634080f3310e36a6fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cabe1c_b195abf4",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-22T09:28:28Z",
+      "side": 1,
+      "message": "In the cmake docs, I couldn\u0027t find what\u0027s the default behaviour if this is not set.\nI noticed the above process does not set this.\nAny particular reason of setting it in this process?",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "751fa5c78a997e78eeb5a634080f3310e36a6fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72d947a_4b9dcf1b",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-22T09:28:28Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "751fa5c78a997e78eeb5a634080f3310e36a6fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824b51fe_5dfb5228",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-22T09:28:28Z",
+      "side": 1,
+      "message": "Is this a cache variable?\nThe original codes are setting it use:\nset(FETCHCONTENT_BASE_DIR ${CMAKE_BINARY_DIR}/lib/ext CACHE STRING \"\" FORCE)",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 34
+      },
+      "revId": "751fa5c78a997e78eeb5a634080f3310e36a6fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
