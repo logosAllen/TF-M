@@ -1,6 +1,7 @@
 /*
  * Copyright (c) 2017-2021, Arm Limited. All rights reserved.
- * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2020-2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,6 +10,7 @@
 #ifndef __ITS_FLASH_H__
 #define __ITS_FLASH_H__
 
+#include "its_flash_hal.h"
 #include "its_utils.h"
 #include "tfm_hal_its.h"
 #include "tfm_hal_ps.h"
@@ -17,10 +19,16 @@
 #ifdef ITS_RAM_FS
 /* RAM FS: use a buffer to emulate storage in RAM */
 #include "its_flash_ram.h"
-extern uint8_t its_block_data[];
-#define ITS_FLASH_DEV its_block_data
+extern const struct its_flash_ram_dev_t its_flash_ram_dev;
+#define ITS_FLASH_DEV &its_flash_ram_dev
 #define ITS_FLASH_ALIGNMENT TFM_HAL_ITS_PROGRAM_UNIT
 #define ITS_FLASH_OPS its_flash_fs_ops_ram
+
+#elif defined(TFM_HAL_ITS_FLASH_OPS)
+/* Custom flash driver for ITS */
+#define ITS_FLASH_DEV &TFM_HAL_ITS_FLASH_DRIVER
+#define ITS_FLASH_ALIGNMENT TFM_HAL_ITS_PROGRAM_UNIT
+#define ITS_FLASH_OPS TFM_HAL_ITS_FLASH_OPS
 
 #elif (TFM_HAL_ITS_PROGRAM_UNIT > 16)
 /* NAND flash: each filesystem block is buffered and then programmed in one
@@ -28,18 +36,18 @@ extern uint8_t its_block_data[];
  */
 #include "its_flash_nand.h"
 extern struct its_flash_nand_dev_t its_flash_nand_dev;
-#define ITS_FLASH_DEV its_flash_nand_dev
+#define ITS_FLASH_DEV &its_flash_nand_dev
 #define ITS_FLASH_ALIGNMENT 1
-#define ITS_FLASH_OPS its_flash_fs_ops_nand
+#define ITS_FLASH_OPS its_flash_ops_nand
 
 #else
 /* NOR flash: no write buffering, require each file in the filesystem to be
  * aligned to the program unit.
  */
 #include "its_flash_nor.h"
-#define ITS_FLASH_DEV TFM_HAL_ITS_FLASH_DRIVER
+#define ITS_FLASH_DEV &TFM_HAL_ITS_FLASH_DRIVER
 #define ITS_FLASH_ALIGNMENT TFM_HAL_ITS_PROGRAM_UNIT
-#define ITS_FLASH_OPS its_flash_fs_ops_nor
+#define ITS_FLASH_OPS its_flash_ops_nor
 #endif
 
 /* Include the correct flash interface implementation for PS */
@@ -47,10 +55,16 @@ extern struct its_flash_nand_dev_t its_flash_nand_dev;
 #ifdef PS_RAM_FS
 /* RAM FS: use a buffer to emulate storage in RAM */
 #include "its_flash_ram.h"
-extern uint8_t ps_block_data[];
-#define PS_FLASH_DEV ps_block_data
+extern const struct its_flash_ram_dev_t ps_flash_ram_dev;
+#define PS_FLASH_DEV &ps_flash_ram_dev
 #define PS_FLASH_ALIGNMENT TFM_HAL_PS_PROGRAM_UNIT
 #define PS_FLASH_OPS its_flash_fs_ops_ram
+
+#elif defined(TFM_HAL_PS_FLASH_OPS)
+/* Custom flash driver for PS */
+#define PS_FLASH_DEV &TFM_HAL_PS_FLASH_DRIVER
+#define PS_FLASH_ALIGNMENT TFM_HAL_PS_PROGRAM_UNIT
+#define PS_FLASH_OPS TFM_HAL_PS_FLASH_OPS
 
 #elif (TFM_HAL_PS_PROGRAM_UNIT > 16)
 /* NAND flash: each filesystem block is buffered and then programmed in one
@@ -58,18 +72,18 @@ extern uint8_t ps_block_data[];
  */
 #include "its_flash_nand.h"
 extern struct its_flash_nand_dev_t ps_flash_nand_dev;
-#define PS_FLASH_DEV ps_flash_nand_dev
+#define PS_FLASH_DEV &ps_flash_nand_dev
 #define PS_FLASH_ALIGNMENT 1
-#define PS_FLASH_OPS its_flash_fs_ops_nand
+#define PS_FLASH_OPS its_flash_ops_nand
 
 #else
 /* NOR flash: no write buffering, require each file in the filesystem to be
  * aligned to the program unit.
  */
 #include "its_flash_nor.h"
-#define PS_FLASH_DEV TFM_HAL_PS_FLASH_DRIVER
+#define PS_FLASH_DEV &TFM_HAL_PS_FLASH_DRIVER
 #define PS_FLASH_ALIGNMENT TFM_HAL_PS_PROGRAM_UNIT
-#define PS_FLASH_OPS its_flash_fs_ops_nor
+#define PS_FLASH_OPS its_flash_ops_nor
 #endif
 #else /* TFM_PARTITION_PROTECTED_STORAGE */
 #define PS_FLASH_ALIGNMENT 1
