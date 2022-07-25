@@ -385,7 +385,9 @@
  *
  * Enable this module to enable the buffer memory allocator.
  */
+#ifndef CONFIG_TFM_ENABLE_HEAP
 #define MBEDTLS_MEMORY_BUFFER_ALLOC_C
+#endif
 
 /**
  * \def MBEDTLS_PLATFORM_C
@@ -412,7 +414,12 @@
 
 #include <stdio.h>
 
-#define MBEDTLS_PLATFORM_SNPRINTF_MACRO      snprintf
+#ifdef CONFIG_TFM_ENABLE_HEAP
+#define MBEDTLS_PLATFORM_CALLOC_MACRO      calloc
+#define MBEDTLS_PLATFORM_FREE_MACRO        free
+#endif
+
+#define MBEDTLS_PLATFORM_SNPRINTF_MACRO    snprintf
 #define MBEDTLS_PLATFORM_PRINTF_ALT
 #define MBEDTLS_PLATFORM_STD_EXIT_SUCCESS  EXIT_SUCCESS
 #define MBEDTLS_PLATFORM_STD_EXIT_FAILURE  EXIT_FAILURE
