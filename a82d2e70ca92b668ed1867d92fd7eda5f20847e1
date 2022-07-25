@@ -63,6 +63,30 @@
       },
       "revId": "a82d2e70ca92b668ed1867d92fd7eda5f20847e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda13933_d29617e0",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-25T09:15:44Z",
+      "side": 1,
+      "message": "Yep I think the location is fine. Makes sense to group it with the set(TFM_MANIFEST_LIST ...) to make it clear what it\u0027s for.",
+      "parentUuid": "de23676d_4a9863fa",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 122
+      },
+      "revId": "a82d2e70ca92b668ed1867d92fd7eda5f20847e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
