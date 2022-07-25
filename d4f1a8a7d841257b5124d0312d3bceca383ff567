@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3807caf3_f2feeb81",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-25T08:47:34Z",
+      "side": 1,
+      "message": "Why not use CMAKE_CURRENT_SOURCE_DIR",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaba898c_3614f123",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 2
@@ -36,6 +59,29 @@
         "startChar": 4,
         "endLine": 38,
         "endChar": 161
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19e4c49_0f483320",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-25T08:47:34Z",
+      "side": 1,
+      "message": "I think this might accidently match.\nI\u0027d suggest removing the check and documenting clearly how to enable the measured boot Secure Partition.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 87
       },
       "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -66,6 +112,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29a11603_f6adf24e",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-25T08:47:34Z",
+      "side": 1,
+      "message": "You could append to the TEMP_MANIFEST_LISTS directly.\nBut for the TFM_EXTRA_PARTITION_PATHS, I haven\u0027t any ideas how to solve that.",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccf8ae01_c5a1d531",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 2
@@ -82,6 +151,29 @@
         "startChar": 47,
         "endLine": 46,
         "endChar": 76
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c9d792_9d60b520",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-25T08:47:34Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of introducing this variable.\nI thought the TEMP_EXTRA_PARTITION_PATHS should be enough.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 39
       },
       "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
