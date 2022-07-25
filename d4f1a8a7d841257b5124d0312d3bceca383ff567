@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3c2ad2_fa2b831b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T12:18:45Z",
+      "side": 1,
+      "message": "Hi Chris, thank you for pointing this out. Yes, we need to coordinate two patches. If the patch you mentioned is merged, I\u0027ll rebase this on top of it, else I will add another patch for this change.",
+      "parentUuid": "6bb2ef80_edd528f3",
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3807caf3_f2feeb81",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-25T08:47:34Z",
       "side": 1,
       "message": "Why not use CMAKE_CURRENT_SOURCE_DIR",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2ce9ee_717007e1",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T12:18:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3807caf3_f2feeb81",
       "range": {
         "startLine": 16,
         "startChar": 8,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db4fed9_8c0be098",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T12:18:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eaba898c_3614f123",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 161
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f19e4c49_0f483320",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-07-25T08:47:34Z",
       "side": 1,
       "message": "I think this might accidently match.\nI\u0027d suggest removing the check and documenting clearly how to enable the measured boot Secure Partition.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 87
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630e9ddf_747e8e2c",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T12:18:45Z",
+      "side": 1,
+      "message": "Sorry, how can there be an accidental match? The measured boot partition can be enabled via config.cmake or via command line with manifest path and in both case, we will have same \"measured_boot\" dir.",
+      "parentUuid": "f19e4c49_0f483320",
       "range": {
         "startLine": 41,
         "startChar": 4,
@@ -135,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93fe0e91_ea5d7309",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T12:18:45Z",
+      "side": 1,
+      "message": "I think this code would make it more robust for future possible changes. So if we have new partitton condition added, and if change is done before line#36 above, then in that case TEMP_EXTRA_MANIFEST_LIST_FILES would not be empty value, hence in that case, this code will still work.",
+      "parentUuid": "faeebd29_cf0d9014",
+      "range": {
+        "startLine": 42,
+        "startChar": 51,
+        "endLine": 42,
+        "endChar": 84
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccf8ae01_c5a1d531",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 2
@@ -158,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e39923d6_fee2c1d8",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T12:18:45Z",
+      "side": 1,
+      "message": "I\u0027ll keep this open to wait for outcome of previous discussion.",
+      "parentUuid": "ccf8ae01_c5a1d531",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39c9d792_9d60b520",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 2
@@ -169,6 +307,30 @@
       "writtenOn": "2022-07-25T08:47:34Z",
       "side": 1,
       "message": "What\u0027s the purpose of introducing this variable.\nI thought the TEMP_EXTRA_PARTITION_PATHS should be enough.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9729b8a7_a941f230",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T12:18:45Z",
+      "side": 1,
+      "message": "IIUC, just like TFM_EXTRA_MANIFEST_LIST_FILES, TFM_EXTRA_PARTITION_PATHS can be input via command line or/and via platform specific config.cmake. So for secure_fw/partitions/CMakeLists to parse both types of inputs, this cache var was introduced.",
+      "parentUuid": "39c9d792_9d60b520",
       "range": {
         "startLine": 51,
         "startChar": 4,
