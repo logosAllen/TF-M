@@ -18,6 +18,69 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5022d34_0da1ddce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-07-25T11:28:49Z",
+      "side": 1,
+      "message": "minor: use PSA Crypto APIs term consistently instead of PSA crypto function which sounds too generic.",
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f6b2ab0_60a8cfe3",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-07-25T11:28:49Z",
+      "side": 1,
+      "message": "PSA Crypto APIs",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c6c86b_c1465609",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-07-25T11:28:49Z",
+      "side": 1,
+      "message": "PSA Crypto API",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fddbb98_74d50e0f",
