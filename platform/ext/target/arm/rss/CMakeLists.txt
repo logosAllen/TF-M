@@ -111,14 +111,8 @@ target_sources(platform_s
         native_drivers/syscounter_armv8-m_cntrl_drv.c
         native_drivers/systimer_armv8-m_drv.c
         native_drivers/uart_pl011_drv.c
-        spm_hal.c
         target_cfg.c
-        tfm_hal_isolation.c
-        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_hal_multi_core.c>
-        tfm_hal_platform.c
-        tfm_interrupts.c
         tfm_peripherals_def.c
-        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
         $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
         ./otp_cc312.c
@@ -229,4 +223,15 @@ target_include_directories(platform_bl1_interface
         ./device/config
         ./device/include
         ./native_drivers
+)
+
+#========================= tfm_spm ============================================#
+
+target_sources(tfm_spm
+    PRIVATE
+        spm_hal.c
+        tfm_hal_isolation.c
+        tfm_hal_platform.c
+        tfm_interrupts.c
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_hal_multi_core.c>
 )
