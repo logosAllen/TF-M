@@ -144,15 +144,17 @@ flash filesystem implementation or filesystem proxy (supplicant).
 
 Flash Interface
 ===============
-The ITS filesystem flash interface is defined by ``struct its_flash_fs_ops_t``
-in ``flash_fs/its_flash_fs.h``.
+The ITS filesystem flash interface is defined by ``struct its_flash_ops_t`` and
+``its_flash_config_t`` in ``flash/its_flash_hal.h``. This interface abstracts an
+implementation of different flash device types.
 
 Implementations of the ITS filesystem flash interface for different types of
 storage can be found in the ```internal_trusted_storage/flash`` directory.
 
-- ``flash/its_flash.h`` - Helper header that includes the correct ITS flash
-  interface implementation for the target, and abstracts the allocation of
-  different flash device types.
+- ``flash/its_flash_hal.h`` - Header that declare ITS flash driver interface.
+
+- ``flash/its_flash.h`` - Helper header that declares drivers for the target,
+  and abstracts the allocation of different flash device types.
 
 - ``flash/its_flash_nand.c`` - Implements the ITS flash interface for a NAND
   flash device, on top of the CMSIS flash interface implemented by the target.
@@ -164,11 +166,13 @@ storage can be found in the ```internal_trusted_storage/flash`` directory.
   device, on top of the CMSIS flash interface implemented by the target.
 
 - ``flash/its_flash_ram.c`` - Implements the ITS flash interface for an emulated
-  flash device using RAM, on top of the CMSIS flash interface implemented by the
-  target.
+  flash device using RAM.
 
 The CMSIS flash interface **must** be implemented for each target based on its
-flash controller.
+flash controller that are using TFM NOR/NAND flash driver
+(``flash/its_flash_nor.c`` or ``flash/its_flash_nand.c``).
+Otherwise target can use ITS flash emulated in RAM by defining ``ITS_RAM_FS`` or
+implement custom ITS flash driver by defining ``TFM_HAL_ITS_FLASH_OPS``.
 
 The ITS flash interface depends on target-specific definitions from
 ``platform/ext/target/<TARGET_NAME>/partition/flash_layout.h``.
@@ -196,7 +200,9 @@ An asset is stored in a contiguous space in a logical filesystem block. The
 maximum size of an asset can be up-to the size of the data block. Typically,
 each logical block corresponds to one physical flash erase sector (the smallest
 unit that can erased), but the ``TFM_HAL_ITS_SECTORS_PER_BLOCK`` configuration
-below allows a number of contiguous erase sectors to form one logical block.
+below allows a number of contiguous erase sectors to form one logical block or
+you can define ``TFM_HAL_ITS_BLOCK_SIZE`` to specify logical filesystem block 
+size in bytes.
 
 Internal Trusted Storage Service HAL
 ====================================
@@ -212,10 +218,11 @@ platform in a header named ``flash_layout.h``:
 
 - ``TFM_HAL_ITS_PROGRAM_UNIT`` - Defines the size of the ITS flash device's
   physical program unit (the smallest unit of data that can be individually
-  programmed to flash). It must be equal to
-  ``TFM_HAL_ITS_FLASH_DRIVER.GetInfo()->program_unit``, but made available at
-  compile time so that filesystem structures can be statically sized. Valid
-  values are powers of two between 1 and the flash sector size, inclusive.
+  programmed to flash). It must be available at compile time so that filesystem
+  structures can be statically sized. Valid values are powers of two between 1
+  and the flash sector size, inclusive. For CMSIS flash driver used by TFM
+  NOR/NAND filesystem flash interface it must be equal to
+  ``TFM_HAL_ITS_FLASH_DRIVER.GetInfo()->program_unit``.
 
 The following C definitions in the HAL may optionally be defined by the platform
 in the ``flash_layout.h`` header:
@@ -230,6 +237,10 @@ in the ``flash_layout.h`` header:
   flash erase sectors that form a logical erase block in the filesystem. The
   typical value is ``1``, but it may be increased so that the maximum required
   asset size will fit in one logical block.
+
+- ``TFM_HAL_ITS_BLOCK_SIZE`` - Defines the logical block size in the filesystem.
+  The typical value is equal to flash sector erase size, but it may be increased
+  so that the maximum required asset size will fit in one logical block.
 
 If any of the above definitions are not provided by the platform, then the
 ``tfm_hal_its_fs_info()`` HAL API must be implemented instead. This function is
@@ -246,6 +257,8 @@ The following optional platform definitions may be defined in
 - ``ITS_RAM_FS_SIZE`` - Defines the size of the RAM FS buffer when using the
   RAM FS emulated flash implementation. The buffer must be at least as large as
   the area earmarked for the filesystem by the HAL.
+- ``ITS_RAM_FS_BLOCK_SIZE`` - Defines the size of the RAM FS logical block when
+  using the RAM FS emulated flash implementation.
 - ``ITS_FLASH_NAND_BUF_SIZE`` - Defines the size of the write buffer when using
   the NAND flash implementation. The buffer must be at least as large as a
   logical filesystem block.
@@ -285,8 +298,9 @@ build definitions is:
   service. This flag is ``OFF`` by default. The ITS regression tests write/erase
   storage multiple time, so enabling this flag can increase the life of flash
   memory when testing.
-  If this flag is set to ``ON``, ITS_RAM_FS_SIZE must also be provided. This
-  specifies the size of the block of RAM to be used to simulate the flash.
+  If this flag is set to ``ON``, ``ITS_RAM_FS_SIZE`` and
+  ``ITS_RAM_FS_BLOCK_SIZE`` must also be provided. This specifies the size of
+  the block of RAM to be used to simulate the flash.
 
   .. Note::
     If this flag is disabled when running the regression tests, then it is
@@ -315,4 +329,5 @@ build definitions is:
 --------------
 
 *Copyright (c) 2019-2021, Arm Limited. All rights reserved.*
-*Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.*
+*Copyright (c) 2020-2022 Cypress Semiconductor Corporation (an Infineon company)
+or an affiliate of Cypress Semiconductor Corporation. All rights reserved.*

@@ -218,10 +218,11 @@ platform in a header named ``flash_layout.h``:
 
 - ``TFM_HAL_PS_PROGRAM_UNIT`` - Defines the size of the PS flash device's
   physical program unit (the smallest unit of data that can be individually
-  programmed to flash). It must be equal to
-  ``TFM_HAL_PS_FLASH_DRIVER.GetInfo()->program_unit``, but made available at
-  compile time so that filesystem structures can be statically sized. Valid
-  values are powers of two between 1 and the flash sector size, inclusive.
+  programmed to flash). It must be available at compile time so that filesystem
+  structures can be statically sized. Valid values are powers of two between 1
+  and the flash sector size, inclusive. For CMSIS flash driver used by TFM
+  NOR/NAND filesystem flash interface it must be equal to
+  ``TFM_HAL_PS_FLASH_DRIVER.GetInfo()->program_unit``.
 
 The following C definitions in the HAL may optionally be defined by the platform
 in the ``flash_layout.h`` header:
@@ -236,6 +237,10 @@ in the ``flash_layout.h`` header:
   flash erase sectors that form a logical erase block in the filesystem. The
   typical value is ``1``, but it may be increased so that the maximum required
   asset size will fit in one logical block.
+
+- ``TFM_HAL_PS_BLOCK_SIZE`` - Defines the logical block size in the filesystem.
+  The typical value is equal to flash sector erase size, but it may be increased
+  so that the maximum required asset size will fit in one logical block.
 
 If any of the above definitions are not provided by the platform, then the
 ``tfm_hal_ps_fs_info()`` HAL API must be implemented instead. This function is
@@ -256,6 +261,8 @@ The following optional platform definitions may be defined in
 - ``PS_RAM_FS_SIZE`` - Defines the size of the RAM FS buffer when using the
   RAM FS emulated flash implementation. The buffer must be at least as large as
   the area earmarked for the filesystem by the HAL.
+- ``PS_RAM_FS_BLOCK_SIZE`` - Defines the size of the RAM FS logical block when
+  using the RAM FS emulated flash implementation.
 - ``PS_FLASH_NAND_BUF_SIZE`` - Defines the size of the write buffer when using
   the NAND flash implementation. The buffer must be at least as large as a
   logical filesystem block.
@@ -387,4 +394,5 @@ definitions is:
 --------------
 
 *Copyright (c) 2018-2022, Arm Limited. All rights reserved.*
-*Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.*
+*Copyright (c) 2020-2022 Cypress Semiconductor Corporation (an Infineon company)
+or an affiliate of Cypress Semiconductor Corporation. All rights reserved.*

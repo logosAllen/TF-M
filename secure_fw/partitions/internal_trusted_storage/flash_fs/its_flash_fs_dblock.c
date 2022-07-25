@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -105,7 +107,7 @@ psa_status_t its_flash_fs_dblock_compact_block(
      * block update.
      */
     if (lblock != ITS_LOGICAL_DBLOCK0) {
-        err = fs_ctx->ops->flush(fs_ctx->cfg, scratch_id);
+        err = fs_ctx->cfg->ops->flush(fs_ctx->cfg->flash_cfg, scratch_id);
     }
 
     return err;
@@ -128,7 +130,7 @@ psa_status_t its_flash_fs_dblock_read_file(
 
     pos = (file_meta->data_idx + offset);
 
-    return fs_ctx->ops->read(fs_ctx->cfg, phys_block, buf, pos, size);
+    return fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, phys_block, buf, pos, size);
 }
 
 psa_status_t its_flash_fs_dblock_write_file(
@@ -161,7 +163,7 @@ psa_status_t its_flash_fs_dblock_write_file(
     }
 
     /* Write the new file data */
-    err = fs_ctx->ops->write(fs_ctx->cfg, scratch_id, data, pos, size);
+    err = fs_ctx->cfg->ops->write(fs_ctx->cfg->flash_cfg, scratch_id, data, pos, size);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -170,7 +172,7 @@ psa_status_t its_flash_fs_dblock_write_file(
     pos = file_meta->data_idx + file_meta->max_size;
 
     /* Calculate the size of the data in the block after the end of the file */
-    num_bytes = (fs_ctx->cfg->block_size - block_meta->free_size) - pos;
+    num_bytes = (fs_ctx->cfg->flash_cfg->block_size - block_meta->free_size) - pos;
 
     /* Move data between the end of the file and the end of the block data */
     err = its_flash_fs_block_to_block_move(fs_ctx, scratch_id, pos,
@@ -184,7 +186,7 @@ psa_status_t its_flash_fs_dblock_write_file(
      * block update.
      */
     if (file_meta->lblock != ITS_LOGICAL_DBLOCK0) {
-        err = fs_ctx->ops->flush(fs_ctx->cfg, scratch_id);
+        err = fs_ctx->cfg->ops->flush(fs_ctx->cfg->flash_cfg, scratch_id);
     }
 
     return err;

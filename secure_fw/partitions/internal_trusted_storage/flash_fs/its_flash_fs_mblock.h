@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,7 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "flash/its_flash.h"
+#include "flash/its_flash_hal.h"
 #include "its_flash_fs.h"
 #include "its_utils.h"
 #include "psa/error.h"
@@ -178,7 +180,6 @@ struct its_file_meta_t {
  */
 struct its_flash_fs_ctx_t {
     const struct its_flash_fs_config_t *cfg; /**< Filesystem configuration */
-    const struct its_flash_fs_ops_t *ops;    /**< Filesystem flash operations */
     struct its_metadata_block_header_t meta_block_header; /**< Metadata block
                                                            *   header
                                                            */
