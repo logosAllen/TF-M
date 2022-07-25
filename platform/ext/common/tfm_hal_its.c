@@ -1,5 +1,6 @@
 /*
- * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2020-2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -11,6 +12,20 @@
 #include "cmsis_compiler.h"
 #include "flash_layout.h"
 
+#ifdef ITS_RAM_FS
+
+/* The size of flash area emulated in RAM for ITS */
+#ifndef ITS_RAM_FS_SIZE
+#error "ITS_RAM_FS_SIZE must be defined by the target in flash_layout.h"
+#endif
+
+/* The size in bytes of the logical block for flash emulated in RAM for ITS */
+#ifndef ITS_RAM_FS_BLOCK_SIZE
+#error "ITS_RAM_FS_BLOCK_SIZE must be defined by the target in flash_layout.h"
+#endif
+
+#else /* ITS_RAM_FS */
+
 /* The base address of the dedicated flash area for ITS */
 #ifndef TFM_HAL_ITS_FLASH_AREA_ADDR
 #error "TFM_HAL_ITS_FLASH_AREA_ADDR must be defined by the target in flash_layout.h"
@@ -21,12 +36,11 @@
 #error "TFM_HAL_ITS_FLASH_AREA_SIZE must be defined by the target in flash_layout.h"
 #endif
 
-/* The number of contiguous physical flash erase sectors per logical filesystem
- * erase block. Adjust so that the maximum required asset size will fit in one
- * logical block.
- */
-#ifndef TFM_HAL_ITS_SECTORS_PER_BLOCK
-#error "TFM_HAL_ITS_SECTORS_PER_BLOCK must be defined by the target in flash_layout.h"
+#endif /* ITS_RAM_FS */
+
+#if !defined(ITS_RAM_FS) && !defined(TFM_HAL_ITS_FLASH_OPS)
+/* Declare CMSIS driver which is used by ITS drivers for NOR/NAND */
+extern ARM_DRIVER_FLASH TFM_HAL_ITS_FLASH_DRIVER;
 #endif
 
 __WEAK enum tfm_hal_status_t
@@ -36,9 +50,31 @@ tfm_hal_its_fs_info(struct tfm_hal_its_fs_info_t *fs_info)
         return TFM_HAL_ERROR_INVALID_INPUT;
     }
 
+#ifdef ITS_RAM_FS
+    fs_info->flash_area_addr = 0;
+    fs_info->flash_area_size = ITS_RAM_FS_SIZE;
+    fs_info->block_size = ITS_RAM_FS_BLOCK_SIZE;
+#elif defined(TFM_HAL_ITS_BLOCK_SIZE)
+    /* TFM_HAL_ITS_BLOCK_SIZE - The size of contiguous physical flash logical
+     * file system erase block. Adjust so that the maximum required asset size
+     * will fit in one logical block. */
     fs_info->flash_area_addr = TFM_HAL_ITS_FLASH_AREA_ADDR;
     fs_info->flash_area_size = TFM_HAL_ITS_FLASH_AREA_SIZE;
-    fs_info->sectors_per_block = TFM_HAL_ITS_SECTORS_PER_BLOCK;
+    fs_info->block_size = TFM_HAL_ITS_BLOCK_SIZE;
+#elif defined(TFM_HAL_ITS_SECTORS_PER_BLOCK) && \
+        !defined(ITS_RAM_FS) && !defined(TFM_HAL_ITS_FLASH_OPS)
+    /* TFM_HAL_ITS_SECTORS_PER_BLOCK - The number of contiguous physical flash
+     * erase sectors per logical file system erase block. Adjust so that the
+     * maximum required asset size will fit in one logical block.
+     * TFM_HAL_ITS_SECTORS_PER_BLOCK is supported for CMSIS flash driver only. */
+    ARM_DRIVER_FLASH *cmsis_driver = &TFM_HAL_ITS_FLASH_DRIVER;
+    fs_info->flash_area_addr = TFM_HAL_ITS_FLASH_AREA_ADDR;
+    fs_info->flash_area_size = TFM_HAL_ITS_FLASH_AREA_SIZE;
+    fs_info->block_size = TFM_HAL_ITS_SECTORS_PER_BLOCK *
+            cmsis_driver->GetInfo()->sector_size;
+#else
+#error "TFM_HAL_ITS_BLOCK_SIZE or TFM_HAL_ITS_SECTORS_PER_BLOCK must be defined by the target in flash_layout.h"
+#endif
 
     return TFM_HAL_SUCCESS;
 }

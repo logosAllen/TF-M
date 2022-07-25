@@ -318,11 +318,15 @@ flash_layout.h:
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_HAL_PS_SECTORS_PER_BLOCK  | Number of physical erase sectors per logical FS block             | used by protected storage partition       |
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
+    |TFM_HAL_PS_BLOCK_SIZE         | Size of logical FS block for PS                                   | used by protected storage partition       |
+    +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_HAL_PS_PROGRAM_UNIT       | Smallest flash programmable unit in bytes                         | used by protected storage partition       |
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_HAL_ITS_FLASH_DRIVER      | Name as defined in the CMSIS flash drivers                        | used by internal trusted storage partition|
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_HAL_ITS_SECTORS_PER_BLOCK | Number of physical erase sectors per logical ITS block            | used by internal trusted storage partition|
+    +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
+    |TFM_HAL_ITS_BLOCK_SIZE        | Size of logical FS block for ITS                                  | used by internal trusted storage partition|
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_HAL_ITS_PROGRAM_UNIT      | Smallest flash programmable unit in bytes                         | used by internal trusted storage partition|
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+

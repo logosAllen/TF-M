@@ -765,6 +765,11 @@ TFM_HAL_ITS_SECTORS_PER_BLOCK
 Defines the number of contiguous physical flash erase sectors that form a
 logical filesystem erase block.
 
+TFM_HAL_ITS_BLOCK_SIZE
+~~~~~~~~~~~~~~~~~~~~~~
+Defines the size of contiguous physical flash area that form a logical
+filesystem erase block.
+
 Protected Storage
 ^^^^^^^^^^^^^^^^^
 TFM_HAL_PS_FLASH_DRIVER
@@ -793,15 +798,21 @@ TFM_HAL_PS_SECTORS_PER_BLOCK
 Defines the number of contiguous physical flash erase sectors that form a
 logical filesystem erase block.
 
+TFM_HAL_PS_BLOCK_SIZE
+~~~~~~~~~~~~~~~~~~~~~~
+Defines the size of contiguous physical flash area that form a logical
+filesystem erase block.
+
 Optional definitions
 --------------------
-The ``TFM_HAL_ITS_FLASH_AREA_ADDR``, ``TFM_HAL_ITS_FLASH_AREA_SIZE`` and
-``TFM_HAL_ITS_SECTORS_PER_BLOCK`` definitions are optional. If not defined, the
-platform must implement ``tfm_hal_its_fs_info()`` instead.
+The ``TFM_HAL_ITS_FLASH_AREA_ADDR``, ``TFM_HAL_ITS_FLASH_AREA_SIZE`` and either
+``TFM_HAL_ITS_SECTORS_PER_BLOCK`` or ``TFM_HAL_ITS_BLOCK_SIZE`` definitions are
+optional. If not defined, the platform must implement ``tfm_hal_its_fs_info()``
+instead.
 
 Equivalently, ``tfm_hal_its_ps_info()`` must be implemented by the platform if
-``TFM_HAL_ITS_FLASH_AREA_ADDR``, ``TFM_HAL_ITS_FLASH_AREA_SIZE`` or
-``TFM_HAL_ITS_SECTORS_PER_BLOCK`` is not defined.
+``TFM_HAL_ITS_FLASH_AREA_ADDR``, ``TFM_HAL_ITS_FLASH_AREA_SIZE`` and either
+``TFM_HAL_ITS_SECTORS_PER_BLOCK`` or ``TFM_HAL_ITS_BLOCK_SIZE`` is not defined.
 
 Objects
 -------
@@ -831,14 +842,14 @@ the ITS filesystem.
     struct tfm_hal_its_fs_info_t {
         uint32_t flash_area_addr;
         size_t flash_area_size;
-        uint8_t sectors_per_block;
+        uint32_t block_size;
     };
 
 Each attribute is described below:
 
   - ``flash_area_addr`` - Location of the block of flash to use for ITS
   - ``flash_area_size`` - Number of bytes of flash to use for ITS
-  - ``sectors_per_block`` - Number of erase sectors per logical FS block
+  - ``block_size`` - Size of logical FS block, must be multiple to erase sector size.
 
 tfm_hal_ps_fs_info_t
 ^^^^^^^^^^^^^^^^^^^^^
@@ -850,14 +861,14 @@ the PS filesystem.
     struct tfm_hal_ps_fs_info_t {
         uint32_t flash_area_addr;
         size_t flash_area_size;
-        uint8_t sectors_per_block;
+        uint32_t block_size;
     };
 
 Each attribute is described below:
 
   - ``flash_area_addr`` - Location of the block of flash to use for PS
   - ``flash_area_size`` - Number of bytes of flash to use for PS
-  - ``sectors_per_block`` - Number of erase sectors per logical FS block
+  - ``block_size`` - Size of logical FS block, must be multiple to erase sector size.
 
 Functions
 ---------
@@ -917,3 +928,5 @@ compromise.
 --------------
 
 *Copyright (c) 2020-2022, Arm Limited. All rights reserved.*
+*Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+or an affiliate of Cypress Semiconductor Corporation. All rights reserved.*
