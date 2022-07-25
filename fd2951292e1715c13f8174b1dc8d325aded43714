@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd49fcd_bd283201",
+        "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T18:33:09Z",
+      "side": 1,
+      "message": "Do we need to update the figure as well?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09df4a80_71bc10de",
+        "filename": "secure_fw/partitions/initial_attestation/attest_asymmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T18:33:09Z",
+      "side": 1,
+      "message": "Can we have single instance of this function in attest_core.c.. So that we don\u0027t have to update/manage  in attest_symmetric_key.c and attest_asymmetric_key.c?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6862f0_b8647d33",
+        "filename": "secure_fw/partitions/initial_attestation/attest_asymmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T18:33:09Z",
+      "side": 1,
+      "message": "Probably outside of scope of this change, but don\u0027t we hash the public key twice as in symmetric attestation?",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49dbb126_cc3fafc3",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T18:33:09Z",
+      "side": 1,
+      "message": "static function?",
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a339ca_8daaaaf7",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T18:33:09Z",
+      "side": 1,
+      "message": "Can we (void) the return value and remove check on next line since it always return PSA_ATTEST_ERR_SUCCESS?",
+      "range": {
+        "startLine": 715,
+        "startChar": 4,
+        "endLine": 715,
+        "endChar": 17
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32750ef7_e95d6077",
+        "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T18:33:09Z",
+      "side": 1,
+      "message": "Just thinking.. if we have to export key to calculate instance id, then doesn\u0027t it break the point of accessing key material via key handle? IIUC, exporting key to iak_buf means we have key material in iak_buf and key is now exposed to initial_attestation partition. right?",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91cd4fd_6f09f489",
+        "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-25T18:33:09Z",
+      "side": 1,
+      "message": "Just wondering, why this function only hash the input once and is called twice. I mean can we update this function so that we call psa_hash_setup once and then psa_hash_update() twice successively?",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 31
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
