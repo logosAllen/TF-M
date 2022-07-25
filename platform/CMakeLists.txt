@@ -85,7 +85,6 @@ target_link_libraries(platform_s
         psa_interface
         tfm_secure_api
         tfm_partition_defs
-        tfm_spm
         $<$<BOOL:${PLATFORM_DEFAULT_ATTEST_HAL}>:tfm_sprt>
         $<$<BOOL:${TFM_PARTITION_CRYPTO}>:crypto_service_mbedcrypto>
 )
@@ -250,4 +249,11 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${TFM_CODE_SHARING}>:CODE_SHARING>
         $<$<OR:$<CONFIG:Debug>,$<CONFIG:relwithdebinfo>>:ENABLE_HEAP>
         PLATFORM_NS_NV_COUNTERS=${TFM_NS_NV_COUNTER_AMOUNT}
+)
+
+#========================= tfm_spm ============================================#
+
+target_sources(tfm_spm
+    PRIVATE
+        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
 )
