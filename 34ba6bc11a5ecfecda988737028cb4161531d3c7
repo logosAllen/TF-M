@@ -16,6 +16,24 @@
       "message": "Is this intended to support multiple NS agents?",
       "revId": "34ba6bc11a5ecfecda988737028cb4161531d3c7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eeba92c_f8865105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-07-25T17:10:14Z",
+      "side": 1,
+      "message": "It\u0027s part of https://tf-m-user-guide.trustedfirmware.org/technical_references/design_docs/mailbox_ns_agent_update.html which says that tns_agent_mailbox will \"[Have] a manifest file to describe the attributes and resources and a positive valued Partition ID in the manifest.\"\n\nKen mentioned needing a new flag in https://lists.trustedfirmware.org/archives/list/tf-m@lists.trustedfirmware.org/message/TLBC5F3WDKMGRXKI3SJQAV2T7AXO3EZX/",
+      "parentUuid": "8bf1316b_cbc45b0c",
+      "revId": "34ba6bc11a5ecfecda988737028cb4161531d3c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
