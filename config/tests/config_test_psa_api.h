@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -24,11 +24,19 @@
 
 /* Crypto Partition Configs */
 
-/*
- * Heap size for the crypto backend
- * CRYPTO_ENGINE_BUF_SIZE needs to be much larger for PSA API tests.
- */
+/* Heap size for the crypto backend */
+#ifdef CONFIG_TFM_ENABLE_HEAP
+#define CRYPTO_HEAP_SIZE                       0x1F00
+/* The CC312 needs at least 0x4000 of heap size to work properly */
+#if defined(CRYPTO_HW_ACCELERATOR_CC312) && (CRYPTO_HEAP_SIZE < 0x2A00)
+#pragma message("CRYPTO_HEAP_SIZE is redefined to 0x2A00.")
+#undef  CRYPTO_HEAP_SIZE
+#define CRYPTO_HEAP_SIZE                       0x2A00
+#endif
+#else
+/* CRYPTO_ENGINE_BUF_SIZE needs to be much larger for PSA API tests */
 #define CRYPTO_ENGINE_BUF_SIZE                 0x5000
+#endif
 
 /* The max number of concurrent operations that can be active (allocated) at any time in Crypto */
 #define CRYPTO_CONC_OPER_NUM                   8

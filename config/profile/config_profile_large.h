@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -24,11 +24,13 @@
 
 /* Crypto Partition Configs */
 
-/*
- * Heap size for the crypto backend
- * CRYPTO_ENGINE_BUF_SIZE needs to be >8KB for EC signing by attest module.
- */
+/* Heap size for the crypto backend */
+#ifdef CONFIG_TFM_ENABLE_HEAP
+#define CRYPTO_HEAP_SIZE                       0x1D00
+#else
+/* CRYPTO_ENGINE_BUF_SIZE needs to be >8KB for EC signing by attest module */
 #define CRYPTO_ENGINE_BUF_SIZE                 0x2080
+#endif
 
 /* The max number of concurrent operations that can be active (allocated) at any time in Crypto */
 #define CRYPTO_CONC_OPER_NUM                   8

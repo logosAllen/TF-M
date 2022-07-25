@@ -124,6 +124,8 @@ Crypto
 +-------------------------------------+-----------+------------+
 |CRYPTO_STACK_SIZE                    | Component |   0x1B00   |
 +-------------------------------------+-----------+------------+
+|CRYPTO_HEAP_SIZE                     | Component |   0x1D00   |
++-------------------------------------+-----------+------------+
 |CRYPTO_CONC_OPER_NUM                 | Component |   8        |
 +-------------------------------------+-----------+------------+
 |CRYPTO_RNG_MODULE_ENABLED            | Component |   1        |
@@ -277,4 +279,4 @@ Secure Partition Manager
 
 --------------
 
-*Copyright (c) 2022, Arm Limited. All rights reserved.*
+*Copyright (c) 2022-2023, Arm Limited. All rights reserved.*

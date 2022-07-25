@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -14,6 +14,12 @@
  * Heap size for the crypto backend
  * CRYPTO_ENGINE_BUF_SIZE needs to be >8KB for EC signing by attest module.
  */
+#ifdef CONFIG_TFM_ENABLE_HEAP
+#ifndef CRYPTO_HEAP_SIZE
+#pragma message("CRYPTO_HEAP_SIZE is defaulted to 0x1D00. Please check and set it explicitly.")
+#define CRYPTO_HEAP_SIZE                       0x1D00
+#endif
+#else /* CONFIG_TFM_ENABLE_HEAP */
 #ifndef CRYPTO_ENGINE_BUF_SIZE
 #pragma message("CRYPTO_ENGINE_BUF_SIZE is defaulted to 0x2080. Please check and set it explicitly.")
 #define CRYPTO_ENGINE_BUF_SIZE                 0x2080
@@ -25,6 +31,7 @@
 #undef  CRYPTO_ENGINE_BUF_SIZE
 #define CRYPTO_ENGINE_BUF_SIZE                 0x4000
 #endif
+#endif /* CONFIG_TFM_ENABLE_HEAP */
 
 /* The max number of concurrent operations that can be active (allocated) at any time in Crypto */
 #ifndef CRYPTO_CONC_OPER_NUM

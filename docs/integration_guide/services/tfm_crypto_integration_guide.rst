@@ -98,6 +98,10 @@ Other Crypto Service Build Definitions
   value mainly depends on other crypto service configurations, the build type(debug,
   release and minisizerel) and compiler.
 
+- ``CRYPTO_HEAP_SIZE``- Defines the heap size of the Crypto Secure Partition. This
+  value mainly depends on other crypto service configurations, the build type(debug,
+  release and minisizerel) and compiler.
+
 **************************
 Crypto service integration
 **************************
@@ -125,4 +129,4 @@ Secure world.
 
 --------------
 
-*Copyright (c) 2018-2022, Arm Limited. All rights reserved.*
+*Copyright (c) 2018-2023, Arm Limited. All rights reserved.*

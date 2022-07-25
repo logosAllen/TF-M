@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -103,6 +103,7 @@ target_link_libraries(${CC312_PSA_DRIVER_API_TARGET}
         ${CC312_LIB_TARGET}
     PRIVATE
         ${CC312_PLATFORM_DEPENDENCY}
+        $<$<BOOL:${CONFIG_TFM_ENABLE_HEAP}>:tfm_sprt>
 )
 
 target_link_libraries(${CC312_MBEDTLS_API_TARGET}
@@ -112,4 +113,5 @@ target_link_libraries(${CC312_MBEDTLS_API_TARGET}
         ${CC312_LIB_TARGET}
     PRIVATE
         ${CC312_PLATFORM_DEPENDENCY}
+        $<$<BOOL:${CONFIG_TFM_ENABLE_HEAP}>:tfm_sprt>
 )

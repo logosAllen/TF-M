@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2022, Arm Limited. All rights reserved.
+# Copyright (c) 2022-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -79,5 +79,9 @@ config CRYPTO_SINGLE_PART_FUNCS_DISABLED
 config CRYPTO_STACK_SIZE
     hex "Stack size"
     default 0x1B00
+
+config CRYPTO_HEAP_SIZE
+    hex "heap size"
+    default 0x1D00
 
 endmenu

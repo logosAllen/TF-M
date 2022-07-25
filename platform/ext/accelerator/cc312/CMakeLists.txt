@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -178,6 +178,7 @@ if (TFM_PARTITION_CRYPTO)
         PRIVATE
             crypto_service_mbedcrypto
             platform_s
+            $<$<BOOL:${CONFIG_TFM_ENABLE_HEAP}>:tfm_sprt>
     )
 
     set(SAVED_BUILD_TYPE ${CMAKE_BUILD_TYPE})

@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -15,6 +15,7 @@
   "model": "SFN",
   "entry_init": "tfm_crypto_init",
   "stack_size": "CRYPTO_STACK_SIZE",
+  "heap_size": "CRYPTO_HEAP_SIZE",
   "services" : [
     {
       "name": "TFM_CRYPTO",

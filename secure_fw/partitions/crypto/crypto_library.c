@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -29,11 +29,13 @@
  */
 #include "psa/crypto_client_struct.h"
 
+#ifndef CONFIG_TFM_ENABLE_HEAP
 /**
  * \brief This Mbed TLS include is needed to initialise the memory allocator
  *        of the library used for internal allocations
  */
 #include "mbedtls/memory_buffer_alloc.h"
+#endif
 
 /**
  * \brief This Mbed TLS include is needed to set the mbedtls_printf to the
@@ -58,11 +60,13 @@
  */
 static char mbedtls_version_full[18];
 
+#ifndef CONFIG_TFM_ENABLE_HEAP
 /**
  * \brief Static buffer to be used by Mbed Crypto for memory allocations
  *
  */
 static uint8_t mbedtls_mem_buf[CRYPTO_ENGINE_BUF_SIZE] = {0};
+#endif
 
 /*!
  * \defgroup tfm_crypto_library Set of functions implementing the abstractions of the underlying cryptographic
@@ -84,11 +88,13 @@ char *tfm_crypto_library_get_info(void)
 
 psa_status_t tfm_crypto_core_library_init(void)
 {
+#ifndef CONFIG_TFM_ENABLE_HEAP
     /* Initialise the Mbed Crypto memory allocator to use static memory
      * allocation from the provided buffer instead of using the heap
      */
     mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf,
                                      CRYPTO_ENGINE_BUF_SIZE);
+#endif
 
     /* mbedtls_printf is used to print messages including error information. */
 #if (TFM_PARTITION_LOG_LEVEL >= TFM_PARTITION_LOG_LEVEL_ERROR)
