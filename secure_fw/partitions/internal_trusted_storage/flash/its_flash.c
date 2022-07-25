@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -7,13 +9,18 @@
 
 #include "its_flash.h"
 
-#include "flash_fs/its_flash_fs.h"
-
 #ifdef ITS_RAM_FS
 #ifndef ITS_RAM_FS_SIZE
 #error "ITS_RAM_FS_SIZE must be defined by the target in flash_layout.h"
 #endif
 uint8_t its_block_data[ITS_RAM_FS_SIZE];
+const struct its_flash_ram_dev_t its_flash_ram_dev = {
+    .buffer = its_block_data,
+    .size = sizeof(its_block_data),
+};
+
+#elif defined(TFM_HAL_ITS_FLASH_OPS)
+/* Custom flash driver for ITS is defined by platform */
 
 #elif (TFM_HAL_ITS_PROGRAM_UNIT > 16)
 #ifndef ITS_FLASH_NAND_BUF_SIZE
@@ -29,6 +36,8 @@ struct its_flash_nand_dev_t its_flash_nand_dev = {
     .write_buf_1 = its_write_buf_1,
     .buf_size = sizeof(its_write_buf_0),
 };
+#else
+/* Nothing to define for NOR flash */
 #endif
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
@@ -37,6 +46,13 @@ struct its_flash_nand_dev_t its_flash_nand_dev = {
 #error "PS_RAM_FS_SIZE must be defined by the target in flash_layout.h"
 #endif
 uint8_t ps_block_data[PS_RAM_FS_SIZE];
+const struct its_flash_ram_dev_t ps_flash_ram_dev = {
+    .buffer = ps_block_data,
+    .size = sizeof(ps_block_data),
+};
+
+#elif defined(TFM_HAL_PS_FLASH_OPS)
+/* Custom flash driver for Protected Storage is defined by platform */
 
 #elif (TFM_HAL_PS_PROGRAM_UNIT > 16)
 #ifndef PS_FLASH_NAND_BUF_SIZE
@@ -52,5 +68,7 @@ struct its_flash_nand_dev_t ps_flash_nand_dev = {
     .write_buf_1 = ps_write_buf_1,
     .buf_size = sizeof(ps_write_buf_0),
 };
+#else
+/* Nothing to define for NOR flash */
 #endif
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */

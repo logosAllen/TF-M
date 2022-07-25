@@ -1,6 +1,7 @@
 /*
  * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
- * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2020-2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,7 +10,6 @@
 #include <string.h>
 
 #include "its_flash_nand.h"
-#include "flash_fs/its_flash_fs.h"
 
 /* Valid entries for data item width */
 static const uint32_t data_width_byte[] = {
@@ -21,23 +21,24 @@ static const uint32_t data_width_byte[] = {
 /**
  * \brief Gets physical address of the given block ID.
  *
- * \param[in] cfg       Flash FS configuration
+ * \param[in] cfg       Flash driver configuration
  * \param[in] block_id  Block ID
  * \param[in] offset    Offset position from the init of the block
  *
  * \returns Returns physical address for the given block ID.
  */
-static uint32_t get_phys_address(const struct its_flash_fs_config_t *cfg,
+static uint32_t get_phys_address(const struct its_flash_config_t *cfg,
                                  uint32_t block_id, size_t offset)
 {
     return cfg->flash_area_addr + (block_id * cfg->block_size) + offset;
 }
 
-static psa_status_t its_flash_nand_init(const struct its_flash_fs_config_t *cfg)
+static psa_status_t its_flash_nand_init(struct its_flash_config_t *cfg)
 {
     int32_t err;
     struct its_flash_nand_dev_t *flash_dev =
-        (struct its_flash_nand_dev_t *)cfg->flash_dev;
+        (struct its_flash_nand_dev_t *)cfg->context;
+    ARM_FLASH_INFO *flash_info;
 
     if (flash_dev->buf_size < cfg->block_size) {
         return PSA_ERROR_PROGRAMMER_ERROR;
@@ -48,15 +49,35 @@ static psa_status_t its_flash_nand_init(const struct its_flash_fs_config_t *cfg)
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
+    /* Retrieve flash properties from the ITS flash driver */
+    flash_info = flash_dev->driver->GetInfo();
+    if (flash_info == NULL) {
+        return PSA_ERROR_STORAGE_FAILURE;
+    }
+
+    /* Check the compile-time program unit matches the runtime value */
+    if (cfg->program_unit != flash_info->program_unit) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+
+    /* Validate block size */
+    if ((cfg->block_size == 0) ||
+        (flash_info->sector_size == 0) ||
+        (cfg->block_size % flash_info->sector_size != 0)) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+
+    flash_dev->sector_size = flash_info->sector_size;
+    cfg->erase_val = flash_info->erased_value;
+
     return PSA_SUCCESS;
 }
 
-static psa_status_t its_flash_nand_read(const struct its_flash_fs_config_t *cfg,
+static psa_status_t its_flash_nand_read(const struct its_flash_config_t *cfg,
                                         uint32_t block_id, uint8_t *buff,
                                         size_t offset, size_t size)
 {
-    struct its_flash_nand_dev_t *flash_dev =
-        (struct its_flash_nand_dev_t *)cfg->flash_dev;
+    const struct its_flash_nand_dev_t *flash_dev = cfg->context;
     uint32_t addr;
     uint32_t remaining_len, read_length = 0;
     uint32_t aligned_addr;
@@ -138,12 +159,12 @@ static psa_status_t its_flash_nand_read(const struct its_flash_fs_config_t *cfg,
 }
 
 static psa_status_t its_flash_nand_write(
-                                    const struct its_flash_fs_config_t *cfg,
+                                    const struct its_flash_config_t *cfg,
                                     uint32_t block_id, const uint8_t *buff,
                                     size_t offset, size_t size)
 {
     struct its_flash_nand_dev_t *flash_dev =
-        (struct its_flash_nand_dev_t *)cfg->flash_dev;
+        (struct its_flash_nand_dev_t *)cfg->context;
 
     if (block_id == ITS_BLOCK_INVALID_ID) {
         return PSA_ERROR_PROGRAMMER_ERROR;
@@ -170,12 +191,12 @@ static psa_status_t its_flash_nand_write(
 }
 
 static psa_status_t its_flash_nand_flush(
-                                    const struct its_flash_fs_config_t *cfg,
+                                    const struct its_flash_config_t *cfg,
                                     uint32_t block_id)
 {
     int32_t err;
     struct its_flash_nand_dev_t *flash_dev =
-        (struct its_flash_nand_dev_t *)cfg->flash_dev;
+        (struct its_flash_nand_dev_t *)cfg->context;
     uint32_t addr;
     ARM_FLASH_CAPABILITIES DriverCapabilities;
     uint8_t data_width;
@@ -218,16 +239,15 @@ static psa_status_t its_flash_nand_flush(
     return PSA_SUCCESS;
 }
 
-static psa_status_t its_flash_nand_erase(const struct its_flash_fs_config_t *cfg,
+static psa_status_t its_flash_nand_erase(const struct its_flash_config_t *cfg,
                                          uint32_t block_id)
 {
     int32_t err;
     uint32_t addr;
     size_t offset;
-    struct its_flash_nand_dev_t *flash_dev =
-        (struct its_flash_nand_dev_t *)cfg->flash_dev;
+    const struct its_flash_nand_dev_t *flash_dev = cfg->context;
 
-    for (offset = 0; offset < cfg->block_size; offset += cfg->sector_size) {
+    for (offset = 0; offset < cfg->block_size; offset += flash_dev->sector_size) {
         addr = get_phys_address(cfg, block_id, offset);
 
         err = flash_dev->driver->EraseSector(addr);
@@ -239,7 +259,7 @@ static psa_status_t its_flash_nand_erase(const struct its_flash_fs_config_t *cfg
     return PSA_SUCCESS;
 }
 
-const struct its_flash_fs_ops_t its_flash_fs_ops_nand = {
+const struct its_flash_ops_t its_flash_ops_nand = {
     .init = its_flash_nand_init,
     .read = its_flash_nand_read,
     .write = its_flash_nand_write,

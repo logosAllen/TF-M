@@ -1,6 +1,7 @@
 /*
  * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
- * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2020-2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -32,12 +33,12 @@ static psa_status_t its_flash_fs_file_write_aligned_data(
 {
 #if (ITS_FLASH_MAX_ALIGNMENT != 1)
     /* Check that the offset is aligned with the flash program unit */
-    if (!ITS_UTILS_IS_ALIGNED(offset, fs_ctx->cfg->program_unit)) {
+    if (!ITS_UTILS_IS_ALIGNED(offset, fs_ctx->cfg->flash_cfg->program_unit)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     /* Set the size to be aligned with the flash program unit */
-    size = ITS_UTILS_ALIGN(size, fs_ctx->cfg->program_unit);
+    size = ITS_UTILS_ALIGN(size, fs_ctx->cfg->flash_cfg->program_unit);
 #endif
 
     /* It is not permitted to create gaps in the file */
@@ -62,7 +63,7 @@ static uint32_t its_flash_fs_num_active_dblocks(
     /* Total number of datablocks is the number of dedicated datablocks plus
      * logical datablock 0 stored in the metadata block.
      */
-    if (cfg->num_blocks == 2) {
+    if (cfg->flash_cfg->num_blocks == 2) {
         /* Metadata and data are stored in the same physical block, and the
          * other block is required for power failure safe operation.
          */
@@ -73,7 +74,7 @@ static uint32_t its_flash_fs_num_active_dblocks(
         /* One metadata block and two scratch blocks are reserved. One scratch
          * block for metadata operations and the other for file data operations.
          */
-        return cfg->num_blocks - 2;
+        return cfg->flash_cfg->num_blocks - 2;
     }
 }
 
@@ -108,14 +109,14 @@ static psa_status_t its_flash_fs_validate_config(
      * for power failure safe operation. So, in this case, the minimum number of
      * blocks is 4 (2 metadata block + 2 data blocks).
      */
-    if ((cfg->num_blocks < 2) || (cfg->num_blocks == 3)) {
+    if ((cfg->flash_cfg->num_blocks < 2) || (cfg->flash_cfg->num_blocks == 3)) {
         ret = PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    if (cfg->num_blocks == 2) {
+    if (cfg->flash_cfg->num_blocks == 2) {
         /* Metadata and data are stored in the same physical block */
         if (cfg->max_file_size >
-                        cfg->block_size - its_flash_fs_all_metadata_size(cfg)) {
+                        cfg->flash_cfg->block_size - its_flash_fs_all_metadata_size(cfg)) {
             ret = PSA_ERROR_INVALID_ARGUMENT;
         }
     }
@@ -125,12 +126,12 @@ static psa_status_t its_flash_fs_validate_config(
      * However, the larger file must have enough space in the ITS flash area to
      * be created, at least, when the ITS flash area is empty.
      */
-    if (cfg->max_file_size > cfg->block_size) {
+    if (cfg->max_file_size > cfg->flash_cfg->block_size) {
         ret = PSA_ERROR_INVALID_ARGUMENT;
     }
 
     /* Metadata must fit in a flash block */
-    if (its_flash_fs_all_metadata_size(cfg) > cfg->block_size) {
+    if (its_flash_fs_all_metadata_size(cfg) > cfg->flash_cfg->block_size) {
         ret = PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -138,13 +139,18 @@ static psa_status_t its_flash_fs_validate_config(
 }
 
 psa_status_t its_flash_fs_init_ctx(its_flash_fs_ctx_t *fs_ctx,
-                                   const struct its_flash_fs_config_t *fs_cfg,
-                                   const struct its_flash_fs_ops_t *fs_ops)
+                                   const struct its_flash_fs_config_t *fs_cfg)
 {
     psa_status_t err;
 
-    if (!fs_ctx || !fs_cfg || !fs_ops) {
+    if (!fs_ctx || !fs_cfg) {
         return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    /* Initialize Flash Interface */
+    err = fs_cfg->ops->init(fs_cfg->flash_cfg);
+    if (err != PSA_SUCCESS) {
+        return err;
     }
 
     /* Check for valid filesystem configuration */
@@ -158,7 +164,6 @@ psa_status_t its_flash_fs_init_ctx(its_flash_fs_ctx_t *fs_ctx,
 
     /* Associate the filesystem config and operations with the context */
     fs_ctx->cfg = fs_cfg;
-    fs_ctx->ops = fs_ops;
 
     return PSA_SUCCESS;
 }
@@ -264,7 +269,7 @@ psa_status_t its_flash_fs_file_write(struct its_flash_fs_ctx_t *fs_ctx,
 
 #if (ITS_FLASH_MAX_ALIGNMENT != 1)
     /* Set the max_size to be aligned with the flash program unit */
-    max_size = ITS_UTILS_ALIGN(max_size, fs_ctx->cfg->program_unit);
+    max_size = ITS_UTILS_ALIGN(max_size, fs_ctx->cfg->flash_cfg->program_unit);
 #endif
 
     /* Check if the file already exists */
@@ -445,7 +450,7 @@ static psa_status_t its_flash_fs_delete_idx(struct its_flash_fs_ctx_t *fs_ctx,
     uint32_t del_file_lblock;
     size_t del_file_max_size;
     psa_status_t err;
-    size_t src_offset = fs_ctx->cfg->block_size;
+    size_t src_offset = fs_ctx->cfg->flash_cfg->block_size;
     size_t nbr_bytes_to_move = 0;
     uint32_t idx;
     struct its_file_meta_t file_meta;

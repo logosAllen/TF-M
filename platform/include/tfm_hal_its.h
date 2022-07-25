@@ -1,5 +1,6 @@
 /*
- * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2020-2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -18,11 +19,6 @@
 
 #ifdef __cplusplus
 extern "C" {
-#endif
-
-/* The name of the ARM_DRIVER_FLASH to use for ITS */
-#ifndef TFM_HAL_ITS_FLASH_DRIVER
-#error "TFM_HAL_ITS_FLASH_DRIVER must be defined by the target in flash_layout.h"
 #endif
 
 /* The size of the ITS flash device's physical program unit. Must be equal to
@@ -46,14 +42,11 @@ struct tfm_hal_its_fs_info_t {
                                 *   ITS
                                 */
     size_t flash_area_size;    /**< Number of bytes of flash to use for ITS */
-    uint8_t sectors_per_block; /**< Number of erase sectors per logical FS block
-                                */
+    uint32_t block_size;       /**< Size of logical FS block. Typically it should
+                                 *  be multiple to sector erase size of underlying
+                                 *  flash driver.
+                                 */
 };
-
-/**
- * \brief The flash driver to use for ITS.
- */
-extern ARM_DRIVER_FLASH TFM_HAL_ITS_FLASH_DRIVER;
 
 /**
  * \brief Retrieve the filesystem config for ITS.
