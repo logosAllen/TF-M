@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -23,19 +25,37 @@
 static uint8_t g_fid[ITS_FILE_ID_SIZE];
 static struct its_file_info_t g_file_info;
 
+/* ITS flash driver instance configuration */
+static struct its_flash_config_t fs_flash_config_its = {
+    .context = ITS_FLASH_DEV,
+    .flash_area_addr = 0,
+    .block_size = 0,
+    .num_blocks = 0,
+    .program_unit = ITS_FLASH_ALIGNMENT,
+    .erase_val = 0xFF,
+};
 static its_flash_fs_ctx_t fs_ctx_its;
 static struct its_flash_fs_config_t fs_cfg_its = {
-    .flash_dev = &ITS_FLASH_DEV,
-    .program_unit = ITS_FLASH_ALIGNMENT,
+    .flash_cfg = &fs_flash_config_its,
+    .ops = &ITS_FLASH_OPS,
     .max_file_size = ITS_UTILS_ALIGN(ITS_MAX_ASSET_SIZE, ITS_FLASH_ALIGNMENT),
     .max_num_files = ITS_NUM_ASSETS + 1, /* Extra file for atomic replacement */
 };
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
+/* PS flash driver instance configuration */
+static struct its_flash_config_t fs_flash_config_ps = {
+    .context = PS_FLASH_DEV,
+    .flash_area_addr = 0,
+    .block_size = 0,
+    .num_blocks = 0,
+    .program_unit = PS_FLASH_ALIGNMENT,
+    .erase_val = 0xFF,
+};
 static its_flash_fs_ctx_t fs_ctx_ps;
 static struct its_flash_fs_config_t fs_cfg_ps = {
-    .flash_dev = &PS_FLASH_DEV,
-    .program_unit = PS_FLASH_ALIGNMENT,
+    .flash_cfg = &fs_flash_config_ps,
+    .ops = &PS_FLASH_OPS,
     .max_file_size = ITS_UTILS_ALIGN(PS_MAX_OBJECT_SIZE, PS_FLASH_ALIGNMENT),
     .max_num_files = PS_MAX_NUM_OBJECTS,
 };
@@ -76,39 +96,22 @@ static psa_status_t init_fs_cfg(void)
 {
     struct tfm_hal_its_fs_info_t its_fs_info;
 
-    /* Check the compile-time program unit matches the runtime value */
-    if (TFM_HAL_ITS_FLASH_DRIVER.GetInfo()->program_unit
-        != TFM_HAL_ITS_PROGRAM_UNIT) {
-        return PSA_ERROR_PROGRAMMER_ERROR;
-    }
-
-    /* Retrieve flash properties from the ITS flash driver */
-    fs_cfg_its.sector_size = TFM_HAL_ITS_FLASH_DRIVER.GetInfo()->sector_size;
-    fs_cfg_its.erase_val = TFM_HAL_ITS_FLASH_DRIVER.GetInfo()->erased_value;
-
     /* Retrieve FS parameters from the ITS HAL */
     if (tfm_hal_its_fs_info(&its_fs_info) != TFM_HAL_SUCCESS) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
     /* Derive address, block_size and num_blocks from the HAL parameters */
-    fs_cfg_its.flash_area_addr = its_fs_info.flash_area_addr;
-    fs_cfg_its.block_size = fs_cfg_its.sector_size
-                            * its_fs_info.sectors_per_block;
-    fs_cfg_its.num_blocks = its_fs_info.flash_area_size / fs_cfg_its.block_size;
+    fs_cfg_its.flash_cfg->flash_area_addr = its_fs_info.flash_area_addr;
+    fs_cfg_its.flash_cfg->block_size = its_fs_info.block_size;
+    if (fs_cfg_its.flash_cfg->block_size == 0) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+    fs_cfg_its.flash_cfg->num_blocks = its_fs_info.flash_area_size /
+            fs_cfg_its.flash_cfg->block_size;
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     struct tfm_hal_ps_fs_info_t ps_fs_info;
-
-    /* Check the compile-time program unit matches the runtime value */
-    if (TFM_HAL_PS_FLASH_DRIVER.GetInfo()->program_unit
-        != TFM_HAL_PS_PROGRAM_UNIT) {
-        return PSA_ERROR_PROGRAMMER_ERROR;
-    }
-
-    /* Retrieve flash properties from the PS flash driver */
-    fs_cfg_ps.sector_size = TFM_HAL_PS_FLASH_DRIVER.GetInfo()->sector_size;
-    fs_cfg_ps.erase_val = TFM_HAL_PS_FLASH_DRIVER.GetInfo()->erased_value;
 
     /* Retrieve FS parameters from the PS HAL */
     if (tfm_hal_ps_fs_info(&ps_fs_info) != TFM_HAL_SUCCESS) {
@@ -116,9 +119,13 @@ static psa_status_t init_fs_cfg(void)
     }
 
     /* Derive address, block_size and num_blocks from the HAL parameters */
-    fs_cfg_ps.flash_area_addr = ps_fs_info.flash_area_addr;
-    fs_cfg_ps.block_size = fs_cfg_ps.sector_size * ps_fs_info.sectors_per_block;
-    fs_cfg_ps.num_blocks = ps_fs_info.flash_area_size / fs_cfg_ps.block_size;
+    fs_cfg_ps.flash_cfg->flash_area_addr = ps_fs_info.flash_area_addr;
+    fs_cfg_ps.flash_cfg->block_size = ps_fs_info.block_size;
+    if (fs_cfg_ps.flash_cfg->block_size == 0) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+    fs_cfg_ps.flash_cfg->num_blocks = ps_fs_info.flash_area_size /
+            fs_cfg_ps.flash_cfg->block_size;
 #endif
 
     return PSA_SUCCESS;
@@ -134,7 +141,7 @@ psa_status_t tfm_its_init(void)
     }
 
     /* Initialise the ITS filesystem context */
-    status = its_flash_fs_init_ctx(&fs_ctx_its, &fs_cfg_its, &ITS_FLASH_OPS);
+    status = its_flash_fs_init_ctx(&fs_ctx_its, &fs_cfg_its);
     if (status != PSA_SUCCESS) {
         return status;
     }
@@ -175,7 +182,7 @@ psa_status_t tfm_its_init(void)
     }
 
     /* Initialise the PS filesystem context */
-    status = its_flash_fs_init_ctx(&fs_ctx_ps, &fs_cfg_ps, &PS_FLASH_OPS);
+    status = its_flash_fs_init_ctx(&fs_ctx_ps, &fs_cfg_ps);
     if (status != PSA_SUCCESS) {
         return status;
     }

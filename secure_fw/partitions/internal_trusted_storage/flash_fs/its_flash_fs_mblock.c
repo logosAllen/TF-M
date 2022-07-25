@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -51,7 +53,7 @@ static inline uint32_t its_init_scratch_dblock(
      * is the scratch metadata block. Otherwise, the initial position of scratch
      * data block is immediately after the metadata blocks.
      */
-    return fs_ctx->cfg->num_blocks == 2 ? 1 : 2;
+    return fs_ctx->cfg->flash_cfg->num_blocks == 2 ? 1 : 2;
 }
 
 /**
@@ -69,7 +71,7 @@ static inline uint32_t its_init_dblock_start(struct its_flash_fs_ctx_t *fs_ctx)
      * Otherwise, one metadata block and two scratch blocks are reserved. One
      * scratch block for metadata operations and the other for data operations.
      */
-    return fs_ctx->cfg->num_blocks == 2 ? 0 : 3;
+    return fs_ctx->cfg->flash_cfg->num_blocks == 2 ? 0 : 3;
 }
 
 /**
@@ -86,8 +88,8 @@ static uint32_t its_num_dedicated_dblocks(struct its_flash_fs_ctx_t *fs_ctx)
      * Otherwise, the number of blocks dedicated just for data is the number of
      * blocks available beyond the initial datablock start index.
      */
-     return fs_ctx->cfg->num_blocks == 2 ? 0 :
-            fs_ctx->cfg->num_blocks - its_init_dblock_start(fs_ctx);
+     return fs_ctx->cfg->flash_cfg->num_blocks == 2 ? 0 :
+            fs_ctx->cfg->flash_cfg->num_blocks - its_init_dblock_start(fs_ctx);
 }
 
 /**
@@ -170,7 +172,7 @@ static uint8_t its_mblock_latest_meta_block(
     /* If the flash erase value is 0x00, then a swap count of 0 is skipped and
      * so the rollover value becomes 1 instead of 0.
      */
-    if (fs_ctx->cfg->erase_val == 0x00U) {
+    if (fs_ctx->cfg->flash_cfg->erase_val == 0x00U) {
         rollover_val = 1;
     } else {
         rollover_val = 0;
@@ -262,7 +264,7 @@ static psa_status_t its_mblock_validate_file_meta(
         }
 
         /* Boundary check the incoming request */
-        err = its_utils_check_contained_in(fs_ctx->cfg->block_size,
+        err = its_utils_check_contained_in(fs_ctx->cfg->flash_cfg->block_size,
                                            file_meta->data_idx,
                                            file_meta->max_size);
         if (err != PSA_SUCCESS) {
@@ -291,14 +293,14 @@ static psa_status_t its_mblock_validate_block_meta(
     /* Data block's data start at position 0 */
     size_t valid_data_start_value = 0;
 
-    if (block_meta->phy_id >= fs_ctx->cfg->num_blocks) {
+    if (block_meta->phy_id >= fs_ctx->cfg->flash_cfg->num_blocks) {
         return PSA_ERROR_DATA_CORRUPT;
     }
 
     /* Boundary check: block data start + free size can not be bigger
      * than max block size.
      */
-    err = its_utils_check_contained_in(fs_ctx->cfg->block_size,
+    err = its_utils_check_contained_in(fs_ctx->cfg->flash_cfg->block_size,
                                        block_meta->data_start,
                                        block_meta->free_size);
     if (err != PSA_SUCCESS) {
@@ -338,14 +340,14 @@ static psa_status_t its_mblock_validate_block_meta_comp(
     /* Data block's data start at position 0 */
     size_t valid_data_start_value = 0;
 
-    if (block_meta->phy_id >= fs_ctx->cfg->num_blocks) {
+    if (block_meta->phy_id >= fs_ctx->cfg->flash_cfg->num_blocks) {
         return PSA_ERROR_DATA_CORRUPT;
     }
 
     /* Boundary check: block data start + free size can not be bigger
      * than max block size.
      */
-    err = its_utils_check_contained_in(fs_ctx->cfg->block_size,
+    err = its_utils_check_contained_in(fs_ctx->cfg->flash_cfg->block_size,
                                        block_meta->data_start,
                                        block_meta->free_size);
     if (err != PSA_SUCCESS) {
@@ -400,7 +402,7 @@ static psa_status_t its_mblock_calculate_metadata_xor(
 
     /* Calculate the XOR value based on the block metadata. */
     for (i = 0; i < its_num_active_dblocks(fs_ctx); i++) {
-        err = fs_ctx->ops->read(fs_ctx->cfg, block_id,
+        err = fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, block_id,
                                 metadata,
                                 its_mblock_block_meta_offset(i),
                                 ITS_BLOCK_METADATA_SIZE);
@@ -416,7 +418,7 @@ static psa_status_t its_mblock_calculate_metadata_xor(
 
     /* Calculate the XOR value based on the file metadata. */
     for (i = 0; i < fs_ctx->cfg->max_num_files; i++) {
-        err = fs_ctx->ops->read(fs_ctx->cfg, block_id,
+        err = fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, block_id,
                                 metadata,
                                 its_mblock_file_meta_offset(fs_ctx, i),
                                 ITS_FILE_METADATA_SIZE);
@@ -521,7 +523,7 @@ static psa_status_t its_mblock_erase_scratch_blocks(
      * and power-failure-safe operation, it is necessary that
      * metadata scratch block is erased before data block.
      */
-    err = fs_ctx->ops->erase(fs_ctx->cfg, fs_ctx->scratch_metablock);
+    err = fs_ctx->cfg->ops->erase(fs_ctx->cfg->flash_cfg, fs_ctx->scratch_metablock);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -531,11 +533,11 @@ static psa_status_t its_mblock_erase_scratch_blocks(
      * only data. Otherwise, if the number of blocks is equal to 2, it means
      * that all data is stored in the metadata block.
      */
-    if (fs_ctx->cfg->num_blocks > 2) {
+    if (fs_ctx->cfg->flash_cfg->num_blocks > 2) {
         scratch_datablock =
             its_flash_fs_mblock_cur_data_scratch_id(fs_ctx,
                                                     (ITS_LOGICAL_DBLOCK0 + 1));
-        err = fs_ctx->ops->erase(fs_ctx->cfg, scratch_datablock);
+        err = fs_ctx->cfg->ops->erase(fs_ctx->cfg->flash_cfg, scratch_datablock);
     }
 
     return err;
@@ -560,7 +562,7 @@ static psa_status_t its_mblock_update_scratch_block_meta(
 
     /* Calculate the position */
     pos = its_mblock_block_meta_offset(lblock);
-    return fs_ctx->ops->write(fs_ctx->cfg, fs_ctx->scratch_metablock,
+    return fs_ctx->cfg->ops->write(fs_ctx->cfg->flash_cfg, fs_ctx->scratch_metablock,
                               (const uint8_t *)block_meta, pos,
                               ITS_BLOCK_METADATA_SIZE);
 }
@@ -665,7 +667,7 @@ static inline psa_status_t its_mblock_validate_swap_count(
      * wasn't complete. So, if the value is 0xFF..., revert
      * back to previous metablock instead.
      */
-    return (swap_count == fs_ctx->cfg->erase_val)
+    return (swap_count == fs_ctx->cfg->flash_cfg->erase_val)
            ? PSA_ERROR_GENERIC_ERROR
            : PSA_SUCCESS;
 }
@@ -770,7 +772,7 @@ static psa_status_t its_mblock_write_scratch_meta_header(
 #endif
 
     /* Write the metadata block header */
-    return fs_ctx->ops->write(fs_ctx->cfg, fs_ctx->scratch_metablock,
+    return fs_ctx->cfg->ops->write(fs_ctx->cfg->flash_cfg, fs_ctx->scratch_metablock,
                               (uint8_t *)(&fs_ctx->meta_block_header), 0,
                               ITS_BLOCK_META_HEADER_SIZE);
 }
@@ -812,7 +814,7 @@ static psa_status_t its_mblock_upgrade_meta_header(
     /* Copy the entire metadata and the file data in active_metablock to
      * scratch_metablock. Only the meta_block_header needs to be updated.
      */
-    number = fs_ctx->cfg->block_size - block_meta_0.free_size -
+    number = fs_ctx->cfg->flash_cfg->block_size - block_meta_0.free_size -
                             sizeof(struct its_metadata_block_header_comp_t);
     err = its_flash_fs_block_to_block_move(fs_ctx,
                     fs_ctx->scratch_metablock,
@@ -848,7 +850,7 @@ static psa_status_t its_mblock_read_meta_header(
 {
     psa_status_t err;
 
-    err = fs_ctx->ops->read(fs_ctx->cfg, fs_ctx->active_metablock,
+    err = fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, fs_ctx->active_metablock,
                             (uint8_t *)&fs_ctx->meta_block_header, 0,
                             ITS_BLOCK_META_HEADER_SIZE);
     if (err != PSA_SUCCESS) {
@@ -889,7 +891,7 @@ static psa_status_t its_mblock_reserve_file(struct its_flash_fs_ctx_t *fs_ctx,
         if (block_meta->free_size >= size) {
             /* Set file metadata */
             file_meta->lblock = i;
-            file_meta->data_idx = fs_ctx->cfg->block_size
+            file_meta->data_idx = fs_ctx->cfg->flash_cfg->block_size
                                   - block_meta->free_size;
             file_meta->max_size = size;
             memcpy(file_meta->id, fid, ITS_FILE_ID_SIZE);
@@ -928,7 +930,7 @@ static psa_status_t its_init_get_active_metablock(
      * attempt to validate the metadata header, otherwise assume that the block
      * update was incomplete
      */
-    err = fs_ctx->ops->read(fs_ctx->cfg, ITS_METADATA_BLOCK0,
+    err = fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, ITS_METADATA_BLOCK0,
                             (uint8_t *)&h_meta0, 0, ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
         if (its_mblock_validate_header_meta(fs_ctx, &h_meta0,
@@ -938,7 +940,7 @@ static psa_status_t its_init_get_active_metablock(
         }
     }
 
-    err = fs_ctx->ops->read(fs_ctx->cfg, ITS_METADATA_BLOCK1,
+    err = fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, ITS_METADATA_BLOCK1,
                             (uint8_t *)&h_meta1, 0, ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
         if (its_mblock_validate_header_meta(fs_ctx, &h_meta1,
@@ -1047,12 +1049,6 @@ psa_status_t its_flash_fs_mblock_init(struct its_flash_fs_ctx_t *fs_ctx)
 {
     psa_status_t err;
 
-    /* Initialize Flash Interface */
-    err = fs_ctx->ops->init(fs_ctx->cfg);
-    if (err != PSA_SUCCESS) {
-        return err;
-    }
-
     err = its_init_get_active_metablock(fs_ctx);
     if (err != PSA_SUCCESS) {
         return PSA_ERROR_GENERIC_ERROR;
@@ -1087,7 +1083,7 @@ psa_status_t its_flash_fs_mblock_meta_update_finalize(
     }
 
     /* Commit metadata block modifications to flash */
-    err = fs_ctx->ops->flush(fs_ctx->cfg, fs_ctx->scratch_metablock);
+    err = fs_ctx->cfg->ops->flush(fs_ctx->cfg->flash_cfg, fs_ctx->scratch_metablock);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -1113,7 +1109,7 @@ psa_status_t its_flash_fs_mblock_migrate_lb0_data_to_scratch(
     }
 
     /* Calculate data size stored in the B0 block */
-    data_size = (fs_ctx->cfg->block_size - block_meta.data_start)
+    data_size = (fs_ctx->cfg->flash_cfg->block_size - block_meta.data_start)
                 - block_meta.free_size;
 
     return its_flash_fs_block_to_block_move(fs_ctx, fs_ctx->scratch_metablock,
@@ -1131,7 +1127,7 @@ psa_status_t its_flash_fs_mblock_read_file_meta(
     size_t offset;
 
     offset = its_mblock_file_meta_offset(fs_ctx, idx);
-    err = fs_ctx->ops->read(fs_ctx->cfg, fs_ctx->active_metablock,
+    err = fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, fs_ctx->active_metablock,
                             (uint8_t *)file_meta, offset,
                             ITS_FILE_METADATA_SIZE);
 
@@ -1153,7 +1149,7 @@ psa_status_t its_flash_fs_mblock_read_block_metadata(
     size_t pos;
 
     pos = its_mblock_block_meta_offset(lblock);
-    err = fs_ctx->ops->read(fs_ctx->cfg, fs_ctx->active_metablock,
+    err = fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, fs_ctx->active_metablock,
                             (uint8_t *)block_meta, pos,
                             ITS_BLOCK_METADATA_SIZE);
 
@@ -1177,7 +1173,7 @@ psa_status_t its_flash_fs_mblock_read_block_metadata_comp(
     pos = sizeof(struct its_metadata_block_header_comp_t) +
                                              (lblock * ITS_BLOCK_METADATA_SIZE);
 
-    err = fs_ctx->ops->read(fs_ctx->cfg, fs_ctx->active_metablock,
+    err = fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, fs_ctx->active_metablock,
                             (uint8_t *)block_meta, pos,
                             ITS_BLOCK_METADATA_SIZE);
 
@@ -1231,19 +1227,19 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
         metablock_to_erase_first = fs_ctx->scratch_metablock;
     }
 
-    err = fs_ctx->ops->erase(fs_ctx->cfg, metablock_to_erase_first);
+    err = fs_ctx->cfg->ops->erase(fs_ctx->cfg->flash_cfg, metablock_to_erase_first);
     if (err != PSA_SUCCESS) {
         return err;
     }
 
-    err = fs_ctx->ops->erase(fs_ctx->cfg,
+    err = fs_ctx->cfg->ops->erase(fs_ctx->cfg->flash_cfg,
                              ITS_OTHER_META_BLOCK(metablock_to_erase_first));
     if (err != PSA_SUCCESS) {
         return err;
     }
 
     fs_ctx->meta_block_header.active_swap_count =
-                                    (fs_ctx->cfg->erase_val == 0x00U) ? 1U : 0U;
+                                    (fs_ctx->cfg->flash_cfg->erase_val == 0x00U) ? 1U : 0U;
     fs_ctx->meta_block_header.scratch_dblock = its_init_scratch_dblock(fs_ctx);
     fs_ctx->meta_block_header.fs_version = ITS_SUPPORTED_VERSION;
     fs_ctx->scratch_metablock = ITS_METADATA_BLOCK1;
@@ -1257,7 +1253,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
      */
     block_meta.data_start =
         its_mblock_file_meta_offset(fs_ctx, fs_ctx->cfg->max_num_files);
-    block_meta.free_size = fs_ctx->cfg->block_size - block_meta.data_start;
+    block_meta.free_size = fs_ctx->cfg->flash_cfg->block_size - block_meta.data_start;
     block_meta.phy_id = fs_ctx->scratch_metablock;
     err = its_mblock_update_scratch_block_meta(fs_ctx, ITS_LOGICAL_DBLOCK0,
                                                &block_meta);
@@ -1271,12 +1267,12 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
      * data is the entire block.
      */
     block_meta.data_start = 0;
-    block_meta.free_size = fs_ctx->cfg->block_size;
+    block_meta.free_size = fs_ctx->cfg->flash_cfg->block_size;
     for (i = 0; i < its_num_dedicated_dblocks(fs_ctx); i++) {
         /* If a flash error is detected, the code erases the rest
          * of the blocks anyway to remove all data stored in them.
          */
-        err |= fs_ctx->ops->erase(fs_ctx->cfg,
+        err |= fs_ctx->cfg->ops->erase(fs_ctx->cfg->flash_cfg,
                                   i + its_init_dblock_start(fs_ctx));
     }
 
@@ -1314,7 +1310,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
     }
 
     /* Commit metadata block modifications to flash */
-    err = fs_ctx->ops->flush(fs_ctx->cfg, fs_ctx->scratch_metablock);
+    err = fs_ctx->cfg->ops->flush(fs_ctx->cfg->flash_cfg, fs_ctx->scratch_metablock);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -1365,7 +1361,7 @@ psa_status_t its_flash_fs_mblock_update_scratch_file_meta(
 
     /* Calculate the position */
     pos = its_mblock_file_meta_offset(fs_ctx, idx);
-    return fs_ctx->ops->write(fs_ctx->cfg, fs_ctx->scratch_metablock,
+    return fs_ctx->cfg->ops->write(fs_ctx->cfg->flash_cfg, fs_ctx->scratch_metablock,
                               (const uint8_t *)file_meta, pos,
                               ITS_FILE_METADATA_SIZE);
 }
@@ -1388,14 +1384,14 @@ psa_status_t its_flash_fs_block_to_block_move(struct its_flash_fs_ctx_t *fs_ctx,
         /* Reads data from source block and store it in the in-memory copy of
          * destination content.
          */
-        status = fs_ctx->ops->read(fs_ctx->cfg, src_block, dst_block_data_copy,
+        status = fs_ctx->cfg->ops->read(fs_ctx->cfg->flash_cfg, src_block, dst_block_data_copy,
                                    src_offset, bytes_to_move);
         if (status != PSA_SUCCESS) {
             return status;
         }
 
         /* Writes in flash the in-memory block content after modification */
-        status = fs_ctx->ops->write(fs_ctx->cfg, dst_block, dst_block_data_copy,
+        status = fs_ctx->cfg->ops->write(fs_ctx->cfg->flash_cfg, dst_block, dst_block_data_copy,
                                     dst_offset, bytes_to_move);
         if (status != PSA_SUCCESS) {
             return status;

@@ -1,5 +1,6 @@
 /*
- * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2020-2022 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -45,14 +46,36 @@ struct tfm_hal_ps_fs_info_t {
     uint32_t flash_area_addr;  /**< Location of the block of flash to use for PS
                                 */
     size_t flash_area_size;    /**< Number of bytes of flash to use for PS */
-    uint8_t sectors_per_block; /**< Number of erase sectors per logical FS block
-                                */
+    uint32_t block_size;       /**< Size of logical FS block. Typically it should
+                                 *  be multiple to sector erase size of underlying
+                                 *  flash driver.
+                                 */
 };
 
+
+#ifdef PS_RAM_FS
+/* RAM FS: there is nothing to declare */
+
+#elif defined(TFM_HAL_PS_FLASH_OPS)
+/* Custom flash driver for Protection Storage is defined through
+ * TFM_HAL_PS_FLASH_OPS - `const struct its_flash_ops_t` implementation of
+ *      ITS flash operations
+ * TFM_HAL_PS_FLASH_DRIVER - this variable is assigned to
+ *      \ref its_flash_config_t.context of PS flash driver instance configuration.
+ * TFM_HAL_PS_FLASH_DRIVER_TYPE - type of \ref TFM_HAL_PS_FLASH_DRIVER
+ */
+#ifndef TFM_HAL_PS_FLASH_DRIVER_TYPE
+#error "TFM_HAL_PS_FLASH_DRIVER_TYPE must be defined for custom TFM_HAL_PS_FLASH_OPS"
+#endif
+extern TFM_HAL_PS_FLASH_DRIVER_TYPE TFM_HAL_PS_FLASH_DRIVER;
+extern const struct its_flash_ops_t TFM_HAL_PS_FLASH_OPS;
+
+#else
 /**
  * \brief The flash driver to use for PS.
  */
 extern ARM_DRIVER_FLASH TFM_HAL_PS_FLASH_DRIVER;
+#endif
 
 /**
  * \brief Retrieve the filesystem config for PS.
