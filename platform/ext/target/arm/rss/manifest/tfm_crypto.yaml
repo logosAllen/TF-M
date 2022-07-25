@@ -15,6 +15,7 @@
   "model": "SFN",
   "entry_init": "tfm_crypto_init",
   "stack_size": "0x1B00",
+  "heap_size": "0x1C00",
   "secure_functions": [
     {
       "name": "TFM_CRYPTO_API_DISPATCHER",

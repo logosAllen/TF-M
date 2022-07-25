@@ -13,11 +13,13 @@
 #include "tfm_sp_log.h"
 #include "crypto_check_config.h"
 
+#ifndef CONFIG_TFM_HEAP
 /*
  * \brief This Mbed TLS include is needed to initialise the memory allocator
  *        of the library used for internal allocations
  */
 #include "mbedtls/memory_buffer_alloc.h"
+#endif
 
 #include "mbedtls/platform.h"
 
@@ -279,6 +281,7 @@ psa_status_t tfm_crypto_get_caller_id(int32_t *id)
 }
 #endif /* TFM_PSA_API */
 
+#ifndef CONFIG_TFM_HEAP
 /**
  * \brief Default value for the size of the static buffer used by Mbed
  *        Crypto for its dynamic allocations
@@ -292,6 +295,7 @@ psa_status_t tfm_crypto_get_caller_id(int32_t *id)
  *
  */
 static uint8_t mbedtls_mem_buf[TFM_CRYPTO_ENGINE_BUF_SIZE] = {0};
+#endif
 
 static psa_status_t tfm_crypto_engine_init(void)
 {
@@ -310,11 +314,13 @@ static psa_status_t tfm_crypto_engine_init(void)
 #endif /* TFM_PSA_API */
 #endif /* CRYPTO_NV_SEED */
 
+#ifndef CONFIG_TFM_HEAP
     /* Initialise the Mbed Crypto memory allocator to use static memory
      * allocation from the provided buffer instead of using the heap
      */
     mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf,
                                      TFM_CRYPTO_ENGINE_BUF_SIZE);
+#endif
 
     /* mbedtls_printf is used to print messages including error information. */
 #if (TFM_PARTITION_LOG_LEVEL >= TFM_PARTITION_LOG_LEVEL_ERROR)
