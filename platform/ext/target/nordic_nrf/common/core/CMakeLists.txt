@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 # Copyright (c) 2020, Nordic Semiconductor ASA.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -68,10 +68,7 @@ target_sources(platform_s
         nrfx_glue.c
         native_drivers/mpu_armv8m_drv.c
         native_drivers/spu.c
-        spm_hal.c
-        tfm_hal_isolation.c
         tfm_hal_platform_common.c
-        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
         $<$<OR:$<BOOL:${TFM_S_REG_TEST}>,$<BOOL:${TFM_NS_REG_TEST}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
 )
 
@@ -104,7 +101,6 @@ target_compile_options(platform_s
 target_compile_definitions(platform_s
     PUBLIC
         $<$<BOOL:${TEST_PSA_API}>:PSA_API_TEST_ENABLED>
-        $<$<BOOL:${NULL_POINTER_EXCEPTION_DETECTION}>:NULL_POINTER_EXCEPTION_DETECTION>
 )
 
 #========================= Platform Non-Secure ================================#
@@ -167,3 +163,16 @@ install(FILES       services/src/tfm_ioctl_core_ns_api.c
         DESTINATION ${TFM_INSTALL_PATH}/interface/src)
 
 endif()
+
+#========================= tfm_spm ============================================#
+
+target_sources(tfm_spm
+    PRIVATE
+        spm_hal.c
+        tfm_hal_isolation.c
+)
+
+target_compile_definitions(tfm_spm
+    PUBLIC
+        $<$<BOOL:${NULL_POINTER_EXCEPTION_DETECTION}>:NULL_POINTER_EXCEPTION_DETECTION>
+)
