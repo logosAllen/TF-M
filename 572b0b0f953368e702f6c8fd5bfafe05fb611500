@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f633e209_3081f53b",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T17:09:04Z",
+      "side": 1,
+      "message": "Seems odd to maintain these separately. Why not have ref_count as a member of atu_regions?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 83
+      },
+      "revId": "572b0b0f953368e702f6c8fd5bfafe05fb611500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139012f2_11fc7044",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T17:09:04Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "572b0b0f953368e702f6c8fd5bfafe05fb611500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59139efc_ea6dde34",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T17:09:04Z",
+      "side": 1,
+      "message": "Need to check for overflow",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "572b0b0f953368e702f6c8fd5bfafe05fb611500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df0fc46_f41170dd",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T17:09:04Z",
+      "side": 1,
+      "message": "Could call comms_atu_free_region() to save duplication",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 9
+      },
+      "revId": "572b0b0f953368e702f6c8fd5bfafe05fb611500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a446aa_69460bba",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T17:09:04Z",
+      "side": 1,
+      "message": "void ** would be more logical here since we don\u0027t know the type of the object at this point",
+      "range": {
+        "startLine": 27,
+        "startChar": 57,
+        "endLine": 27,
+        "endChar": 67
+      },
+      "revId": "572b0b0f953368e702f6c8fd5bfafe05fb611500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0365386c_8b78cb25",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu_hal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T17:09:04Z",
+      "side": 1,
+      "message": "Off-by-one if min and max are inclusive.",
+      "range": {
+        "startLine": 15,
+        "startChar": 41,
+        "endLine": 16,
+        "endChar": 65
+      },
+      "revId": "572b0b0f953368e702f6c8fd5bfafe05fb611500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044c0894_26d63a6a",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_protocol_pointer_access.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T17:09:04Z",
+      "side": 1,
+      "message": "PSA_MAX_IOVEC?",
+      "range": {
+        "startLine": 31,
+        "startChar": 37,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "572b0b0f953368e702f6c8fd5bfafe05fb611500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
