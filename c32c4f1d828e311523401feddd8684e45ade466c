@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45706cf7_c57ba1ef",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-07-26T03:13:57Z",
+      "side": 1,
+      "message": "I\u0027d suggest to split IPC and SFN into two sub-titles to make readers focus on one part.\n\n```\nIPC\n\u003d\u003d\u003d\n\u003cIntroduction\u003e\n\nImplementation\n--------------\n\u003c...\u003e\n\nFeatures\n--------\n\u003cDisadvantages and advantages\u003e\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96fbd883_05bea11a",
         "filename": "docs/introduction/spm.rst",
         "patchSetId": 6
@@ -313,6 +336,29 @@
         "startChar": 3,
         "endLine": 66,
         "endChar": 9
+      },
+      "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f7d18d_56da6126",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-07-26T03:13:57Z",
+      "side": 1,
+      "message": "\"set in CMAKE command line\", to be more accurate",
+      "range": {
+        "startLine": 80,
+        "startChar": 37,
+        "endLine": 80,
+        "endChar": 40
       },
       "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
