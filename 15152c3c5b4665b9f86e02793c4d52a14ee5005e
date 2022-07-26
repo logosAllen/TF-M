@@ -63,6 +63,30 @@
       },
       "revId": "15152c3c5b4665b9f86e02793c4d52a14ee5005e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e0dd35_bec6d8aa",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T05:56:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it is a good idea: I\u0027m wondering if TFM_PARTITION_MEASURED_BOOT flag can be replaced by a mcuboot specific flag here. Therefore, it can help decouple from BL2 to TF-M SPs.\nRSS configures that mcuboot flag in its config file and it is more natural as a platform/system level configuration.\nconfig check can check if this mcuboot flag conflicts with TFM_PARTITION_MEASURED_BOOT value.",
+      "parentUuid": "cbeb1da4_f0252a78",
+      "range": {
+        "startLine": 18,
+        "startChar": 40,
+        "endLine": 18,
+        "endChar": 67
+      },
+      "revId": "15152c3c5b4665b9f86e02793c4d52a14ee5005e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
