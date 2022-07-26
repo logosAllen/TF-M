@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6eae1f_6b031494",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-07-26T03:24:54Z",
+      "side": 1,
+      "message": "do it too.",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "6d7dd2ba2761c6479747199600ab246e1c196cb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10826237_84a78664",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-07-26T03:24:54Z",
+      "side": 1,
+      "message": "Users don\u0027t care the tool but which step in build system failed I think. Maybe \"Manifest tool generate files failed\" is more clear.",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "6d7dd2ba2761c6479747199600ab246e1c196cb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5292fbe0_aefba411",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-07-26T03:24:54Z",
+      "side": 1,
+      "message": "\"#define VAR [...]\"",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "6d7dd2ba2761c6479747199600ab246e1c196cb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
