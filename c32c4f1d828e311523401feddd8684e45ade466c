@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc95eff_4d1d8bd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-26T02:48:25Z",
+      "side": 1,
+      "message": "Sounds fair to me.\nI do agree the current place is not suitable for it.\nThe integration guide might be the best for the time being.\nFor the naming, I would omit the \"selection\".",
+      "parentUuid": "10567f28_e626cc88",
+      "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96fbd883_05bea11a",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-25T09:56:44Z",
       "side": 1,
       "message": "I\u0027d suggest to avoid highlighting the word \"disadvantage\".\nHow \"high\" the cost is? Is it still acceptable in memory-constrained devices?\nActually the higher memory consumption is compared to SFN model. It might cause unnecessary concern to mention disadvantage without any assumption.\n\nI\u0027d prefer to just mention that IPC model SPM may consume more memory and higher execution latency, compared to SFN model SPM does.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 57
+      },
+      "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9858e5_bf5e65c3",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-26T02:48:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96fbd883_05bea11a",
       "range": {
         "startLine": 32,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10958edc_900a12ad",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-26T02:48:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8474871c_fba05b7e",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a98f8fc8_10c1ef11",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-07-25T09:56:44Z",
       "side": 1,
       "message": "\"the shape of the process\" is a bit vague to me. Can you please make it more specific here?\nActually it is more clear to me if it just mentions that IPC model SPM can support SFN model SP.",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 43,
+        "endChar": 58
+      },
+      "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90171331_2eb21006",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-26T02:48:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a98f8fc8_10c1ef11",
       "range": {
         "startLine": 43,
         "startChar": 34,
@@ -133,6 +223,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1b21c1_cc0b61b2",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-26T02:48:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad50e42a_c3c3bf9b",
+      "range": {
+        "startLine": 64,
+        "startChar": 76,
+        "endLine": 64,
+        "endChar": 77
+      },
+      "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30fe3e3_a8b7025c",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-26T02:48:25Z",
+      "side": 1,
+      "message": "Ken and I decided to avoid mentioning the \"backend\" and use the \"model\" to save the explanation of what is the backend.\nIt looks like that is inevitable.",
+      "parentUuid": "758c901a_07365271",
+      "range": {
+        "startLine": 64,
+        "startChar": 69,
+        "endLine": 64,
+        "endChar": 76
+      },
+      "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94654998_dff0f86d",
@@ -146,6 +284,30 @@
       "writtenOn": "2022-07-25T09:56:44Z",
       "side": 1,
       "message": "an?",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "c32c4f1d828e311523401feddd8684e45ade466c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91223ef2_dcb86eba",
+        "filename": "docs/introduction/spm.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-26T02:48:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94654998_dff0f86d",
       "range": {
         "startLine": 66,
         "startChar": 3,
