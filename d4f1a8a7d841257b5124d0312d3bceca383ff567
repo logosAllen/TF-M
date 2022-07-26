@@ -203,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50021da9_135fb6b2",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "To enable the measured boot partition, \n1. TFM_PARTITION_MEASURED_BOOT\u003dON\" AND\n2. TFM_EXTRA_MANIFEST_LIST_FILES\u003d\u003cmanifest_file_path\u003e AND\n3. TFM_EXTRA_PARTITION_PATHS\u003d\u003cpartition_dir_path\u003e\n\nFor 2) and 3),\nTFM_EXTRAS_REPO_PATH\u003d\"DOWNLOAD\" or \u003cpath-to-tf-m-extras-repo\u003e",
+      "parentUuid": "b86dbf7e_33995afd",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 87
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "faeebd29_cf0d9014",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 2
@@ -295,6 +319,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03c8213_b16389ee",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8bbd20f_58296bbf",
+      "range": {
+        "startLine": 42,
+        "startChar": 51,
+        "endLine": 42,
+        "endChar": 84
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccf8ae01_c5a1d531",
@@ -332,6 +380,30 @@
       "side": 1,
       "message": "I\u0027ll keep this open to wait for outcome of previous discussion.",
       "parentUuid": "ccf8ae01_c5a1d531",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8cf7fd_b4711a6f",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e39923d6_fee2c1d8",
       "range": {
         "startLine": 46,
         "startChar": 47,
@@ -403,6 +475,30 @@
       "side": 1,
       "message": "One possible solution is to introduce a TEMP_EXTRA_PARTITION_PATHS as a list.\nPlatforms could append paths to it directly.\nAnd finally the user input TFM_EXTRA_PARTITION_PATHS would be appended as well before using it.\nFor manifest lists, platforms append to TEMP_MANIFEST_LISTS should be fine.",
       "parentUuid": "9729b8a7_a941f230",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c500b1c8_96eae9bb",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "Isn\u0027t that the same logic I have implemented? Can you point me please if there is other way to implement this?  Above, TFM_EXTRA_MANIFEST_LIST_FILES_INT is variable with \"global\" scope that is later on appended to TEMP_MANIFEST_LISTS (in tools/CMakeLists.txt)",
+      "parentUuid": "f7070f2f_d3d8c6d1",
       "range": {
         "startLine": 51,
         "startChar": 4,

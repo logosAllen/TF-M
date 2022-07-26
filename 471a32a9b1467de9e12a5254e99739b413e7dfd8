@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f58397a_c16f1f7a",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39a19141_aedbdc54",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 126
+      },
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94bde3d5_2911196f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-26T09:16:56Z",
       "side": 1,
       "message": "Should just be \"if (TFM_EXTRAS_REPO_PATH)\". The user may supply a local path rather than requesting download.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c54a1cce_d57489a2",
+        "filename": "lib/ext/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94bde3d5_2911196f",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -83,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f775ee98_c8fc0872",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "So how can I get download specific dir from git. It seems FetchContent_Populate has option of SOURCE_DIR but it still downloads GIT_REPOSITORY. Thank you",
+      "parentUuid": "deeb9c9e_4da7db08",
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3334cdd_bce40653",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 5
@@ -94,6 +160,30 @@
       "writtenOn": "2022-07-26T09:16:56Z",
       "side": 1,
       "message": "You can remove this line. It\u0027s already done in the parent lib/ext/CMakeLists.txt",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 76
+      },
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbed15c5_618f8960",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3334cdd_bce40653",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d69329_ef21a3a6",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "469f4cdf_5185e552",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6a468de_ecc65401",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-07-26T07:59:27Z",
       "side": 1,
       "message": "Perhaps it can be moved to RSS platform specific cmake file.\nOtherwise this file might become very difficult to maintain if every tf-m-extras component is listed here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52db304b_7a6ddd8b",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-26T12:45:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6a468de_ecc65401",
       "range": {
         "startLine": 30,
         "startChar": 0,
