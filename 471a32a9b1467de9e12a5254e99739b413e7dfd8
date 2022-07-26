@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b07a8d_124d7936",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T07:59:27Z",
+      "side": 1,
+      "message": "Sorry about the issue in current out-of-tree build implementation.\nSome general comment:\n- I\u0027m wondering if it is actually necessary to assign a variable for extra repo link. If the 3rd-party SP is not download from the original tf-m-extras, users can use TFM_EXTRA_PARTITION_PATHS instead of specifying a customized tf-m-extras. In other words, it is unnecessary to support other tf-m-extras links.\n- Not sure if it is a good alternative but can I suggest to add a CONFIG_TFM_BUILTIN_EXTRA_PARTITION_PATHS/LISTS, to support platforms to fix/hard-code required extra SP in their own CMakfiles?\n  Then build system just needs to combine the platform builtin extra SP and user extra SP from build command. It might simplify the process.\n- It might be very heavyweight to download the entire tf-m-extras repo. Is it possible to just download the SP folder required alone?",
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deeb9c9e_4da7db08",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T07:59:27Z",
+      "side": 1,
+      "message": "May I know if you have tried to download a specific folder from tf-m-extras via git?\ntf-m-extras may grow dramatically. It might cost very long time to download the entire tf-m-extras repo, especially when  the network bandwidth is limited, similar to the issue of downloading CMSIS RTX binaries from CMSIS repo.\n\nIt might also help get rid of specific tf-m-extras component handling, like line 30 ~ line 43",
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a468de_ecc65401",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T07:59:27Z",
+      "side": 1,
+      "message": "Perhaps it can be moved to RSS platform specific cmake file.\nOtherwise this file might become very difficult to maintain if every tf-m-extras component is listed here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
