@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c96c2e_9aa54ae4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-26T12:53:42Z",
+      "side": 1,
+      "message": "Thanks for noting. Yes, will do it in a following patch.",
+      "parentUuid": "ef154ff3_6e3434b0",
+      "revId": "527a2eb92418224badf0e32d12c5d29a39b229bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7118bd78_50df5811",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-08T06:57:48Z",
       "side": 1,
       "message": "Trailing white",
+      "range": {
+        "startLine": 8,
+        "startChar": 57,
+        "endLine": 8,
+        "endChar": 58
+      },
+      "revId": "527a2eb92418224badf0e32d12c5d29a39b229bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71aff5d3_b8fae16c",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-26T12:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7118bd78_50df5811",
       "range": {
         "startLine": 8,
         "startChar": 57,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2616cf_45d51eaf",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-26T12:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "826bb8ec_1a0630d6",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "527a2eb92418224badf0e32d12c5d29a39b229bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec0446e_86dc76dc",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-07-08T06:57:48Z",
       "side": 1,
       "message": "trailing white",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "527a2eb92418224badf0e32d12c5d29a39b229bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edb46b6_810c1a62",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-26T12:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec0446e_86dc76dc",
       "range": {
         "startLine": 25,
         "startChar": 1,
@@ -104,6 +194,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6837a8_9983ba86",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-26T12:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d846816_787116aa",
+      "revId": "527a2eb92418224badf0e32d12c5d29a39b229bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "897e03b8_dd8014c8",
@@ -117,6 +225,24 @@
       "writtenOn": "2022-07-08T06:57:48Z",
       "side": 1,
       "message": "trailing tab",
+      "revId": "527a2eb92418224badf0e32d12c5d29a39b229bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2277e7_c3193c12",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-07-26T12:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "897e03b8_dd8014c8",
       "revId": "527a2eb92418224badf0e32d12c5d29a39b229bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
