@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39a19141_aedbdc54",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T09:16:56Z",
+      "side": 1,
+      "message": "Add it to the bottom of the dependencies section instead",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 126
+      },
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94bde3d5_2911196f",
+        "filename": "lib/ext/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T09:16:56Z",
+      "side": 1,
+      "message": "Should just be \"if (TFM_EXTRAS_REPO_PATH)\". The user may supply a local path rather than requesting download.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "deeb9c9e_4da7db08",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 5
@@ -31,6 +77,52 @@
       "writtenOn": "2022-07-26T07:59:27Z",
       "side": 1,
       "message": "May I know if you have tried to download a specific folder from tf-m-extras via git?\ntf-m-extras may grow dramatically. It might cost very long time to download the entire tf-m-extras repo, especially when  the network bandwidth is limited, similar to the issue of downloading CMSIS RTX binaries from CMSIS repo.\n\nIt might also help get rid of specific tf-m-extras component handling, like line 30 ~ line 43",
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3334cdd_bce40653",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T09:16:56Z",
+      "side": 1,
+      "message": "You can remove this line. It\u0027s already done in the parent lib/ext/CMakeLists.txt",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 76
+      },
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469f4cdf_5185e552",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-26T09:16:56Z",
+      "side": 1,
+      "message": "This needs to be inside if (\"${TFM_TEST_REPO_PATH}\" STREQUAL \"DOWNLOAD\") in case a local path is supplied",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
       "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
