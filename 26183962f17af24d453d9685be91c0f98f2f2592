@@ -51,6 +51,24 @@
       "parentUuid": "87b6eed7_1eeb3b54",
       "revId": "26183962f17af24d453d9685be91c0f98f2f2592",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d7a407_af513136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-07-26T10:14:10Z",
+      "side": 1,
+      "message": "@Ken:\nI have started CI jobs manually specifying the corresponding change in the tf-m-test repo. All patches had passed the CI tests.",
+      "parentUuid": "3e80984a_072bc857",
+      "revId": "26183962f17af24d453d9685be91c0f98f2f2592",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
