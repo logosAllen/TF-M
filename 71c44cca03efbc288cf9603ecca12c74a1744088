@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597f3ba9_babb72a1",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "Can we use PLATFORM_DEFAULT_CRYPTO_KEYS as well in C file?",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab18bce_594d7a9f",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "Better add more details of location bits.\nOr shall we add a type? (psa_key_location_t)0x700001",
+      "range": {
+        "startLine": 270,
+        "startChar": 44,
+        "endLine": 270,
+        "endChar": 52
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a13568_419f1131",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "Any issues if using ifndef PLATFORM_DEFAULT_CRYPTO_KEYS?",
+      "range": {
+        "startLine": 281,
+        "startChar": 7,
+        "endLine": 281,
+        "endChar": 39
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc222b3_1d69ba10",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "tfm_builtin_key_id might align with the member names more :p",
+      "range": {
+        "startLine": 284,
+        "startChar": 5,
+        "endLine": 284,
+        "endChar": 26
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4119983f_5b840555",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "It is verified several times in Crypto service, including crypto_init.c and crypto_key.c.\nIs it necessary to repeat the check here?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2246b58d_235c5933",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "Is it defined as \"user\" in the header file? (I prefer owner)",
+      "range": {
+        "startLine": 39,
+        "startChar": 74,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337233eb_79f65469",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "Not sure if this flag exists now",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11944a8c_188ae8af",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "Can it save some code size to create a dictionary for those pairs of key ID and key usage?",
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a274741f_c7bff4fa",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a1cf83_fc718808",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "This check will be also executed in initial attestation later. \nI guess we can remove the duplicated check here to let initial attestation do the detailed validation.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 5
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee344ca_7425c468",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "I guess HUK might be always required while IAK may depends on initial attestation.\nBetter to wrap IAK fetch with TF-M attestation SP flag although it is always enabled so far.",
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94365c96_b5e5eb56",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "\"owner\" sounds more general.",
+      "range": {
+        "startLine": 36,
+        "startChar": 74,
+        "endLine": 36,
+        "endChar": 78
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ee2e4f_34cae666",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "Hmmm, perhaps the IAK functions can be wrapped a bit to decouple attestation configs from crypto.",
+      "range": {
+        "startLine": 85,
+        "startChar": 19,
+        "endLine": 85,
+        "endChar": 48
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf1339f_8ace3c81",
+        "filename": "secure_fw/partitions/crypto/tfm_builtin_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T10:04:17Z",
+      "side": 1,
+      "message": "Then probably this file can be renamed to tfm_mbedcrypto_builtin_keys.c?",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
