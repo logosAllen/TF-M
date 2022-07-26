@@ -34,6 +34,24 @@
       "parentUuid": "f80774b7_76771504",
       "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da6626d5_cfb8b1a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-07-26T09:51:12Z",
+      "side": 1,
+      "message": "Yes, both -Os.\nWe want to unify the optimization levels for gcc and armclang. From version 12, GCC supports -Oz too, when it will be available for Arm micros, we can set it to the default level.",
+      "parentUuid": "56cf1ced_e06ea1e7",
+      "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
