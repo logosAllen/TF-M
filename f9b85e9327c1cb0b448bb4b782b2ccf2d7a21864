@@ -16,6 +16,24 @@
       "message": "CPU/Arch:\nThe whole investigation started with this comment in the toolchain_ARMCLANG.cmake file:\n------------------------------------------------------\n# Cmake\u0027s armclang support will set either mcpu or march, but march gives\n# better code size so we manually set it.\n------------------------------------------------------\nChange:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/6857\n\nMy main problem with the current implementation is, that GCC and ARMCLang using the CPU information different way.\nIf cpu is defined:\nGCC compiles and link the source with --cpu flag.\nARMCLang compiles with -march and ling with --cpu options.\nAlso this comment in the code tells the users, that armclang cpu specific build is \"bad\", because the bigger code size.\nIt is true, it compiles bigger code, because we are using -O3 option, which unrolls everything.\nIf code size matters, MinSizeRel is better choice.\n\nMinSizeRel:\nIn cmake, Release build option compiles with -O3 optimization flag, which generates larger code, than other optimization settings, mostly because loop unrolling. \nNow the TF-M (with the default Release option) builds with speed optimization, which is (in my opinion) not the case in Cortex-M series.\nThe reference implementation should show how to produce the smallest footprint (in the case of TF-M), Release build shows the fastest.\nFor development/debugging, TFM_DEBUG_SYMBOLS flag adds debug symbols (adds -g for compilation), more info:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/12172\n\nIn cmake, MinSizeRel default flag is -Os.\nFrom armclang manual for -O3 optimization:\n\"...degrades the debug experience compared to -O2.\"\nFor -Os:\n\"It also degrades the debug experience compared to -O1.\"\nIf I understand correctly, -Os do less optimization, therefore debugging can be easier.\n\nAlso a comparision from the armclang manual:\nThe differences when using -Os as compared to -O3 are:\nThe threshold at which the compiler believes it is profitable to inline a call site is lowered.\nThe amount of loop unrolling that is performed is significantly lowered.\n\nSource:\nhttps://developer.arm.com/documentation/100748/0618/Using-Common-Compiler-Options/Selecting-optimization-options?lang\u003den\n\nOz removed from armclang:\nWe want to unify gcc and armclang compilation parameters. GCC from version 12 supports -Oz option, gnu arm toolchain is released with GCC 12, we will add this option for both compilers.",
       "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56cf1ced_e06ea1e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-26T09:20:42Z",
+      "side": 1,
+      "message": "Hmmm, so what\u0027s the -Ox for GCC and Armclang in MinSizeRel with this change? Both -Os?\nActually I don\u0027t mind using -Oz in Armclang to further optimize the code size, even though GCC and Armclang may generated different size (which we are already ware of and not a big issue :) )",
+      "parentUuid": "f80774b7_76771504",
+      "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
