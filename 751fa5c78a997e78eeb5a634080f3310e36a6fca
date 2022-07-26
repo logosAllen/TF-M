@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3f2944_2e91a705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-26T18:35:26Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "30608c4a_36518d06",
+      "revId": "751fa5c78a997e78eeb5a634080f3310e36a6fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91c850e9_64efc1f9",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-22T09:28:28Z",
       "side": 1,
       "message": "This could be simplified to (NOT IS_PATCHES_APPLIED EQUAL 0)",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "751fa5c78a997e78eeb5a634080f3310e36a6fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4500452_536f46f1",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-26T18:35:26Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "91c850e9_64efc1f9",
       "range": {
         "startLine": 32,
         "startChar": 8,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bead632_4d5bf434",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-26T18:35:26Z",
+      "side": 1,
+      "message": "It\u0027s look like there is no echo by default.\n\nIt was useful to me when I was investigating problem with windows line endings and patches.",
+      "parentUuid": "48cabe1c_b195abf4",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "751fa5c78a997e78eeb5a634080f3310e36a6fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f72d947a_4b9dcf1b",
         "filename": "cmake/remote_library.cmake",
         "patchSetId": 3
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b531310_783d1f96",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-26T18:35:26Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "f72d947a_4b9dcf1b",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "751fa5c78a997e78eeb5a634080f3310e36a6fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "824b51fe_5dfb5228",
         "filename": "cmake/remote_library.cmake",
         "patchSetId": 3
@@ -100,6 +190,30 @@
       "writtenOn": "2022-07-22T09:28:28Z",
       "side": 1,
       "message": "Is this a cache variable?\nThe original codes are setting it use:\nset(FETCHCONTENT_BASE_DIR ${CMAKE_BINARY_DIR}/lib/ext CACHE STRING \"\" FORCE)",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 34
+      },
+      "revId": "751fa5c78a997e78eeb5a634080f3310e36a6fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8997e8_a6446ae5",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-07-26T18:35:26Z",
+      "side": 1,
+      "message": "Using regular variable allow to specify fetch content base directory for each library individually.",
+      "parentUuid": "824b51fe_5dfb5228",
       "range": {
         "startLine": 160,
         "startChar": 12,
