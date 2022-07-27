@@ -16,6 +16,98 @@
       "message": "Hi All,\n\nI have made the changes as per proposal from Raef which simplifies code compared to previous patch. \n\nThank you for comments.\nMaulik",
       "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0a6c32_e98d52fd",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-27T17:36:29Z",
+      "side": 1,
+      "message": "See what others think but I would favour maintaining the repo version here and platforms only overriding it if strictly necessary. It would be simpler to view \u0026 update the dependency if the version only exists once and it seems unlikely to me that there would be many cases where a platform really needs a different version.",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb412906_b978aeb4",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-27T17:36:29Z",
+      "side": 1,
+      "message": "Sorry to comment on something that was added for another comment, but this worries me a bit. I doubt it will work on Windows because of the \u0027touch\u0027 command and it looks close enough to the git internals that there\u0027s a chance it may not work in all versions of git. Do we really need to save a bit of download bandwidth that badly?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7124161f_869f5249",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-27T17:36:29Z",
+      "side": 1,
+      "message": "This only works if TFM_EXTRAS_REPO_EXTRA_PARTITIONS contains one item. Need to use list(TRANSFORM PREPEND) to prepend each element with ${TFM_EXTRAS_REPO_PATH}/partitions.",
+      "range": {
+        "startLine": 41,
+        "startChar": 47,
+        "endLine": 41,
+        "endChar": 117
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28732694_bbe3c72a",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-27T17:36:29Z",
+      "side": 1,
+      "message": "As with the other one, but will need both PREPEND and APPEND transforms.",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 161
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
