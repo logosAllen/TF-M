@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33543f2d_b977de9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-27T07:13:06Z",
+      "side": 1,
+      "message": "as they belong to SPM anyway.\nPlease also move the target_cfg.c to tfm_spm as it belongs SPM as well.",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "dcd124b727eca6d9abd34600177ae6090ccc79e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2ded4fc_ec7725d2",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 5
