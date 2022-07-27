@@ -273,6 +273,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b34c2c_51763429",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-27T16:42:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b254c641_44b32cc5",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 87
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faeebd29_cf0d9014",
@@ -386,6 +410,30 @@
         "startChar": 51,
         "endLine": 42,
         "endChar": 84
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146bd067_971edfa9",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-27T16:42:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29a11603_f6adf24e",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 51
       },
       "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -571,6 +619,30 @@
       "side": 1,
       "message": "Well, Let me check again.\nPut the ideas here first:\n1. For manifest lists, there is already an internal TEMP_MANIFEST_LISTS. You could append the measured boot list to it directly. The TFM_EXTRA_MANIFEST_LIST_FILES_INT could be omitted.\n2. For extra partition path, there is no such internal list. So a new TEMP_EXTRA_PARTITION_PATHS could be introduced as internal usage (non-user config). And then the user config TFM_EXTRA_PARTITION_PATHS will be appended to it as well.\n\nI see there is the TFM_EXTRA_PARTITION_PATHS and the TFM_EXTRA_PARTITION_PATHS*_INT*.\nSo I\u0027m a little confused.",
       "parentUuid": "c500b1c8_96eae9bb",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0404d9_cd3fd33a",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-27T16:42:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34c3e6f8_f7a0a122",
       "range": {
         "startLine": 51,
         "startChar": 4,
