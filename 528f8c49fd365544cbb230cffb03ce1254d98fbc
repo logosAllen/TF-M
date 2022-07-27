@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5af17d1_01e53573",
+        "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-27T10:50:38Z",
+      "side": 1,
+      "message": "Okay, yes, thats a good way to append with force. Thank you for that suggesetion. Regarding the location of code, If I include code in this file as mentioned by David, it still works but for cmake generation, it is running cmake one more time, adding couple of seconds to generation stage on my machine. So its a question on how do we want proceed?",
+      "parentUuid": "77f2c7cb_e7c3e6bf",
+      "range": {
+        "startLine": 257,
+        "startChar": 20,
+        "endLine": 257,
+        "endChar": 51
+      },
+      "revId": "528f8c49fd365544cbb230cffb03ce1254d98fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "affa076c_855b7fbc",
         "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
         "patchSetId": 6
