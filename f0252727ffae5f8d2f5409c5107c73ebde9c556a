@@ -16,6 +16,24 @@
       "message": "Hi Tamas, it is unnecessary to trigger CI for this patch. The test commit ID is fixed when CI fetch test repo and the updated commit ID in this change won\u0027t take effect until merged.",
       "revId": "f0252727ffae5f8d2f5409c5107c73ebde9c556a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6885b356_7e06d8d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-07-27T07:58:37Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "627f0ecd_0b4170fc",
+      "revId": "f0252727ffae5f8d2f5409c5107c73ebde9c556a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
