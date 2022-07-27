@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ed2da9_5c5e67e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-27T12:46:00Z",
+      "side": 1,
+      "message": "Note the variable would only contain the subdir, and we could then calculate all the needed paths from that and `TFM_EXTRAS_REPO_PATH` automatically.\n\ni.e. \"measured_boot;foo;bar\"",
+      "parentUuid": "f1f0336c_af83ab53",
+      "revId": "528f8c49fd365544cbb230cffb03ce1254d98fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c279af9e_5a72c6cf",
