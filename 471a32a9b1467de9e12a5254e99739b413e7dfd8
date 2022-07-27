@@ -149,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed8de6b5_59a470c2",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-27T02:42:24Z",
+      "side": 1,
+      "message": "To be honest, I don\u0027t know either 😋\nI just took a glance at git manual and it look like to be possible. But I didn\u0027t dig the details.\nCurrently it is fine to download the entire tf-m-extras repo as it is not so giant so far, if it requires lots of effort to enable the single folder download.\nBut eventually it would be essential to support single folder download as it is expected that tf-m-extras will grow fast.",
+      "parentUuid": "f775ee98_c8fc0872",
+      "revId": "471a32a9b1467de9e12a5254e99739b413e7dfd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3334cdd_bce40653",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 5

@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd601823_6d799f49",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-27T02:42:24Z",
+      "side": 1,
+      "message": "Probably we can just hard-coded tf-m-extras repo path to the tf-m-extras git repo link. (Unnecessary to define \"Download\" either)\nIf users require to download SP from another tf-m-extras repo path, it is more convenient to directly fetch those SPs via EXTRA_PARTITION_PATH as out-of-tree build SP.\n\ntf-m-extras is a bit different from other 3rd-party repo. By default, the components fetched from tf-m-extras can be out-of-tree built.",
+      "parentUuid": "50021da9_135fb6b2",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 87
+      },
+      "revId": "d4f1a8a7d841257b5124d0312d3bceca383ff567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "faeebd29_cf0d9014",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 2
