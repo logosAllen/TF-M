@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fa82ad_9524d2b1",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-07-27T08:21:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31a1dace_622d0bbe",
+      "range": {
+        "startLine": 150,
+        "startChar": 58,
+        "endLine": 150,
+        "endChar": 62
+      },
+      "revId": "b6ecc450f79af59477fa0f8fce508c525edd1ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f00263c5_fa93d52e",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-26T14:24:17Z",
       "side": 1,
       "message": "Suggest to remove the indentation",
+      "range": {
+        "startLine": 724,
+        "startChar": 0,
+        "endLine": 724,
+        "endChar": 4
+      },
+      "revId": "b6ecc450f79af59477fa0f8fce508c525edd1ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c6b9b9_cbbfb995",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-07-27T08:21:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f00263c5_fa93d52e",
       "range": {
         "startLine": 724,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "840b1353_eaf1519e",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-07-27T08:21:20Z",
+      "side": 1,
+      "message": "I can remove it from here because the same check is present in attest_iat_defines.h.\n\nThe rest of the files (provisioning.c, attest_token_test_values.h) does not include any common attest header, so I kept the check.",
+      "parentUuid": "c264992e_017de6f2",
+      "range": {
+        "startLine": 731,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 51
+      },
+      "revId": "b6ecc450f79af59477fa0f8fce508c525edd1ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e26e5365_75771324",
         "filename": "secure_fw/partitions/initial_attestation/attest_iat_defines.h",
         "patchSetId": 3
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-26T14:24:17Z",
       "side": 1,
       "message": "is?",
+      "range": {
+        "startLine": 31,
+        "startChar": 66,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "b6ecc450f79af59477fa0f8fce508c525edd1ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2fb48a_c734dc28",
+        "filename": "secure_fw/partitions/initial_attestation/attest_iat_defines.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-07-27T08:21:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e26e5365_75771324",
       "range": {
         "startLine": 31,
         "startChar": 66,
