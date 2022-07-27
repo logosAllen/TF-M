@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77f2c7cb_e7c3e6bf",
+        "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-27T09:32:48Z",
+      "side": 1,
+      "message": "Ah, I see. Now the problem is clear to me.\nI\u0027m not a fan of adding too many extra variables.\nPerhaps the following should work:\nset(TFM_EXTRA_MANIFEST_LIST_FILES \"${TFM_EXTRA_MANIFEST_LIST_FILES};${MEASURED_BOOT_SOURCE_PATH}/measured_boot_manifest_list.yaml\" CACHE STRING \"Extra manifest list file(s), used to list extra Secure Partition manifests.\" FORCE),\nforce updating the TFM_EXTRA_MANIFEST_LIST_FILES.\nAs a CACHE, it is visible to other CMake files as well.\n\nCan do the same for TFM_EXTRA_PARTITION_PATHS.\n\nI just realized this was what you did in PS1, except that you overriden the original values instead of \"appending\".\nSorry for the misleading - list(APPEND) wouldn\u0027t work in this case.\n\nBTW, I\u0027m not sure adding the codes in this file would work because the tools/CMakeLists.txt and the secure_fw/CMakeLists.txt are processed before this file?\nI remembered previously these codes were in the lib/ext/tf-m-extras.",
+      "parentUuid": "1f9fc54f_ae735131",
+      "range": {
+        "startLine": 257,
+        "startChar": 20,
+        "endLine": 257,
+        "endChar": 51
+      },
+      "revId": "528f8c49fd365544cbb230cffb03ce1254d98fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "affa076c_855b7fbc",
         "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
         "patchSetId": 6
