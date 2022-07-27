@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17bc389_af65e2b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-27T13:05:02Z",
+      "side": 1,
+      "message": "This sounds like a good idea to me. So, to be clear, in the RSS cmake we would just need to specify the following?\nset(TFM_EXTRAS_REPO_PATH \"DOWNLOAD\" ...)\nset(TFM_EXTRAS_REPO_VERSION ...)\nset(TFM_EXTRAS_REPO_EXTRA_PARTITIONS \"measured_boot\" ...)",
+      "parentUuid": "f8ed2da9_5c5e67e3",
+      "revId": "528f8c49fd365544cbb230cffb03ce1254d98fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c279af9e_5a72c6cf",
