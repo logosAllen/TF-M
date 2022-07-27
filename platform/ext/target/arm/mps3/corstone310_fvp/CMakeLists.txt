@@ -82,6 +82,8 @@ target_include_directories(platform_s
         partition
         services/src
         ${PLATFORM_DIR}/..
+    PRIVATE
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/secure_fw/spm/include>
 )
 
 target_sources(platform_s
@@ -122,11 +124,6 @@ target_sources(tfm_sprt
         # SLIH test Partition and FLIH test Partition access the timer as ARoT Partitions.
         # Put the driver to SPRT so that both SLIH and FLIH tests can access it.
         $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/native_drivers/systimer_armv8-m_drv.c>
-)
-
-target_link_libraries(platform_s
-    PRIVATE
-        tfm_utilities
 )
 
 target_compile_options(platform_s
