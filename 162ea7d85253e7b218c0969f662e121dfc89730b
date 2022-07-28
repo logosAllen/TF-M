@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1b1fede_70c14ecb",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T06:30:15Z",
+      "side": 1,
+      "message": "I believe these were in the platform_s.\nSince the files need these compile definitions are moved to SPM, they are moved to tfm_spm as well.\nBut, right, these codes should be able to move to SPM as well.",
+      "parentUuid": "5a9f4199_61d16ff7",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 260,
+        "endChar": 34
+      },
+      "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30650f35_5a6db914",
         "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
         "patchSetId": 6
@@ -263,6 +287,30 @@
       "side": 1,
       "message": "Got it! I will search the doc and update the integration guide.\n\nSome platforms\u0027 target_cfg.c uses utilities.h in SPM path. As I want to delete tfm_utilities target, Moving this file to tfm_spm is a choice. Or is there any better way to manage this file?",
       "parentUuid": "2fa2f722_a5e1dc78",
+      "range": {
+        "startLine": 188,
+        "startChar": 15,
+        "endLine": 188,
+        "endChar": 22
+      },
+      "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49761c3a_be2b4b11",
+        "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T06:30:15Z",
+      "side": 1,
+      "message": "Very good points.\nLooks like platform_its/ps might not be a good idea.\nAdding the sources to the SP libraries could avoid if.\nSeparating the platform_s does bring integration complexity.\n@Jianliang, the doc might be:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/integration_guide/platform/porting_TFM_to_a_new_hardware.rst\n\nThe major parts of target_cfg.c are security setups such as SAU/IDAU config and PPC/MPC config. It\u0027s similar to the HAL APIs to me.",
+      "parentUuid": "1c6f7e69_718c1e27",
       "range": {
         "startLine": 188,
         "startChar": 15,
