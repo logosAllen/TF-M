@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96b69539_6efd718c",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T02:42:18Z",
+      "side": 1,
+      "message": "Should users be expecting to download the latest master?\nDownloading the extra repo is mainly for the Secure Partitions and Secure Partitions are independent of the framework unless there is an update on FF-M.\nSo we can set it to \"master\" to avoid frequent updates on the version.",
+      "parentUuid": "3d0a6c32_e98d52fd",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb412906_b978aeb4",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-27T17:36:29Z",
       "side": 1,
       "message": "Sorry to comment on something that was added for another comment, but this worries me a bit. I doubt it will work on Windows because of the \u0027touch\u0027 command and it looks close enough to the git internals that there\u0027s a chance it may not work in all versions of git. Do we really need to save a bit of download bandwidth that badly?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d35b59_fb899b1d",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T02:42:18Z",
+      "side": 1,
+      "message": "Complicated to me.\nWhat\u0027s the purpose of these commands.\nCan the library provided by Chris meet the requirement?",
+      "parentUuid": "bb412906_b978aeb4",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -89,6 +137,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d3189bd_80e73157",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T02:42:18Z",
+      "side": 1,
+      "message": "Please keep the newline at the end of the file.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28732694_bbe3c72a",
         "filename": "tools/CMakeLists.txt",
         "patchSetId": 7
@@ -103,6 +174,29 @@
       "range": {
         "startLine": 28,
         "startChar": 36,
+        "endLine": 28,
+        "endChar": 161
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a1083c_acb7c1ce",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T02:42:18Z",
+      "side": 1,
+      "message": "This puts requirements on the naming of the manifest lists in extra repo.\nI think it must be documented (in the extra repo, perhaps).\n\nOr, as we are already adding new variables, adding another TFM_EXTRAS_REPO_EXTRA_MANIFEST_LISTS wouldn\u0027t bother too much.",
+      "range": {
+        "startLine": 28,
+        "startChar": 107,
         "endLine": 28,
         "endChar": 161
       },

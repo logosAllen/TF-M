@@ -90,6 +90,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0c8efd_f71c89f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T02:42:18Z",
+      "side": 1,
+      "message": "Well, again, I\u0027m not a fan of so many configurations.\nBut I have to agree that adding more variables makes life easier.\nI even think this TFM_EXTRAS_REPO_EXTRA_PARTITIONS should not limit to partitions in the extra repo.\nIt should be able to be used by platforms to add any out-of-tree Secure Partitions.\nThe only problem is the proper name of the variable.",
+      "parentUuid": "d096b44f_3bfee720",
+      "revId": "528f8c49fd365544cbb230cffb03ce1254d98fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c279af9e_5a72c6cf",
