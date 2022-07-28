@@ -52,6 +52,24 @@
       "parentUuid": "56cf1ced_e06ea1e7",
       "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dad91d6_4ac32052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T02:46:58Z",
+      "side": 1,
+      "message": "\u003e We want to unify the optimization levels for gcc and armclang.\n\nMay I know the purpose to unify the gcc and armclang levels?\nWill TF-M binary size change with Armclang if the opt. level is changed from -Oz to -Os?",
+      "parentUuid": "da6626d5_cfb8b1a3",
+      "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
