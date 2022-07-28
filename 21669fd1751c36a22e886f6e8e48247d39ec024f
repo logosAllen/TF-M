@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0009f6fb_abcd0182",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T10:00:17Z",
+      "side": 1,
+      "message": "Regardless of the config details, can I suggest to move those tf-m-extras configs to its own cmake files?\nPlease move those configs to a repo_config.cmake under lib/ext/tf-m-extras.\ntf-m-tests under lib/ext is a good example.",
+      "parentUuid": "96b69539_6efd718c",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb412906_b978aeb4",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 7
@@ -138,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6beb8b0_166ceed8",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T10:00:17Z",
+      "side": 1,
+      "message": "It should be a common tf-m-extras download call, right?\nIs it proper to hard-code measure_boot as the target folder?\n\n\u003e Do we really need to save a bit of download bandwidth that badly?\nSo far it is not a big deal. But in future, tf-m-extras might be quite huge.",
+      "parentUuid": "13d35b59_fb899b1d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7124161f_869f5249",
         "filename": "secure_fw/partitions/CMakeLists.txt",
         "patchSetId": 7
@@ -149,6 +197,30 @@
       "writtenOn": "2022-07-27T17:36:29Z",
       "side": 1,
       "message": "This only works if TFM_EXTRAS_REPO_EXTRA_PARTITIONS contains one item. Need to use list(TRANSFORM PREPEND) to prepend each element with ${TFM_EXTRAS_REPO_PATH}/partitions.",
+      "range": {
+        "startLine": 41,
+        "startChar": 47,
+        "endLine": 41,
+        "endChar": 117
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3a9268_a97caa1b",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T10:00:17Z",
+      "side": 1,
+      "message": "Can this path (list) be concatenated in tf-m-extras fetch cmake file?\nAs TFM_EXTRA_PARTITION_PATHS is a cache variable, so I guess you can directly append tf-m-extra SP paths into TFM_EXTRA_PARTITION_PATHS in tf-m-extras fetch cmake file. It can hide a lot details",
+      "parentUuid": "7124161f_869f5249",
       "range": {
         "startLine": 41,
         "startChar": 47,

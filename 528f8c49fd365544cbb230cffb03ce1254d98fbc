@@ -144,6 +144,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ad1c16_4ca7d81e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T10:00:17Z",
+      "side": 1,
+      "message": "There is a minor issue of Kevin\u0027s proposal: the full paths depend on the directory the tf-m-extras repo is put into when it is downloaded.\nIt might require another new variable to dynamically hold the tf-m-extras download folder path. It also requires do some cmake string magic to the new pair of configs with tf-m-extras download foder path value.",
+      "parentUuid": "08b2acea_766890b6",
+      "revId": "528f8c49fd365544cbb230cffb03ce1254d98fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c279af9e_5a72c6cf",
