@@ -86,6 +86,24 @@
       "parentUuid": "80458488_d8b754f1",
       "revId": "8f14910e827711cf6e5ce59aa32c673ab9fcfd3f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c387fa66_535277b7",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T09:52:29Z",
+      "side": 1,
+      "message": "There were two issues after lookup() failed:\n- `operation` is invalid so it is impossible to figure out whether it is HUK or normal derivation. \n- However, the 1st issue above hides 2nd issue which is covered in other mulit-part operation. Mbed TLS abort() of all multi-part operations are quite straightforward: it directly read `operation` structure without validating it at first. We cannot rely on mbed TLS abort() to handle an invalid operation as it won\u0027t simply return (it is different from giving free() a NULL pointer).",
+      "parentUuid": "999404f7_7835b28c",
+      "revId": "8f14910e827711cf6e5ce59aa32c673ab9fcfd3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
