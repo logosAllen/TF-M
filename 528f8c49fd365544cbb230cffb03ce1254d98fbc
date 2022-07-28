@@ -126,6 +126,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b2acea_766890b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T08:38:32Z",
+      "side": 1,
+      "message": "I was proposing to add another pair of \"EXTRA_PARTITION_PATHS\" AND \"EXTRA_MANIFEST_LISTS\" with full paths for platforms to add \"any\" extra partitions rather than the TFM_EXTRAS_REPO_EXTRA_PARTITIONS which is specific to the extra repo.\n\u003cHope I made myself clearer now.\u003e\nWhat do others think of the proposal?",
+      "parentUuid": "3a96f6b9_46bcf40a",
+      "revId": "528f8c49fd365544cbb230cffb03ce1254d98fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c279af9e_5a72c6cf",

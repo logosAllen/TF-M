@@ -226,6 +226,30 @@
       },
       "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6cd5b36_9b8b466a",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T08:38:32Z",
+      "side": 1,
+      "message": "In fact, the order does not matter.\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/integration_guide/services/tfm_secure_partition_addition.rst#n660",
+      "parentUuid": "b1bd8846_df372807",
+      "range": {
+        "startLine": 28,
+        "startChar": 107,
+        "endLine": 28,
+        "endChar": 161
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
