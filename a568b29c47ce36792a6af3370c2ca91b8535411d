@@ -52,6 +52,115 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8908f16_97e7fc34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T07:58:06Z",
+      "side": 1,
+      "message": "Can this doc be moved under integration guide? It can be essential and helpful for platform port.",
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff48cd8_c1125347",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T07:58:06Z",
+      "side": 1,
+      "message": "\"part of the hardware platform\" is a bit vague as the whole manufactory process and lifecycle can consist of different stages. The assets installed in the platforms can vary in different stages.\n\nIMOO, actually the second half of this sentence is more clear alone. What about just keeping the second half?",
+      "range": {
+        "startLine": 13,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471a9b9d_14358b54",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T07:58:06Z",
+      "side": 1,
+      "message": "nit: PSA describe it as built*-*in keys.\nI\u0027d suggest to align with PSA spec, even though I shall not teach a native speak English writing :)",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2aae61_746ae6c1",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T07:58:06Z",
+      "side": 1,
+      "message": "Is it in PSA Cryptographic API? Better to specify spec.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "673f4207_a35f7d4d",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T07:58:06Z",
+      "side": 1,
+      "message": "Are these technical details and can them be moved below?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f6b2ab0_60a8cfe3",
