@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2021d4da_4bf7fc37",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-28T09:50:25Z",
+      "side": 1,
+      "message": "From my point of view a fixed version is preferable. Downstream build systems pull a fixed tag of TF-M to build release binaries. It\u0027d be surprising for them if pulling that fixed tag resulted in different code being fetched due to the master branch of tf-m-extras repo moving along. Even if it\u0027s unlikely to break the build, a change to how some code in the tf-m-extras repo works could lead to unexpected runtime behaviour.",
+      "parentUuid": "96b69539_6efd718c",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb412906_b978aeb4",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 7
