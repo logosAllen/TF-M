@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f3d29e0_6645d6be",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T03:06:23Z",
+      "side": 1,
+      "message": "Putting it here could make the path more \"stable\".\nThe path should user ${CMAKE_CURRENT_SOURCE_DIR}/ext/common/tfm_hal_nvic.c.\n\nIf this section is put in the SPM cmake, once the platform folder renames, that cmake has to change accordingly.\nBut if you put it here, no changes.",
+      "parentUuid": "fa3cd88a_6b069311",
+      "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30650f35_5a6db914",
         "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
         "patchSetId": 6
@@ -89,6 +107,30 @@
       "writtenOn": "2022-07-28T03:05:13Z",
       "side": 1,
       "message": "Move these common SPM HAL sources file to tfm_spm can:\n* remove the cyclic link relationship\n* move the spm related code together in tfm_s.axf",
+      "parentUuid": "30650f35_5a6db914",
+      "range": {
+        "startLine": 188,
+        "startChar": 15,
+        "endLine": 188,
+        "endChar": 22
+      },
+      "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95b07ee_88ab7378",
+        "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-28T03:06:23Z",
+      "side": 1,
+      "message": "That is the current implementation.\nEverything is put into platform_s.\nIt contains SPM HALs, Secure Partitions HALs and platform drivers.\nThe whole platform_s library is put in the TFM_CODE section with exceptions.\nSo ideally, SPM HALs should be put into the tfm_spm library and Secure Partitions HALs into Secure Partitions library to easier organise the codes in the final binary and to easier support more restrict isolations, for example, SPM codes (including HAL) should be only accessible by SPM and SP HALs should be only accessible by that SP.\n\nInstead of putting codes directly into the owner libraries, an alternative is sperate the platform_s to several parts, for example platform_spm, platform_its, etc...",
       "parentUuid": "30650f35_5a6db914",
       "range": {
         "startLine": 188,
