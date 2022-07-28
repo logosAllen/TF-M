@@ -16,6 +16,46 @@
       "message": "Nightly passed: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/170/parameters/",
       "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3cd88a_6b069311",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T01:58:37Z",
+      "side": 1,
+      "message": "Can this section be moved to SPM cmake file? Any particular reason to put them in platform cmake file?",
+      "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30650f35_5a6db914",
+        "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T01:58:37Z",
+      "side": 1,
+      "message": "I\u0027m wondering if those files can be linked to platform_s at first and later link platform_s to tfm_spm.\nI\u0027d prefer to touch as few libraries as possible in platform specific cmake file. In theory, it would be best to let platform developers care about platform_s/ns/bl2/bl1 only.",
+      "range": {
+        "startLine": 188,
+        "startChar": 15,
+        "endLine": 188,
+        "endChar": 22
+      },
+      "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
