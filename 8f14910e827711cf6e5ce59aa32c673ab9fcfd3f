@@ -50,6 +50,24 @@
       "message": "It might be necessary to check status in advance still.\nIf lookup failed above, the operation is invalid. However, mbed TLS abort() doesn\u0027t validate operation at all. abort() will directly read members from operation structure and eventually lead to unexpected error.\nTherefore abort() shall directly return if lookup() failed, instead of calling mbed tls abort() (even though PSA spec claims it is safe to call abort() anyway).\n\nThe lookup() logic can follow other multi-step operations: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/crypto/crypto_mac.c#n86",
       "revId": "8f14910e827711cf6e5ce59aa32c673ab9fcfd3f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80458488_d8b754f1",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-28T08:53:56Z",
+      "side": 1,
+      "message": "I will admit to not quite understanding this special case - I went on the assumption that the comment was talking about whether the key was derived from the HUK, and since that now doesn\u0027t really exist as a concept this check wasn\u0027t needed.\n\nIt\u0027s checking whether the PSA crypto op exists right? In which case we might want to return a special-case return code if that\u0027s actually acceptable (for example aborting an already-aborted op)",
+      "parentUuid": "461e9c6a_3e61355a",
+      "revId": "8f14910e827711cf6e5ce59aa32c673ab9fcfd3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
