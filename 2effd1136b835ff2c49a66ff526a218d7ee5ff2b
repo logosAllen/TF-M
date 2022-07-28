@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1697da09_8bdb8694",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-07-28T14:14:52Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t make much sense here any longer since the measured boot partition option isn\u0027t used here. Change it to something like \"only if the encoded measurements config is enabled. Otherwise, unencoded measurements are stored in the shared data area and must be processed at runtime.\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 70,
+        "endLine": 17,
+        "endChar": 73
+      },
+      "revId": "2effd1136b835ff2c49a66ff526a218d7ee5ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
