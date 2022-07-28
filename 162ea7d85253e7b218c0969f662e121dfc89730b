@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8de896ef_6e8fc51c",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-07-28T06:23:39Z",
+      "side": 1,
+      "message": "Good idea for me.",
+      "parentUuid": "e4cfccf4_beeda0d5",
+      "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a9f4199_61d16ff7",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 6
@@ -102,6 +120,30 @@
       "writtenOn": "2022-07-28T06:15:38Z",
       "side": 1,
       "message": "May I know why those flags are also configured here?\nIt doesn\u0027t seems very platform specific configs.",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 260,
+        "endChar": 34
+      },
+      "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7de23da_55d4d826",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-07-28T06:23:39Z",
+      "side": 1,
+      "message": "I will change the PRIVATE to PUBLIC in platform_s(tfm_spm links platform_s) and delete this section.",
+      "parentUuid": "5a9f4199_61d16ff7",
       "range": {
         "startLine": 260,
         "startChar": 27,
@@ -197,6 +239,30 @@
       "side": 1,
       "message": "It makes a lot of sense. Just a bit concern about the complexity.\nIt requires platform to clearly understand which library each HAL implementation (.c) belong to. It means that platform vendors have to go through those partition cmake file to find out the targets, unless we clearly list the targets in some documents or examples.\nBesides, it will also bring in a lot of if()/end() to check whether a SP is enabled or not.\nBut I don\u0027t have a better alternative. But I\u0027d suggest to update the integration guide of porting a new platform.\n\nBesides, the target_cfg.c looks more like platform HW configurations, instead of TF-M SPM specific HAL stuff.",
       "parentUuid": "a95b07ee_88ab7378",
+      "range": {
+        "startLine": 188,
+        "startChar": 15,
+        "endLine": 188,
+        "endChar": 22
+      },
+      "revId": "162ea7d85253e7b218c0969f662e121dfc89730b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6f7e69_718c1e27",
+        "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-07-28T06:23:39Z",
+      "side": 1,
+      "message": "Got it! I will search the doc and update the integration guide.\n\nSome platforms\u0027 target_cfg.c uses utilities.h in SPM path. As I want to delete tfm_utilities target, Moving this file to tfm_spm is a choice. Or is there any better way to manage this file?",
+      "parentUuid": "2fa2f722_a5e1dc78",
       "range": {
         "startLine": 188,
         "startChar": 15,
