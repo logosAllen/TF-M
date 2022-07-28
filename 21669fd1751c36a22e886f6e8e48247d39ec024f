@@ -202,6 +202,30 @@
       },
       "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bd8846_df372807",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-28T08:12:26Z",
+      "side": 1,
+      "message": "This should be documented in the other repo IMO - I don\u0027t think adding `TFM_EXTRAS_REPO_EXTRA_MANIFEST_LISTS` would be a good idea, as we\u0027d have to rely on the ordering of the lists being the same.",
+      "parentUuid": "c5a1083c_acb7c1ce",
+      "range": {
+        "startLine": 28,
+        "startChar": 107,
+        "endLine": 28,
+        "endChar": 161
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
