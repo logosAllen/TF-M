@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a96907d_b5d2e45d",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-28T07:30:11Z",
+      "side": 1,
+      "message": "It seems like something very specific to a particular usage scenarios.\nAs this is the attest_*core*.c, I\u0027d prefer to hide those in measure boot SP or another PAL-like file, which can be decoupled to attest common implementation. (Actually I have a similar opinion to the existing TLV stuff).\n\nCan it make your work more easily if those code are separated?\n- Keep only common routines in this attest_core.c. Export common interfaces.\n- Move TLV-like code and measurement boot code into different .c files respectively. Implement the common interface.",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 75
+      },
+      "revId": "eb6c7b93b1cd97819dab7b60169b3f69b0810541",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
