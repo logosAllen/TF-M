@@ -52,6 +52,24 @@
       "parentUuid": "05f5990f_a1641ab9",
       "revId": "2e5af6eb005b6c4e9544bc72e8f4200fbc5651a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81e885e_1b198895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:00:14Z",
+      "side": 1,
+      "message": "So the issue is that while the git apply --check -R trick is _very_ cool, it fails when two of the patch files make changes to the same file (so the hunks have part of the other patch as the context). Effectively, you can\u0027t first unapply one patch from the HEAD since there\u0027s another change on top, so the unapply wouldn\u0027t be clean, and since we\u0027ve got --check we never actually change the state of the HEAD\n\nThis isn\u0027t noticeable here, since we don\u0027t have any patches that touch the same file, but unfortunately I\u0027ve just added one at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15982\n\nRepro is:\n\u003ccheckout the above patchstack\u003e (It\u0027s rebased onto this commit already)\ncmake -S . -B build -DTFM_PLATFORM\u003darm/mps2/an521\ncmake --build build\ntouch platform/CMakeLists.txt (or save this file in an editor to update the modified date)\ncmake --build build",
+      "parentUuid": "e18b1cc9_e7fbfd74",
+      "revId": "2e5af6eb005b6c4e9544bc72e8f4200fbc5651a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
