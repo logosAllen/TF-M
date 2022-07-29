@@ -92,6 +92,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "092f79eb_90d1ad62",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff48cd8_c1125347",
+      "range": {
+        "startLine": 13,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "471a9b9d_14358b54",
@@ -105,6 +129,30 @@
       "writtenOn": "2022-07-28T07:58:06Z",
       "side": 1,
       "message": "nit: PSA describe it as built*-*in keys.\nI\u0027d suggest to align with PSA spec, even though I shall not teach a native speak English writing :)",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfc6869_acce41d7",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Hmm, changing the name everywhere will be a _huge_ pain, and it\u0027s a very minor difference. I would prefer to leave it.",
+      "parentUuid": "471a9b9d_14358b54",
       "range": {
         "startLine": 29,
         "startChar": 4,
@@ -138,6 +186,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4a0369_7835dfc1",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc2aae61_746ae6c1",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "673f4207_a35f7d4d",
@@ -151,6 +223,30 @@
       "writtenOn": "2022-07-28T07:58:06Z",
       "side": 1,
       "message": "Are these technical details and can them be moved below?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fa3d20_2725121f",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "673f4207_a35f7d4d",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -184,6 +280,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53535594_fcb650c2",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f6b2ab0_60a8cfe3",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31c6c86b_c1465609",
@@ -197,6 +317,30 @@
       "writtenOn": "2022-07-25T11:28:49Z",
       "side": 1,
       "message": "PSA Crypto API",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a33db81_83e97815",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31c6c86b_c1465609",
       "range": {
         "startLine": 74,
         "startChar": 25,
@@ -230,6 +374,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c519d402_35a96645",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fddbb98_74d50e0f",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c83889_b0e519ab",
@@ -243,6 +411,30 @@
       "writtenOn": "2022-07-25T11:22:23Z",
       "side": 1,
       "message": "should we expand a bit the description here saying specifying that this is the new location value binded to the driver (first time it gets mentioned is here)",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210d77a6_c454412f",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c83889_b0e519ab",
       "range": {
         "startLine": 80,
         "startChar": 22,
@@ -276,6 +468,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "745798a2_970c9fe7",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98643760_21773c92",
+      "range": {
+        "startLine": 146,
+        "startChar": 11,
+        "endLine": 146,
+        "endChar": 57
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d751852_019a22e0",
@@ -289,6 +505,30 @@
       "writtenOn": "2022-07-25T11:22:23Z",
       "side": 1,
       "message": "Should we briefly introduce the concept of transparent key here for the sake of the reader?  i.e. \"a transparent key is a key for which the key material resides in memory directly accessible by the processing element and have a location of PSA_KEY_LOCATION_LOCAL_STORAGE\" (I think below in the same paragraph you exchange in-memory and transparent keys as synonyms as well, but better to pick up just one term and stick to that to avoid potential confusion - or explicitly specify that both terms are used interchangeably).",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 46
+      },
+      "revId": "a568b29c47ce36792a6af3370c2ca91b8535411d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "034d1bfa_c09a6a08",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d751852_019a22e0",
       "range": {
         "startLine": 153,
         "startChar": 1,
