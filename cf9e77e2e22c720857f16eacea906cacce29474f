@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556e54b0_e47cf293",
+        "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-29T03:21:17Z",
+      "side": 1,
+      "message": "I suggest making this PUBLIC in platform_s.",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 198,
+        "endChar": 69
+      },
+      "revId": "cf9e77e2e22c720857f16eacea906cacce29474f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463b629b_02a2b850",
+        "filename": "platform/ext/target/arm/mps3/corstone310_fvp/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-29T03:21:17Z",
+      "side": 1,
+      "message": "Missed this one.",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "cf9e77e2e22c720857f16eacea906cacce29474f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f2cfbb_deeadddb",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-29T03:21:17Z",
+      "side": 1,
+      "message": "How about make platform_s PUBLIC those two targets?",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "cf9e77e2e22c720857f16eacea906cacce29474f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83bccf0_bc483ea7",
+        "filename": "platform/ext/target/lairdconnectivity/bl5340_dvk_cpuapp/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-29T03:21:17Z",
+      "side": 1,
+      "message": "Only this one?\nI see, the others are in the common folder?",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "cf9e77e2e22c720857f16eacea906cacce29474f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393e87de_3e85205e",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-29T03:21:17Z",
+      "side": 1,
+      "message": "This is source.",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "cf9e77e2e22c720857f16eacea906cacce29474f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1721f2b2_384a2b29",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-07-29T03:21:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary as it\u0027s PUBLIC in platform_s and tfm_spm links platform_s.",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 87
+      },
+      "revId": "cf9e77e2e22c720857f16eacea906cacce29474f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
