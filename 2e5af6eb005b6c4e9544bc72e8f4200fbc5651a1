@@ -34,6 +34,24 @@
       "parentUuid": "6818a7b5_fa0f4e86",
       "revId": "2e5af6eb005b6c4e9544bc72e8f4200fbc5651a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18b1cc9_e7fbfd74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T13:17:11Z",
+      "side": 1,
+      "message": "@Chris, @Romain, Sorry I reverted this patch. Can you please take a look at the issue found by Raef?\n@Raef, can you please provide some build commands for Chris and Romain to debug the git apply behavior?",
+      "parentUuid": "05f5990f_a1641ab9",
+      "revId": "2e5af6eb005b6c4e9544bc72e8f4200fbc5651a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
