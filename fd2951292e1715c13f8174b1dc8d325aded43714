@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34180b3d_9661511a",
+        "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T13:30:38Z",
+      "side": 1,
+      "message": "Ah, yes. You are right.\nI thought this figure was the overall diagram above.",
+      "parentUuid": "628c8085_33ef0c29",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc43707b_67f49940",
         "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
         "patchSetId": 4
@@ -293,6 +317,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95f1770e_948a7175",
+        "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T13:30:38Z",
+      "side": 1,
+      "message": "Hmmm, it is ideal to hash the iak only via its handle. But I don\u0027t think PSA Crypto API will define such a function for this rare case.\n\nThe good news is, IAK belongs to attestation partition. So it sounds reasonable still to let attestation partition get iak content. As currently the (violate) iak is managed by Crypto service, it looks safe since iak is protected in PSA RoT domain at least.",
+      "parentUuid": "32750ef7_e95d6077",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a91cd4fd_6f09f489",
         "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
         "patchSetId": 4
@@ -352,6 +400,30 @@
       "side": 1,
       "message": "IIUC, in this function, we are not doing multi-part hash but we are doing hash twice. isn\u0027t it? So calling symmetric_iak_hash(with initial iak_buf[] raw data) and \"output hash\" (1st stage)  is again fed back to symmetric_iak_hash(\"output hash\" as input)",
       "parentUuid": "1c0499a5_3716258a",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 31
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4ffb06_25c54e05",
+        "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T13:30:38Z",
+      "side": 1,
+      "message": "Yep. The output is Hash(Hash(iak)).",
+      "parentUuid": "995c88ab_ef1ae1cd",
       "range": {
         "startLine": 113,
         "startChar": 13,
