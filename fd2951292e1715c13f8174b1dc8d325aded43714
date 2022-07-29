@@ -26,6 +26,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcb2c3a2_1a239aa7",
+        "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T07:00:02Z",
+      "side": 1,
+      "message": "I guess the figure still align with the updated implementation.\nEventually IAK is the most significant asset required by symmetric attestation from HAL/platform. instance ID is calculated from iak.",
+      "parentUuid": "5fd49fcd_bd283201",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc43707b_67f49940",
+        "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T07:00:02Z",
+      "side": 1,
+      "message": "I guess this piece of description can be removed as well.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09df4a80_71bc10de",
         "filename": "secure_fw/partitions/initial_attestation/attest_asymmetric_key.c",
         "patchSetId": 4
@@ -72,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad4bdccd_ed618cee",
+        "filename": "secure_fw/partitions/initial_attestation/attest_asymmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T07:00:02Z",
+      "side": 1,
+      "message": "Unnecessary for asymmetric key alg based attestation. 😊\nIt is a symmetric (key alg based) attestation dedicated requirement to hash symmetric key twice.\n\nThe signature in symmetric attestation token is calculated via HMAC(iak, auth_challenge). In a special case that iak length is larger than HMAC block size, the HMAC key actually becomes Hash(iak).\nIf instance ID \u003d\u003d Hash(iak), then a malicious agent may use instance ID to calculate HMAC signature and fake attestation token. It is a spoofing issue then.\nSo it is required to set instance ID \u003d Hash(Hash(iak)) to prevent anyone to fake symmetric attestation token.",
+      "parentUuid": "8d6862f0_b8647d33",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49dbb126_cc3fafc3",
         "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
         "patchSetId": 4
@@ -83,6 +154,23 @@
       "writtenOn": "2022-07-25T18:33:09Z",
       "side": 1,
       "message": "static function?",
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45756338_defb4c4d",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T07:00:02Z",
+      "side": 1,
+      "message": "Hopefully we can hack t_cose a bit later. It is really unnecessary and inconvenient to put those code to just convert algs.",
       "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -105,6 +193,29 @@
         "startChar": 4,
         "endLine": 715,
         "endChar": 17
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f589daf3_7f2209de",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T07:00:02Z",
+      "side": 1,
+      "message": "It can be simplified as\n\n    attest_err \u003d error_mapping_to_psa_attest_err_t(token_err);\n\nerror_mapping_to_psa_attest_err_t() covers the success case as well.",
+      "range": {
+        "startLine": 874,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 5
       },
       "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -169,6 +280,30 @@
       "writtenOn": "2022-07-25T18:33:09Z",
       "side": 1,
       "message": "Just wondering, why this function only hash the input once and is called twice. I mean can we update this function so that we call psa_hash_setup once and then psa_hash_update() twice successively?",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 31
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c0499a5_3716258a",
+        "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T07:00:02Z",
+      "side": 1,
+      "message": "In theory, it might not work.\nMulti-part hash is designed to hash fragments of a (long) message and concatenate the results of each pieces in order.\nI\u0027m not sure about the actual output of calling update() in iteration.",
+      "parentUuid": "a91cd4fd_6f09f489",
       "range": {
         "startLine": 113,
         "startChar": 13,
