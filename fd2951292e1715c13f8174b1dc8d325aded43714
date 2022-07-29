@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "175d65fa_6ce8dbaa",
+        "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:34Z",
+      "side": 1,
+      "message": "Do we have the original files for the figure anymore? Will be hard to update without that.",
+      "parentUuid": "628c8085_33ef0c29",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc43707b_67f49940",
         "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
         "patchSetId": 4
@@ -109,6 +133,30 @@
       "writtenOn": "2022-07-29T07:00:02Z",
       "side": 1,
       "message": "I guess this piece of description can be removed as well.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a8c04d_b4a187ec",
+        "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc43707b_67f49940",
       "range": {
         "startLine": 143,
         "startChar": 0,
@@ -132,6 +180,30 @@
       "writtenOn": "2022-07-25T18:33:09Z",
       "side": 1,
       "message": "Can we have single instance of this function in attest_core.c.. So that we don\u0027t have to update/manage  in attest_symmetric_key.c and attest_asymmetric_key.c?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb83327_852ee571",
+        "filename": "secure_fw/partitions/initial_attestation/attest_asymmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09df4a80_71bc10de",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -206,6 +278,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e9c96e_c399afed",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49dbb126_cc3fafc3",
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45756338_defb4c4d",
@@ -223,6 +313,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4fb4916_04bcfd6b",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:34Z",
+      "side": 1,
+      "message": "Yeah it\u0027d be nice to align them",
+      "parentUuid": "45756338_defb4c4d",
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a339ca_8daaaaf7",
@@ -236,6 +344,30 @@
       "writtenOn": "2022-07-25T18:33:09Z",
       "side": 1,
       "message": "Can we (void) the return value and remove check on next line since it always return PSA_ATTEST_ERR_SUCCESS?",
+      "range": {
+        "startLine": 715,
+        "startChar": 4,
+        "endLine": 715,
+        "endChar": 17
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea684cf_eb1feac1",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a339ca_8daaaaf7",
       "range": {
         "startLine": 715,
         "startChar": 4,
@@ -269,6 +401,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1af220_c238a086",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f589daf3_7f2209de",
+      "range": {
+        "startLine": 874,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 5
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "841e1ecd_83d83b59",
@@ -282,6 +438,30 @@
       "writtenOn": "2022-07-27T09:08:24Z",
       "side": 1,
       "message": "the description is not aligned with the implementation. Since this function is always return success.",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 70
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015421ea_d73b8b86",
+        "filename": "secure_fw/partitions/initial_attestation/attest_key.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "841e1ecd_83d83b59",
       "range": {
         "startLine": 30,
         "startChar": 3,
@@ -329,6 +509,30 @@
       "side": 1,
       "message": "Hmmm, it is ideal to hash the iak only via its handle. But I don\u0027t think PSA Crypto API will define such a function for this rare case.\n\nThe good news is, IAK belongs to attestation partition. So it sounds reasonable still to let attestation partition get iak content. As currently the (violate) iak is managed by Crypto service, it looks safe since iak is protected in PSA RoT domain at least.",
       "parentUuid": "32750ef7_e95d6077",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d8dc16_2a079416",
+        "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:23:34Z",
+      "side": 1,
+      "message": "Yes, it\u0027d be ideal to deny the attestation partition access to export the key material (and it _is_ denied while asymmetric attestation is used) since it\u0027d give us slightly stronger security under level 3 isolation (Well it is if we limit access to the OTP, which probably we should do), but as David says there\u0027s no PSA function to get a key hash, so we have to do this.",
+      "parentUuid": "95f1770e_948a7175",
       "range": {
         "startLine": 93,
         "startChar": 13,
