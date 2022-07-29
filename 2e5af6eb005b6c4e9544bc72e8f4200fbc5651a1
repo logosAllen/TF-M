@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6818a7b5_fa0f4e86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T11:43:57Z",
+      "side": 1,
+      "message": "Hey, I think we might need to revert this one while we fix a bug with it: Currently when cmake tries to do an incremental build that triggers it to re-run the cmake (which happens whenever a cmake file has a modification time after the current build) it\u0027s attempting to reapply the patch files to the mbedcrypto repo, which then fails since the patches have already been applied to the repo.",
+      "revId": "2e5af6eb005b6c4e9544bc72e8f4200fbc5651a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
