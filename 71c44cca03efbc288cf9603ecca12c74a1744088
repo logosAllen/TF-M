@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46f265a3_d54e7614",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "I originally did that, but it means the file won\u0027t compile without the PLATFORM_DEFAULT_CRYPTO_KEYS define set, which I figured would be annoying integrating TF-M with non-cmake environments. I can change it if you think it\u0027d be better the other way.",
+      "parentUuid": "597f3ba9_babb72a1",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab18bce_594d7a9f",
         "filename": "interface/include/tfm_crypto_defs.h",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-26T10:04:17Z",
       "side": 1,
       "message": "Better add more details of location bits.\nOr shall we add a type? (psa_key_location_t)0x700001",
+      "range": {
+        "startLine": 270,
+        "startChar": 44,
+        "endLine": 270,
+        "endChar": 52
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5c62f7_5e7a4bcf",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "I don\u0027t want to stop it being a macro as that\u0027s the standard for builtin key locations. Updated the documentation.",
+      "parentUuid": "bab18bce_594d7a9f",
       "range": {
         "startLine": 270,
         "startChar": 44,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0fb87f_9d3efabf",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "Answered seperately",
+      "parentUuid": "58a13568_419f1131",
+      "range": {
+        "startLine": 281,
+        "startChar": 7,
+        "endLine": 281,
+        "endChar": 39
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dc222b3_1d69ba10",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-26T10:04:17Z",
       "side": 1,
       "message": "tfm_builtin_key_id might align with the member names more :p",
+      "range": {
+        "startLine": 284,
+        "startChar": 5,
+        "endLine": 284,
+        "endChar": 26
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88caada6_d1f04ec3",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "Strange, I wonder who named it that way :)",
+      "parentUuid": "1dc222b3_1d69ba10",
       "range": {
         "startLine": 284,
         "startChar": 5,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49721fbd_c57dddc6",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "It affects the link order, which fixes a build issue",
+      "parentUuid": "3a47722b_571f8c9a",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 65
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4119983f_5b840555",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-07-26T10:04:17Z",
       "side": 1,
       "message": "It is verified several times in Crypto service, including crypto_init.c and crypto_key.c.\nIs it necessary to repeat the check here?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3014dd4b_2493c401",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "This is compiled as part of platform_s, which has a different set of defines to the crypto service. I added this while I was having some real issues with making sure this file got compiled correctly (and the bugs you get are horrible because it\u0027s just a change in the size of a struct, so ends up being weird stack corruption. I\u0027d prefer to leave it.",
+      "parentUuid": "4119983f_5b840555",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce448bb_beb45d82",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "I\u0027m going to change it to `user` here, since it gets confusing for keys like the HUK which don\u0027t really have an \"owner\"",
+      "parentUuid": "2246b58d_235c5933",
+      "range": {
+        "startLine": 39,
+        "startChar": 74,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "337233eb_79f65469",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-07-26T10:04:17Z",
       "side": 1,
       "message": "Not sure if this flag exists now",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8842a80d_0264e279",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "I think it must do - it\u0027s the define that has the partition ID in it.",
+      "parentUuid": "337233eb_79f65469",
       "range": {
         "startLine": 58,
         "startChar": 7,
@@ -202,6 +394,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6b4b86_88572cd3",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "It makes the composition slightly trick (such as for the attestation key where the usage depends on whether it\u0027s symmetric and whether the tests are enabled. It\u0027d also end up being a sparse 2D array, so without implementing some sort of list it\u0027d probably require more space",
+      "parentUuid": "11944a8c_188ae8af",
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a274741f_c7bff4fa",
@@ -215,6 +425,30 @@
       "writtenOn": "2022-07-26T10:04:17Z",
       "side": 1,
       "message": "extra space",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223adfaf_5357ea18",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a274741f_c7bff4fa",
       "range": {
         "startLine": 79,
         "startChar": 38,
@@ -248,6 +482,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcbde04_0686e855",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2cb09e1_06f4fb0d",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ca441d_0f2dce15",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2cb09e1_06f4fb0d",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbdd197a_be93548e",
@@ -261,6 +543,54 @@
       "writtenOn": "2022-07-27T08:34:57Z",
       "side": 1,
       "message": "the return type is \"enum tfm_plat_err_t\", so suggest to use TFM_PLAT_ERR_SUCCESS instead.",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d29d4b_4d37a977",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "Done. Forgot to change it when I moved it to the platform layer",
+      "parentUuid": "bbdd197a_be93548e",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c96f7e7_c36f1557",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbdd197a_be93548e",
       "range": {
         "startLine": 96,
         "startChar": 11,
@@ -294,6 +624,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59604e87_40eb43a1",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "This was just copied from the previous implementation of attestation key loading.",
+      "parentUuid": "98a1cf83_fc718808",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 5
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ee344ca_7425c468",
@@ -311,6 +665,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8671c42_7d3cf2e7",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ee344ca_7425c468",
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94365c96_b5e5eb56",
@@ -324,6 +696,30 @@
       "writtenOn": "2022-07-26T10:04:17Z",
       "side": 1,
       "message": "\"owner\" sounds more general.",
+      "range": {
+        "startLine": 36,
+        "startChar": 74,
+        "endLine": 36,
+        "endChar": 78
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35c96cd_6eeb2214",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "There\u0027s some sort of implication of \"owner\" that there\u0027s only one \"owner\" of a key, which then doesn\u0027t make sense that we check permissions based on the caller. I think user is better, since we\u0027re checking based on who is using the key (for example if the secure storage partition was attempting to access the IAK, then it wouldn\u0027t be the \"owner\")",
+      "parentUuid": "94365c96_b5e5eb56",
       "range": {
         "startLine": 36,
         "startChar": 74,
@@ -357,6 +753,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1f3450_f77d0b0a",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "Not actually needed anymore since the key-loading got moved to the platform layer, good spot :)",
+      "parentUuid": "79ee2e4f_34cae666",
+      "range": {
+        "startLine": 85,
+        "startChar": 19,
+        "endLine": 85,
+        "endChar": 48
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbf1339f_8ace3c81",
@@ -370,6 +790,30 @@
       "writtenOn": "2022-07-26T10:04:17Z",
       "side": 1,
       "message": "Then probably this file can be renamed to tfm_mbedcrypto_builtin_keys.c?",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aba7b8b_b33d5172",
+        "filename": "secure_fw/partitions/crypto/tfm_builtin_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T15:22:54Z",
+      "side": 1,
+      "message": "The entire crypto partition depends on mbedtls/mbedcrypto - I\u0027m not sure renaming it really makes any difference.",
+      "parentUuid": "fbf1339f_8ace3c81",
       "range": {
         "startLine": 12,
         "startChar": 32,
