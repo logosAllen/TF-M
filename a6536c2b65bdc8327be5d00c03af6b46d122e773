@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2d7623_231b610b",
+        "filename": "secure_fw/partitions/ns_agent_tz/load_info_ns_agent_tz.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T05:47:01Z",
+      "side": 1,
+      "message": "I\u0027m wondering if TFM_SP_NON_SECURE_ID can be still kept with updated comment.\nNS agent PID value is still sensitive as probably 0 is the only valid value. TFM_SP_NON_SECURE_ID macro can be still necessary to fix the value to 0.",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "a6536c2b65bdc8327be5d00c03af6b46d122e773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
