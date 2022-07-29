@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f32cb6d2_3165aa53",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T07:20:38Z",
+      "side": 1,
+      "message": "\u003e From my point of view a fixed version is preferable\n\nAgree with Jamie.\nIt is unnecessary to define a cache variable for users to override via build command. Platform can set/override this version in its own cmake files, even hard-coded.",
+      "parentUuid": "0009f6fb_abcd0182",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb412906_b978aeb4",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 7
@@ -245,6 +269,30 @@
       "side": 1,
       "message": "You\u0027d need some logic to make sure you weren\u0027t appending the same path twice (as this could be run multiple times). If that logic isn\u0027t too painful, then I\u0027d support this, but the one that was previously in rss/cmakelists didn\u0027t look great.",
       "parentUuid": "eb3a9268_a97caa1b",
+      "range": {
+        "startLine": 41,
+        "startChar": 47,
+        "endLine": 41,
+        "endChar": 117
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8684bb80_afca396b",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-07-29T07:20:38Z",
+      "side": 1,
+      "message": "\u003e You\u0027d need some logic to make sure you weren\u0027t appending the same path twice (as this could be run multiple times\n\nCan a while() walk through all the paths?\nIf the logic is a bit complex, it makes more sense then to implement the appending under tf-m-extras fetch cmake files to hide tf-m-extras details from this top-level cmake file",
+      "parentUuid": "6e9311d8_e16c726a",
       "range": {
         "startLine": 41,
         "startChar": 47,
