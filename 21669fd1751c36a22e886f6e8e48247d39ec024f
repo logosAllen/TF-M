@@ -210,6 +210,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ccba034_006f7832",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T08:13:33Z",
+      "side": 1,
+      "message": "This should be a set, not an append, to avoid issues where we append multiple times",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7124161f_869f5249",
         "filename": "secure_fw/partitions/CMakeLists.txt",
         "patchSetId": 7
@@ -293,6 +316,30 @@
       "side": 1,
       "message": "\u003e You\u0027d need some logic to make sure you weren\u0027t appending the same path twice (as this could be run multiple times\n\nCan a while() walk through all the paths?\nIf the logic is a bit complex, it makes more sense then to implement the appending under tf-m-extras fetch cmake files to hide tf-m-extras details from this top-level cmake file",
       "parentUuid": "6e9311d8_e16c726a",
+      "range": {
+        "startLine": 41,
+        "startChar": 47,
+        "endLine": 41,
+        "endChar": 117
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287418da_e739f3e7",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-07-29T08:13:33Z",
+      "side": 1,
+      "message": "It depends whether we want to add the extra paths to ${TFM_EXTRA_PARTITION_PATHS}. If we do then we need the complex logic, and inside the tf-m-extras dir is the best place\n\nThe alternative is to just combine TFM_EXTRA_PARTITION_PATHS and the partitions from ${TFM_EXTRAS_REPO_EXTRA_PARTITIONS} into a temporary variable, and use that in the foreach (which is being done on the latest patchset. This doesn\u0027t require any special logic, since we\u0027re not ever appending onto something that we might have appended onto before (if that makes sense?). I think currently this might not be happening here.",
+      "parentUuid": "8684bb80_afca396b",
       "range": {
         "startLine": 41,
         "startChar": 47,
