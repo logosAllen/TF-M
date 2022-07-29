@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "051706a0_e899719f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2022-07-29T07:54:16Z",
+      "side": 1,
+      "message": "Hello David, that got delayed because of the latest changes in ITS. Now the ITS does not use a local buffer in all the configurations, it can also use the input memory directly from the request. That requires an encryption API with the ability to do in place encryption (if we don\u0027t want to over complicate the code in the ITS service). And apart from this now it start making more sense to use a state-full API where you can do an init-\u003eupdate-\u003efinish call sequence. \n\nThis is not forgotten, I need to do some internal changes to have the ability to do simple testing with it. I am already working on them and I hope that I will update this soon (during August).",
+      "parentUuid": "69375694_71308990",
+      "revId": "1e624c5b9f844bbcaa3515e3d3804662e57545b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11926587_0112e9b9",
         "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_hal_its_encryption.h",
         "patchSetId": 4
