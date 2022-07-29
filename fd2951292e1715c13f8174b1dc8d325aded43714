@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "628c8085_33ef0c29",
+        "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-29T10:37:56Z",
+      "side": 1,
+      "message": "Don\u0027t we have to remove \"Register Symmetric IAK\" block from the figure?",
+      "parentUuid": "bcb2c3a2_1a239aa7",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc43707b_67f49940",
         "filename": "docs/technical_references/design_docs/symmetric_initial_attest.rst",
         "patchSetId": 4
@@ -304,6 +328,30 @@
       "side": 1,
       "message": "In theory, it might not work.\nMulti-part hash is designed to hash fragments of a (long) message and concatenate the results of each pieces in order.\nI\u0027m not sure about the actual output of calling update() in iteration.",
       "parentUuid": "a91cd4fd_6f09f489",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 31
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995c88ab_ef1ae1cd",
+        "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-29T10:37:56Z",
+      "side": 1,
+      "message": "IIUC, in this function, we are not doing multi-part hash but we are doing hash twice. isn\u0027t it? So calling symmetric_iak_hash(with initial iak_buf[] raw data) and \"output hash\" (1st stage)  is again fed back to symmetric_iak_hash(\"output hash\" as input)",
+      "parentUuid": "1c0499a5_3716258a",
       "range": {
         "startLine": 113,
         "startChar": 13,
