@@ -17,6 +17,9 @@
 
 #include "load/spm_load_api.h"
 
+extern struct thread_t idle_thread;
+extern struct context_ctrl_t idle_thread_ctx_ctrl;
+
 #if TFM_LVL != 1
 extern void tfm_flih_func_return(psa_flih_result_t result);
 
@@ -56,7 +59,8 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
                  ((struct context_ctrl_t *)p_owner_sp->thrd.p_context_ctrl)->sp;
     }
 
-    if (p_owner_sp->boundary != p_curr_sp->boundary) {
+    if ((&idle_thread == CURRENT_THREAD) ||
+        (p_owner_sp->boundary != p_curr_sp->boundary)) {
         tfm_hal_activate_boundary(p_owner_sp->p_ldinf,
                                   p_owner_sp->boundary);
     }
@@ -84,17 +88,23 @@ uint32_t tfm_flih_return_to_isr(psa_flih_result_t result,
                                 struct context_flih_ret_t *p_ctx_flih_ret)
 {
     struct partition_t *p_prev_sp, *p_owner_sp;
+    CONTROL_Type ctrl;
 
     p_prev_sp = (struct partition_t *)(p_ctx_flih_ret->state_ctx.r2);
     p_owner_sp = GET_CURRENT_COMPONENT();
 
-    if (p_owner_sp->boundary != p_prev_sp->boundary) {
+    if (p_prev_sp == NULL) {
+        ctrl.w = __get_CONTROL();
+        ctrl.b.nPRIV = 0;
+        __set_CONTROL(ctrl.w);
+        THRD_UPDATE_CUR_CTXCTRL(&idle_thread_ctx_ctrl);
+    } else if (p_owner_sp->boundary != p_prev_sp->boundary) {
         tfm_hal_activate_boundary(p_prev_sp->p_ldinf,
-                                  p_prev_sp->boundary);
-    }
+                                p_prev_sp->boundary);
 
-    /* Restore current component */
-    SET_CURRENT_COMPONENT(p_prev_sp);
+        /* Restore current component */
+        SET_CURRENT_COMPONENT(p_prev_sp);
+    }
 
     tfm_arch_set_psplim(p_ctx_flih_ret->psplim);
     __set_PSP(p_ctx_flih_ret->psp);
@@ -155,10 +165,17 @@ void spm_handle_interrupt(void *p_pt, struct irq_load_info_t *p_ildi)
                                                 TFM_PARTITION_PRIVILEGED_MODE) {
             flih_result = p_ildi->flih_func();
         } else {
-            flih_result = tfm_flih_deprivileged_handling(
+            if (&idle_thread == CURRENT_THREAD) {
+                flih_result = tfm_flih_deprivileged_handling(
+                                                p_part,
+                                                (uintptr_t)p_ildi->flih_func,
+                                                NULL);
+            } else {
+                flih_result = tfm_flih_deprivileged_handling(
                                                 p_part,
                                                 (uintptr_t)p_ildi->flih_func,
                                                 GET_CURRENT_COMPONENT());
+            }
         }
 #endif
     }
