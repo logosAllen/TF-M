@@ -497,6 +497,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a90d26_8ed75c8f",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T06:45:26Z",
+      "side": 1,
+      "message": "Sorry for typo: This SP DOES exist",
+      "parentUuid": "4325477c_6ba229da",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11944a8c_188ae8af",
