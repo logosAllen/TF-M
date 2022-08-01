@@ -593,6 +593,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a210de65_11d1c05c",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-01T08:22:02Z",
+      "side": 1,
+      "message": "I\u0027ve tested it though, so it is working. The tests fail if this isn\u0027t working, since the key permissions would be wrong and we wouldn\u0027t be able to run the asymmetric_verify operation",
+      "parentUuid": "02de73e2_040ec2b7",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11944a8c_188ae8af",
