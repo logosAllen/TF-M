@@ -22,6 +22,30 @@
       },
       "revId": "eb6c7b93b1cd97819dab7b60169b3f69b0810541",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6802746_7758986a",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-01T14:53:26Z",
+      "side": 1,
+      "message": "Ack. Okay. I have moved tlv code and measured boot related code in new file attest_boot_data.c",
+      "parentUuid": "9a96907d_b5d2e45d",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 75
+      },
+      "revId": "eb6c7b93b1cd97819dab7b60169b3f69b0810541",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
