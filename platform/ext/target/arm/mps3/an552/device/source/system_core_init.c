@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2009-2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2009-2022 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -22,6 +22,11 @@
  */
 
 #include "cmsis.h"
+#if (defined (__FPU_USED) && (__FPU_USED == 1U)) || \
+    (defined (__ARM_FEATURE_MVE) && (__ARM_FEATURE_MVE >= 1U))
+#include "core_ext.h"
+#endif /* __FPU_USED || __ARM_FEATURE_MVE */
+
 
 /*----------------------------------------------------------------------------
   Define clocks
@@ -64,9 +69,11 @@ void SystemInit (void)
 
 #if (defined (__FPU_USED) && (__FPU_USED == 1U)) || \
     (defined (__ARM_FEATURE_MVE) && (__ARM_FEATURE_MVE >= 1U))
-    SCB->CPACR |= ((3U << 10U*2U) |           /* enable CP10 Full Access */
-                   (3U << 11U*2U)  );         /* enable CP11 Full Access */
-#endif
+    ENABLE_CP10_CP11;
+#ifdef CONFIG_TFM_ENABLE_FPU
+    FPUInit();
+#endif /* CONFIG_TFM_ENABLE_FPU */
+#endif /* __FPU_USED || __ARM_FEATURE_MVE */
 
 #ifdef UNALIGNED_SUPPORT_DISABLE
     SCB->CCR |= SCB_CCR_UNALIGN_TRP_Msk;

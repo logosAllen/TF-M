@@ -139,6 +139,7 @@ target_sources(platform_ns
         device/source/system_core_init.c
         native_drivers/uart_cmsdk_drv.c
         native_drivers/systimer_armv8-m_drv.c
+        $<$<BOOL:${CONFIG_TFM_ENABLE_FPU}>:${CMAKE_SOURCE_DIR}/platform/ext/common/core_ext.c>
     INTERFACE
         $<$<BOOL:${TEST_NS_FPU}>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/an552_ns_init.c>
 )

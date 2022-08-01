@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2018 ARM Limited
+ * Copyright (c) 2016-2022 ARM Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,6 +15,9 @@
  */
 
 #include "cmsis.h"
+#if defined(__FPU_USED) && (__FPU_USED == 1U)
+#include "core_ext.h"
+#endif
 
 /*
  * MPS2 AN521 has different frequencies for system core clock (20MHz) and
@@ -53,4 +56,11 @@ void SystemInit (void)
 
   SystemCoreClock = SYSTEM_CLOCK;
   PeripheralClock = PERIPHERAL_CLOCK;
+
+#if defined(__FPU_USED) && (__FPU_USED == 1U)
+  ENABLE_CP10_CP11;
+#ifdef CONFIG_TFM_ENABLE_FPU
+  FPUInit();
+#endif /* CONFIG_TFM_ENABLE_FPU */
+#endif /* __FPU_USED && __FPU_USED == 1U */
 }

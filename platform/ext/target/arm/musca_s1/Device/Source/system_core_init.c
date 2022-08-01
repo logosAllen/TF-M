@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2009-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2009-2022 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,6 +21,9 @@
 #include <stdint.h>
 #include "system_core_init.h"
 #include "platform_description.h"
+#if defined(__FPU_USED) && (__FPU_USED == 1U)
+#include "core_ext.h"
+#endif
 
 /*----------------------------------------------------------------------------
   Define clocks
@@ -65,4 +68,11 @@ void SystemInit (void)
 #endif
 
   SystemCoreClock = SYSTEM_CLOCK;
+
+#if defined(__FPU_USED) && (__FPU_USED == 1U)
+  ENABLE_CP10_CP11;
+#ifdef CONFIG_TFM_ENABLE_FPU
+  FPUInit();
+#endif /* CONFIG_TFM_ENABLE_FPU */
+#endif /* __FPU_USED && __FPU_USED == 1U */
 }

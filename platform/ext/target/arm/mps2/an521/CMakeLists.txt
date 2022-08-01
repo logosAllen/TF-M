@@ -110,6 +110,7 @@ target_sources(platform_s
         $<$<AND:$<NOT:$<BOOL:${TEST_NS_SLIH_IRQ}>>,$<NOT:$<BOOL:${TEST_NS_FLIH_IRQ}>>>:${CMAKE_CURRENT_SOURCE_DIR}/native_drivers/timer_cmsdk/timer_cmsdk.c>
         $<$<OR:$<BOOL:${TFM_S_REG_TEST}>,$<BOOL:${TFM_NS_REG_TEST}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+        $<$<BOOL:${CONFIG_TFM_ENABLE_FPU}>:${CMAKE_SOURCE_DIR}/platform/ext/common/core_ext.c>
 )
 
 target_sources(tfm_sprt
@@ -140,6 +141,7 @@ target_sources(platform_ns
         retarget/platform_retarget_dev.c
         cmsis_core/system_cmsdk_mps2_an521.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+        $<$<BOOL:${CONFIG_TFM_ENABLE_FPU}>:${CMAKE_SOURCE_DIR}/platform/ext/common/core_ext.c>
     INTERFACE
         $<$<BOOL:${TEST_NS_FPU}>:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_core/an521_ns_init.c>
 )
@@ -165,6 +167,7 @@ if(BL2)
             cmsis_drivers/Driver_Flash.c
             native_drivers/arm_uart_drv.c
             cmsis_drivers/Driver_USART.c
+            $<$<BOOL:${CONFIG_TFM_ENABLE_FPU}>:${CMAKE_SOURCE_DIR}/platform/ext/common/core_ext.c>
     )
 
     target_include_directories(platform_bl2
