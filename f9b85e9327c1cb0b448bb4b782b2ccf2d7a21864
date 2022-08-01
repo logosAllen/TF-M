@@ -70,6 +70,24 @@
       "parentUuid": "da6626d5_cfb8b1a3",
       "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378a11ae_9d86753b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-08-01T11:31:25Z",
+      "side": 1,
+      "message": "Yes, the size will change:\ndiff(Os vs Oz)\tdiff(O3 vs Os)\tdiff(O3 vs Oz)\n6.92%\t\t10.97%\t\t17.89%\t\tbl2\n4.50%\t\t16.93%\t\t21.43%\t\ttfm_ns\n9.10%\t\t3.77%\t\t12.87%\t\ttfm_s\n\nPurpose to unify:\nDifferent parameter sets (like cpu/arch, optimization levels, etc...) for each toolchain/compiler can be misleading in our opinion. In my understanding, toolchain is just a selectable module for the build, why is it allowed to use different options/build modes for each one?\n\nAnyway, we can keep the -Oz, but in this case, ARMCLANG will produce much smaller binaries than GCC.",
+      "parentUuid": "6dad91d6_4ac32052",
+      "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
