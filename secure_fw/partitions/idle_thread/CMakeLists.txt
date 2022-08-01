@@ -15,10 +15,6 @@ cmake_policy(SET CMP0079 NEW)
 
 target_sources(tfm_spm
     PRIVATE
-        idle_partition.c
+        idle_thread.c
 )
 
-target_sources(tfm_partitions
-    INTERFACE
-        ${CMAKE_CURRENT_SOURCE_DIR}/load_info_idle_sp.c
-)

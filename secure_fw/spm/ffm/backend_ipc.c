@@ -50,6 +50,7 @@ struct context_ctrl_t *p_spm_thread_context;
 uintptr_t *partition_meta_indicator_pos;
 
 extern uint32_t scheduler_lock;
+extern struct thread_t idle_thread;
 
 static void prv_process_metadata(struct partition_t *p_pt)
 {
@@ -90,6 +91,16 @@ static void prv_process_metadata(struct partition_t *p_pt)
     }
 
     p_pt->p_metadata = (void *)p_rt_meta;
+}
+
+extern void tfm_idle_thread(void);
+static void insert_idle_thread(void)
+{
+#if CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
+    thrd_start(&idle_thread,
+               POSITION_TO_ENTRY(tfm_idle_thread, thrd_fn_t),
+               THRD_GENERAL_EXIT);
+#endif
 }
 
 /*
@@ -202,6 +213,11 @@ uint32_t backend_system_run(void)
     TFM_CORE_ASSERT(SPM_THREAD_CONTEXT);
 #endif
 
+    /* Insert the idle thread which is scheduled when a partition is waiting
+     * for an interrupt to come.
+     */
+    insert_idle_thread();
+
     partition_meta_indicator_pos = (uintptr_t *)hal_mem_sp_meta_start;
     control = thrd_start_scheduler(&CURRENT_THREAD);
 
@@ -249,21 +265,22 @@ void backend_wake_up(struct partition_t *p_pt)
 
 uint64_t ipc_schedule(void)
 {
-    AAPCS_DUAL_U32_T ctx_ctrls;
+AAPCS_DUAL_U32_T ctx_ctrls;
     struct partition_t *p_part_curr, *p_part_next;
     struct context_ctrl_t *p_curr_ctx;
     struct thread_t *pth_next = thrd_next();
     struct critical_section_t cs = CRITICAL_SECTION_STATIC_INIT;
+#if CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
+    CONTROL_Type ctrl;
+#endif
 
     p_curr_ctx = (struct context_ctrl_t *)(CURRENT_THREAD->p_context_ctrl);
+    p_part_next = GET_THRD_OWNER(pth_next);
 
     AAPCS_DUAL_U32_SET(ctx_ctrls, (uint32_t)p_curr_ctx, (uint32_t)p_curr_ctx);
 
-    p_part_curr = GET_CURRENT_COMPONENT();
-    p_part_next = GET_THRD_OWNER(pth_next);
-
     if (scheduler_lock != SCHEDULER_LOCKED && pth_next != NULL &&
-        p_part_curr != p_part_next) {
+        pth_next != CURRENT_THREAD) {
         /* Check if there is enough room on stack to save more context */
         if ((p_curr_ctx->sp_limit +
                 sizeof(struct tfm_additional_context_t)) > __get_PSP()) {
@@ -271,17 +288,34 @@ uint64_t ipc_schedule(void)
         }
 
         CRITICAL_SECTION_ENTER(cs);
-        /*
-         * If required, let the platform update boundary based on its
-         * implementation. Change privilege, MPU or other configurations.
-         */
-        if (p_part_curr->boundary != p_part_next->boundary) {
-            if (tfm_hal_activate_boundary(p_part_next->p_ldinf,
-                                          p_part_next->boundary)
-                                                        != TFM_HAL_SUCCESS) {
-                tfm_core_panic();
+#if CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
+        if (pth_next == &idle_thread) {
+            /* Privileged level is required to be set always */
+            ctrl.w = __get_CONTROL();
+            ctrl.b.nPRIV = 0;
+            __set_CONTROL(ctrl.w);
+            p_part_next = NULL;
+        } else {
+#endif
+            p_part_curr = GET_CURRENT_COMPONENT();
+            /* If required, let the platform update boundary based on its
+             * implementation. Change privilege, MPU or other configurations.
+             */
+#if CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
+            if ((&idle_thread == CURRENT_THREAD) ||
+                (p_part_curr->boundary != p_part_next->boundary)) {
+#else
+            if (p_part_curr->boundary != p_part_next->boundary) {
+#endif
+                if (tfm_hal_activate_boundary(p_part_next->p_ldinf,
+                                              p_part_next->boundary)
+                                              != TFM_HAL_SUCCESS) {
+                    tfm_core_panic();
+                }
             }
+#if CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
         }
+#endif
         ARCH_FLUSH_FP_CONTEXT();
 
         AAPCS_DUAL_U32_SET_A1(ctx_ctrls, (uint32_t)pth_next->p_context_ctrl);
@@ -291,7 +325,8 @@ uint64_t ipc_schedule(void)
     }
 
     /* Update meta indicator */
-    if (partition_meta_indicator_pos && (p_part_next->p_metadata)) {
+    if (partition_meta_indicator_pos && p_part_next &&
+        (p_part_next->p_metadata)) {
         *partition_meta_indicator_pos = (uintptr_t)(p_part_next->p_metadata);
     }
     return AAPCS_DUAL_U32_AS_U64(ctx_ctrls);
