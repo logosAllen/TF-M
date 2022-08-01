@@ -1,0 +1,15 @@
+/*
+ * Copyright (c) 2022, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+/* Mandatory configurations */
+#cmakedefine TFM_ISOLATION_LEVEL    @TFM_ISOLATION_LEVEL@
+#cmakedefine CONFIG_TFM_SPM_BACKEND @CONFIG_TFM_SPM_BACKEND@
+
+/*
+ * Other configurations will be appended by build system in a copy of this file
+ * in the build directory.
+ */
