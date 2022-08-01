@@ -617,6 +617,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fabcb27_c1e73e8b",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T14:24:41Z",
+      "side": 1,
+      "message": "I see. I would suggest to depend on another flag if possible.\nAs I easily made the mistake, TFM_SP_SECURE_TEST_PARTITION is a bit transparent to C code writer and the developers might not be ware of its existence.\nIts usage might also vary if the manifest tool changes. As it is not explicitly used in C anywhere else, developers might ignore it.",
+      "parentUuid": "a210de65_11d1c05c",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11944a8c_188ae8af",
