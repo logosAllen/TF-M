@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6a5a5e9_b84bd536",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-01T08:14:54Z",
+      "side": 1,
+      "message": "Yeah but it\u0027s the other way round :) The default case should be the case where PLATFORM_DEFAULT_CRYPTO_KEYS _is_ defined (since that doesn\u0027t need the extra header), but that needs the define to be set. In order to invert it, you need to use both infndef and also invert the variable so it has the same effetct, hence PLATFORM_NON_DEFAULT_CRYPTO_KEYS.",
+      "parentUuid": "f0372be0_a6ec7e44",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab18bce_594d7a9f",
         "filename": "interface/include/tfm_crypto_defs.h",
         "patchSetId": 3
@@ -511,6 +535,30 @@
       "side": 1,
       "message": "Sorry for typo: This SP DOES exist",
       "parentUuid": "4325477c_6ba229da",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02de73e2_040ec2b7",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-01T08:14:54Z",
+      "side": 1,
+      "message": "Yep, but every partition defines a #define that has the numerical value of its PID, which is the one we\u0027re using here :) Strangely they seem to be the same define sometimes? May be the source of confusion",
+      "parentUuid": "a5a90d26_8ed75c8f",
       "range": {
         "startLine": 58,
         "startChar": 7,
@@ -1048,6 +1096,30 @@
       "side": 1,
       "message": "These particular functions are still in some \"work in progress\" state on the mbed TLS side of things as they are not yet standardized as being part of the driver interface but both us and mbed TLS team are working on a proposal to have transparent built in keys that leverage the crypto driver mechanism interface (i.e. this set of patches that Raef is proposing).\n\nThis means that _currently_ we are binding ourselves to some implementation details of mbed TLS but likely this will evolve to some standardized interface part of the driver spec. Given this current state renaming this file is just a cosmetic issue, we should probably defer any substantial action to when the matter evolves on mbed TLS side.",
       "parentUuid": "fcf2f95d_e19e0026",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686d29d4_dd1cfb05",
+        "filename": "secure_fw/partitions/crypto/tfm_builtin_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-01T08:14:54Z",
+      "side": 1,
+      "message": "While porting the builtin keys to a new crypto library would require rewriting the whole thing (leaving you just with the key-ids), you\u0027re correct it wouldn\u0027t be impossible. I\u0027ll rename the file",
+      "parentUuid": "9ab0b00c_3b5b2a07",
       "range": {
         "startLine": 12,
         "startChar": 32,
