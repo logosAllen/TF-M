@@ -121,6 +121,24 @@
       "message": "Hi Bence, Mark, any follow up on this pa\ntch?",
       "revId": "712fd0d0982947de6e42c5a92b56e3669f7379f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4c2ed8_d7e9e31c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2022-08-01T12:56:18Z",
+      "side": 1,
+      "message": "Hello David,\nThe https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15467 patch was merged before, which solved one of the issues with this change.\n\nIf the https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15852 also gets merged, then this one won\u0027t be needed, and can be abandoned.",
+      "parentUuid": "cec43174_f12c258d",
+      "revId": "712fd0d0982947de6e42c5a92b56e3669f7379f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
