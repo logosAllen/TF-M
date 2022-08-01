@@ -90,6 +90,17 @@ static void prv_process_metadata(struct partition_t *p_pt)
     p_pt->p_metadata = (void *)p_rt_meta;
 }
 
+extern void tfm_idle_thread(void);
+extern struct thread_t idle_thread;
+void insert_idle_thread(void)
+{
+#if CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
+    thrd_start(&idle_thread,
+               POSITION_TO_ENTRY(tfm_idle_thread, thrd_fn_t),
+               THRD_GENERAL_EXIT);
+#endif
+}
+
 /*
  * Send message and wake up the SP who is waiting on message queue, block the
  * current thread and trigger scheduler.

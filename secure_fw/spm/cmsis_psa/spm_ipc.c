@@ -499,6 +499,11 @@ uint32_t tfm_spm_init(void)
         backend_init_comp_assuredly(partition, service_setting);
     }
 
+    /* Insert the idle thread which is scheduled when a partition is waiting
+     * for an interrupt to come.
+     */
+    insert_idle_thread();
+
     return backend_system_run();
 }
 
