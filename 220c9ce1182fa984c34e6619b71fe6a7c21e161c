@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db9b6ec8_051d70c4",
+        "filename": "secure_fw/partitions/initial_attestation/attest_encode.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-08-01T15:18:43Z",
+      "side": 1,
+      "message": "Just to add to this, we return the measurement_alg as a PSA_ALG value from the measured boot partition since it\u0027s the standard way to identify a crypto algorithm within TF-M. That means we need this function to convert the PSA value into the string format that\u0027s expected to be in the attestation token. If we move this into measured boot then we\u0027ll be putting attestation token details into another partition.",
+      "parentUuid": "6421f249_3924143e",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 13
+      },
+      "revId": "220c9ce1182fa984c34e6619b71fe6a7c21e161c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46efb2ee_a8fad915",
         "filename": "secure_fw/partitions/initial_attestation/attest_encode.c",
         "patchSetId": 9
