@@ -57,3 +57,5 @@ set(DEFAULT_MCUBOOT_SECURITY_COUNTERS   OFF          CACHE BOOL      "Whether to
 
 set(PS_ENCRYPTION                       OFF          CACHE BOOL      "Enable encryption for Protected Storage partition")
 set(PS_ROLLBACK_PROTECTION              OFF          CACHE BOOL      "Enable rollback protection for Protected Storage partition")
+
+set(CONFIG_TFM_BOOT_STORE_MEASUREMENTS  OFF          CACHE BOOL      "Store measurement values from all the boot stages. Used for initial attestation token.")
