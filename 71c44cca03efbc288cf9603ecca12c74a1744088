@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0372be0_a6ec7e44",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T02:30:58Z",
+      "side": 1,
+      "message": "Hmmm, can #ifndef PLATFORM_DEFAULT_CRYPTO_KEYS work as required?\nIf PLATFORM_DEFAULT_CRYPTO_KEYS is not defined in a .h config file, probably #ifndef can take effect by default. Any corner case?",
+      "parentUuid": "46f265a3_d54e7614",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab18bce_594d7a9f",
         "filename": "interface/include/tfm_crypto_defs.h",
         "patchSetId": 3
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I don\u0027t want to stop it being a macro as that\u0027s the standard for builtin key locations. Updated the documentation.",
       "parentUuid": "bab18bce_594d7a9f",
+      "range": {
+        "startLine": 270,
+        "startChar": 44,
+        "endLine": 270,
+        "endChar": 52
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1843232_1e19b956",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T02:30:58Z",
+      "side": 1,
+      "message": "I guess the following can still work as a macro and itself can speak as the comment.\n\n#define TFM_BUILTIN_KEY_LOADER_KEY_LOCATION    ((psa_key_location_t)0x800001)",
+      "parentUuid": "fb5c62f7_5e7a4bcf",
       "range": {
         "startLine": 270,
         "startChar": 44,
@@ -283,6 +331,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b71320a_7e4c5fa8",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T02:30:58Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "3014dd4b_2493c401",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2246b58d_235c5933",
@@ -320,6 +392,30 @@
       "side": 1,
       "message": "I\u0027m going to change it to `user` here, since it gets confusing for keys like the HUK which don\u0027t really have an \"owner\"",
       "parentUuid": "2246b58d_235c5933",
+      "range": {
+        "startLine": 39,
+        "startChar": 74,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df88120_5be53b74",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T02:30:58Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "2ce448bb_beb45d82",
       "range": {
         "startLine": 39,
         "startChar": 74,
@@ -377,6 +473,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4325477c_6ba229da",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T02:30:58Z",
+      "side": 1,
+      "message": "This SP doesn\u0027t exist. But I\u0027m not sure if this specific flag takes effect in C.\nThis SP is controlled by TEST_FRAMEWORK_S which is transparent to TF-M.\nThis SP inserts a flag TFM_PARTITION_TEST_SECURE_SERVICES in C. Probably it may work here instead.",
+      "parentUuid": "8842a80d_0264e279",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11944a8c_188ae8af",
@@ -408,6 +528,24 @@
       "side": 1,
       "message": "It makes the composition slightly trick (such as for the attestation key where the usage depends on whether it\u0027s symmetric and whether the tests are enabled. It\u0027d also end up being a sparse 2D array, so without implementing some sort of list it\u0027d probably require more space",
       "parentUuid": "11944a8c_188ae8af",
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6c33ed_b7b0b242",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T02:30:58Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "3d6b4b86_88572cd3",
       "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -648,6 +786,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1c6679_d5170a0c",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T02:30:58Z",
+      "side": 1,
+      "message": "ACK. I guess it is (re-)implemented by the built-in iak loading.",
+      "parentUuid": "59604e87_40eb43a1",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 5
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ee344ca_7425c468",
@@ -814,6 +976,30 @@
       "side": 1,
       "message": "The entire crypto partition depends on mbedtls/mbedcrypto - I\u0027m not sure renaming it really makes any difference.",
       "parentUuid": "fbf1339f_8ace3c81",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "71c44cca03efbc288cf9603ecca12c74a1744088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf2f95d_e19e0026",
+        "filename": "secure_fw/partitions/crypto/tfm_builtin_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-01T02:30:58Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure renaming it really makes any difference.\n\nImplying that our crypto service interface can be integrated with another crypto library and perhaps can be more simple without those mbed tls specific implementation (fingers crossed)",
+      "parentUuid": "8aba7b8b_b33d5172",
       "range": {
         "startLine": 12,
         "startChar": 32,
