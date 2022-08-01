@@ -32,7 +32,7 @@ add_subdirectory(firmware_update)
 add_subdirectory(ns_agent_tz)
 add_subdirectory(ns_agent_mailbox)
 if (CONFIG_TFM_SPM_BACKEND_IPC)
-    add_subdirectory(idle_partition)
+    add_subdirectory(idle_thread)
 endif()
 
 if (TFM_EXTRA_PARTITION_PATHS)
