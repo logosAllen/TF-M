@@ -9,6 +9,9 @@
 #include "runtime_defs.h"
 #include "sprt_partition_metadata_indicator.h"
 #include "rt_main.h"
+#ifdef CONFIG_TFM_ENABLE_HEAP
+#include "tfm_heap.h"
+#endif
 
 extern void common_sfn_thread(void);
 
@@ -17,6 +20,11 @@ __used static uintptr_t runtime_init_c(void)
     struct runtime_metadata_t *p_rt_meta;
 
     p_rt_meta = PART_METADATA();
+
+#ifdef CONFIG_TFM_ENABLE_HEAP
+    p_rt_meta->heap_instance = tfm_heap_init((void *)(p_rt_meta->heap_sa),
+                                             p_rt_meta->heap_sz);
+#endif
 
     if (p_rt_meta->n_sfn == 0) {
         /* IPC Partition */
