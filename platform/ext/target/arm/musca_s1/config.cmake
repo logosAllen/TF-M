@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 # Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
@@ -28,4 +28,8 @@ if(PLATFORM_GPLED_ENABLED)
 else()
     #By default, GPLED support is disabled
     set(PLATFORM_GPLED_SUPPORTED        OFF         CACHE BOOL      "Whether to enable the gpled functionality on supported platforms")
+endif()
+
+if (TEST_S_FPU OR TEST_NS_FPU)
+    message(FATAL_ERROR "FPU tests are not supported on Musca-S1 platform.")
 endif()
