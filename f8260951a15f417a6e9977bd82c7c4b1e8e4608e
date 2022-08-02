@@ -46,6 +46,30 @@
       },
       "revId": "f8260951a15f417a6e9977bd82c7c4b1e8e4608e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611d80af_ac0719d1",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-02T14:10:45Z",
+      "side": 1,
+      "message": "ACK. I thought the check mainly tried to avoid unused boot data from consuming memory.",
+      "parentUuid": "c9b83e8d_f7a402c4",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 120
+      },
+      "revId": "f8260951a15f417a6e9977bd82c7c4b1e8e4608e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
