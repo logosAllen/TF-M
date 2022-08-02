@@ -124,6 +124,24 @@
       "parentUuid": "b94b1629_b6647614",
       "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b58a44c_d8626323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-02T06:18:11Z",
+      "side": 1,
+      "message": "yeah. We are struggling to achieve a smaller binary size always. So -Oz optimization level can be very helpful in our memory footprint optimization, as the size value can tell a lot :)",
+      "parentUuid": "981564bc_2c967edc",
+      "revId": "f9b85e9327c1cb0b448bb4b782b2ccf2d7a21864",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
