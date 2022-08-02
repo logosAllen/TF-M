@@ -16,6 +16,24 @@
       "message": "The changes to the Nordic platform looks good.\n\nThe documentation is not covering all of the changes that was made to the platform though.\nhttps://tf-m-user-guide.trustedfirmware.org/docs/integration_guide/tfm_secure_irq_integration_guide.html\n\ntfm_interrupts.c should be documented as belonging in the tfm_spm library.",
       "revId": "0ac09a33faa6374dd186a7c16e9833d29034bb3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca22ae7_542cc9ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-08-02T02:02:23Z",
+      "side": 1,
+      "message": "Thanks for review and remind of documentation 😊",
+      "parentUuid": "6ddbbc73_2367f9a3",
+      "revId": "0ac09a33faa6374dd186a7c16e9833d29034bb3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
