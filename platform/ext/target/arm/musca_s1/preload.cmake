@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -17,3 +17,7 @@ set(CONFIG_TFM_FP_ARCH "fpv5-sp-d16")
 
 # The MUSCA_S1 has a CryptoCell-312 as an accelerator.
 set(CRYPTO_HW_ACCELERATOR_TYPE cc312)
+
+if (TEST_S_FPU OR TEST_NS_FPU)
+    message(FATAL_ERROR "FPU tests are not supported on Musca-S1 platform.")
+endif()
