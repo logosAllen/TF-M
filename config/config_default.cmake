@@ -58,7 +58,7 @@ set(TFM_PXN_ENABLE                      OFF         CACHE BOOL      "Use Privile
 
 set(TFM_EXCEPTION_INFO_DUMP             OFF         CACHE BOOL      "On fatal errors in the secure firmware, capture info about the exception. Print the info if the SPM log level is sufficient.")
 
-set(CONFIG_TFM_HALT_ON_CORE_PANIC       OFF         CACHE BOOL       "On fatal errors in the secure firmware, halt instead of rebooting.")
+set(CONFIG_TFM_HALT_ON_CORE_PANIC       OFF         CACHE BOOL      "On fatal errors in the secure firmware, halt instead of rebooting.")
 
 set(CONFIG_TFM_FP                       "soft"      CACHE STRING    "FP ABI type in SPE and NSPE: soft-Software ABI, hard-Hardware ABI. This configuration applies to both SPE and TF-M tests NSPE, and needs to be hard when enabling TF-M S/NS FPU tests.")
 set(CONFIG_TFM_LAZY_STACKING            OFF         CACHE BOOL      "Enable/disable lazy stacking")
@@ -68,6 +68,8 @@ set(CONFIG_TFM_ENABLE_FPU               OFF         CACHE BOOL      "Make FPU op
 set(CONFIG_TFM_DOORBELL_API             ON          CACHE BOOL      "Enable the doorbell APIs")
 
 set(CONFIG_TFM_STACK_WATERMARKS         OFF         CACHE BOOL      "Whether to pre-fill partition stacks with a set value to help determine stack usage")
+
+set(CONFIG_TFM_HEAP                     OFF         CACHE BOOL      "Enable heap")
 
 ############################ Platform ##########################################
 

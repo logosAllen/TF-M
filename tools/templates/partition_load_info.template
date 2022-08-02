@@ -46,6 +46,12 @@ REGION_DECLARE(Image$$, PT_{{manifest.name}}_PRIVATE, _DATA_END$$Base);
 extern uint8_t {{manifest.name|lower}}_stack[];
 {% endif %}
 
+#ifdef CONFIG_TFM_HEAP
+{% if manifest.heap_size %}
+extern uint8_t {{manifest.name|lower}}_heap[];
+{% endif %}
+#endif
+
 {% if manifest.model == "IPC" %}
 /* Entrypoint function declaration */
 extern void {{manifest.entry_point}}(void);
@@ -119,7 +125,13 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% else %}
         .stack_size                 = 0,
 {% endif %}
+#ifdef CONFIG_TFM_HEAP
+{% if manifest.heap_size %}
+        .heap_size                  = {{manifest.heap_size}},
+{% else %}
         .heap_size                  = 0,
+{% endif %}
+#endif
         .ndeps                      = {{(manifest.name|upper + "_NDEPS")}},
         .nservices                  = {{(manifest.name|upper + "_NSERVS")}},
         .nassets                    = {{(manifest.name|upper + "_NASSETS")}},
@@ -130,7 +142,13 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% else %}
     .stack_addr                     = 0,
 {% endif %}
+#ifdef CONFIG_TFM_HEAP
+{% if manifest.heap_size %}
+    .heap_addr                      = (uintptr_t){{manifest.name|lower}}_heap,
+{% else %}
     .heap_addr                      = 0,
+{% endif %}
+#endif
 {% if counter.dep_counter > 0 %}
     .deps = {
     {% for dep in manifest.dependencies %}

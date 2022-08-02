@@ -14,6 +14,7 @@ set(CONFIG_TFM_DOORBELL_API     OFF         CACHE BOOL      "Enable the doorbell
 set(CONFIG_TFM_SPM_BACKEND_IPC  OFF)
 set(CONFIG_TFM_SPM_BACKEND_SFN  ON)
 set(CONFIG_TFM_PARTITION_META   OFF)
+set(CONFIG_TFM_HEAP             OFF         CACHE BOOL      "Enable heap")
 # Derive ns_agent partitions
 if (TFM_MULTI_CORE_TOPOLOGY)
     set(TFM_PARTITION_NS_AGENT_MAILBOX ON  CACHE BOOL "Enable Non-Secure Mailbox Agent partition")

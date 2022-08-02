@@ -12,3 +12,9 @@
 {% if config_impl['CONFIG_TFM_SPM_BACKEND_IPC'] == '1' or manifest.model == "IPC" %}
 uint8_t {{manifest.name.lower()}}_stack[{{manifest.stack_size}}] __attribute__((aligned(8)));
 {% endif %}
+
+#ifdef CONFIG_TFM_HEAP
+{% if manifest.heap_size %}
+uint8_t {{manifest.name.lower()}}_heap[{{manifest.heap_size}}] __attribute__((aligned(8)));
+{% endif %}
+#endif
