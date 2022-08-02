@@ -22,6 +22,30 @@
       },
       "revId": "f8260951a15f417a6e9977bd82c7c4b1e8e4608e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b83e8d_f7a402c4",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-02T11:45:11Z",
+      "side": 1,
+      "message": "I think if data sharing is enabled and if there is no user, there it must be accidentally misconfigured software and we need to highlight the use case for the data sharing feature (rather than mention about memory footprint). I",
+      "parentUuid": "dd6bdfdc_2f431c40",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 120
+      },
+      "revId": "f8260951a15f417a6e9977bd82c7c4b1e8e4608e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
