@@ -157,6 +157,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fd7eef2_c7449907",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-02T05:41:33Z",
+      "side": 1,
+      "message": "Please ignore me if I misunderstand it. Imo, it may look like a configuration issue.\nYou may create a mve_config.cmake as cp_config_default.cmake does or just borrow the cp_config_default.cmake. In this config file, you can force CONFIG_TFM_FP \u003d hard if MVE is enabled in platform.\nIn the config_default.cmake here, you can keep CONFIG_TFM_FP \u003d soft by default.",
+      "parentUuid": "778a9eab_88843bbd",
+      "revId": "af57959e1a60d3f7869d51e7647ec7a27a18b54a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8625d99_2f5c355f",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
         "patchSetId": 8
