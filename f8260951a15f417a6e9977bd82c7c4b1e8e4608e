@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6bdfdc_2f431c40",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-02T09:15:05Z",
+      "side": 1,
+      "message": "Just a minor question: what\u0027s the problem if data sharing is enabled in mcuboot but fwu or measurements is not enabled?\nIf it is just about memory consumption, hmmm, is it essential to specially add a check? If it worth a check here, what about adding a comment to highlight it is from the perspective of memory footprint/performance?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 120
+      },
+      "revId": "f8260951a15f417a6e9977bd82c7c4b1e8e4608e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
