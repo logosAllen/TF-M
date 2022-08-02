@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53f2643e_b299f4ec",
+        "filename": "secure_fw/partitions/initial_attestation/attest_encode.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-02T11:20:43Z",
+      "side": 1,
+      "message": "Agree about the lower-case hash name. But regarding the software component claim as per PSA_IOT_PROFILE_1, if an implementation does not require software component claim, then measured boot partition is also not required. And if TFM_PARTITION_MEASURED_BOOT would not be enabled, then this code would not be enabled anyways.",
+      "parentUuid": "99d4cef1_472c6d93",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 13
+      },
+      "revId": "220c9ce1182fa984c34e6619b71fe6a7c21e161c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46efb2ee_a8fad915",
         "filename": "secure_fw/partitions/initial_attestation/attest_encode.c",
         "patchSetId": 9
