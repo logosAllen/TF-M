@@ -16,6 +16,24 @@
       "message": "Please add a line break before \"UNDEFINED\".\n\nI wonder whether it would be cleaner to use elif rather than a nested if..endif - more obvious that there are 3 possible values for the same element (and an error)",
       "revId": "ef59ce650b7ee8062c0ddabf36dbc0db00aac7db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b24394_e46fa67c",
+        "filename": "platform/ext/common/provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-02T02:01:18Z",
+      "side": 1,
+      "message": "Actually I\u0027d suggest to wrap the whole block (from line 56 to line 99) with TFM_PARTITION_INITIAL_ATTESTATION preprocessor directive. All of fields are assets of initial attestation.\n\nIt would be a bit odd to specially add a directive for an error dump but ignore other attestation stuff.",
+      "parentUuid": "a7c0b814_90d1b1eb",
+      "revId": "ef59ce650b7ee8062c0ddabf36dbc0db00aac7db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
