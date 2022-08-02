@@ -94,6 +94,30 @@
       },
       "revId": "a6536c2b65bdc8327be5d00c03af6b46d122e773",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff7278f_74048264",
+        "filename": "secure_fw/partitions/ns_agent_tz/load_info_ns_agent_tz.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-08-02T20:59:06Z",
+      "side": 1,
+      "message": "Reading https://tf-m-user-guide.trustedfirmware.org/technical_references/design_docs/mailbox_ns_agent_update.html I believe the intent is that it will work this way, but I agree that @Ken is the best judge",
+      "parentUuid": "a599ba7e_692f8007",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "a6536c2b65bdc8327be5d00c03af6b46d122e773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
