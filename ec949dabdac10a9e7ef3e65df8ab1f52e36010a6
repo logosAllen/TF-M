@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "299597e0_e11da096",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-02T09:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817ffb95_210ec7a0",
+      "range": {
+        "startLine": 75,
+        "startChar": 26,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "ec949dabdac10a9e7ef3e65df8ab1f52e36010a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f352e8f9_4333f091",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-27T11:25:41Z",
       "side": 1,
       "message": "align the case with switch",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "ec949dabdac10a9e7ef3e65df8ab1f52e36010a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614e501d_08f778bd",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-02T09:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f352e8f9_4333f091",
       "range": {
         "startLine": 92,
         "startChar": 8,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ce4dc52_7231f55f",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-02T09:25:40Z",
+      "side": 1,
+      "message": "Given we currently have no concept of partition managing an access policy, and it seems the nobody except the RSS wants one, I think we\u0027d have trouble getting agreement on adding such a mechanism. Probably in future more fine-grained permissions for calls would be a good improvement for TF-M, but for now just for a single platform I think this is okay. Plus, this makes it easier to handle the DUALCPU+TZ permissions.\n\nPlus, it\u0027s only invasive for the crypto partition because of the _weird_ iovec packing that it does, in the general case it\u0027s pretty reasonable to check.",
+      "parentUuid": "caadd312_b3c8a79f",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 88
+      },
+      "revId": "ec949dabdac10a9e7ef3e65df8ab1f52e36010a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0588bb3_fdbbf4c8",
         "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_permissions_hal.c",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-27T11:25:41Z",
       "side": 1,
       "message": "++",
+      "range": {
+        "startLine": 136,
+        "startChar": 27,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "ec949dabdac10a9e7ef3e65df8ab1f52e36010a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5122266_e4e57d63",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-02T09:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0588bb3_fdbbf4c8",
       "range": {
         "startLine": 136,
         "startChar": 27,
