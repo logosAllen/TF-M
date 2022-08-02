@@ -16,6 +16,23 @@
       "message": "Thanks a lot for the quick fix. Just a minor concern that this fix is not fully accepted by Mbed TLS community yet according to the conversion sequence. Leave it to Summer and Antonio to decide :)",
       "revId": "d99006292a55c7a8109bec9761ac0201d05904cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fdfb484_1734e098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-08-02T14:29:51Z",
+      "side": 1,
+      "message": "Thanks, I think we can take this fix in as a temporary workaround and follow the mbed TLS discussion in case a more permanent / different solution is used.",
+      "revId": "d99006292a55c7a8109bec9761ac0201d05904cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
