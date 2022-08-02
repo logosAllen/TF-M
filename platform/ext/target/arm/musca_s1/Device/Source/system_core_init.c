@@ -64,5 +64,12 @@ void SystemInit (void)
   SCB->CCR |= SCB_CCR_UNALIGN_TRP_Msk;
 #endif
 
+#if defined TEST_NS_FPU && (TFM_LVL == 2)
+    /* On isolation level 2, AROT FPU service secure unprivileged thread needs
+     * to access STIR register, SCB.CCR.USERSETMPEND shall be set as 1.
+     */
+    SCB->CCR |= SCB_CCR_USERSETMPEND_Msk;
+#endif
+
   SystemCoreClock = SYSTEM_CLOCK;
 }
