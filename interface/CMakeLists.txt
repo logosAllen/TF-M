@@ -46,6 +46,7 @@ target_compile_definitions(psa_interface
         $<$<BOOL:${CONFIG_TFM_USE_TRUSTZONE}>:CONFIG_TFM_USE_TRUSTZONE>
         $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:TFM_MULTI_CORE_TOPOLOGY>
         $<$<BOOL:${CONFIG_TFM_PARTITION_META}>:CONFIG_TFM_PARTITION_META>
+        $<$<BOOL:${CONFIG_TFM_ENABLE_HEAP}>:CONFIG_TFM_ENABLE_HEAP>
 )
 
 ###################### PSA api (S lib) #########################################

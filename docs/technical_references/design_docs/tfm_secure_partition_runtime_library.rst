@@ -256,7 +256,7 @@ partition entry. This generic entry point is defined as '__sprtmain':
 
       /* Potential heap init - check later chapter */
       if (m->heap_size) {
-        m->heap_instance = tfm_sprt_heap_init(m->heap_sa, m->heap_sz);
+        m->heap_instance = tfm_heap_init(m->heap_sa, m->heap_sz);
       }
 
       /* Call thread entry 'entry_point' */
@@ -358,4 +358,4 @@ from the Secure Partition scratch area. The implementation can be:
 
 --------------
 
-*Copyright (c) 2019-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2019-2022, Arm Limited. All rights reserved.*
