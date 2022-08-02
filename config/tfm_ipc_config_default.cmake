@@ -13,6 +13,7 @@ set(TFM_PSA_API                 ON          CACHE BOOL      "Use PSA API instead
 set(CONFIG_TFM_SPM_BACKEND_IPC  ON)
 set(CONFIG_TFM_SPM_BACKEND_SFN  OFF)
 set(CONFIG_TFM_PARTITION_META   ON)
+set(CONFIG_TFM_ENABLE_HEAP      OFF         CACHE BOOL      "Enable heap")
 # Derive ns_agent partitions
 if (TFM_MULTI_CORE_TOPOLOGY)
     set(TFM_PARTITION_NS_AGENT_MAILBOX ON  CACHE BOOL "Enable Non-Secure Mailbox Agent partition")

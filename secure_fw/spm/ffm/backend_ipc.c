@@ -79,6 +79,10 @@ static void prv_process_metadata(struct partition_t *p_pt)
     p_rt_meta->entry = p_pt_ldi->entry;
     p_rt_meta->n_sfn = 0;
     p_sfn_table = p_rt_meta->sfn_table;
+#ifdef CONFIG_TFM_ENABLE_HEAP
+    p_rt_meta->heap_sa = LOAD_ALLOCED_HEAP_ADDR(p_pt_ldi);
+    p_rt_meta->heap_sz = p_pt_ldi->heap_size;
+#endif
 
     if (!IS_PARTITION_IPC_MODEL(p_pt_ldi)) {
         /* SFN table. The signal bit of the service is the same index of SFN. */

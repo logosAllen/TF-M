@@ -12,5 +12,6 @@
 set(TFM_PSA_API                 OFF          CACHE BOOL      "Use PSA API instead of secure library model")
 set(TFM_PARTITION_AUDIT_LOG     ON           CACHE BOOL      "Enable Audit Log partition")
 set(CONFIG_TFM_PARTITION_META   OFF)
+set(CONFIG_TFM_ENABLE_HEAP      OFF          CACHE BOOL      "Enable heap")
 set(TFM_PARTITION_NS_AGENT_MAILBOX OFF)
 set(TFM_PARTITION_NS_AGENT_TZ OFF)

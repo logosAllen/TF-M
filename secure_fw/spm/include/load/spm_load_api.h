@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -29,7 +29,11 @@
      (pldinf)->nirqs * sizeof(struct irq_load_info_t))
 
 /* 'Allocate' stack based on load info */
-#define LOAD_ALLOCED_STACK_ADDR(pldinf)    (*((uintptr_t *)(pldinf + 1)))
+#define LOAD_ALLOCED_STACK_ADDR(pldinf)    ((uintptr_t *)&pldinf[1])[0]
+/* 'Allocate' heap based on load info */
+#ifdef CONFIG_TFM_ENABLE_HEAP
+#define LOAD_ALLOCED_HEAP_ADDR(pldinf)     ((uintptr_t *)&pldinf[1])[1]
+#endif
 
 #define LOAD_INFO_DEPS(pldinf)                                         \
     ((uintptr_t)(pldinf + 1) + LOAD_INFO_EXT_LENGTH * sizeof(uintptr_t))
