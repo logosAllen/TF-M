@@ -28,3 +28,7 @@ else()
     #By default, GPLED support is disabled
     set(PLATFORM_GPLED_SUPPORTED        OFF         CACHE BOOL      "Whether to enable the gpled functionality on supported platforms")
 endif()
+
+if (TEST_S_FPU OR TEST_NS_FPU)
+    message(FATAL_ERROR "FPU tests are not supported on Musca-S1 platform.")
+endif()
