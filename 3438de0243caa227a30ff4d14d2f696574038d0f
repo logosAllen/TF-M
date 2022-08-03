@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d446ac7c_b05eaf6e",
+        "filename": "platform/ext/target/arm/rss/manifest/tfm_manifest_list.yaml",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-03T09:22:49Z",
+      "side": 1,
+      "message": "@Kevin, can you please help review if manifest file path shall be updated here.",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "3438de0243caa227a30ff4d14d2f696574038d0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9924beda_1bd0c8ba",
+        "filename": "secure_fw/partitions/initial_attestation/attest_boot_data.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-03T09:22:49Z",
+      "side": 1,
+      "message": "Shall this be included only in ATTEST_TOKEN_PROFILE_PSA_2_0_0?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 49
+      },
+      "revId": "3438de0243caa227a30ff4d14d2f696574038d0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
