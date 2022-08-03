@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7b11fe_8c91a429",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-03T02:57:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8788ec5c_433bc554",
+      "range": {
+        "startLine": 21,
+        "startChar": 60,
+        "endLine": 21,
+        "endChar": 65
+      },
+      "revId": "9ad5359ec0a815376f3a29f8fb5533a8a7c83020",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2104ea09_c790d888",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-03T02:51:44Z",
       "side": 1,
       "message": "value",
+      "range": {
+        "startLine": 23,
+        "startChar": 64,
+        "endLine": 23,
+        "endChar": 70
+      },
+      "revId": "9ad5359ec0a815376f3a29f8fb5533a8a7c83020",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56a564f_dfefa9cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-03T02:57:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2104ea09_c790d888",
       "range": {
         "startLine": 23,
         "startChar": 64,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be217611_4b582a29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-03T02:57:42Z",
+      "side": 1,
+      "message": "I may not completely understand your comment.\nBut the type of configuration is decided by the attributes.\nFor example, stack_size must be a valid number or a config symbol.\nI don\u0027t think anyone would use a valid number as a configuration.\nAnd what do you mean by \"close\"?\nI don\u0027t think being \"close to\" would be evaluated as numbers.",
+      "parentUuid": "5613eec5_5ba8e11f",
+      "revId": "9ad5359ec0a815376f3a29f8fb5533a8a7c83020",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aa664e4_9f110926",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-08-02T11:39:22Z",
       "side": 1,
       "message": "stack?",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "9ad5359ec0a815376f3a29f8fb5533a8a7c83020",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aab7dd8_c2f02300",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-03T02:57:42Z",
+      "side": 1,
+      "message": "Oops.",
+      "parentUuid": "8aa664e4_9f110926",
       "range": {
         "startLine": 124,
         "startChar": 15,
