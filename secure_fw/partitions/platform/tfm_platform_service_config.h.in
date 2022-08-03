@@ -1,0 +1,14 @@
+/*
+ * Copyright (c) 2022, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+#ifndef _TFM_PLATFORM_CONFIG_
+#define _TFM_PLATFORM_CONFIG_
+
+
+#cmakedefine PLATFORM_SERVICE_INPUT_BUFFER_SIZE         @PLATFORM_SERVICE_INPUT_BUFFER_SIZE@
+#cmakedefine PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE        @PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE@
+
+#endif /* _TFM_PLATFORM_CONFIG_ */

@@ -12,6 +12,7 @@
 #include "tfm_secure_api.h"
 #include "load/partition_defs.h"
 #include "psa_manifest/pid.h"
+#include "tfm_platform_service_config.h"
 
 #define NV_COUNTER_ID_SIZE  sizeof(enum tfm_nv_counter_t)
 
@@ -21,8 +22,8 @@
 #include "psa/service.h"
 #include "region_defs.h"
 
-#define INPUT_BUFFER_SIZE  64
-#define OUTPUT_BUFFER_SIZE 64
+static uint8_t input_buffer[PLATFORM_SERVICE_INPUT_BUFFER_SIZE] = {0};
+static uint8_t output_buffer[PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE] = {0};
 
 typedef enum tfm_platform_err_t (*plat_func_t)(const psa_msg_t *msg);
 #endif /* TFM_PSA_API */
@@ -275,8 +276,6 @@ static psa_status_t platform_sp_ioctl_psa_api(const psa_msg_t *msg)
     void *output = NULL;
     psa_invec invec = {0};
     psa_outvec outvec = {0};
-    uint8_t input_buffer[INPUT_BUFFER_SIZE] = {0};
-    uint8_t output_buffer[OUTPUT_BUFFER_SIZE] = {0};
     tfm_platform_ioctl_req_t request = 0;
     enum tfm_platform_err_t ret = TFM_PLATFORM_ERR_SYSTEM_ERROR;
     int num = 0;
@@ -304,7 +303,7 @@ static psa_status_t platform_sp_ioctl_psa_api(const psa_msg_t *msg)
 
     if (in_len > 1) {
         input_size = msg->in_size[1];
-        if (input_size > INPUT_BUFFER_SIZE) {
+        if (input_size > PLATFORM_SERVICE_INPUT_BUFFER_SIZE) {
             return (enum tfm_platform_err_t) PSA_ERROR_BUFFER_TOO_SMALL;
         }
         num = psa_read(msg->handle, 1, &input_buffer, msg->in_size[1]);
@@ -317,7 +316,7 @@ static psa_status_t platform_sp_ioctl_psa_api(const psa_msg_t *msg)
     }
 
     if (out_len > 0) {
-        if (msg->out_size[0] > OUTPUT_BUFFER_SIZE) {
+        if (msg->out_size[0] > PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE) {
             return (enum tfm_platform_err_t) PSA_ERROR_PROGRAMMER_ERROR;
         }
         outvec.base = output_buffer;

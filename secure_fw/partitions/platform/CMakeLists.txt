@@ -33,6 +33,7 @@ target_include_directories(tfm_psa_rot_partition_platform
     PRIVATE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
         ${CMAKE_BINARY_DIR}/generated/secure_fw/partitions/platform
+        ${CMAKE_BINARY_DIR}/secure_fw/partitions/platform/
 )
 target_include_directories(tfm_partitions
     INTERFACE
@@ -46,6 +47,8 @@ target_link_libraries(tfm_psa_rot_partition_platform
         tfm_secure_api
         tfm_spm
 )
+
+configure_file(tfm_platform_service_config.h.in tfm_platform_service_config.h @ONLY)
 
 ############################ Secure API ########################################
 
