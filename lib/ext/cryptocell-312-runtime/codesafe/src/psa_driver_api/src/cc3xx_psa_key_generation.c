@@ -61,6 +61,44 @@
  */
 #include "mbedtls/build_info.h"
 
+static psa_status_t cc3xx_internal_check_wrst_key(psa_ecc_family_t curve,
+                                                  size_t curve_bits,
+                                                  psa_key_type_t key_type,
+                                                  const uint8_t *key_buff,
+                                                  size_t key_buff_length)
+{
+    CCEcpkiDomainID_t domainId;
+    size_t key_bytes = PSA_BITS_TO_BYTES(curve_bits);
+    psa_status_t err = PSA_ERROR_CORRUPTION_DETECTED;
+
+    if (PSA_KEY_TYPE_IS_PUBLIC_KEY(key_type)) {
+        /* The ECC public keys have the format 0x04 | X | Y */
+        if(key_buff_length != (2 * key_bytes) + 1){
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+
+        if(key_buff[0] != 0x4){
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+
+    }
+    else{
+        err = cc3xx_ecc_psa_domain_to_cc_domain(curve, curve_bits, &domainId);
+        if (err != PSA_SUCCESS) {
+            return err;
+        }
+
+        err = cc3xx_ecc_psa_priv_is_valid(domainId,
+                                          key_buff,
+                                          key_buff_length);
+        if (err != PSA_SUCCESS) {
+            return err;
+        }
+    }
+
+    return PSA_SUCCESS;
+}
+
 /* Based on ecp_wrst_gen_keypair_base */
 static psa_status_t
 cc3xx_internal_gen_ecc_wstr_keypair(const psa_key_attributes_t *attributes,
@@ -71,71 +109,48 @@ cc3xx_internal_gen_ecc_wstr_keypair(const psa_key_attributes_t *attributes,
     psa_key_type_t key_bits = psa_get_key_bits(attributes);
     psa_ecc_family_t curve = PSA_KEY_TYPE_ECC_GET_FAMILY(key_type);
     psa_status_t err = PSA_ERROR_CORRUPTION_DETECTED;
-    CCError_t rc;
-    const CCEcpkiDomain_t *pDomain;
-    CCEcpkiDomainID_t domainId;
-    CCEcpkiUserPrivKey_t *pUserPrivKey;
-    CCEcpkiUserPublKey_t *pUserPublKey;
-    CCEcpkiPrivKey_t *pPrivKey;
-    CCEcpkiKgTempData_t *pTempBuff = NULL;
-    CCRndContext_t *pRndContext;
-    uint32_t pTempBuffsize =
-        sizeof(CCEcpkiKgTempData_t) + sizeof(CCRndContext_t) +
-        sizeof(CCEcpkiUserPrivKey_t) + sizeof(CCEcpkiUserPublKey_t);
+    size_t remaining_retries = 300;
 
-    *key_buffer_length = 0;
+    CCError_t rc = CC_FATAL_ERROR;
+    CCRndContext_t  rndContext = {0};
 
     if (key_buffer_size < PSA_BITS_TO_BYTES(key_bits)) {
         return PSA_ERROR_BUFFER_TOO_SMALL;
     }
 
-    err = cc3xx_ecc_psa_domain_to_cc_domain(curve, key_bits, &domainId);
-    if (err != PSA_SUCCESS) {
-        CC_PAL_LOG_ERR("Error - curve is not supported\n");
-        return err;
-    }
-
-    pDomain = CC_EcpkiGetEcDomain(domainId);
-    if (NULL == pDomain) {
-        CC_PAL_LOG_ERR("Error - domain id %d is not supported\n", domainId);
-        return PSA_ERROR_NOT_SUPPORTED;
-    }
-
-    pTempBuff = mbedtls_calloc(1, pTempBuffsize);
-    if (NULL == pTempBuff) {
-        CC_PAL_LOG_ERR(
-            "Error - failed to allocate memory for temporary buffer\n");
-        return PSA_ERROR_INSUFFICIENT_MEMORY;
-    }
-
-    pRndContext = (CCRndContext_t *)(pTempBuff + 1);
-    pUserPrivKey = (CCEcpkiUserPrivKey_t *)(pRndContext + 1);
-    pUserPublKey = (CCEcpkiUserPublKey_t *)(pUserPrivKey + 1);
-
-    err = cc3xx_ctr_drbg_get_ctx(pRndContext);
-    if (err != PSA_SUCCESS) {
-        goto end;
-    }
-
-    pPrivKey = (CCEcpkiPrivKey_t *)&pUserPrivKey->PrivKeyDbBuff;
-
-    rc = CC_EcpkiKeyPairGenerate(pRndContext, pDomain, pUserPrivKey,
-                                 pUserPublKey, pTempBuff, NULL);
-
+    rc = cc3xx_ctr_drbg_get_ctx(&rndContext);
     if (rc != CC_SUCCESS) {
-        CC_PAL_LOG_ERR("Error - Key generation ended with result: %d\n", rc);
         err = cc3xx_ecc_cc_error_to_psa_error(rc);
         goto end;
-    } else {
-        CC_CommonReverseMemcpy(key_buffer, (uint8_t *)pPrivKey->PrivKey,
-                               PSA_BITS_TO_BYTES(key_bits));
-        err = PSA_SUCCESS;
-        *key_buffer_length = PSA_BITS_TO_BYTES(key_bits);
+    }
+
+    while(remaining_retries){
+
+        rc = rndContext.rndGenerateVectFunc(rndContext.rndState, (unsigned char *)key_buffer, key_buffer_size);
+        if (rc != CC_SUCCESS) {
+            err = cc3xx_ecc_cc_error_to_psa_error(rc);
+            goto end;
+        }
+
+        err = cc3xx_internal_check_wrst_key(curve,
+                                            key_bits,
+                                            key_type,
+                                            key_buffer,
+                                            key_buffer_size);
+        if (err == PSA_SUCCESS){
+            *key_buffer_length = PSA_BITS_TO_BYTES(key_bits);
+            goto end;
+        }
+
+        remaining_retries--;
     }
 
 end:
-    CC_PalMemSetZero(pTempBuff, pTempBuffsize);
-    mbedtls_free(pTempBuff);
+    if(err != PSA_SUCCESS){
+        *key_buffer_length = 0;
+        CC_PalMemSetZero(key_buffer, key_buffer_size);
+    }
+
     return err;
 }
 

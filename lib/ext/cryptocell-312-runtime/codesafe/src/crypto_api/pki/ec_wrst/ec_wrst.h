@@ -74,8 +74,10 @@ void EcWrstDsaTruncateMsg(uint32_t *pMsgOut,
 
 
 
-CCError_t  EcWrstInitPubKey(CCEcpkiPublKey_t *pPublKey,
-                  uint8_t pointCtl);
+CCError_t  EcWrstInitPubKey(const CCEcpkiDomain_t *pDomain,
+                            uint32_t *pPubX,
+                            uint32_t *pPubY,
+                            uint8_t pointCtl);
 
 
 CCError_t  EcWrstFullCheckPublKey(CCEcpkiPublKey_t    *pPublKey,
@@ -123,6 +125,9 @@ CEXPORT_C CCError_t EcWrstGenKeyPairBase(const CCEcpkiDomain_t  *pDomain,
                         CCEcpkiKgTempData_t    *pTempBuff);
 
 
+CEXPORT_C CCError_t EcWrstPrivateKeyValid(const CCEcpkiDomain_t  *pDomain,
+                                          const uint8_t *privKey,
+                                          size_t privKeySize);
 
 #ifdef __cplusplus
 }

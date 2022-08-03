@@ -33,18 +33,16 @@
  * @return  - On success CC_OK is returned, on failure an error code.
  *
  */
-CCError_t  EcWrstInitPubKey(CCEcpkiPublKey_t *pPublKey,  /*!< [in/out] Pointer to the public key structure. */
-                uint8_t pointCtl)          /*!< [in] EC point control byte = (compression mode | Y-MSbit). */
+CCError_t  EcWrstInitPubKey(const CCEcpkiDomain_t *pDomain, /*!< [in] Pointer to the EC domain. */
+                            uint32_t *pPubX,                /*!< [in] The X value of the EC point */
+                            uint32_t *pPubY,                /*!< [in/out] The Y value of the EC point */
+                            uint8_t pointCtl)               /*!< [in] EC point control byte = (compression mode | Y-MSbit). */
 {
     CCError_t err = CC_OK;
     uint32_t modSizeInBits, modSizeInWords;
-    CCEcpkiDomain_t *pDomain;
     uint32_t w;
     bool  rootExist;
     uint32_t pkaReqRegs = PKA_MAX_COUNT_OF_PHYS_MEM_REGS;
-
-    /* EC domain parameters */
-    pDomain = &pPublKey->domain;
 
     modSizeInBits = pDomain->modSizeInBits;
     modSizeInWords = CALC_FULL_32BIT_WORDS(modSizeInBits);
@@ -65,7 +63,7 @@ CCError_t  EcWrstInitPubKey(CCEcpkiPublKey_t *pPublKey,  /*!< [in/out] Pointer t
         CC_PKA_BARRETT_MOD_TAG_BUFF_SIZE_IN_WORDS);
 
     /* set public key coordinates into PKA registers  */
-    PkaCopyDataIntoPkaReg(PKA_REG_X/*dstReg*/, 1, pPublKey->x, modSizeInWords);
+    PkaCopyDataIntoPkaReg(PKA_REG_X/*dstReg*/, 1, pPubX, modSizeInWords);
 
     /* set EC params */
     PkaCopyDataIntoPkaReg(PKA_REG_EC_A/*dstReg*/, 1, pDomain->ecA, modSizeInWords);
@@ -80,7 +78,7 @@ CCError_t  EcWrstInitPubKey(CCEcpkiPublKey_t *pPublKey,  /*!< [in/out] Pointer t
     if((pointCtl & 6) != 2) {
         /*   Partly check uncompressed key (is it on curve ?)  */
         /* calculate y^2 directly */
-        PkaCopyDataIntoPkaReg(PKA_REG_Y/*dstReg*/, 1, pPublKey->y, modSizeInWords);
+        PkaCopyDataIntoPkaReg(PKA_REG_Y/*dstReg*/, 1, pPubY, modSizeInWords);
         PKA_MOD_MUL(LEN_ID_N_BITS, PKA_REG_T, PKA_REG_Y, PKA_REG_Y);
         PKA_COMPARE_STATUS(LEN_ID_N_PKA_REG_BITS, PKA_REG_Y2, PKA_REG_T, w/*stat*/);
         if(w != 1) {
@@ -109,7 +107,7 @@ CCError_t  EcWrstInitPubKey(CCEcpkiPublKey_t *pPublKey,  /*!< [in/out] Pointer t
         }
 
                 /* copy Y-coordinate */
-        PkaCopyDataFromPkaReg(pPublKey->y/*dst*/, modSizeInWords, PKA_REG_Y/*src reg*/);
+        PkaCopyDataFromPkaReg(pPubY/*dst*/, modSizeInWords, PKA_REG_Y/*src reg*/);
     }
 
 End:

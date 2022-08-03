@@ -332,6 +332,36 @@ psa_status_t cc3xx_ecc_psa_priv_to_cc_priv(CCEcpkiDomainID_t DomainId,
     return PSA_SUCCESS;
 }
 
+psa_status_t cc3xx_ecc_psa_priv_is_valid(CCEcpkiDomainID_t DomainId,
+                                         const uint8_t *priv_key,
+                                         size_t priv_key_size)
+{
+    CCError_t status;
+    const CCEcpkiDomain_t *pDomain;
+
+    if (NULL == priv_key) {
+        CC_PAL_LOG_ERR("Null pointer exception\n");
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    pDomain = CC_EcpkiGetEcDomain(DomainId);
+    if (NULL == pDomain) {
+        CC_PAL_LOG_ERR("Domain ID %d is not supported\n", DomainId);
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
+
+    status =
+        EcWrstPrivateKeyValid(pDomain,
+                              priv_key,
+                              priv_key_size);
+    if (status != CC_OK) {
+        CC_PAL_LOG_ERR("Error building private key\n");
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    return PSA_SUCCESS;
+}
+
 psa_status_t cc3xx_ecc_psa_publ_to_cc_publ(CCEcpkiDomainID_t DomainId,
                                            const uint8_t *publ_key,
                                            size_t publ_key_size,

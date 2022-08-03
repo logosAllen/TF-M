@@ -144,7 +144,7 @@ CEXPORT_C CCError_t CC_EcpkiPublKeyBuildAndCheck(
         CC_PalMemCopy(&pPublKey->domain, pDomain, sizeof(CCEcpkiDomain_t));
 
         /* Initialization, partly checking and uncompressing (if needed) of the public key */
-        err = EcWrstInitPubKey(pPublKey, pc);
+        err = EcWrstInitPubKey(pDomain, pPublKey->x, pPublKey->y, pc);
         if (err != CC_OK) {
                 err = CC_ECPKI_INTERNAL_ERROR;
                 goto End;

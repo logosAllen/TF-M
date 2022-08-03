@@ -60,6 +60,7 @@ target_sources(${CC312_LIB_TARGET}
         ec_wrst/cc_ecpki_build_publ.c
         ec_wrst/cc_ecpki_domain.c
         ec_wrst/cc_ecpki_kg.c
+        ec_wrst/cc_ecpki_key_validation.c
         ec_wrst/ecc_domains/cc_ecpki_domain_secp192k1.c
         ec_wrst/ecc_domains/cc_ecpki_domain_secp192r1.c
         ec_wrst/ecc_domains/cc_ecpki_domain_secp224k1.c

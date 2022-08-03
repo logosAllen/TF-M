@@ -109,6 +109,11 @@ psa_status_t cc3xx_ecc_psa_publ_to_cc_publ(CCEcpkiDomainID_t DomainId,
                                            const uint8_t *publ_key,
                                            size_t publ_key_size,
                                            CCEcpkiUserPublKey_t *pUserPublKey);
+
+psa_status_t cc3xx_ecc_psa_priv_is_valid(CCEcpkiDomainID_t DomainId,
+                                         const uint8_t *priv_key,
+                                         size_t priv_key_size);
+
 #ifdef __cplusplus
 }
 #endif
