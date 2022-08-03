@@ -21,8 +21,16 @@
 #include "psa/service.h"
 #include "region_defs.h"
 
-#define INPUT_BUFFER_SIZE  64
-#define OUTPUT_BUFFER_SIZE 64
+#ifndef PLATFORM_SERVICE_INPUT_BUFFER_SIZE
+#define PLATFORM_SERVICE_INPUT_BUFFER_SIZE      64
+#endif
+
+#ifndef PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE
+#define PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE     64
+#endif
+
+static uint8_t input_buffer[INPUT_BUFFER_SIZE] = {0};
+static uint8_t output_buffer[OUTPUT_BUFFER_SIZE] = {0};
 
 typedef enum tfm_platform_err_t (*plat_func_t)(const psa_msg_t *msg);
 #endif /* TFM_PSA_API */
@@ -275,8 +283,6 @@ static psa_status_t platform_sp_ioctl_psa_api(const psa_msg_t *msg)
     void *output = NULL;
     psa_invec invec = {0};
     psa_outvec outvec = {0};
-    uint8_t input_buffer[INPUT_BUFFER_SIZE] = {0};
-    uint8_t output_buffer[OUTPUT_BUFFER_SIZE] = {0};
     tfm_platform_ioctl_req_t request = 0;
     enum tfm_platform_err_t ret = TFM_PLATFORM_ERR_SYSTEM_ERROR;
     int num = 0;
