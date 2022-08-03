@@ -218,22 +218,28 @@ is set for indexing stateless services. It must be either ``"auto"`` or a
 number in the range [1, 32] in current implementation and may extend. Also the
 ``connection-based`` attribute must be set to ``false`` for stateless services.
 
-Here is the stateless handle allocation for partitions in TF-M. Partitions not
-listed are not applied to stateless mechanism yet.
+The indexes of stateless handles are divided into two ranges for different
+usages.
+The first half ([1, 16]) is for Secure Partitions within the TF-M repo.
+The second half of ([17, 32]) is for Secure Partitions out of the TF-M, for
+example Secure Partitions in tf-m-tests repo and tf-m-extras repo.
+
+Here is the stateless handle allocation for the used handles.
 
 .. table:: Stateless Handle table
    :widths: auto
 
-   =============================== =======================
-    **Partition name**              **Stateless Handle**
-   =============================== =======================
-   TFM_SP_CRYPTO                   1
-   TFM_SP_PS                       2
-   TFM_SP_ITS                      3
-   TFM_SP_INITIAL_ATTESTATION      4
-   TFM_SP_FWU                      5
-   TFM_SP_PLATFORM                 6
-   =============================== =======================
+   =============================== ======================= ==============
+    **Partition name**              **Stateless Handle**    **Location**
+   =============================== ======================= ==============
+   TFM_SP_CRYPTO                   1                       TF-M
+   TFM_SP_PS                       2                       TF-M
+   TFM_SP_ITS                      3                       TF-M
+   TFM_SP_INITIAL_ATTESTATION      4                       TF-M
+   TFM_SP_FWU                      5                       TF-M
+   TFM_SP_PLATFORM                 6                       TF-M
+   TFM_SP_MEASURED_BOOT            17                      tf-m-extras
+   =============================== ======================= ==============
 
 mmio_regions
 ------------
