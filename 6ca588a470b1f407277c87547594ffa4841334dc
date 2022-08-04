@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb47c721_3d027e6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-04T10:24:56Z",
+      "side": 1,
+      "message": "Just a final tiny comment from my side.",
+      "revId": "6ca588a470b1f407277c87547594ffa4841334dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2f6402_ff6a7ed9",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-04T10:24:56Z",
+      "side": 1,
+      "message": "int32_t just to be consistent and keep portability?",
+      "range": {
+        "startLine": 646,
+        "startChar": 4,
+        "endLine": 646,
+        "endChar": 7
+      },
+      "revId": "6ca588a470b1f407277c87547594ffa4841334dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
