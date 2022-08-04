@@ -82,6 +82,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0540f51_f778726b",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-04T14:01:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "237b35d3_0b4e7806",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "0d2689ea5534d7d22ba8f86ede81061cff2076a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09a2fe86_179bf369",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "I don\u0027t believe the HUK is required to be 256 bits, I\u0027m pretty sure a platform could use a shorter or longer one by having a custom crypto_keys.c (and maybe custom OTP/provisioning). But yeah in our current example the HUK is 32 bytes.",
       "parentUuid": "09a2fe86_179bf369",
+      "range": {
+        "startLine": 111,
+        "startChar": 15,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "0d2689ea5534d7d22ba8f86ede81061cff2076a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba3a671_73844560",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-04T14:01:19Z",
+      "side": 1,
+      "message": "So is it possible to calculate the HUK length according to HUK, instead of hard-coding it?\nIf vendors replace current example HUK with theirs, this length probably shall be automatically calculated, or the build shall break due to HUK changes.",
+      "parentUuid": "24970867_2e3f33c2",
       "range": {
         "startLine": 111,
         "startChar": 15,
