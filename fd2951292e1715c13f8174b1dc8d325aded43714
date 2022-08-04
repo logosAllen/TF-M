@@ -732,6 +732,30 @@
       },
       "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e55f9c_8b45c909",
+        "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-04T09:33:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc4ffb06_25c54e05",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 31
+      },
+      "revId": "fd2951292e1715c13f8174b1dc8d325aded43714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
