@@ -96,6 +96,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be51d5a_45cf692a",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-04T09:28:12Z",
+      "side": 1,
+      "message": "Ah yes, but of course this file is no longer part of `platform_s` due to issue with the to versions of `psa/crypto.h` that TF-M has. I\u0027ll update it to have the defines.",
+      "parentUuid": "2bc082ed_26df0215",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "cc6ccd6bc0f0f7397e0d87834c7781366725267f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69f66f3d_3194e3fa",
