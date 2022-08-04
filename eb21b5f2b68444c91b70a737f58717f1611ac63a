@@ -16,6 +16,52 @@
       "message": "CI fail here is expected, patches are split up to allow easier review, but don\u0027t work independently",
       "revId": "eb21b5f2b68444c91b70a737f58717f1611ac63a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8dfb2a2_5856ef8c",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-04T08:48:48Z",
+      "side": 1,
+      "message": "A bit confused here.\nIf key client ID is set to 0, it looks like that only the Partition with PID \u003d 0 can access this key. TF-M does implement a special ns_agent_tz partition whose PID \u003d\u003d 0.\nSince HUK is only accessed via Crypto (I will be concerned if another service can directly access HUK), can Crypto service PID be hard-coded here?\nWill this owner filed updated later?",
+      "range": {
+        "startLine": 180,
+        "startChar": 36,
+        "endLine": 180,
+        "endChar": 37
+      },
+      "revId": "eb21b5f2b68444c91b70a737f58717f1611ac63a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd545d63_38233855",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-04T08:48:48Z",
+      "side": 1,
+      "message": "ditto.\n\nAttestation test is another special case. Attestation secure test also requires to access this IAK handle to verify the token.\nTherefore this IAK handle shall be available to both attestation service and secure test service.\nNot sure how \"owner\" shall be set but 0 might not be a good choice.\n\nIs it sensible to define another IAK handle for secure test service only?",
+      "range": {
+        "startLine": 198,
+        "startChar": 36,
+        "endLine": 198,
+        "endChar": 38
+      },
+      "revId": "eb21b5f2b68444c91b70a737f58717f1611ac63a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
