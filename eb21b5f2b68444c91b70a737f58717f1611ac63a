@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a54cddda_31bf592f",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-04T09:03:50Z",
+      "side": 1,
+      "message": "Yes, I think you may be confused.\n\nkey id 0 is actually reserved in mbedtls, so we need to be careful if we\u0027re making accesses with that ID. I suspect that the ns_agent_tz will always substitute this ID with the NS client ID when making calls, so we should be okay, but it\u0027s something to be careful of.\n\nThe reserved 0 ID is used in the key loader to avoid a memory leak where mbedtls has improper logic for freeing builtin keys which are used by multiple owners, so what we do is set all the owners to 0 so there\u0027s only one copy of each key, and then handle the access control via the tfm_plat_builtin_key_get_usage which is correctly passed the ID of the caller to the function.\n\nThe HUK can be accessed by _any_ partition or NS caller, but only with `psa_key_usage_derive`, and only as a platform key (which is to say they have access to a key derived from the HUK with their partition ID, which can then be used to derive further keys). This means it behaves exactly like it used to, except we can remove our non-standard TFM_ALG_HUK_DERIVATION, and the entirely separate code-path that used.",
+      "parentUuid": "c8dfb2a2_5856ef8c",
+      "range": {
+        "startLine": 180,
+        "startChar": 36,
+        "endLine": 180,
+        "endChar": 37
+      },
+      "revId": "eb21b5f2b68444c91b70a737f58717f1611ac63a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd545d63_38233855",
         "filename": "platform/ext/common/template/crypto_keys.c",
         "patchSetId": 9
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-04T08:48:48Z",
       "side": 1,
       "message": "ditto.\n\nAttestation test is another special case. Attestation secure test also requires to access this IAK handle to verify the token.\nTherefore this IAK handle shall be available to both attestation service and secure test service.\nNot sure how \"owner\" shall be set but 0 might not be a good choice.\n\nIs it sensible to define another IAK handle for secure test service only?",
+      "range": {
+        "startLine": 198,
+        "startChar": 36,
+        "endLine": 198,
+        "endChar": 38
+      },
+      "revId": "eb21b5f2b68444c91b70a737f58717f1611ac63a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d483362a_b5303351",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-04T09:03:50Z",
+      "side": 1,
+      "message": "I don\u0027t want to start mapping multiple handles to the same key material. The IAK _handle_ (which is just a uint32) is available to everyone, since it\u0027s in a public header.\n\nWhat this function does is map a handle/user pair to a key usage, which means we can have the same handle allow the Attestation partition access to sign tokens with the private key, and the secure test partition (and NS callers, to allow the non-secure tests to work, but only when the NS tests are active) access to _only_ verify tokens, and nobody else any access to do anything",
+      "parentUuid": "fd545d63_38233855",
       "range": {
         "startLine": 198,
         "startChar": 36,
