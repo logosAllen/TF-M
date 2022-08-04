@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60f6730_7d0ed56a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-04T09:58:32Z",
+      "side": 1,
+      "message": "A minor question otherwise LGTM\nAsk for review of Summer and Antonio",
+      "revId": "0d2689ea5534d7d22ba8f86ede81061cff2076a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a2fe86_179bf369",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-04T09:58:32Z",
+      "side": 1,
+      "message": "Is key_len set to 32 since the hard-coded HUK example is 32-byte long?\nOr is it fixed always?",
+      "range": {
+        "startLine": 111,
+        "startChar": 15,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "0d2689ea5534d7d22ba8f86ede81061cff2076a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
