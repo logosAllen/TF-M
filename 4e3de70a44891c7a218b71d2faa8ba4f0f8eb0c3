@@ -16,6 +16,24 @@
       "message": "Well, this is just an example usage of the configurable stack and heap size.\nI prefer to let Secure Partitions developers decide whether to enable or disable them.\nBut I think we should do that for all the Secure Partitions in TF-M to better tune the sizes.\nI can do that for stack sizes if no objections.\nFor the heap part, I\u0027d request @Summer to do that as she\u0027s working on the heap feature.",
       "revId": "4e3de70a44891c7a218b71d2faa8ba4f0f8eb0c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed9fc27_a0a7e995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-08-04T02:51:14Z",
+      "side": 1,
+      "message": "sure, heap needs this configurable heap size feature.",
+      "parentUuid": "fb03e6de_e39c343f",
+      "revId": "4e3de70a44891c7a218b71d2faa8ba4f0f8eb0c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
