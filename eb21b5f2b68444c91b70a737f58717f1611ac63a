@@ -211,6 +211,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4369f565_987ce459",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-04T12:37:18Z",
+      "side": 1,
+      "message": "If the attestation partition requests the IAK again, and the mbedtls keyslot hasn\u0027t been garbage collected, it\u0027ll just use that keyslot directly without involving the driver",
+      "parentUuid": "ce09aa8c_9d722a67",
+      "range": {
+        "startLine": 180,
+        "startChar": 36,
+        "endLine": 180,
+        "endChar": 37
+      },
+      "revId": "eb21b5f2b68444c91b70a737f58717f1611ac63a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd545d63_38233855",
         "filename": "platform/ext/common/template/crypto_keys.c",
         "patchSetId": 9
