@@ -187,6 +187,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce09aa8c_9d722a67",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-04T12:35:19Z",
+      "side": 1,
+      "message": "So effectively what happens is that when a partition (for example attestation) first requests a builtin key, it\u0027ll be handled by the driver. The \"owner\" of 0 here is just used internally in the key loader driver, what that\u0027ll do is check the permissions that the attestation partition is allowed for the IAK (PSA_KEY_USAGE_SIGN_HASH), and then if it has permissions it\u0027ll create a standard mbedtls keyslot which has the IAK key id and the attestation partition as an owner, and the permissions it\u0027s allowed. This keyslot is _identical_ to the previous IAK slot from when that attestation partition loaded its own keys, except that it has a fixed key id (and a different storage location, but that\u0027s handled exactly the same as the usual location).\n\nIf another partition requests the IAK, it won\u0027t use that attestation key slot (since the owner won\u0027t match), and will go to the loader driver again, but this time the _get_usage function will return an error (unless it\u0027s the testing special case), which means the psa function will return with `NOT_PERMITTED`\n\nIf lots of partitions use builtin keys, mbedtls will sometime garbage-collect the standard keyslot that is created to reclaim memory. If that happens, then the next request for that particular builtin key by that partition will go to the driver again.\n\nI was actually misremembering about the memory leak, that was caused by no properly configuring the keyslot that the driver returns to the mbedtls core, and has now been fixed.",
+      "parentUuid": "4d5e29b1_f7549c67",
+      "range": {
+        "startLine": 180,
+        "startChar": 36,
+        "endLine": 180,
+        "endChar": 37
+      },
+      "revId": "eb21b5f2b68444c91b70a737f58717f1611ac63a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd545d63_38233855",
         "filename": "platform/ext/common/template/crypto_keys.c",
         "patchSetId": 9
