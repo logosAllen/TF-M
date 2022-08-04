@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00f12610_eef36d49",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-04T09:57:17Z",
+      "side": 1,
+      "message": "Yes, we\u0027re intending to get this properly standardised, at which point we will hopefully be able to move most of the code is the builtin_key_loader.c into the mbedtls core",
+      "parentUuid": "777a9650_8252e61b",
+      "range": {
+        "startLine": 180,
+        "startChar": 36,
+        "endLine": 180,
+        "endChar": 37
+      },
+      "revId": "eb21b5f2b68444c91b70a737f58717f1611ac63a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd545d63_38233855",
         "filename": "platform/ext/common/template/crypto_keys.c",
         "patchSetId": 9
