@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe1e133_e43fa4d6",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-08-04T10:14:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4637733_1047b401",
+      "range": {
+        "startLine": 34,
+        "startChar": 57,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "699c6191c2cb874510a65aa2992afa987f9e5637",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde2dbcf_c5361cd9",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-03T02:47:33Z",
       "side": 1,
       "message": "Please move this check to platform specific config.cmake.\nThe preload.cmake only specifies platform/chip specific attributes.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "699c6191c2cb874510a65aa2992afa987f9e5637",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570fb846_09f0f15a",
+        "filename": "platform/ext/target/arm/musca_s1/preload.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-08-04T10:14:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bde2dbcf_c5361cd9",
       "range": {
         "startLine": 21,
         "startChar": 0,
