@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1198e5c_dea2613d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-08-05T07:55:43Z",
+      "side": 1,
+      "message": "nightly CI seems to have passed but the infrastructure failed to fetch artifacts hence not clear to me. Trying to retrigger on the latest patch set hopefully no weird behaviour will happen.",
+      "revId": "65192e709b8086952aaa02306368996a0c5c57fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
