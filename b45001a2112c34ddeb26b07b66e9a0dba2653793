@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb5c3f7_2dccc300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-05T08:40:46Z",
+      "side": 1,
+      "message": "If this idle partition is removed, what will secure side do during idle in dual-core case?\nLooping in somewhere? Previously there was a dual-core specific idle loop. It seems to be removed?",
+      "revId": "b45001a2112c34ddeb26b07b66e9a0dba2653793",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
