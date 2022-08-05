@@ -80,6 +80,7 @@ struct context_ctrl_t {
     uint32_t                sp_base;      /* Stack usage start (higher addr) */
     uint32_t                cross_frame;  /* Cross call frame position.      */
     uint32_t                retcode_status; /* Cross call retcode status.    */
+    uintptr_t               boundary;
 };
 
 /*

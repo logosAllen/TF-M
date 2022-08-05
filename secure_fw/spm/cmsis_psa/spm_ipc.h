@@ -116,7 +116,6 @@ struct partition_t {
     const struct partition_load_info_t *p_ldinf;
     void                               *p_interrupts;
     void                               *p_metadata;
-    uintptr_t                          boundary;
     uint32_t                           signals_allowed;
     uint32_t                           signals_waiting;
     volatile uint32_t                  signals_asserted;
@@ -126,6 +125,7 @@ struct partition_t {
     struct thread_t                    thrd;            /* IPC model */
 #else
     uint32_t                           state;           /* SFN model */
+    uintptr_t                          boundary;
 #endif
     struct conn_handle_t               *p_handles;
     struct partition_t                 *next;
