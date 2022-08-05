@@ -16,6 +16,23 @@
       "message": "This fix was also done in the much bigger patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13163 which I didn\u0027t realise initially. Shall we have the current smaller patch as a first step? Our IoT SDK project depends on this fix, thanks.",
       "revId": "6f2d408b1d2c5d4e4353ae02d64f34825a5558d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c77354e_36ea875b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000512
+      },
+      "writtenOn": "2022-08-05T09:10:52Z",
+      "side": 1,
+      "message": "Tested on Corstone-300 FVP with -DTFM_PLATFORM\u003darm/mps3/an552 -DTEST_S\u003dON -DTEST_NS\u003dON with\n* CONFIG_TFM_FP\u003dhard (SPM uses FPU)\n* CONFIG_TFM_ENABLE_FPU\u003dON (SPM does not use FPU but enables CP10/CP11 for NSPE)",
+      "revId": "6f2d408b1d2c5d4e4353ae02d64f34825a5558d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
