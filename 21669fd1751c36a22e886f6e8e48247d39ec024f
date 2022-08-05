@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9284f69_80eb444a",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-05T15:19:35Z",
+      "side": 1,
+      "message": "\u003e  Regardless of the config details, can I suggest to move those tf-m-extras configs to its own cmake files?\"\nSo I can remove them from here altogether. Each platform have their own default config file, For e.g. platform/ext/target/arm/rss/config.cmake defines them and it will be fetched for that platform. Ofcourse the documentation needs updating.",
+      "parentUuid": "f32cb6d2_3165aa53",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb412906_b978aeb4",
         "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
         "patchSetId": 7
@@ -210,6 +234,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "303b1944_0d7e2320",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-05T15:19:35Z",
+      "side": 1,
+      "message": "Okay, I agree with Jamie, that it may not work on windows. Also git sparse checkout may not be supported on all versions, so I\u0027ll have to remove them.  But other than git sparse checkout (to download specific folder from the git repository), I cannot find any other way for FetchContent to download specific folder ONLY. \nAlso, I don\u0027t think the library from Chris, should help in this specific case.",
+      "parentUuid": "f6beb8b0_166ceed8",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ccba034_006f7832",
         "filename": "secure_fw/partitions/CMakeLists.txt",
         "patchSetId": 7
@@ -221,6 +269,30 @@
       "writtenOn": "2022-07-29T08:13:33Z",
       "side": 1,
       "message": "This should be a set, not an append, to avoid issues where we append multiple times",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c64ad94_15c12f80",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-05T15:19:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ccba034_006f7832",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -352,6 +424,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddf0b230_5f63e509",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-05T15:19:35Z",
+      "side": 1,
+      "message": "How about removing duplicates from the list?\nlist(REMOVE_DUPLICATES TEMP_TFM_EXTRA_PARTITION_PATHS)",
+      "parentUuid": "287418da_e739f3e7",
+      "range": {
+        "startLine": 41,
+        "startChar": 47,
+        "endLine": 41,
+        "endChar": 117
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d3189bd_80e73157",
         "filename": "secure_fw/partitions/CMakeLists.txt",
         "patchSetId": 7
@@ -363,6 +459,30 @@
       "writtenOn": "2022-07-28T02:42:18Z",
       "side": 1,
       "message": "Please keep the newline at the end of the file.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04228b7_19ce6e12",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-05T15:19:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d3189bd_80e73157",
       "range": {
         "startLine": 60,
         "startChar": 0,
