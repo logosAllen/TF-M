@@ -33,7 +33,6 @@ static psa_flih_result_t tfm_flih_deprivileged_handling(void *p_pt,
 uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
                                       uintptr_t flih_func)
 {
-    struct partition_t *p_curr_sp;
     uintptr_t sp_base, sp_limit, curr_stack, ctx_stack;
     struct context_ctrl_t flih_ctx_ctrl;
 
@@ -42,7 +41,6 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
         tfm_core_panic();
     }
 
-    p_curr_sp = GET_CURRENT_COMPONENT();
     sp_base  = LOAD_ALLOCED_STACK_ADDR(p_owner_sp->p_ldinf)
                                               + p_owner_sp->p_ldinf->stack_size;
     sp_limit = LOAD_ALLOCED_STACK_ADDR(p_owner_sp->p_ldinf);
@@ -56,9 +54,10 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
                  ((struct context_ctrl_t *)p_owner_sp->thrd.p_context_ctrl)->sp;
     }
 
-    if (p_owner_sp->boundary != p_curr_sp->boundary) {
+    if (p_owner_sp->ctx_ctrl.boundary !=
+        ((struct context_ctrl_t *)CURRENT_THREAD->p_context_ctrl)->boundary) {
         tfm_hal_activate_boundary(p_owner_sp->p_ldinf,
-                                  p_owner_sp->boundary);
+                                  p_owner_sp->ctx_ctrl.boundary);
     }
 
     /*
@@ -79,23 +78,35 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
     return flih_ctx_ctrl.exc_ret;
 }
 
+extern struct thread_t idle_thread;
+
 /* Go back to ISR from FLIH functions */
 uint32_t tfm_flih_return_to_isr(psa_flih_result_t result,
                                 struct context_flih_ret_t *p_ctx_flih_ret)
 {
-    struct partition_t *p_prev_sp, *p_owner_sp;
+    struct context_ctrl_t *p_prev_ctx_ctrl;
+    CONTROL_Type ctrl;
 
-    p_prev_sp = (struct partition_t *)(p_ctx_flih_ret->state_ctx.r2);
-    p_owner_sp = GET_CURRENT_COMPONENT();
+    p_prev_ctx_ctrl = (struct context_ctrl_t *)(p_ctx_flih_ret->state_ctx.r2);
+    /* Thread is not changed when FLIH is executed. Only 'p_context_ctrl' field
+     * is updated.
+     */
+    if (CURRENT_THREAD == &idle_thread) {
+        /* Privileged level is required to be set always */
+        ctrl.w = __get_CONTROL();
+        ctrl.b.nPRIV = 0;
+        __set_CONTROL(ctrl.w);
+    } else {
+        if (p_prev_ctx_ctrl->boundary !=
+          ((struct context_ctrl_t *)CURRENT_THREAD->p_context_ctrl)->boundary) {
+            tfm_hal_activate_boundary(
+                            ((GET_CTX_OWNER(p_prev_ctx_ctrl)))->p_ldinf,
+                            p_prev_ctx_ctrl->boundary);
+        }
 
-    if (p_owner_sp->boundary != p_prev_sp->boundary) {
-        tfm_hal_activate_boundary(p_prev_sp->p_ldinf,
-                                  p_prev_sp->boundary);
     }
-
     /* Restore current component */
-    SET_CURRENT_COMPONENT(p_prev_sp);
-
+    THRD_UPDATE_CUR_CTXCTRL(p_prev_ctx_ctrl);
     tfm_arch_set_psplim(p_ctx_flih_ret->psplim);
     __set_PSP(p_ctx_flih_ret->psp);
 
@@ -158,7 +169,7 @@ void spm_handle_interrupt(void *p_pt, struct irq_load_info_t *p_ildi)
             flih_result = tfm_flih_deprivileged_handling(
                                                 p_part,
                                                 (uintptr_t)p_ildi->flih_func,
-                                                GET_CURRENT_COMPONENT());
+                                                CURRENT_THREAD->p_context_ctrl);
         }
 #endif
     }

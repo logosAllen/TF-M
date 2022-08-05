@@ -174,10 +174,15 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
         return;
     }
 #else
-
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
     if (tfm_hal_memory_check(curr_partition->boundary,
                              (uintptr_t)buf_start, buf_size,
                              TFM_HAL_ACCESS_READWRITE) != PSA_SUCCESS) {
+#else
+    if (tfm_hal_memory_check(curr_partition->ctx_ctrl.boundary,
+                             (uintptr_t)buf_start, buf_size,
+                             TFM_HAL_ACCESS_READWRITE) != PSA_SUCCESS) {
+#endif
         /* Not in accessible range, return error */
         args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
         return;

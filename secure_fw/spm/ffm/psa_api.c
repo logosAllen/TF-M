@@ -156,6 +156,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
     int32_t type = (int32_t)(int16_t)((ctrl_param & TYPE_MASK) >> TYPE_OFFSET);
     size_t in_num = (size_t)((ctrl_param & IN_LEN_MASK) >> IN_LEN_OFFSET);
     size_t out_num = (size_t)((ctrl_param & OUT_LEN_MASK) >> OUT_LEN_OFFSET);
+    uintptr_t boundary;
 
     /* The request type must be zero or positive. */
     if (type < 0) {
@@ -242,12 +243,18 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
 #endif
     }
 
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+    boundary = curr_partition->boundary;
+#else
+    boundary = curr_partition->ctx_ctrl.boundary;
+#endif
+
     /*
      * Read client invecs from the wrap input vector. It is a PROGRAMMER ERROR
      * if the memory reference for the wrap input vector is invalid or not
      * readable.
      */
-    if (tfm_hal_memory_check(curr_partition->boundary,
+    if (tfm_hal_memory_check(boundary,
                              (uintptr_t)inptr, in_num * sizeof(psa_invec),
                              TFM_HAL_ACCESS_READABLE) != PSA_SUCCESS) {
         return PSA_ERROR_PROGRAMMER_ERROR;
@@ -258,7 +265,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
      * actual length later. It is a PROGRAMMER ERROR if the memory reference for
      * the wrap output vector is invalid or not read-write.
      */
-    if (tfm_hal_memory_check(curr_partition->boundary, (uintptr_t)outptr,
+    if (tfm_hal_memory_check(boundary, (uintptr_t)outptr,
       out_num * sizeof(psa_outvec), TFM_HAL_ACCESS_READWRITE) != PSA_SUCCESS) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
@@ -275,7 +282,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
      * memory reference was invalid or not readable.
      */
     for (i = 0; i < in_num; i++) {
-        if (tfm_hal_memory_check(curr_partition->boundary,
+        if (tfm_hal_memory_check(boundary,
                                  (uintptr_t)invecs[i].base, invecs[i].len,
                                  TFM_HAL_ACCESS_READABLE) != PSA_SUCCESS) {
             return PSA_ERROR_PROGRAMMER_ERROR;
@@ -303,7 +310,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
      * payload memory reference was invalid or not read-write.
      */
     for (i = 0; i < out_num; i++) {
-        if (tfm_hal_memory_check(curr_partition->boundary,
+        if (tfm_hal_memory_check(boundary,
                                  (uintptr_t)outvecs[i].base, outvecs[i].len,
                                  TFM_HAL_ACCESS_READWRITE) != PSA_SUCCESS) {
             return PSA_ERROR_PROGRAMMER_ERROR;
@@ -494,7 +501,7 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
      * Write the message to the service buffer. It is a fatal error if the
      * input msg pointer is not a valid memory reference or not read-write.
      */
-    if (tfm_hal_memory_check(partition->boundary, (uintptr_t)msg,
+    if (tfm_hal_memory_check(partition->ctx_ctrl.boundary, (uintptr_t)msg,
         sizeof(psa_msg_t), TFM_HAL_ACCESS_READWRITE) != PSA_SUCCESS) {
         tfm_core_panic();
     }
@@ -580,7 +587,12 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
      * Copy the client data to the service buffer. It is a fatal error
      * if the memory reference for buffer is invalid or not read-write.
      */
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
     if (tfm_hal_memory_check(curr_partition->boundary, (uintptr_t)buffer,
+#else
+    if (tfm_hal_memory_check(curr_partition->ctx_ctrl.boundary,
+        (uintptr_t)buffer,
+#endif
                          num_bytes, TFM_HAL_ACCESS_READWRITE) != PSA_SUCCESS) {
         tfm_core_panic();
     }
@@ -711,7 +723,11 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
      * Copy the service buffer to client outvecs. It is a fatal error
      * if the memory reference for buffer is invalid or not readable.
      */
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
     if (tfm_hal_memory_check(curr_partition->boundary,
+#else
+    if (tfm_hal_memory_check(curr_partition->ctx_ctrl.boundary,
+#endif
        (uintptr_t)buffer, num_bytes, TFM_HAL_ACCESS_READABLE) != PSA_SUCCESS) {
         tfm_core_panic();
     }
@@ -1078,7 +1094,11 @@ const void *tfm_spm_partition_psa_map_invec(psa_handle_t msg_handle,
      * It is a fatal error if the memory reference for the wrap input vector is
      * invalid or not readable.
      */
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
     if (tfm_hal_memory_check(partition->boundary,
+#else
+    if (tfm_hal_memory_check(partition->ctx_ctrl.boundary,
+#endif
                              (uintptr_t)handle->invec[invec_idx].base,
                              handle->invec[invec_idx].len,
                              TFM_HAL_ACCESS_READABLE) != PSA_SUCCESS) {
@@ -1208,7 +1228,11 @@ void *tfm_spm_partition_psa_map_outvec(psa_handle_t msg_handle,
     /*
      * It is a fatal error if the output vector is invalid or not read-write.
      */
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
     if (tfm_hal_memory_check(partition->boundary,
+#else
+    if (tfm_hal_memory_check(partition->ctx_ctrl.boundary,
+#endif
            (uintptr_t)handle->outvec[outvec_idx].base,
            handle->outvec[outvec_idx].len,
            TFM_HAL_ACCESS_READWRITE) != PSA_SUCCESS) {
