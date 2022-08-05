@@ -16,6 +16,24 @@
       "message": "If this idle partition is removed, what will secure side do during idle in dual-core case?\nLooping in somewhere? Previously there was a dual-core specific idle loop. It seems to be removed?",
       "revId": "b45001a2112c34ddeb26b07b66e9a0dba2653793",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33975df3_33f5b77b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-08-05T15:26:15Z",
+      "side": 1,
+      "message": "Yes, dual-core switched to include the idle thread, so I agree that I\u0027d expect it to always be needed in a dual-core system (on a dual core system, I think it\u0027s fair to say that there\u0027s always an interrupt from NSPE-SPE that needs to be considered).",
+      "parentUuid": "ceb5c3f7_2dccc300",
+      "revId": "b45001a2112c34ddeb26b07b66e9a0dba2653793",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
