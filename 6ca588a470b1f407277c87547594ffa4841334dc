@@ -39,6 +39,30 @@
       },
       "revId": "6ca588a470b1f407277c87547594ffa4841334dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8d3e7a_317cd341",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-08-05T08:33:45Z",
+      "side": 1,
+      "message": "I think non-standard types are acceptable for loop-variables.",
+      "parentUuid": "bf2f6402_ff6a7ed9",
+      "range": {
+        "startLine": 646,
+        "startChar": 4,
+        "endLine": 646,
+        "endChar": 7
+      },
+      "revId": "6ca588a470b1f407277c87547594ffa4841334dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
