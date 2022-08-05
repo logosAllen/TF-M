@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "568b5197_14b5833e",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-08-05T16:42:10Z",
+      "side": 1,
+      "message": "It\u0027s used to fix Raef\u0027s case. Original state of library working directory is saved using git`s stash command. Than we have two cases:\n1. It\u0027s possible to revert all patches step by step - it means that everything was already patched. We can simple restore saved state using git\u0027s stash tool.\n2. It\u0027s impossible to revert all patches step by step - it means that we should apply patches. Git\u0027s stash tool is used to restore saved state before applying patches.",
+      "parentUuid": "d3a34375_23fcc6f1",
+      "revId": "636b7272a3ecaced5002bbb10bb020d79c4e124b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155074ef_600d7d70",
@@ -79,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49a52e62_ee5f8ab1",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-08-05T16:42:10Z",
+      "side": 1,
+      "message": "Thanks, fixed to `stash`.",
+      "parentUuid": "155074ef_600d7d70",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "636b7272a3ecaced5002bbb10bb020d79c4e124b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e68f0fa_e1c1d878",
         "filename": "cmake/remote_library.cmake",
         "patchSetId": 1
@@ -90,6 +132,30 @@
       "writtenOn": "2022-08-03T02:12:46Z",
       "side": 1,
       "message": "trailing white",
+      "range": {
+        "startLine": 64,
+        "startChar": 80,
+        "endLine": 64,
+        "endChar": 81
+      },
+      "revId": "636b7272a3ecaced5002bbb10bb020d79c4e124b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc92d65_3ee914d7",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-08-05T16:42:10Z",
+      "side": 1,
+      "message": "Thanks, fixed.",
+      "parentUuid": "6e68f0fa_e1c1d878",
       "range": {
         "startLine": 64,
         "startChar": 80,
