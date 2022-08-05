@@ -29,8 +29,7 @@ target_include_directories(tfm_psa_rot_partition_audit
 target_link_libraries(tfm_psa_rot_partition_audit
     PRIVATE
         platform_s
-        tfm_secure_api
-        psa_interface
+        tfm_sprt
 )
 
 ########################### Audit defs #########################################
