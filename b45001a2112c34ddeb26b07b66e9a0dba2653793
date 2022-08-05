@@ -34,6 +34,24 @@
       "parentUuid": "ceb5c3f7_2dccc300",
       "revId": "b45001a2112c34ddeb26b07b66e9a0dba2653793",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707a2d66_a372ea97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-08-05T16:31:11Z",
+      "side": 1,
+      "message": "This works as-is for PSoC because it does set the FLIH and SLIH API flags, but I think it\u0027s broken in general for the dual-core case.",
+      "parentUuid": "33975df3_33f5b77b",
+      "revId": "b45001a2112c34ddeb26b07b66e9a0dba2653793",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
