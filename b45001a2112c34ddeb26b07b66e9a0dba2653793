@@ -52,6 +52,24 @@
       "parentUuid": "33975df3_33f5b77b",
       "revId": "b45001a2112c34ddeb26b07b66e9a0dba2653793",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a38af6_8a836672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-08-05T18:01:42Z",
+      "side": 1,
+      "message": "I hacked together a PSoC build without the idle partition, and sure enough, it doesn\u0027t work:\n\nChecking boot watchdog\nStarting Cortex-M4 at 0x10050400\nNon-secure code running on non-secure core.\nCores sync success.\nFATAL ERROR: Non-Secure system starting...\nHardFault\n\n#### Execute test suites for the Non-secure area ####\nRunning Test Suite IPC non-secure interface test (TFM_NS_IPC_TEST_1XXX)...\n\u003e Executing \u0027TFM_NS_IPC_TEST_1001\u0027\n  Description: \u0027Get PSA framework version\u0027\n\n\u003changs forever\u003e",
+      "parentUuid": "707a2d66_a372ea97",
+      "revId": "b45001a2112c34ddeb26b07b66e9a0dba2653793",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
