@@ -267,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0f6c8ab_3c8dbb63",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-05T08:15:08Z",
+      "side": 1,
+      "message": "Yep. It could be more clear to maintain the required config list, compared to mixing them with the parse routine.",
+      "parentUuid": "a3040787_9d5263a7",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 79
+      },
+      "revId": "9ad5359ec0a815376f3a29f8fb5533a8a7c83020",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8aa664e4_9f110926",
         "filename": "tools/CMakeLists.txt",
         "patchSetId": 1
