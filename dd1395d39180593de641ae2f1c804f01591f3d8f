@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05902515_dd06086a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-08-08T03:24:16Z",
+      "side": 1,
+      "message": "There are 3 different changes in this patch (CCR, S1, Docs). So please separate them into 3 lines to make the msg more readable.",
+      "revId": "dd1395d39180593de641ae2f1c804f01591f3d8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b42f8c_15c59c6f",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/system_core_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-08-08T03:24:16Z",
+      "side": 1,
+      "message": "No need to add this in S1 because FPU tests on S1 are disabled.",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "dd1395d39180593de641ae2f1c804f01591f3d8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
