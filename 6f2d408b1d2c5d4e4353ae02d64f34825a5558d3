@@ -48,6 +48,29 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "94cddd33_9969676a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-08T08:40:10Z",
+      "side": 1,
+      "message": "If I recall correctly, previously we were troubled by a issue that FPU context was created for SPM even though SPM didn\u0027t implement any FP code. But I don\u0027t know the details. Need @Ken\u0027s input.\nAre you aware of this issue. Can this change still cover the issue?",
+      "range": {
+        "startLine": 13,
+        "startChar": 55,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "6f2d408b1d2c5d4e4353ae02d64f34825a5558d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "96ff85b8_ad964235",
