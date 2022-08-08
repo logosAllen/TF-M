@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf02927_9b80fbd5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-08-08T06:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05902515_dd06086a",
+      "revId": "dd1395d39180593de641ae2f1c804f01591f3d8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33b42f8c_15c59c6f",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-08T03:24:16Z",
       "side": 1,
       "message": "No need to add this in S1 because FPU tests on S1 are disabled.",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "dd1395d39180593de641ae2f1c804f01591f3d8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9654fe01_4dc4527a",
+        "filename": "platform/ext/target/arm/musca_s1/Device/Source/system_core_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-08-08T06:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b42f8c_15c59c6f",
       "range": {
         "startLine": 67,
         "startChar": 12,
