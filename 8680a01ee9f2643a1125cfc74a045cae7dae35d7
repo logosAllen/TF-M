@@ -52,6 +52,29 @@
       "parentUuid": "4c80b40c_12487fd1",
       "revId": "8680a01ee9f2643a1125cfc74a045cae7dae35d7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bfb3b6e_a53377d1",
+        "filename": "secure_fw/spm/cmsis_func/include/spm_func.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-08-08T10:42:25Z",
+      "side": 1,
+      "message": "Expect this is the cause of lib mode failure. It needs some brackets around the bitwise and operation, otherwise the logical not-not binds to partition_flags. Ends up with 0x1 \u0026 0x8, always 0.",
+      "range": {
+        "startLine": 44,
+        "startChar": 45,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "8680a01ee9f2643a1125cfc74a045cae7dae35d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
