@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "569d39ce_cb536834",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-09T07:26:43Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "be9d5d5e_af1fbfe2",
+      "range": {
+        "startLine": 233,
+        "startChar": 60,
+        "endLine": 233,
+        "endChar": 72
+      },
+      "revId": "b01c69887a9660f60836beb1a8ba18090a7d8d69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ad3a77b_ea8471c7",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "If developers decide to integrate multiple 3rd-party SPs, it is their responsibilities to understand this SP, including stateless handle index value. On the other hand, it is 3rd-party SP developers\u0027 responsibilities to specify its stateless handle index to avoid conflicts.\nActually, system developers can override all the SP index as they prefer to avoid conflicts. So the conflicts might not be a major issue.\nIIRC, our manifest tool already implements the check against duplicated handle value, right? If not, it is very valuable to implement this check as conflicts can occur anyway as they are assigned manually.\n\nHowever, it would be a major maintenance cost to encourage all the 3rd-party SPs to list their stateless handle index here. This table would be become a long and ugly.",
       "parentUuid": "38f342fe_96717dcc",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 70
+      },
+      "revId": "b01c69887a9660f60836beb1a8ba18090a7d8d69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e966eaa_23f3ae6f",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-09T07:26:43Z",
+      "side": 1,
+      "message": "\u003e IIRC, our manifest tool already implements the check against duplicated handle value, right? If not, it is very valuable to implement this check as conflicts can occur anyway as they are assigned manually.\n- The manifest tool has a duplication check.",
+      "parentUuid": "4480c70d_b360001a",
       "range": {
         "startLine": 241,
         "startChar": 0,
