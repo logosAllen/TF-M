@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6e4376_11ae7cdc",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-09T06:14:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b060184_afebcc17",
+      "range": {
+        "startLine": 223,
+        "startChar": 50,
+        "endLine": 223,
+        "endChar": 70
+      },
+      "revId": "b01c69887a9660f60836beb1a8ba18090a7d8d69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ad3a77b_ea8471c7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-09T05:48:50Z",
       "side": 1,
       "message": "It can be unnecessary to track 3rd-party SP handle values. Otherwise, conflict may occurs from different usage scenarios.\nI\u0027d suggest to instead ask readers to refer to the 3rd-party Secure Partition manifest or document to get the handle index value.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 70
+      },
+      "revId": "b01c69887a9660f60836beb1a8ba18090a7d8d69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f342fe_96717dcc",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-09T06:14:10Z",
+      "side": 1,
+      "message": "There would be a question.\nHow could a Secure Partition developer find out the available indexes easily, without going through all the manifests?",
+      "parentUuid": "6ad3a77b_ea8471c7",
       "range": {
         "startLine": 241,
         "startChar": 0,
