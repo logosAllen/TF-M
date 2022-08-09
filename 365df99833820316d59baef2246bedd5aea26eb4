@@ -16,6 +16,24 @@
       "message": "Hi David,\nI looked at http://ci.trustedfirmware.org/job/tf-m-static/4852/display/redirect. I can\u0027t find what and why is failing. :)",
       "revId": "365df99833820316d59baef2246bedd5aea26eb4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf84fd2_10fafd7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-08-09T19:04:37Z",
+      "side": 1,
+      "message": "Some of those test jobs have errors like this:\n\n23:49:55  /home/buildslave/workspace/tf-m-build-config/tf-m-tests/test/secure_fw/suites/attestation/attest_token_decode_asymmetric.c: In function \u0027attest_token_decode_validate_token\u0027:\n23:49:55  /home/buildslave/workspace/tf-m-build-config/tf-m-tests/test/secure_fw/suites/attestation/attest_token_decode_asymmetric.c:38:49: error: \u0027TFM_BUILTIN_KEY_ID_IAK\u0027 undeclared (first use in this function); did you mean \u0027TFM_CRYPTO_KEY_ID_HUK\u0027?\n23:49:55       psa_key_handle_t               public_key \u003d TFM_BUILTIN_KEY_ID_IAK;\n23:49:55                                                   ^~~~~~~~~~~~~~~~~~~~~~\n23:49:55                                                   TFM_CRYPTO_KEY_ID_HUK",
+      "parentUuid": "a0efeae6_376e025f",
+      "revId": "365df99833820316d59baef2246bedd5aea26eb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
