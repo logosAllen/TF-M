@@ -357,11 +357,7 @@ struct conn_handle_t *spm_get_handle_by_msg_handle(psa_handle_t msg_handle)
     return p_conn_handle;
 }
 
-void spm_fill_message(struct conn_handle_t *conn_handle,
-                      struct service_t *service,
-                      psa_handle_t handle,
-                      int32_t type, int32_t client_id,
-                      psa_invec *invec, size_t in_len,
+void spm_fill_message(struct conn_handle_t *conn_handle, struct service_t *service, psa_handle_t handle, int32_t type, int32_t client_id, psa_invec *invec, size_t in_len,
                       psa_outvec *outvec, size_t out_len,
                       psa_outvec *caller_outvec)
 {
