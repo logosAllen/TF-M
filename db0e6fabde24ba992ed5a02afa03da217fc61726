@@ -16,6 +16,24 @@
       "message": "Any additional requirement such as alignment?",
       "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de6a010_309a9b3f",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-09T07:39:22Z",
+      "side": 1,
+      "message": "Yep, 8-byte-align.\nBut SPM would round it.\nSo I don\u0027t think there are requirements on the user side.",
+      "parentUuid": "64307757_c17b29bc",
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
