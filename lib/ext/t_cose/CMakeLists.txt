@@ -28,7 +28,7 @@ target_compile_definitions(tfm_t_cose_defs
         $<$<NOT:$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>>:T_COSE_DISABLE_SIGN_VERIFY_TESTS>
         $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:T_COSE_DISABLE_SIGN1>
         $<$<NOT:$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>>:T_COSE_DISABLE_MAC0>
-        $<$<NOT:$<CONFIG:Debug>>:T_COSE_DISABLE_SHORT_CIRCUIT_SIGN>
+        $<$<NOT:$<OR:$<BOOL:${TEST_NS_ATTESTATION}>,$<BOOL:${TEST_S_ATTESTATION}>>>:T_COSE_DISABLE_SHORT_CIRCUIT_SIGN>
 )
 
 ############################### t_cose common ##################################
