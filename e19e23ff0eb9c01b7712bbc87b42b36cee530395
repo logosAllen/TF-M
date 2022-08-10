@@ -37,6 +37,59 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "450d82a1_12444f07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-08-10T10:23:56Z",
+      "side": 1,
+      "message": "Yes, no problem.",
+      "parentUuid": "41489447_93514552",
+      "revId": "e19e23ff0eb9c01b7712bbc87b42b36cee530395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5d3ecc_92b76f70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-08-10T10:23:56Z",
+      "side": 1,
+      "message": "Yeah, that makes sense. I\u0027ll update.",
+      "parentUuid": "675633a9_63a06e8c",
+      "revId": "e19e23ff0eb9c01b7712bbc87b42b36cee530395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2644e2_f96e8b7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-08-10T10:23:56Z",
+      "side": 1,
+      "message": "Updated with suggestions from David Hu.",
+      "revId": "e19e23ff0eb9c01b7712bbc87b42b36cee530395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c5b79ca_ba0e639f",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
@@ -48,6 +101,30 @@
       "writtenOn": "2022-08-10T03:26:00Z",
       "side": 1,
       "message": "I\u0027d suggest to move this check to tf-m-tests specific check: https://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/test/config/check_config.cmake",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 96
+      },
+      "revId": "e19e23ff0eb9c01b7712bbc87b42b36cee530395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749a1dac_7341ef99",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-08-10T10:23:56Z",
+      "side": 1,
+      "message": "By doing the suggestion above, then this check will disappear.\n\nThe reason why I put this here was that the tests\u0027 check_config is only done when testing is enabled, and I wanted the check there to make sure that test code was not included in the build unless testing was enabled.",
+      "parentUuid": "1c5b79ca_ba0e639f",
       "range": {
         "startLine": 113,
         "startChar": 0,
