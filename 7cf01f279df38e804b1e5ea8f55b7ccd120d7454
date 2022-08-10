@@ -22,6 +22,30 @@
       },
       "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8adfc00_7f9e93e2",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-08-10T12:45:22Z",
+      "side": 1,
+      "message": "Currently there are two places where ITS flash driver is declared:\n1. tfm_hal_its.h/tfm_hal_ps.h - this is location where ITS_FLASH_DEV is declared as `extern ARM_DRIVER_FLASH TFM_HAL_ITS_FLASH_DRIVER` for NOR driver and `extern TFM_HAL_ITS_FLASH_DRIVER_TYPE TFM_HAL_ITS_FLASH_DRIVER` for custom (TFM_HAL_ITS_FLASH_OPS) driver. \n2. its_flash.h - declares ITS_FLASH_DEV for RAM and NAND drivers.\n\nSo, maybe it make sense to move declarations from tfm_hal_its.h/tfm_hal_ps.h to its_flash.h?",
+      "parentUuid": "be8881ba_4d7fc092",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
