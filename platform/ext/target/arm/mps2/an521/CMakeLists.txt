@@ -15,6 +15,11 @@ target_include_directories(platform_region_defs
         partition
 )
 
+target_compile_definitions(platform_region_defs
+    INTERFACE
+        $<$<NOT:$<STREQUAL:${TFM_FIH_PROFILE},OFF>>:TFM_FIH_PROFILE_ON>
+)
+
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
