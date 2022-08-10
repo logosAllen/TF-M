@@ -54,23 +54,6 @@ enum irq_target_state_t {
  */
 fih_int tfm_spm_hal_setup_isolation_hw(void);
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
-
-/**
- * \brief Configure peripherals for a partition based on the platform data and
- *        partition privilege
- *
- * This function is called during partition initialisation (before calling the
- * init function for the partition)
- *
- * \param[in] privileged       Whether the partition is privileged.
- * \param[in] platform_data    The platform fields of the partition DB record to
- *                             be used for configuration.
- *
- * \return Returns values as specified by FIH specific platform error code
- */
-fih_int tfm_spm_hal_configure_default_isolation(
-                 bool privileged,
-                 const struct platform_data_t *platform_data);
 #else /* TFM_FIH_PROFILE_ON */
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 /**
@@ -82,6 +65,7 @@ fih_int tfm_spm_hal_configure_default_isolation(
  */
 enum tfm_plat_err_t tfm_spm_hal_setup_isolation_hw(void);
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
+#endif /* TFM_FIH_PROFILE_ON */
 
 /**
  * \brief Configure peripherals for a partition based on the platform data and
@@ -96,10 +80,9 @@ enum tfm_plat_err_t tfm_spm_hal_setup_isolation_hw(void);
  *
  * \return Returns values as specified by the \ref tfm_plat_err_t
  */
-enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
+FIH_RET_TYPE(enum tfm_plat_err_t) tfm_spm_hal_configure_default_isolation(
                  bool priviledged,
                  const struct platform_data_t *platform_data);
-#endif /* TFM_FIH_PROFILE_ON */
 
 /**
  * \brief Get the VTOR value of non-secure image

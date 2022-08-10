@@ -33,6 +33,15 @@
 #define NS_MSP_STACK_SIZE       (0x00000A0)
 #define NS_PSP_STACK_SIZE       (0x0000140)
 
+/* SPM uses stack of NS Agent in L1. It needs more stack to call FIH functions.
+ * Expand TFM_NS_AGENT_TZ_STACK_SIZE to 1192 when FIH is enabled with Isolation L1.
+ * This stack size may vary on platforms because of the different function calling routine depth.
+ */
+#if defined(TFM_FIH_PROFILE_ON) && TFM_LVL == 1
+#undef CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE
+#define CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE    1192
+#endif /* TFM_FIH_PROFILE_ON && TFM_LVL == 1*/
+
 /* This size of buffer is big enough to store an attestation
  * token produced by initial attestation service
  */

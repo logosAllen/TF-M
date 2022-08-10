@@ -18,6 +18,9 @@
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
 #include "load/asset_defs.h"
+#if defined(TFM_FIH_PROFILE_ON) && TFM_LVL == 1
+#include "region_defs.h"
+#endif
 
 #define TFM_SP_NS_AGENT_NDEPS                                   (0)
 #define TFM_SP_NS_AGENT_NSERVS                                  (0)
