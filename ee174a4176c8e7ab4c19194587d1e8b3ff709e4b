@@ -16,6 +16,24 @@
       "message": "Won\u0027t multiple-core define one of the *LIH ? mailbox agent is not claiming interrupt in the manifest?",
       "revId": "ee174a4176c8e7ab4c19194587d1e8b3ff709e4b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1583df5b_af6d6f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-10T06:46:25Z",
+      "side": 1,
+      "message": "It is intended for common multi-core platform implementation concept, which may not enable SLIH/FLIH.",
+      "parentUuid": "1de5c2e5_0fdbe953",
+      "revId": "ee174a4176c8e7ab4c19194587d1e8b3ff709e4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
