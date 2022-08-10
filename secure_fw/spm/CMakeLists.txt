@@ -93,6 +93,7 @@ target_link_libraries(tfm_spm
         tfm_boot_status
         tfm_partitions
         tfm_fih_headers
+        $<$<NOT:$<STREQUAL:${TFM_FIH_PROFILE},OFF>>:tfm_fih>
         tfm_sprt
 )
 
