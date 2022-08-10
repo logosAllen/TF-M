@@ -34,6 +34,46 @@
       "parentUuid": "b113896b_e0a69bfc",
       "revId": "09f2b09bda1bc2189f7705d5488d5333c4324f64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f46af4_af29e856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-08-10T11:14:13Z",
+      "side": 1,
+      "message": "I would put the ",
+      "revId": "09f2b09bda1bc2189f7705d5488d5333c4324f64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6039b82_39071398",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_cmsdk_mps2_an521.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-08-10T11:14:13Z",
+      "side": 1,
+      "message": "Should be bigger or equal, as also true for isolation level 3.",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "09f2b09bda1bc2189f7705d5488d5333c4324f64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

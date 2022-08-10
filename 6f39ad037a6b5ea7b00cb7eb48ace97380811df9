@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c246700d_215acdce",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_cmsdk_mps2_an521.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-08-10T11:14:13Z",
+      "side": 0,
+      "message": "I would put this change into the tfm_hal_platform_init function at platform/ext/target/arm/mps2/an521/tfm_hal_platform.c, as this is only needed for TF-M, and that way the CMSIS core files can be kept unchanged.\nBut I am also thinking weather this SCB setting can be put into TF-M core, as this is tied to the architecture, not to the platform. Can be tricky, as only needed for testing.",
+      "revId": "6f39ad037a6b5ea7b00cb7eb48ace97380811df9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
