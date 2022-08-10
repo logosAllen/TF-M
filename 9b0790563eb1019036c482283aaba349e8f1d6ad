@@ -16,6 +16,29 @@
       "message": "compiler_create_shared_code() and compiler_link_shared_code() should also be renamed in `toolchain_IARARM.cmake` file.",
       "revId": "9b0790563eb1019036c482283aaba349e8f1d6ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45971fef_0bd397b0",
+        "filename": "docs/technical_references/design_docs/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-10T07:57:25Z",
+      "side": 1,
+      "message": "Can it be in Danger as well?",
+      "range": {
+        "startLine": 420,
+        "startChar": 7,
+        "endLine": 420,
+        "endChar": 14
+      },
+      "revId": "9b0790563eb1019036c482283aaba349e8f1d6ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
