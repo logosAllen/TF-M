@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "675633a9_63a06e8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-10T03:26:00Z",
+      "side": 1,
+      "message": "I\u0027d prefer to directly use TEST_NS_ATTESTATOIN | TEST_S_ATTESTATION to control INCLUDE_TEST_CODE, rather than bringing in another control flag.\nLet\u0027s always enable those test code when attestation regression test is selected. Otherwise, it is required to manually set ATTEST_INCLUDE_TEST_CODE\u003dON in the build command to enable those tests, which means even Debug build type won\u0027t include those tests by default.",
+      "revId": "e19e23ff0eb9c01b7712bbc87b42b36cee530395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5b79ca_ba0e639f",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-10T03:26:00Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move this check to tf-m-tests specific check: https://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/test/config/check_config.cmake",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 96
+      },
+      "revId": "e19e23ff0eb9c01b7712bbc87b42b36cee530395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0462e47e_f08bbd18",
