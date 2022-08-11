@@ -103,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25b6da61_4bec5b96",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T06:15:17Z",
+      "side": 1,
+      "message": "My question is: if a new configuration is added in build system, how to judge whether it shall be put here?\nIf one of these 2 configurations are changed, how to decide whether it is mandatory or not?",
+      "parentUuid": "efbd38ee_ff4c9b72",
+      "range": {
+        "startLine": 8,
+        "startChar": 3,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be1b7205_b7c92ba8",
         "filename": "tools/manifest_config.h.in",
         "patchSetId": 4
@@ -138,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12a25939_d45d1159",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T06:15:17Z",
+      "side": 1,
+      "message": "It would be confusing for developers to read this file, if they are not so familiar with TF-M build system. Better to remind them that those configurations are defined in config_default.cmake (or other config file)",
+      "parentUuid": "d24cb856_fc40b096",
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d16b294_79b75c9c",
         "filename": "tools/manifest_config.h.in",
         "patchSetId": 4
@@ -167,6 +209,24 @@
       "side": 1,
       "message": "Well, this is about build system.\nThe manifest tool user guide focuses more on the format of the input files.\nI\u0027ll check. If I didn\u0027t update it, take the answer as NO.",
       "parentUuid": "4d16b294_79b75c9c",
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ab8bf0_50bc5023",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T06:15:17Z",
+      "side": 1,
+      "message": "I realize that this new file can be irrelevant to heap_size/stack_size configuration.\nI\u0027m wondering if this file is usually transparent to users, or instead developers may modify it when a configuration is added/modified.\n\nPreviously I suggested to maintain this in a separated file as I thought this list can vary during TF-M development. If so, it would be nice to mention it a bit in documentation. Just not sure in manifest or build docs.",
+      "parentUuid": "d2e69b2b_1c4fa2e4",
       "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
