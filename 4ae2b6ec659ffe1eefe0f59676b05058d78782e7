@@ -33,6 +33,24 @@
       "message": "This creates an SPM Thread, it has no owner, so you will meet interrupt problem, as patch showcases, you have to do extra process for this special thread, which makes the logic not logical.\n",
       "revId": "4ae2b6ec659ffe1eefe0f59676b05058d78782e7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c3e42d_c7a37fb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-11T06:49:42Z",
+      "side": 1,
+      "message": "Yes. The reason handling idle thread as a special one is that the current boundary APIs are bounded with partition load infor.",
+      "parentUuid": "8c09bf41_19433f82",
+      "revId": "4ae2b6ec659ffe1eefe0f59676b05058d78782e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
