@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249b79ee_0a44f523",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "creates.",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fae95bd_b8c6abb2",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "There should be heap_info as well, right?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a08fdb_0b0cb821",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "ROUND_UP?\nAnd introduce a ROUND_DOWN for heap_init usage?",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ebb6e98_ceeaca88",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "I think the following could be better:\nFind the chunk with smallest size that meets the required size.",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c9e506_47476b58",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be the biggest?\nThen the caller would know that even the biggest chuck wouldn\u0027t fulfil the requirement.\nAnd, why not return NULL directly.",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012fe621_442c9d49",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "I don\u0027t think the head is changed. So probably (*head) should work as well?",
+      "range": {
+        "startLine": 43,
+        "startChar": 59,
+        "endLine": 43,
+        "endChar": 63
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd569a0_2972b784",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "Does this mean the chucks are chain by increasing order?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 62
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a65b78_b8512397",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "I don\u0027t think find_chunk_by_size does not return NULL.\nBut I suppose this branch means the \"node\" has the biggest size.\nThen I couldn\u0027t understand the code in this branch.",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be66a54c_fd63ff5e",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this make the node the only one in the chain?",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995ef9ad_8fbb12cb",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "Define it as a Macro?\nCould \"1\" work as well?\nNo, at least one used and one free.",
+      "range": {
+        "startLine": 131,
+        "startChar": 15,
+        "endLine": 131,
+        "endChar": 16
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa05189c_62737f90",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "(struct heap_info_t *)buffer?",
+      "range": {
+        "startLine": 137,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 17
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d15ce7_d973d450",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "|| heap \u003d\u003d NULL?",
+      "range": {
+        "startLine": 175,
+        "startChar": 16,
+        "endLine": 175,
+        "endChar": 17
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93032bb0_6d454e5a",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "I think it\u0027s too early to update the flag.\nFor example, the line 205 updates the heap-\u003efree_size, it does not take this chunk into account.\nIt is decreased at line #215.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 36
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ffe121_6d1c8bba",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "neighbour?",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f15817_950cf743",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "size excluding the chunk struct?",
+      "range": {
+        "startLine": 31,
+        "startChar": 43,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f851ccc8_1a990532",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "Why not return (struct heap_info_t *)?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185aee9c_35d40fcd",
+        "filename": "secure_fw/partitions/lib/runtime/tfm_heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T07:21:37Z",
+      "side": 1,
+      "message": "containing?\nAnd I believe it must be the pointer returned by tfm_heap_init?",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "bf58a939fe6f21c7bbd2fe2ef73b0eec34563e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
