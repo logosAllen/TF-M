@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d9e533_c548b0ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "How likely?\nAny example of an agent that will access CP10/11 before TF-M core initialization is done?",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4be9085_f4fed21a",
+        "filename": "platform/ext/common/core_ext.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "Unnecessary blank line",
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0aaca2_38c218cb",
+        "filename": "platform/ext/common/core_ext.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "\"sensitive data\" can removed. From the perspective of NS, all data in SPE is sensitive.\nFrom the perspective of an agent in SPE, it is vague to define which data is sensitive.",
+      "range": {
+        "startLine": 30,
+        "startChar": 65,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203f04c5_1b38ae1b",
+        "filename": "platform/ext/common/core_ext.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "- \"not changed\" is clear enough. \"again\" actually is confusing.\n- Strictly speaking, \"afterwards\" is vague: before next rebooting? in the current lifecycle status? before NS uses FP?",
+      "range": {
+        "startLine": 32,
+        "startChar": 41,
+        "endLine": 32,
+        "endChar": 69
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da72b21_edd8c4d8",
+        "filename": "platform/ext/common/core_ext.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "Can you specify the \"side-path\" and \"flexibility\"?",
+      "range": {
+        "startLine": 33,
+        "startChar": 70,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058254ed_dd46f5a3",
+        "filename": "platform/ext/common/core_ext.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "It is difficult to understand. Can you please rephrase it a bit? Especially the \"during interrupted NSPE to SPE calls\" part.",
+      "range": {
+        "startLine": 35,
+        "startChar": 52,
+        "endLine": 36,
+        "endChar": 64
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2cd7ab4_427ed68a",
+        "filename": "platform/ext/common/core_ext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "If a macro is used as a function, suggest to define it with lower-case chars and append a pair () to make it look more like a function:\n\n#define enable_cp10_cp11()\n\nI feel really uncomfortable to such a function:\n\nENABLE_CP10_CP11;\n\ncompared to\n\nenable_cp10_cp11();\n\nAlternately, as it is only called in core_ext.c, you can directly move SCB-\u003eCPACR |\u003d SCB_CPACR_CP10_Msk \\ SCB_CPACR_CP11_Msk into fpu_init().",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a016ed0_42c427ff",
+        "filename": "platform/ext/common/core_ext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "Suggest to also wrap (SCB_CPACR_CP10_Msk | SCB_CPACR_CP11_Msk)\nWill it exceed 100-char limit if moving SCB_CPACR_CP11_Msk to line 40?",
+      "range": {
+        "startLine": 40,
+        "startChar": 59,
+        "endLine": 41,
+        "endChar": 79
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155f5d13_95ac80e6",
+        "filename": "platform/ext/common/core_ext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "Please use lower-cases. Hungarian notation is not preferred in TF-M.\nvoid fpu_init(void) looks better.\n\nBesides, please add function description.\nFor example, if you expect developers to call fpu_init() in low-level system init before CP10/CP11 is accessed, please highlight this.",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261643f8_1e714f35",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "A bit concerned about it.\nIIUC, core_ext.c is implemented from the perspective of SPE. Is it sensible to let platform_ns directly build core_ext.c?\nFor example, NSACR is RAZ/WI when accessed as Non-secure.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 94
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e433450_56870456",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T03:32:49Z",
+      "side": 1,
+      "message": "If bl2 enables FP already, shall platform_s perform it again?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 98
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
