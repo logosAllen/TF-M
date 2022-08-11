@@ -70,6 +70,30 @@
       },
       "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8d2de2_0ee9a29e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-08-11T09:10:24Z",
+      "side": 1,
+      "message": "You are not correct about RAM, because driver also need information about buffer size and optional erase value if you want to customize erase behavior. So, it\u0027s similar to NAND case.\n\nTFM_HAL_ITS_FLASH_DRIVER is CMSIS driver in NAND/NOR cases that is not compatible with ITS flash driver API. So, it\u0027s another ITS flash driver specific structure - same idea as RAM. The only difference is that CMSIS driver is the only data which is used by NOR driver.\n\nIn general ITS_FLASH_DEV is pointer to driver specific instance data type. Steps to create custom driver (use TFM_HAL_ITS_FLASH_OPS/TFM_HAL_PS_FLASH_OPS):\n1. You define structure/data type (aka custom_driver_instance_t in this description) that holds everything your driver needs.\n2. Create instance of your flash driver for ITS/PS by defining variable custom_driver_instance_t, and assigning this variable to TFM_HAL_ITS_FLASH_DRIVER/TFM_HAL_PS_FLASH_DRIVER.\n3. Assign custom_driver_instance_t to TFM_HAL_ITS_FLASH_DRIVER_TYPE/TFM_HAL_PS_FLASH_DRIVER_TYPE.\n4. Provide driver implementation of ITS flash driver API by defining its_flash_ops_t variable that provides ITS flash driver operations.\n\nTFM_HAL_ITS_FLASH_OPS is a tool to define ITS_FLASH_OPS outside of platform independent code.",
+      "parentUuid": "8f513014_3004febb",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
