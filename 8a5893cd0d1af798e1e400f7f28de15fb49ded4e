@@ -26,6 +26,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14bc0738_50b3951e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-08-11T04:06:42Z",
+      "side": 1,
+      "message": "This issue is reported when I tried to support FPU with ARMCLANG. CP10CP11 will be accessed right before jumping into \"main\". So it\u0027s too late to set them in tfm_core_init.",
+      "parentUuid": "29d9e533_c548b0ec",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f87224c_f6630f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-08-11T04:06:42Z",
+      "side": 1,
+      "message": "Thanks David for the review!\nI\u0027ll update the patch later for your comments. 😊",
+      "revId": "8a5893cd0d1af798e1e400f7f28de15fb49ded4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4be9085_f4fed21a",
         "filename": "platform/ext/common/core_ext.c",
         "patchSetId": 1
