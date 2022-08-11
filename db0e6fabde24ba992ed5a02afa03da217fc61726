@@ -289,6 +289,24 @@
       "parentUuid": "f6ab8bf0_50bc5023",
       "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abe45b9_0080d1eb",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T08:44:44Z",
+      "side": 1,
+      "message": "Thanks for clarification.\nSince it is coupled with manifest tool implementation, instead of TF-M build system requirements, I\u0027d like to withdraw the suggestion to put them in a separated file. It makes sense to me now to keep them in the manifest parse file.\nProbably you can add more comments in the manifest parse file.",
+      "parentUuid": "2a250d27_86b3f880",
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
