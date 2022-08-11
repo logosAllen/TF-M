@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8370646c_6ebe13f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-08-11T02:25:43Z",
+      "side": 1,
+      "message": "Currently, no.\nheap needs CONFIG_TFM_PARTITION_META.",
+      "parentUuid": "57cd8899_d9b061f9",
+      "revId": "5b0332735233cba1ba030fc5e810522609bba0b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaed57b6_1a0863b5",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe5d74d_c214fa55",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-08-11T02:25:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aaed57b6_1a0863b5",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "5b0332735233cba1ba030fc5e810522609bba0b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e3ce57_766f63bd",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-08-10T10:03:36Z",
       "side": 1,
       "message": "Why adding it in the backend configs, as the default values are the same as the check_config.cmake?",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "5b0332735233cba1ba030fc5e810522609bba0b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329e3346_52f9157e",
+        "filename": "config/tfm_sfn_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-08-11T02:25:43Z",
+      "side": 1,
+      "message": "because I want to add it with CONFIG_TFM_PARTITION_META.\nwill it have some bad influence if add it here?",
+      "parentUuid": "68e3ce57_766f63bd",
       "range": {
         "startLine": 17,
         "startChar": 4,
