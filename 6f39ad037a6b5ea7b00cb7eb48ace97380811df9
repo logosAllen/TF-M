@@ -34,6 +34,24 @@
       "parentUuid": "c246700d_215acdce",
       "revId": "6f39ad037a6b5ea7b00cb7eb48ace97380811df9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b244e4c_9b4d72c4",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_cmsdk_mps2_an521.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-08-11T09:31:35Z",
+      "side": 0,
+      "message": "LGTM. Maybe we can put that setting into a common place later, to avoid source duplication, but currently this solution is just fine for me.",
+      "parentUuid": "d720dfea_f844a74c",
+      "revId": "6f39ad037a6b5ea7b00cb7eb48ace97380811df9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
