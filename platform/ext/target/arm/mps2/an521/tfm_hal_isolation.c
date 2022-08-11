@@ -150,6 +150,33 @@ const struct mpu_armv8m_region_cfg_t region_cfg[] = {
 #endif /* TFM_LVL == 3 */
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
+#ifdef TFM_FIH_PROFILE_ON
+fih_int tfm_hal_verify_static_boundaries(void)
+{
+    fih_int fih_rc = FIH_FAILURE;
+    uint8_t i;
+
+    /* Repeat the verification to mitigate instruction skip */
+    for (i = 0; i < 10; i++) {
+        /* Verify isolation boundaries between SPE and NSPE */
+        FIH_CALL(verify_sau_and_idau_cfg, fih_rc);
+        if (fih_not_eq(fih_rc, fih_int_encode(ARM_DRIVER_OK))) {
+            FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
+        }
+        FIH_CALL(verify_mpc_cfg, fih_rc);
+        if (fih_not_eq(fih_rc, fih_int_encode(ARM_DRIVER_OK))) {
+            FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
+        }
+        FIH_CALL(verify_ppc_cfg, fih_rc);
+        if (fih_not_eq(fih_rc, fih_int_encode(ARM_DRIVER_OK))) {
+            FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
+        }
+    }
+
+    FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
+}
+#endif /* TFM_FIH_PROFILE_ON */
+
 FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(void)
 {
     fih_int fih_rc = FIH_FAILURE;
