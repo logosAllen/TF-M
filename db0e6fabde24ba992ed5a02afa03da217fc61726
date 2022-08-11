@@ -79,6 +79,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efbd38ee_ff4c9b72",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T03:31:18Z",
+      "side": 1,
+      "message": "Hmmm, don\u0027t quite understand the question.\n\nMandatory/static configurations are hard-coded here.\nOthers are dynamic, basically configs of SPs.\nThere would be put here only when the SP is enabled.",
+      "parentUuid": "132585df_a3eaee3b",
+      "range": {
+        "startLine": 8,
+        "startChar": 3,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be1b7205_b7c92ba8",
         "filename": "tools/manifest_config.h.in",
         "patchSetId": 4
@@ -96,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d24cb856_fc40b096",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T03:31:18Z",
+      "side": 1,
+      "message": "Hmm, sorry, can\u0027t quite understand again.",
+      "parentUuid": "be1b7205_b7c92ba8",
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d16b294_79b75c9c",
         "filename": "tools/manifest_config.h.in",
         "patchSetId": 4
@@ -107,6 +149,24 @@
       "writtenOn": "2022-08-11T02:18:49Z",
       "side": 1,
       "message": "Shall it also be mentioned in manifest tool docs?",
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e69b2b_1c4fa2e4",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-11T03:31:18Z",
+      "side": 1,
+      "message": "Well, this is about build system.\nThe manifest tool user guide focuses more on the format of the input files.\nI\u0027ll check. If I didn\u0027t update it, take the answer as NO.",
+      "parentUuid": "4d16b294_79b75c9c",
       "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
