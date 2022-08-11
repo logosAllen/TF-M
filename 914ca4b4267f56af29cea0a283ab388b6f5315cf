@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "537a59c1_bac1b134",
+        "filename": "secure_fw/partitions/platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-08-11T09:43:04Z",
+      "side": 1,
+      "message": "should be CMAKE_SOURCE_DIR?",
+      "revId": "914ca4b4267f56af29cea0a283ab388b6f5315cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd3c27f1_a90fbf8c",
         "filename": "secure_fw/partitions/platform/CMakeLists.txt",
         "patchSetId": 1
