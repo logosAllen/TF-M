@@ -46,6 +46,30 @@
       },
       "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f513014_3004febb",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-11T03:24:55Z",
+      "side": 1,
+      "message": "For different kinds of flash, the content of ITS_FLASH_DEV can be different.\nFor RAM, its_flash_ram_dev is only a buffer.\nFor NOR flash, ITS_FLASH_DEV  is defined as TFM_HAL_ITS_FLASH_DRIVER which is the flash driver itself.\nFor NAND flash, ITS_FLASH_DEV is defined as its_flash_nand_dev which is a structure that contains a write buffer, a flash driver and so on.\nSo for the unknown TFM_HAL_ITS_FLASH_OPS flash, it is hard to say whether it behaves like NOR flash. So assigning ITS_FLASH_DEV  to TFM_HAL_ITS_FLASH_DRIVER which is the unknown flash driver like NOR flash may not work if the flash also needs a buffer like NAND flash.",
+      "parentUuid": "d8adfc00_7f9e93e2",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
