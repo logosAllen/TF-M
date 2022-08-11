@@ -34,6 +34,81 @@
       "parentUuid": "64307757_c17b29bc",
       "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2092d2a5_6e9f2661",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T02:18:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6de6a010_309a9b3f",
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132585df_a3eaee3b",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T02:18:49Z",
+      "side": 1,
+      "message": "How to distinguish which configurations are mandatory?",
+      "range": {
+        "startLine": 8,
+        "startChar": 3,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1b7205_b7c92ba8",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T02:18:49Z",
+      "side": 1,
+      "message": "If it sounds redundant to specify usage of each line, perhaps we can ask readers to refer to config_default.cmake for the config flag details.",
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d16b294_79b75c9c",
+        "filename": "tools/manifest_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-11T02:18:49Z",
+      "side": 1,
+      "message": "Shall it also be mentioned in manifest tool docs?",
+      "revId": "db0e6fabde24ba992ed5a02afa03da217fc61726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
