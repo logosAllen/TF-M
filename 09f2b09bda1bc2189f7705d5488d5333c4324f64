@@ -74,6 +74,30 @@
       },
       "revId": "09f2b09bda1bc2189f7705d5488d5333c4324f64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e67c8bb_69a888fb",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_cmsdk_mps2_an521.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-08-12T02:03:28Z",
+      "side": 1,
+      "message": "OK, but isolation level 3 is not supported for FPU now.",
+      "parentUuid": "e6039b82_39071398",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "09f2b09bda1bc2189f7705d5488d5333c4324f64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
