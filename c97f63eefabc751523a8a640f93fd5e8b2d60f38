@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3641747_01488682",
+        "filename": "platform/ext/common/tfm_hal_its.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-08-15T14:54:34Z",
+      "side": 1,
+      "message": "Currently tfm_hal_its.c also declares TFM_HAL_ITS_FLASH_DRIVER to implement conversion of sector size into block size through TFM_HAL_ITS_SECTORS_PER_BLOCK, but this conversion works for NOR/NAND only.\n\nIdeally TFM_HAL_ITS_SECTORS_PER_BLOCK should be removed in favor of TFM_HAL_ITS_BLOCK_SIZE. I think it should simplify development of platform specific ITS driver that uses non-uniform flash storage without changing default implementations of its_flash_nand/its_flash_nor drivers.",
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

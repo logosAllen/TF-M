@@ -118,6 +118,30 @@
       },
       "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a782f8_4817ebdd",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-08-15T14:54:34Z",
+      "side": 1,
+      "message": "So, it\u0027s look like we are talking about the same thing. :)\n\n\u003e\"So I suggest leaving it to the user to define ITS_FLASH_DEV in case of TFM_HAL_ITS_FLASH_OPS. The user may create a header file named its_flash_xxx.h under secure_fw\\partitions\\internal_trusted_storage\\flash\\ in which define its needed structure.\"\nI don\u0027t think it\u0027s good to add platform specific driver to platform independent code.\n\nI moved declaration of TFM_HAL_ITS_FLASH_DRIVER from tfm_hal_its.h to its_flash.h (see https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/16214/2..4). I hope this change simplify understanding of a new concept.\n\nYou can implement platform specific ITS driver:\n1. Declare TFM_HAL_ITS_FLASH_OPS, TFM_HAL_ITS_FLASH_DRIVER and TFM_HAL_ITS_FLASH_DRIVER_TYPE in platform\\ext\\target\\...\\flash_layout.h. This allows to defines ITS_FLASH_DEV through TFM_HAL_ITS_FLASH_DRIVER using current patch.\n2. Provide custom driver implementation in platform\\ext\\target\\...\\its_flash_xxx.c. By defining TFM_HAL_ITS_FLASH_OPS, TFM_HAL_ITS_FLASH_DRIVER.\n\nExample:\nflash_layout.h:\n#define TFM_HAL_ITS_FLASH_DRIVER        its_flash_xxx_instance_its\n#define TFM_HAL_ITS_FLASH_DRIVER_TYPE   struct its_flash_xxx_instance_t\n#define TFM_HAL_ITS_FLASH_OPS           its_flash_fs_ops_xxx\n\nits_flash_xxx.h:\nstruct its_flash_xxx_instance_t {\n  uint8_t buffer[0x100];\n  // ... other stuff\n};\n\nextern const struct its_flash_ops_t ifx_its_flash_fs_ops_xxx;\n\nits_flash_xxx.c:\nconst struct its_flash_ops_t ifx_its_flash_fs_ops_xxx \u003d {\n  // ITS flash driver xxx implementation\n};\n\n// flash driver xxx instance for ITS\nstruct its_flash_xxx_instance_t its_flash_xxx_instance_its \u003d {\n};",
+      "parentUuid": "82bff7a7_9bbe744b",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
