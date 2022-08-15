@@ -94,6 +94,30 @@
       },
       "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bff7a7_9bbe744b",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-15T03:23:05Z",
+      "side": 1,
+      "message": "Well, yes, of course, not only the buffer but also the buffer size is also the necessary information for RAM(a buffer should of course have its size 😊), but that is not the key point of my question!\nThe TFM_HAL_ITS_FLASH_DRIVER is the driver itself. But what is needed in the ITS_FLASH_DEV is all the content that is needed for ITS flash operations. For example, the its_flash_fs_ops_t.write function needs to flash the data into device. For NOR flash, it calls the flash driver directly to flash data to device while for NAND flash, it holds the data for one block in a buffer and flush the data to device after the write to the block is finished. So for NAND flash, ITS_FLASH_DEV not only needs the flash driver, but also needs some additional contents like the buffer. The same case can happen on TFM_HAL_ITS_FLASH_OPS: custom_driver_instance_t TFM_HAL_ITS_FLASH_DRIVER may not hold everything the its_flash_fs_ops_t needs as you expected.\n\nSo I suggest leaving it to the user to define ITS_FLASH_DEV in case of TFM_HAL_ITS_FLASH_OPS. The user may create a header file named its_flash_xxx.h undersecure_fw\\partitions\\internal_trusted_storage\\flash\\ in which define its needed structure.",
+      "parentUuid": "2c8d2de2_0ee9a29e",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
