@@ -16,6 +16,24 @@
       "message": "Looking at tfm_secure_api.h itself, there are some conditionals that are used towards the top that look like they can be cleaned up:\n#ifdef CONFIG_TFM_USE_TRUSTZONE\n#include \u003carm_cmse.h\u003e\n#endif\n#include \"tfm_arch.h\"\n#include \"tfm_api.h\"\n#include \"utilities.h\"\n#include \"tfm_boot_status.h\"\n#include \"psa/service.h\"\n#ifdef TFM_PSA_API\n#include \"svc_num.h\"\n#else\n#include \"tfm_core_svc.h\"\n#endif /* TFM_PSA_API */\n\ngiven that check_config.cmake has these lines:\ntfm_invalid_config(TFM_LIB_MODEL AND NOT CONFIG_TFM_USE_TRUSTZONE)\ntfm_invalid_config(TFM_LIB_MODEL AND TFM_PSA_API)\n",
       "revId": "3f0d3297889a00ea2365822462ee64214074d2a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89984421_b33ad5b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-15T02:59:08Z",
+      "side": 1,
+      "message": "Yep, absolutely.",
+      "parentUuid": "f15178f5_83b8e40f",
+      "revId": "3f0d3297889a00ea2365822462ee64214074d2a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
