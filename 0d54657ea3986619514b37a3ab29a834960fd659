@@ -16,6 +16,121 @@
       "message": "LGTM",
       "revId": "0d54657ea3986619514b37a3ab29a834960fd659",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f780ae8a_c329b30f",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-15T03:24:42Z",
+      "side": 1,
+      "message": "It is confusing here.\nAre you suggesting AN521 and AN522 also fails to trigger secure interrupt?\nIt can be unnecessary to mention AN521 or AN522.\nJust mention that\n\nWhen FPU tests are running on Musca-S1, secure interrupt cannot be triggered due to an unknown issue.",
+      "range": {
+        "startLine": 36,
+        "startChar": 75,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "0d54657ea3986619514b37a3ab29a834960fd659",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ab3828_c0facf09",
+        "filename": "platform/ext/target/arm/mps3/an552/tfm_hal_platform.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-15T03:24:42Z",
+      "side": 1,
+      "message": "ARoT",
+      "range": {
+        "startLine": 77,
+        "startChar": 29,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "0d54657ea3986619514b37a3ab29a834960fd659",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632eb2f9_2cc37ee6",
+        "filename": "platform/ext/target/arm/mps3/an552/tfm_hal_platform.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-15T03:24:42Z",
+      "side": 1,
+      "message": "\"xxx service secure unprivileged thread\" is a bit confusing.\nSP is actually running as a thread/process while ARoT service is part of SP. It also mix the concepts of threads and ARoT service.\nBesides, this sentence is a bit long.\n\nWhat about:\n\nAt isolation level 2, FPU tests are running in unprivileged mode as an ARoT service.\nSet SCB.CCR.USERSETMPEND as 1 to allow FPU tests to access STIR register.",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "0d54657ea3986619514b37a3ab29a834960fd659",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3739be5d_5d3b40ec",
+        "filename": "platform/ext/target/arm/mps3/an552/tfm_hal_platform.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-15T03:24:42Z",
+      "side": 1,
+      "message": "At isolation level 1",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "0d54657ea3986619514b37a3ab29a834960fd659",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922f20c1_3291fed4",
+        "filename": "platform/ext/target/arm/musca_s1/config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-15T03:24:42Z",
+      "side": 1,
+      "message": "Sorry for misleading you to move check into config.cmake.\nAccording to https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/check_config.cmake#n138, it looks better to move this check into Musca-S1 specific check_config.cmake.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 7
+      },
+      "revId": "0d54657ea3986619514b37a3ab29a834960fd659",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
