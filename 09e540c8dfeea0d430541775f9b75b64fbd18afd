@@ -16,6 +16,24 @@
       "message": "Hi Andersson, sorry for putting a CR-1 here. I\u0027d like to block the merge before everything works well on Nordic.",
       "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4107b87_9050f37c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-08-15T07:57:23Z",
+      "side": 1,
+      "message": "Makes sense. I\u0027ll look into why the nordic platform is currently broken and will update once it is back again.",
+      "parentUuid": "0185abc6_a6328abb",
+      "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
