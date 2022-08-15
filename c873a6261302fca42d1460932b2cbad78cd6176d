@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4652b929_303abe05",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-15T15:58:18Z",
+      "side": 1,
+      "message": "Please align with above line",
+      "range": {
+        "startLine": 39,
+        "startChar": 66,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "c873a6261302fca42d1460932b2cbad78cd6176d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4257aa_b9e95d21",
+        "filename": "platform/ext/target/arm/rss/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-15T15:58:18Z",
+      "side": 1,
+      "message": "Any specific reason for code region size reduction?",
+      "range": {
+        "startLine": 114,
+        "startChar": 38,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "c873a6261302fca42d1460932b2cbad78cd6176d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
