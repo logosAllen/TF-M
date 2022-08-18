@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56606422_fbbf3290",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-18T03:23:26Z",
+      "side": 1,
+      "message": "I notice that both buffers are only used in platform_sp_ioctl_psa_api().\nCurrently they will be located in platform SP stack when platform_sp_ioctl_psa_api() is called. If IIUC, those buffers will be allocated in data section if they are defined as static buffer here. Although both buffers are small, it may be a waste if platform_sp_ioctl_psa_api() is rarely called.\n\nMay I know why those buffers are moved here? Is platform SP stack too small to hold those buffers if the size is increased?",
+      "revId": "32ebdf8d3740e59358cc330e2b87baa083ba7f68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
