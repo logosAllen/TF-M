@@ -16,6 +16,24 @@
       "message": "I notice that both buffers are only used in platform_sp_ioctl_psa_api().\nCurrently they will be located in platform SP stack when platform_sp_ioctl_psa_api() is called. If IIUC, those buffers will be allocated in data section if they are defined as static buffer here. Although both buffers are small, it may be a waste if platform_sp_ioctl_psa_api() is rarely called.\n\nMay I know why those buffers are moved here? Is platform SP stack too small to hold those buffers if the size is increased?",
       "revId": "32ebdf8d3740e59358cc330e2b87baa083ba7f68",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5240450_c4918379",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-08-18T06:49:27Z",
+      "side": 1,
+      "message": "Corstone1000 heavily uses ioctl API for communications specific to the platform from the non-secure core.\n\nWe require a buffer 256B so thought it\u0027s not a good idea to store it as a stack variable. Ideally, the space should be allocated from the heap but not sure which API is used in TF-M for heap allocation in the service, and also not sure how common it is to use dynamic memory allocation.\n\nJust a general question on stacks. Which stack is used by the services, MSP or PSP stack? In isolation level 2, I think at least AppRoT services (PS) would use the PSP stack?",
+      "parentUuid": "56606422_fbbf3290",
+      "revId": "32ebdf8d3740e59358cc330e2b87baa083ba7f68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
