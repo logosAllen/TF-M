@@ -142,6 +142,30 @@
       },
       "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed196a5_082929a0",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-18T04:17:05Z",
+      "side": 1,
+      "message": "Does its_flash_xxx_instance_t should always context all the information for the flash ops? I mean no other context is required except the TFM_HAL_ITS_FLASH_DRIVER itself to implement the APIs defined by its_flash_fs_ops_t just like NOR flash case? If it is, then that is an implicit rule for users in the implementation.\n\nComparing with this port effort, why not align the flash driver to the existing flash driver shim layer: CMSIS Flash driver directly?  The alignment work should be an easy work.",
+      "parentUuid": "13a782f8_4817ebdd",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "7cf01f279df38e804b1e5ea8f55b7ccd120d7454",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
