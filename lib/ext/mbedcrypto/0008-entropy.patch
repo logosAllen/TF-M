@@ -1,0 +1,212 @@
+From 212936240df3a75d8c1998dcf3b1b495a6ca631c Mon Sep 17 00:00:00 2001
+From: Summer Qin <summer.qin@arm.com>
+Date: Thu, 18 Aug 2022 14:27:43 +0800
+Subject: [PATCH] entropy
+
+Signed-off-by: Summer Qin <summer.qin@arm.com>
+---
+ include/mbedtls/entropy.h |  8 ++++
+ library/entropy.c         | 87 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 95 insertions(+)
+
+diff --git a/include/mbedtls/entropy.h b/include/mbedtls/entropy.h
+index 14e8b31c..a16b2df7 100644
+--- a/include/mbedtls/entropy.h
++++ b/include/mbedtls/entropy.h
+@@ -27,6 +27,10 @@
+ 
+ #include <stddef.h>
+ 
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++#include "psa/crypto.h"
++#endif
++
+ #if defined(MBEDTLS_SHA512_C) && !defined(MBEDTLS_ENTROPY_FORCE_SHA256)
+ #include "mbedtls/sha512.h"
+ #define MBEDTLS_ENTROPY_SHA512_ACCUMULATOR
+@@ -122,10 +126,14 @@ typedef struct mbedtls_entropy_context
+     int MBEDTLS_PRIVATE(accumulator_started); /* 0 after init.
+                               * 1 after the first update.
+                               * -1 after free. */
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++    psa_hash_operation_t MBEDTLS_PRIVATE(operation);
++#else
+ #if defined(MBEDTLS_ENTROPY_SHA512_ACCUMULATOR)
+     mbedtls_sha512_context  MBEDTLS_PRIVATE(accumulator);
+ #elif defined(MBEDTLS_ENTROPY_SHA256_ACCUMULATOR)
+     mbedtls_sha256_context  MBEDTLS_PRIVATE(accumulator);
++#endif
+ #endif
+     int             MBEDTLS_PRIVATE(source_count); /* Number of entries used in source. */
+     mbedtls_entropy_source_state    MBEDTLS_PRIVATE(source)[MBEDTLS_ENTROPY_MAX_SOURCES];
+diff --git a/library/entropy.c b/library/entropy.c
+index 08c5bd7d..e0e9ece3 100644
+--- a/library/entropy.c
++++ b/library/entropy.c
+@@ -59,9 +59,19 @@ void mbedtls_entropy_init( mbedtls_entropy_context *ctx )
+ 
+     ctx->accumulator_started = 0;
+ #if defined(MBEDTLS_ENTROPY_SHA512_ACCUMULATOR)
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++    ctx->operation = psa_hash_operation_init();
++    psa_hash_setup(&ctx->operation, PSA_ALG_SHA_512);
++#else
+     mbedtls_sha512_init( &ctx->accumulator );
++#endif
++#else
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++    ctx->operation = psa_hash_operation_init();
++    psa_hash_setup(&ctx->operation, PSA_ALG_SHA_256);
+ #else
+     mbedtls_sha256_init( &ctx->accumulator );
++#endif
+ #endif
+ 
+     /* Reminder: Update ENTROPY_HAVE_STRONG in the test files
+@@ -97,11 +107,16 @@ void mbedtls_entropy_free( mbedtls_entropy_context *ctx )
+ #if defined(MBEDTLS_THREADING_C)
+     mbedtls_mutex_free( &ctx->mutex );
+ #endif
++
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++    psa_hash_abort(&ctx->operation);
++#else
+ #if defined(MBEDTLS_ENTROPY_SHA512_ACCUMULATOR)
+     mbedtls_sha512_free( &ctx->accumulator );
+ #else
+     mbedtls_sha256_free( &ctx->accumulator );
+ #endif
++#endif
+ #if defined(MBEDTLS_ENTROPY_NV_SEED)
+     ctx->initial_entropy_run = 0;
+ #endif
+@@ -159,11 +174,23 @@ static int entropy_update( mbedtls_entropy_context *ctx, unsigned char source_id
+     if( use_len > MBEDTLS_ENTROPY_BLOCK_SIZE )
+     {
+ #if defined(MBEDTLS_ENTROPY_SHA512_ACCUMULATOR)
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++        size_t hash_length;
++        if ((ret = psa_hash_compute(PSA_ALG_SHA_512, data, len, tmp, PSA_HASH_LENGTH(PSA_ALG_SHA_512), &hash_length)) != 0)
++            goto cleanup;
++#else
+         if( ( ret = mbedtls_sha512( data, len, tmp, 0 ) ) != 0 )
+             goto cleanup;
++#endif
++#else
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++        size_t hash_length;
++        if ((ret = psa_hash_compute(PSA_ALG_SHA_256, data, len, tmp, PSA_HASH_LENGTH(PSA_ALG_SHA_256), &hash_length)) != 0)
++            goto cleanup;
+ #else
+         if( ( ret = mbedtls_sha256( data, len, tmp, 0 ) ) != 0 )
+             goto cleanup;
++#endif
+ #endif
+         p = tmp;
+         use_len = MBEDTLS_ENTROPY_BLOCK_SIZE;
+@@ -178,6 +205,19 @@ static int entropy_update( mbedtls_entropy_context *ctx, unsigned char source_id
+      * gather entropy eventually execute this code.
+      */
+ #if defined(MBEDTLS_ENTROPY_SHA512_ACCUMULATOR)
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++    ctx->operation = psa_hash_operation_init();
++    if (ctx->accumulator_started == 0) {
++        ctx->operation = psa_hash_operation_init();
++        if ((ret = psa_hash_setup(&ctx->operation, PSA_ALG_SHA_512)) != 0)
++            goto cleanup;
++    }
++    else
++        ctx->accumulator_started = 1;
++    if ((ret = psa_hash_update(&ctx->operation, header, 2)) != 0)
++        goto cleanup;
++    ret = psa_hash_update(&ctx->operation, p, use_len);
++#else
+     if( ctx->accumulator_started == 0 &&
+         ( ret = mbedtls_sha512_starts( &ctx->accumulator, 0 ) ) != 0 )
+         goto cleanup;
+@@ -186,6 +226,19 @@ static int entropy_update( mbedtls_entropy_context *ctx, unsigned char source_id
+     if( ( ret = mbedtls_sha512_update( &ctx->accumulator, header, 2 ) ) != 0 )
+         goto cleanup;
+     ret = mbedtls_sha512_update( &ctx->accumulator, p, use_len );
++#endif/* MBEDTLS_PSA_CRYPTO_C */
++#else
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++    if (ctx->accumulator_started == 0) {
++        ctx->operation = psa_hash_operation_init();
++        if ((ret = psa_hash_setup(&ctx->operation, PSA_ALG_SHA_256)) != 0)
++            goto cleanup;
++    }
++    else
++        ctx->accumulator_started = 1;
++    if ((ret = psa_hash_update(&ctx->operation, header, 2)) != 0)
++        goto cleanup;
++    ret = psa_hash_update(&ctx->operation, p, use_len);
+ #else
+     if( ctx->accumulator_started == 0 &&
+         ( ret = mbedtls_sha256_starts( &ctx->accumulator, 0 ) ) != 0 )
+@@ -195,6 +248,7 @@ static int entropy_update( mbedtls_entropy_context *ctx, unsigned char source_id
+     if( ( ret = mbedtls_sha256_update( &ctx->accumulator, header, 2 ) ) != 0 )
+         goto cleanup;
+     ret = mbedtls_sha256_update( &ctx->accumulator, p, use_len );
++#endif /* MBEDTLS_PSA_CRYPTO_C */
+ #endif
+ 
+ cleanup:
+@@ -351,6 +405,20 @@ int mbedtls_entropy_func( void *data, unsigned char *output, size_t len )
+     memset( buf, 0, MBEDTLS_ENTROPY_BLOCK_SIZE );
+ 
+ #if defined(MBEDTLS_ENTROPY_SHA512_ACCUMULATOR)
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++    size_t hash_length;
++    if ((ret = psa_hash_finish(&ctx->operation, buf, PSA_HASH_LENGTH(PSA_ALG_SHA_512), &hash_length)) != 0)
++        goto exit;
++
++    psa_hash_abort(&ctx->operation);
++    if ((ret = psa_hash_setup(&ctx->operation, PSA_ALG_SHA_512)) != 0)
++        goto exit;
++    if ((ret = psa_hash_update(&ctx->operation, buf, MBEDTLS_ENTROPY_BLOCK_SIZE)) != 0)
++        goto exit;
++
++    if ((ret = psa_hash_compute(PSA_ALG_SHA_512, buf, MBEDTLS_ENTROPY_BLOCK_SIZE, buf, PSA_HASH_LENGTH(PSA_ALG_SHA_512), &hash_length)) != 0)
++        goto exit;
++#else
+     /*
+      * Note that at this stage it is assumed that the accumulator was started
+      * in a previous call to entropy_update(). If this is not guaranteed, the
+@@ -376,7 +444,25 @@ int mbedtls_entropy_func( void *data, unsigned char *output, size_t len )
+     if( ( ret = mbedtls_sha512( buf, MBEDTLS_ENTROPY_BLOCK_SIZE,
+                                     buf, 0 ) ) != 0 )
+         goto exit;
++#endif /* MBEDTLS_PSA_CRYPTO_C */
+ #else /* MBEDTLS_ENTROPY_SHA512_ACCUMULATOR */
++#if defined(MBEDTLS_PSA_CRYPTO_C)
++
++    size_t hash_length;
++    if ((ret = psa_hash_finish(&ctx->operation, buf, PSA_HASH_LENGTH(PSA_ALG_SHA_256), &hash_length)) != 0)
++        goto exit;
++
++    psa_hash_abort(&ctx->operation);
++    if ((ret = psa_hash_setup(&ctx->operation, PSA_ALG_SHA_256)) != 0)
++        goto exit;
++
++    if ((ret = psa_hash_update(&ctx->operation, buf, MBEDTLS_ENTROPY_BLOCK_SIZE)) != 0)
++        goto exit;
++
++    if ((ret = psa_hash_compute(PSA_ALG_SHA_256, buf, MBEDTLS_ENTROPY_BLOCK_SIZE, buf, PSA_HASH_LENGTH(PSA_ALG_SHA_256), &hash_length)) != 0)
++        goto exit;
++
++#else
+     if( ( ret = mbedtls_sha256_finish( &ctx->accumulator, buf ) ) != 0 )
+         goto exit;
+ 
+@@ -397,6 +483,7 @@ int mbedtls_entropy_func( void *data, unsigned char *output, size_t len )
+     if( ( ret = mbedtls_sha256( buf, MBEDTLS_ENTROPY_BLOCK_SIZE,
+                                     buf, 0 ) ) != 0 )
+         goto exit;
++#endif /* MBEDTLS_PSA_CRYPTO_C */
+ #endif /* MBEDTLS_ENTROPY_SHA512_ACCUMULATOR */
+ 
+     for( i = 0; i < ctx->source_count; i++ )
+-- 
+2.17.1
+
