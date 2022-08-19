@@ -34,6 +34,24 @@
       "parentUuid": "56606422_fbbf3290",
       "revId": "32ebdf8d3740e59358cc330e2b87baa083ba7f68",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e847529_08219f34",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-19T08:42:57Z",
+      "side": 1,
+      "message": "It should be PSP for all the SPs.\n\nTF-M hasn\u0027t support heap or dynamic memory allocation yet. So IIUC, the local buffers will be directly located in the data section and therefore increase the ram consumption no matter whether this API is used heavily or not.\n\nAccording to https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/platform/tfm_platform.yaml#n15, platform SP stack size is by default 0x500 byte. Not sure if it is risky to hold 2 256-byte buffers.\n\nIt looks fine to me if these 2 buffers are moved to heap from stack, since those 2 buffers are only 128 bytes by default and it won\u0027t impact the memory footprint too much.\nI\u0027m just wondering if platform SP stack can be shrunk after these 2 buffers are moved to heap, for example 0x480? Therefore the total memory footprint keeps the same.",
+      "parentUuid": "d5240450_c4918379",
+      "revId": "32ebdf8d3740e59358cc330e2b87baa083ba7f68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
