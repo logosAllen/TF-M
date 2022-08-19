@@ -1,7 +1,7 @@
-From 2065eadd240c6d7fcf1a3e8f61f814496ae09bcc Mon Sep 17 00:00:00 2001
+From 75a70dd6dfbd280e74b272416c8a32c2efe8efda Mon Sep 17 00:00:00 2001
 From: Raef Coles <raef.coles@arm.com>
 Date: Tue, 19 Jul 2022 11:12:30 +0100
-Subject: [PATCH 6/9] Add TF-M builtin key driver
+Subject: [PATCH 06/10] Add TF-M builtin key driver
 
 Signed-off-by: Raef Coles <raef.coles@arm.com>
 ---
@@ -10,7 +10,7 @@ Signed-off-by: Raef Coles <raef.coles@arm.com>
  2 files changed, 104 insertions(+), 2 deletions(-)
 
 diff --git a/library/psa_crypto.c b/library/psa_crypto.c
-index 0e33f409c..8cc5629f9 100644
+index 0e33f409..8cc5629f 100644
 --- a/library/psa_crypto.c
 +++ b/library/psa_crypto.c
 @@ -86,6 +86,11 @@
@@ -39,7 +39,7 @@ index 0e33f409c..8cc5629f9 100644
          psa_unlock_key_slot( *p_slot );
          *p_slot = NULL;
 diff --git a/library/psa_crypto_driver_wrappers.c b/library/psa_crypto_driver_wrappers.c
-index a93e155ba..72bb6d3d0 100644
+index a93e155b..72bb6d3d 100644
 --- a/library/psa_crypto_driver_wrappers.c
 +++ b/library/psa_crypto_driver_wrappers.c
 @@ -55,6 +55,18 @@

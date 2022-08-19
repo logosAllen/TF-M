@@ -1,8 +1,8 @@
-From 3d4b0805dc8ae9e3116ce264cd9218e220f0d011 Mon Sep 17 00:00:00 2001
+From e814c6b885406159dac9806c4114abe1eb418fe5 Mon Sep 17 00:00:00 2001
 From: Antonio de Angelis <Antonio.deAngelis@arm.com>
 Date: Tue, 2 Aug 2022 13:05:05 +0200
-Subject: [PATCH 8/9] CC3XX: Manually enforce no-software builtin fallback when
- CC3XX is available
+Subject: [PATCH 08/10] CC3XX: Manually enforce no-software builtin fallback
+ when CC3XX is available
 
 This wil be enforced by the autogen framework eventually, but for the time
 being we need to manually enforce it for the CC3XX driver only to make sure
@@ -14,7 +14,7 @@ Signed-off-by: Antonio de Angelis <antonio.deangelis@arm.com>
  1 file changed, 51 insertions(+), 43 deletions(-)
 
 diff --git a/library/psa_crypto_driver_wrappers.c b/library/psa_crypto_driver_wrappers.c
-index 72bb6d3d0..984d43002 100644
+index 72bb6d3d..984d4300 100644
 --- a/library/psa_crypto_driver_wrappers.c
 +++ b/library/psa_crypto_driver_wrappers.c
 @@ -200,6 +200,7 @@ psa_status_t psa_driver_wrapper_sign_message(
