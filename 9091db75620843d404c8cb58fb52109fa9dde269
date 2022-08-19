@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce1c4d3_f3e0b4aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-08-19T21:19:14Z",
+      "side": 1,
+      "message": "Hi @Georgios, thanks for this, good catch!\n\nCould you also make sure that in cc3xx_chacha20_poly1305_finish(), the tag_size parameter (that is passed down the the poly1305 finish function) is validated like this:\n\n    if (context \u003d\u003d NULL || tag \u003d\u003d NULL ||\n        tag_length \u003d\u003d NULL || tag_size \u003c CC_POLY_BLOCK_SIZE_IN_BYTES) {\n        return PSA_ERROR_INVALID_ARGUMENT;\n    }\n\nbut I guess the most correct option would be:\n\n    if (context \u003d\u003d NULL || tag \u003d\u003d NULL ||\n        tag_length \u003d\u003d NULL || tag_size !\u003d CC_POLY_BLOCK_SIZE_IN_BYTES) {\n        return PSA_ERROR_INVALID_ARGUMENT;\n    }\n\ni.e. it needs to be exactly 16 bytes.",
+      "revId": "9091db75620843d404c8cb58fb52109fa9dde269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
