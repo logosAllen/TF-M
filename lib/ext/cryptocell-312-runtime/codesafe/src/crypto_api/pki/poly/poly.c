@@ -625,7 +625,7 @@ CCError_t PolyFinish(PolyState_t *state, uint8_t *tag, size_t tag_size)
 
     PkaFinishAndMutexUnlock(pkaRegsNum);
 
-    CC_PalMemCopy(tag, state->context.acc, sizeof(state->context.acc));
+    CC_PalMemCopy(tag, state->context.acc, tag_size);
 
     return CC_OK;
 }
