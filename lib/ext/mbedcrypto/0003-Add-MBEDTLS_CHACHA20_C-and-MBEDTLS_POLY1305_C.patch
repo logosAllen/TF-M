@@ -1,7 +1,7 @@
-From 208c9f963b9b35f2df5781436553a78a6c7d3a96 Mon Sep 17 00:00:00 2001
+From beca809cab35c18bdd4fe9a7f80a64e27099369c Mon Sep 17 00:00:00 2001
 From: Summer Qin <summer.qin@arm.com>
 Date: Thu, 30 Jun 2022 14:14:11 +0800
-Subject: [PATCH 3/9] Add MBEDTLS_CHACHA20_C and MBEDTLS_POLY1305_C
+Subject: [PATCH 03/10] Add MBEDTLS_CHACHA20_C and MBEDTLS_POLY1305_C
 
 MBEDTLS_CHACHA20_C and MBEDTLS_POLY1305_C are needed when
 PSA_WANT_ALG_CHACHA20_POLY1305 is defined.
@@ -12,7 +12,7 @@ Signed-off-by: Summer Qin <summer.qin@arm.com>
  1 file changed, 2 insertions(+)
 
 diff --git a/include/mbedtls/config_psa.h b/include/mbedtls/config_psa.h
-index 2a6672e17..3cb89009b 100644
+index 2a6672e1..3cb89009 100644
 --- a/include/mbedtls/config_psa.h
 +++ b/include/mbedtls/config_psa.h
 @@ -450,6 +450,8 @@ extern "C" {

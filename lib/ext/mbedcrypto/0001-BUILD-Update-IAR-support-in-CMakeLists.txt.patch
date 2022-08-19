@@ -1,7 +1,7 @@
-From a659b34c01ce475f8c780d434ea7e67d47943ed8 Mon Sep 17 00:00:00 2001
+From 2d1901cdefd3364e54fa78019aa0591727b4ba48 Mon Sep 17 00:00:00 2001
 From: TTornblom <thomas.tornblom@iar.com>
 Date: Thu, 16 Apr 2020 13:53:38 +0200
-Subject: [PATCH 1/9] BUILD: Update IAR support in CMakeLists.txt
+Subject: [PATCH 01/10] BUILD: Update IAR support in CMakeLists.txt
 
 Applied the same change as in mbed-crypto for using this as a sub
 project with the IAR toolchain.
@@ -12,7 +12,7 @@ Signed-off-by: TTornblom <thomas.tornblom@iar.com>
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 0d65b57b8..8d4646d7b 100644
+index 0d65b57b..8d4646d7 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -224,7 +224,10 @@ if(CMAKE_COMPILER_IS_CLANG)
