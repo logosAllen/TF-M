@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c300ae08_3ffa4b07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-08-22T02:24:31Z",
+      "side": 1,
+      "message": "Well, the desc here is not accurate. Let\u0027s change it into:\n\nThe heap logic assumes the contiguous memory is thread-private to ensure thread-safe - do not share the heap memory between threads or there would be logic errors.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "beabe99e6ec96bffd667a02fb4914aa238f728d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
