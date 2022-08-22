@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0609ce1_36bab258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-22T06:52:12Z",
+      "side": 1,
+      "message": "Some minor questions about the config details otherwise the config structure looks good to me.\nThe FP/MVE implementation details are beyond my knowledge :p",
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da33a52c_525e402b",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-22T06:52:12Z",
+      "side": 1,
+      "message": "Shall it be updated with MVE accordingly or add MVE specific one?\nProbably it is the most convenient to just remove this line.",
+      "range": {
+        "startLine": 8,
+        "startChar": 36,
+        "endLine": 8,
+        "endChar": 38
+      },
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b69d1c2_79581427",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-22T06:52:12Z",
+      "side": 1,
+      "message": "Shall FP always be defined even if MVE is used alone?",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5011f6ee_a807f388",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-22T06:52:12Z",
+      "side": 1,
+      "message": "Probably unnecessary to add 2 blank lines",
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e05723_bf5cbefd",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-22T06:52:12Z",
+      "side": 1,
+      "message": "If this flag always follow CONFIG_TFM_ENABLE_FP/CONFIG_TFM_ENABLE_MVE/CONFIG_TFM_ENABLE_MVE_FP and users shall not directly set it manually, shall we define it as a non-CACHE variable?\n\n    # Some descriptions\n    set(CONFIG_TFM_FLOAT_ABI            \"hard\")\n\nIt may get rid of some check items in cp_check since it can prevent users from misconfiguration",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372cca47_2d6ba498",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-22T06:52:12Z",
+      "side": 1,
+      "message": "Not sure if it can be toggled by users even if those 3 flags are ON.\nIf not, can it be set as a non-CACHE variable as well?",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e6a5fb_dca68292",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-22T06:52:12Z",
+      "side": 1,
+      "message": "Sorry that I know little about the FP support plan in M-profile arch.\nBut I\u0027d suggest to simplify it as \"Support Armv8-M mainline\" to avoid confusion or another change when future new arch is released.",
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e855ed1a_29bbf1c4",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-22T06:52:12Z",
+      "side": 1,
+      "message": "Does it mean +nomve is unnecessary for other archs?\nDoes it align with cmake CMP0123 (See line 114)?",
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
