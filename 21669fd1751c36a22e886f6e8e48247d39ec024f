@@ -161,6 +161,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261562fa_ce41b3fc",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-22T12:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9284f69_80eb444a",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb412906_b978aeb4",
@@ -270,6 +294,30 @@
       "side": 1,
       "message": "I\u0027d suggest that we always download the whole repo for now, and worry about doing a partial download when the repo becomes large enough to warrant it",
       "parentUuid": "303b1944_0d7e2320",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f6bcf0_e0c7bd19",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-22T12:56:08Z",
+      "side": 1,
+      "message": "Okay, as discussed, reverting to previous changes, where we are downloading whole repo for now.",
+      "parentUuid": "b29a138e_ca29bd6a",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -470,6 +518,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ae774a_e60ecb80",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-22T12:56:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ddf0b230_5f63e509",
+      "range": {
+        "startLine": 41,
+        "startChar": 47,
+        "endLine": 41,
+        "endChar": 117
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d3189bd_80e73157",
@@ -507,6 +579,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "3d3189bd_80e73157",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df94aa3_581863cd",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-22T12:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04228b7_19ce6e12",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -601,6 +697,30 @@
       "side": 1,
       "message": "In fact, the order does not matter.\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/integration_guide/services/tfm_secure_partition_addition.rst#n660",
       "parentUuid": "b1bd8846_df372807",
+      "range": {
+        "startLine": 28,
+        "startChar": 107,
+        "endLine": 28,
+        "endChar": 161
+      },
+      "revId": "21669fd1751c36a22e886f6e8e48247d39ec024f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a735168_2ff1f6bc",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-22T12:56:08Z",
+      "side": 1,
+      "message": "I think, keeping restrictions on the name has its own advantages. It ensures folder consistency, and aids in understanding. Also it is easy to spot as build will fail in cmake generation stage itself specifying file not found, so developer can easily spot. if you all agree, I will add another commit to tf-m-extras repo to update the doc which mentions the naming restriction.",
+      "parentUuid": "f6cd5b36_9b8b466a",
       "range": {
         "startLine": 28,
         "startChar": 107,
