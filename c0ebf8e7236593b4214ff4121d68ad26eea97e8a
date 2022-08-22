@@ -33,6 +33,24 @@
       "message": "Sebastian, when reading the comments it becomes clear to me that this PR should be applied on top of this PR: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/16313, which also resets peripherals modified by the bootloader to reset values.\n\nCould you have a look and see if that makes sense to do?",
       "revId": "c0ebf8e7236593b4214ff4121d68ad26eea97e8a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4152ab8b_335aacb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-08-22T09:48:47Z",
+      "side": 1,
+      "message": "Sorry, broken ctrl+c, this is the PR: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/16317",
+      "parentUuid": "3c5b41a8_cd4e1357",
+      "revId": "c0ebf8e7236593b4214ff4121d68ad26eea97e8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
