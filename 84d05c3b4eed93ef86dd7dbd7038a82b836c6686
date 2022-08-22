@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e00b909_7bef252f",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-08-22T14:18:19Z",
+      "side": 1,
+      "message": "There are two variables being confused here: the existing TFM_EXTRA_PARTITION_PATHS and the new TFM_EXTRAS_REPO_EXTRA_PARTITIONS. Only the second one needs to have the extras repo path prepended to its items before adding it to the temp list.",
+      "range": {
+        "startLine": 38,
+        "startChar": 45,
+        "endLine": 38,
+        "endChar": 70
+      },
+      "revId": "84d05c3b4eed93ef86dd7dbd7038a82b836c6686",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666d693e_6e2e52bd",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-08-22T14:18:19Z",
+      "side": 1,
+      "message": "This should be set()",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "84d05c3b4eed93ef86dd7dbd7038a82b836c6686",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
