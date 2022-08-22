@@ -18,7 +18,7 @@
 
 static struct irq_t timer0_irq = {0};
 
-void TFM_TIMER0_IRQ_Handler(void)
+void TIMER0_Handler(void)
 {
     spm_handle_interrupt(timer0_irq.p_pt, timer0_irq.p_ildi);
 }
