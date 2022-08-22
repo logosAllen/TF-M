@@ -43,14 +43,13 @@ The definition for Isolation Level 3:
   Partitions.
 
 .. important::
-  The PSA RoT Services can be implemented directly within the SPM, or as RoT
-  Services within one or more PSA RoT Secure Partitions. But if the PSA RoT
-  Services needs to be accessed by NSPE or Application RoT of Trust Services
-  must be implemented in a Secure Partitions (Please refer to chapter 2.4 -
-  "RoT Services" of `Firmware Framework for M (FF-M)`_).
-  The implementation in this design treats the PSA RoT Secure Partition in the
-  PSA RoT domain to follow `L3.3` above and relax `L3.2` for PSA RoT Secure
-  Partition under isolation level 3.
+  A Secure Partition RoT Service A Root of Trust Service that is implemented in
+  a Secure Partition. An Application RoT Services needs to be implemented as a
+  Secure Partition RoT Service. And it is implementation-defined whether a PSA
+  RoT Service is a Secure Partition RoT Service.
+
+  For easier reference, this document chooses the case that PRoT Services are
+  not Secure Partition RoT Services.
 
 Isolation Rules
 ===============
