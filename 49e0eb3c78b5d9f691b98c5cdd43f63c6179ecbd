@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b567f78_0e2788cd",
+        "filename": "platform/ext/target/nordic_nrf/common/core/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-08-22T12:54:26Z",
+      "side": 1,
+      "message": "Let\u0027s document in which version of MCUBoot this bug is fixed so that we know when to enable/disable this workaround.",
+      "revId": "49e0eb3c78b5d9f691b98c5cdd43f63c6179ecbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cdd9e26_c352e4f0",
+        "filename": "platform/ext/target/nordic_nrf/common/core/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-08-22T12:54:26Z",
+      "side": 1,
+      "message": "s/NRF_HW_INIT_PERIPHERALS_ON_BOOT/NRF_HW_INIT_NRF_PERIPHERALS/",
+      "revId": "49e0eb3c78b5d9f691b98c5cdd43f63c6179ecbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83246746_68181abe",
+        "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-08-22T12:54:26Z",
+      "side": 1,
+      "message": "Let\u0027s document why we are doing this.\n\n/* Workaround a bug fixed in MCUBoot y.x.z where MCUBoot did not clean up after itself */",
+      "revId": "49e0eb3c78b5d9f691b98c5cdd43f63c6179ecbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
