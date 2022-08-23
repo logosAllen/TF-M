@@ -70,6 +70,24 @@
       "parentUuid": "d314cafa_22192939",
       "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8effed53_8c43c073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-08-23T10:39:12Z",
+      "side": 1,
+      "message": "I have now enabled T_COSE_DISABLE_SHORT_CIRCUIT_SIGN if TEST_NS/S_INITIAL_ATTESTATION is enabled. Same as the INCLUDE_TEST_CODE.",
+      "parentUuid": "a344e4b9_a71f57ce",
+      "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
