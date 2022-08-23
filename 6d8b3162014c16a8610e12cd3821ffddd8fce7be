@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bba5378_ef20163e",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-23T02:48:59Z",
+      "side": 1,
+      "message": "Can I suggest to list TFM_EXTRAS_REPO_PATH and TFM_EXTRAS_REPO_VERSION here with their default values?\nIt would be easier for developers to understand which configs are required. Otherwise they have to search in the code.\n\nBesides, can I ask to set TFM_EXTRAS_REPO_VERSION to empty string by default? I\u0027d prefer to require each platform/use case to specify the version.",
+      "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11592e9_ce130404",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-23T02:48:59Z",
+      "side": 1,
+      "message": "Extra blank line?",
+      "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a5a224_2f10a203",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-23T02:48:59Z",
+      "side": 1,
+      "message": "It may not always be in such format.\nIs it necessary to add a list to collect the manifest files as well, like extra partitions do?",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 32,
+        "endChar": 101
+      },
+      "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
