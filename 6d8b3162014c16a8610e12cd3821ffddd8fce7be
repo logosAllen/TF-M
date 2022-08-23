@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c30aec5f_67eee8cd",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-23T08:51:07Z",
+      "side": 1,
+      "message": "TFM_EXTRAS_REPO_PATH var is evaluated in lib/ext/CMakelists.txt to download tf-m-extras or not. If I list it here with default values instead of platform specific cmake, then it won\u0027t execute  add_subdirectory(tf-m-extras) as TFM_EXTRAS_REPO_PATH would not have been defined at that point.\nAlso, I think it would be better to define both REPO_PATH \u0026 REPO_VERSION together.",
+      "parentUuid": "6bba5378_ef20163e",
+      "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a11592e9_ce130404",
         "filename": "secure_fw/partitions/CMakeLists.txt",
         "patchSetId": 9
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-23T02:48:59Z",
       "side": 1,
       "message": "It may not always be in such format.\nIs it necessary to add a list to collect the manifest files as well, like extra partitions do?",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 32,
+        "endChar": 101
+      },
+      "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66776184_7ef90414",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-23T08:51:07Z",
+      "side": 1,
+      "message": "We have unresolved comment in previous patches regarding the restriction we are adding here on the naming of the manifest list. (PS7, unresolved comment https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15959/7). Also the list is for multiple manifest files in tf-m-extras, if I understand your question correctly.",
+      "parentUuid": "28a5a224_2f10a203",
       "range": {
         "startLine": 32,
         "startChar": 46,
