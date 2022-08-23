@@ -11,7 +11,7 @@
 #include "utilities.h"
 #include "config_impl.h"
 
-#if defined(__ICCARM__)
+#if defined(__ICCARM__) && (CONFIG_TFM_FP >= 1)
 #pragma required = tfm_arch_clear_fp_data
 #endif
 
