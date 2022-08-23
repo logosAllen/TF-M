@@ -22,6 +22,30 @@
       },
       "revId": "f27f79cea408eb8d40595a767308a4d329038a0a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21f6f75_c08d4442",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-23T10:21:35Z",
+      "side": 1,
+      "message": "The issue with that is that then the layout of the OTP depends on the MCUBOOT_IMAGE_NUMBER define, so we\u0027ve then got to be really careful that everywhere we compile otp_cc312.c has that define set the same way, so in general it\u0027s a good idea to avoid layouts that change based on #defines.\n\nIn this particular case I think it\u0027d be okay, since that define is included everywhere, and we do save a few bytes of OTP. What we actually could do to fix this long-term might be to remove the 4th slot from the CC312, since the RSS will be using the LCM instead once we get that merged.\n\nProbably merge this for now, and then revert to 3 slots later",
+      "parentUuid": "65e17338_56188eb2",
+      "range": {
+        "startLine": 517,
+        "startChar": 23,
+        "endLine": 517,
+        "endChar": 43
+      },
+      "revId": "f27f79cea408eb8d40595a767308a4d329038a0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
