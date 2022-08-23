@@ -52,6 +52,24 @@
       "parentUuid": "c4107b87_9050f37c",
       "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a344e4b9_a71f57ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-23T09:50:30Z",
+      "side": 1,
+      "message": "Yes. I forgot this T_COSE_DISABLE_SHORT_CIRCUIT_SIGN.\nINCLUDE_TEST_CODE actually enables a set of \"minimal\" test suite, in which the signing is replaced by a \"short circuit\" hashing. It is mainly used to verify the initial attestation processing at an early development stage.\n\nIf you decided to enable these minimum test suites, T_COSE_DISABLE_SHORT_CIRCUIT_SIGN shall be enabled by default as well. Probably it shall also depends on TEST_NS/S_INITIAL_ATTESTATION. Of course, it will bring some additional code.\n\nAlternatively, you can bring up a new TEST_INITIAL_ATTESTATION_MINIMAL_SUITE to select whether these tests are included or not.",
+      "parentUuid": "d314cafa_22192939",
+      "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
