@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e17338_56188eb2",
+        "filename": "platform/ext/accelerator/cc312/otp_cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000592
+      },
+      "writtenOn": "2022-08-23T09:33:16Z",
+      "side": 1,
+      "message": "The patch works fine but why cannot be just configured out the portion from OTP layout which is not in use?",
+      "range": {
+        "startLine": 517,
+        "startChar": 23,
+        "endLine": 517,
+        "endChar": 43
+      },
+      "revId": "f27f79cea408eb8d40595a767308a4d329038a0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
