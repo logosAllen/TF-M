@@ -16,6 +16,23 @@
       "message": "Verified by https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/436/",
       "revId": "d758c9341938c23c2f569015a3930fc0c9ae9ddd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1509cef4_b32fedb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-23T07:59:03Z",
+      "side": 1,
+      "message": "Hi Chris, would you mind update the test repo version. (Rebase the patch in test repo if possible :))",
+      "revId": "d758c9341938c23c2f569015a3930fc0c9ae9ddd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
