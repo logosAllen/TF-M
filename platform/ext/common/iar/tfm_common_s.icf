@@ -120,15 +120,29 @@ define block TFM_SECURE_DATA_START with size = 0 { };
     /* Shared area between BL2 and runtime to exchange data */
 define block TFM_SHARED_DATA with alignment = 32, size = BOOT_TFM_SHARED_DATA_SIZE { };
 define block ARM_LIB_STACK with alignment = 32, size = S_MSP_STACK_SIZE { };
+
+define block UNUSED_ARM_LIB_STACK with alignment = 32, size = S_MSP_STACK_SIZE - 0x8 { };
+define block STACKSEAL with size = 0x8 { };
+define block STACK_WITH_SEAL with fixed order {
+    block UNUSED_ARM_LIB_STACK,
+    block STACKSEAL,
+};
+
 define overlay STACK_DATA {block TFM_SHARED_DATA};
 define overlay STACK_DATA {block ARM_LIB_STACK};
+define overlay STACK_DATA {block STACK_WITH_SEAL};
 
 # if !defined(TFM_PSA_API)
     /* Reserve space for stack seal (8 bytes) */
 define block ER_INITIAL_PSP with alignment = 32, size = S_PSP_STACK_SIZE - 0x8 { };
 define block ER_INITIAL_PSP_SEAL with size = 0x8 { };
 # endif
-keep {block TFM_SHARED_DATA, block ARM_LIB_STACK};
+
+keep {block TFM_SHARED_DATA,
+      block ARM_LIB_STACK,
+      block UNUSED_ARM_LIB_STACK,
+      block STACKSEAL};
+
 #endif /* defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8M_BASE__) || \
         * defined(__ARM_ARCH_8_1M_MAIN__) */
 
@@ -175,8 +189,21 @@ define block TFM_SHARED_DATA with alignment = 32, size = BOOT_TFM_SHARED_DATA_SI
     /* MSP */
 define block ARM_LIB_STACK with alignment = 32, size = S_MSP_STACK_SIZE { };
 
+define block UNUSED_ARM_LIB_STACK with alignment = 32, size = S_MSP_STACK_SIZE - 0x8 { };
+define block STACKSEAL with size = 0x8 { };
+define block STACK_WITH_SEAL with fixed order {
+    block UNUSED_ARM_LIB_STACK,
+    block STACKSEAL,
+};
+
 define overlay STACK_DATA {block TFM_SHARED_DATA};
 define overlay STACK_DATA {block ARM_LIB_STACK};
+define overlay STACK_DATA {block STACK_WITH_SEAL};
+
+keep {block TFM_SHARED_DATA,
+      block ARM_LIB_STACK,
+      block UNUSED_ARM_LIB_STACK,
+      block STACKSEAL};
 
 keep {block TFM_SHARED_DATA, block ARM_LIB_STACK};
 #endif /* defined(__ARM_ARCH_6M__) || defined(__ARM_ARCH_7M__) || \

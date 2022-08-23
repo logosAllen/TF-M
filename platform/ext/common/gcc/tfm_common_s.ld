@@ -273,6 +273,7 @@ SECTIONS
     } > RAM
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.msp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.msp_stack) + SIZEOF(.msp_stack);
+    __StackSeal = Image$$ARM_LIB_STACK$$ZI$$Limit - 0x8; // reserve space for stack seal (8 bytes)
 
 # if !defined(TFM_PSA_API)
     /* PSP is unprivileged in single-core topology */
@@ -382,6 +383,8 @@ SECTIONS
     } > RAM
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.msp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.msp_stack) + SIZEOF(.msp_stack);
+    __StackSeal = Image$$ARM_LIB_STACK$$ZI$$Limit - 0x8; // reserve space for stack seal (8 bytes)
+
 #endif /* defined(__ARM_ARCH_6M__) || defined(__ARM_ARCH_7M__) || \
         * defined(__ARM_ARCH_7EM__) */
 

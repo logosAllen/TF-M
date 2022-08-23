@@ -113,13 +113,25 @@ define block TFM_UNPRIV_CODE with alignment = 32 {
     readonly
 };
 
- 
+
 /* position tag block : base address of secure data area ( S_DATA_START)*/
 define block PT_SECURE_DATA_START with alignment = 32, size = 0 { };
 define block PT_PRIV_RWZI_START with alignment = 32, size = 0 { };
 
 define block TFM_SHARED_DATA with alignment = 32, size = BOOT_TFM_SHARED_DATA_SIZE { };
 define block ARM_LIB_STACK with alignment = 32, size = S_MSP_STACK_SIZE { };
+
+define block UNUSED_ARM_LIB_STACK with alignment = 32, size = S_MSP_STACK_SIZE - 0x8 { };
+define block STACKSEAL with size = 0x8 { };
+define block STACK_WITH_SEAL with fixed order {
+    block UNUSED_ARM_LIB_STACK,
+    block STACKSEAL,
+};
+
+define overlay STACK_DATA {block ARM_LIB_STACK};
+define overlay STACK_DATA {block STACK_WITH_SEAL};
+
+keep {block ARM_LIB_STACK, block UNUSED_ARM_LIB_STACK, block STACKSEAL};
 
 #if defined(ENABLE_HEAP)
     define block HEAP         with alignment = 8, size = S_HEAP_SIZE { };
@@ -260,7 +272,7 @@ define block DATA with fixed order {
     block PT_SECURE_DATA_START,
     block PT_PRIV_RWZI_START,
     block TFM_SHARED_DATA,
-    block ARM_LIB_STACK,
+    overlay STACK_DATA,
 #if defined(ENABLE_HEAP)
     block ARM_LIB_HEAP,
 #endif

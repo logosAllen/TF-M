@@ -275,6 +275,7 @@ SECTIONS
     } > RAM
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.msp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.msp_stack) + SIZEOF(.msp_stack);
+    __StackSeal = Image$$ARM_LIB_STACK$$ZI$$Limit - 0x8; // reserve space for stack seal (8 bytes)
 
 #if defined(ENABLE_HEAP)
     __heap_size__ = S_HEAP_SIZE;
