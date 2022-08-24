@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21779b3c_a4e596e8",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-08-24T10:10:28Z",
+      "side": 1,
+      "message": "Please replace with: TFM_PARTITION_DELEGATED_ATTESTATION. Several occurrence in other files as well.",
+      "range": {
+        "startLine": 56,
+        "startChar": 46,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "da317c3b0210a45a58172a89e87e9d9303c5cbc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
