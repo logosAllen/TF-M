@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb8f1363_91aba6ee",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-08-24T14:24:26Z",
+      "side": 1,
+      "message": "Removed it.",
+      "parentUuid": "da33a52c_525e402b",
+      "range": {
+        "startLine": 8,
+        "startChar": 36,
+        "endLine": 8,
+        "endChar": 38
+      },
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b69d1c2_79581427",
         "filename": "config/cp_config_default.cmake",
         "patchSetId": 13
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-22T06:52:12Z",
       "side": 1,
       "message": "Shall FP always be defined even if MVE is used alone?",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a0d196_0c4a8f3a",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-08-24T14:24:26Z",
+      "side": 1,
+      "message": "No, it is only necessary for FP and MVE.FP. Changed it.",
+      "parentUuid": "4b69d1c2_79581427",
       "range": {
         "startLine": 10,
         "startChar": 16,
@@ -81,6 +129,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f7b913_2e2514a4",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-08-24T14:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5011f6ee_a807f388",
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e05723_bf5cbefd",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-08-22T06:52:12Z",
       "side": 1,
       "message": "If this flag always follow CONFIG_TFM_ENABLE_FP/CONFIG_TFM_ENABLE_MVE/CONFIG_TFM_ENABLE_MVE_FP and users shall not directly set it manually, shall we define it as a non-CACHE variable?\n\n    # Some descriptions\n    set(CONFIG_TFM_FLOAT_ABI            \"hard\")\n\nIt may get rid of some check items in cp_check since it can prevent users from misconfiguration",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024e5d78_d2dc42a5",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-08-24T14:24:26Z",
+      "side": 1,
+      "message": "Yes, it is a normal (non-cached) variable. I have added a description and removed/changed some of the checks accordingly.",
+      "parentUuid": "56e05723_bf5cbefd",
       "range": {
         "startLine": 23,
         "startChar": 8,
@@ -129,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c40f86e0_8461947b",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-08-24T14:24:26Z",
+      "side": 1,
+      "message": "I tested it, and I can set it manually with -D. This line will only set it if it was not previously.",
+      "parentUuid": "372cca47_2d6ba498",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87e6a5fb_dca68292",
         "filename": "docs/integration_guide/tfm_fpu_support.rst",
         "patchSetId": 13
@@ -140,6 +254,24 @@
       "writtenOn": "2022-08-22T06:52:12Z",
       "side": 1,
       "message": "Sorry that I know little about the FP support plan in M-profile arch.\nBut I\u0027d suggest to simplify it as \"Support Armv8-M mainline\" to avoid confusion or another change when future new arch is released.",
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8cd571b_5af4336e",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-08-24T14:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e6a5fb_dca68292",
       "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -157,6 +289,24 @@
       "writtenOn": "2022-08-22T06:52:12Z",
       "side": 1,
       "message": "Does it mean +nomve is unnecessary for other archs?\nDoes it align with cmake CMP0123 (See line 114)?",
+      "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a690d6ba_783be489",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-08-24T14:24:26Z",
+      "side": 1,
+      "message": "You are correct, archs older than v8.1-m do not have this feature and using +nomve there gives error.\n\nI think it is aligned. In older cmake versions (old behavior) CMAKE_SYSTEM_PROCESSOR is set by ARMClang.cmake once, but we reload the flags afterwards. And the new behavior requires user setup.",
+      "parentUuid": "e855ed1a_29bbf1c4",
       "revId": "8fecd49e3a2f4331c2f0edf6a001eaa56d7ca05e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
