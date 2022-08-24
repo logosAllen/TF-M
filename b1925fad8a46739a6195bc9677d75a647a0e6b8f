@@ -22,6 +22,30 @@
       },
       "revId": "b1925fad8a46739a6195bc9677d75a647a0e6b8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cdf570_c8e62314",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-08-24T08:39:21Z",
+      "side": 1,
+      "message": "I completely agree, that this is annoying, but currently this is the standard set by CMSIS, which TF-M depends on.\nIf we believe the standard is suboptimal, then we should try to improve that, instead of patching it. As long as I remember, the patching was only a quick fix when the behavior changed in CMSIS.\nPatching greatly reduces code reusability across different projects.",
+      "parentUuid": "d42fddfe_bebdb869",
+      "range": {
+        "startLine": 84,
+        "startChar": 51,
+        "endLine": 84,
+        "endChar": 55
+      },
+      "revId": "b1925fad8a46739a6195bc9677d75a647a0e6b8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
