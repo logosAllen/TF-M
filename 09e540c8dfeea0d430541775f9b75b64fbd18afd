@@ -106,6 +106,24 @@
       "parentUuid": "8effed53_8c43c073",
       "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f23583f_fe779495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-08-24T10:18:18Z",
+      "side": 1,
+      "message": "We want to simplify our test-suite setup in order to run all of the tests.\nIf you are saying that these 3 test-cases are covered by other test-cases and were only there during early development maybe it is worth asking the question if these test-cases should actually be removed now?\n\nIf they are not to be removed and instead you want to disable them behind a configuration flag I think we should clearly document this. In that case I think we should say in the documentation that these test-cases are not required to be run by platform integrators, and instead are only meant to be used when modifying the initial attestation implementation, i.e. only to be used by the developers of the feature itself.\n\nIn the first patchset of this pull-request there was a flag to include these test-cases, and you asked me to remove it. That made sense to me, and I think if we are going back to having a flag we should clearly state why these test cases are hidden and not enabled by default.",
+      "parentUuid": "49207767_d0ed6c4c",
+      "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
