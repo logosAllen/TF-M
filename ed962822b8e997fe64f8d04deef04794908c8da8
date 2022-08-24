@@ -33,6 +33,29 @@
       "message": "Hi David, can you please put a brief test result of IAR? Not sure if IAR stakeholders will review. Probably we may not depend on the test result.",
       "revId": "ed962822b8e997fe64f8d04deef04794908c8da8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d59e918_80bcafc9",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-08-24T06:27:03Z",
+      "side": 1,
+      "message": "I wonder in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/cmsis/core_cm33.h#n147, is it necessary to add a check too?",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 47
+      },
+      "revId": "ed962822b8e997fe64f8d04deef04794908c8da8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
