@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "237f1feb_925ea299",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T07:40:27Z",
+      "side": 1,
+      "message": "It is a matter of my own preference: I\u0027d suggest to split buffer length and config size into 2 different parameters.\nIt can simplify the implementation and avoid some (security) issues.\n\n    \n    enum tfm_plat_err_t tfm_attest_hal_get_platform_config(uint8_t *buf,\n                                                           size_t  buf_len,\n                                                           size_t  *size)",
+      "range": {
+        "startLine": 157,
+        "startChar": 55,
+        "endLine": 157,
+        "endChar": 69
+      },
+      "revId": "4c0ec1738f3cc3d2c8f2d59b383d62af364ab0ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8d8b22_a01b3cdc",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T07:40:27Z",
+      "side": 1,
+      "message": "Is it necessary to bring in a new SHORT_BUFFER error type?",
+      "range": {
+        "startLine": 163,
+        "startChar": 15,
+        "endLine": 163,
+        "endChar": 38
+      },
+      "revId": "4c0ec1738f3cc3d2c8f2d59b383d62af364ab0ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee922f34_2fe8c768",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T07:40:27Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 172,
+        "startChar": 58,
+        "endLine": 173,
+        "endChar": 70
+      },
+      "revId": "4c0ec1738f3cc3d2c8f2d59b383d62af364ab0ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84131a7b_fccbece7",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T07:40:27Z",
+      "side": 1,
+      "message": "Additional spaces",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 11
+      },
+      "revId": "4c0ec1738f3cc3d2c8f2d59b383d62af364ab0ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
