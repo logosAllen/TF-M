@@ -164,6 +164,30 @@
       },
       "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a739718_d94320c8",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T06:11:29Z",
+      "side": 1,
+      "message": "It could be one option.\nWhilst I would argue it would be a bit less flexible. It is a manifest *list* file so users might provide one case by case to consist of diverse SP manifest files. Different from manifest file, a manifest list may not be a SP specific.\n\nDoes it make sense:\n- If the manifest list file is a relative path, append it to tf-m-extra folder\n- If it is an absolute path, directly append it to extra manifest list.",
+      "parentUuid": "e090d61b_78b8d142",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 32,
+        "endChar": 101
+      },
+      "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
