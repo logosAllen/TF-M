@@ -16,6 +16,24 @@
       "message": "Hi Antonio, has this issue raised to Mbed TLS?",
       "revId": "9cb7b02082343eada4409ecff46d16f7d7dcaaa4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375786a3_23ec56fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-08-24T13:03:13Z",
+      "side": 1,
+      "message": "https://github.com/Mbed-TLS/mbedtls/issues/6228\n\nthis is tracked here. I think the final solution on mbed TLS side might be more complex/elaborated than what I am proposing with this patch here, but for what we\u0027re concerned, it should be behave the same (i.e. drivers initialised before RNG).",
+      "parentUuid": "96072ab3_1779d006",
+      "revId": "9cb7b02082343eada4409ecff46d16f7d7dcaaa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
