@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42fddfe_bebdb869",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T07:59:14Z",
+      "side": 1,
+      "message": "Hmmm, I\u0027d rather keeping the current \"defect\" implementation if the fix requests to add / 4 for each section in all the linker scripts.\nIt is annoying in my very own opinion.",
+      "range": {
+        "startLine": 84,
+        "startChar": 51,
+        "endLine": 84,
+        "endChar": 55
+      },
+      "revId": "b1925fad8a46739a6195bc9677d75a647a0e6b8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
