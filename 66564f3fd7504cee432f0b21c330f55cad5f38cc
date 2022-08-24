@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686923f7_90b13a8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:03:43Z",
+      "side": 1,
+      "message": "May I know why it shall be sealed twice?",
+      "range": {
+        "startLine": 13,
+        "startChar": 34,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "66564f3fd7504cee432f0b21c330f55cad5f38cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044271cf_b890f44a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:03:43Z",
+      "side": 1,
+      "message": "Put a -1 to block merge as the commit message requests",
+      "revId": "66564f3fd7504cee432f0b21c330f55cad5f38cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb7e5a8_c846dc4f",
+        "filename": "platform/ext/cmsis/mpu_armv8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:03:43Z",
+      "side": 1,
+      "message": "Extra blank line",
+      "revId": "66564f3fd7504cee432f0b21c330f55cad5f38cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a8b5c1_a9b687ca",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:03:43Z",
+      "side": 1,
+      "message": "IIUC, TF-M allocates the space for stackseal. Is it still necessary to assign in linker script?\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/include/tfm_arch_v8m.h#n114",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 14
+      },
+      "revId": "66564f3fd7504cee432f0b21c330f55cad5f38cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
