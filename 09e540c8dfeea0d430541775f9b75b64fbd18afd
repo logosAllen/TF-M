@@ -88,6 +88,24 @@
       "parentUuid": "a344e4b9_a71f57ce",
       "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49207767_d0ed6c4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T02:42:42Z",
+      "side": 1,
+      "message": "A further question: may I know why this \"minimal\" test suite is mandatory in your use case?\n\nThis \"minimal\" test suite is actually duplicated (or even covered) by other attestation test suite. Compared to other suites, this \"minimal\" test suite is much weaker as it doesn\u0027t preform actual signing.\n\nI raise this question since I revisited the code and found out that the original author of t_cose probably designed this \"minimal\" suite for early development verification only and therefore kept this suite disabled by default to decrease code size.\nAs initial attestation is quite mature currently, does it sound reasonable to disable the \"minimal\" suite by default and enable it via a flag?",
+      "parentUuid": "8effed53_8c43c073",
+      "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
