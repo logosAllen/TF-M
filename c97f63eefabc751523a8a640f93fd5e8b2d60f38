@@ -18,6 +18,115 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee1f479_172cfe34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:52:05Z",
+      "side": 1,
+      "message": "Hi Roman, the idea looks interesting. May I ask to add some description in integration guides to address the relationship between those fs/config/dev/driver structure/layer?",
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3357c32_3a59876f",
+        "filename": "docs/integration_guide/platform/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:52:05Z",
+      "side": 1,
+      "message": "nit: not sure if this comment does matter considering the flag name and the description both already make it clear.",
+      "range": {
+        "startLine": 321,
+        "startChar": 105,
+        "endLine": 321,
+        "endChar": 140
+      },
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6ec45f_260a4377",
+        "filename": "docs/integration_guide/platform/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:52:05Z",
+      "side": 1,
+      "message": "ditto.\n\nBesides, probably all the \"used by xxx\" can be removed together.",
+      "range": {
+        "startLine": 329,
+        "startChar": 105,
+        "endLine": 329,
+        "endChar": 147
+      },
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33cbe9e_7d4f171f",
+        "filename": "platform/ext/common/tfm_hal_its.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:52:05Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by using TFM_HAL_ITS_BLOCK_SIZE/TFM_HAL_ITS_SECTORS_PER_BLOCK to distinguish CMSIS is involved.\nThose 2 configs both starts with TFM prefix, without any CMSIS keyword.\n\nCan this function be redefined and implemented in its_flash_xxx.c? Therefore it is unnecessary to distinguish those setups.\nAlthough it is defined with hal keyword and return code, I cannot find any actual HAL implementations.\nOnly those macros are required actually. They can be accessed by include platform flash_layout.h in the tfm_hal_its.h.",
+      "range": {
+        "startLine": 57,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ba41bc_73d63d49",
+        "filename": "platform/ext/common/tfm_hal_its.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:52:05Z",
+      "side": 1,
+      "message": "This conditional check can be skipped otherwise it will be trapped in line 53 already.",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3641747_01488682",
@@ -114,6 +223,23 @@
         "endLine": 45,
         "endChar": 23
       },
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c3e7a3_89bf26ca",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nor.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T09:52:05Z",
+      "side": 1,
+      "message": "nit: can you pls move \"addr ++ read_lenght\" to line 118 with function call together?",
       "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
