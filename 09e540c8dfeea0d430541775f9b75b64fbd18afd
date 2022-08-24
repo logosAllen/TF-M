@@ -124,6 +124,24 @@
       "parentUuid": "49207767_d0ed6c4c",
       "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea3c578_80e39a73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-24T15:00:57Z",
+      "side": 1,
+      "message": "Sorry for misleading you. I didn\u0027t recall the \"short circuit\" part previously.\nAs https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/lib/ext/t_cose/inc/t_cose_mac0_sign.h#n21 describes, it mainly verifies the pure process/logic of COSE without actual signing operation. It is used when cryptographic module is not implemented yet.\n\nAs the whole attestation and crypto stacks are implemented now, this \"minimal\" test suite can be used to verify the changes of attestation token generation process and claims implementations.\nIn other words, it is still useful in some development scenarios.\n\nTherefore, probably a dedicated flag can be added to enable/disable the \"minimal\" test suite. By default, it can be disabled.\nWe can refer users to the description of T_COSE_OPT_SHORT_CIRCUIT_TAG.",
+      "parentUuid": "2f23583f_fe779495",
+      "revId": "09e540c8dfeea0d430541775f9b75b64fbd18afd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
