@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ce3062_e0c78c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-08-25T08:29:09Z",
+      "side": 1,
+      "message": "I\u0027ve tested the IAR build on arm/mps2/an521 platform.\n\n2 tests fail in QCBOR, but it also fails in the latest release:\n\"DoubleAsSmallestTest\"\n\"HalfPrecisionAgainstRFCCodeTest\"",
+      "parentUuid": "05e43d37_0740c472",
+      "revId": "ed962822b8e997fe64f8d04deef04794908c8da8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d59e918_80bcafc9",
