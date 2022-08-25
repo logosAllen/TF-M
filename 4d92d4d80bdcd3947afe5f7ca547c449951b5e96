@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce50ccd_ae60f363",
+        "filename": "config/cp_config_default.cmake",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-25T06:21:06Z",
+      "side": 1,
+      "message": "May I know why it only returns when CONFIG_TFM_ENABLE_FP/CONFIG_TFM_ENABLE_MVE_FP is set?\nWhy not just directly returning when CONFIG_TFM_FP_ARCH is unset?\nIsn\u0027t it reasonable that CONFIG_TFM_ENABLE_FP is not set when CONFIG_TFM_FP_ARCH is not available?",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 88
+      },
+      "revId": "4d92d4d80bdcd3947afe5f7ca547c449951b5e96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabd508b_f8b9c45d",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-25T06:21:06Z",
+      "side": 1,
+      "message": "Armv8-M mainline is more general.",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "4d92d4d80bdcd3947afe5f7ca547c449951b5e96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
