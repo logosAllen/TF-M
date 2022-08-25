@@ -16,6 +16,46 @@
       "message": "NOTE: This change breaks for other platform builds. This is a proposal of eliminating unnecessary attributes and it should be implemented for the other platforms as well.",
       "revId": "c1b72315018d2e192f19da9a3ab77dbe58c0a246",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3c3d6c_72dd9a3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-25T06:05:48Z",
+      "side": 1,
+      "message": "Looks like this could be something to fix the issue.\nI would suggest to remove the platform_s_device_definition.c directly.\nIt is supposed to list all the available devices.\nWith this change, every Secure Partition that uses any device should have their own device definition.\nThen there is no need to keep this device_definition.c.\n",
+      "revId": "c1b72315018d2e192f19da9a3ab77dbe58c0a246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463c0212_ad2a3702",
+        "filename": "platform/ext/target/arm/mps3/corstone310_fvp/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-08-25T06:05:48Z",
+      "side": 1,
+      "message": "Perhaps, the file name could be renamed to plat_irq_test.c.",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "c1b72315018d2e192f19da9a3ab77dbe58c0a246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
