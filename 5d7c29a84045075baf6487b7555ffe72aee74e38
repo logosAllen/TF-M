@@ -63,6 +63,30 @@
       },
       "revId": "5d7c29a84045075baf6487b7555ffe72aee74e38",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a89d870_5aaf5878",
+        "filename": "lib/ext/t_cose/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-29T08:50:40Z",
+      "side": 1,
+      "message": "Ah sorry. Missed the disable keyword",
+      "parentUuid": "e6ed1598_b3a16af4",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "5d7c29a84045075baf6487b7555ffe72aee74e38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
