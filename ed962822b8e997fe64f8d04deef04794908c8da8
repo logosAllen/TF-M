@@ -74,6 +74,30 @@
       },
       "revId": "ed962822b8e997fe64f8d04deef04794908c8da8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179863d1_93804e4e",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-29T02:19:14Z",
+      "side": 1,
+      "message": "@David, can you please take a look?",
+      "parentUuid": "6d59e918_80bcafc9",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 47
+      },
+      "revId": "ed962822b8e997fe64f8d04deef04794908c8da8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
