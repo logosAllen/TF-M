@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "469fb76e_b4bbb703",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-08-29T09:48:52Z",
+      "side": 1,
+      "message": "I understand the benefits of the proposed change, however, I have followed the existing pattern in the attest_hal.h. \n\nI would prefer to merge as it is. But we can create a ticket to change the HAL APIs you proposed. But I would like to change all the APIs at once.\n\nWhat do you think?",
+      "parentUuid": "237f1feb_925ea299",
+      "range": {
+        "startLine": 157,
+        "startChar": 55,
+        "endLine": 157,
+        "endChar": 69
+      },
+      "revId": "4c0ec1738f3cc3d2c8f2d59b383d62af364ab0ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d8d8b22_a01b3cdc",
         "filename": "platform/ext/common/template/attest_hal.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-24T07:40:27Z",
       "side": 1,
       "message": "Is it necessary to bring in a new SHORT_BUFFER error type?",
+      "range": {
+        "startLine": 163,
+        "startChar": 15,
+        "endLine": 163,
+        "endChar": 38
+      },
+      "revId": "4c0ec1738f3cc3d2c8f2d59b383d62af364ab0ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37113e3_985a1cbc",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-08-29T09:48:52Z",
+      "side": 1,
+      "message": "Well, this is more like a coding error, so I think assert would be more appropriate. Is there assert used in TFM?\n\nBut I expect that this default implementation will soon be replaced with a solution which relies on tfm_plat_otp_read(). Then we can use the same error handling solution as the other HAL API functions.",
+      "parentUuid": "2d8d8b22_a01b3cdc",
       "range": {
         "startLine": 163,
         "startChar": 15,
@@ -83,6 +131,30 @@
       "writtenOn": "2022-08-24T07:40:27Z",
       "side": 1,
       "message": "Additional spaces",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 11
+      },
+      "revId": "4c0ec1738f3cc3d2c8f2d59b383d62af364ab0ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96998c54_25dadc81",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-08-29T09:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84131a7b_fccbece7",
       "range": {
         "startLine": 182,
         "startChar": 5,
