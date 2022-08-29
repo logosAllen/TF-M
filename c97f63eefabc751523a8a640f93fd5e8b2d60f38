@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a176b6d_a3962d6c",
+        "filename": "docs/integration_guide/platform/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-29T06:47:18Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure that you can get rid of the info for new ones.\nI would prefer to remove all of them but as they are irrelevant to this change so let\u0027s ignore them in this patch.",
+      "parentUuid": "1c20e9f1_0fe60672",
+      "range": {
+        "startLine": 329,
+        "startChar": 105,
+        "endLine": 329,
+        "endChar": 147
+      },
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b33cbe9e_7d4f171f",
         "filename": "platform/ext/common/tfm_hal_its.c",
         "patchSetId": 4
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "1. I don\u0027t think that its_flash_xxx.c should care how block size is calculated. HAL is a good place for this.\n\n2. I think it should be good to migrate from sector count to block size. Because it\u0027s more flexible way to setup ITS. You can use flash with different flash layouts and sector sizes, but with common block size. More over it\u0027s ok to have a driver which is working with non-uniform flash layout and it\u0027s much easier to define block size directly, because you may have sectors with two different sizes.\n\nBut we can remove TFM_HAL_ITS_BLOCK_SIZE. Because vendors/customers which need to define ITS/PS block size directly can provide own implementation of tfm_hal_its_fs_info/tfm_hal_ps_fs_info without any difficulties.\n\nWhat do you think, do we need to introduce TFM_HAL_ITS_BLOCK_SIZE or not?",
       "parentUuid": "b33cbe9e_7d4f171f",
+      "range": {
+        "startLine": 57,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63396b8_713fd2f4",
+        "filename": "platform/ext/common/tfm_hal_its.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-29T06:47:18Z",
+      "side": 1,
+      "message": "I know little about ITS and the underlying flash implementation while this function looks to be mixed with different layers:\n  - RAM is about different devices\n  - Checks on TFM_HAL_ITS_BLOCK_SIZE/TFM_HAL_ITS_SECTORS_PER_BLOCK are about different drivers.\n\nThe preprocessor directives look a bit confusing here.\nUsually those details can be hidden in the callback functions which are hook up during driver init.\nIf it is expected vendor will provide own implementations of device/driver implementation, it can be sensible as well to combine this init into platform specific implementation.\n\nBTW, as you plan to decouple ITS/PS access, perhaps those its_flash_xxx.c shall be moved to platform/ folder later to enable ITS and PS to share them. My point is, eventually, they may become part of HAL as well.",
+      "parentUuid": "3ecf9484_209c5a88",
       "range": {
         "startLine": 57,
         "startChar": 14,
