@@ -98,6 +98,30 @@
       },
       "revId": "ed962822b8e997fe64f8d04deef04794908c8da8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df45ef4e_73b9b48b",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-08-29T07:45:23Z",
+      "side": 1,
+      "message": "core_* CMSIS files only set \"__FPU_USED\", which is used by system_init files (to set FP related control registers) and compiler related cmsis files (where enables some common FP funtions).\nIt looks to me a platform option, not a build parameter (like CONFIG_TFM_FP), so check is not necessary in my opinion.",
+      "parentUuid": "179863d1_93804e4e",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 47
+      },
+      "revId": "ed962822b8e997fe64f8d04deef04794908c8da8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
