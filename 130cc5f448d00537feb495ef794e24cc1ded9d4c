@@ -16,6 +16,23 @@
       "message": "I suspect that we may want to change the name and possibly move the declaration to a different file, but it wasn\u0027t obvious to me what changes to make in that respect. Open to guidance.",
       "revId": "130cc5f448d00537feb495ef794e24cc1ded9d4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b5bd6b_9211928d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-08-29T04:09:23Z",
+      "side": 1,
+      "message": "Question, do not change it in this pathset:\n\nDo you think these multip-core files could be moved into the partition folder, as they are acutally partition-specific as now we treat mailbox agent as a partition?",
+      "revId": "130cc5f448d00537feb495ef794e24cc1ded9d4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
