@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d112ebcc_4509c08d",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-08-30T16:11:23Z",
+      "side": 1,
+      "message": "Should it be printed for other partitions as well? ITS already has this dump_options() too",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 25
+      },
+      "revId": "918d152a721fad63be09c79ed6f60fec8f3b4682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
