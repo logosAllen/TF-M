@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16a73343_2bed8aad",
+        "filename": "platform/ext/common/tfm_hal_its.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-08-30T09:09:00Z",
+      "side": 1,
+      "message": "I think that a `tfm_hal_its_fs_info` is a good name for such callback that hides details. I mean that we don\u0027t need to create another one that will duplicate functionality of `tfm_hal_its_fs_info` to provide information about location and size of ITS region and block size used for ITS storage. What do you think?\n\n\u003eBTW, as you plan to decouple ITS/PS access, perhaps those its_flash_xxx.c shall be moved to platform/ folder later to enable ITS and PS to share them. My point is, eventually, they may become part of HAL as well.\nI think it\u0027s good to move data allocated in its_flash_xxx.c to tfm_hal_its.c/tfm_hal_ps.c.",
+      "parentUuid": "d63396b8_713fd2f4",
+      "range": {
+        "startLine": 57,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2ba41bc_73d63d49",
         "filename": "platform/ext/common/tfm_hal_its.c",
         "patchSetId": 4
