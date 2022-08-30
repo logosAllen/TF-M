@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18900024_1528ab72",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-30T10:55:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d900968_13eb87fa",
+      "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a11592e9_ce130404",
@@ -67,6 +85,24 @@
       "writtenOn": "2022-08-23T02:48:59Z",
       "side": 1,
       "message": "Extra blank line?",
+      "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d79afa1_55742b9c",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-30T10:55:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a11592e9_ce130404",
       "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -180,6 +216,30 @@
       "side": 1,
       "message": "It could be one option.\nWhilst I would argue it would be a bit less flexible. It is a manifest *list* file so users might provide one case by case to consist of diverse SP manifest files. Different from manifest file, a manifest list may not be a SP specific.\n\nDoes it make sense:\n- If the manifest list file is a relative path, append it to tf-m-extra folder\n- If it is an absolute path, directly append it to extra manifest list.",
       "parentUuid": "e090d61b_78b8d142",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 32,
+        "endChar": 101
+      },
+      "revId": "6d8b3162014c16a8610e12cd3821ffddd8fce7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371b2658_ea977ac9",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-30T10:55:09Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it add to confusion of available options to add path? So, if partition is in tf-m-extras, user can provide absolute or relative path. And if partition is private repo, user has to provide absolute path only. Also we would have to validation of input if relative  path incase of errorneous input (for specific case if partition is in extras repo).",
+      "parentUuid": "3a739718_d94320c8",
       "range": {
         "startLine": 32,
         "startChar": 46,
