@@ -69,6 +69,24 @@
       "parentUuid": "352989ad_8f432222",
       "revId": "130cc5f448d00537feb495ef794e24cc1ded9d4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a72c0f5_50ba572c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-08-30T05:22:11Z",
+      "side": 1,
+      "message": "It is difficult to say yes or no for future development based on current implementation. Later if the multi-core code is shared between multiple mailbox agents, it will be moved in and out again.\nIt can be necessary to clean up the libraries a bit whilst let\u0027s keep it as it is until we really figure out the future plan.",
+      "parentUuid": "f4b6d55e_e4ac862e",
+      "revId": "130cc5f448d00537feb495ef794e24cc1ded9d4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
