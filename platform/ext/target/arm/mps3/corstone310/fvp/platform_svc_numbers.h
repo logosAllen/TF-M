@@ -10,6 +10,9 @@
 
 /* A big number, so the platform SVCs don't overlap the core SVCs */
 #define TFM_SVC_PLATFORM_BASE               (20u)
+
+#if defined(CORSTONE310_FVP)
 #define TFM_SVC_PLATFORM_DMA350_CONFIG      (TFM_SVC_PLATFORM_BASE + 1)
+#endif
 
 #endif /* __DMA_SVC_HANDLER_H__ */
