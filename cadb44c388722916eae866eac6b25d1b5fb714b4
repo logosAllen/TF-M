@@ -34,6 +34,46 @@
       "parentUuid": "b4b722bf_38543ac8",
       "revId": "cadb44c388722916eae866eac6b25d1b5fb714b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a82a7bf_354f2500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-31T09:18:54Z",
+      "side": 1,
+      "message": "There\u0027s unfortunately an edge-case that fails for this\n\nIf the repo has the patches applies and committed, but has no other changes, then the git stash doesn\u0027t occur and it attempts to apply the patches again.",
+      "revId": "cadb44c388722916eae866eac6b25d1b5fb714b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ede1d2_65680874",
+        "filename": "cmake/remote_library.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-08-31T09:18:54Z",
+      "side": 1,
+      "message": "I\u0027d be _very_ wary of running `git clean -df` on a repo that\u0027s in an unpredictable state. If someone is developing a new feature in an untracked file, this will just erase that file (and we can\u0027t detect that condition).\n\nIf this is to solve issues with the `library/code_share.c`, I\u0027d prefer instead to delete that file from the patch (and the detection logic from the code) since that was just a workaround to make sure the patches were applied, and we can now guarantee they have been.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "cadb44c388722916eae866eac6b25d1b5fb714b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
