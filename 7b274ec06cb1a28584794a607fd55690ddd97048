@@ -46,6 +46,53 @@
       },
       "revId": "7b274ec06cb1a28584794a607fd55690ddd97048",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "516466c5_ce4fd91e",
+        "filename": "lib/fih/src/fih.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T14:01:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef00e495_9f3ead9b",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "7b274ec06cb1a28584794a607fd55690ddd97048",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451b97ad_c11e750b",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T14:01:30Z",
+      "side": 1,
+      "message": "Please use ${PLATFORM_DIR} instead",
+      "range": {
+        "startLine": 99,
+        "startChar": 50,
+        "endLine": 99,
+        "endChar": 78
+      },
+      "revId": "7b274ec06cb1a28584794a607fd55690ddd97048",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
