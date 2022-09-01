@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8305d5ae_f5f8da0b",
+        "filename": "platform/ext/target/arm/mps2/an521/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T10:07:28Z",
+      "side": 1,
+      "message": "Hmmm, if it is the only option to put the definition here, I\u0027d like to withdraw my suggestion and keep the definition still in the compl_config template.\nPutting this definition in region_defs.h requires that region_defs.h must be included after compl_config.h. I\u0027m not sure if it always is true.",
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2ee80f_33619e1b",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T10:07:28Z",
+      "side": 1,
+      "message": "This can be moved outside TFM_FIH_PROFILE_ON and you can get rid of one #ifdef",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853b74d1_91e96ae7",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T10:07:28Z",
+      "side": 1,
+      "message": "May I know why this function must be defined with different prototype according to FIH config?",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d957a63a_95688430",
+        "filename": "secure_fw/partitions/ns_agent_tz/load_info_ns_agent_tz.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T10:07:28Z",
+      "side": 1,
+      "message": "It is ugly. Let\u0027s revert it to previous implementation",
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
