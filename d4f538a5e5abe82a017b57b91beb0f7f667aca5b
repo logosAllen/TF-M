@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2710157d_fb5cacb3",
+        "filename": "platform/ext/target/arm/mps2/an521/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-01T09:40:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdbd01f6_77add166",
+      "range": {
+        "startLine": 385,
+        "startChar": 13,
+        "endLine": 385,
+        "endChar": 17
+      },
+      "revId": "d4f538a5e5abe82a017b57b91beb0f7f667aca5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5716c31_5784737c",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22e9794_5de6743b",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-01T09:40:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5716c31_5784737c",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 19
+      },
+      "revId": "d4f538a5e5abe82a017b57b91beb0f7f667aca5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6862a5f0_9c1c063e",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-01T06:58:32Z",
       "side": 1,
       "message": "Why does platform_ns need this?",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "d4f538a5e5abe82a017b57b91beb0f7f667aca5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74a5683_ed94974b",
+        "filename": "platform/ns/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-01T09:40:08Z",
+      "side": 1,
+      "message": "target_cfg in ns depends on fih_headers.",
+      "parentUuid": "6862a5f0_9c1c063e",
       "range": {
         "startLine": 32,
         "startChar": 8,

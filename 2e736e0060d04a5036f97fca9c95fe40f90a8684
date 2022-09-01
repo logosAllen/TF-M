@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a660d1d7_808dd594",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-01T09:40:08Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "4368ec3f_91071472",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "2e736e0060d04a5036f97fca9c95fe40f90a8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f22fef4_01d08ee6",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-01T06:58:32Z",
       "side": 0,
       "message": "Wired, I couldn\u0027t find any definitions and references of it.",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 50
+      },
+      "revId": "2e736e0060d04a5036f97fca9c95fe40f90a8684",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86168a9a_342c2f79",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-01T09:40:08Z",
+      "side": 0,
+      "message": "So... Let\u0027s leave it as is...",
+      "parentUuid": "9f22fef4_01d08ee6",
       "range": {
         "startLine": 83,
         "startChar": 20,
