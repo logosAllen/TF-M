@@ -1,0 +1,10 @@
+{% for partition in partitions %}
+{% for function in partition.manifest.secure_functions%}
+{{function.signal.lower()}}
+{% endfor %}
+{% endfor %}
+psa_framework_version
+psa_version
+tfm_psa_call_pack
+psa_connect
+psa_close
