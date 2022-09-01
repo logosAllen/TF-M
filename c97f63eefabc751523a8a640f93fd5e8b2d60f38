@@ -250,6 +250,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82ee8d5e_8fc501be",
+        "filename": "platform/ext/common/tfm_hal_its.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T03:01:07Z",
+      "side": 1,
+      "message": "\u003e What do you think?\n\nHmmm, I\u0027m interested to see how this callback is linked into ITS/PS HAL structures.\nSherry is on vacation now. We can ask for her comments later.",
+      "parentUuid": "16a73343_2bed8aad",
+      "range": {
+        "startLine": 57,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "c97f63eefabc751523a8a640f93fd5e8b2d60f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2ba41bc_73d63d49",
         "filename": "platform/ext/common/tfm_hal_its.c",
         "patchSetId": 4
