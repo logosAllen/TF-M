@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564c702c_72660caa",
+        "filename": "lib/fih/inc/tfm_fih_rng.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T05:45:30Z",
+      "side": 1,
+      "message": "I\u0027d suggest to return fih_int, to align with other functions.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "123413c028c76c47fefb1138fa704f10b0ab6756",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0535c0_c890a990",
+        "filename": "lib/fih/src/fih.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T05:45:30Z",
+      "side": 1,
+      "message": "It actually helps very little to use FIH_TRUE, compared to using boolean false.\nBesides, IIUC, FIH_FALSE/TRUE are more like FIH internal definitions, which are used to define other macros to be exported.\n\nI\u0027d suggest to use fih_int to align with other FIH functions.",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "123413c028c76c47fefb1138fa704f10b0ab6756",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
