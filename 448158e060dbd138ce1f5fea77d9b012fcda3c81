@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58b6a2aa_8ebe8e40",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-01T08:43:10Z",
+      "side": 1,
+      "message": "I think this file just handles fetching of tf-m-extras repo, and to keep it solely for same reason, we can avoid adding any extra logic here.",
+      "parentUuid": "566a0f95_eafa028d",
+      "revId": "448158e060dbd138ce1f5fea77d9b012fcda3c81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f2e2d95_ac7924f0",
         "filename": "tools/CMakeLists.txt",
         "patchSetId": 10
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-01T03:08:06Z",
       "side": 1,
       "message": "Probably check if those are relative paths at first?\nIf those are relative one, we can assume they shall be prepended with tf-m-extras (or the extra SP?) path.\nOtherwise, we consider it as a manifest list out of tf-m-extras and the path shall be absolute. For example, it is kept in a platform folder.",
+      "revId": "448158e060dbd138ce1f5fea77d9b012fcda3c81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f247e3ea_6adb7f23",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-01T08:43:10Z",
+      "side": 1,
+      "message": "TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST is only for extra partitions in tf-m-extras repository, hence the name TFM_EXTRAS_REPO*. For all partitions outside of tf-m-extras, TFM_EXTRA_MANIFEST_LIST_FILES command line option is to be used and probably falls outside of scope of this patch. Also to have flexibility so that partitions can be anywhere inside tf-m-extras, the TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST is relative to tf-m-extras repo. Also, I have added comment to input relative path in platform/ext/target/arm/rss/config.cmake. Incase if incorrect path is supplied, the build will fail indicating input manifest list file doesn\u0027t exist.",
+      "parentUuid": "2f2e2d95_ac7924f0",
       "revId": "448158e060dbd138ce1f5fea77d9b012fcda3c81",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
