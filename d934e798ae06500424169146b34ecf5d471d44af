@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd80e07f_f43e00f7",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_default.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-09-01T10:11:55Z",
+      "side": 1,
+      "message": "is this required at all? I was under the impression that MBEDTLS_PLATFORM_CALLOC_MACRO and FREE_MACRO are only used when MBEDTLS_MEMORY_BUFFER_ALLOC_C is used, but in this case we wouldn\u0027t have that set when CONFIG_TFM_ENABLE_HEAP is set. Might be wrong though, just wanted to confirm the behaviour.",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 6
+      },
+      "revId": "d934e798ae06500424169146b34ecf5d471d44af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55852713_367e367c",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-09-01T10:11:55Z",
+      "side": 1,
+      "message": "/* CONFIG_TFM_ENABLE_HEAP */ \n\nthis helps clarifying which endif are we closing here",
+      "revId": "d934e798ae06500424169146b34ecf5d471d44af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
