@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d6b9360_9f1b5794",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-01T05:46:31Z",
+      "side": 1,
+      "message": "It can be possible for platform to override it via a dedicated platform specific header file.",
+      "parentUuid": "44544db0_5af4a7a9",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 59
+      },
+      "revId": "174b2d9ba284421bd653e6c0cad55a1caf1bc353",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33209f29_a8238ddc",
         "filename": "interface/include/config_impl.h.template",
         "patchSetId": 1
