@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee70099b_11a6d386",
+        "filename": "lib/fih/src/fih.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-02T06:47:14Z",
+      "side": 1,
+      "message": "A minor issue of this checking scheme is that it depends on FIH_ENABLE_DOUBLE_VARS. FIH_ENABLE_DOUBLE_VARS does be ON in Profile High so far but it is not always ON when FIH is enabled.\n\nIf a vendor manually enable FIH delay in FIH Profile Low, the build may break. It is a common FIH file so it might be not so easy for vendor to workaround.\n\nOne option is to create a fih_not_eq_no_dealy() to handle this special case.\nAnother option is to add directives FIH_ENABLE_DOUBLE_VARS to check ret in different ways",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "revId": "7b274ec06cb1a28584794a607fd55690ddd97048",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64dd1d2e_49ed4921",
         "filename": "lib/fih/src/fih.c",
         "patchSetId": 2
@@ -62,6 +85,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "ef00e495_9f3ead9b",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "7b274ec06cb1a28584794a607fd55690ddd97048",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cdaa54_76c813b6",
+        "filename": "lib/fih/src/fih.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-02T06:47:14Z",
+      "side": 1,
+      "message": "A dummy idea:\nThe purpose of tfm_fih_random_generate() is to get rand value. All the mitigation required is to make sure the generation is executed.\n\nSo how about calling tfm_fih_random_generate() *twice*?\nYou can define tfm_fih_random_generate as void return and therefore get rid of all this return code checks.",
+      "parentUuid": "516466c5_ce4fd91e",
       "range": {
         "startLine": 111,
         "startChar": 4,

@@ -22,6 +22,30 @@
       },
       "revId": "1f662b68c44c34347705d169b0a9a5a68580764b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8def74ec_ed02257f",
+        "filename": "lib/fih/src/fih.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-02T06:47:14Z",
+      "side": 0,
+      "message": "It can be risky to call common RNG init() here.\nRNG init() can be completed earlier or later by system init or crypto HW init. Therefore, it may re-initialize the RNG here if fih_delay_init() relies on common RNG HAL. It may impact other modules using RNG.\n\nTherefore it can be more flexible to define FIH specific init(). If vendors/platforms prefer to reuse the common RNG, it can be implemented with calling common RNG init().\nIf vendors/platforms prefer to assign a dedicated RNG source for FIH (most likely to decrease the cost/complexity), they can follow this simple example  or implement others.",
+      "parentUuid": "08860d45_6c864761",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "1f662b68c44c34347705d169b0a9a5a68580764b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
