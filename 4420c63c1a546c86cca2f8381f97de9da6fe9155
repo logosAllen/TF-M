@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3622f2_e60f1190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-02T06:52:09Z",
+      "side": 1,
+      "message": "As the buffer will be moved out of stack immediately in later patch, ignore the possibilities (if it exists) of stack overflow.",
+      "revId": "4420c63c1a546c86cca2f8381f97de9da6fe9155",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
