@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61fffd86_7937ac09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-02T01:27:14Z",
+      "side": 1,
+      "message": "Any work on the SFN backend?",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33ffef2_4c7e7f7d",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-02T01:27:14Z",
+      "side": 1,
+      "message": "Would you help on order the links - unconditional links first and then conditional ones.",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8305d5ae_f5f8da0b",
         "filename": "platform/ext/target/arm/mps2/an521/partition/region_defs.h",
         "patchSetId": 3
@@ -14,6 +60,23 @@
       "writtenOn": "2022-09-01T10:07:28Z",
       "side": 1,
       "message": "Hmmm, if it is the only option to put the definition here, I\u0027d like to withdraw my suggestion and keep the definition still in the compl_config template.\nPutting this definition in region_defs.h requires that region_defs.h must be included after compl_config.h. I\u0027m not sure if it always is true.",
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed70b363_520f8d7d",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-02T01:27:14Z",
+      "side": 1,
+      "message": "This is library model file. Please keep this file as is.\nIt\u0027s out of the scope of this patch.",
       "revId": "6e83c63af96c567bed9d548557897a615c673674",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -77,6 +140,29 @@
       "writtenOn": "2022-09-01T10:07:28Z",
       "side": 1,
       "message": "It is ugly. Let\u0027s revert it to previous implementation",
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5aea58_9199054d",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-02T01:27:14Z",
+      "side": 1,
+      "message": "Would you help on order the links - unconditional links first and then conditional ones.",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 60
+      },
       "revId": "6e83c63af96c567bed9d548557897a615c673674",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
