@@ -46,6 +46,30 @@
       },
       "revId": "1f662b68c44c34347705d169b0a9a5a68580764b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ed0fc5_15308c6f",
+        "filename": "lib/fih/src/fih.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-02T06:53:56Z",
+      "side": 0,
+      "message": "I see.\nI thought this tfm_hal_random_init was specific for FIH.",
+      "parentUuid": "8def74ec_ed02257f",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "1f662b68c44c34347705d169b0a9a5a68580764b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
