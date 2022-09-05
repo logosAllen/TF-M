@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5c0ddb_20da4a42",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-05T02:06:27Z",
+      "side": 1,
+      "message": "Hmmm, does it make sense to move those multi-core files under ns_agent_mailbox partition folder?",
+      "range": {
+        "startLine": 24,
+        "startChar": 52,
+        "endLine": 24,
+        "endChar": 76
+      },
+      "revId": "f1d36cb6362c1d8b253d95c6cd86b023d32a05c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
