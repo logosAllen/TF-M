@@ -38,6 +38,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b784fef_a4ed706a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T15:22:06Z",
+      "side": 1,
+      "message": "Perhaps the TFM_SYSTEM_MVE for RSS can also be removed?\nhttps://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/4c2694d66e37d58f2d2b3405b8afc438f6e58141/platform/ext/target/arm/rss/preload.cmake#16",
+      "parentUuid": "c8e78c85_3090468c",
+      "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b73795_bed06547",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T15:22:06Z",
+      "side": 1,
+      "message": "Is it enough to only check CONFIG_TFM_ENABLE_CP10CP11?",
+      "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64949dd5_b07a72cc",
         "filename": "secure_fw/partitions/ns_agent_tz/ns_agent_tz_v80m.c",
         "patchSetId": 15
@@ -79,6 +114,23 @@
         "endLine": 32,
         "endChar": 31
       },
+      "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e822886_2dfe6818",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T15:22:06Z",
+      "side": 1,
+      "message": "Remove this line please.",
       "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
