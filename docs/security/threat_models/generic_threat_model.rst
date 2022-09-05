@@ -31,6 +31,9 @@ The analysis on specific models, topologies or RoT services may be covered in
 dedicated threat model documents. Those threat models are out of the scope of
 this document.
 
+This document also focuses on software attacks only. For physical attacks, refer
+to :doc:`Physical attack mitigation in TF-M </technical_references/design_docs/tfm_physical_attack_mitigation>` for details.
+
 Methodology
 ===========
 
