@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e367626f_c595cddf",
+        "filename": "platform/ext/target/arm/mps2/an521/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:35:41Z",
+      "side": 1,
+      "message": "Fih_delay is only enabled in FIH Profile High in the current implementation.\nWhen calling this function with FIH_CALL, fih_delay is used to protect the whole function. So in my personal view it is not necessary here.",
+      "parentUuid": "de566c70_25db64b2",
+      "range": {
+        "startLine": 418,
+        "startChar": 46,
+        "endLine": 418,
+        "endChar": 47
+      },
+      "revId": "1f662b68c44c34347705d169b0a9a5a68580764b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "342af5be_9b25e785",
         "filename": "platform/ext/target/arm/mps2/an521/target_cfg.c",
         "patchSetId": 2
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "859e7057_0f1ca2bf",
+        "filename": "platform/ext/target/arm/mps2/an521/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:35:41Z",
+      "side": 1,
+      "message": "Currently the lock down bit is not correctly set on AN521 (debugging with FVP). Need further investigation and will currently skip this check in this patch.",
+      "parentUuid": "342af5be_9b25e785",
+      "revId": "1f662b68c44c34347705d169b0a9a5a68580764b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6d05942_00b3cd37",
         "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
         "patchSetId": 2
@@ -54,6 +96,24 @@
       "writtenOn": "2022-09-02T01:55:53Z",
       "side": 1,
       "message": "How about the MPU settings?",
+      "revId": "1f662b68c44c34347705d169b0a9a5a68580764b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e6ed4e_18decaf8",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:35:41Z",
+      "side": 1,
+      "message": "Sorry for miss that! Add in the latest PS.",
+      "parentUuid": "c6d05942_00b3cd37",
       "revId": "1f662b68c44c34347705d169b0a9a5a68580764b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
