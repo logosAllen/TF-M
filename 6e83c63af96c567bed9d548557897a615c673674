@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae7bd6f3_f87b6708",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:33:40Z",
+      "side": 1,
+      "message": "No SFN specific changes are needed.",
+      "parentUuid": "61fffd86_7937ac09",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a33ffef2_4c7e7f7d",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-02T01:27:14Z",
       "side": 1,
       "message": "Would you help on order the links - unconditional links first and then conditional ones.",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca64f05_f9551183",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a33ffef2_4c7e7f7d",
       "range": {
         "startLine": 93,
         "startChar": 8,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5814f40c_790df660",
+        "filename": "platform/ext/target/arm/mps2/an521/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8305d5ae_f5f8da0b",
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed70b363_520f8d7d",
@@ -81,6 +147,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deefc04f_1c786cca",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed70b363_520f8d7d",
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2ee80f_33619e1b",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-09-01T10:07:28Z",
       "side": 1,
       "message": "This can be moved outside TFM_FIH_PROFILE_ON and you can get rid of one #ifdef",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b27371f_e5eb12d2",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:33:40Z",
+      "side": 1,
+      "message": "This file is for Library model only. So will not change it in this patch.",
+      "parentUuid": "9e2ee80f_33619e1b",
       "range": {
         "startLine": 47,
         "startChar": 7,
@@ -127,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc71ea9a_8a91f5f4",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:33:40Z",
+      "side": 1,
+      "message": "Same reason above. Will not change it.",
+      "parentUuid": "853b74d1_91e96ae7",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d957a63a_95688430",
@@ -144,6 +276,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "309ebbb0_4d0f29d4",
+        "filename": "secure_fw/partitions/ns_agent_tz/load_info_ns_agent_tz.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d957a63a_95688430",
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe5aea58_9199054d",
@@ -157,6 +307,30 @@
       "writtenOn": "2022-09-02T01:27:14Z",
       "side": 1,
       "message": "Would you help on order the links - unconditional links first and then conditional ones.",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 60
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57b9d78_4d916734",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-05T10:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe5aea58_9199054d",
       "range": {
         "startLine": 96,
         "startChar": 8,
