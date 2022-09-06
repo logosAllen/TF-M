@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd44d9c8_4dc5d18c",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-06T14:46:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d6f8446e_7e6ea49e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 205
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f8940c3_8cc03775",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-06T13:54:59Z",
       "side": 1,
       "message": "Needs to be updated to the current latest",
+      "range": {
+        "startLine": 37,
+        "startChar": 41,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acb78b0_37255fdb",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-06T14:46:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f8940c3_8cc03775",
       "range": {
         "startLine": 37,
         "startChar": 41,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9223d4_f27a87d7",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-06T14:46:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a24a21d_6454eb48",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a801bc0_4ddfebc7",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-06T13:54:59Z",
       "side": 1,
       "message": "Better to do this as a set() first, and then do the transform on the temp variable instead, similar to the way you do in tools/CMakeLists.txt. It avoids modifying variables that the user has set.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 79
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a42aa2_1bbd12cd",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-06T14:46:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a801bc0_4ddfebc7",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be30f78_fd91a38c",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-06T14:46:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d8b7536_43eb0abf",
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0044dc3_0dc58503",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-09-06T13:54:59Z",
       "side": 1,
       "message": "As above, can be ${TFM_EXTRAS_REPO_PATH}/ so that the user-supplied path doesn\u0027t need to include the / separator.",
+      "range": {
+        "startLine": 31,
+        "startChar": 47,
+        "endLine": 31,
+        "endChar": 70
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8303c7c_c30d3873",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-06T14:46:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e0044dc3_0dc58503",
       "range": {
         "startLine": 31,
         "startChar": 47,
