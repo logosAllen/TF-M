@@ -71,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34646332_6ec7fb45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-09-06T13:36:12Z",
+      "side": 1,
+      "message": "I see that the failed case uses -DCONFIG_TFM_FP\u003dhard -DTEST_S_FPU\u003dON -DTEST_NS_FPU\u003dON, meaning the test side uses FPU unstructions. However the new configuration would require -DCONFIG_TFM_ENABLE_FP\u003dON to enable FPU. Test side is not updated, while it is not ideal, this error is somewhat expected.",
+      "parentUuid": "79561cc1_6c70429f",
+      "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37b73795_bed06547",
