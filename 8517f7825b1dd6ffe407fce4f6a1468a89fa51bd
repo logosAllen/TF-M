@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f8446e_7e6ea49e",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-06T13:54:59Z",
+      "side": 1,
+      "message": "It\u0027s a very long line, better to wrap text to 80 or 100 for readability.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 205
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f8940c3_8cc03775",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-06T13:54:59Z",
+      "side": 1,
+      "message": "Needs to be updated to the current latest",
+      "range": {
+        "startLine": 37,
+        "startChar": 41,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a24a21d_6454eb48",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-06T13:54:59Z",
+      "side": 1,
+      "message": "It\u0027s a bit strange to have a / at the start of a relative path. IMO better to include the / separator in the prepend operation.",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a801bc0_4ddfebc7",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-06T13:54:59Z",
+      "side": 1,
+      "message": "Better to do this as a set() first, and then do the transform on the temp variable instead, similar to the way you do in tools/CMakeLists.txt. It avoids modifying variables that the user has set.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 79
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8b7536_43eb0abf",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-06T13:54:59Z",
+      "side": 1,
+      "message": "Also need a list(APPEND TEMP_TFM_EXTRA_PARTITION_PATHS ${TFM_EXTRA_PARTITION_PATHS}), otherwise the contents of TFM_EXTRA_PARTITION_PATHS have been lost due to change to using TEMP_TFM_EXTRA_PARTITION_PATHS below.",
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0044dc3_0dc58503",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-06T13:54:59Z",
+      "side": 1,
+      "message": "As above, can be ${TFM_EXTRAS_REPO_PATH}/ so that the user-supplied path doesn\u0027t need to include the / separator.",
+      "range": {
+        "startLine": 31,
+        "startChar": 47,
+        "endLine": 31,
+        "endChar": 70
+      },
+      "revId": "8517f7825b1dd6ffe407fce4f6a1468a89fa51bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
