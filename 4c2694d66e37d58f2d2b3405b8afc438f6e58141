@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b1f44c7_2bd03914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-09-06T14:59:17Z",
+      "side": 1,
+      "message": "Removed line.",
+      "parentUuid": "6b784fef_a4ed706a",
+      "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37b73795_bed06547",
         "filename": "config/cp_check.cmake",
         "patchSetId": 15
@@ -102,6 +120,24 @@
       "writtenOn": "2022-09-05T15:22:06Z",
       "side": 1,
       "message": "Is it enough to only check CONFIG_TFM_ENABLE_CP10CP11?",
+      "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43e49df_17ccd708",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-09-06T14:59:17Z",
+      "side": 1,
+      "message": "If I understand the vulnerability correctly, it can occur using FP/MVE. CONFIG_TFM_FLOAT_ABI is more suitable, as it depends directly on FP/MVE usage.",
+      "parentUuid": "37b73795_bed06547",
       "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -166,6 +202,24 @@
       "writtenOn": "2022-09-05T15:22:06Z",
       "side": 1,
       "message": "Remove this line please.",
+      "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d89f2e_21226614",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2022-09-06T14:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e822886_2dfe6818",
       "revId": "4c2694d66e37d58f2d2b3405b8afc438f6e58141",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
