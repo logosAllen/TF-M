@@ -511,6 +511,9 @@ those flags. The list of flags are:
   properly ported to it.
 - ``SYMMETRIC_INITIAL_ATTESTATION``: Select symmetric initial attestation.
   Default value: OFF.
+- ``ATTEST_STACK_SIZE``- Defines the stack size of the Initial Attestation Partition.
+  This value mainly depends on the build type(debug, release and minisizerel) and
+  compiler.
 
 Related compile time options
 ----------------------------
