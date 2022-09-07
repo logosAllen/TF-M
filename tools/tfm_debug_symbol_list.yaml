@@ -1,0 +1,19 @@
+# This is just a list for the secure veneer functions, the generated file
+# can be used to add linker instruction to not remove them, so debug info can
+# be provided.
+# See veneer_function_names in secure_fw/CMakeLists.txt for why this is needed.
+
+{
+  "name": "TF-M generated veneer symbols",
+  "type": "generated_file_list",
+  "version_major": 0,
+  "version_minor": 1,
+  "file_list": [
+    {
+        "name": "Secure Veneers symbols file",
+        "short_name": "tfm_veneers_c",
+        "template": "tools/templates/veneer_function_names.template",
+        "output": "tools/tfm_veneers_functions.txt"
+    }
+  ]
+}
