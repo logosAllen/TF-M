@@ -93,6 +93,30 @@
       },
       "revId": "b0e7301f1fcad1c957f1cc433866f2787f34ef71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fcd12e_811a3c77",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-07T03:02:22Z",
+      "side": 1,
+      "message": "ACK.\nI guess CACHE() can be skipped. If it is required to dump that variable value, it doesn\u0027t matter whether the option is cache or not.",
+      "parentUuid": "e68e5c34_c4a83000",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "b0e7301f1fcad1c957f1cc433866f2787f34ef71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
