@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1011b6ec_a1671ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-07T08:37:42Z",
+      "side": 1,
+      "message": "Rebased to fix merge conflict, and added a separate patch to update the TF-M tests commit ID.\n\nI guess the the tf-m-tests PR have to be merged first so that we have the correct SHA, right?",
+      "parentUuid": "b2e14336_abcdf299",
+      "revId": "5d7c29a84045075baf6487b7555ffe72aee74e38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c028d933_1b4770cb",
