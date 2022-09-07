@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf87386_427fd1fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-09-07T12:49:18Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/job/tf-m-build-config/767807/console\n\n14:22:22  /tmp/cc1SChPc.s: Assembler messages:\n14:22:22  /tmp/cc1SChPc.s:38: Error: selected FPU does not support instruction -- `vstm r0,{s0-s15}\u0027\n14:22:22  /tmp/cc1SChPc.s:67: Error: selected FPU does not support instruction -- `vstm r0,{s16-s31}\u0027\n14:22:22  /tmp/cc1SChPc.s:96: Error: selected FPU does not support instruction -- `vldm r0,{s0-s15}\u0027\n14:22:22  /tmp/cc1SChPc.s:125: Error: selected FPU does not support instruction -- `vldm r0,{s16-s31}\u0027",
+      "revId": "4f7b5fbcf6a2bc99cb9537e51174f687d07d0af5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
