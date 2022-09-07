@@ -192,3 +192,20 @@ if(RET EQUAL 0)
 else()
     message(FATAL_ERROR "Manifest tool failed to generate files!")
 endif()
+
+# The files need to be generated with cmake as they are needed for the linker
+# command to be added
+execute_process(
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tfm_parse_manifest_list.py
+    -m ${COMBINED_LIST}
+    -f ${CMAKE_CURRENT_SOURCE_DIR}/tfm_debug_symbol_list.yaml
+    -l ${TFM_ISOLATION_LEVEL}
+    -b ${CONFIG_TFM_SPM_BACKEND}
+    -o ${CMAKE_BINARY_DIR}/generated
+    ${PARSE_MANIFEST_QUIET_FLAG}
+    RESULT_VARIABLE RET
+)
+
+if(NOT RET EQUAL 0)
+    message(WARNING "Symbol File generation failed, debug info may be missing")
+endif()
