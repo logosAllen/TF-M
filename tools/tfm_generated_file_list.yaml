@@ -33,6 +33,11 @@
         "output": "interface/include/tfm_veneers.h"
     },
     {
+        "description": "Secure Veneers symbols file",
+        "template": "tools/templates/veneer_function_names.template",
+        "output": "tools/tfm_veneers_functions.txt"
+    }
+    {
         "description": "Secure IRQ handlers",
         "template": "secure_fw/spm/cmsis_func/tfm_secure_irq_handlers.inc.template",
         "output": "secure_fw/spm/cmsis_func/tfm_secure_irq_handlers.inc"
