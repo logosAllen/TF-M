@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96c497c2_ed26f861",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-07T01:35:51Z",
+      "side": 1,
+      "message": "Then I think this patch also enables FIH for SFN backend.\nIn that case, the commit message should not mention IPC.",
+      "parentUuid": "ae7bd6f3_f87b6708",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "6e83c63af96c567bed9d548557897a615c673674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a33ffef2_4c7e7f7d",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 3
