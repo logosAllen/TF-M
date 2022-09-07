@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daed9974_8a691097",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-07T02:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ced7c3a_3256bec0",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "b0e7301f1fcad1c957f1cc433866f2787f34ef71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f2ffd2_195ddeaa",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-07T02:43:46Z",
       "side": 1,
       "message": "Perhaps it can be simplified as\n\n    if(option AND NOT ${option} STRQEUAL \"\")\n\nMay I the purpose of CACHE{${option}} ?",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "b0e7301f1fcad1c957f1cc433866f2787f34ef71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68e5c34_c4a83000",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-07T02:52:21Z",
+      "side": 1,
+      "message": "if(option) is to check whether the value of option is TRUE. To check whether the variable is defined, DEFINE word should be used. Adding CACHE is to check whether a cache variable is defined.",
+      "parentUuid": "32f2ffd2_195ddeaa",
       "range": {
         "startLine": 47,
         "startChar": 11,
