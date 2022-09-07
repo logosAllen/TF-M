@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ef2b53_d13545c2",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-07T09:34:35Z",
+      "side": 1,
+      "message": "Yes. It repeats the check above.",
+      "parentUuid": "74a9ebc0_8da99c49",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 62
+      },
+      "revId": "6116bd53bc0c6b18e408750e88af6360559da7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7e1f76a_4abcf48a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-07T01:57:31Z",
       "side": 1,
       "message": "Does the function change this localcfg?\nIf no, it could be const and you wouldn\u0027t need a copy.",
+      "range": {
+        "startLine": 254,
+        "startChar": 76,
+        "endLine": 254,
+        "endChar": 84
+      },
+      "revId": "6116bd53bc0c6b18e408750e88af6360559da7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8571721f_41bc056c",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-07T09:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e1f76a_4abcf48a",
       "range": {
         "startLine": 254,
         "startChar": 76,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a426d0_602187cf",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-07T09:34:35Z",
+      "side": 1,
+      "message": "New patch created. \nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/16581",
+      "parentUuid": "10653787_0e2033e0",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 24
+      },
+      "revId": "6116bd53bc0c6b18e408750e88af6360559da7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8672f07_e79ad6cd",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-07T01:57:31Z",
       "side": 1,
       "message": "Is this cast necessary?",
+      "range": {
+        "startLine": 273,
+        "startChar": 17,
+        "endLine": 273,
+        "endChar": 51
+      },
+      "revId": "6116bd53bc0c6b18e408750e88af6360559da7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f9d5b8_97534bcc",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-07T09:34:35Z",
+      "side": 1,
+      "message": "No. Removed.",
+      "parentUuid": "d8672f07_e79ad6cd",
       "range": {
         "startLine": 273,
         "startChar": 17,
