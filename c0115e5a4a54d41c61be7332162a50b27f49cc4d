@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af886ac8_d62eafeb",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-07T07:15:53Z",
+      "side": 1,
+      "message": "Then would \"\u0026\u0026 CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\" required?",
+      "parentUuid": "594f0bc1_996570bb",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "c0115e5a4a54d41c61be7332162a50b27f49cc4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f687a41_d2edd69c",
         "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
         "patchSetId": 5
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "AN521 needs it only because the default S_MSP_STACK_SIZE is not enough for FIH. It needs to be expanded when FIH in ON.\nIn my personal idea it\u0027s better to be added here because it is a platform specific solution. If the stack size is enough on other platforms, this definition does not need to be added.",
       "parentUuid": "9f687a41_d2edd69c",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "c0115e5a4a54d41c61be7332162a50b27f49cc4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f54122a_e71dea67",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-07T07:15:53Z",
+      "side": 1,
+      "message": "Well, I see.\nOn the other hand, it\u0027s just a compile definition. It\u0027s OK to add it for all even if they may not need it.\nI\u0027m OK to put it in AN521 for the time being.\nBut...please change to link tfm_fih for the compile definition instead.",
+      "parentUuid": "5538074c_c9056d76",
       "range": {
         "startLine": 18,
         "startChar": 0,
