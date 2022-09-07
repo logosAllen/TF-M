@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b186c595_8e61f739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-07T08:44:46Z",
+      "side": 1,
+      "message": "Yep.\nFYI a large serial of patches are changing attestation at the same time. Conflicts may occur again.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/16574\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/16325\n\nDo you mind if I merge that serial of patches at first? It is really a large one and other patches depend on it.\nIt may trouble you to fix merge conflicts again and update the tf-m-tests commit ID.\nMay I know your opinion pls?",
+      "parentUuid": "1011b6ec_a1671ade",
+      "revId": "5d7c29a84045075baf6487b7555ffe72aee74e38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c028d933_1b4770cb",
