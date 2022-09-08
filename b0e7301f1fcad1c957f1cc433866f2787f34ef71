@@ -117,6 +117,30 @@
       },
       "revId": "b0e7301f1fcad1c957f1cc433866f2787f34ef71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2c8b4b_e4417e15",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-08T06:18:25Z",
+      "side": 1,
+      "message": "I am not sure what\u0027s the purpose of the logging: to print variables that users can control(cache variables) or to print both internal and cache variables.\nIf it is the latter one, \"cache\" can be removed.",
+      "parentUuid": "d9fcd12e_811a3c77",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "b0e7301f1fcad1c957f1cc433866f2787f34ef71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
