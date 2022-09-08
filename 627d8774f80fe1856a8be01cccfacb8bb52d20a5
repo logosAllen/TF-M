@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4041112_f54db68f",
+        "filename": "docs/technical_references/design_docs/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-08T01:56:18Z",
+      "side": 1,
+      "message": "Can be more specific, for example,\nChange return type to FIH_RET_TYPE, return with FIH_RET and call them with FIH_CALL",
+      "range": {
+        "startLine": 479,
+        "startChar": 4,
+        "endLine": 479,
+        "endChar": 65
+      },
+      "revId": "627d8774f80fe1856a8be01cccfacb8bb52d20a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8e653b_b4c135bd",
+        "filename": "docs/technical_references/design_docs/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-08T01:56:18Z",
+      "side": 1,
+      "message": "I believe it\u0027s the same for SFN backend.\nSo keep the description as is is fine.",
+      "range": {
+        "startLine": 485,
+        "startChar": 49,
+        "endLine": 485,
+        "endChar": 61
+      },
+      "revId": "627d8774f80fe1856a8be01cccfacb8bb52d20a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
