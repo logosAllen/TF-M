@@ -22,6 +22,30 @@
       },
       "revId": "97873918c7659aea538f9aa47bd9ec32b72704d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a727fc99_804f906e",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-08T01:50:37Z",
+      "side": 1,
+      "message": "In my personal idea, it helps to highlight the difference among levels is that L3 needs one more reserved region. 🤔",
+      "parentUuid": "9d89b3e6_666d6866",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 25
+      },
+      "revId": "97873918c7659aea538f9aa47bd9ec32b72704d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
