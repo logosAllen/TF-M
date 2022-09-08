@@ -46,6 +46,30 @@
       },
       "revId": "97873918c7659aea538f9aa47bd9ec32b72704d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388cc0d8_f970cd21",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-08T02:03:37Z",
+      "side": 1,
+      "message": "Well, for L3, you would have to combine the two together to understand that it\u0027s actually \u003e\u003d, not instinct.\nHaving two branches still and in my opinion, better highlights the differences.\nHaving a common check and an additional L3 check actually highlights the \"additional\" check.\nI don\u0027t know what others think. @David, @Ken?",
+      "parentUuid": "a727fc99_804f906e",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 25
+      },
+      "revId": "97873918c7659aea538f9aa47bd9ec32b72704d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
