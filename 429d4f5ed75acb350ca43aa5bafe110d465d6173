@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a927d31c_41076a01",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-08T06:50:16Z",
+      "side": 1,
+      "message": "nit: Perhaps \"Isolation level 3\" or \"level 3\" is more accurate here unless you have already specified that L3 is an abbrev of isolation level 3.",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "429d4f5ed75acb350ca43aa5bafe110d465d6173",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
