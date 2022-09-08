@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d89b3e6_666d6866",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-08T01:46:06Z",
+      "side": 1,
+      "message": "Prefer to branches for easy understanding.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 25
+      },
+      "revId": "97873918c7659aea538f9aa47bd9ec32b72704d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
