@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3bb07a_a472c4ca",
+        "filename": "platform/ext/target/arm/mps2/an521/native_drivers/mpu_armv8m_drv.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-09-08T16:15:14Z",
+      "side": 1,
+      "message": "Would be possible to put these changes behind conditional compilation, and similarily in the .c file? With this change the low level driver is dependent on fih.h, so it is harder to reuse the driver in a different project, or on NS side without fih.h.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 61
+      },
+      "revId": "682e7f42cdc2c2b18c5bce02f27f94b40cc8bc1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
