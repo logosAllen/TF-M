@@ -16,6 +16,24 @@
       "message": "Trigger a staging CI: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-with-test-repo/440/",
       "revId": "dbf2ea890a7f6024831bd845c3a0140c5611cd23",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0bb691_a4a6a34f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-09T06:22:08Z",
+      "side": 1,
+      "message": "Tests passed",
+      "parentUuid": "05deda6f_062cd0ed",
+      "revId": "dbf2ea890a7f6024831bd845c3a0140c5611cd23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
