@@ -22,6 +22,30 @@
       },
       "revId": "682e7f42cdc2c2b18c5bce02f27f94b40cc8bc1a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c86da5_ca6b6dd0",
+        "filename": "platform/ext/target/arm/mps2/an521/native_drivers/mpu_armv8m_drv.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-09T03:27:42Z",
+      "side": 1,
+      "message": "The previous implementation was defined as you suggest. We decide to adopt the current style since the previous definitions were quite complex and difficult to read or maintain.\n\nI agree that it is inconvenient to reuse this code whilst vendors usually integrate NS RTOS with TF-M in actual use cases. It can be rare that vendors will reuse TF-M code in NS side in actual productions.",
+      "parentUuid": "ad3bb07a_a472c4ca",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 61
+      },
+      "revId": "682e7f42cdc2c2b18c5bce02f27f94b40cc8bc1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
