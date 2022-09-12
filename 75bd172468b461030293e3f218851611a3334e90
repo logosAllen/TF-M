@@ -16,6 +16,24 @@
       "message": "Will RSS need to support standard initial attesation for any of its solutions? Or it will always be delegated attesation. \nThank you.",
       "revId": "75bd172468b461030293e3f218851611a3334e90",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc0e004_c7997063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-09-12T08:44:49Z",
+      "side": 1,
+      "message": "The current use case requires access only to delegated attestation service. Later if new use cases appear it is possible to grant access to the initial attestation interfaces. But at this point, it is not necessary.",
+      "parentUuid": "929889c0_5c18a9cf",
+      "revId": "75bd172468b461030293e3f218851611a3334e90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
