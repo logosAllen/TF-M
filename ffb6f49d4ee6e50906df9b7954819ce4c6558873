@@ -16,6 +16,24 @@
       "message": "I think we\u0027ll also need the option to turn on delegated attestation partition.   set(TFM_PARTITION_DELEGATED_ATTESTATION         ON)",
       "revId": "ffb6f49d4ee6e50906df9b7954819ce4c6558873",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02e820f_62aebe6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-09-12T08:44:54Z",
+      "side": 1,
+      "message": "Pls check this change:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/16393\n\nTFM_PARTITION_DELEGATED_ATTESTATION is in line 44.",
+      "parentUuid": "4f63ed49_0af08dd2",
+      "revId": "ffb6f49d4ee6e50906df9b7954819ce4c6558873",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
