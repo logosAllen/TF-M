@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3816640_7ef0b427",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-12T16:30:20Z",
+      "side": 1,
+      "message": "you deleted the wrong one :)",
+      "parentUuid": "762073a6_a269e09c",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "aa1cad5297904982220a3919d09f1930d015bbd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8c5a808_b1d49877",
         "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_protocol_embed.c",
         "patchSetId": 4
