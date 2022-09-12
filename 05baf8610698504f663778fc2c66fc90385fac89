@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffedb5a0_c76cb9ac",
+        "filename": "platform/ext/target/nordic_nrf/common/core/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-12T13:50:10Z",
+      "side": 1,
+      "message": "That would cause us to have to update sdk-nrf, including renaming Kconfig options.\nI am hesitant to do this unless you feel strongly about changing the names.\n\nCan add more details.",
+      "parentUuid": "66f4e347_07e0281c",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e5f51d5_1f9ddf53",
         "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-12T12:29:32Z",
       "side": 1,
       "message": "It does not clear all region configuration. It does not clear the base (starting) address of region being protected (RBAR).\n\nI suggest we delete hw_init_mpu and invoke\n\nmpu_armv8m_clean\n\nwhich already has the for-each loop and also clears RBAR. (R Base AR).\n\nNB: It also does not modify mpu-\u003eCTRL. It is not clear to me if\nthis matters.\n\nIf we do want to invoke mpu_armv8m_clean here then we will be invoking it twice.\n\nIt\u0027s not clear to me which invocation should stay but we should not have both without reason.",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cf85ee_ce9ae2a0",
+        "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-12T13:50:10Z",
+      "side": 1,
+      "message": "\u003e It\u0027s not clear to me which invocation should stay but we should not have both without reason.\n\nYou mean because it is called from mpu_init_cfg for the nordic platform?\n\nI think given that mpu_armv8m_clean function is called there, it seems safe to completely remove hw_init_mpu, since we have already disabled the MPU.",
+      "parentUuid": "9e5f51d5_1f9ddf53",
       "revId": "05baf8610698504f663778fc2c66fc90385fac89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a637e1e2_6caa6be5",
+        "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-12T13:50:10Z",
+      "side": 1,
+      "message": "I think that is true, will double-check that it can be removed.",
+      "parentUuid": "ac56fd0a_9f88c35e",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6ba510a_b99a20e3",
         "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
         "patchSetId": 3
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-12T12:29:32Z",
       "side": 1,
       "message": "Should we make some comment here about this code being run before .data is initialized and before .bss is cleared so the C code must be written in such a way that the CPU only acccesses .text, .rodata, and it\u0027s own call stack ?\n\nIt\u0027s easy to accidentally use .data / .bss if you are unaware of this limitation.\n\nCan we move it later so we don\u0027t have this limitation?",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4706d00_bd00d104",
+        "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-12T13:50:10Z",
+      "side": 1,
+      "message": "Will look into moving this later, so that this limitation can be avoided.",
+      "parentUuid": "b6ba510a_b99a20e3",
       "revId": "05baf8610698504f663778fc2c66fc90385fac89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cefe816e_c516bd7b",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-12T13:50:10Z",
+      "side": 1,
+      "message": "Including that header file causes assembly errors. Which is why hw_init.h exists.\n\nI can add the suggested assert in hw_init. I think we will have to use NRFX_STATIC_ASSERT, because BUILD_ASSERT is not something that is available in TF-M.",
+      "parentUuid": "3724b6af_6a3e940b",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee65cb1d_7491ace2",
         "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
         "patchSetId": 3
@@ -99,6 +189,24 @@
       "writtenOn": "2022-09-12T12:29:32Z",
       "side": 1,
       "message": "I don\u0027t think it was intentional to use the S suffix in the mov instruction.\n\n\"S is an optional suffix. If S is specified, the condition code flags are updated on the result of the operation.\"",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc954f40_8c31a02a",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-12T13:50:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee65cb1d_7491ace2",
       "revId": "05baf8610698504f663778fc2c66fc90385fac89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -120,6 +228,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d5428a_222bcc10",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-12T13:50:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a26b45a_e2805545",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e4cf84_e034a7b5",
@@ -133,6 +259,24 @@
       "writtenOn": "2022-09-12T12:29:32Z",
       "side": 1,
       "message": "It\u0027s not clear to me why we need to do this so early.\n\nAre we racing something?\n\nCould we invoke it from SystemInit or even later even?\n\nThen we wouldn\u0027t have trouble with running C code before RAM initialization.",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3901cc_a5c7f0d9",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-12T13:50:10Z",
+      "side": 1,
+      "message": "This was based on an existing solution to solve the same problem.\nIf there is a reason to do this this early then I don\u0027t know it.\n\nSystemInit is defined in hal_nordic repository. So this function from there is complicated.\nHow about we move the call to hw_init_reset_on_boot to before the call to SystemInit?",
+      "parentUuid": "d1e4cf84_e034a7b5",
       "revId": "05baf8610698504f663778fc2c66fc90385fac89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
