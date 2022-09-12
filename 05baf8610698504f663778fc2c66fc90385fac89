@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f4e347_07e0281c",
+        "filename": "platform/ext/target/nordic_nrf/common/core/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T12:29:32Z",
+      "side": 1,
+      "message": "Should we re-use the same naming as MCUBoot so it is clear that these two are connected?\n\nTFM_CLEANUP_ARM_CORE_ON_BOOT\n\nAlso, some more details, e.g.:\n\nNot enabling this when required could cause interopability issues between MCUBoot and TF-M.",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5f51d5_1f9ddf53",
+        "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T12:29:32Z",
+      "side": 1,
+      "message": "It does not clear all region configuration. It does not clear the base (starting) address of region being protected (RBAR).\n\nI suggest we delete hw_init_mpu and invoke\n\nmpu_armv8m_clean\n\nwhich already has the for-each loop and also clears RBAR. (R Base AR).\n\nNB: It also does not modify mpu-\u003eCTRL. It is not clear to me if\nthis matters.\n\nIf we do want to invoke mpu_armv8m_clean here then we will be invoking it twice.\n\nIt\u0027s not clear to me which invocation should stay but we should not have both without reason.",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac56fd0a_9f88c35e",
+        "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T12:29:32Z",
+      "side": 1,
+      "message": "The MPU is disabled at this point, and the configuration is cleared later in the TF-M runtime.\n\nSo I see no reason to clear the config.",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ba510a_b99a20e3",
+        "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T12:29:32Z",
+      "side": 1,
+      "message": "Should we make some comment here about this code being run before .data is initialized and before .bss is cleared so the C code must be written in such a way that the CPU only acccesses .text, .rodata, and it\u0027s own call stack ?\n\nIt\u0027s easy to accidentally use .data / .bss if you are unaware of this limitation.\n\nCan we move it later so we don\u0027t have this limitation?",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3724b6af_6a3e940b",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T12:29:32Z",
+      "side": 1,
+      "message": "#include \u003ccore_cm33.h\u003e\n\n// NB: CTRL being positioned at 0x4 is enforced by an assert in hw.init.c\n#define _SCS_MPU_CTRL (MPU_BASE + 0x4)\n\n\n.. and we also need to add this build assert in case ARM ever moves where CTRL is placed.\nBUILD_ASSERT(offsetof(MPU-\u003eCTRL) \u003d\u003d 0x4, \"startup_*_s.S expected CTRL to be at 0x4\")\n\nor something like that.",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee65cb1d_7491ace2",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T12:29:32Z",
+      "side": 1,
+      "message": "I don\u0027t think it was intentional to use the S suffix in the mov instruction.\n\n\"S is an optional suffix. If S is specified, the condition code flags are updated on the result of the operation.\"",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a26b45a_e2805545",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T12:29:32Z",
+      "side": 1,
+      "message": "/* Allow the MSP and PSP stacks to descend to address 0,\neffectively disabling stack overflow protection */",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e4cf84_e034a7b5",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T12:29:32Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why we need to do this so early.\n\nAre we racing something?\n\nCould we invoke it from SystemInit or even later even?\n\nThen we wouldn\u0027t have trouble with running C code before RAM initialization.",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
