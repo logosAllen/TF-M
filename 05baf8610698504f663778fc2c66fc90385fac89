@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7560a5_1767db10",
+        "filename": "platform/ext/target/nordic_nrf/common/core/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T13:55:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ffedb5a0_c76cb9ac",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e5f51d5_1f9ddf53",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "\u003e It\u0027s not clear to me which invocation should stay but we should not have both without reason.\n\nYou mean because it is called from mpu_init_cfg for the nordic platform?\n\nI think given that mpu_armv8m_clean function is called there, it seems safe to completely remove hw_init_mpu, since we have already disabled the MPU.",
       "parentUuid": "9e5f51d5_1f9ddf53",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6049eec_ba4b9ff8",
+        "filename": "platform/ext/target/nordic_nrf/common/core/hw_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T13:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6cf85ee_ce9ae2a0",
       "revId": "05baf8610698504f663778fc2c66fc90385fac89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -178,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c0dab1c_2efc6347",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T13:55:59Z",
+      "side": 1,
+      "message": "Thank you, can you also add a comment explaining why the header exists.\n\n// This header file is used by assembly code because the core_*.h CMSIS file can not be included by assembly.",
+      "parentUuid": "cefe816e_c516bd7b",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee65cb1d_7491ace2",
         "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
         "patchSetId": 3
@@ -277,6 +331,24 @@
       "side": 1,
       "message": "This was based on an existing solution to solve the same problem.\nIf there is a reason to do this this early then I don\u0027t know it.\n\nSystemInit is defined in hal_nordic repository. So this function from there is complicated.\nHow about we move the call to hw_init_reset_on_boot to before the call to SystemInit?",
       "parentUuid": "d1e4cf84_e034a7b5",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b561487_859a7308",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-12T13:55:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa3901cc_a5c7f0d9",
       "revId": "05baf8610698504f663778fc2c66fc90385fac89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
