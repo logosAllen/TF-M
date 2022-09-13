@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3838f3_d34bcbb5",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-13T12:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6993df8_62ac0dcc",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "c0efd034b21f48e48b6a0edeb9d60a72d145e034",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "043e9b20_ee302e11",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-13T10:16:01Z",
       "side": 1,
       "message": "Could do with some documentation on these functions",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "c0efd034b21f48e48b6a0edeb9d60a72d145e034",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4acfec0a_f207b663",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-13T12:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "043e9b20_ee302e11",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7b217d_7be97f20",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu_hal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-13T12:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73564f99_fceb51a8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "c0efd034b21f48e48b6a0edeb9d60a72d145e034",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a3f58b0_9d50d703",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-13T10:16:01Z",
       "side": 1,
       "message": "This doesn\u0027t seem to exist. I suppose it must mean RSS_COMMS_ATU_REGION_TOTAL_SIZE is unused as well.",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 21,
+        "endChar": 70
+      },
+      "revId": "c0efd034b21f48e48b6a0edeb9d60a72d145e034",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d607968d_9a0770ed",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_atu_hal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-13T12:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3f58b0_9d50d703",
       "range": {
         "startLine": 21,
         "startChar": 41,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6604c15_0f1772e8",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_hal.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-13T12:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72380b84_8d36a5a4",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "c0efd034b21f48e48b6a0edeb9d60a72d145e034",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e682278_61fffaf9",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-13T10:16:01Z",
       "side": 1,
       "message": "RSS_COMMS_PROTOCOL_POINTER_ACCESS",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "c0efd034b21f48e48b6a0edeb9d60a72d145e034",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9428c2c4_741c6426",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_protocol.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-13T12:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e682278_61fffaf9",
       "range": {
         "startLine": 35,
         "startChar": 9,
