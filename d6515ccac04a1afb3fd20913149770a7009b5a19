@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b3cec4_0eb83362",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-13T05:52:28Z",
+      "side": 1,
+      "message": "Does it mean that fih for bl2 can be enabled only when CRYPTO_HW_ACCELERATOR is supported by the platform?",
+      "revId": "d6515ccac04a1afb3fd20913149770a7009b5a19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f3ab6f_b928c692",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/bl2/boot_hal_bl2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-13T05:52:28Z",
+      "side": 1,
+      "message": "Does it depend on CRYPTO_HW_ACCELERATOR?",
+      "revId": "d6515ccac04a1afb3fd20913149770a7009b5a19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
