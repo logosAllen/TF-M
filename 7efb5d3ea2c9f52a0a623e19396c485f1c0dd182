@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a1c39c_ca19debd",
+        "filename": "platform/ext/target/arm/rss/native_drivers/kmu_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-13T14:50:30Z",
+      "side": 1,
+      "message": "don\u0027t really need the goto here, could just put the no-error assignment in an else case",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "7efb5d3ea2c9f52a0a623e19396c485f1c0dd182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7818d849_bcae96e5",
+        "filename": "platform/ext/target/arm/rss/native_drivers/kmu_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-13T14:50:30Z",
+      "side": 1,
+      "message": "Bracket the argument in case it\u0027s a compound statement",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "7efb5d3ea2c9f52a0a623e19396c485f1c0dd182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3029157_f249d13d",
+        "filename": "platform/ext/target/arm/rss/native_drivers/kmu_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-13T14:50:30Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "7efb5d3ea2c9f52a0a623e19396c485f1c0dd182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83cefc8_250039b9",
+        "filename": "platform/ext/target/arm/rss/native_drivers/kmu_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-13T14:50:30Z",
+      "side": 1,
+      "message": "next to the var name",
+      "range": {
+        "startLine": 245,
+        "startChar": 30,
+        "endLine": 245,
+        "endChar": 31
+      },
+      "revId": "7efb5d3ea2c9f52a0a623e19396c485f1c0dd182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ef12dc_c4564cec",
+        "filename": "platform/ext/target/arm/rss/native_drivers/kmu_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-13T14:50:30Z",
+      "side": 1,
+      "message": "missing newline",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 1
+      },
+      "revId": "7efb5d3ea2c9f52a0a623e19396c485f1c0dd182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
