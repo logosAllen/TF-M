@@ -22,6 +22,30 @@
       },
       "revId": "8e4650fc6495d615c32752460bf7a3691b19d6b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b084b4_bf5034c8",
+        "filename": "docs/releases/1.3.0.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-09-13T04:10:18Z",
+      "side": 1,
+      "message": "It is nasty, but if this rst is untouched then doc build fails, as wants to link a non-existing document. (Readme for the SE is deleted in this patch.)\nI can extend the note to \"deprecated after TF-M 1.6.0\" if you think that is useful.",
+      "parentUuid": "b11d2e6e_cba56ffc",
+      "range": {
+        "startLine": 53,
+        "startChar": 29,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "8e4650fc6495d615c32752460bf7a3691b19d6b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
