@@ -69,6 +69,24 @@
       "parentUuid": "a4f5ae9b_1491589d",
       "revId": "af2e4ba6992b717e8445c5e2debc380f01ae4020",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575089e2_fe2aa70d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-13T14:07:36Z",
+      "side": 1,
+      "message": "David, how should we handle this then? Put our linker-script update PRs on top of this one, or include it in this patch?",
+      "parentUuid": "b5de7e91_f7fd866e",
+      "revId": "af2e4ba6992b717e8445c5e2debc380f01ae4020",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
