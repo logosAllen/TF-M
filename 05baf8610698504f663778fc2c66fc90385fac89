@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e15ef271_3dfe1052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-13T12:08:49Z",
+      "side": 1,
+      "message": "Updated PR. Backported the current commits to NCS to verify that it still works with moving the reset to before SystemInit and not clearing the MPU.",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66f4e347_07e0281c",
@@ -261,6 +278,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "ee65cb1d_7491ace2",
+      "revId": "05baf8610698504f663778fc2c66fc90385fac89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f676622a_1335f117",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-13T12:08:49Z",
+      "side": 1,
+      "message": "I saw that they used movs elsewhere in this file, so I looked up the assembly instruction documentation.\n\nmovs Rd #imm is possible as a 16-bit insturction, mov Rd #imm is not.\n\nSo keeping movs",
+      "parentUuid": "dc954f40_8c31a02a",
       "revId": "05baf8610698504f663778fc2c66fc90385fac89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
