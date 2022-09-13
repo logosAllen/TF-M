@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28909ef3_5b8d3a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-13T11:09:16Z",
+      "side": 1,
+      "message": "Another solution could be to remove the __WEAK in the default implementation and control whether it is built based on a build variable. It would lead to less code duplication.",
+      "revId": "2b2854969e69b4d39e31a9198e916100125d5a45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
