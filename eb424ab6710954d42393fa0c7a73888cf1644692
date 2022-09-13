@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6aa22321_4ee6278a",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-13T12:54:57Z",
+      "side": 1,
+      "message": "For systems with long uptime I\u0027d expect the solution would be to tune the _COUNTER_MAX values, or disable this feature entirely",
+      "parentUuid": "bafcf930_15aa5558",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "eb424ab6710954d42393fa0c7a73888cf1644692",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acc7a4d3_702c009e",
         "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_permissions_hal.c",
         "patchSetId": 9
@@ -37,6 +61,24 @@
       "writtenOn": "2022-09-13T10:43:42Z",
       "side": 1,
       "message": "Can we do this for debuggability:\n\n#ifdef CONFIG_TFM_HALT_ON_CORE_PANIC\n    tfm_hal_system_halt();\n#else",
+      "revId": "eb424ab6710954d42393fa0c7a73888cf1644692",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4919953_84ce71b4",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-13T12:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acc7a4d3_702c009e",
       "revId": "eb424ab6710954d42393fa0c7a73888cf1644692",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2022-09-13T10:43:42Z",
       "side": 1,
       "message": "You didn\u0027t add any calls to this one",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "eb424ab6710954d42393fa0c7a73888cf1644692",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82459536_0f2dd3c8",
+        "filename": "platform/ext/target/arm/rss/rss_comms/rss_comms_permissions_hal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-13T12:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "235d85a1_d06c5c0d",
       "range": {
         "startLine": 28,
         "startChar": 20,
