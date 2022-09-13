@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e885535f_80ae72a6",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-09-13T14:38:28Z",
+      "side": 1,
+      "message": "It should be unnecessary, because TFM_PARTITION_DELEGATED_ATTESTATION is already added to tfm_partition_defs which is linked above.",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 93
+      },
+      "revId": "f449f4a0f7fe01a571e64aaa7a35a53b09d1d9c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
