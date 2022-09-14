@@ -16,6 +16,24 @@
       "message": "The config name can be extended a bit such as PLATFORM_SUPPORT_ISOLATION_L3. Otherwise, LGTM.",
       "revId": "cebc639828adea2d526f2b20528ce1ced3d1819b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3db07be_e654d3fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-14T03:31:39Z",
+      "side": 1,
+      "message": "Prefer PLATFORM_HAS_ISOLATION_L3_SUPPORT.",
+      "parentUuid": "cef198cf_5d479f26",
+      "revId": "cebc639828adea2d526f2b20528ce1ced3d1819b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
