@@ -87,6 +87,24 @@
       "parentUuid": "b5de7e91_f7fd866e",
       "revId": "af2e4ba6992b717e8445c5e2debc380f01ae4020",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5af9cf6_6e3278c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-09-14T10:04:09Z",
+      "side": 1,
+      "message": "Hi,\nThis commit is meant to gather feedback on the change. Once it is reached an agreed form, we will update all the linker-scripts of all the platforms in TF-M.\nAny feedback, comment, or concern is welcome.\n\nPractically, this commit will be updated with the rest of the linker-scripts, and then a review (+1) from the platform owners will be welcome.",
+      "parentUuid": "575089e2_fe2aa70d",
+      "revId": "af2e4ba6992b717e8445c5e2debc380f01ae4020",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
