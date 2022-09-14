@@ -122,6 +122,23 @@
       "message": "Aligning with CMSIS sounds reasonable.\n\nBut let\u0027s use a helper macro to make this change less painful.\n\n#define SIZEOF_SECTION_IN_WORDS(section) (SIZEOF(section) / 4)",
       "revId": "af2e4ba6992b717e8445c5e2debc380f01ae4020",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfdf769_12023d9d",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-14T10:49:03Z",
+      "side": 1,
+      "message": "Was anything enforcing that TFM_DATA, and the rest of these sections, were word-sized ?\n\nIf there is a risk of non-word sized sections, should we have an assert that this is no longer supported?\n\nASSERT(SIZEOF(.TFM_DATA) % 4 \u003d\u003d 0, \"Section sizes (in bytes) must be divisible by 4\")",
+      "revId": "af2e4ba6992b717e8445c5e2debc380f01ae4020",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
