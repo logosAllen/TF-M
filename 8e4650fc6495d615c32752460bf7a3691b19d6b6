@@ -70,6 +70,30 @@
       },
       "revId": "8e4650fc6495d615c32752460bf7a3691b19d6b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2464acc2_b6689275",
+        "filename": "docs/releases/1.3.0.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-09-14T11:01:02Z",
+      "side": 1,
+      "message": "Extended note added, no other links to the removed SE rst. (Doc build fails if such a link exists.)",
+      "parentUuid": "4df298c4_b1af355d",
+      "range": {
+        "startLine": 53,
+        "startChar": 29,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "8e4650fc6495d615c32752460bf7a3691b19d6b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
