@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ecc638a_5812a130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-15T03:39:04Z",
+      "side": 1,
+      "message": "Hmmm, not sure if it is the best way to configure those SP stack size in build type config file.\nIt is probably out of the scope of build type config files. Besides, minsizerel is the default build type right now.\n\nImo, I\u0027d prefer to keep those stack size configurations inside each corresponding SP own config file.\n\n",
+      "revId": "889a5f02957cfa98baf958aa3e39ab8730ee6853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
