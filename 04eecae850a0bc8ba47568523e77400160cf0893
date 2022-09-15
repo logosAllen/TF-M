@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db94fed1_6445a8cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-09-15T15:19:28Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "04eecae850a0bc8ba47568523e77400160cf0893",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e5dc70_ee9dca03",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_aes.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-09-15T15:19:28Z",
+      "side": 1,
+      "message": "(nit picking) /* KMU_S */",
+      "range": {
+        "startLine": 216,
+        "startChar": 7,
+        "endLine": 216,
+        "endChar": 22
+      },
+      "revId": "04eecae850a0bc8ba47568523e77400160cf0893",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
