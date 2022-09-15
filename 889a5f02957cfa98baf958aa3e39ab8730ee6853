@@ -16,6 +16,24 @@
       "message": "Hmmm, not sure if it is the best way to configure those SP stack size in build type config file.\nIt is probably out of the scope of build type config files. Besides, minsizerel is the default build type right now.\n\nImo, I\u0027d prefer to keep those stack size configurations inside each corresponding SP own config file.\n\n",
       "revId": "889a5f02957cfa98baf958aa3e39ab8730ee6853",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5604dd2_19acf9e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-15T10:43:42Z",
+      "side": 1,
+      "message": "The value of stack used is very related to the build type. Especially in debug mode, it takes much more stack than in other modes. That\u0027s why I added the configuration here.\nIf adding them in each partition, then a condition check should be added like\nif(cmake_build_type \u003d\u003d debug)\n set()\n..",
+      "parentUuid": "5ecc638a_5812a130",
+      "revId": "889a5f02957cfa98baf958aa3e39ab8730ee6853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
