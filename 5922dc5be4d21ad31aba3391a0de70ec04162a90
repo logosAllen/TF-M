@@ -70,6 +70,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab00e397_b6335c83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2022-09-15T10:22:16Z",
+      "side": 1,
+      "message": "Hey David,\n\nThe auto-generated veneer functions are fine and have debug info, the problem is debugging into the functions, that are invoked by the veneer function. As there are no debug information after the veneer has done its SG job. \nSo if we have a function secure_function_x, the linker keeps only the debug info for the secure_function_x_veneer symbol, but discards the debug section of secure_function_x symbol, so if one wants to debug somewhere in secure_function_x there are not debug info for it, also for the functions called by secure_function_x. \n\nThis workaround uses the same generator, that is used for the veneer functions, to generate a list of the function that got a corresponding veneer function and passes this list to the linker to instruct it that these symbols should be kept.\n\nI hope this makes the problem more clear.",
+      "parentUuid": "dbcc5686_25796262",
+      "revId": "5922dc5be4d21ad31aba3391a0de70ec04162a90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdcda16d_cb3576c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2022-09-15T10:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf10f68_b303be5e",
+      "revId": "5922dc5be4d21ad31aba3391a0de70ec04162a90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d1a6268_5d79ed06",
