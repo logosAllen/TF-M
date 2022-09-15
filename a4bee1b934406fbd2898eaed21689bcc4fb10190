@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c72b51_6ae65b76",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-15T13:45:31Z",
+      "side": 1,
+      "message": "Yes that\u0027s better, but because then it\u0027s possible to include both (which will break), giving less chance for issues where the include path has both fih.h headers.",
+      "parentUuid": "7305dcaf_2d5b535b",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 17
+      },
+      "revId": "a4bee1b934406fbd2898eaed21689bcc4fb10190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc4b1bba_a7340d56",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-15T02:18:07Z",
       "side": 1,
       "message": "Any change in this file?",
+      "range": {
+        "startLine": 2,
+        "startChar": 25,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "a4bee1b934406fbd2898eaed21689bcc4fb10190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b937cffc_33cfbe48",
+        "filename": "platform/ext/target/arm/corstone1000/bl1/bl1_security_cnt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-15T13:45:31Z",
+      "side": 1,
+      "message": "No, used to be but they were reverted.",
+      "parentUuid": "bc4b1bba_a7340d56",
       "range": {
         "startLine": 2,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e72268_a106391e",
+        "filename": "platform/ext/target/arm/corstone1000/bl2_security_cnt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-15T13:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5eb5d8_f3095a67",
+      "range": {
+        "startLine": 2,
+        "startChar": 25,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "a4bee1b934406fbd2898eaed21689bcc4fb10190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b31c2939_d8db6999",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-15T02:18:07Z",
       "side": 1,
       "message": "I guess we can keep it as it is: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/16662",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "a4bee1b934406fbd2898eaed21689bcc4fb10190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945ab286_e4ee4846",
+        "filename": "platform/ext/target/arm/musca_b1/secure_enclave/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-15T13:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31c2939_d8db6999",
       "range": {
         "startLine": 122,
         "startChar": 12,
