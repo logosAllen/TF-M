@@ -34,6 +34,24 @@
       "parentUuid": "5ecc638a_5812a130",
       "revId": "889a5f02957cfa98baf958aa3e39ab8730ee6853",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a365186_b3603a12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-16T05:52:40Z",
+      "side": 1,
+      "message": "I was thinking about the configuration step from perspective of a developer.\nIf developers are tweaking a SP stack, it is convenient or clear enough for them to be aware of modifying stack sizes in those build type config file?\nAnother implementation detail: how to configure an out-of-tree SP stack size according to build type?\n\nI\u0027m wondering how much margin is left for example in Crypto stack size in MinSizeRel? 20% or 30%?\nThe stack size is a bit deceptive since it just indicates how much stack area is required under current test scenario. When loop rounds increases or caller changes, the requirement of stack size may increase.\nIt is not a bad idea to keep the stack size margin a bit larger in TF-M as a reference implementation. Vendors can optimize the size in their downstream project or productions.\n\nRegarding the stack size configuration, does it make sense to list those sizes in each SP integration guideline as recommended value?\nBesides, I\u0027d suggest to tweak the stack size for SPs in TF-M Profiles, instead for build types.\nAlternatively, perhaps you can define XXX_STACK_SIZE_MINSIZEREL/RELEASE/DEBUG if necessary. Enable tools to select the stack size according to build type.",
+      "parentUuid": "e5604dd2_19acf9e4",
+      "revId": "889a5f02957cfa98baf958aa3e39ab8730ee6853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
