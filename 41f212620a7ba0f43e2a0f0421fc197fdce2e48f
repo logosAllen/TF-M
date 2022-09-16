@@ -79,6 +79,30 @@
       },
       "revId": "41f212620a7ba0f43e2a0f0421fc197fdce2e48f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d7ca2c_ae34ea07",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-16T01:12:59Z",
+      "side": 1,
+      "message": "What\u0027s the problem?\nIt is not a \"common\" tool. It is specific to TF-M, part of the TF-M framework.\nMeanwhile, I believe the FF-M defined part is compatible, for example the partition manifest.",
+      "parentUuid": "9c6caf42_12fb93c9",
+      "range": {
+        "startLine": 303,
+        "startChar": 9,
+        "endLine": 303,
+        "endChar": 35
+      },
+      "revId": "41f212620a7ba0f43e2a0f0421fc197fdce2e48f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
