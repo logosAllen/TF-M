@@ -50,6 +50,7 @@ macro(tfm_toolchain_reset_compiler_flags)
         -nostdlib
         -std=c99
         $<$<OR:$<BOOL:${TFM_DEBUG_SYMBOLS}>,$<BOOL:${TFM_CODE_COVERAGE}>>:-g>
+        -fmacro-prefix-map=${TFM_TEST_REPO_PATH}=TFM_TEST_REPO_PATH
     )
 endmacro()
 
