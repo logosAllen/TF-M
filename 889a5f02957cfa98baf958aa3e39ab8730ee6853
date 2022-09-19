@@ -70,6 +70,24 @@
       "parentUuid": "0a365186_b3603a12",
       "revId": "889a5f02957cfa98baf958aa3e39ab8730ee6853",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14465812_8cbd2b10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-19T03:00:00Z",
+      "side": 1,
+      "message": "Yep. This change looks very helpful. While I\u0027m wondering those scenarios below:\n- When FIH is enabled, are those values still enough?\n- If every SP stack size is covered in those build type config, why shall we still keep stack size configs in default_config.cmake?\n- When developers implement an out-of-tree SP, shall they also add stack size values in those build type configs?\n- When developers add/remove features of a SP, is it required to calibrate the stack sizes in all build types?\n\nWith all the scenarios above, I\u0027m wondering if those accurate stack size values make developers to think TF-M is trying to fit a certain criteria, for example some requirements of memory footprint in common use cases.\nActually, TF-M is just a reference implementation. It means we can show the possible memory footprint of TF-M in a particular use case but users can configure them as required in other cases.",
+      "parentUuid": "5cb9a7df_cab87a6e",
+      "revId": "889a5f02957cfa98baf958aa3e39ab8730ee6853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
