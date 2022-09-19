@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7a28ec_f89cf981",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-19T15:16:05Z",
+      "side": 1,
+      "message": "We could add more repositories as well if desired, but I haven\u0027t seen __FILE__ be used for any other reo.\n\nWe could also move this into a dedicated toolchain macro if desired.\n\nNB: For armclang there is no support yet as far as I can tell.",
+      "revId": "6947ae7a1b3d551aa410c43d5bfee6c27702ec0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7980915c_cf67a5b2",
+        "filename": "toolchain_IARARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-19T15:16:05Z",
+      "side": 1,
+      "message": "This isn\u0027t quite the same as -fmacro-prefix. You get \"my error message with file: \" instead of \"my error message with file: TFM_TEST_REPO/relative/path/to/file.c\"",
+      "revId": "6947ae7a1b3d551aa410c43d5bfee6c27702ec0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
