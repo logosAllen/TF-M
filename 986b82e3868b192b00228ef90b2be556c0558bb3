@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2624b6fd_b05a357a",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-19T08:30:07Z",
+      "side": 1,
+      "message": "Sorry. My suggestion was to move line 17 alone below.\nIt looks better if definitions are put after includes.",
+      "parentUuid": "c15680b0_d4f18519",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "986b82e3868b192b00228ef90b2be556c0558bb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b163f23_021899ea",
         "filename": "secure_fw/partitions/platform/platform_sp.c",
         "patchSetId": 1
