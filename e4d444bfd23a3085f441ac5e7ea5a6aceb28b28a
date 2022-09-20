@@ -16,6 +16,29 @@
       "message": "I can apply the same fix to more usage of ProgramData if it is agreed that the number\nof written bytes should be checked.",
       "revId": "e4d444bfd23a3085f441ac5e7ea5a6aceb28b28a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16f9bf9_a4c2b2d7",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-20T08:35:36Z",
+      "side": 1,
+      "message": "From the description of  ARM_Flash_ProgramData API(https://www.keil.com/pack/doc/CMSIS/Driver/html/group__flash__interface__gr.html#ga947f24ea4042093fdb5605a68ae74f9d), the return value is \"number of data items programmed or Status Error Codes\". So the return value can just be the status error code instead of the program data number. So I think this check does not make sense.",
+      "range": {
+        "startLine": 373,
+        "startChar": 12,
+        "endLine": 373,
+        "endChar": 28
+      },
+      "revId": "e4d444bfd23a3085f441ac5e7ea5a6aceb28b28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
