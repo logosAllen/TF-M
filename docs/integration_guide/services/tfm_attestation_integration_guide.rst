@@ -502,9 +502,8 @@ those flags. The list of flags are:
   unprotected header. Key-id is calculated and added to the COSE header based
   on the value of this flag. Default value: OFF.
 - ``ATTEST_CLAIM_VALUE_CHECK``: Check attestation claims against hard-coded
-  values found in ``platform/ext/common/template/attest_hal.c``. Default value
-  is OFF. Set to ON in a platform's CMake file if the attest HAL is not yet
-  properly ported to it.
+  values found in ``platform/ext/common/template/attest_hal.c``.
+  Default value: OFF.
 - ``SYMMETRIC_INITIAL_ATTESTATION``: Select symmetric initial attestation.
   Default value: OFF.
 - ``ATTEST_INCLUDE_TEST_CODE``: The initial attestation implementation is

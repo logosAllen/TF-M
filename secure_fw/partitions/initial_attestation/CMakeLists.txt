@@ -63,7 +63,6 @@ target_compile_definitions(tfm_psa_rot_partition_attestation
         $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:SYMMETRIC_INITIAL_ATTESTATION>
         $<$<BOOL:${ATTEST_INCLUDE_OPTIONAL_CLAIMS}>:INCLUDE_OPTIONAL_CLAIMS>
         $<$<BOOL:${ATTEST_INCLUDE_COSE_KEY_ID}>:INCLUDE_COSE_KEY_ID>
-        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_ATTEST_HAL}>>:CLAIM_VALUE_CHECK>
         ATTEST_TOKEN_PROFILE_${ATTEST_TOKEN_PROFILE}
 )
 
@@ -79,6 +78,7 @@ target_include_directories(tfm_attestation_defs
 target_compile_definitions(tfm_attestation_defs
     INTERFACE
         ATTEST_TOKEN_PROFILE_${ATTEST_TOKEN_PROFILE}
+        $<$<BOOL:${ATTEST_CLAIM_VALUE_CHECK}>:CLAIM_VALUE_CHECK>
 )
 
 ############################ Secure API ########################################
