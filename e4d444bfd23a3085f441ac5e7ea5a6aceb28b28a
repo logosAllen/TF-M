@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "833cba05_0ca2e7ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-20T08:37:46Z",
+      "side": 1,
+      "message": "ARM_DRIVER_OK is also one of the status error codes and it indicates the successful write.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "e4d444bfd23a3085f441ac5e7ea5a6aceb28b28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "50c1d620_87f9ede2",
