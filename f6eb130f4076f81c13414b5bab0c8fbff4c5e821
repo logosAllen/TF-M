@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087938c2_59e2f66c",
+        "filename": "secure_fw/partitions/initial_attestation/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-20T10:41:12Z",
+      "side": 0,
+      "message": "This had no effect as the file that needed it (attest_token_test.c) was not in a library that\nlinked with tfm_psa_rot_partition_attestation.",
+      "revId": "f6eb130f4076f81c13414b5bab0c8fbff4c5e821",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
