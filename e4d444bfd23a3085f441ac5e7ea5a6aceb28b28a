@@ -110,6 +110,30 @@
       },
       "revId": "e4d444bfd23a3085f441ac5e7ea5a6aceb28b28a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1071f283_c85dc3b3",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-21T03:03:26Z",
+      "side": 1,
+      "message": "If the return value is a positive number, then that number indicates how much data was successfully written. But from the definition of the ARM_Flash_ProgramData, the function\u0027s return value can be 0(ARM_DRIVER_OK) in the case of a successful write start. So \"if err !\u003d num_items\" does not equate to a write failure.",
+      "parentUuid": "9916cf42_8cc2a802",
+      "range": {
+        "startLine": 373,
+        "startChar": 12,
+        "endLine": 373,
+        "endChar": 28
+      },
+      "revId": "e4d444bfd23a3085f441ac5e7ea5a6aceb28b28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
