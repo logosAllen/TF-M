@@ -94,6 +94,7 @@ tfm_invalid_config(TFM_PARTITION_PROTECTED_STORAGE AND NOT TFM_PARTITION_INTERNA
 # the dependency in the manifest file means the dependency is unconditional
 tfm_invalid_config(TFM_PARTITION_PROTECTED_STORAGE AND NOT TFM_PARTITION_PLATFORM)
 tfm_invalid_config(PS_ROLLBACK_PROTECTION AND NOT PS_ENCRYPTION)
+tfm_invalid_config(PS_ENCRYPTION AND (PS_CRYPTO_AEAD_ALG STREQUAL "PSA_ALG_GCM") AND NOT PS_ROLLBACK_PROTECTION)
 
 ########################## FIH #################################################
 
