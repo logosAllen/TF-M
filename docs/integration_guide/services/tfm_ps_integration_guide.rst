@@ -274,6 +274,11 @@ The system integrators **may** implement this interface based on the target
 capabilities and set the ``PS_ROLLBACK_PROTECTION`` flag to compile in
 the rollback protection code.
 
+  .. Note::
+    If this flag is enabled, the lifecycle of the PS service depends on the
+    minimum write endurance of both the device that stores the assets and the
+    device that stores the NV counters.
+
 Secret Platform Unique Key
 ==========================
 The encryption policy relies on a secret hardware unique key (HUK) per device.
