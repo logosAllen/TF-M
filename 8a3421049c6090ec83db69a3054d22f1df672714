@@ -62,6 +62,30 @@
       },
       "revId": "8a3421049c6090ec83db69a3054d22f1df672714",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f1bec6_d5d8b8b1",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-21T08:30:02Z",
+      "side": 1,
+      "message": "Ah, seems this coding style is not mandatory. Ignore me 😊",
+      "parentUuid": "332da34d_98881e7b",
+      "range": {
+        "startLine": 360,
+        "startChar": 8,
+        "endLine": 360,
+        "endChar": 26
+      },
+      "revId": "8a3421049c6090ec83db69a3054d22f1df672714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
