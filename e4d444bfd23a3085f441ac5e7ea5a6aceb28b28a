@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "52018ffb_afee0c7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-21T08:23:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9109a9ee_72c68616",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "e4d444bfd23a3085f441ac5e7ea5a6aceb28b28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "50c1d620_87f9ede2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -174,6 +198,30 @@
       "side": 1,
       "message": "Ah, now I understand. I\u0027ve added a check for zero now.\n\nThank you.",
       "parentUuid": "1071f283_c85dc3b3",
+      "range": {
+        "startLine": 373,
+        "startChar": 12,
+        "endLine": 373,
+        "endChar": 28
+      },
+      "revId": "e4d444bfd23a3085f441ac5e7ea5a6aceb28b28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78484f70_7c922676",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-21T08:23:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0efc4fb_ec88336b",
       "range": {
         "startLine": 373,
         "startChar": 12,
