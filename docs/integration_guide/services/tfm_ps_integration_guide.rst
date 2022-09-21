@@ -274,6 +274,18 @@ The system integrators **may** implement this interface based on the target
 capabilities and set the ``PS_ROLLBACK_PROTECTION`` flag to compile in
 the rollback protection code.
 
+  .. Note::
+    If this flag is enabled, the lifecycle of the PS service depends on the
+    minimum write endurance of both the device that stores the assets and the
+    device that stores the NV counters. Typically the NV counters can only be
+    stored to on-die storage (such as internal flash) for security reasons. As
+    an example, if the NV counter is stored inside the internal flash of a
+    microcontroller with a write endurance that is less than that of the device
+    where the PS assets are stored, the useful number of psa_its_set service is
+    constrained by the endurance of the NV counter flash, after which point the
+    rollback protection will fail as the internal flash can no longer correctly
+    store the NV counter.
+
 Secret Platform Unique Key
 ==========================
 The encryption policy relies on a secret hardware unique key (HUK) per device.
