@@ -48,6 +48,10 @@ typedef struct  AesCcmContext_t {
     uint8_t sizeOfN;
     /* AAD size */
     uint32_t aadSize;
+    /* Accumulated AAD size */
+    uint32_t accAadSize;
+    /* Pointer to the unprocessed authenticated data */
+    uint32_t unprocessedAadSize;
     /* T mac size */
     uint8_t sizeOfT;
 }AesCcmContext_t;

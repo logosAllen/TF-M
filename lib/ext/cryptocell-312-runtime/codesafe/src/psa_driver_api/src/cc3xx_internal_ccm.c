@@ -200,6 +200,8 @@ static psa_status_t ccm_init(AesCcmContext_t *context,
     context->sizeOfN = sizeOfN;
     context->sizeOfT = sizeOfT;
     context->dir = encryptDecryptFlag;
+    context->unprocessedAadSize = 0;
+    context->accAadSize = 0;
 
     /* clear initial vector */
     CC_PalMemSetZero(context->ivBuf, sizeof(context->ivBuf));
@@ -256,65 +258,79 @@ static psa_status_t ccm_init(AesCcmContext_t *context,
     return PSA_SUCCESS;
 }
 
-static psa_status_t ccm_ass_data(AesCcmContext_t *context,
-                                 const uint8_t *pAssocData,
-                                 size_t assocDataSize)
+/* Calculate the number of bytes occupied from the encoding of the associated
+ * data. More info at the sections A.2.1/A.2.2 in NIST 800-38C */
+static size_t ccm_adata_encode_size(AesCcmContext_t *context,
+                                    size_t assocDataSize)
 {
-    uint32_t firstBlockRemSize = 0;
-    uint8_t Asize = 0;
-    drvError_t rc;
-    CCBuffInfo_t inBuffInfo;
-    CCBuffInfo_t outBuffInfo;
-
-    if (pAssocData == NULL) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     /* formatting ASize and setting it into AES tempBuff buffer */
     /* clean working tempBuff */
     CC_PalMemSetZero(context->tempBuff, CC_AES_BLOCK_SIZE_IN_BYTES);
 
-    /* set formatted ASize into temp buffer.
-     Note: case ASize > 2^32 is not allowed by implementation */
-    if (assocDataSize > 0xFFFFFFFF) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
     /* if ASize > 2^16-2^8, then set 6 bytes = 0xff||0xfe||ASize */
-    if (assocDataSize >=
-        0xff00) { /* if ASize >= 2^16 - 2^8, then set 0xff||0xfe||ASize */
+    if (assocDataSize >= 0xff00)
+    { /* if ASize >= 2^16 - 2^8, then set 0xff||0xfe||ASize */
         context->tempBuff[0] = 0xff;
         context->tempBuff[1] = 0xfe;
         /* reverse copy 4 bytes */
         CC_CommonReverseMemcpy(context->tempBuff + 6 - 4,
                                (uint8_t *)&assocDataSize, 4);
-        Asize = 6;
-    } else if (assocDataSize > 0) { /* else if 0 < ASize < 2^16 - 2^8, then set
-                                       2 bytes = ASize */
+        return 6;
+    }
+    else if (assocDataSize > 0)
+    { /* else if 0 < ASize < 2^16 - 2^8, then set
+         2 bytes = ASize */
         /* reverse copy 2 bytes */
         CC_CommonReverseMemcpy(context->tempBuff + 2 - 2,
                                (uint8_t *)&assocDataSize, 2);
-        Asize = 2;
-    } else { /* no Adata */
-        Asize = 0;
+        return 2;
+    }
+    else
+    { /* no Adata */
+        return 0;
+    }
+}
+
+static psa_status_t ccm_ass_data(AesCcmContext_t *context,
+                                 const uint8_t *pAssocData,
+                                 size_t assocDataSize)
+{
+    uint32_t firstBlockRemSize = 0;
+    uint8_t aadEncodedSize = 0;
+    drvError_t rc;
+    CCBuffInfo_t inBuffInfo;
+    CCBuffInfo_t outBuffInfo;
+
+    context->mode = CIPHER_CBC_MAC;
+
+    /* If this is the first time that we do an update we need to encode the
+     * associated data length in the first block before encrypting */
+    if (context->accAadSize == 0)
+    {
+        /* This fills the encoded byte length to the temp buffer
+         * and returns the number of bytes it consumes. */
+        aadEncodedSize = ccm_adata_encode_size(context, context->aadSize);
+        context->unprocessedAadSize = aadEncodedSize;
     }
 
-    firstBlockRemSize = CC_AES_BLOCK_SIZE_IN_BYTES - Asize;
+    context->accAadSize += assocDataSize;
 
-    if (assocDataSize < firstBlockRemSize) {
+    firstBlockRemSize = CC_AES_BLOCK_SIZE_IN_BYTES - aadEncodedSize;
+
+    if (assocDataSize < firstBlockRemSize)
+    {
         firstBlockRemSize = assocDataSize;
     }
 
-    CC_PalMemCopy(context->tempBuff + Asize, pAssocData, firstBlockRemSize);
+    CC_PalMemCopy(context->tempBuff + context->unprocessedAadSize, pAssocData, firstBlockRemSize);
 
-    assocDataSize -= firstBlockRemSize;
-    pAssocData += firstBlockRemSize;
-    context->mode = CIPHER_CBC_MAC;
+    context->unprocessedAadSize += firstBlockRemSize;
 
     /* set data buffers structures */
     rc = SetDataBuffersInfo(context->tempBuff, CC_AES_BLOCK_SIZE_IN_BYTES,
                             &inBuffInfo, NULL, 0, &outBuffInfo);
-    if (rc != 0) {
+    if (rc != 0)
+    {
         CC_PAL_LOG_ERR("illegal data buffers\n");
         return PSA_ERROR_DATA_INVALID;
     }
@@ -322,30 +338,37 @@ static psa_status_t ccm_ass_data(AesCcmContext_t *context,
     /* encrypt a0 concatenated with the beginning of Associated data */
     rc = ProcessAesCcmDrv(context, &inBuffInfo, &outBuffInfo,
                           CC_AES_BLOCK_SIZE_IN_BYTES);
-    if (rc != AES_DRV_OK) {
+    if (rc != AES_DRV_OK)
+    {
         CC_PAL_LOG_ERR("encrypt a0 concatenated with the beginning of "
                        "Associated data failed with error code %d\n",
                        rc);
         return PSA_ERROR_DATA_INVALID;
     }
 
-    if (assocDataSize) {
-        /* set data buffers structures */
-        rc = SetDataBuffersInfo(pAssocData, assocDataSize, &inBuffInfo, NULL, 0,
-                                &outBuffInfo);
-        if (rc != 0) {
-            CC_PAL_LOG_ERR("illegal data buffers\n");
-            return PSA_ERROR_DATA_INVALID;
-        }
+    if (context->accAadSize == context->aadSize)
+    {
+        if (context->unprocessedAadSize > 0)
+        {
+            /* set data buffers structures */
+            rc = SetDataBuffersInfo(context->tempBuff, context->unprocessedAadSize, &inBuffInfo, NULL, 0,
+                                    &outBuffInfo);
+            if (rc != 0)
+            {
+                CC_PAL_LOG_ERR("illegal data buffers\n");
+                return PSA_ERROR_DATA_INVALID;
+            }
 
-        /* encrypt remaining Associated data */
-        rc =
-            ProcessAesCcmDrv(context, &inBuffInfo, &outBuffInfo, assocDataSize);
-        if (rc != AES_DRV_OK) {
-            CC_PAL_LOG_ERR(
-                "encrypt remaining Associated data failed with error code %d\n",
-                rc);
-            return PSA_ERROR_DATA_INVALID;
+            /* encrypt remaining Associated data */
+            rc =
+                ProcessAesCcmDrv(context, &inBuffInfo, &outBuffInfo, context->unprocessedAadSize);
+            if (rc != AES_DRV_OK)
+            {
+                CC_PAL_LOG_ERR(
+                    "encrypt remaining Associated data failed with error code %d\n",
+                    rc);
+                return PSA_ERROR_DATA_INVALID;
+            }
         }
     }
 
