@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "846d16b2_50b646bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-09-22T13:31:13Z",
+      "side": 1,
+      "message": "Looks good but worth to explain the purpose of the check.",
+      "revId": "f77c267095c216102dd30aec31d8b470106fa04a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "234e27e1_ce90314e",
@@ -110,6 +127,30 @@
       "side": 1,
       "message": "Ack(from my side). hmm. So our case cannot pass through CMSIS API 😊. Should we add a comment in the code just so we can refer later on?",
       "parentUuid": "7536f316_67aa5498",
+      "range": {
+        "startLine": 296,
+        "startChar": 10,
+        "endLine": 296,
+        "endChar": 34
+      },
+      "revId": "f77c267095c216102dd30aec31d8b470106fa04a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79918eb_21c85375",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-09-22T13:31:13Z",
+      "side": 1,
+      "message": "Yeah, This extra check needs comment on purpose to avoid confusion and removal in future.\nThe reaction might include a change in Life-cycle state to avoid tampering and security leak,  which is out of this PS scope.",
+      "parentUuid": "462cfef9_a845a14d",
       "range": {
         "startLine": 296,
         "startChar": 10,
