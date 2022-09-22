@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0583fd0c_60e478ef",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-22T05:55:30Z",
+      "side": 1,
+      "message": "Internal (normal) flash might not be a common case in actual productions.\nIt sounds good enough to just say that \"only be stored to on-die non-volatile storage\"",
+      "range": {
+        "startLine": 281,
+        "startChar": 30,
+        "endLine": 281,
+        "endChar": 52
+      },
+      "revId": "c61d559950dd09889dea224a0a7a6428dc38a165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae6e079_655c5e88",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-22T05:55:30Z",
+      "side": 1,
+      "message": "Based on the assumption above, it would be not general enough to take normal flash as an example.\nI\u0027d suggest to just remind users that the lifecycle also depends on internal on-die storage\u0027s endurance and capacity. The specific storage type is unnecessary to mention.",
+      "range": {
+        "startLine": 281,
+        "startChar": 76,
+        "endLine": 287,
+        "endChar": 25
+      },
+      "revId": "c61d559950dd09889dea224a0a7a6428dc38a165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
