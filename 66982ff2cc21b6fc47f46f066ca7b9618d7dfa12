@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10213c7f_c06b2e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-22T05:33:59Z",
+      "side": 1,
+      "message": "-fmacro-prefix-map is supported since gcc 8.\nUnfortunately, openCI is using arm gcc 7.3.1. Probably it is necessary to define this command line according to gcc version.",
+      "revId": "66982ff2cc21b6fc47f46f066ca7b9618d7dfa12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
