@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea8534ff_3512318a",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2022-09-23T12:05:53Z",
+      "side": 1,
+      "message": "Hey, \nYes, for some reason I managed to make the change but then push to wrong one, sorry. \nNo pushed the changes",
+      "parentUuid": "3c61795a_a86cc39f",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 32
+      },
+      "revId": "dd6f8d9a1b242c5b8f249e3f9fcf2826c470cef5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3e158b5_98ac7e0d",
         "filename": "tools/templates/veneer_function_names.template",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-23T01:55:59Z",
       "side": 1,
       "message": "Probably it requires some further logic to manage those veneer functions.\nIf it is IPC model, it doesn\u0027t make sense to parse Library model specific veneers, vise versa.\npsa_connect() and psa_close() are unnecessary when all SP are stateless.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "dd6f8d9a1b242c5b8f249e3f9fcf2826c470cef5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd8beb3_1b71fceb",
+        "filename": "tools/templates/veneer_function_names.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2022-09-23T12:05:53Z",
+      "side": 1,
+      "message": "Ok, I got curious again, and tried to verify the missing symbols in IPC mode, \nbut couldn\u0027t get the problem reproduced reported internally at nordic. \nSo therefore we assumed there was just some confusion and it is only a problem in library mode. \n\nIn consequence I removed the functions from secure_fw/partitions/ns_agent_tz/psa_api_veneers.c again.",
+      "parentUuid": "e3e158b5_98ac7e0d",
       "range": {
         "startLine": 9,
         "startChar": 0,
