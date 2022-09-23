@@ -22,6 +22,30 @@
       },
       "revId": "068326fc88eb70688e634bd0656f7f30f5d465fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30be4319_b170e157",
+        "filename": "docs/integration_guide/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-23T07:57:00Z",
+      "side": 1,
+      "message": "David suggests do not recommend any stack size to users in the previous comment and I think that is reasonable. We cannot get a proper value to recommend for a specific platform.",
+      "parentUuid": "aa2e401b_e8527ec8",
+      "range": {
+        "startLine": 516,
+        "startChar": 10,
+        "endLine": 516,
+        "endChar": 11
+      },
+      "revId": "068326fc88eb70688e634bd0656f7f30f5d465fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
