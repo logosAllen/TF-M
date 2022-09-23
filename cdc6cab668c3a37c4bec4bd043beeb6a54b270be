@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8e4ee7_27f8c20a",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-23T02:36:59Z",
+      "side": 1,
+      "message": "It is a litte far away from the #if, so please add /* CONFIG_TFM_MMIO_REGION_ENABLE \u003d\u003d 1 */",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 6
+      },
+      "revId": "cdc6cab668c3a37c4bec4bd043beeb6a54b270be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
