@@ -46,6 +46,30 @@
       },
       "revId": "32c8d070ed27dbc68a0feb0f957c449f13537c80",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d2d603_ad72757d",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-23T08:45:29Z",
+      "side": 1,
+      "message": "This check is very important. Adding the check in the cmake configuration is not enough I think. Users may use other build systems to build the code.  So I think it would be better to add the check in c source code build time or runtime. But the preprocessor can only compare constants. It cannot used to compare like\n#if((psa_algorithm_t)0x05500200) \u003d\u003d ((psa_algorithm_t)0x05500200)\nSo I added this check at runtime.",
+      "parentUuid": "225f9d35_c9497929",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "32c8d070ed27dbc68a0feb0f957c449f13537c80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
