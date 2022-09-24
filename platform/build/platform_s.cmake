@@ -95,11 +95,6 @@ target_compile_definitions(platform_s
         $<$<BOOL:${PLATFORM_DEFAULT_OTP_WRITEABLE}>:OTP_WRITEABLE>
 )
 
-target_compile_options(platform_s
-    PUBLIC
-        ${COMPILER_CP_FLAG}
-)
-
 #========================= Platform Crypto Keys ===============================#
 
 if(TFM_PARTITION_CRYPTO)
@@ -127,10 +122,5 @@ if(TFM_PARTITION_CRYPTO)
     target_compile_definitions(platform_crypto_keys
         PRIVATE
             $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:SYMMETRIC_INITIAL_ATTESTATION>
-    )
-
-    target_compile_options(platform_crypto_keys
-        PUBLIC
-            ${COMPILER_CP_FLAG}
     )
 endif()
