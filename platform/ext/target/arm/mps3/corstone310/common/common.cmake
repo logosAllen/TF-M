@@ -116,16 +116,6 @@ if(S_BUILD OR BL_BUILD)
             ${COMPILER_CMSE_FLAG}
     )
 
-    target_compile_options(cmsis_includes_s
-        INTERFACE
-            ${COMPILER_CP_FLAG}
-    )
-
-    target_link_options(cmsis_includes_s
-        INTERFACE
-           ${LINKER_CP_OPTION}
-    )
-
     #========================= Linking ===============================#
 
     target_link_libraries(device_definition_s PUBLIC device_definition)
