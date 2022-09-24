@@ -48,25 +48,10 @@ between SPE and NSPE. Furthermore, both sides shall set up CPACR individually
 when FPU is used. Otherwise, No Coprocessor (NOCP) usage fault will be asserted
 during FP context switch between security states.
 
-Secure and non-secure libraries are compiled with ``COMPILER_CP_FLAG`` and
-linked with ``LINKER_CP_OPTION`` for different FP ABI types. All those
-libraries shall be built with ``COMPLIER_CP_FLAG``.
-
-If FP ABI types mismatch error is generated during build, pleae check whether
-the library is compiled with ``COMPILER_CP_FLAG``.
-Example:
-
-.. code-block:: cmake
-
-      target_compile_options(lib
-          PRIVATE
-              ${COMPILER_CP_FLAG}
-      )
-
 ===================================
 CMake configurations for FP support
 ===================================
-The following CMake configurations configure ``COMPILER_CP_FLAG`` in TF-M SPE.
+The following CMake configurations configure FP settings in TF-M SPE.
 
 * ``CONFIG_TFM_ENABLE_FP`` is used to enable/disable FPU usage.
 
