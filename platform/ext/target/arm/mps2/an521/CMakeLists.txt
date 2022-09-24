@@ -113,14 +113,6 @@ if(NS_BUILD)
             $<$<C_COMPILER_ID:ARMClang>:CMSIS_5_RTX_V8MMN>
             $<$<C_COMPILER_ID:IAR>:CMSIS_5_RTX_V8MMN>
     )
-    target_compile_options(tfm_ns
-        PUBLIC
-            ${COMPILER_CP_FLAG}
-    )
-    target_link_options(tfm_ns
-        PUBLIC
-            ${LINKER_CP_OPTION}
-    )
 
     target_sources(platform_ns
         PRIVATE
