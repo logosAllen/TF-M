@@ -27,15 +27,6 @@ target_link_libraries(CMSIS_5_tfm_ns
         $<$<C_COMPILER_ID:IAR>:CMSIS_5_RTX_V8MMN>
 )
 
-target_compile_options(tfm_ns
-    PUBLIC
-        ${COMPILER_CP_FLAG}
-)
-target_link_options(tfm_ns
-    PUBLIC
-        ${LINKER_CP_OPTION}
-)
-
 target_sources(platform_ns
     PRIVATE
         native_drivers/arm_uart_drv.c
