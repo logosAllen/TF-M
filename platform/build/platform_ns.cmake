@@ -38,11 +38,6 @@ target_compile_definitions(platform_ns
         $<$<BOOL:${TEST_NS_SLIH_IRQ}>:TEST_NS_SLIH_IRQ>
 )
 
-target_compile_options(platform_ns
-    PUBLIC
-        ${COMPILER_CP_FLAG}
-)
-
 ########################### Dummy definitions from FIH ############################
 
 add_library(platform_ns_fih_headers INTERFACE)
