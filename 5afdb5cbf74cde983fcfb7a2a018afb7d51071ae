@@ -33,6 +33,75 @@
       "message": "Hey, first of all, spm_hal is for Library Model. I don\u0027t you\u0027re adding for it.\nSo please add the new HAL API to tfm_hal_\u003c?\u003e.h and corresponding .c.\nYou\u0027ll need to figure out what the \u003c?\u003e would be.",
       "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642467be_0788a4bc",
+        "filename": "platform/ext/target/arm/rss/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-26T06:15:07Z",
+      "side": 1,
+      "message": "Are they any isolations there, like what the MPU does?\nOtherwise, would any Partition would be able to copy any data?",
+      "range": {
+        "startLine": 154,
+        "startChar": 10,
+        "endLine": 154,
+        "endChar": 23
+      },
+      "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7c7f94_89c54e02",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-26T06:15:07Z",
+      "side": 1,
+      "message": "Who would be the target caller of this API?",
+      "range": {
+        "startLine": 205,
+        "startChar": 20,
+        "endLine": 205,
+        "endChar": 42
+      },
+      "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f220955_b8b84026",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-09-26T06:15:07Z",
+      "side": 1,
+      "message": "The \"partition\" (or \"client\") prefix is used to distingush the PSA Client and Partition APIs.\nSince this is not a PSA API, please do not name it with this format.",
+      "range": {
+        "startLine": 547,
+        "startChar": 19,
+        "endLine": 547,
+        "endChar": 28
+      },
+      "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
