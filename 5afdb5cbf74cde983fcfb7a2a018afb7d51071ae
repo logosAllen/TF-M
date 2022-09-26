@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "595427a8_a581345b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-09-26T13:37:32Z",
+      "side": 1,
+      "message": "I think the current blocking mode usage of the DMA won\u0027t bring any performance gains, as the CPU just busy-waits for the DMA to complete. The IRQ based method could save the most CPU cycles, or there is a mode where the operation is just started and can be polled later (eg. starting DMA, finishing other tasks, then polling DMA until it is finished).",
+      "parentUuid": "8b0a62a9_d726c7e5",
+      "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "642467be_0788a4bc",
         "filename": "platform/ext/target/arm/rss/spm_hal.c",
         "patchSetId": 1
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "I\u0027m pretty sure that at least the DMA350 can be configured to respect secure/non-secure accesses.\n\nHowever currently since only the SPM is using these functions I believe it doesn\u0027t matter (since it\u0027s running as secure privileged anyway so has access to everything).",
       "parentUuid": "642467be_0788a4bc",
+      "range": {
+        "startLine": 154,
+        "startChar": 10,
+        "endLine": 154,
+        "endChar": 23
+      },
+      "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f1171c_d9ec0b97",
+        "filename": "platform/ext/target/arm/rss/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-09-26T13:37:32Z",
+      "side": 1,
+      "message": "In the previous commit, in target_cfg.c, dma ch0 is set to be secure privileged, with unprivileged src/des transactions, so any NS or Unprivileged accesses will be ignored.",
+      "parentUuid": "75d2a342_f5f90253",
       "range": {
         "startLine": 154,
         "startChar": 10,
