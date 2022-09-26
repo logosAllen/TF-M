@@ -93,6 +93,30 @@
       },
       "revId": "dd6f8d9a1b242c5b8f249e3f9fcf2826c470cef5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705ed108_05d22813",
+        "filename": "tools/templates/veneer_function_names.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-26T03:02:12Z",
+      "side": 1,
+      "message": "It is difficult for me to understand the logic details as well, such as which shall be selected always and which may not.\n\nI\u0027m wondering whether the gcc will ignore the function symbols in veneer_function_names.template if the symbols are built. For example, if IPC model is enabled, I\u0027m not sure if partition.manifest.secure_functions work as the documents say this attribute is Library model. psa_connect() and psa_close() are similar cases in stateless-connection as mentioned above. Will gcc throw errors or warnings?\nIt would be better to add conditional checks to only list the enabled function symbols and therefore this template can be decoupled from a particular toolchain and be reused in diverse toolchains.\n\nPS. since Library model will be deprecated soon, is it still valuable to you to add Library model veneer symbols tracking? My point is it might be removed together with Library model deprecation even if it is merged.",
+      "parentUuid": "dfd8beb3_1b71fceb",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "dd6f8d9a1b242c5b8f249e3f9fcf2826c470cef5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
