@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "92130b0b_6bef7dc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-09-26T14:19:03Z",
+      "side": 1,
+      "message": "migth add again to config/config_default.cmake",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "6aa224029b9c80c39d2c478514535c39129628a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53de5b29_8a081323",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-09-26T14:19:03Z",
+      "side": 1,
+      "message": "this tries to say:\nIf the platform relies on the default implementation of attestation HAL API then this extra check can be enabled to make sure that indeed the hard-coded values are included in the token.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "6aa224029b9c80c39d2c478514535c39129628a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "099475da_a8a1a6b7",
@@ -32,6 +78,23 @@
       "side": 1,
       "message": "sure will check it within a few days",
       "parentUuid": "099475da_a8a1a6b7",
+      "revId": "6aa224029b9c80c39d2c478514535c39129628a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d937270_abf86c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-09-26T14:19:03Z",
+      "side": 1,
+      "message": "Thanks, Sebastian for investigating this.\n\nATTEST_CLAIM_VALUE_CHECK was introduced to verify that some hard-coded values were assigned in platform/ext/common/provisioning.c (previously they were in tf-m/platform/ext/common/attest_hal.c) is properly included in the attestation token. This tests the provisioning code and the default implementation of the attest HAL functions. \n\nI think we can do:\n- Remove it completely since it seems not used at all. I think it disappeared from the config during the CMake refactor and since then nobody missed it.\n- Improve it to make sense:\n - Add the config option again in config/config_default.cmake\n - Make it defaults value ON on those platforms which rely on the tf-m/platform/ext/common/attest_hal.c\n - Disable it on those platforms which implement its own attest HAL API and do not use any hard-coded value.\n\nOpinions?",
       "revId": "6aa224029b9c80c39d2c478514535c39129628a0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
