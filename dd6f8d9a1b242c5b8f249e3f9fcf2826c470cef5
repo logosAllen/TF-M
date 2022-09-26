@@ -117,6 +117,30 @@
       },
       "revId": "dd6f8d9a1b242c5b8f249e3f9fcf2826c470cef5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4955d94a_65287185",
+        "filename": "tools/templates/veneer_function_names.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-26T06:45:16Z",
+      "side": 1,
+      "message": "Sorry for typo\n\"I\u0027m wondering whether the gcc will ignore the function symbols in veneer_function_names.template if the symbols are *NOT* built.\"",
+      "parentUuid": "705ed108_05d22813",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "dd6f8d9a1b242c5b8f249e3f9fcf2826c470cef5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
