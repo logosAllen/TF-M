@@ -99,6 +99,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdf0155_0090d71f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-09-26T14:55:04Z",
+      "side": 1,
+      "message": "Hi,\n\nI\u0027d prefer improving it over removing it. But either is OK with me.\n\nIt\u0027s not clear to me why you only want this enabled for the default attestation implementation though.\n\nIsn\u0027t this useful for platform-specific attestation implementations also?",
+      "parentUuid": "6d937270_abf86c55",
+      "revId": "6aa224029b9c80c39d2c478514535c39129628a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf15404_fdf4fb82",
