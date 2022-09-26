@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4e7f05_5f3edbbe",
+        "filename": "platform/ext/target/arm/rss/bl1/boot_hal_bl1.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-26T14:05:17Z",
+      "side": 1,
+      "message": "They\u0027re equivalent, and this is slightly better if you need to debug the value of rc as the return value of the call.",
+      "parentUuid": "b3132a3d_20d18e6c",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 6
+      },
+      "revId": "6c94f1b8fa7739b1cdf3248d87817b6684a83388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a65a1385_8d7a92ee",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-23T13:13:07Z",
       "side": 1,
       "message": "2022 only?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "6c94f1b8fa7739b1cdf3248d87817b6684a83388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbc391d_f49ca9ea",
+        "filename": "platform/ext/target/arm/rss/crypto_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-26T14:05:17Z",
+      "side": 1,
+      "message": "In general files retain the copyright years of files they\u0027re copying from (since copying code is different from creating it in terms of copyright), however in this case I think I did then rewrite the entire file, so I\u0027ll change it.",
+      "parentUuid": "a65a1385_8d7a92ee",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea38e6a0_6b8802cb",
+        "filename": "platform/ext/target/arm/rss/crypto_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-26T14:05:17Z",
+      "side": 1,
+      "message": "It\u0027s taken from the original crypto_keys.c file, which seems to also be apache. I asked Antonio about why this file was licensed differently and he thinks it\u0027s an error, so I\u0027ve relicensed this one. We should also update the license on the main crypto_keys.c, but I\u0027ll save that for another patch.",
+      "parentUuid": "a0bc0adc_c9875b6f",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "6c94f1b8fa7739b1cdf3248d87817b6684a83388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65b7a4af_7c468034",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-23T13:13:07Z",
       "side": 1,
       "message": "extra space",
+      "range": {
+        "startLine": 93,
+        "startChar": 38,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "6c94f1b8fa7739b1cdf3248d87817b6684a83388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b58d744_0ece1f57",
+        "filename": "platform/ext/target/arm/rss/crypto_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-26T14:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65b7a4af_7c468034",
       "range": {
         "startLine": 93,
         "startChar": 38,
