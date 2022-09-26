@@ -33,6 +33,24 @@
       "message": "The unprivileged libraries usually go with the unprivileged example or partition. Those have been updated too recently with the drivers. If you would like to have them within the platform dir, I suggest to update those (dma350_lib_unprivileged.*) too, based on this commit: https://review.trustedfirmware.org/c/TF-M/tf-m-extras/+/16728",
       "revId": "3a7e3f5058e39ae28022b89ca3a9c399e3330f1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68181d6_bc6cd8df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-26T11:15:16Z",
+      "side": 1,
+      "message": "Thank you very much for pointing to latest driver and lib updates. I have updated them for RSS.",
+      "parentUuid": "bbd68190_4cfea92f",
+      "revId": "3a7e3f5058e39ae28022b89ca3a9c399e3330f1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
