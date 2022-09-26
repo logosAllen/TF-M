@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3d445c_a693901e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-26T03:17:26Z",
+      "side": 1,
+      "message": "Hi Maulik, it is a nice idea to deploy the DMA operations.\nIs it possible to add/define a common dummy tfm_spm_hal_dma_memcpy() for platforms without DMA? It might be a bit heavyweight to add tfm_spm_hal_dma_memcpy() in each platform.\n\nI\u0027m also out of curious about the performance benefit brought by DMA. How much should the data size be if DMA is faster than pure copy/paste?",
+      "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
