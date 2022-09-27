@@ -11,8 +11,8 @@ install(DIRECTORY ${CMAKE_BINARY_DIR}/bin/
         DESTINATION ${TFM_INSTALL_PATH}/outputs
 )
 
-set(INTERFACE_INC_DIR ${CMAKE_SOURCE_DIR}/interface/include)
-set(INTERFACE_SRC_DIR ${CMAKE_SOURCE_DIR}/interface/src)
+set(INTERFACE_INC_DIR ${TFM_ROOT_SOURCE_DIR}/interface/include)
+set(INTERFACE_SRC_DIR ${TFM_ROOT_SOURCE_DIR}/interface/src)
 
 set(INSTALL_INTERFACE_INC_DIR    ${TFM_INSTALL_PATH}/interface/include)
 set(INSTALL_INTERFACE_SRC_DIR    ${TFM_INSTALL_PATH}/interface/src)
@@ -242,6 +242,6 @@ endif()
 
 ##################### Platform-specific installation ###########################
 
-if (EXISTS ${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/install.cmake)
-    include(platform/ext/target/${TFM_PLATFORM}/install.cmake)
+if (EXISTS ${TFM_ROOT_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/install.cmake)
+    include(${TFM_ROOT_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/install.cmake)
 endif()

@@ -38,7 +38,7 @@ include(lib/ext/tf-m-tests/pre_parse.cmake)
 
 # Load platform config, setting options not already set
 if (EXISTS ${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config.cmake)
-    include(platform/ext/target/${TFM_PLATFORM}/config.cmake)
+    include(${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config.cmake)
 endif()
 
 # Load accelerator config, setting options not already set
