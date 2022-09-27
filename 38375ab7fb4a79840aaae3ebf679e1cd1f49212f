@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a05d641_ccf85132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-27T15:39:24Z",
+      "side": 1,
+      "message": "All good apart from some minor cosmetic issues.",
+      "revId": "38375ab7fb4a79840aaae3ebf679e1cd1f49212f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27215b8a_8c61890b",
+        "filename": "platform/ext/target/arm/rss/attest_hal.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-27T15:39:24Z",
+      "side": 1,
+      "message": "New line",
+      "range": {
+        "startLine": 15,
+        "startChar": 85,
+        "endLine": 15,
+        "endChar": 86
+      },
+      "revId": "38375ab7fb4a79840aaae3ebf679e1cd1f49212f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321c1539_55807c06",
+        "filename": "platform/ext/target/arm/rss/bl1/boot_hal_bl1.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-27T15:39:24Z",
+      "side": 1,
+      "message": "Why include this header?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "38375ab7fb4a79840aaae3ebf679e1cd1f49212f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8752569_45c9acbf",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-27T15:39:24Z",
+      "side": 1,
+      "message": "Indent with above line please",
+      "range": {
+        "startLine": 13,
+        "startChar": 66,
+        "endLine": 13,
+        "endChar": 67
+      },
+      "revId": "38375ab7fb4a79840aaae3ebf679e1cd1f49212f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5871a216_14bffe2d",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-27T15:39:24Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 14,
+        "startChar": 66,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "38375ab7fb4a79840aaae3ebf679e1cd1f49212f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9741626e_bb824f82",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-27T15:39:24Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 15,
+        "startChar": 66,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "38375ab7fb4a79840aaae3ebf679e1cd1f49212f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5858f338_65a9616f",
+        "filename": "platform/ext/target/arm/rss/otp_lcm.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-27T15:39:24Z",
+      "side": 1,
+      "message": "New line",
+      "range": {
+        "startLine": 74,
+        "startChar": 71,
+        "endLine": 74,
+        "endChar": 72
+      },
+      "revId": "38375ab7fb4a79840aaae3ebf679e1cd1f49212f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb58baa2_c64763c9",
+        "filename": "platform/ext/target/arm/rss/tfm_hal_platform_reset.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-09-27T15:39:24Z",
+      "side": 1,
+      "message": "Missing single space",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "38375ab7fb4a79840aaae3ebf679e1cd1f49212f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
