@@ -22,6 +22,30 @@
       },
       "revId": "3666c212171360b40fd02ffc7746ecdfdfd0dc98",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f0610e_6dc16863",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-27T03:13:58Z",
+      "side": 1,
+      "message": "I guess Andersson is following TF-M convention while TF-M convention sets a DISABLED flag if the feature is ON by default.",
+      "parentUuid": "450614fb_b6d8e7c7",
+      "range": {
+        "startLine": 14,
+        "startChar": 44,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "3666c212171360b40fd02ffc7746ecdfdfd0dc98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
