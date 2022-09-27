@@ -80,7 +80,7 @@ if(SPE_BUILD)
             ${PLATFORM_DIR}/ext/cmsis
             ${PLATFORM_DIR}/include
             ${CMAKE_BINARY_DIR}/generated
-            ${CMAKE_SOURCE_DIR}/interface/include
+            ${TFM_ROOT_SOURCE_DIR}/interface/include
     )
     target_include_directories(crypto_service_mbedcrypto
         PUBLIC

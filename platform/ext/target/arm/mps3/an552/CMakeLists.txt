@@ -172,7 +172,7 @@ if(NS_BUILD)
             device/source/armclang
             native_drivers
             partition
-            ${CMAKE_SOURCE_DIR}/platform/ext/cmsis
+            ${TFM_ROOT_SOURCE_DIR}/platform/ext/cmsis
     )
 endif()
 
