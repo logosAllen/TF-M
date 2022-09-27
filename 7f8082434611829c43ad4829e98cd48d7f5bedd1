@@ -16,6 +16,23 @@
       "message": "Dear platform owners,\nPlease review the part of your platforms respectively.",
       "revId": "7f8082434611829c43ad4829e98cd48d7f5bedd1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18572b54_9da4382b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-09-27T08:38:20Z",
+      "side": 1,
+      "message": "I do support the removal of the tfm_access_violation_handler in favour of using tfm_core_panic.\n\nI want to point out that this makes it a functional change, since tfm_access_violation_handler always halts the system, while tfm_core_panic can be configured to either halt or reset the system based on CONFIG_TFM_HALT_ON_CORE_PANIC.\n\nThis is a change we have already done in our fork of TF-M.\n\nIf this is a change that we all agree on then I would like to also do the second change we did for the exception handlers, which is to also call tfm_core_panic from the common exception handlers (hardfault etc.).\nI can submit this patch on top of this patch if you all agree.",
+      "revId": "7f8082434611829c43ad4829e98cd48d7f5bedd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
