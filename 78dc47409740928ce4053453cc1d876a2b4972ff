@@ -16,6 +16,23 @@
       "message": "LGTM. Thanks!",
       "revId": "78dc47409740928ce4053453cc1d876a2b4972ff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488522a3_f20b37fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-09-27T09:03:01Z",
+      "side": 1,
+      "message": "Build \u0026 test pass with nightly_profile_l group which is covered in Nightly CI.\nhttps://ci.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/5378/",
+      "revId": "78dc47409740928ce4053453cc1d876a2b4972ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
