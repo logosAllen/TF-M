@@ -94,6 +94,30 @@
       },
       "revId": "e19afee985ad0b2bdf5181985d72baf65cb34285",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093139cd_e1e7b0b4",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-09-27T13:04:47Z",
+      "side": 1,
+      "message": "ok, I\u0027m proposing to stick to the KEY_BITS to be aligned with PSA terminology.",
+      "parentUuid": "8fa4616d_569d5b72",
+      "range": {
+        "startLine": 155,
+        "startChar": 19,
+        "endLine": 155,
+        "endChar": 22
+      },
+      "revId": "e19afee985ad0b2bdf5181985d72baf65cb34285",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
