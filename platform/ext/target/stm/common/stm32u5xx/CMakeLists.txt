@@ -65,7 +65,7 @@ if(SPE_BUILD)
             ${CMAKE_CURRENT_SOURCE_DIR}/hal/Inc
             ${CMAKE_CURRENT_SOURCE_DIR}/secure
             ${MBEDCRYPTO_PATH}/library
-            ${CMAKE_SOURCE_DIR}/include
+            ${TFM_ROOT_SOURCE_DIR}/include
     )
 
     target_sources(platform_s
@@ -170,9 +170,9 @@ if(BL_BUILD)
             ${CMAKE_CURRENT_SOURCE_DIR}/hal/Inc
             ${MCUBOOT_PATH}/boot/bootutil/include
             $<TARGET_PROPERTY:bl2,BINARY_DIR>/ext/mcuboot
-            ${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/include
+            ${TFM_ROOT_SOURCE_DIR}/bl2/ext/mcuboot/include
             ${CMAKE_CURRENT_SOURCE_DIR}/bl2
-            ${CMAKE_SOURCE_DIR}/interface/include
+            ${TFM_ROOT_SOURCE_DIR}/interface/include
     )
 
     target_sources(platform_bl2
@@ -236,7 +236,7 @@ if(SPE_BUILD)
         ${STM_COMMON_DIR}/scripts/stm_tool.py
         ${STM_COMMON_DIR}/scripts/bin2hex.py
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../bl2/ext/mcuboot/scripts/macro_parser.py
-        DESTINATION ${CMAKE_BINARY_DIR}/scripts/ )
+        DESTINATION ${TFM_ROOT_BINARY_DIR}/scripts/ )
 
     if (${CMAKE_C_COMPILER_ID} STREQUAL GNU)
         set(PREPROCESSOR_FILE ${STM_COMMON_DIR}/scripts/gcc/preprocess.sh)
