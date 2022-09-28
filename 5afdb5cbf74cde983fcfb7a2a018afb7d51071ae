@@ -89,6 +89,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "965029ef_fdeafbb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-09-28T09:14:13Z",
+      "side": 1,
+      "message": "Hi,\n\nIt is unusual to use DMA for memcpy.\n\nThe most obvious disadvantage is that it needs complicated integration (extra hardware involved) but is hard to improve the performance. The call is performed synchronously, hence CPU has to wait for DMA completion. The IOVECS in psa_call copies small slices of memory only; for the psa_read/psa_write access, it can be achieved by another mechanism \u0027memory-mapped IOVEC\u0027. With a mapped memory, the DMA can be triggered in the partition in an asynchronously way so the CPU wait cycles can be saved by scheduling (psa_wait on the DMA interrupts).",
+      "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ad83f61_2af00396",
