@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14c3fb00_0797b695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-09-29T08:22:30Z",
+      "side": 1,
+      "message": "Are memory-mapped IOVECs allowed with the multi-core topology? I\u0027ve tested them and they seem to work, but intuitively the ability for non-secure software to write them while the partition is using the iovec seems like it would be a security problem\n\n(The RSS can directly map host memory, and does by default now we\u0027ve got the comms improvement merged.)",
+      "parentUuid": "965029ef_fdeafbb5",
+      "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ad83f61_2af00396",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
