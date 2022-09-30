@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5376a38e_1a6074d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-09-30T00:00:51Z",
+      "side": 1,
+      "message": "It can work if the hardware has the \u0027MAP\u0027 capability - it checks the shared memory accessibility of the transmission issuer and then adds this region into the firewall whitelist. The issuer can then issue a DMA transmission, and the firewall would guarantee the security.\n\nThe problem is that if there is no such hardware firewall, a software DMA driver needs to act as the judge - this increases the issuing latency and needs an extra design.\n\nThe existing IOVEC mapping operations just check the accessibility but can do nothing on firmware, hence can not work under high isolation level isolations. Need to add another HAL function to let the platform bind extra regions for the partition. For RSS, it would be a good chance to evaluate this.",
+      "parentUuid": "14c3fb00_0797b695",
+      "revId": "5afdb5cbf74cde983fcfb7a2a018afb7d51071ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ad83f61_2af00396",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
