@@ -16,6 +16,24 @@
       "message": "I\u0027m curious why NS is done differently to BL and S here.",
       "revId": "79b0bac00b0a0c8ffdabdb79657a138db8a30820",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06241a82_84c3cfff",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-09-30T02:00:56Z",
+      "side": 1,
+      "message": "To let preload_ns.cmake take effect in another scope (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/16899/3/platform/build/ns/CMakeLists.txt#13).\n\nEventually it will be aligned with BL and S after split is done (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13198/17/platform/build/platform_ns.cmake#b13)",
+      "parentUuid": "24ef4cf2_613dc449",
+      "revId": "79b0bac00b0a0c8ffdabdb79657a138db8a30820",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
