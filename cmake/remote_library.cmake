@@ -277,6 +277,10 @@ function(fetch_remote_library)
                 set(${ARG_LIB_BINARY_PATH_VAR} ${${ARG_LIB_NAME}_BINARY_DIR} CACHE PATH "Path to build directory of ${ARG_LIB_NAME}")
             endif()
         endif()
+
+        # Put an entry in shared repo record and therefore it can be shared by multiple projects
+        include(add_shared_repo_path)
+        add_shared_repo_path(ARG_LIB_SOURCE_PATH_VAR)
     endif()
 
     if (ARG_LIB_PATCH_DIR AND (SOURCE_PATH_IS_DOWNLOAD OR ARG_LIB_FORCE_PATCH))
