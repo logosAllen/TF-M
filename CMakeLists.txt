@@ -79,6 +79,14 @@ include(${CMAKE_SOURCE_DIR}/config/check_config.cmake)
 
 ################################################################################
 
+# If SHARED_REPO_PATH_FILE already exists, keep it as an old version.
+if(EXISTS ${SHARED_REPO_PATH_FILE})
+    file(RENAME ${SHARED_REPO_PATH_FILE} "${SHARED_REPO_PATH_FILE}.old")
+endif()
+file(TOUCH ${SHARED_REPO_PATH_FILE})
+
+################################################################################
+
 add_subdirectory(lib/ext)
 add_subdirectory(lib/fih)
 add_subdirectory(tools)
