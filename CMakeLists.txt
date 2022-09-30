@@ -61,6 +61,16 @@ else()
     set(TFM_INSTALL_PATH  ${CMAKE_INSTALL_PREFIX} CACHE PATH  "Path to which to install TF-M files" FORCE)
 endif()
 
+####################### Prepare shared repo paths record #######################
+
+# If SHARED_REPO_PATH_FILE already exists, keep it as an old version.
+if(EXISTS ${SHARED_REPO_PATH_FILE})
+    file(RENAME ${SHARED_REPO_PATH_FILE} "${SHARED_REPO_PATH_FILE}.old")
+endif()
+file(TOUCH ${SHARED_REPO_PATH_FILE})
+
+################################################################################
+
 add_subdirectory(lib/ext)
 add_subdirectory(lib/fih)
 add_subdirectory(tools)
