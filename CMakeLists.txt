@@ -56,6 +56,16 @@ else()
     set(TFM_INSTALL_PATH  ${CMAKE_INSTALL_PREFIX} CACHE PATH  "Path to which to install TF-M files" FORCE)
 endif()
 
+####################### Prepare shared repo paths record #######################
+
+set(SHARED_REPO_PATH_FILE    ${TFM_BINARY_DIR}/shared_repo_path.cmake)
+# If SHARED_REPO_PATH_FILE already exists, remove it.
+file(REMOVE ${SHARED_REPO_PATH_FILE})
+# Create a clean file
+file(TOUCH ${SHARED_REPO_PATH_FILE})
+
+################################################################################
+
 add_subdirectory(lib/ext)
 add_subdirectory(lib/fih)
 add_subdirectory(tools)
