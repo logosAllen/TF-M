@@ -41,4 +41,7 @@ if ("${MBEDCRYPTO_PATH}" STREQUAL "DOWNLOAD")
         FetchContent_Populate(mbedcrypto)
         set(MBEDCRYPTO_PATH ${mbedcrypto_SOURCE_DIR} CACHE PATH "Path to mbed-crypto (or DOWNLOAD to get automatically" FORCE)
     endif()
+
+    include(add_shared_repo_path)
+    add_shared_repo_path(MBEDCRYPTO_PATH)
 endif()
