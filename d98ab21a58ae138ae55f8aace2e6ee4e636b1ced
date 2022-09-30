@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826a8232_6ccbfb91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-09-30T10:36:48Z",
+      "side": 1,
+      "message": "The tool seems to derive a different key than the TF-M runtime. Therefore, the token verification fails with the iat-verifier tool if the output key is used (build/bin/cpak_public.pem). With the below patch the printed public key in the console log should be the same as the content of build/bin/cpak_public.bin\n\n git diff secure_fw/partitions/initial_attestation/attest_asymmetric_key.c\n diff --git a/secure_fw/partitions/initial_attestation/attest_asymmetric_key.c b/secure_fw/partitions/initial_attestation/attest_asymmetric_key.c\n index b9c79745..1221bd64 100644\n --- a/secure_fw/partitions/initial_attestation/attest_asymmetric_key.c\n +++ b/secure_fw/partitions/initial_attestation/attest_asymmetric_key.c\n @@ -15,6 +15,7 @@\n  #include \"q_useful_buf.h\"\n  #include \"qcbor.h\"\n  #include \"tfm_crypto_defs.h\"\n +#include \"tfm_sp_log.h\"\n  \n  #define ATTEST_ECC_PUBLIC_KEY_SIZE \\\n               PSA_KEY_EXPORT_ECC_PUBLIC_KEY_MAX_SIZE(ATTEST_KEY_BIT_LENGTH)\n @@ -62,6 +63,11 @@ static enum psa_attest_err_t attest_load_public_key(void)\n          return PSA_ATTEST_ERR_GENERAL;\n      }\n  \n +LOG_ERRFMT(\"\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\\r\\n\");\n +    for (int i \u003d 0; i \u003c attestation_public_key_len; ++i) {\n +           LOG_ERRFMT(\"%x\\r\\n\", attestation_public_key[i]);\n +    }\n +LOG_ERRFMT(\"\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\\r\\n\");\n      return PSA_ATTEST_ERR_SUCCESS;\n  }",
+      "revId": "d98ab21a58ae138ae55f8aace2e6ee4e636b1ced",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
