@@ -40,6 +40,9 @@ if ("${CY_P64_UTILS_LIB_PATH}" STREQUAL "DOWNLOAD")
     if(NOT p64_utils_POPULATED)
         FetchContent_Populate(p64_utils)
         set(CY_P64_UTILS_LIB_PATH ${p64_utils_SOURCE_DIR} CACHE PATH "Path to p64_utils repo (or DOWNLOAD to fetch automatically" FORCE)
+
+        include(add_shared_repo_path)
+        add_shared_repo_path(CY_P64_UTILS_LIB_PATH)
     endif()
 
 endif()
