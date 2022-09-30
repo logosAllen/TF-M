@@ -31,4 +31,7 @@ if ("${TFM_EXTRAS_REPO_PATH}" STREQUAL "DOWNLOAD")
         FetchContent_Populate(tf-m-extras)
         set(TFM_EXTRAS_REPO_PATH "${CMAKE_CURRENT_BINARY_DIR}-src" CACHE PATH "Path to TFM-EXTRAS repo (or DOWNLOAD to fetch automatically" FORCE)
     endif()
+
+    include(add_shared_repo_path)
+    add_shared_repo_path(TFM_EXTRAS_REPO_PATH)
 endif()
