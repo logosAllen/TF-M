@@ -52,6 +52,24 @@
       "parentUuid": "7dc0e004_c7997063",
       "revId": "75bd172468b461030293e3f218851611a3334e90",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd9a5c8_32d0b09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-09-30T12:14:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether I understood your comment correctly.\n\nOn RSS both partition TFM_PARTITION_INITIAL_ATTESTATION and TFM_PARTITION_DELEGATED_ATTESTATION is enabled by default.\n\nDisabling TFM_PARTITION_INITIAL_ATTESTATION meanwhile TFM_PARTITION_DELEGATED_ATTESTATION is enabled is an invalid config because delegated attestation depends on initial attestation. \n\nBut only the interface of TFM_PARTITION_DELEGATED_ATTESTATION is exposed to the AP. This is the intention of this patch.",
+      "parentUuid": "6726c983_30b2a6bf",
+      "revId": "75bd172468b461030293e3f218851611a3334e90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
