@@ -21,4 +21,7 @@ if (HAL_NORDIC_PATH STREQUAL "DOWNLOAD")
         FetchContent_Populate(hal_nordic)
         set(HAL_NORDIC_PATH ${hal_nordic_SOURCE_DIR} CACHE PATH "Path to the Nordic HAL (or DOWNLOAD to fetch automatically)" FORCE)
     endif()
+
+    include(add_shared_repo_path)
+    add_shared_repo_path(HAL_NORDIC_PATH)
 endif()
