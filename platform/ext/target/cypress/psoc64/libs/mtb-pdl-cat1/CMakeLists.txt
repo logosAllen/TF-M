@@ -41,6 +41,9 @@ if ("${CY_MTB_PDL_CAT1_LIB_PATH}" STREQUAL "DOWNLOAD")
         FetchContent_Populate(mtb-pdl-cat1)
         set(CY_MTB_PDL_CAT1_LIB_PATH ${mtb-pdl-cat1_SOURCE_DIR} CACHE PATH "Path to mtb-pdl-cat1 (or DOWNLOAD to get automatically" FORCE)
     endif()
+
+    include(add_shared_repo_path)
+    add_shared_repo_path(CY_MTB_PDL_CAT1_LIB_PATH)
 endif()
 
 #-------------------------------------------------------------------------------
