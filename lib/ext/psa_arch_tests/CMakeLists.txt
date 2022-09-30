@@ -41,4 +41,7 @@ if ("${PSA_ARCH_TESTS_PATH}" STREQUAL "DOWNLOAD")
         FetchContent_Populate(psa_arch_tests)
         set(PSA_ARCH_TESTS_PATH ${psa_arch_tests_SOURCE_DIR} CACHE PATH "Path to PSA_ARCH_TESTS (or DOWNLOAD to get automatically" FORCE)
     endif()
+
+    include(add_shared_repo_path)
+    add_shared_repo_path(PSA_ARCH_TESTS_PATH)
 endif()
