@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5b49f8_dc4eac60",
+        "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-03T09:56:54Z",
+      "side": 1,
+      "message": "duplicated line",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "b61112f1eb5b310ae484d3a92baec0cf3867bc1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4ab99d_443f0e90",
+        "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-03T09:56:54Z",
+      "side": 1,
+      "message": "This is already in platform_bl2 target, does it need to be here?",
+      "range": {
+        "startLine": 220,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 26
+      },
+      "revId": "b61112f1eb5b310ae484d3a92baec0cf3867bc1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08f030c_ca129454",
+        "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-03T09:56:54Z",
+      "side": 1,
+      "message": "Can it go in platform_bl2 instead?",
+      "range": {
+        "startLine": 221,
+        "startChar": 8,
+        "endLine": 221,
+        "endChar": 26
+      },
+      "revId": "b61112f1eb5b310ae484d3a92baec0cf3867bc1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f334f49a_44dfc4ef",
+        "filename": "platform/ext/target/arm/rss/bl2/provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-03T09:56:54Z",
+      "side": 1,
+      "message": "My guess is this very likely to be optimised out since iak_start goes out of scope immediately after. Is it security-critical to zero the item on the stack? If so, need to find a way that won\u0027t be optimised. Otherwise, better to remove it since it will just create a difference between debug and release builds.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 45
+      },
+      "revId": "b61112f1eb5b310ae484d3a92baec0cf3867bc1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa710c21_4ead8237",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-03T09:56:54Z",
+      "side": 1,
+      "message": "Align these two descriptions with the previous ones",
+      "range": {
+        "startLine": 12,
+        "startChar": 66,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "b61112f1eb5b310ae484d3a92baec0cf3867bc1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69422da2_d811c5aa",
+        "filename": "platform/ext/target/arm/rss/crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-03T09:56:54Z",
+      "side": 1,
+      "message": "Seems odd that key_bits is not the same as key_len*8?",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 20
+      },
+      "revId": "b61112f1eb5b310ae484d3a92baec0cf3867bc1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
