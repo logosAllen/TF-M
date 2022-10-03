@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38197979_681486a4",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-10-03T14:12:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb571e06_0d77d390",
+      "range": {
+        "startLine": 155,
+        "startChar": 33,
+        "endLine": 155,
+        "endChar": 34
+      },
+      "revId": "de8a892e8d5a9e84bc4f52ced2a9c7f041630d46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5240b36_ff36ee7f",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1795b060_a013d6c0",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-10-03T14:12:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5240b36_ff36ee7f",
+      "range": {
+        "startLine": 48,
+        "startChar": 33,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "de8a892e8d5a9e84bc4f52ced2a9c7f041630d46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d77d4e8_4d8c1327",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-03T11:14:34Z",
       "side": 1,
       "message": "Does the common/template/crypto_keys.c need to be updated as well?",
+      "range": {
+        "startLine": 151,
+        "startChar": 18,
+        "endLine": 151,
+        "endChar": 71
+      },
+      "revId": "de8a892e8d5a9e84bc4f52ced2a9c7f041630d46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3b7b96_50e43095",
+        "filename": "platform/ext/target/arm/rss/crypto_keys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-10-03T14:12:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d77d4e8_4d8c1327",
       "range": {
         "startLine": 151,
         "startChar": 18,
