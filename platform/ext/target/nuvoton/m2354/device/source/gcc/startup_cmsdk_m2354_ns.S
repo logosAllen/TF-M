@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2009-2020 ARM Limited
+; * Copyright (c) 2009-2022 ARM Limited
 ; * Copyright (c) 2020 Nuvoton Technology Corp. All rights reserved.
 
 ; * Licensed under the Apache License, Version 2.0 (the "License");
@@ -178,22 +178,22 @@ Reset_Handler:
     ldr    r5, =__copy_table_end__
 
 .L_loop0:
-    cmp    r4, r5
-    bge    .L_loop0_done
-    ldr    r1, [r4]
-    ldr    r2, [r4, #4]
-    ldr    r3, [r4, #8]
+    cmp      r4, r5
+    bge      .L_loop0_done
+    ldr      r1, [r4]                /* source address */
+    ldr      r2, [r4, #4]            /* destination address */
+    ldr      r3, [r4, #8]            /* word count */
+    lsl      r3, r3, #2              /* byte count */
 
 .L_loop0_0:
-    subs    r3, #4
-    blt    .L_loop0_0_done
-    ldr    r0, [r1, r3]
-    str    r0, [r2, r3]
-    b    .L_loop0_0
+    subs     r3, #4                  /* decrement byte count */
+    ittt     ge
+    ldrge    r0, [r1, r3]
+    strge    r0, [r2, r3]
+    bge      .L_loop0_0
 
-.L_loop0_0_done:
-    adds    r4, #12
-    b    .L_loop0
+    adds     r4, #12
+    b        .L_loop0
 
 .L_loop0_done:
 #else
@@ -230,7 +230,7 @@ Reset_Handler:
  *  latter.
  *
  *  Define macro __STARTUP_CLEAR_BSS_MULTIPLE to choose the former.
- *  Otherwise efine macro __STARTUP_CLEAR_BSS to choose the later.
+ *  Otherwise define macro __STARTUP_CLEAR_BSS to choose the later.
  */
 #ifdef __STARTUP_CLEAR_BSS_MULTIPLE
 /*  Multiple sections scheme.
@@ -244,21 +244,22 @@ Reset_Handler:
     ldr    r4, =__zero_table_end__
 
 .L_loop2:
-    cmp    r3, r4
-    bge    .L_loop2_done
-    ldr    r1, [r3]
-    ldr    r2, [r3, #4]
-    movs    r0, 0
+    cmp      r3, r4
+    bge      .L_loop2_done
+    ldr      r1, [r3]                /* destination address */
+    ldr      r2, [r3, #4]            /* word count */
+    lsl      r2, r2, #2              /* byte count */
+    movs     r0, 0
 
 .L_loop2_0:
-    subs    r2, #4
-    blt    .L_loop2_0_done
-    str    r0, [r1, r2]
-    b    .L_loop2_0
-.L_loop2_0_done:
+    subs     r2, #4                  /* decrement byte count */
+    itt      ge
+    strge    r0, [r1, r2]
+    bge      .L_loop2_0
 
-    adds    r3, #8
-    b    .L_loop2
+    adds     r3, #8
+    b        .L_loop2
+
 .L_loop2_done:
 #elif defined (__STARTUP_CLEAR_BSS)
 /*  Single BSS section scheme.
