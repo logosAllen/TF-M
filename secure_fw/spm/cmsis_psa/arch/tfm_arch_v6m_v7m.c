@@ -7,6 +7,8 @@
 
 #include <inttypes.h>
 #include "compiler_ext_defs.h"
+#include "security_defs.h"
+#include "utilities.h"
 #include "spm_ipc.h"
 #include "tfm_arch.h"
 #include "tfm_hal_device_header.h"
@@ -125,52 +127,52 @@ __attribute__((naked)) void SVC_Handler(void)
 {
     __ASM volatile(
 #if !defined(__ICCARM__)
-    ".syntax unified                        \n"
+    ".syntax unified                            \n"
 #endif
-    "MRS     r0, MSP                        \n"
-    "MOV     r1, lr                         \n"
-    "MRS     r2, PSP                        \n"
-    "PUSH    {r2, r3}                       \n" /* PSP dummy */
-    "PUSH    {r1, r2}                       \n" /* Orig_exc_return, dummy */
-    "BL      tfm_core_svc_handler           \n"
-    "MOV     lr, r0                         \n"
-    "POP     {r1, r2}                       \n" /* Orig_exc_return, dummy */
-    "MOVS    r2, #8                         \n"
-    "ANDS    r0, r2                         \n" /* Mode bit */
-    "ANDS    r1, r2                         \n"
-    "POP     {r2, r3}                       \n" /* PSP dummy */
-    "SUBS    r0, r1                         \n" /* Compare EXC_RETURN values */
-    "BGT     to_flih_func                   \n"
-    "BLT     from_flih_func                 \n"
-    "BX      lr                             \n"
-    "to_flih_func:                          \n"
-    "PUSH    {r2, r3}                       \n" /* PSP dummy */
-    "PUSH    {r4-r7}                        \n"
-    "MOV     r4, r8                         \n"
-    "MOV     r5, r9                         \n"
-    "MOV     r6, r10                        \n"
-    "MOV     r7, r11                        \n"
-    "PUSH    {r4-r7}                        \n"
-    "LDR     r4, =0xFEF5EDA5                \n" /* clear r4-r11 */
-    "MOV     r5, r4                         \n"
-    "MOV     r6, r4                         \n"
-    "MOV     r7, r4                         \n"
-    "MOV     r8, r4                         \n"
-    "MOV     r9, r4                         \n"
-    "MOV     r10, r4                        \n"
-    "MOV     r11, r4                        \n"
-    "PUSH    {r4, r5}                       \n" /* Seal stack before EXC_RET */
-    "BX      lr                             \n"
-    "from_flih_func:                        \n"
-    "POP     {r4, r5}                       \n" /* Seal stack */
-    "POP     {r4-r7}                        \n"
-    "MOV     r8, r4                         \n"
-    "MOV     r9, r5                         \n"
-    "MOV     r10, r6                        \n"
-    "MOV     r11, r7                        \n"
-    "POP     {r4-r7}                        \n"
-    "POP     {r1, r2}                       \n" /* PSP dummy */
-    "BX      lr                             \n"
+    "MRS     r0, MSP                            \n"
+    "MOV     r1, lr                             \n"
+    "MRS     r2, PSP                            \n"
+    "PUSH    {r2, r3}                           \n" /* PSP dummy */
+    "PUSH    {r1, r2}                           \n" /* Orig_exc_return, dummy */
+    "BL      tfm_core_svc_handler               \n"
+    "MOV     lr, r0                             \n"
+    "POP     {r1, r2}                           \n" /* Orig_exc_return, dummy */
+    "MOVS    r2, #8                             \n"
+    "ANDS    r0, r2                             \n" /* Mode bit */
+    "ANDS    r1, r2                             \n"
+    "POP     {r2, r3}                           \n" /* PSP dummy */
+    "SUBS    r0, r1                             \n" /* Compare EXC_RETURN values */
+    "BGT     to_flih_func                       \n"
+    "BLT     from_flih_func                     \n"
+    "BX      lr                                 \n"
+    "to_flih_func:                              \n"
+    "PUSH    {r2, r3}                           \n" /* PSP dummy */
+    "PUSH    {r4-r7}                            \n"
+    "MOV     r4, r8                             \n"
+    "MOV     r5, r9                             \n"
+    "MOV     r6, r10                            \n"
+    "MOV     r7, r11                            \n"
+    "PUSH    {r4-r7}                            \n"
+    "LDR     r4, r2, ="M2S(STACK_SEAL_PATTERN)" \n" /* clear r4-r11 */
+    "MOV     r5, r4                             \n"
+    "MOV     r6, r4                             \n"
+    "MOV     r7, r4                             \n"
+    "MOV     r8, r4                             \n"
+    "MOV     r9, r4                             \n"
+    "MOV     r10, r4                            \n"
+    "MOV     r11, r4                            \n"
+    "PUSH    {r4, r5}                           \n" /* Seal stack before EXC_RET */
+    "BX      lr                                 \n"
+    "from_flih_func:                            \n"
+    "POP     {r4, r5}                           \n" /* Seal stack */
+    "POP     {r4-r7}                            \n"
+    "MOV     r8, r4                             \n"
+    "MOV     r9, r5                             \n"
+    "MOV     r10, r6                            \n"
+    "MOV     r11, r7                            \n"
+    "POP     {r4-r7}                            \n"
+    "POP     {r1, r2}                           \n" /* PSP dummy */
+    "BX      lr                                 \n"
     );
 }
 
