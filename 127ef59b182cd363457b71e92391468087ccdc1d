@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6474bf4_96e9ae8a",
+        "filename": "platform/ext/target/arm/rss/device/source/startup_rss.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-05T15:04:22Z",
+      "side": 1,
+      "message": "Looks like both PSP and MSP will have the same value? I suppose PSP must be updated later in the code before any switch to PSP, but looks like it could lead to some difficult-to-diagnose stack corruption issues if someone switched to PSP without realising that they need to allocate a new stack. Would it be safer to set PSP\u003dPSPLIM\u003d0 to guarantee an immediate fault if some code does do that?",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 41
+      },
+      "revId": "127ef59b182cd363457b71e92391468087ccdc1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
