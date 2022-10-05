@@ -289,9 +289,10 @@ SECTIONS
     {
         . += __msp_stack_size__;
     } > ram
-    Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.msp_stack) + SIZEOF(.msp_stack);
+    __StackLimit = ADDR(.msp_stack);
+    __StackTop = ADDR(.msp_stack) + SIZEOF(.msp_stack);
 
-    PROVIDE(__stack = Image$$ARM_LIB_STACK$$ZI$$Limit);
+    PROVIDE(__stack = __StackTop);
 
     Image$$ER_TFM_DATA$$RW$$Base = ADDR(.data);
     Image$$ER_TFM_DATA$$RW$$Limit = ADDR(.data) + SIZEOF(.data);

@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -11,26 +11,26 @@ set(NUCLEO_L552ZE_Q_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(STM_COMMON_DIR ${NUCLEO_L552ZE_Q_DIR}/../common)
 
 #def for stm32l5xx
-include(${STM_COMMON_DIR}/stm32l5xx/CMakeLists.txt) 
+include(${STM_COMMON_DIR}/stm32l5xx/CMakeLists.txt)
 #========================= Platform defs ===============================#
 
 # Specify the location of platform specific build dependencies.
 target_sources(tfm_s
     PRIVATE
-        ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_s.c
+        ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx.c
 )
 
 if(NS)
     target_sources(tfm_ns
         PRIVATE
-            ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_ns.c
+            ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx.c
     )
 endif()
 
 if(BL2)
     target_sources(bl2
         PRIVATE
-            ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_bl2.c
+            ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx.c
     )
 endif()
 

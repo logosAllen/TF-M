@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 # Copyright (c) 2021 STMicroelectronics. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -18,20 +18,20 @@ include(${STM_COMMON_DIR}/stm32l5xx/CMakeLists.txt)
 # Specify the location of platform specific build dependencies.
 target_sources(tfm_s
     PRIVATE
-        ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_s.c
+        ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx.c
 )
 
 if(NS)
     target_sources(tfm_ns
         PRIVATE
-            ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_ns.c
+            ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx.c
     )
 endif()
 
 if(BL2)
     target_sources(bl2
         PRIVATE
-            ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx_bl2.c
+            ${STM_COMMON_DIR}/stm32l5xx/Device/Source/startup_stm32l5xx.c
             ${STM_COMMON_DIR}/stm32l5xx/bl2/low_level_ospi_device.c
             ${STM_COMMON_DIR}/hal/CMSIS_Driver/low_level_ospi_flash.c
             ${STM_COMMON_DIR}/stm32l5xx/hal/Src/stm32l5xx_hal_ospi.c
