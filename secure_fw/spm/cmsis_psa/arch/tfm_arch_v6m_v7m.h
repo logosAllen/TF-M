@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -127,17 +127,10 @@ __STATIC_INLINE uintptr_t arch_seal_thread_stack(uintptr_t stk)
 }
 
 /**
- * \brief Secure the MSP
- *
- * \param[in] msplim        MSP limit value to be written.
+ * \brief Check MSP sealing.
  */
-__STATIC_INLINE void tfm_arch_init_secure_msp(uint32_t msplim)
+__STATIC_INLINE void tfm_arch_check_msp_sealing(void)
 {
-    /*
-     * Defined as an empty function now.
-     * The MSP limit value can be used in more strict memory check.
-     */
-    (void)msplim;
 }
 
 /**

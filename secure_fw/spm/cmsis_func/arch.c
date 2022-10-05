@@ -7,6 +7,7 @@
 
 #include "arch.h"
 #include "compiler_ext_defs.h"
+#include "security_defs.h"
 #include "tfm_secure_api.h"
 
 #if defined(__ICCARM__)
@@ -328,7 +329,7 @@ __attribute__((naked)) void SVC_Handler(void)
      * This happens when a de-privileged interrupt handler is to be run. Seal
      * the stack before de-privileging.
      */
-    "LDR     r1, =0xFEF5EDA5                \n"
+    "LDR     r1, ="M2S(STACK_SEAL_PATTERN)" \n"
     "MOVS    r3, r1                         \n"
     "PUSH    {r1, r3}                       \n"
     "from_thread:                           \n"
