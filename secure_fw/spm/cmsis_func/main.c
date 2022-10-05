@@ -169,10 +169,7 @@ int c_main(void)
     enum spm_err_t spm_err = SPM_ERR_GENERIC_ERR;
     fih_int fih_rc = FIH_FAILURE;
 
-    /* set Main Stack Pointer limit */
-    tfm_arch_init_secure_msp((uint32_t)&REGION_NAME(Image$$,
-                                                    ARM_LIB_STACK,
-                                                    $$ZI$$Base));
+    tfm_arch_check_msp_sealing();
 
     /* Seal the PSP stacks viz ARM_LIB_STACK and TFM_SECURE_STACK */
     tfm_spm_seal_psp_stacks();
