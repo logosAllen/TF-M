@@ -149,8 +149,16 @@ int main(void)
 #if !defined(__ICCARM__)
         ".syntax unified                               \n"
 #endif
-        "msr     msp, %0                               \n"
-        "msr     psp, %1                               \n"
+
+#if !defined(__ICCARM__)
+        "ldr     r0, =Image$$ARM_LIB_STACK$$ZI$$Limit  \n"
+        "ldr     r1, =Image$$ER_INITIAL_PSP$$ZI$$Limit \n"
+#else
+        "ldr     r0, =ARM_LIB_STACK$$ZI$$Limit         \n"
+        "ldr     r1, =ER_INITIAL_PSP$$ZI$$Limit        \n"
+#endif
+        "msr     msp, r0                               \n"
+        "msr     psp, r1                               \n"
         "mrs     r0, control                           \n"
         "movs    r1, #2                                \n"
         "orrs    r0, r0, r1                            \n" /* Switch to PSP */
@@ -158,9 +166,8 @@ int main(void)
         "isb                                           \n"
         "bl      c_main                                \n"
         :
-        : "r" (REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Limit)),
-          "r" (REGION_NAME(Image$$, ER_INITIAL_PSP, $$ZI$$Limit))
-        : "r0", "memory"
+        :
+        : "r0", "r1", "memory"
     );
 }
 
@@ -169,10 +176,7 @@ int c_main(void)
     enum spm_err_t spm_err = SPM_ERR_GENERIC_ERR;
     fih_int fih_rc = FIH_FAILURE;
 
-    /* set Main Stack Pointer limit */
-    tfm_arch_init_secure_msp((uint32_t)&REGION_NAME(Image$$,
-                                                    ARM_LIB_STACK,
-                                                    $$ZI$$Base));
+    tfm_arch_check_msp_sealing();
 
     /* Seal the PSP stacks viz ARM_LIB_STACK and TFM_SECURE_STACK */
     tfm_spm_seal_psp_stacks();
