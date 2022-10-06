@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab1fc35_059cc07c",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-10-06T14:56:41Z",
+      "side": 1,
+      "message": "Isn\u0027t too strong to force all users for a specific format? Moreover, this overlaps with \u0027-g\u0027 option below. Can Zephyr project add this compile option externally?",
+      "revId": "c60ceefea89cb73cea99c0931013639f00b3554d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
