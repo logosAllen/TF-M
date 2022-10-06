@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66263202_a0580bb3",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/gcc/startup_psoc64_ns.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-06T20:48:28Z",
+      "side": 1,
+      "message": "not, will fix it in the next patchset, thanks",
+      "parentUuid": "196defbc_0a686898",
+      "range": {
+        "startLine": 299,
+        "startChar": 45,
+        "endLine": 299,
+        "endChar": 66
+      },
+      "revId": "62501fbb445e22d9758936f1da2ed1e0a1eef5b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae425478_3b2a6e8c",
         "filename": "platform/ext/target/cypress/psoc64/Device/Source/gcc/startup_psoc64_s.S",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-06T19:08:32Z",
       "side": 1,
       "message": "Is this still true?",
+      "range": {
+        "startLine": 147,
+        "startChar": 45,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "62501fbb445e22d9758936f1da2ed1e0a1eef5b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1e9a8d_162c6f7e",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/gcc/startup_psoc64_s.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-06T20:48:28Z",
+      "side": 1,
+      "message": "not, will fix it in the next patchset, thanks",
+      "parentUuid": "ae425478_3b2a6e8c",
       "range": {
         "startLine": 147,
         "startChar": 45,
