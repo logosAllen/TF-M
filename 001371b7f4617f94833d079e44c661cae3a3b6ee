@@ -16,6 +16,24 @@
       "message": "Adding this option shall we add verifications of missed NV counters if they are required for some component like PS? I meant updateing check_config.cmake with extra tfm_invalid_config().",
       "revId": "001371b7f4617f94833d079e44c661cae3a3b6ee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a6e2dc_ad630f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-10-07T14:16:01Z",
+      "side": 1,
+      "message": "Added invalid config check for Protected Storage and disabling NV Counters.",
+      "parentUuid": "8d6b7934_a8b77242",
+      "revId": "001371b7f4617f94833d079e44c661cae3a3b6ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
