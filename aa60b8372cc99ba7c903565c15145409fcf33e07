@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b3b3c2_f8c226d1",
+        "filename": "platform/ext/target/arm/mps2/an519/armclang/mps2_an519_ns.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-08T15:29:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7782804d_4ef6de52",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "aa60b8372cc99ba7c903565c15145409fcf33e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa53f9e_4aec2ff6",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-10-08T08:32:07Z",
       "side": 1,
       "message": "Why the stack initialization in Reset_Handler is different among platforms?",
+      "revId": "aa60b8372cc99ba7c903565c15145409fcf33e07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a010cd4_6b094945",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/startup_an521.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-08T15:29:21Z",
+      "side": 1,
+      "message": "In CMSIS every Reset_Handler() looks the same...except M23\u0027s Reset_Handler() 😊 So platforms with M23 core looks a bit different.\nPlease check:\nhttps://github.com/ARM-software/CMSIS_5/blob/5.9.0/Device/ARM/ARMCM23/Source/startup_ARMCM23.c\nhttps://github.com/ARM-software/CMSIS_5/blob/5.9.0/Device/ARM/ARMCM33/Source/startup_ARMCM33.c",
+      "parentUuid": "4fa53f9e_4aec2ff6",
       "revId": "aa60b8372cc99ba7c903565c15145409fcf33e07",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
