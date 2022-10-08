@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3cd8cd_8f087bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-10-08T08:42:50Z",
+      "side": 1,
+      "message": "Even though the build passed, the IAR build can not run in my side due to MSP is set as ZERO in the vector table:\n\nDCD     sfe(ARM_LIB_STACK)        ; Top of Stack\n\nPlease check the linker settings to know why.",
+      "revId": "b2d29f861bafe252ba8a623fd9887220340bca58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
