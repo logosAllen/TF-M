@@ -16,6 +16,24 @@
       "message": "Why abandon this change?",
       "revId": "158d9663467b4fb4b5d41f991e294cef98f47269",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cd044a_6ac5ecc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-08T05:24:38Z",
+      "side": 1,
+      "message": "Combined into https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13197/14 together. It is required to use TFM_ROOT_SOURCE_DIR instead.\n\nPlatform configs and checks will be included in TF-M configuration before PLATFORM_DIR takes effect in platform/CMakeLists.cmake. Therefore, developers have to be noted that PLATFORM_DIR shall be only used in CMakeLists.cmake otherwise configs/checks may fail.\nIMO, it sounds a bit complicated to developers to figure out such a rule.\nTherefore, I prefer to use TFM_ROOT_SOURCE_DIR everywhere to replace CMAKE_SOURCE_DIR.",
+      "parentUuid": "4e8cba15_fa5f6b77",
+      "revId": "158d9663467b4fb4b5d41f991e294cef98f47269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
