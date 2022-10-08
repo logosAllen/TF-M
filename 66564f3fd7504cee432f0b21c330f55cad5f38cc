@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2404abba_f8454e0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-08T06:07:35Z",
+      "side": 1,
+      "message": "Update:\nMSP stack sealing done in the startup files. I changed every functions, which is sealed the MSP stack in the TFM to a seal checking function (tfm_arch_check_msp_sealing).",
+      "parentUuid": "428eaa40_2873c4f5",
+      "range": {
+        "startLine": 13,
+        "startChar": 34,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "66564f3fd7504cee432f0b21c330f55cad5f38cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "044271cf_b890f44a",
@@ -143,6 +167,30 @@
       "side": 1,
       "message": "Does stack sealing also require to fill magic numbers in these 8 bytes?",
       "parentUuid": "aa70672f_9f92e5b6",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 14
+      },
+      "revId": "66564f3fd7504cee432f0b21c330f55cad5f38cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab62f4f_7af42f6b",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-08T06:07:35Z",
+      "side": 1,
+      "message": "Yes. You can find the magic number in the cmsis headers.\nhttps://github.com/ARM-software/CMSIS_5/blob/5.9.0/CMSIS/Core/Include/cmsis_gcc.h#L195",
+      "parentUuid": "be5477e5_16bbd783",
       "range": {
         "startLine": 154,
         "startChar": 4,
