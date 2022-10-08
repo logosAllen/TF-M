@@ -1,0 +1,87 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2022, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+################################# SPM ##########################################
+
+menu "SPM"
+    config TFM_ISOLATION_LEVEL
+        int "Isolation level"
+        default 1
+        range 1 1 if CONFIG_TFM_SPM_BACKEND_SFN
+        range 1 3 if PLATFORM_HAS_ISOLATION_L3_SUPPORT
+        range 1 2
+
+    choice
+        prompt "SPM Backend"
+
+        config CONFIG_TFM_SPM_BACKEND_IPC
+            bool "IPC model"
+
+        config CONFIG_TFM_SPM_BACKEND_SFN
+            bool "SFN model"
+
+    endchoice
+
+    choice
+        prompt "Fault injection hardening profile"
+
+        config TFM_FIH_PROFILE_OFF
+            bool "OFF"
+
+        config TFM_FIH_PROFILE_LOW
+            bool "Low"
+
+        config TFM_FIH_PROFILE_MEDIUM
+            bool "Medium"
+
+        config TFM_FIH_PROFILE_HIGH
+            bool "High"
+    endchoice
+
+    config TFM_FIH_PROFILE
+        string
+        default "OFF" if TFM_FIH_PROFILE_OFF
+        default "LOW" if TFM_FIH_PROFILE_LOW
+        default "MEDIUM" if TFM_FIH_PROFILE_MEDIUM
+        default "HIGH" if TFM_FIH_PROFILE_HIGH
+
+    config PSA_FRAMEWORK_HAS_MM_IOVEC
+        bool "Enable MM-IOVEC"
+        default n
+        depends on TFM_ISOLATION_LEVEL = 1
+endmenu
+
+################################# Secure partitions ############################
+
+rsource "secure_fw/partitions/Kconfig"
+
+################################# Platforms ####################################
+
+rsource "platform/Kconfig"
+
+################################# NS ###########################################
+
+config NS
+    bool "NS app"
+    default y
+
+################################# TEST #########################################
+
+menu "TF-M tests"
+    rsource "lib/ext/tf-m-tests/Kconfig"
+    rsource "lib/ext/psa_arch_tests/Kconfig"
+endmenu
+
+################################# Advanced #####################################
+
+menu "TF-M component configs"
+    rsource "secure_fw/spm/Kconfig"
+
+    menu "Secure Partitions component configs"
+        rsource "secure_fw/partitions/*/Kconfig"
+    endmenu
+endmenu
