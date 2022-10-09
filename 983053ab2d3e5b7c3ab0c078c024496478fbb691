@@ -16,6 +16,24 @@
       "message": "Nightly test:https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/188/\nRSS and LPC55S69 failed.\nThe RSS failure is not caused by this change.\nthe LPC55s69 should be fixed.",
       "revId": "983053ab2d3e5b7c3ab0c078c024496478fbb691",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecf0309_f5705804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-10-09T08:28:23Z",
+      "side": 1,
+      "message": "LPC55s69 is fixed.",
+      "parentUuid": "13e95375_39b34866",
+      "revId": "983053ab2d3e5b7c3ab0c078c024496478fbb691",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
