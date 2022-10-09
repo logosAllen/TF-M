@@ -479,7 +479,7 @@ if (RSS_XIP)
                 $<$<BOOL:${MCUBOOT_MEASURED_BOOT}>:--measured-boot-record>
                 $<TARGET_FILE_DIR:tfm_s>/tfm_s_sic_tables.bin
                 ${CMAKE_CURRENT_BINARY_DIR}/tfm_s_sic_tables_signed.bin
-            COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_BINARY_DIR}/tfm_s_sic_tables_signed.bin $<TARGET_FILE_DIR:bl2>
+            COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_BINARY_DIR}/tfm_s_sic_tables_signed.bin $<TARGET_FILE_DIR:tfm_s>
         )
 
         set(IMAGE_TYPE "NS_IMAGE")
@@ -506,6 +506,9 @@ if (RSS_XIP)
     endif()
 
     if(NS_BUILD)
+        set(TFM_S_SIC_SIGN_BIN    <TARGET_FILE_DIR:tfm_s>/tfm_s_sic_tables_signed.bin)
+        set(TFM_NS_LAYOUT         $<TARGET_OBJECTS:signing_layout_ns>)
+
         add_custom_target(tfm_ns_sic_tables
             SOURCES bin/tfm_ns_sic_tables.bin
         )
@@ -527,14 +530,14 @@ if (RSS_XIP)
         )
         add_custom_command(OUTPUT bin/tfm_ns_sic_tables_signed.bin
             DEPENDS tfm_ns_sic_tables
-            DEPENDS tfm_ns_bin signing_layout_ns
+            DEPENDS tfm_ns_bin ${TFM_NS_LAYOUT}
             WORKING_DIRECTORY ${MCUBOOT_PATH}/scripts
     
             #Sign non-secure binary image with provided secret key
             COMMAND ${Python3_EXECUTABLE} ${TFM_ROOT_SOURCE_DIR}/bl2/ext/mcuboot/scripts/wrapper/wrapper.py
                 -v ${MCUBOOT_IMAGE_VERSION_NS}
-                --layout $<TARGET_OBJECTS:signing_layout_ns>
-                -k ${MCUBOOT_KEY_NS}
+                --layout ${TFM_NS_LAYOUT}
+                -k ${MCUBOOT_INSTALL_KEY_NS}
                 --public-key-format $<IF:$<BOOL:${MCUBOOT_HW_KEY}>,full,hash>
                 --align ${MCUBOOT_ALIGN_VAL}
                 --pad
@@ -545,7 +548,7 @@ if (RSS_XIP)
                 -d \"\(0, ${MCUBOOT_S_IMAGE_MIN_VER}\)\"
                 $<TARGET_FILE_DIR:tfm_ns>/tfm_ns_sic_tables.bin
                 $<$<STREQUAL:${MCUBOOT_UPGRADE_STRATEGY},OVERWRITE_ONLY>:--overwrite-only>
-                $<$<BOOL:${MCUBOOT_ENC_IMAGES}>:-E${MCUBOOT_KEY_ENC}>
+                $<$<BOOL:${MCUBOOT_ENC_IMAGES}>:-E${MCUBOOT_INSTALL_ENC_KEY}>
                 $<$<BOOL:${MCUBOOT_MEASURED_BOOT}>:--measured-boot-record>
                 ${CMAKE_CURRENT_BINARY_DIR}/tfm_ns_sic_tables_signed.bin
             COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_BINARY_DIR}/tfm_ns_sic_tables_signed.bin $<TARGET_FILE_DIR:bl2>
@@ -553,7 +556,7 @@ if (RSS_XIP)
 
         add_custom_target(signed_images
             ALL
-            DEPENDS bin/tfm_s_sic_tables_signed.bin
+            DEPENDS ${TFM_S_SIC_SIGN_BIN}
             DEPENDS bin/tfm_ns_sic_tables_signed.bin
         )
     endif()
