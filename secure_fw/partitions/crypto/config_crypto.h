@@ -36,48 +36,48 @@
 #endif
 
 /* Disable PSA Crypto random number generator module */
-#ifndef CRYPTO_RNG_MODULE_DISABLED
-#define CRYPTO_RNG_MODULE_DISABLED           0
+#ifndef CRYPTO_RNG_MODULE_ENABLED
+#define CRYPTO_RNG_MODULE_ENABLED            1
 #endif
 
 /* Disable PSA Crypto Key module */
-#ifndef CRYPTO_KEY_MODULE_DISABLED
-#define CRYPTO_KEY_MODULE_DISABLED           0
+#ifndef CRYPTO_KEY_MODULE_ENABLED
+#define CRYPTO_KEY_MODULE_ENABLED            1
 #endif
 
 /* Disable PSA Crypto AEAD module */
-#ifndef CRYPTO_AEAD_MODULE_DISABLED
-#define CRYPTO_AEAD_MODULE_DISABLED          0
+#ifndef CRYPTO_AEAD_MODULE_ENABLED
+#define CRYPTO_AEAD_MODULE_ENABLED           1
 #endif
 
 /* Disable PSA Crypto MAC module */
-#ifndef CRYPTO_MAC_MODULE_DISABLED
-#define CRYPTO_MAC_MODULE_DISABLED           0
+#ifndef CRYPTO_MAC_MODULE_ENABLED
+#define CRYPTO_MAC_MODULE_ENABLED            1
 #endif
 
 /* Disable PSA Crypto Hash module */
-#ifndef CRYPTO_HASH_MODULE_DISABLED
-#define CRYPTO_HASH_MODULE_DISABLED          0
+#ifndef CRYPTO_HASH_MODULE_ENABLED
+#define CRYPTO_HASH_MODULE_ENABLED           1
 #endif
 
 /* Disable PSA Crypto Cipher module */
-#ifndef CRYPTO_CIPHER_MODULE_DISABLED
-#define CRYPTO_CIPHER_MODULE_DISABLED        0
+#ifndef CRYPTO_CIPHER_MODULE_ENABLED
+#define CRYPTO_CIPHER_MODULE_ENABLED         1
 #endif
 
 /* Disable PSA Crypto asymmetric key signature module */
-#ifndef CRYPTO_ASYM_SIGN_MODULE_DISABLED
-#define CRYPTO_ASYM_SIGN_MODULE_DISABLED     0
+#ifndef CRYPTO_ASYM_SIGN_MODULE_ENABLED
+#define CRYPTO_ASYM_SIGN_MODULE_ENABLED      1
 #endif
 
 /* Disable PSA Crypto asymmetric key encryption module */
-#ifndef CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED
-#define CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED   0
+#ifndef CRYPTO_ASYM_ENCRYPT_MODULE_ENABLED
+#define CRYPTO_ASYM_ENCRYPT_MODULE_ENABLED   1
 #endif
 
 /* Disable PSA Crypto key derivation module */
-#ifndef CRYPTO_KEY_DERIVATION_MODULE_DISABLED
-#define CRYPTO_KEY_DERIVATION_MODULE_DISABLED 0
+#ifndef CRYPTO_KEY_DERIVATION_MODULE_ENABLED
+#define CRYPTO_KEY_DERIVATION_MODULE_ENABLED 1
 #endif
 
 /* Default size of the internal scratch buffer used for PSA FF IOVec allocations */
