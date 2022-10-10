@@ -130,9 +130,6 @@ important options are listed below.
 +---------------------+----------------------------------------+---------------+
 | NS                  | Build NS app. Required for test code.  | ON            |
 +---------------------+----------------------------------------+---------------+
-| TFM_LIB_MODEL       | Use secure library model instead of    | OFF           |
-|                     | PSA api (IPC model).                   |               |
-+---------------------+----------------------------------------+---------------+
 | TFM_ISOLATION_LEVEL | Set TFM isolation level.               | 1             |
 +---------------------+----------------------------------------+---------------+
 | TFM_PROFILE         | Set TFM profile.                       |               |

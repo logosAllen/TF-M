@@ -48,7 +48,7 @@ TF-M Profile Small defines the following features:
 
     - Lightweight framework
 
-        - Library model or Secure Function (SFN) model [2]_
+        - Secure Function (SFN) model [2]_
         - Level 1 isolation
         - Buffer sharing allowed
         - Single secure context
@@ -97,17 +97,7 @@ Lightweight framework
 TF-M framework model
 --------------------
 
-Library model is selected by default in Profile Small implementation.
-Library model implements secure function calls, via which clients directly call
-secure services. It provides a more simple implementation of TF-M framework and
-may reduce memory footprint, compared with Inter-Process Communication (IPC)
-model [3]_.
-
-As Library model is TF-M specific implementation, please check some of its
-dedicated implementation details as described in `Appendix`_, before adopting
-Library model on your platforms.
-
-You can select SFN model instead of Library model in Profile Small.
+SFN model is selected by default in Profile Small implementation.
 SFN model is defined in FF-M 1.1 extensions [2]_. It is a more simple
 implementation of TF-M framework and may also reduce memory footprint, compared
 with Inter-Process Communication (IPC) model [3]_.
@@ -353,8 +343,6 @@ shown below.
    +============================================+=====================================================================================================+=====================================+
    | ``TFM_ISOLATION_LEVEL``                    | ``1``                                                                                               | Select level 2 isolation            |
    +--------------------------------------------+-----------------------------------------------------------------------------------------------------+-------------------------------------+
-   | ``TFM_LIB_MODEL``                          | ``ON``                                                                                              | Select Library model                |
-   +--------------------------------------------+-----------------------------------------------------------------------------------------------------+-------------------------------------+
    | ``TFM_PARTITION_INTERNAL_TRUSTED_STORAGE`` | ``ON``                                                                                              | Enable ITS SP                       |
    +--------------------------------------------+-----------------------------------------------------------------------------------------------------+-------------------------------------+
    | ``ITS_BUF_SIZE``                           | ``32``                                                                                              | ITS internal transient buffer size  |
@@ -396,7 +384,7 @@ a platform can add a platform configuration file at
 TF-M framework setting
 ----------------------
 
-The top-level Profile Small CMake config file selects Library model and level 1
+The top-level Profile Small CMake config file selects SFN model and level 1
 isolation.
 
 Users can set ``-DCONFIG_TFM_SPM_BACKEND=SFN`` in build command to select SFN
@@ -576,7 +564,7 @@ Take AN521 as an example.
 
 The following commands build Profile Small without test cases on **AN521** with
 build type **MinSizeRel**, built by **Armclang**.
-Library model is selected by default.
+SFN model is selected by default.
 
 .. code-block:: bash
 
@@ -591,7 +579,7 @@ Library model is selected by default.
 
 The following commands build Profile Small with regression test cases on
 **AN521** with build type **MinSizeRel**, built by **Armclang**.
-Library model is selected by default.
+SFN model is selected by default.
 
 .. code-block:: bash
 
@@ -628,62 +616,6 @@ build type **MinSizeRel**, built by **GNU Arm compiler**.
 
 More details of building instructions and parameters can be found TF-M build
 instruction guide [13]_.
-
-********
-Appendix
-********
-
-TF-M Library model implementation details
-=========================================
-
-.. note ::
-
-    **Implementation note**
-
-    Please note that there is no public dedicated specification for Library
-    model.
-    The design, interfaces and implementation of Library model in TF-M may
-    change.
-
-Buffer sharing allowed
-----------------------
-
-To simplify interface and reduce memory footprint, TF-M Library model directly
-handles client call input vectors from non-secure client buffers and later
-writes results back to those buffers, without keeping a copy in a transient
-buffer inside TF-M.
-
-.. note ::
-
-    **Security note**
-
-    There can be security vulnerabilities if non-secure client buffers are
-    directly shared between NSPE and SPE, such as Time-of-check to time-of-use
-    (TOCTOU) attack.
-
-    Developers need to check if this can meet the Security Functional
-    Requirements (SFR) of the integration of their devices.
-    Some SFRs are listed in a set of example Threat Models and Security Analyses
-    (TMSA) offered by PSA for common IoT use cases. [5]_
-
-Single secure context
----------------------
-
-TF-M Library model only supports single secure context.
-
-It cannot support multiple contexts or the scheduling implemented in IPC model.
-It neither can support multiple outstanding PSA client calls.
-
-But correspondingly, it can save memory footprint and runtime complexity in
-context management and scheduling.
-
-.. note ::
-
-    **Security note**
-
-    Non-secure software should prevent triggering multiple outstanding PSA
-    client calls concurrently. Otherwise, it may crash current running secure
-    context.
 
 *********
 Reference
