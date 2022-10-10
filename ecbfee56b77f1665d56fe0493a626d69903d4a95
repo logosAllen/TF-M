@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d5e2628_08627a4d",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-10T02:33:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e798c687_b868816f",
+      "revId": "ecbfee56b77f1665d56fe0493a626d69903d4a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc369861_1a17f203",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-08T03:49:47Z",
       "side": 1,
       "message": "I\u0027m wondering if a more specific error code can be return.\nWhat about NOT_PERMITTED?",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "ecbfee56b77f1665d56fe0493a626d69903d4a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9e43e1_83e0b4a2",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-10T02:33:35Z",
+      "side": 1,
+      "message": "PSA_ERROR_NOT_PERMITTED indicates the requested action is denied by a policy. I think here, it is more like a configuration error(program error).",
+      "parentUuid": "dc369861_1a17f203",
       "range": {
         "startLine": 50,
         "startChar": 15,
