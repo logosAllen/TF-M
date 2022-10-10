@@ -23,10 +23,10 @@
 #define CRYPTO_ENGINE_BUF_SIZE              0x400
 
 /* Disable PSA Crypto asymmetric key signature module */
-#define CRYPTO_ASYM_SIGN_MODULE_DISABLED    1
+#define CRYPTO_ASYM_SIGN_MODULE_ENABLED     0
 
 /* Disable PSA Crypto asymmetric key encryption module */
-#define CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED 1
+#define CRYPTO_ASYM_ENCRYPT_MODULE_ENABLED  0
 
 /*
  * Only enable multi-part operations in Hash, MAC, AEAD and symmetric ciphers,
