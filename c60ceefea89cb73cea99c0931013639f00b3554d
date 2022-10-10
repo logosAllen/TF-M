@@ -69,6 +69,24 @@
       "parentUuid": "41dfedae_4579921a",
       "revId": "c60ceefea89cb73cea99c0931013639f00b3554d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2653a4e4_0cb7294a",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2022-10-10T06:44:27Z",
+      "side": 1,
+      "message": "CMAKE_C_FLAGS cannot be used because that is the variable that the TF-M cmake file clears then generates itself - see https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/toolchain_GNUARM.cmake#n189\nIn the case of propagation, that is when the target cmake C files and linker options are overridden, so for every target that TF-M could use, it would also need am override.",
+      "parentUuid": "62248aa1_c23ea2ea",
+      "revId": "c60ceefea89cb73cea99c0931013639f00b3554d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
