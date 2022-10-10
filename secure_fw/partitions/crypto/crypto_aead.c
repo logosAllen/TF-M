@@ -23,7 +23,8 @@
  */
 
 /*!@{*/
-#if (CRYPTO_AEAD_MODULE_DISABLED == 0)
+#if (CRYPTO_AEAD_MODULE_ENABLED == 1)
+
 psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],
                                        psa_outvec out_vec[],
                                        mbedtls_svc_key_id_t *encoded_key)
@@ -230,7 +231,7 @@ release_operation_and_return:
     (void)tfm_crypto_operation_release(p_handle);
     return status;
 }
-#else /* CRYPTO_AEAD_MODULE_DISABLED == 0 */
+#else /* CRYPTO_AEAD_MODULE_ENABLED == 1 */
 psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],
                                        psa_outvec out_vec[],
                                        mbedtls_svc_key_id_t *encoded_key)
@@ -241,5 +242,5 @@ psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],
 
     return PSA_ERROR_NOT_SUPPORTED;
 }
-#endif /* CRYPTO_AEAD_MODULE_DISABLED == 0 */
+#endif /* CRYPTO_AEAD_MODULE_ENABLED == 1 */
 /*!@}*/

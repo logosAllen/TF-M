@@ -24,7 +24,7 @@
 psa_status_t tfm_crypto_random_interface(psa_invec in_vec[],
                                          psa_outvec out_vec[])
 {
-#if (CRYPTO_RNG_MODULE_DISABLED == 1)
+#if (CRYPTO_RNG_MODULE_ENABLED == 1)
     (void)in_vec;
     (void)out_vec;
 

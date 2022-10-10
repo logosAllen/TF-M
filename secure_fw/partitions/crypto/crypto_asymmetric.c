@@ -20,7 +20,7 @@
  */
 
 /*!@{*/
-#if (CRYPTO_ASYM_SIGN_MODULE_DISABLED == 0)
+#if (CRYPTO_ASYM_SIGN_MODULE_ENABLED == 1)
 psa_status_t tfm_crypto_asymmetric_sign_interface(psa_invec in_vec[],
                                                   psa_outvec out_vec[],
                                              mbedtls_svc_key_id_t *encoded_key)
@@ -74,7 +74,7 @@ psa_status_t tfm_crypto_asymmetric_sign_interface(psa_invec in_vec[],
 
     return PSA_ERROR_NOT_SUPPORTED;
 }
-#else /* CRYPTO_ASYM_SIGN_MODULE_DISABLED == 0 */
+#else /* CRYPTO_ASYM_SIGN_MODULE_ENABLED == 1 */
 psa_status_t tfm_crypto_asymmetric_sign_interface(psa_invec in_vec[],
                                                   psa_outvec out_vec[],
                                              mbedtls_svc_key_id_t *encoded_key)
@@ -85,9 +85,9 @@ psa_status_t tfm_crypto_asymmetric_sign_interface(psa_invec in_vec[],
 
     return PSA_ERROR_NOT_SUPPORTED;
 }
-#endif /* CRYPTO_ASYM_SIGN_MODULE_DISABLED == 0 */
+#endif /* CRYPTO_ASYM_SIGN_MODULE_ENABLED == 1 */
 
-#if (CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED == 0)
+#if (CRYPTO_ASYM_ENCRYPT_MODULE_ENABLED == 1)
 psa_status_t tfm_crypto_asymmetric_encrypt_interface(psa_invec in_vec[],
                                                      psa_outvec out_vec[],
                                              mbedtls_svc_key_id_t *encoded_key)
@@ -131,7 +131,7 @@ psa_status_t tfm_crypto_asymmetric_encrypt_interface(psa_invec in_vec[],
 
     return PSA_ERROR_NOT_SUPPORTED;
 }
-#else /* CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED == 0 */
+#else /* CRYPTO_ASYM_ENCRYPT_MODULE_ENABLED == 1 */
 psa_status_t tfm_crypto_asymmetric_encrypt_interface(psa_invec in_vec[],
                                                      psa_outvec out_vec[],
                                              mbedtls_svc_key_id_t *encoded_key)
@@ -142,5 +142,5 @@ psa_status_t tfm_crypto_asymmetric_encrypt_interface(psa_invec in_vec[],
 
     return PSA_ERROR_NOT_SUPPORTED;
 }
-#endif /* CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED == 0 */
+#endif /* CRYPTO_ASYM_ENCRYPT_MODULE_ENABLED == 1 */
 /*!@}*/

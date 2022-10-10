@@ -9,7 +9,7 @@
 #define __CONFIG_PROFILE_MEDIUM_H__
 
 /* Disable PSA Crypto asymmetric key encryption module */
-#define CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED 1
+#define CRYPTO_ASYM_ENCRYPT_MODULE_ENABLED  0
 
 /* Size of the ITS internal data transfer buffer */
 #define ITS_BUF_SIZE                        32
