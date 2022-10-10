@@ -20,7 +20,7 @@
  */
 
 /*!@{*/
-#if (CRYPTO_HASH_MODULE_DISABLED == 0)
+#if (CRYPTO_HASH_MODULE_ENABLED == 1)
 psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
                                        psa_outvec out_vec[])
 {
@@ -175,7 +175,7 @@ release_operation_and_return:
     (void)tfm_crypto_operation_release(p_handle);
     return status;
 }
-#else /* CRYPTO_HASH_MODULE_DISABLED == 0 */
+#else /* CRYPTO_HASH_MODULE_ENABLED == 1 */
 psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
                                        psa_outvec out_vec[])
 {
@@ -184,5 +184,5 @@ psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
 
     return PSA_ERROR_NOT_SUPPORTED;
 }
-#endif /* CRYPTO_HASH_MODULE_DISABLED == 0 */
+#endif /* CRYPTO_HASH_MODULE_ENABLED == 1 */
 /*!@}*/
