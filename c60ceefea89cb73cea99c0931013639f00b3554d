@@ -87,6 +87,24 @@
       "parentUuid": "62248aa1_c23ea2ea",
       "revId": "c60ceefea89cb73cea99c0931013639f00b3554d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1914e9d_fb4de062",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-10T07:07:38Z",
+      "side": 1,
+      "message": "IIUC, probably it is a \"standard\" sequence to clean up the \"default\" settings before cross compiling in CMake. What about adding TF-M customized C flags then?\n\nAs all the targets share the same compiling flags, suppose that each target shall follow gdwarf-4 if it is hard-coded here.",
+      "parentUuid": "2653a4e4_0cb7294a",
+      "revId": "c60ceefea89cb73cea99c0931013639f00b3554d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
