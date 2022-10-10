@@ -22,6 +22,30 @@
       },
       "revId": "afd4bc8d60db7da74833528060c0e90f11e37e78",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9dc4fc_11be6475",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-10-10T15:21:56Z",
+      "side": 1,
+      "message": "That appears to be correct. Updated to check against rollback protection feature.",
+      "parentUuid": "25cf193e_46e663c8",
+      "range": {
+        "startLine": 97,
+        "startChar": 55,
+        "endLine": 97,
+        "endChar": 94
+      },
+      "revId": "afd4bc8d60db7da74833528060c0e90f11e37e78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
