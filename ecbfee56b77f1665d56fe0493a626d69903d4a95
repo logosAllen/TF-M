@@ -81,6 +81,30 @@
       },
       "revId": "ecbfee56b77f1665d56fe0493a626d69903d4a95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8603482f_4ed022ab",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-10T06:05:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d9e43e1_83e0b4a2",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "ecbfee56b77f1665d56fe0493a626d69903d4a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
