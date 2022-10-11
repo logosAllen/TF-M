@@ -16,6 +16,24 @@
       "message": "Hi all,\n\nThe recently merged IAR fix needs further improvements:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/commit/?h\u003drefs/heads/master\u0026id\u003db2d29f861bafe252ba8a623fd9887220340bca58",
       "revId": "6593dd64f42f8db3765cbb1320512d459a09165a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a3e8bb_7591c110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-11T14:09:19Z",
+      "side": 1,
+      "message": "Hi David, it is a bit tricky that openCI doesn\u0027t enable tests against IAR yet. So can you pls just put a brief description of the test result of IAR build with this fix?\nFor example, \"build and FPU regression tests passed on platform XXX with config YYY, ZZZ, etc\"",
+      "parentUuid": "6dbc6445_d3b8ddf7",
+      "revId": "6593dd64f42f8db3765cbb1320512d459a09165a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
