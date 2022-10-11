@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e042829_90b091e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-10-11T15:23:09Z",
+      "side": 1,
+      "message": "Sherry Zhang.\n\nI updated the PR with your suggestions.\nHowever I would like clarification on this topic.\n\nThe function tfm_platform_service_sfn and the functions it calls are defined as returning psa_status_t values, but inside they are for the most part returning tfm_platform_err_t values. In the case where the actually return psa_status_t  values, it is casted to tfm_platform_err_t first.\n\nThis looks very strange to me.\n\nShould tfm_platform_service_sfn return PSA_ERROR_NOT_SUPPORTED or TFM_PLATFORM_ERR_NOT_SUPPORTED?\nIt looks strange that there is a difference in return type based on the model.",
+      "revId": "7ad837dd807e8cec770bf873437ca5a819d13276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
