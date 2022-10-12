@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb75faf_1d86d0ce",
+        "filename": "platform/ext/target/arm/corstone1000/Device/Source/gcc/startup_corstone1000_bl.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-12T06:38:50Z",
+      "side": 1,
+      "message": "This line converts the word count to byte count. (This is converts back the \"/ 4\" lines...)",
+      "parentUuid": "99bad730_19508e37",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "a463cd5a30408b3959217c35157429f65b0809c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08365ab2_c34442c4",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-11T15:02:40Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "a463cd5a30408b3959217c35157429f65b0809c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0bbfd1_2b710bdc",
+        "filename": "platform/ext/target/arm/corstone1000/Device/Source/gcc/startup_corstone1000_bl.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-12T06:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08365ab2_c34442c4",
       "range": {
         "startLine": 172,
         "startChar": 0,
