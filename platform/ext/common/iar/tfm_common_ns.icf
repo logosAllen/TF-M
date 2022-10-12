@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2022 Arm Limited
+ * Copyright (c) 2022 Arm Limited
  * Copyright (c) 2021 IAR Systems AB
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,8 +14,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- *
- * This file is derivative of ../armclang/musca_ns.sct
  */
 
 /* Linker script to configure memory regions. */
@@ -26,10 +24,10 @@
 define block ER_CODE            with fixed order, alignment = 8 {
        section .intvec,
        readonly};
-define block LR_CODE with fixed order, maximum size = NS_CODE_SIZE {block ER_CODE};
+define block LR_CODE with fixed order {block ER_CODE};
 place at address NS_CODE_START {block LR_CODE};
 
-define block ER_DATA with alignment = 8 {readwrite};
+define block ER_DATA	        with alignment = 8 {readwrite};
 define block CSTACK             with alignment = 32, size = NS_STACK_SIZE { };
 define block HEAP               with alignment = 8, size = NS_HEAP_SIZE { };
 define block ARM_LIB_HEAP       with alignment = 8, size = NS_HEAP_SIZE { };
@@ -45,7 +43,7 @@ if (isdefinedsymbol(__USE_DLIB_PERTHREAD))
   initialize by copy with packing = none { section __DLIB_PERTHREAD };
 }
 
-define block DATA with fixed order, maximum size = NS_DATA_SIZE {
+define block DATA with fixed order, maximum size = NS_DATA_SIZE  {
        block ER_DATA,
        block CSTACK,
        overlay HEAP_OVL

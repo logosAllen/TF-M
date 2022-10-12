@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2022 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,24 +16,21 @@
 
 #include "region_defs.h"
 
-LR_CODE BL2_CODE_START {
-    ER_CODE BL2_CODE_START BL2_CODE_SIZE {
+LR_CODE NS_CODE_START {
+    ER_CODE NS_CODE_START NS_CODE_SIZE {
         *.o (RESET +First)
         * (+RO)
     }
 
-    TFM_SHARED_DATA BOOT_TFM_SHARED_DATA_BASE ALIGN 32 EMPTY BOOT_TFM_SHARED_DATA_SIZE {
-    }
-
-    ER_DATA +0 {
+    ER_DATA NS_DATA_START {
         * (+ZI +RW)
     }
 
-    /* MSP */
-    ARM_LIB_STACK +0 ALIGN 32 EMPTY BL2_MSP_STACK_SIZE {
+    /* STACK */
+    ARM_LIB_STACK +0 ALIGN 32 EMPTY NS_STACK_SIZE {
     }
 
-    ARM_LIB_HEAP +0 ALIGN 8 EMPTY BL2_HEAP_SIZE {
+    ARM_LIB_HEAP +0 ALIGN 8 EMPTY NS_HEAP_SIZE {
     }
 
     /* This empty, zero long execution region is here to mark the limit address
@@ -41,9 +38,8 @@ LR_CODE BL2_CODE_START {
      */
     SRAM_WATERMARK +0 EMPTY 0x0 {
     }
-
     /* Make sure that the sections allocated in the SRAM does not exceed the
      * size of the SRAM available.
      */
-    ScatterAssert(ImageLimit(SRAM_WATERMARK) <= BL2_DATA_START + BL2_DATA_SIZE)
+    ScatterAssert(ImageLimit(SRAM_WATERMARK) <= NS_DATA_START + NS_DATA_SIZE)
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 Arm Limited
+ * Copyright (c) 2022 Arm Limited
  * Copyright (c) 2021 IAR Systems AB
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,8 +14,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- *
- * This file is derivative of ../armclang/musca_bl2.sct
  */
 
 /* Linker script to configure memory regions. */
@@ -25,11 +23,6 @@
 
 do not initialize  { section .noinit };
 initialize by copy { readwrite };
-initialize by copy { 
-       ro object Driver_GFC100_EFlash.o,
-       ro object gfc100_eflash_drv.o,
-       ro object musca_b1_eflash_drv.o
-       };
 
 define block ER_CODE        with fixed order, alignment = 8 {
        section .intvec,
@@ -38,12 +31,21 @@ define block ER_CODE        with fixed order, alignment = 8 {
 define block LR_CODE with fixed order, maximum size = BL2_CODE_SIZE {block ER_CODE};
 place at address BL2_CODE_START {block LR_CODE};
 
+#if defined(BL2_CODE_SRAM_ALIAS_BASE)
+    /* eFlash driver code that gets copied from Flash to SRAM */
+initialize by copy {
+       ro object Driver_GFC100_EFlash.o,
+       ro object gfc100_eflash_drv.o,
+       ro object musca_b1_eflash_drv.o
+       };
+
 define block ER_CODE_SRAM  with fixed order, alignment = 8 {
        rw section .text,
-       rw section .rodata 
+       rw section .rodata
        };
-       
-place at address BL2_CODE_SRAM_BASE {block ER_CODE_SRAM};
+
+place at address BL2_CODE_SRAM_ALIAS_BASE { block ER_CODE_SRAM};
+#endif
 
 define block TFM_SHARED_DATA with alignment = 32, size = BOOT_TFM_SHARED_DATA_SIZE { };
 define block ER_DATA         with alignment = 32 {readwrite};
@@ -67,4 +69,4 @@ define block DATA with fixed order, maximum size = BL2_DATA_SIZE {
        block ARM_LIB_STACK,
        overlay HEAP_OVL
 };
-place at address BL2_DATA_START {block DATA};
+place at address BOOT_TFM_SHARED_DATA_BASE {block DATA};
