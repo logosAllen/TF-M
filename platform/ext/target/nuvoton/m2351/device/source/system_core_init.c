@@ -116,3 +116,12 @@ void SystemInit (void)
 
   SystemCoreClock = SYSTEM_CLOCK;
 }
+
+uint32_t __PC()
+{
+#if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3L)
+    return 0;
+#else
+    return NS_OFFSET;
+#endif
+}
