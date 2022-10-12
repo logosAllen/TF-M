@@ -34,6 +34,24 @@
       "parentUuid": "6dbc6445_d3b8ddf7",
       "revId": "6593dd64f42f8db3765cbb1320512d459a09165a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c38f501_3d10bc67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-12T06:35:07Z",
+      "side": 1,
+      "message": "Build secure and non-secure regression tests on platform arm/mps2/an521 with Debug config.\nBuild command:\ncmake -S . -B cmake_build -DTFM_PLATFORM\u003darm/mps2/an521 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_IARARM.cmake -DTEST_S\u003dON -DTEST_NS\u003dON -DCMAKE_BUILD_TYPE\u003dDebug\n\nTested with FVP_MPS2_AEMv8M:\n~/FVP_MPS2_AEMv8M/models/Linux64_GCC-9.3/FVP_MPS2_AEMv8M --parameter fvp_mps2.platform_type\u003d2 --parameter cpu0.baseline\u003d0 --parameter cpu0.INITVTOR_S\u003d0x10000000 --parameter cpu0.semihosting-enable\u003d0 --parameter fvp_mps2.DISABLE_GATING\u003d0 --parameter fvp_mps2.telnetterminal0.start_telnet\u003d1 --parameter fvp_mps2.telnetterminal1.start_telnet\u003d0 --parameter fvp_mps2.telnetterminal2.start_telnet\u003d0 --parameter fvp_mps2.telnetterminal0.quiet\u003d0 --parameter fvp_mps2.telnetterminal1.quiet\u003d1 --parameter fvp_mps2.telnetterminal2.quiet\u003d1 --application cpu0\u003dcmake_build/bin/bl2.axf --data cpu0\u003dcmake_build/bin/tfm_s_ns_signed.bin@0x10080000\n\nResult:\n2 tests fail in TFM_NS_QCBOR, but it also fails in the latest release:\n\"DoubleAsSmallestTest\"\n\"HalfPrecisionAgainstRFCCodeTest\"",
+      "parentUuid": "20a3e8bb_7591c110",
+      "revId": "6593dd64f42f8db3765cbb1320512d459a09165a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
