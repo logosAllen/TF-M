@@ -110,6 +110,12 @@ target_sources(tfm_sprt
         ${CMAKE_CURRENT_SOURCE_DIR}/tfm_crypto_secure_api.c
 )
 
+# tfm_crypto_secure_api.c requires Crypto configs
+target_link_libraries(tfm_sprt
+    PRIVATE
+        tfm_psa_rot_partition_crypto
+)
+
 # The veneers give warnings about not being properly declared so they get hidden
 # to not overshadow _real_ warnings.
 set_source_files_properties(tfm_crypto_secure_api.c
