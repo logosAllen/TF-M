@@ -65,6 +65,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e09b97_b9450ac2",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-13T08:00:18Z",
+      "side": 1,
+      "message": "It is a bit confusing to check Library model *OR* IPC model.\nLibrary model\u003dON alone can be considered as an invalid setting. Of course, as Kevin suggested, it would be more clear to put a fatal error message at the beginning of the build and remove this check.",
+      "parentUuid": "5e65c0bb_c4daf0d3",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "17419fb1d967d1373cad70dbe8f29a7ad76a15d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "910a9637_90a4f20e",
