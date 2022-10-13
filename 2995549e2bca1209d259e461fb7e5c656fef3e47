@@ -16,6 +16,24 @@
       "message": "Can it be overkilling to link the entire crypto service library to tfm_sprt just for crypto flags? This crypto service library consists of everything of crypto services. It looks more precise to only link a interface target to tfm_sprt with crypto flags set.\n\nBesides, can you pls check if other SPs have similar issues?",
       "revId": "2995549e2bca1209d259e461fb7e5c656fef3e47",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730ea472_73ac0bf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-10-13T09:45:28Z",
+      "side": 1,
+      "message": "1. Move these flags to tfm_sprt, as tfm_sprt is linked by crypto. But these flags are named with CRYPTO.\n2. Copy these flags to tfm_sprt. This will make the code ugly I think\n3. Make an interface target for crypto flags and link it to both two libraries.\n4. Link library (this is current solution)\n\nWhich one is better?",
+      "parentUuid": "fa3eaa89_6f8171de",
+      "revId": "2995549e2bca1209d259e461fb7e5c656fef3e47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
