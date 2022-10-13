@@ -16,6 +16,52 @@
       "message": "LGTM",
       "revId": "17419fb1d967d1373cad70dbe8f29a7ad76a15d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853a8b1d_2bf4eb94",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-10-13T02:33:12Z",
+      "side": 1,
+      "message": "I\u0027d suggest adding a deprecation message at the beginning of building instead.\nAnd keep this message for one release only.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "17419fb1d967d1373cad70dbe8f29a7ad76a15d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910a9637_90a4f20e",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-10-13T02:33:12Z",
+      "side": 1,
+      "message": "Would you remove it later, I mean the audit log partition?",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "17419fb1d967d1373cad70dbe8f29a7ad76a15d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
