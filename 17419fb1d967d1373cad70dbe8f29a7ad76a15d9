@@ -110,6 +110,29 @@
       },
       "revId": "17419fb1d967d1373cad70dbe8f29a7ad76a15d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356adde4_45ad3451",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-13T07:57:24Z",
+      "side": 1,
+      "message": "Is it still necessary to keep directives of TFM_PSA_API in C code?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "17419fb1d967d1373cad70dbe8f29a7ad76a15d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
