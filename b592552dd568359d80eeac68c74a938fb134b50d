@@ -33,6 +33,24 @@
       "message": "Assume, this is left intentionally in check_config.cmake:\ntfm_invalid_config(TFM_LIB_MODEL OR TFM_PSA_API)",
       "revId": "b592552dd568359d80eeac68c74a938fb134b50d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4f9e28_d20e66ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-13T02:26:13Z",
+      "side": 1,
+      "message": "Yes, I left it here intentionally to avoid users to use TFM_LIB_MODEL and TFM_PSA_API since Library model is deprecated. After some period, we can remove this check in the case that users get used to it.",
+      "parentUuid": "54131e3c_45a9042b",
+      "revId": "b592552dd568359d80eeac68c74a938fb134b50d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
