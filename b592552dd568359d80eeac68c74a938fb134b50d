@@ -68,6 +68,24 @@
       "message": "nit: unnecessary to add a blank line.",
       "revId": "b592552dd568359d80eeac68c74a938fb134b50d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420349ab_5308889f",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-13T09:34:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "436f5ec4_ebf6232b",
+      "revId": "b592552dd568359d80eeac68c74a938fb134b50d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
