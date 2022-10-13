@@ -16,6 +16,24 @@
       "message": "LGTM",
       "revId": "187a81b70eb27cb54dd0db36c6fe0d8c34a98418",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc4bb48_d2380ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-13T02:35:27Z",
+      "side": 1,
+      "message": "Hi Anton, These library model deprecation patches can not pass CI currently since CI changes (remove library model) are not merged.\nAnd these tfm patches need to test together with tfm-test patches, otherwise it will fail.",
+      "parentUuid": "e22a1c72_1d01ea77",
+      "revId": "187a81b70eb27cb54dd0db36c6fe0d8c34a98418",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
