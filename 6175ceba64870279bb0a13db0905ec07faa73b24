@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43830e74_c6e28695",
+        "filename": "platform/ext/target/arm/rss/dma350_privileged_config.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-10-13T12:21:24Z",
+      "side": 1,
+      "message": "This file is platform/OS specific, the header just defines the API needed in the library. The intention was that the unprivileged API needs to be able to forward the request to the privileged side. That is different for TF-M and eg. FreeRTOS, that is why I think it should be placed apart from the library files.",
+      "parentUuid": "c53aec9e_dc49ff36",
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e3edf27_8592295f",
         "filename": "platform/ext/target/arm/rss/target_cfg.c",
         "patchSetId": 5
