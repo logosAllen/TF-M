@@ -16,6 +16,24 @@
       "message": "Sherry Zhang.\n\nI updated the PR with your suggestions.\nHowever I would like clarification on this topic.\n\nThe function tfm_platform_service_sfn and the functions it calls are defined as returning psa_status_t values, but inside they are for the most part returning tfm_platform_err_t values. In the case where the actually return psa_status_t  values, it is casted to tfm_platform_err_t first.\n\nThis looks very strange to me.\n\nShould tfm_platform_service_sfn return PSA_ERROR_NOT_SUPPORTED or TFM_PLATFORM_ERR_NOT_SUPPORTED?\nIt looks strange that there is a difference in return type based on the model.",
       "revId": "7ad837dd807e8cec770bf873437ca5a819d13276",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ee2cd8_50443b8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-14T05:53:09Z",
+      "side": 1,
+      "message": "Yes, I am also confused why a new type is defined for the platform service instead of using the psa_status_t. I am not clear about the history of platform partition either.\nI think the tfm_platform_service_sfn should return a psa_status_t as it is called by the spm directly. The final return value in sfn model is switched to tfm_platform_err_t after calling psa_call(..,TFM_PLATFORM_SERVICE_HANDLE,..)",
+      "parentUuid": "0e042829_90b091e4",
+      "revId": "7ad837dd807e8cec770bf873437ca5a819d13276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
