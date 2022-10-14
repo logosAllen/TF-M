@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37e8037_2b3369bd",
+        "filename": "platform/ext/target/arm/rss/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e36ecf91_b52538f2",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 129,
+        "endChar": 21
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5502d1f0_195aebd3",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-10-13T10:37:49Z",
       "side": 1,
       "message": "Group it with the platform options after line 15",
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d1bc41_34046999",
+        "filename": "platform/ext/target/arm/rss/config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5502d1f0_195aebd3",
       "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -117,6 +159,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad653fe_da309d50",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e3edf27_8592295f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66dee3b2_767077da",
@@ -130,6 +196,30 @@
       "writtenOn": "2022-10-13T10:37:49Z",
       "side": 1,
       "message": "I think it\u0027s actually dma350_lib.h that you want, there\u0027s some usage of things from that header, but can\u0027t see any usage of dma350_checker_layer.h definitions",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90bbfec4_7f944a86",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "66dee3b2_767077da",
       "range": {
         "startLine": 26,
         "startChar": 10,
@@ -165,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84edecd9_022bca92",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Yes looking at the SAR spec, I can see the resultant addresses for CPU0 ITCM and DTCM are correct.",
+      "parentUuid": "48aa233c_4fa2ffc1",
+      "range": {
+        "startLine": 65,
+        "startChar": 45,
+        "endLine": 65,
+        "endChar": 52
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1257c368_7e6fcaf7",
         "filename": "platform/ext/target/arm/rss/target_cfg.c",
         "patchSetId": 5
@@ -176,6 +290,30 @@
       "writtenOn": "2022-10-13T10:37:49Z",
       "side": 1,
       "message": "These aren\u0027t necessary, they\u0027re already declared in device_definition.h",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 52
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14df0366_3c29d3ad",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1257c368_7e6fcaf7",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -209,6 +347,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a459ed_8ad36f3e",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb66ecfe_fde380fe",
+      "range": {
+        "startLine": 485,
+        "startChar": 30,
+        "endLine": 485,
+        "endChar": 31
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2788ec3f_7a404146",
@@ -222,6 +384,30 @@
       "writtenOn": "2022-10-13T10:37:49Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 506,
+        "startChar": 56,
+        "endLine": 506,
+        "endChar": 64
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63e0c22_6daf60a1",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2788ec3f_7a404146",
       "range": {
         "startLine": 506,
         "startChar": 56,
@@ -255,6 +441,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1854b225_57514854",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e25b5c78_a45a9da6",
+      "range": {
+        "startLine": 516,
+        "startChar": 8,
+        "endLine": 516,
+        "endChar": 14
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69f373a0_20ff44c2",
@@ -268,6 +478,30 @@
       "writtenOn": "2022-10-13T10:37:49Z",
       "side": 1,
       "message": "dma_err",
+      "range": {
+        "startLine": 517,
+        "startChar": 11,
+        "endLine": 517,
+        "endChar": 18
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b753eb_a9e19897",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "69f373a0_20ff44c2",
       "range": {
         "startLine": 517,
         "startChar": 11,
@@ -301,6 +535,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8df5f6_6708048c",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41373c1f_c2e7527e",
+      "range": {
+        "startLine": 522,
+        "startChar": 8,
+        "endLine": 522,
+        "endChar": 14
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce75f908_3ffcf74a",
@@ -314,6 +572,30 @@
       "writtenOn": "2022-10-13T10:37:49Z",
       "side": 1,
       "message": "dma_err",
+      "range": {
+        "startLine": 523,
+        "startChar": 11,
+        "endLine": 523,
+        "endChar": 18
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d36e4d5_bcdc8cd2",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce75f908_3ffcf74a",
       "range": {
         "startLine": 523,
         "startChar": 11,
@@ -347,6 +629,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52ba21f_e3ba57da",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack. Yes, you are correct. These are done per-transaction basis in dma350_memcpy and memmove functions.",
+      "parentUuid": "cb6679e5_0a615ef9",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 51
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80fd04ca_fa1f5159",
@@ -360,6 +666,30 @@
       "writtenOn": "2022-10-13T10:37:49Z",
       "side": 1,
       "message": "Shift it below the timer struct to keep a consistent ordering between the files",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "6175ceba64870279bb0a13db0905ec07faa73b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf0adef_f40a237d",
+        "filename": "platform/ext/target/arm/rss/tfm_peripherals_def.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-14T07:18:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "80fd04ca_fa1f5159",
       "range": {
         "startLine": 18,
         "startChar": 0,
