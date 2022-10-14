@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d9688f_d8aaab41",
+        "filename": "platform/ext/target/nuvoton/m2351/device/source/armclang/m2351_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-14T06:59:35Z",
+      "side": 0,
+      "message": "this partition is tested in Library Model, need to be removed too.\nWill do it in a new patch.",
+      "range": {
+        "startLine": 246,
+        "startChar": 7,
+        "endLine": 246,
+        "endChar": 30
+      },
+      "revId": "9fe92e25b877ce6352f5dbd168c4241b33661400",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
