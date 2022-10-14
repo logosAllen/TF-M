@@ -161,6 +161,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec604abd_3f9d9c14",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-14T07:14:50Z",
+      "side": 1,
+      "message": "IMO, it could be very necessary to block building if users still enable Library model (in short term). If Library model is still set to ON in build command, the build result is definitely not what the users expected even though the build may succeed. It should deliver a more explicit information, such as throwing out a fatal error to stop the build, to remind users that Library model is not supported any more.\n\nIn the meantime, TFM_PSA_API has not been exported to users since long time ago. It may not bring any issue if we just ignore the TFM_PSA_API flag.",
+      "parentUuid": "a6264500_75b39429",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "17419fb1d967d1373cad70dbe8f29a7ad76a15d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "910a9637_90a4f20e",
