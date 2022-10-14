@@ -45,6 +45,29 @@
       },
       "revId": "b5d5d41e275b54d36dec7fe410b4159b048e6803",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e008cc54_c31e4e7a",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-10-14T10:29:51Z",
+      "side": 1,
+      "message": "Just double checking here.\nThe way remap works, that the library functions expect the receive src and des addresses in the perspective of cpu0, like simply passing the address of a variable allocated in TCM memory.\nThen, this remap ranges are checked, and if a requested address falls between a begin-end range, the offset is applied.\nSo if the above list means that CPU0 accesses NS ITCM between 0x000_000..0x00ff_ffff, and the DMA from 0x0A00_0000..0x0AFF_FFFF, the corresponding remap line should be:\n{.begin \u003d 0x00000000, .end \u003d 0x00FFFFFF, .offset \u003d 0x0A000000}.\nThis way, you can replace a CPU memcpy with dma350_memcpy without changing the addresses.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 68
+      },
+      "revId": "b5d5d41e275b54d36dec7fe410b4159b048e6803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
