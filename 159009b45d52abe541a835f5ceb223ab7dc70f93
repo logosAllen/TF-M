@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e0956f_103a41e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-10-14T09:07:38Z",
+      "side": 1,
+      "message": "SPM log or SP log？ SPM_LOG is in tfm_spm I believe.\nIf any platform file need SPM log, then it probably should be add into tfm_spm directly.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "159009b45d52abe541a835f5ceb223ab7dc70f93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
