@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9133c7a_21f57c5d",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-10-14T09:16:48Z",
+      "side": 1,
+      "message": "I was expecting this kind of changes:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/CMakeLists.txt#n29\nAnd then tfm_invalid_config(TFM_LIB_MODEL OR TFM_PSA_API) should be removed.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "9fe92e25b877ce6352f5dbd168c4241b33661400",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
