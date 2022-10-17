@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938b964d_66d45ae3",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-10-17T15:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc468b81_9f85efd6",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 27
+      },
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31f7a7c1_e1a32f91",
@@ -105,6 +129,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12ee7fe_39639ac3",
+        "filename": "platform/ext/target/arm/rss/common/bl2/flash_map_bl2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-10-17T15:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2534f5f9_e71b6260",
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c79f8416_c6551b14",
@@ -122,6 +164,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f00760_266ae086",
+        "filename": "platform/ext/target/arm/rss/tc/bl1/boot_hal_bl1.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-10-17T15:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c79f8416_c6551b14",
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e732b5e_3fdd69e4",
@@ -135,6 +195,24 @@
       "writtenOn": "2022-10-17T14:17:59Z",
       "side": 1,
       "message": "I think we could drop the partition/ directory here, it\u0027s a bit confusing in this context",
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d4e304_6f43d909",
+        "filename": "platform/ext/target/arm/rss/tc/partition/host_base_address.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-10-17T15:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e732b5e_3fdd69e4",
       "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
