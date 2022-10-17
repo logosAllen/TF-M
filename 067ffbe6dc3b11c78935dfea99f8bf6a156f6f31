@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc468b81_9f85efd6",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-17T09:02:27Z",
+      "side": 1,
+      "message": "Duplicate of line above",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 27
+      },
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f7a7c1_e1a32f91",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-17T09:02:27Z",
+      "side": 1,
+      "message": "Should this be conditional? i.e. (if  NOT PLATFORM_DEFAULT_PROVISIONING).  it might clash with https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/bl2/CMakeLists.txt#:~:text\u003d%24%3C%24%3CBOOL%3A%24%7BPLATFORM_DEFAULT_PROVISIONING%7D%3E%3Asrc/provisioning.c%3E",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 26
+      },
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
