@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "431fcfb6_a63884f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-17T14:17:59Z",
+      "side": 1,
+      "message": "Hi, I think some changes from previous PS got lost, have put some notes where",
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc468b81_9f85efd6",
@@ -43,6 +60,57 @@
         "endLine": 232,
         "endChar": 26
       },
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2534f5f9_e71b6260",
+        "filename": "platform/ext/target/arm/rss/common/bl2/flash_map_bl2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-17T14:17:59Z",
+      "side": 1,
+      "message": "Move this one to tc",
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79f8416_c6551b14",
+        "filename": "platform/ext/target/arm/rss/tc/bl1/boot_hal_bl1.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-17T14:17:59Z",
+      "side": 1,
+      "message": "Delete this one",
+      "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e732b5e_3fdd69e4",
+        "filename": "platform/ext/target/arm/rss/tc/partition/host_base_address.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-17T14:17:59Z",
+      "side": 1,
+      "message": "I think we could drop the partition/ directory here, it\u0027s a bit confusing in this context",
       "revId": "067ffbe6dc3b11c78935dfea99f8bf6a156f6f31",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
