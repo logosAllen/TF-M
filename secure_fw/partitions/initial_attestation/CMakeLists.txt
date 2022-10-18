@@ -84,12 +84,12 @@ target_compile_definitions(tfm_attestation_defs
 
 target_sources(tfm_sprt
     PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/tfm_attest_secure_api.c
+        ${CMAKE_SOURCE_DIR}/interface/src/tfm_initial_attestation_api.c
 )
 
 # The veneers give warnings about not being properly declared so they get hidden
 # to not overshadow _real_ warnings.
-set_source_files_properties(tfm_attest_secure_api.c
+set_source_files_properties(tfm_initial_attestation_api.c
     PROPERTIES
         COMPILE_FLAGS
             $<$<C_COMPILER_ID:ARMClang>:-Wno-implicit-function-declaration>

@@ -111,7 +111,7 @@ include(utils)
 
 target_sources(tfm_sprt
     PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/tfm_crypto_secure_api.c
+        ${CMAKE_SOURCE_DIR}/interface/src/tfm_crypto_secure_api.c
 )
 
 # tfm_crypto_secure_api.c requires Crypto configs

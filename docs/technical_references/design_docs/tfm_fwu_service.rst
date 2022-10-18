@@ -35,11 +35,8 @@ The structure of the TF-M Firmware Update service is listed below:
    +-----------------------------+---------------------------------------------------------------+---------------------------------------------------------------------------------------+
    | **Component name**          | **Description**                                               | **Location**                                                                          |
    +=============================+===============================================================+=======================================================================================+
-   | SPE client API interface    | This module exports the client API of PSA Firmware Update to  | ``./secure_fw/partitions/firmware_update/tfm_fwu_secure_api.c``                       |
-   |                             | the other services available in TF-M.                         |                                                                                       |
-   +-----------------------------+---------------------------------------------------------------+---------------------------------------------------------------------------------------+
-   | NSPE client API interface   | This module exports the client API of PSA Firmware Update to  | ``./interface/src/tfm_firmware_update_ipc_api.c``                                     |
-   |                             | the NSPE(i.e. to the applications).                           |                                                                                       |
+   | Client API interface        | This module exports the client API of PSA Firmware Update to  | ``./interface/src/tfm_firmware_update_api.c``                                     |
+   |                             | the users.                                                    |                                                                                       |
    +-----------------------------+---------------------------------------------------------------+---------------------------------------------------------------------------------------+
    | Manifest                    | The manifest file is a description of the service components. | ``./secure_fw/partitions/firmware_update/tfm_firmware_update.yaml``                   |
    +-----------------------------+---------------------------------------------------------------+---------------------------------------------------------------------------------------+
