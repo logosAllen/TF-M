@@ -174,6 +174,8 @@ attest_add_all_sw_components(struct attest_token_encode_ctx *token_ctx)
     return PSA_ATTEST_ERR_SUCCESS;
 }
 
+#if defined(ATTEST_TOKEN_PROFILE_PSA_IOT_1) || \
+    defined(ATTEST_TOKEN_PROFILE_PSA_2_0_0)
 /*!
  * \brief Static function to add boot seed claim to attestation token.
  *
@@ -214,6 +216,7 @@ attest_add_boot_seed_claim(struct attest_token_encode_ctx *token_ctx)
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
+#endif /* ATTEST_TOKEN_PROFILE_PSA_IOT_1 || ATTEST_TOKEN_PROFILE_PSA_2_0_0 */
 
 /*!
  * \brief Static function to add instance id claim to attestation token.
@@ -273,6 +276,8 @@ attest_add_implementation_id_claim(struct attest_token_encode_ctx *token_ctx)
     return PSA_ATTEST_ERR_SUCCESS;
 }
 
+#if defined(ATTEST_TOKEN_PROFILE_PSA_IOT_1) || \
+    defined(ATTEST_TOKEN_PROFILE_PSA_2_0_0)
 /*!
  * \brief Static function to add caller id claim to attestation token.
  *
@@ -297,6 +302,7 @@ attest_add_caller_id_claim(struct attest_token_encode_ctx *token_ctx)
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
+#endif /* ATTEST_TOKEN_PROFILE_PSA_IOT_1 || ATTEST_TOKEN_PROFILE_PSA_2_0_0 */
 
 #ifdef ATTEST_TOKEN_PROFILE_ARM_CCA
 /*!
@@ -493,6 +499,9 @@ attest_add_profile_definition(struct attest_token_encode_ctx *token_ctx)
     return PSA_ATTEST_ERR_SUCCESS;
 }
 
+#if defined(ATTEST_TOKEN_PROFILE_PSA_IOT_1) || \
+    defined(ATTEST_TOKEN_PROFILE_PSA_2_0_0)
+#if defined(INCLUDE_OPTIONAL_CLAIMS)
 /*!
  * \brief Static function to add certification reference claim to attestation
  *        token.
@@ -537,6 +546,8 @@ attest_add_cert_ref_claim(struct attest_token_encode_ctx *token_ctx)
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
+#endif /* INCLUDE_OPTIONAL_CLAIMS */
+#endif /* ATTEST_TOKEN_PROFILE_PSA_IOT_1 || ATTEST_TOKEN_PROFILE_PSA_2_0_0 */
 
 /*!
  * \brief Static function to verify the input challenge size
