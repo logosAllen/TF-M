@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6169fa23_e86c30f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2022-10-18T13:04:03Z",
+      "side": 1,
+      "message": "Hi,\nI just pushed some DMA-350 driver warning-fix commit for corstone310_fvp. It might worth to update this commit with those changes, to keep the drivers in sync. (be aware, that there was a typo in the CMakeLists.txt at the header definition for the DMA files)\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/17308",
+      "revId": "b5d5d41e275b54d36dec7fe410b4159b048e6803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce079188_41861d1b",
