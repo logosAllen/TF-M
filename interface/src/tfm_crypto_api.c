@@ -9,7 +9,6 @@
 #include "psa/crypto.h"
 #include "psa/client.h"
 #include "psa_manifest/sid.h"
-#include "tfm_ns_interface.h"
 
 #define API_DISPATCH(in_vec, out_vec)          \
     psa_call(TFM_CRYPTO_HANDLE, PSA_IPC_CALL,  \
@@ -840,12 +839,13 @@ psa_status_t psa_aead_generate_nonce(psa_aead_operation_t *operation,
         {.base = &iov, .len = sizeof(struct tfm_crypto_pack_iovec)},
     };
     psa_outvec out_vec[] = {
+        {.base = &(operation->handle), .len = sizeof(uint32_t)},
         {.base = nonce, .len = nonce_size}
     };
 
     status = API_DISPATCH(in_vec, out_vec);
 
-    *nonce_length = out_vec[0].len;
+    *nonce_length = out_vec[1].len;
     return status;
 }
 

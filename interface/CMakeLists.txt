@@ -57,6 +57,12 @@ target_compile_definitions(psa_interface
 
 target_sources(tfm_sprt
     PRIVATE
+        $<$<BOOL:${TFM_PARTITION_INITIAL_ATTESTATION}>:${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_attest_api.c>
+        $<$<BOOL:${TFM_PARTITION_CRYPTO}>:${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_crypto_api.c>
+        $<$<BOOL:${TFM_PARTITION_FIRMWARE_UPDATE}>:${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_fwu_api.c>
+        $<$<BOOL:${TFM_PARTITION_INTERNAL_TRUSTED_STORAGE}>:${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_its_api.c>
+        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_platform_api.c>
+        $<$<BOOL:${TFM_PARTITION_PROTECTED_STORAGE}>:${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_ps_api.c>
         ${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_psa_call_pack.c
 )
 
@@ -64,6 +70,68 @@ target_compile_definitions(tfm_sprt
     PUBLIC
         CONFIG_TFM_BUILDING_SPE=1
 )
+
+# The veneers give warnings about not being properly declared so they get hidden
+# to not overshadow _real_ warnings.
+if (TFM_PARTITION_INITIAL_ATTESTATION)
+    set_source_files_properties(tfm_attest_api.c
+        PROPERTIES
+            COMPILE_FLAGS
+                $<$<C_COMPILER_ID:ARMClang>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:GNU>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:IAR>:>
+    )
+endif()
+
+if (TFM_PARTITION_CRYPTO)
+    set_source_files_properties(tfm_crypto_api.c
+        PROPERTIES
+            COMPILE_FLAGS
+                $<$<C_COMPILER_ID:ARMClang>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:GNU>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:IAR>:>
+    )
+endif()
+
+if (TFM_PARTITION_FIRMWARE_UPDATE)
+    set_source_files_properties(tfm_fwu_api.c
+        PROPERTIES
+            COMPILE_FLAGS
+                $<$<C_COMPILER_ID:ARMClang>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:GNU>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:IAR>:>
+    )
+endif()
+
+if (TFM_PARTITION_INTERNAL_TRUSTED_STORAGE)
+    set_source_files_properties(tfm_its_api.c
+        PROPERTIES
+            COMPILE_FLAGS
+                $<$<C_COMPILER_ID:ARMClang>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:GNU>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:IAR>:>
+    )
+endif()
+
+if (TFM_PARTITION_PLATFORM)
+    set_source_files_properties(tfm_platform_api.c
+        PROPERTIES
+            COMPILE_FLAGS
+                $<$<C_COMPILER_ID:ARMClang>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:GNU>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:IAR>:>
+    )
+endif()
+
+if (TFM_PARTITION_PROTECTED_STORAGE)
+    set_source_files_properties(tfm_ps_api.c
+        PROPERTIES
+            COMPILE_FLAGS
+                $<$<C_COMPILER_ID:ARMClang>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:GNU>:-Wno-implicit-function-declaration>
+                $<$<C_COMPILER_ID:IAR>:>
+    )
+endif()
 
 ###################### Export configurations to NS #############################
 
