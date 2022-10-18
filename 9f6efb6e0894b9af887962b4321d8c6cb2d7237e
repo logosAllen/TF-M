@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d726b0e_1fe9a76e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-10-18T12:47:04Z",
+      "side": 1,
+      "message": "Hi WS,\n\nI\u0027ve tried to compile the nuvoton platforms, and I get the following error for both m2351 and m2354:\n------------------------------------------------------------------\nCMake Error at platform/CMakeLists.txt:15 (add_library):\n  Cannot find source file:\n    /home/david/work/trusted-firmware-m/platform/ext/common/tfm_platform.c\n  \n  Tried extensions .c .C .c++ .cc .cpp .cxx .cu .mpp .m .M .mm .ixx .cppm .h\n  .hh .h++ .hm .hpp .hxx .in .txx .f .F .for .f77 .f90 .f95 .f03 .hip .ispc\n\nCMake Error at platform/CMakeLists.txt:15 (add_library):\n  No SOURCES given to target: platform_s\n------------------------------------------------------------------",
+      "revId": "9f6efb6e0894b9af887962b4321d8c6cb2d7237e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
