@@ -8,6 +8,44 @@
 #ifndef __FWU_CONFIG_H__
 #define __FWU_CONFIG_H__
 
-#cmakedefine PSA_FWU_MAX_BLOCK_SIZE @PSA_FWU_MAX_BLOCK_SIZE@
+/* This file contains device specific configurations in FWU partition based
+ * on MCUboot.
+ */
+
+/* Components if the device. When porting a specific bootloader to FWU partition,
+ * the bootloader specific image types can be defined here.
+ */
+#if MCUBOOT_IMAGE_NUMBER > 1
+#define FWU_COMPONENT_ID_SECURE           0x00U
+#define FWU_COMPONENT_ID_NONSECURE        0x01U
+#define FWU_COMPONENT_ID_MAX              FWU_COMPONENT_ID_NONSECURE
+#else
+#define FWU_COMPONENT_ID_FULL             0x00U
+#define FWU_COMPONENT_ID_MAX              FWU_COMPONENT_ID_FULL
+#endif
+
+/* The maxinum of components that TF-M support to update concurrently.
+ * The possible values with MCUboot is:
+ *     1 - only one component can be updated in one FWU process;
+ *     2 - the secure and nonsecure components can be updated within one FWU
+ *         process.
+ */
+#define FWU_CONCURRENTLY_UPDATE_COMPONENTS    @TFM_CONFIG_FWU_CONCURRENTLY_UPDATE_COMPONENTS@
+
+/* The maximum size of an image digest in bytes. This is dependent
+ * on the hash algorithm used.
+ */
+#define TFM_FWU_MAX_DIGEST_SIZE              32
+
+/* The maximum permitted size for block in psa_fwu_write(), in bytes. */
+#define TFM_CONFIG_FWU_MAX_WRITE_SIZE   @TFM_CONFIG_FWU_MAX_WRITE_SIZE@
+
+/* The maximum permitted size for manifest in psa_fwu_start(), in bytes. */
+#define TFM_CONFIG_FWU_MAX_MANIFEST_SIZE   @TFM_CONFIG_FWU_MAX_MANIFEST_SIZE@
+
+/* Whether TRIAL component state is supported or not. This is device specific
+ * configuration.
+ */
+#cmakedefine FWU_SUPPORT_TRIAL_STATE
 
 #endif /* __FWU_CONFIG_H__ */
