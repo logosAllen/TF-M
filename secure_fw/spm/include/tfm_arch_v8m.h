@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -13,6 +13,7 @@
 #include "cmsis_compiler.h"
 #include "tfm_core_trustzone.h"
 #include "utilities.h"
+#include "tfm_assert.h"
 
 #define EXC_RETURN_INDICATOR                    (0xFFUL << 24)
 #define EXC_RETURN_RES1                         (0x1FFFFUL << 7)
@@ -121,7 +122,7 @@ __STATIC_INLINE void tfm_arch_set_msplim(uint32_t msplim)
  */
 __STATIC_INLINE uintptr_t arch_seal_thread_stack(uintptr_t stk)
 {
-    TFM_CORE_ASSERT((stk & 0x7) == 0);
+    TFM_ASSERT((stk & 0x7) == 0);
     stk -= TFM_STACK_SEALED_SIZE;
 
     *((uint32_t *)stk)       = TFM_STACK_SEAL_VALUE;
@@ -147,7 +148,7 @@ __STATIC_INLINE void tfm_arch_init_secure_msp(uint32_t msplim)
      * Set MSPLIM. As the initial 'main()' code is running under privileged PSP
      * manipulating MSP works here.
      */
-    TFM_CORE_ASSERT((mstk_adr & 0x7) == 0);
+    TFM_ASSERT((mstk_adr & 0x7) == 0);
     mstk_adr -= TFM_STACK_SEALED_SIZE;
 
     *((uint32_t *)mstk_adr)       = TFM_STACK_SEAL_VALUE;

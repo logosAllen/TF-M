@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,6 +12,7 @@
 
 /* Functions and macros in this file is for 'thread mode' usage. */
 
+#ifndef NDEBUG
 #define TFM_ASSERT(cond)                                                    \
             do {                                                            \
                 if (!(cond)) {                                              \
@@ -22,5 +23,8 @@
                         ;                                                   \
                 }                                                           \
             } while (0)
+#else
+#define TFM_ASSERT(cond)
+#endif
 
 #endif /* __TFM_ASSERT_H__ */

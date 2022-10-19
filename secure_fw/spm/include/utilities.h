@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -16,19 +16,6 @@
  * Note: this function is used to handle PROGRAMMER ERROR.
  */
 void tfm_core_panic(void);
-
-/* Core assert and spin */
-#ifndef NDEBUG
-#define TFM_CORE_ASSERT(cond)                                       \
-            do {                                                    \
-                if (!(cond)) {                                      \
-                    while (1)                                       \
-                        ;                                           \
-                }                                                   \
-            } while (0)
-#else
-#define TFM_CORE_ASSERT(cond)
-#endif
 
 /* Get container structure start address from member */
 #define TO_CONTAINER(ptr, type, member) \
