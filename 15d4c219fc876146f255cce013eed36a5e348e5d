@@ -16,6 +16,23 @@
       "message": "Can I suggest to collect those static functions under a single pair of preprocessor directives?",
       "revId": "15d4c219fc876146f255cce013eed36a5e348e5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34179dbf_a06df7d3",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-10-19T07:03:32Z",
+      "side": 1,
+      "message": "I removed the ifdef statements on purpose. Not having them triggers an unused function warning, which I consider to be harmless. I thought it need to add too much ifdef statement to cover all the config options if you want a warning-free code. \n\nIf we want to remove the warning on all costs: \n- restructuring (moving functions around in the file) the code would be beneficial to minimise the number of ifdef statements.\n- splitting this file into multiple also could help\n\nWhat do you think?\n\n\nCommon claims in all profiles: \n- attest_add_instance_id_claim\n- attest_add_implementation_id_claim\n- attest_add_security_lifecycle_claim\n- attest_add_all_sw_components\n- attest_add_verification_service (optional in all)\n- attest_add_profile_definition (mandatory in CCA, but optional in PSA_*)\n\nOnly PSA_IOT and PSA_2_0_0:\n- attest_add_boot_seed_claim\n- attest_add_caller_id_claim\n- attest_add_cert_ref_claim (optional)\n\nOnly CCA:\n- attest_add_hash_algo_claim\n- attest_add_platform_config_claim",
+      "revId": "15d4c219fc876146f255cce013eed36a5e348e5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
