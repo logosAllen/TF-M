@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "214edfcb_e765fcaf",
+        "filename": "docs/technical_references/design_docs/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-19T02:29:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0f102e3_8201e33a",
+      "range": {
+        "startLine": 44,
+        "startChar": 128,
+        "endLine": 44,
+        "endChar": 132
+      },
+      "revId": "9d183d30f3e71ecf6eb4ba373074f97b19b1e27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec259fde_0728016b",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-10-18T10:46:43Z",
       "side": 1,
       "message": "Better remove *_secure_* to be consistent in naming i.e: tfm_crypto_api.c",
+      "revId": "9d183d30f3e71ecf6eb4ba373074f97b19b1e27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e44fdac_38f0cf2f",
+        "filename": "interface/src/tfm_crypto_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-19T02:29:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec259fde_0728016b",
       "revId": "9d183d30f3e71ecf6eb4ba373074f97b19b1e27b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -88,6 +130,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d750978f_8afaecec",
+        "filename": "secure_fw/partitions/firmware_update/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-19T02:29:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e65ffab8_d5b2d6f8",
+      "range": {
+        "startLine": 67,
+        "startChar": 32,
+        "endLine": 67,
+        "endChar": 47
+      },
+      "revId": "9d183d30f3e71ecf6eb4ba373074f97b19b1e27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00d1f24c_c580b3b1",
@@ -101,6 +167,30 @@
       "writtenOn": "2022-10-18T10:46:43Z",
       "side": 1,
       "message": "How about tfm_attest_api.c or tfm_ia_api.c ? Not critical.",
+      "range": {
+        "startLine": 87,
+        "startChar": 46,
+        "endLine": 87,
+        "endChar": 65
+      },
+      "revId": "9d183d30f3e71ecf6eb4ba373074f97b19b1e27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be07ac37_7b4b4e1d",
+        "filename": "secure_fw/partitions/initial_attestation/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-19T02:29:50Z",
+      "side": 1,
+      "message": "will change to tfm_attest_api.c",
+      "parentUuid": "00d1f24c_c580b3b1",
       "range": {
         "startLine": 87,
         "startChar": 46,
