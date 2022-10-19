@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732a0def_8afd212e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-10-19T15:06:27Z",
+      "side": 1,
+      "message": "There is still one missing header related to strlcpy. I think the function is BSD specific so would be protected by the compiler define __BSD_VISIBLE, which I am not entirely sure how should be enabled for an embedded toolchain... Do we really need to use that specific function though?",
+      "revId": "e2a52e699c276e9dfe07f4de2a01453c50ac0350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
