@@ -34,6 +34,24 @@
       "parentUuid": "732a0def_8afd212e",
       "revId": "e2a52e699c276e9dfe07f4de2a01453c50ac0350",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99e8cfe_51612c91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-10-19T21:23:51Z",
+      "side": 1,
+      "message": "Thanks Jamie for the details. I think we had some similar issue in the past when trying to use strcpy/strncpy with the _s suffix and it seems they\u0027re not supported by compilers very widely (at least my quick test on gcc 10.3.1 fails with undefined reference). I guess it\u0027s probably ok to keep the warning on strlcpy until strcpy_s gets more widespread support?",
+      "parentUuid": "5e533d36_70d3c0af",
+      "revId": "e2a52e699c276e9dfe07f4de2a01453c50ac0350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
