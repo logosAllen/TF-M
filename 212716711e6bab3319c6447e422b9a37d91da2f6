@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc5ac55_e2cb5a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-10-19T14:50:04Z",
+      "side": 1,
+      "message": "This is needed for platforms like RSS that can have multicore topologies not restricted to v6m/v7m cores.",
+      "revId": "212716711e6bab3319c6447e422b9a37d91da2f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
