@@ -34,6 +34,24 @@
       "parentUuid": "70b7dd8e_1d657260",
       "revId": "048654015498ea19e0fb5f9e6361032d92539b51",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5990ba58_c9b0d163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-19T09:46:54Z",
+      "side": 1,
+      "message": "remove one file is a good idea. But I suggest to use TFM_ASSERT instead of TFM_CORE_ASSERT for the name because I think TFM_ASSERT is enough.",
+      "parentUuid": "08429fee_f1dde8e5",
+      "revId": "048654015498ea19e0fb5f9e6361032d92539b51",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
