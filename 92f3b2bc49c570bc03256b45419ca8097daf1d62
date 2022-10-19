@@ -34,6 +34,23 @@
       "parentUuid": "8460bed5_c649a7e5",
       "revId": "92f3b2bc49c570bc03256b45419ca8097daf1d62",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2586f220_b1def368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-10-19T06:29:18Z",
+      "side": 1,
+      "message": "We are about to switch from qcbor fork to upstream qcbor soon. Ask David Vincze about. I think this fix should be upstreamd to the origin repo.",
+      "revId": "92f3b2bc49c570bc03256b45419ca8097daf1d62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
