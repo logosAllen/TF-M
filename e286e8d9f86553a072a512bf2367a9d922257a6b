@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c4f07d_e6d66029",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-10-19T05:54:41Z",
+      "side": 1,
+      "message": "Is this still needed as tfm_spm_defs is linked.\nI thought linking tfm_sprt is for tfm_spm_defs.\nAh, for mempcy, right?",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 58
+      },
+      "revId": "e286e8d9f86553a072a512bf2367a9d922257a6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
