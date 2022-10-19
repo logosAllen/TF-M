@@ -39,6 +39,76 @@
       },
       "revId": "48f0f7a0bc4be37313f48bed9a559ba1d99c9a58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de3afdf_7627dbb5",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-19T11:13:42Z",
+      "side": 1,
+      "message": "Are these warning suppressions still needed at all? I would have guessed it only applied to library model where the veneer function was directly called, while psa_call() should be properly declared.",
+      "parentUuid": "071d9f56_7ebb1ce3",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "48f0f7a0bc4be37313f48bed9a559ba1d99c9a58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea3369f_8729e6c4",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-19T11:13:42Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like it should be added, please check.",
+      "range": {
+        "startLine": 842,
+        "startChar": 8,
+        "endLine": 842,
+        "endChar": 64
+      },
+      "revId": "48f0f7a0bc4be37313f48bed9a559ba1d99c9a58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8315c8_5cd639e8",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-19T11:13:42Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 848,
+        "startChar": 28,
+        "endLine": 848,
+        "endChar": 29
+      },
+      "revId": "48f0f7a0bc4be37313f48bed9a559ba1d99c9a58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
