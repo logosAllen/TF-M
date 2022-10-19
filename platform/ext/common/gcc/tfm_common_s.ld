@@ -411,11 +411,9 @@ SECTIONS
         KEEP(*(.ram_vectors))
         __ram_vectors_end__   = .;
     } > RAM
-    .TFM_DATA __ram_vectors_end__ : ALIGN(4)
-#else
+#endif
 
     .TFM_DATA : ALIGN(4)
-#endif
     {
         *(.data*)
 
