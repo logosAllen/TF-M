@@ -51,6 +51,24 @@
       "parentUuid": "34179dbf_a06df7d3",
       "revId": "15d4c219fc876146f255cce013eed36a5e348e5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3210c41c_3e2a48d7",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-10-19T07:10:35Z",
+      "side": 1,
+      "message": "I tried to build rss platform after several months and I got *several* warnings with GCC so that\u0027s why I thought to remove them and this patch was part of it. I believe that if we have the possibility to remove warnings we should do that as they tend to build up over time. If it\u0027s ok for you, I can just move the functions around in this file to minimize ifdefs.",
+      "parentUuid": "34179dbf_a06df7d3",
+      "revId": "15d4c219fc876146f255cce013eed36a5e348e5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
