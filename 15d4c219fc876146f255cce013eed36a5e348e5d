@@ -69,6 +69,24 @@
       "parentUuid": "34179dbf_a06df7d3",
       "revId": "15d4c219fc876146f255cce013eed36a5e348e5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd865586_3068665d",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-10-19T07:53:35Z",
+      "side": 1,
+      "message": "ok, let\u0027s try first moving the functions around. If it won\u0027t result in a clear code which satisfies us we can still go with the multiple files approach.\n\nI do not expect changes in claims/profiles in the near future",
+      "parentUuid": "3210c41c_3e2a48d7",
+      "revId": "15d4c219fc876146f255cce013eed36a5e348e5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
