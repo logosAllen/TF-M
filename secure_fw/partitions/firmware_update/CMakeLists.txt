@@ -29,7 +29,6 @@ target_include_directories(tfm_partitions
 target_sources(tfm_psa_rot_partition_fwu
     PRIVATE
         tfm_fwu_req_mngr.c
-        tfm_fwu.c
         ${CMAKE_BINARY_DIR}/generated/secure_fw/partitions/firmware_update/auto_generated/intermedia_tfm_firmware_update.c
 )
 target_sources(tfm_partitions
@@ -49,10 +48,20 @@ target_link_libraries(tfm_psa_rot_partition_fwu
         tfm_sprt
 )
 
+
+# Generate firmware update feature
+if (NOT FWU_CONFIG_FILE)
+    configure_file(${CMAKE_SOURCE_DIR}/interface/include/psa/fwu_config.h.in
+                   ${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h
+                   @ONLY)
+    set(FWU_CONFIG_FILE "${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h")
+endif()
+
 target_compile_definitions(tfm_psa_rot_partition_fwu
     PRIVATE
         $<$<BOOL:${DEFAULT_MCUBOOT_FLASH_MAP}>:DEFAULT_MCUBOOT_FLASH_MAP>
         $<$<BOOL:${TFM_FWU_BUF_SIZE}>:TFM_FWU_BUF_SIZE=${TFM_FWU_BUF_SIZE}>
+        $<$<BOOL:${FWU_CONFIG_FILE}>:FWU_CONFIG_FILE="${FWU_CONFIG_FILE}">
 )
 
 ############################ Partition Defs ####################################
@@ -66,16 +75,14 @@ target_compile_definitions(tfm_partition_defs
     INTERFACE
     TFM_PARTITION_FIRMWARE_UPDATE
 )
-# Generate firmware update feature
-configure_file(${CMAKE_SOURCE_DIR}/interface/include/psa/fwu_config.h.in
-               ${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h
-               @ONLY)
 
 ################ Display the configuration being applied #######################
 
 include(utils)
 dump_options("Firmware Update Partition config"
 "
-    FWU_STACK_SIZE
+    TFM_FWU_BOOTLOADER_LIB;
+    FWU_STACK_SIZE;
+    FWU_CONFIG_FILE
 "
 )
