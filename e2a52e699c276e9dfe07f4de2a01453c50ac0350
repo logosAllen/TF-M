@@ -16,6 +16,24 @@
       "message": "There is still one missing header related to strlcpy. I think the function is BSD specific so would be protected by the compiler define __BSD_VISIBLE, which I am not entirely sure how should be enabled for an embedded toolchain... Do we really need to use that specific function though?",
       "revId": "e2a52e699c276e9dfe07f4de2a01453c50ac0350",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e533d36_70d3c0af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-19T15:34:24Z",
+      "side": 1,
+      "message": "We added it because the CI failed on use of strncpy as a banned function, with strlcpy being the replacement proposed by the CI script. The banned list was inherited from TF-A.\n\nLooks like strcpy_s is the standard C option: https://en.cppreference.com/w/c/string/byte/strcpy. It\u0027s C11 though, should check for compiler support.",
+      "parentUuid": "732a0def_8afd212e",
+      "revId": "e2a52e699c276e9dfe07f4de2a01453c50ac0350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
