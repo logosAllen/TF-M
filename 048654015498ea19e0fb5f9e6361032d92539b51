@@ -52,6 +52,24 @@
       "parentUuid": "08429fee_f1dde8e5",
       "revId": "048654015498ea19e0fb5f9e6361032d92539b51",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20d205a_ed4e3345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-10-19T09:55:50Z",
+      "side": 1,
+      "message": "I think the \"CORE\" refers to SPM as you can also see in TFM_ASSERT, it uses SPM log.\nSo this ASSERT is only intended for SPM.\nIn this case, keeping \"CORE\" is helpful to indicate is for SPM usage.\nPerhaps \"CORE\" is not suitable as it\u0027s the original Library SPM.\nMaybe SPM_ASSERT?",
+      "parentUuid": "5990ba58_c9b0d163",
+      "revId": "048654015498ea19e0fb5f9e6361032d92539b51",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
