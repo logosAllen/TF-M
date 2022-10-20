@@ -52,6 +52,24 @@
       "parentUuid": "5e533d36_70d3c0af",
       "revId": "e2a52e699c276e9dfe07f4de2a01453c50ac0350",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe74b53_eaf3d6d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-20T17:27:12Z",
+      "side": 1,
+      "message": "Looked at the actual usage of strlcpy -- it\u0027s only copying a string literal into fixed size array, so there\u0027s quite little that could go wrong.\n\nWe could change it to:\n\n    if (sizeof(metadata.sw_type) \u003c sizeof(\"RT_0\") {\n        return 1;\n    }\n    memcpy(metadata.sw_type, \"RT_0\", sizeof(\"RT_0\"));\n\nSince the sizes are known at compile time, the compiler should eliminate the check (or replace it with unconditional failure) and we\u0027re left with a simple memcpy() and no extra library code added to the binary. What do you think?\n\nWould be even better with _Static_assert() but again it\u0027s C11.",
+      "parentUuid": "f99e8cfe_51612c91",
+      "revId": "e2a52e699c276e9dfe07f4de2a01453c50ac0350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
