@@ -81,6 +81,24 @@
       "parentUuid": "0a3d0ff0_d955dffd",
       "revId": "6669d4ced5bf04301ecf9c543d0d26707b0efe98",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d067a0cf_59049088",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-20T02:02:25Z",
+      "side": 1,
+      "message": "This is what I meant.\n#ifdef TZ still implies that TZ and multi-core are mutually-exclusive.",
+      "parentUuid": "1e7bd9f2_a5450592",
+      "revId": "6669d4ced5bf04301ecf9c543d0d26707b0efe98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
