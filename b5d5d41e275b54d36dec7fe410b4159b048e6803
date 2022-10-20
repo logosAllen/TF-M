@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0604c4ab_7039088b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-20T17:35:35Z",
+      "side": 1,
+      "message": "I have merged the latest drivers as per corstone310_fvp and also renamed header in CMakeLists.txt. Thank you",
+      "parentUuid": "6169fa23_e86c30f5",
+      "revId": "b5d5d41e275b54d36dec7fe410b4159b048e6803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce079188_41861d1b",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-14T10:21:46Z",
       "side": 1,
       "message": "TCM",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 6
+      },
+      "revId": "b5d5d41e275b54d36dec7fe410b4159b048e6803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bb2cb8_4e003119",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-20T17:35:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce079188_41861d1b",
       "range": {
         "startLine": 63,
         "startChar": 3,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8852a1eb_2fc543d6",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-20T17:35:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29bff1b9_60ef3ea9",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "b5d5d41e275b54d36dec7fe410b4159b048e6803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e008cc54_c31e4e7a",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-10-14T10:29:51Z",
       "side": 1,
       "message": "Just double checking here.\nThe way remap works, that the library functions expect the receive src and des addresses in the perspective of cpu0, like simply passing the address of a variable allocated in TCM memory.\nThen, this remap ranges are checked, and if a requested address falls between a begin-end range, the offset is applied.\nSo if the above list means that CPU0 accesses NS ITCM between 0x000_000..0x00ff_ffff, and the DMA from 0x0A00_0000..0x0AFF_FFFF, the corresponding remap line should be:\n{.begin \u003d 0x00000000, .end \u003d 0x00FFFFFF, .offset \u003d 0x0A000000}.\nThis way, you can replace a CPU memcpy with dma350_memcpy without changing the addresses.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 68
+      },
+      "revId": "b5d5d41e275b54d36dec7fe410b4159b048e6803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406376d7_c75e4f8c",
+        "filename": "platform/ext/target/arm/rss/target_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-20T17:35:35Z",
+      "side": 1,
+      "message": "I have updated the addresses and offset in PS8.",
+      "parentUuid": "e008cc54_c31e4e7a",
       "range": {
         "startLine": 72,
         "startChar": 4,
