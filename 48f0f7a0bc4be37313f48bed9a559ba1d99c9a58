@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "227730bc_ed1e4ce7",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-20T02:53:00Z",
+      "side": 1,
+      "message": "agree, remove it",
+      "parentUuid": "0de3afdf_7627dbb5",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "48f0f7a0bc4be37313f48bed9a559ba1d99c9a58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fea3369f_8729e6c4",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 2
@@ -90,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "052ca326_0fb43802",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-20T02:53:00Z",
+      "side": 1,
+      "message": "I see the function declaration in mbedtls, saying it is an in/out parameter: https://github.com/Mbed-TLS/mbedtls/blob/27036c9e28dc5031aab1d92f6a014e2289e8fa5f/include/psa/crypto.h#L2380\n\nAlso, from the implementation of psa_aead_generate_nonce, operation can also be changed if it fails: https://github.com/Mbed-TLS/mbedtls/blob/b3c30907d61e896f2d88db92aaa1e38596b92f78/library/psa_crypto.c#L3891\n\nPlease correct me if I misunderstand.",
+      "parentUuid": "fea3369f_8729e6c4",
+      "range": {
+        "startLine": 842,
+        "startChar": 8,
+        "endLine": 842,
+        "endChar": 64
+      },
+      "revId": "48f0f7a0bc4be37313f48bed9a559ba1d99c9a58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f8315c8_5cd639e8",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 2
@@ -101,6 +149,30 @@
       "writtenOn": "2022-10-19T11:13:42Z",
       "side": 1,
       "message": "and here",
+      "range": {
+        "startLine": 848,
+        "startChar": 28,
+        "endLine": 848,
+        "endChar": 29
+      },
+      "revId": "48f0f7a0bc4be37313f48bed9a559ba1d99c9a58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbdfd2c2_8d933834",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-20T02:53:00Z",
+      "side": 1,
+      "message": "see the reason above",
+      "parentUuid": "1f8315c8_5cd639e8",
       "range": {
         "startLine": 848,
         "startChar": 28,
