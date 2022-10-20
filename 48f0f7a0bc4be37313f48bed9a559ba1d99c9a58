@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "029eb15b_b9b3f9e9",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-20T16:19:03Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s necessary to update the handle in this case though, since it\u0027s just a reference to the actual operation which is internal to the crypto service and can be updated internally. Maybe Antonio can verify.\n\nAlso, the implementation in crypto_aead.c expects to put the nonce in out_vec[0], so it would need to be updated as well to match this change.",
+      "parentUuid": "052ca326_0fb43802",
+      "range": {
+        "startLine": 842,
+        "startChar": 8,
+        "endLine": 842,
+        "endChar": 64
+      },
+      "revId": "48f0f7a0bc4be37313f48bed9a559ba1d99c9a58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f8315c8_5cd639e8",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 2
