@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c883d9b_2c9c423f",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-10-20T18:05:27Z",
+      "side": 1,
+      "message": "Whoops! Fixed.",
+      "parentUuid": "dfddbdaa_21c3c611",
+      "range": {
+        "startLine": 196,
+        "startChar": 21,
+        "endLine": 196,
+        "endChar": 39
+      },
+      "revId": "761d999c22370c609088cad0454423fbd917a9f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db2c13a_f3e70eba",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-20T01:03:39Z",
       "side": 1,
       "message": "The name is not proper. The value is the lowest exception priority. For the lowest priority itself, thread mode runs as the lowest.\n\nWe can just name it as: PENDSV_PRIO_FOR_SCHED",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "761d999c22370c609088cad0454423fbd917a9f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05872997_2f9c415e",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-10-20T18:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db2c13a_f3e70eba",
       "range": {
         "startLine": 49,
         "startChar": 8,
