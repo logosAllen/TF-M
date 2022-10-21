@@ -22,6 +22,30 @@
       },
       "revId": "74167e767a6c8324d22b8f19d0bd6a87a670ff5f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218fae2d_01797233",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-10-21T09:15:24Z",
+      "side": 1,
+      "message": "Should be two separate patches really - if they merge first I\u0027ll rebase and delete the files, if this gets merged first then then git is probably smart enough to work out which file they want deleted.",
+      "parentUuid": "e7b5c268_81ab8afb",
+      "range": {
+        "startLine": 294,
+        "startChar": 7,
+        "endLine": 294,
+        "endChar": 78
+      },
+      "revId": "74167e767a6c8324d22b8f19d0bd6a87a670ff5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
