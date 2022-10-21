@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1595d6b9_4a54d253",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-10-21T13:12:27Z",
+      "side": 1,
+      "message": "sizeof(\"RT_0\")\n\nOtherwise will also copy some junk after the string.",
+      "revId": "876aaae99ed90c1aaa26dc6b990e87a4618bb665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
