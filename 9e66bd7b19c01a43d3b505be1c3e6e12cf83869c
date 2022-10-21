@@ -35,6 +35,40 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f8328c_889b4e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-10-21T16:05:27Z",
+      "side": 1,
+      "message": "One minor comment. Otherwise, LGTM",
+      "revId": "9e66bd7b19c01a43d3b505be1c3e6e12cf83869c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80438597_1b52ac15",
+        "filename": "secure_fw/partitions/platform/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-10-21T16:05:27Z",
+      "side": 1,
+      "message": "Please fix indentation here",
+      "revId": "9e66bd7b19c01a43d3b505be1c3e6e12cf83869c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64e60a23_6d15afba",
