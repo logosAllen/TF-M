@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95f980e_5a4a5a0f",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-10-21T09:01:46Z",
+      "side": 0,
+      "message": "Please remove the inclusion in other files be removed as well.",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "9c10e5bcdce6a395cf1346d4296f1c1bae79ebaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
