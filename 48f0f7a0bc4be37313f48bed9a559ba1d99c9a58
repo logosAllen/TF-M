@@ -204,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c977a55_c96b2685",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-21T03:01:54Z",
+      "side": 1,
+      "message": "I guess it was a bug.\nSearched in tf-m-tests and cannot find calls to psa_aead_generate_nonce(). So it was not covered in regression and therefore probably never noticed.",
+      "parentUuid": "ae4baec3_5fad869d",
+      "range": {
+        "startLine": 842,
+        "startChar": 8,
+        "endLine": 842,
+        "endChar": 64
+      },
+      "revId": "48f0f7a0bc4be37313f48bed9a559ba1d99c9a58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f8315c8_5cd639e8",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 2
