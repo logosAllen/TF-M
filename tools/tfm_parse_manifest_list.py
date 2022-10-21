@@ -599,7 +599,7 @@ def process_stateless_services(partitions):
     position of "index". Other unused positions are left None.
     """
 
-    STATIC_HANDLE_CONFIG_FILE = 'secure_fw/spm/cmsis_psa/spm_ipc.h'
+    STATIC_HANDLE_CONFIG_FILE = 'secure_fw/spm/system/spm_ipc.h'
 
     collected_stateless_services = []
     stateless_index_max_num = \

@@ -149,15 +149,11 @@ ffm/\*                              SPM logic complies with PSA-FF-M and
                                     its necessary supporting functionalities,
                                     such as the runtime API and the thread
                                     operation, etc.
-cmsis_psa/\*                        CMSIS implementation for PSA-FF-M SPM. [1]
-\*                                  Implementation sources.
+system/\*                           System specific implementation. [1]
 =================================== ===========================================
 
 .. note::
-  1. CMSIS is the first implementation system.
-  2. This folder contains a function call based secure firmware implementation.
-     This model is the prototype model which would be updated after the PSA
-     model. Create a standalone folder to hold it.
+  1. CMSIS is the first and default system at present.
 
 --------------
 
