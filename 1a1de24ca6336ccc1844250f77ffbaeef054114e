@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89777959_850f8c40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-24T04:16:17Z",
+      "side": 1,
+      "message": "IMHO, \"system\" is a very vague term.\nTF-M as a whole can be called a system. SPM itself can be called as a system. Also we implement secure storage system and firmware update system.\nTherefore, it is difficult to use \"system\" alone to define the scope and functionalities of this folder.\n\nIt is reasonable to indicate developers that underlying arch/platform implementation can be replaced with non-CMSIS software. But as I go through those files under `cmsis_psa`, just only a few of them actually include CMSIS definitions. It is a bit overkilling to highlight CMSIS.\n\nI\u0027m wondering if it is still necessary to specially keep this folder, after Library model is deprecated.\nWhat about sorting those files and moving them to different folders instead?\nFor example, moving multi-core specific files to a multi-core folder and moving others to ffm.",
+      "revId": "1a1de24ca6336ccc1844250f77ffbaeef054114e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
