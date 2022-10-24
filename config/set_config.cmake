@@ -91,3 +91,28 @@ include(lib/ext/tf-m-tests/fetch_repo.cmake)
 # Set secure log configs
 # It also depends on regression test config.
 include(config/tfm_secure_log.cmake)
+
+add_library(tfm_config INTERFACE)
+
+# Set user defined TF-M config header file
+if(NOT TFM_CONFIG_FILE STREQUAL "")
+    get_filename_component(TFM_CONFIG_FILE_ABS ${TFM_CONFIG_FILE} ABSOLUTE BASE_DIR ${CMAKE_SOURCE_DIR})
+    if(EXISTS ${TFM_CONFIG_FILE_ABS})
+        message("TFM_CONFIG_HEADER_FILE set to ${TFM_CONFIG_FILE_ABS}")
+        target_compile_definitions(tfm_config
+            INTERFACE
+                TFM_CONFIG_HEADER_FILE="${TFM_CONFIG_FILE_ABS}"
+        )
+    else()
+        message(FATAL_ERROR "${TFM_CONFIG_FILE} does not exist")
+    endif()
+endif()
+
+# Set platform defined TF-M config header file
+set(TFM_TARGET_CONFIG_FILE    "${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config_tfm_target.h"    CACHE STRING    "Platform defined header file for TF-M config")
+if(EXISTS ${TFM_TARGET_CONFIG_FILE})
+    target_compile_definitions(tfm_config
+            INTERFACE
+                TFM_TARGET_CONFIG_HEADER_FILE="${TFM_TARGET_CONFIG_FILE}"
+        )
+endif()
