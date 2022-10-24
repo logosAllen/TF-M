@@ -7,6 +7,7 @@
 
 set(TFM_PROFILE                         profile_small CACHE STRING  "Profile to use")
 set(TFM_ISOLATION_LEVEL                 1           CACHE STRING    "Isolation level")
+set(PROJECT_CONFIG_HEADER_FILE          "${CMAKE_SOURCE_DIR}/config/profile/config_profile_small.h" CACHE FILEPATH "User defined header file for TF-M config")
 
 ########################## BL2 #################################################
 
