@@ -34,6 +34,24 @@
       "parentUuid": "89777959_850f8c40",
       "revId": "1a1de24ca6336ccc1844250f77ffbaeef054114e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1a4983_6aa6efed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-24T08:15:36Z",
+      "side": 1,
+      "message": "Since we already got used to `cmsis_psa`, can we skip this renaming and directly move forward to deal with those files restructure as you mentioned?",
+      "parentUuid": "d4a0dbeb_e7d6bec8",
+      "revId": "1a1de24ca6336ccc1844250f77ffbaeef054114e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
