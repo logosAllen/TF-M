@@ -7,6 +7,7 @@
 
 set(TFM_PROFILE                         profile_large CACHE STRING    "Profile to use")
 set(TFM_ISOLATION_LEVEL                 3           CACHE STRING    "Isolation level")
+set(PROJECT_CONFIG_FILE                 "${CMAKE_SOURCE_DIR}/config/profile/config_profile_large.h" CACHE PATH "TFM config header file for Profile Large")
 
 ############################ Partitions ########################################
 
