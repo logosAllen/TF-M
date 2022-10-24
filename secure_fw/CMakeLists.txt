@@ -11,10 +11,36 @@
 cmake_minimum_required(VERSION 3.15)
 
 add_executable(tfm_s)
+add_library(tfm_config INTERFACE)
 add_library(secure_fw INTERFACE)
 
 add_subdirectory(spm)
 add_subdirectory(partitions)
+
+target_include_directories(tfm_config
+    INTERFACE
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/partitions>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/spm/include>
+)
+
+if(NOT TFM_CONFIG_FILE STREQUAL "")
+    get_filename_component(TFM_CONFIG_FILE_ABS ${TFM_CONFIG_FILE} ABSOLUTE BASE_DIR ${CMAKE_SOURCE_DIR})
+    if(NOT EXISTS ${TFM_CONFIG_FILE_ABS})
+        message(FATAL_ERROR "${TFM_CONFIG_FILE} does not exist")
+    endif()
+    message("CONFIG_TFM_H set to ${TFM_CONFIG_FILE_ABS}")
+    target_compile_definitions(tfm_config
+        INTERFACE
+            CONFIG_TFM_H="${TFM_CONFIG_FILE_ABS}")
+endif()
+
+if(EXISTS ${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config_tfm_target.h)
+    message("CONFIG_TFM_TARGET_H set to ${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config_tfm_target.h")
+    target_compile_definitions(tfm_config
+        INTERFACE
+            CONFIG_TFM_TARGET_H="${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config_tfm_target.h")
+endif()
 
 target_include_directories(secure_fw
     INTERFACE
