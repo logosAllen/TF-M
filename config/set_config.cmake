@@ -60,13 +60,6 @@ endif()
 
 include(${CMAKE_SOURCE_DIR}/config/tfm_build_log_config.cmake)
 
-# Load TF-M model specific default config
-if (CONFIG_TFM_SPM_BACKEND STREQUAL "SFN")
-    include(config/tfm_sfn_config_default.cmake)
-else() #The default backend is IPC
-    include(config/tfm_ipc_config_default.cmake)
-endif()
-
 # Load bl1 config
 if (BL1 AND PLATFORM_DEFAULT_BL1)
     include(${CMAKE_SOURCE_DIR}/bl1/config/bl1_config_default.cmake)
@@ -91,3 +84,10 @@ include(lib/ext/tf-m-tests/fetch_repo.cmake)
 # Set secure log configs
 # It also depends on regression test config.
 include(config/tfm_secure_log.cmake)
+
+# Load TF-M model specific default config
+if (CONFIG_TFM_SPM_BACKEND STREQUAL "SFN")
+    include(config/tfm_sfn_config_default.cmake)
+else() #The default backend is IPC
+    include(config/tfm_ipc_config_default.cmake)
+endif()
