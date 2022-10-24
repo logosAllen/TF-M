@@ -16,6 +16,19 @@ add_library(secure_fw INTERFACE)
 add_subdirectory(spm)
 add_subdirectory(partitions)
 
+target_include_directories(tfm_config
+    INTERFACE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/partitions
+        ${CMAKE_CURRENT_SOURCE_DIR}/spm/include
+)
+
+target_compile_definitions(tfm_config
+    INTERFACE
+        $<$<BOOL:${TFM_CONFIG_HEADER_FILE}>:TFM_CONFIG_HEADER_FILE="${TFM_CONFIG_HEADER_FILE}">
+        $<$<BOOL:${TFM_TARGET_CONFIG_HEADER_FILE}>:TFM_TARGET_CONFIG_HEADER_FILE="${TFM_TARGET_CONFIG_HEADER_FILE}">
+)
+
 target_include_directories(secure_fw
     INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

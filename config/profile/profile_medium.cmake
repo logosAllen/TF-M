@@ -7,6 +7,7 @@
 
 set(TFM_PROFILE                         profile_medium CACHE STRING    "Profile to use")
 set(TFM_ISOLATION_LEVEL                 2           CACHE STRING    "Isolation level")
+set(TFM_CONFIG_FILE                     "${CMAKE_SOURCE_DIR}/config/profile/config_profile_medium.h" CACHE PATH "TFM config header file for Profile Medium")
 
 ############################ Partitions ########################################
 
