@@ -86,6 +86,7 @@ target_sources(platform_s
         native_drivers/uart_cmsdk_drv.c
         native_drivers/timer_cmsdk_drv.c
         native_drivers/ppc_sse200_drv.c
+        tfm_peripherals_def.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
 
@@ -131,6 +132,7 @@ target_include_directories(platform_ns
         device/config
         native_drivers
         cmsis_drivers/config
+        ${MPS3_COMMON_DIR}
 )
 
 #========================= Platform BL2 =======================================#
@@ -155,6 +157,7 @@ if(BL2)
             .
             ${PLATFORM_DIR}/..
             native_drivers
+            ${MPS3_COMMON_DIR}
     )
 endif()
 
@@ -163,8 +166,9 @@ endif()
 target_sources(tfm_spm
     PRIVATE
         target_cfg.c
-        tfm_hal_isolation.c
         tfm_hal_platform.c
-        faults.c
-        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c>
+        ${MPS3_COMMON_DIR}/faults.c
+        ${MPS3_COMMON_DIR}/tfm_hal_platform_common.c
+        ${MPS3_COMMON_DIR}/tfm_hal_isolation_common.c
+        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${MPS3_COMMON_DIR}/tfm_interrupts_common.c>
 )

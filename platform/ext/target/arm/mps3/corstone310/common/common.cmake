@@ -64,7 +64,6 @@ endif()
 target_include_directories(platform_s
     PUBLIC
         ${CORSTONE310_COMMON_DIR}
-        ../common
         ${CORSTONE310_COMMON_DIR}/cmsis_drivers
         ${CORSTONE310_COMMON_DIR}/cmsis_drivers/config/secure
         ${CORSTONE310_COMMON_DIR}/device
@@ -76,6 +75,8 @@ target_include_directories(platform_s
         ${CORSTONE310_COMMON_DIR}/services/src
         ${PLATFORM_DIR}/..
         ${CMAKE_CURRENT_SOURCE_DIR}/device/config
+        ${MPS3_COMMON_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 target_sources(platform_s
@@ -92,6 +93,7 @@ target_sources(platform_s
         ${CORSTONE310_COMMON_DIR}/native_drivers/ppc_corstone310_drv.c
         ${CORSTONE310_COMMON_DIR}/native_drivers/syscounter_armv8-m_cntrl_drv.c
         ${CORSTONE310_COMMON_DIR}/native_drivers/uart_cmsdk_drv.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/tfm_peripherals_def.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CORSTONE310_COMMON_DIR}/services/src/tfm_platform_system.c>
 )
 
@@ -143,6 +145,8 @@ target_include_directories(platform_ns
         ${CORSTONE310_COMMON_DIR}/native_drivers
         ${CORSTONE310_COMMON_DIR}/partition
         ${CMAKE_CURRENT_SOURCE_DIR}/device/config
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${MPS3_COMMON_DIR}
 )
 
 #========================= Platform BL2 =======================================#
@@ -182,8 +186,11 @@ endif()
 target_sources(tfm_spm
     PRIVATE
         ${CORSTONE310_COMMON_DIR}/target_cfg.c
-        ${CORSTONE310_COMMON_DIR}/tfm_hal_isolation.c
         ${CORSTONE310_COMMON_DIR}/tfm_hal_platform.c
+        ${MPS3_COMMON_DIR}/faults.c
+        ${MPS3_COMMON_DIR}/tfm_hal_platform_common.c
+        ${MPS3_COMMON_DIR}/tfm_hal_isolation_common.c
+
         ${CMAKE_CURRENT_SOURCE_DIR}/dma_init.c
-        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${CORSTONE310_COMMON_DIR}/tfm_interrupts.c>
+        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${MPS3_COMMON_DIR}/tfm_interrupts_common.c>
 )

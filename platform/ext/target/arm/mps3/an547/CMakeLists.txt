@@ -176,6 +176,7 @@ if(BL2)
             .
             ${PLATFORM_DIR}/..
             native_drivers
+            ${MPS3_COMMON_DIR}
     )
 endif()
 
@@ -184,8 +185,9 @@ endif()
 target_sources(tfm_spm
     PRIVATE
         target_cfg.c
-        tfm_hal_isolation.c
         tfm_hal_platform.c
-        faults.c
-        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c>
+        ${MPS3_COMMON_DIR}/faults.c
+        ${MPS3_COMMON_DIR}/tfm_hal_platform_common.c
+        ${MPS3_COMMON_DIR}/tfm_hal_isolation_common.c
+        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${MPS3_COMMON_DIR}/tfm_interrupts_common.c>
 )
