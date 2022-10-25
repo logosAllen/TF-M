@@ -52,6 +52,15 @@ extern "C" {
 
 /* Check invalid configs. */
 
+/* TF-M crypto */
+#if (CRYPTO_NV_SEED == 1) && defined(CRYPTO_HW_ACCELERATOR)
+#error "Invalid config: CRYPTO_NV_SEED AND CRYPTO_HW_ACCELERATOR!"
+#endif
+
+#if (CRYPTO_NV_SEED == 0) && (!defined(CRYPTO_HW_ACCELERATOR))
+#error "Invalid config: NOT CRYPTO_NV_SEED AND NOT CRYPTO_HW_ACCELERATOR!"
+#endif
+
 /* Protected Storage Parttion */
 #if (PS_ROLLBACK_PROTECTION == 1) && (PLATFORM_NV_COUNTER_MODULE_DISABLED == 1)
 #error "Invalid config: PS_ROLLBACK_PROTECTION and PLATFORM_NV_COUNTER_MODULE_DISABLED!"
