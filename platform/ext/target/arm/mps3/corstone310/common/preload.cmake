@@ -13,3 +13,5 @@
 # Set architecture and CPU
 set(TFM_SYSTEM_PROCESSOR cortex-m85)
 set(TFM_SYSTEM_ARCHITECTURE armv8.1-m.main)
+
+set(MPS3_COMMON_DIR "${CMAKE_CURRENT_LIST_DIR}/../../common")
