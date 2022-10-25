@@ -17,6 +17,13 @@ add_library(crypto_service_crypto_hw STATIC)
 
 add_subdirectory(${CRYPTO_HW_ACCELERATOR_TYPE})
 
+############################ Project Config ####################################
+
+target_compile_definitions(tfm_config
+    INTERFACE
+        CRYPTO_HW_ACCELERATOR
+)
+
 ################################ BL1 ###########################################
 
 if(BL1 AND PLATFORM_DEFAULT_BL1)
