@@ -13,20 +13,6 @@ cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0079 NEW)
 
 add_library(tfm_psa_rot_partition_crypto STATIC)
-add_library(crypto_module_flags INTERFACE)
-
-target_compile_definitions(crypto_module_flags
-    INTERFACE
-        $<$<BOOL:${CRYPTO_RNG_MODULE_DISABLED}>:TFM_CRYPTO_RNG_MODULE_DISABLED>
-        $<$<BOOL:${CRYPTO_KEY_MODULE_DISABLED}>:TFM_CRYPTO_KEY_MODULE_DISABLED>
-        $<$<BOOL:${CRYPTO_AEAD_MODULE_DISABLED}>:TFM_CRYPTO_AEAD_MODULE_DISABLED>
-        $<$<BOOL:${CRYPTO_MAC_MODULE_DISABLED}>:TFM_CRYPTO_MAC_MODULE_DISABLED>
-        $<$<BOOL:${CRYPTO_CIPHER_MODULE_DISABLED}>:TFM_CRYPTO_CIPHER_MODULE_DISABLED>
-        $<$<BOOL:${CRYPTO_HASH_MODULE_DISABLED}>:TFM_CRYPTO_HASH_MODULE_DISABLED>
-        $<$<BOOL:${CRYPTO_ASYM_SIGN_MODULE_DISABLED}>:TFM_CRYPTO_ASYM_SIGN_MODULE_DISABLED>
-        $<$<BOOL:${CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED}>:TFM_CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED>
-        $<$<BOOL:${CRYPTO_KEY_DERIVATION_MODULE_DISABLED}>:TFM_CRYPTO_KEY_DERIVATION_MODULE_DISABLED>
-)
 
 target_sources(tfm_psa_rot_partition_crypto
     PRIVATE
@@ -71,41 +57,15 @@ target_link_libraries(tfm_psa_rot_partition_crypto
     PRIVATE
         platform_s
         crypto_service_mbedcrypto
+        tfm_config
         tfm_sprt
-        crypto_module_flags
 )
 target_compile_definitions(tfm_psa_rot_partition_crypto
     PUBLIC
         MBEDTLS_PSA_CRYPTO_DRIVERS
         MBEDTLS_PSA_CRYPTO_BUILTIN_KEYS
         $<$<BOOL:CRYPTO_BUILTIN_KEYS>:PSA_CRYPTO_DRIVER_TFM_BUILTIN_KEY>
-    PRIVATE
-        $<$<BOOL:${CRYPTO_ENGINE_BUF_SIZE}>:TFM_CRYPTO_ENGINE_BUF_SIZE=${CRYPTO_ENGINE_BUF_SIZE}>
-        $<$<BOOL:${CRYPTO_CONC_OPER_NUM}>:TFM_CRYPTO_CONC_OPER_NUM=${CRYPTO_CONC_OPER_NUM}>
-        $<$<BOOL:${CRYPTO_IOVEC_BUFFER_SIZE}>:TFM_CRYPTO_IOVEC_BUFFER_SIZE=${CRYPTO_IOVEC_BUFFER_SIZE}>
-        $<$<BOOL:${CRYPTO_SINGLE_PART_FUNCS_DISABLED}>:CRYPTO_SINGLE_PART_FUNCS_DISABLED>
 )
-
-################ Display the configuration being applied #######################
-
-include(utils)
-    dump_options("Crypto config"
-    "
-        CRYPTO_RNG_MODULE_DISABLED;
-        CRYPTO_KEY_MODULE_DISABLED;
-        CRYPTO_AEAD_MODULE_DISABLED;
-        CRYPTO_MAC_MODULE_DISABLED;
-        CRYPTO_CIPHER_MODULE_DISABLED;
-        CRYPTO_HASH_MODULE_DISABLED;
-        CRYPTO_KEY_DERIVATION_MODULE_DISABLED;
-        CRYPTO_ASYM_SIGN_MODULE_DISABLED;
-        CRYPTO_ASYM_ENCRYPT_MODULE_DISABLED;
-        CRYPTO_ENGINE_BUF_SIZE;
-        CRYPTO_CONC_OPER_NUM;
-        CRYPTO_IOVEC_BUFFER_SIZE;
-        CRYPTO_STACK_SIZE;
-    "
-    )
 
 ############################ Partition Defs ####################################
 
