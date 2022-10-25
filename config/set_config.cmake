@@ -74,7 +74,7 @@ endif()
 include(config/cp_config_default.cmake)
 
 # Load defaults, setting options not already set
-include(config/config_default.cmake)
+include(config/config_base.cmake)
 
 # Fetch tf-m-tests repo during config, if NS or regression test is required.
 # Therefore tf-m-tests configs can be set with TF-M configs since their configs
