@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "config_crypto.h"
 #include "tfm_mbedcrypto_include.h"
 
 #include "tfm_crypto_api.h"
@@ -22,7 +23,7 @@
  */
 
 /*!@{*/
-#ifndef TFM_CRYPTO_AEAD_MODULE_DISABLED
+#if (CRYPTO_AEAD_MODULE_DISABLED == 0)
 psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],
                                        psa_outvec out_vec[],
                                        mbedtls_svc_key_id_t *encoded_key)
@@ -34,7 +35,7 @@ psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],
     uint16_t sid = iov->function_id;
 
     if (sid == TFM_CRYPTO_AEAD_ENCRYPT_SID) {
-#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
+#if (CRYPTO_SINGLE_PART_FUNCS_DISABLED == 1)
         return PSA_ERROR_NOT_SUPPORTED;
 #else
         const struct tfm_crypto_aead_pack_input *aead_pack_input =
@@ -58,7 +59,7 @@ psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],
     }
 
     if (sid == TFM_CRYPTO_AEAD_DECRYPT_SID) {
-#ifdef CRYPTO_SINGLE_PART_FUNCS_DISABLED
+#if (CRYPTO_SINGLE_PART_FUNCS_DISABLED == 1)
         return PSA_ERROR_NOT_SUPPORTED;
 #else
         const struct tfm_crypto_aead_pack_input *aead_pack_input =
@@ -229,7 +230,7 @@ release_operation_and_return:
     (void)tfm_crypto_operation_release(p_handle);
     return status;
 }
-#else /* !TFM_CRYPTO_AEAD_MODULE_DISABLED */
+#else /* CRYPTO_AEAD_MODULE_DISABLED == 0 */
 psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],
                                        psa_outvec out_vec[],
                                        mbedtls_svc_key_id_t *encoded_key)
@@ -240,5 +241,5 @@ psa_status_t tfm_crypto_aead_interface(psa_invec in_vec[],
 
     return PSA_ERROR_NOT_SUPPORTED;
 }
-#endif /* !TFM_CRYPTO_AEAD_MODULE_DISABLED */
+#endif /* CRYPTO_AEAD_MODULE_DISABLED == 0 */
 /*!@}*/
