@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3aff0ec_b08aa680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2022-10-25T13:16:34Z",
+      "side": 1,
+      "message": "Looks like this patch breaks PSoC\n\nI have experimented on desc a little bit and it seems like linker places TFM_DATA at the same address as ramVectors, when it should of placed TFM_DATA after ramVectors. I have tries a bunch of thing but none of them seem to work, so we will discard this patch and rework https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/17401",
+      "revId": "0676facffb20b9bae6a6b425c36fde9c88de214e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
