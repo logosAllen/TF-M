@@ -12,6 +12,7 @@
   "priority": "NORMAL",
   "model": "SFN",
   "entry_init": "tfm_crypto_init",
+  # TODO: use header file
   "stack_size": "CRYPTO_STACK_SIZE",
   "services" : [
     {

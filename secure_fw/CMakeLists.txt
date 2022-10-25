@@ -42,6 +42,12 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config_tfm_tar
             CONFIG_TFM_TARGET_H="${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config_tfm_target.h")
 endif()
 
+target_compile_definitions(tfm_config
+    INTERFACE
+        $<$<BOOL:${TEST_PSA_API}>:${TEST_PSA_API}>
+        $<$<STREQUAL:${CRYPTO_HW_ACCELERATOR_TYPE},cc312>:CRYPTO_HW_ACCELERATOR_CC312>
+)
+
 target_include_directories(secure_fw
     INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

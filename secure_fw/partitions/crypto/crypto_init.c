@@ -6,6 +6,7 @@
  */
 #include <stdbool.h>
 
+#include "tfm.h"
 #include "tfm_mbedcrypto_include.h"
 
 #include "tfm_crypto_api.h"
@@ -49,6 +50,8 @@
  *        partition.
  */
 #define TFM_CRYPTO_IOVEC_ALIGNMENT (4u)
+
+#define TFM_CRYPTO_ENGINE_BUF_SIZE CRYPTO_ENGINE_BUF_SIZE
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
 static int32_t g_client_id;
@@ -100,7 +103,7 @@ static psa_status_t tfm_crypto_init_iovecs(const psa_msg_t *msg,
  */
 static struct tfm_crypto_scratch {
     __attribute__((__aligned__(TFM_CRYPTO_IOVEC_ALIGNMENT)))
-    uint8_t buf[TFM_CRYPTO_IOVEC_BUFFER_SIZE];
+    uint8_t buf[CRYPTO_IOVEC_BUFFER_SIZE];
     uint32_t alloc_index;
     int32_t owner;
 } scratch = {.buf = {0}, .alloc_index = 0};
