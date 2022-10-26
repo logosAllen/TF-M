@@ -16,6 +16,24 @@
       "message": "We have got a CI error,\n\nhttps://tf.validation.linaro.org/scheduler/job/1083114\n\"Unable to flash the device\"",
       "revId": "323076524d13e67dd58fd86446ec2c58e9585890",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "228ae42a_f7daf467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T06:25:10Z",
+      "side": 1,
+      "message": "Blocked by an unstable MPS2 board:\nticket: https://linaro.atlassian.net/browse/TFC-346",
+      "parentUuid": "a42deba7_0062e7a0",
+      "revId": "323076524d13e67dd58fd86446ec2c58e9585890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
