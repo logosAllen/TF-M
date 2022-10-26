@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7042c7_96266b2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-10-26T08:43:07Z",
+      "side": 1,
+      "message": "Setting --confirmed at image signing time has the side effect that image revert is skipped even if the image is faulty. This can lead to bricking a device. It must be used carefully. \n\nWhat was the intention of this change? Does it need in some CI test? Or just making available all MCUboot signing tool options from TF-M build system? \n",
+      "revId": "d647b0b183520dfbe7c6b638a0e4a628ff159e8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
