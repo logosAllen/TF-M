@@ -275,4 +275,6 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${TFM_CODE_SHARING}>:CODE_SHARING>
         $<$<OR:$<CONFIG:Debug>,$<CONFIG:relwithdebinfo>>:ENABLE_HEAP>
         PLATFORM_NS_NV_COUNTERS=${TFM_NS_NV_COUNTER_AMOUNT}
+        $<$<BOOL:${TEST_S_ATTESTATION}>:TEST_S_ATTESTATION>
+        $<$<BOOL:${TEST_NS_ATTESTATION}>:TEST_NS_ATTESTATION>
 )
