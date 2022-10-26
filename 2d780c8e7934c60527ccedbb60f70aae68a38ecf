@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceffd3b2_171695f5",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "According to the description, perhaps FWU_DEVICE_CONFIG_FILE?",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03fcae0_51da7913",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "Are those following APIs defined in FWU API spec?\nIf so, is it necessary to describe them again here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96447d50_fb9e76b4",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "Can `psa_fwu_query()` be more clear as a function?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f2590d_31345ab4",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "Can line 22 indentation be aligned to other 2nd level lines?",
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8333b79f_4a3f9bfc",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "Exceed 100-char line limit",
+      "range": {
+        "startLine": 128,
+        "startChar": 95,
+        "endLine": 128,
+        "endChar": 118
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a79b3ea_9ac57e7f",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "via which func()?",
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967399eb_e1613324",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "Pls remove the extra -",
+      "range": {
+        "startLine": 234,
+        "startChar": 40,
+        "endLine": 234,
+        "endChar": 44
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad359c6f_f3be9393",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "Suggest to use /* */ instead of //",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4914e574_06210a31",
+        "filename": "secure_fw/partitions/firmware_update/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "It looks like FWU_CONFIG_FILE is always set according to line 52.\nI guess probably it is necessary to check if FWU_CONFIG_FILE exists if it is set via command line/platform.",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 34
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e47f36c_4e52fee7",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move all the configs under config folder files.\nSince there are more and more FWU configs, what about adding a dedicated FWU config file, such as IPC/SFN does?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1adc7b9e_2493e304",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-26T08:49:48Z",
+      "side": 1,
+      "message": "I\u0027m wondering if\n\n  for (x \u003d 0, x \u003c FWU_CONCURRENTLY_UPDATE_COMPONENTS; x++)\n\nworks the same.\nAs FWU_CONCURRENTLY_UPDATE_COMPONENTS is a preprocessor constant, compiler may optimize this for() when FWU_CONCURRENTLY_UPDATE_COMPONENTS \u003d\u003d 1.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
