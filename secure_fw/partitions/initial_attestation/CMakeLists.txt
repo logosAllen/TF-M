@@ -57,10 +57,7 @@ target_link_libraries(tfm_psa_rot_partition_attestation
 
 target_compile_definitions(tfm_psa_rot_partition_attestation
     PRIVATE
-        $<$<BOOL:${ATTEST_INCLUDE_TEST_CODE}>:INCLUDE_TEST_CODE>
         $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:SYMMETRIC_INITIAL_ATTESTATION>
-        $<$<BOOL:${ATTEST_INCLUDE_OPTIONAL_CLAIMS}>:INCLUDE_OPTIONAL_CLAIMS>
-        $<$<BOOL:${ATTEST_INCLUDE_COSE_KEY_ID}>:ATTEST_INCLUDE_COSE_KEY_ID>
         $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_ATTEST_HAL}>>:CLAIM_VALUE_CHECK>
         ATTEST_TOKEN_PROFILE_${ATTEST_TOKEN_PROFILE}
         $<$<NOT:$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>>:ATTEST_KEY_BITS=${ATTEST_KEY_BITS}>
@@ -91,13 +88,4 @@ target_link_libraries(tfm_partitions
 target_compile_definitions(tfm_partition_defs
     INTERFACE
     TFM_PARTITION_INITIAL_ATTESTATION
-)
-
-################ Display the configuration being applied #######################
-
-include(utils)
-dump_options("Initial Attestation config"
-"
-    ATTEST_STACK_SIZE
-"
 )

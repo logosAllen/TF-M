@@ -5,6 +5,7 @@
  *
  */
 
+#include "tfm.h"
 #include "tfm_plat_otp.h"
 
 #include "region_defs.h"

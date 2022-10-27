@@ -57,6 +57,11 @@ extern "C" {
 #error "Invalid config: PS_ROLLBACK_PROTECTION and NOT PS_ENCRYPTION!"
 #endif
 
+/* TF-M initial attestation */
+#if (ATTEST_INCLUDE_TEST_CODE == 1) && !(defined(TEST_NS_ATTESTATION) || defined (TEST_S_ATTESTATION))
+#error "Invalid config: ATTEST_INCLUDE_TEST_CODE and NOT (TEST_NS_ATTESTATION or TEST_S_ATTESTATION)!"
+#endif
+
 #ifdef __cplusplus
 }
 #endif

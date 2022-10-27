@@ -11,6 +11,7 @@
 
 #include "attest_token.h"
 #include "qcbor.h"
+#include "tfm.h"
 #ifdef SYMMETRIC_INITIAL_ATTESTATION
 #include "t_cose_mac0_sign.h"
 #else
@@ -244,12 +245,12 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
     if (opt_flags & TOKEN_OPT_SHORT_CIRCUIT_SIGN) {
         t_cose_options |= T_COSE_OPT_SHORT_CIRCUIT_SIG;
     } else {
-#ifdef ATTEST_INCLUDE_COSE_KEY_ID
+#if (ATTEST_INCLUDE_COSE_KEY_ID == 1)
         attest_ret = attest_get_initial_attestation_key_id(&attest_key_id);
         if (attest_ret != PSA_ATTEST_ERR_SUCCESS) {
             return ATTEST_TOKEN_ERR_GENERAL;
         }
-#endif /* ATTEST_INCLUDE_COSE_KEY_ID */
+#endif /* ATTEST_INCLUDE_COSE_KEY_ID == 1 */
     }
 
     t_cose_sign1_sign_init(&(me->signer_ctx), t_cose_options, cose_alg_id);

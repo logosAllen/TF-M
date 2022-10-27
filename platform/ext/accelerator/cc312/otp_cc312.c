@@ -5,6 +5,7 @@
  *
  */
 
+#include "tfm.h"
 #include "tfm_plat_otp.h"
 
 #include "cmsis_compiler.h"
@@ -513,14 +514,14 @@ static enum tfm_plat_err_t check_keys_for_tampering(void)
         return err;
     }
 
-#ifdef ATTEST_INCLUDE_COSE_KEY_ID
+#if (ATTEST_INCLUDE_COSE_KEY_ID == 1)
     err = verify_zero_bits_count(otp->iak_id,
                                  sizeof(otp->iak_id),
                                  (uint8_t*)&otp->iak_id_zero_bits);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
-#endif /* ATTEST_INCLUDE_COSE_KEY_ID */
+#endif /* ATTEST_INCLUDE_COSE_KEY_ID == 1 */
 
     for(idx = 0; idx < MCUBOOT_IMAGE_NUMBER; idx++) {
         err = verify_zero_bits_count(otp->bl2_rotpk[idx],

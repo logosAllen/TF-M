@@ -25,6 +25,7 @@ set(NULL_POINTER_EXCEPTION_DETECTION    FALSE       CACHE BOOL
 
 
 # Not supported for nRF platforms.
+# TODO: Create config_tfm.h
 set(ATTEST_INCLUDE_OPTIONAL_CLAIMS      OFF         CACHE BOOL "")
 set(CRYPTO_NV_SEED                      OFF         CACHE BOOL "Use stored NV seed to provide entropy")
 
