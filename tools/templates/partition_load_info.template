@@ -12,6 +12,12 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include "config_attest.h"
+#include "config_crypto.h"
+#include "config_fwu.h"
+#include "config_its.h"
+#include "config_platform.h"
+#include "config_ps.h"
 #include "region.h"
 #include "region_defs.h"
 #include "spm_ipc.h"
