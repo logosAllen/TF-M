@@ -59,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74f4578_63b096cc",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-10-27T14:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398d435d_d9f4d463",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 98
+      },
+      "revId": "05cfdf43328eedbd62df1947160759ab826e1cb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7f768a0_b80e37ef",
@@ -112,6 +136,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a82c1d_8abd02b0",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-10-27T14:08:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6456cd27_ebe63b1d",
+      "revId": "05cfdf43328eedbd62df1947160759ab826e1cb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e67a1b41_27522e72",
@@ -135,6 +177,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0444c686_4dc2ff89",
+        "filename": "lib/ext/t_cose/inc/t_cose_mac0_sign.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-10-27T14:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e67a1b41_27522e72",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "05cfdf43328eedbd62df1947160759ab826e1cb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b3df3c_30997456",
@@ -148,6 +214,24 @@
       "writtenOn": "2022-10-27T03:24:01Z",
       "side": 1,
       "message": "we can directly remove this blank line.",
+      "revId": "05cfdf43328eedbd62df1947160759ab826e1cb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab29bc1e_a3ab02f1",
+        "filename": "secure_fw/partitions/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-10-27T14:08:26Z",
+      "side": 1,
+      "message": "Done. Finally no modifications were necessary for the file.",
+      "parentUuid": "40b3df3c_30997456",
       "revId": "05cfdf43328eedbd62df1947160759ab826e1cb3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
