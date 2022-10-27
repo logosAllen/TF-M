@@ -13,6 +13,7 @@
 #include "attest_boot_data.h"
 #include "attest_key.h"
 #include "attest_token.h"
+#include "tfm.h"
 #include "tfm_plat_defs.h"
 #include "tfm_plat_device_id.h"
 #include "tfm_plat_boot_seed.h"
@@ -313,7 +314,7 @@ attest_add_profile_definition(struct attest_token_encode_ctx *token_ctx)
     return PSA_ATTEST_ERR_SUCCESS;
 }
 
-#if defined(INCLUDE_OPTIONAL_CLAIMS)
+#if (ATTEST_INCLUDE_OPTIONAL_CLAIMS == 1)
 /*!
  * \brief Static function to add the verification service indicator claim
  *        to the attestation token.
@@ -343,7 +344,7 @@ attest_add_verification_service(struct attest_token_encode_ctx *token_ctx)
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
-#endif /* INCLUDE_OPTIONAL_CLAIMS */
+#endif /* ATTEST_INCLUDE_OPTIONAL_CLAIMS == 1 */
 
 #if defined(ATTEST_TOKEN_PROFILE_PSA_IOT_1) || \
     defined(ATTEST_TOKEN_PROFILE_PSA_2_0_0)
@@ -413,7 +414,7 @@ attest_add_caller_id_claim(struct attest_token_encode_ctx *token_ctx)
     return PSA_ATTEST_ERR_SUCCESS;
 }
 
-#if defined(INCLUDE_OPTIONAL_CLAIMS)
+#if (ATTEST_INCLUDE_OPTIONAL_CLAIMS == 1)
 /*!
  * \brief Static function to add certification reference claim to attestation
  *        token.
@@ -458,7 +459,7 @@ attest_add_cert_ref_claim(struct attest_token_encode_ctx *token_ctx)
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
-#endif /* INCLUDE_OPTIONAL_CLAIMS */
+#endif /* ATTEST_INCLUDE_OPTIONAL_CLAIMS == 1 */
 #endif /* ATTEST_TOKEN_PROFILE_PSA_IOT_1 || ATTEST_TOKEN_PROFILE_PSA_2_0_0 */
 
 #ifdef ATTEST_TOKEN_PROFILE_ARM_CCA
@@ -690,7 +691,7 @@ static enum psa_attest_err_t attest_get_t_cose_algorithm(
         &attest_add_security_lifecycle_claim,
         &attest_add_all_sw_components,
         &attest_add_profile_definition,
-#ifdef INCLUDE_OPTIONAL_CLAIMS
+#if (ATTEST_INCLUDE_OPTIONAL_CLAIMS == 1)
         &attest_add_verification_service,
         &attest_add_cert_ref_claim
 #endif
@@ -706,7 +707,7 @@ static enum psa_attest_err_t attest_get_t_cose_algorithm(
         &attest_add_profile_definition,
         &attest_add_hash_algo_claim,
         &attest_add_platform_config_claim,
-#ifdef INCLUDE_OPTIONAL_CLAIMS
+#if (ATTEST_INCLUDE_OPTIONAL_CLAIMS == 1)
         &attest_add_verification_service,
 #endif
     };
