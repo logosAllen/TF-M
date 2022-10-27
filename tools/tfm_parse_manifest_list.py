@@ -388,9 +388,7 @@ def process_partition_manifests(manifest_lists, configs):
             if manifest['model'] == 'IPC':
                 partition_statistics['ipc_partitions'].append(manifest['name'])
 
-        # Convert stack_size and heap_size to int. They might be configurations.
-        manifest['stack_size'] = manifest_attribute_to_int(manifest, 'stack_size', configs)
-
+        # Convert heap_size to int. They might be configurations.
         if 'heap_size' in manifest.keys():
             manifest['heap_size'] = manifest_attribute_to_int(manifest, 'heap_size', configs)
 
