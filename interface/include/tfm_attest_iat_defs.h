@@ -12,6 +12,8 @@
 extern "C" {
 #endif
 
+#include "tfm.h"
+
 #if defined(ATTEST_TOKEN_PROFILE_PSA_IOT_1)
 
 /* In case of the original PSA_IOT_PROFILE_1 */

@@ -12,6 +12,7 @@
 #include "psa/initial_attestation.h"
 #include "psa/crypto.h"
 #include "q_useful_buf.h"
+#include "tfm.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -30,7 +31,7 @@ extern "C" {
 enum psa_attest_err_t
 attest_get_instance_id(struct q_useful_buf_c *id_buf);
 
-#ifdef ATTEST_INCLUDE_COSE_KEY_ID
+#if (ATTEST_INCLUDE_COSE_KEY_ID == 1)
 /**
  * \brief Get the attestation key ID.
  *        In asymmetric key algorithm based Initial Attestation, it is the hash
@@ -46,7 +47,7 @@ attest_get_instance_id(struct q_useful_buf_c *id_buf);
  */
 enum psa_attest_err_t
 attest_get_initial_attestation_key_id(struct q_useful_buf_c *attest_key_id);
-#else /* ATTEST_INCLUDE_COSE_KEY_ID */
+#else /* ATTEST_INCLUDE_COSE_KEY_ID == 1 */
 static inline enum psa_attest_err_t
 attest_get_initial_attestation_key_id(struct q_useful_buf_c *attest_key_id)
 {
@@ -54,7 +55,7 @@ attest_get_initial_attestation_key_id(struct q_useful_buf_c *attest_key_id)
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
-#endif /* ATTEST_INCLUDE_COSE_KEY_ID */
+#endif /* ATTEST_INCLUDE_COSE_KEY_ID == 1 */
 
 #ifdef __cplusplus
 }

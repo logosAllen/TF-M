@@ -5,6 +5,7 @@
  *
  */
 
+#include "tfm.h"
 #include "tfm_plat_provisioning.h"
 
 #include "cmsis_compiler.h"
@@ -195,14 +196,14 @@ enum tfm_plat_err_t provision_psa_rot(void)
         return err;
     }
 
-#ifdef ATTEST_INCLUDE_COSE_KEY_ID
+#if (ATTEST_INCLUDE_COSE_KEY_ID == 1)
     err = tfm_plat_otp_write(PLAT_OTP_ID_IAK_ID,
                              sizeof(psa_rot_prov_data.iak_id),
                              psa_rot_prov_data.iak_id);
     if (err != TFM_PLAT_ERR_SUCCESS && err != TFM_PLAT_ERR_UNSUPPORTED) {
         return err;
     }
-#endif /* ATTEST_INCLUDE_COSE_KEY_ID */
+#endif /* ATTEST_INCLUDE_COSE_KEY_ID == 1 */
 
     err = tfm_plat_otp_write(PLAT_OTP_ID_BOOT_SEED,
                              sizeof(psa_rot_prov_data.boot_seed),

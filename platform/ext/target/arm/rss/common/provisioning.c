@@ -8,6 +8,7 @@
 #include "tfm_plat_provisioning.h"
 
 #include "cmsis_compiler.h"
+#include "tfm.h"
 #include "tfm_plat_otp.h"
 #include "tfm_attest_hal.h"
 #include "psa/crypto.h"
