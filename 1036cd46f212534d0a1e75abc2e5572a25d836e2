@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d4c6cd_cdf0f1b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-10-27T09:58:02Z",
+      "side": 1,
+      "message": "One comment for upcoming new patches. No need to resolve in this patch.",
+      "revId": "1036cd46f212534d0a1e75abc2e5572a25d836e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1febfc24_b4f5177a",
@@ -49,6 +66,29 @@
       "side": 1,
       "message": "Since Chris modifies this file, he should(shall) place the copyright of the organization he represents.\nIt is usual open-source practice.",
       "parentUuid": "1febfc24_b4f5177a",
+      "revId": "1036cd46f212534d0a1e75abc2e5572a25d836e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31eac664_15de1fff",
+        "filename": "secure_fw/spm/include/load/interrupt_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-10-27T09:58:02Z",
+      "side": 1,
+      "message": "The hard binding that requires manifest to define a function in a pattern and then requires platform to implement the function with this name sounds more like a workaround.\n\nI was thinking if we could convert \"uint32_t source\" into \"uintptr_t source\", and then use a unified HAL function like: \n\n  int32_t binding_interrupts(uintptr_t source, partition_t *pt);\n\nThis would leave the freedom of defining the pattern to platform. If source is an index then platform can just use generic NVIC functions to work on it. If it is a name then it is probably a symbol, platform can access the symbol by given address - it can be a init function address directly, so platform can directly call into it -- similiar to what we have now but the key point is, how to deal with the source is decided by platform instead of manifest tool or tfm spm.",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 26
+      },
       "revId": "1036cd46f212534d0a1e75abc2e5572a25d836e2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
