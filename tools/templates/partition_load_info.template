@@ -23,6 +23,7 @@
 #include "psa_manifest/pid.h"
 #include "psa_manifest/sid.h"
 #include "psa_manifest/{{manifest_out_basename}}.h"
+#include "tfm.h"
 
 {% set counter = namespace() %}
 {% set counter.dep_counter = manifest.dependencies|count + manifest.weak_dependencies|count %}
