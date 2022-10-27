@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
+#include "tfm.h"
 #include "tfm_fwu_req_mngr.h"
 #include "tfm_fwu.h"
 #include "psa/update.h"
@@ -29,9 +30,6 @@ typedef struct tfm_fwu_ctx_s {
 static tfm_fwu_ctx_t fwu_ctx[TFM_FWU_MAX_IMAGES];
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC != 1
-#ifndef TFM_FWU_BUF_SIZE
-#define TFM_FWU_BUF_SIZE PSA_FWU_MAX_BLOCK_SIZE
-#endif
 static uint8_t data_block[TFM_FWU_BUF_SIZE];
 #endif
 /**
