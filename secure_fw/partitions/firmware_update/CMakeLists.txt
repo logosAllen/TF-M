@@ -46,13 +46,13 @@ add_subdirectory(bootloader/${TFM_FWU_BOOTLOADER_LIB})
 target_link_libraries(tfm_psa_rot_partition_fwu
     PRIVATE
         platform_s
+        tfm_config
         tfm_sprt
 )
 
 target_compile_definitions(tfm_psa_rot_partition_fwu
     PRIVATE
         $<$<BOOL:${DEFAULT_MCUBOOT_FLASH_MAP}>:DEFAULT_MCUBOOT_FLASH_MAP>
-        $<$<BOOL:${TFM_FWU_BUF_SIZE}>:TFM_FWU_BUF_SIZE=${TFM_FWU_BUF_SIZE}>
 )
 
 ############################ Partition Defs ####################################
@@ -70,12 +70,3 @@ target_compile_definitions(tfm_partition_defs
 configure_file(${CMAKE_SOURCE_DIR}/interface/include/psa/fwu_config.h.in
                ${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h
                @ONLY)
-
-################ Display the configuration being applied #######################
-
-include(utils)
-dump_options("Firmware Update Partition config"
-"
-    FWU_STACK_SIZE
-"
-)
