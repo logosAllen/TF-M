@@ -133,6 +133,23 @@
       },
       "revId": "05cfdf43328eedbd62df1947160759ab826e1cb3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b3df3c_30997456",
+        "filename": "secure_fw/partitions/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-10-27T03:24:01Z",
+      "side": 1,
+      "message": "we can directly remove this blank line.",
+      "revId": "05cfdf43328eedbd62df1947160759ab826e1cb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
