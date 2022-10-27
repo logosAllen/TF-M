@@ -16,6 +16,23 @@
       "message": "How about squshing the three patches, after code reviewing?",
       "revId": "1036cd46f212534d0a1e75abc2e5572a25d836e2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1febfc24_b4f5177a",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/tfm_interrupts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-10-27T08:23:01Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "1036cd46f212534d0a1e75abc2e5572a25d836e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
