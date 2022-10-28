@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6ff4a3_1b74403b",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-28T06:40:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ceffd3b2_171695f5",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03fcae0_51da7913",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-26T08:49:48Z",
       "side": 1,
       "message": "Are those following APIs defined in FWU API spec?\nIf so, is it necessary to describe them again here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ba8261_fe24e443",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-28T06:40:35Z",
+      "side": 1,
+      "message": "Yes. They are all defined by FWU API spec. Here I think it would be better to introduce the basic functionality of the service. Do you think  it is not necessary?",
+      "parentUuid": "d03fcae0_51da7913",
       "range": {
         "startLine": 19,
         "startChar": 38,
@@ -112,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85ccaa72_ed614635",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-28T06:40:35Z",
+      "side": 1,
+      "message": "If I remember correctly, the limit is 120 char now?",
+      "parentUuid": "8333b79f_4a3f9bfc",
+      "range": {
+        "startLine": 128,
+        "startChar": 95,
+        "endLine": 128,
+        "endChar": 118
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a79b3ea_9ac57e7f",
         "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
         "patchSetId": 1
@@ -123,6 +195,24 @@
       "writtenOn": "2022-10-26T08:49:48Z",
       "side": 1,
       "message": "via which func()?",
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f379c410_0c9f599e",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-28T06:40:35Z",
+      "side": 1,
+      "message": "Removed the last sentence as it is not about the functionality of this function.",
+      "parentUuid": "8a79b3ea_9ac57e7f",
       "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -150,6 +240,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "224435ed_369969ef",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-28T06:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "967399eb_e1613324",
+      "range": {
+        "startLine": 234,
+        "startChar": 40,
+        "endLine": 234,
+        "endChar": 44
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad359c6f_f3be9393",
@@ -163,6 +277,30 @@
       "writtenOn": "2022-10-26T08:49:48Z",
       "side": 1,
       "message": "Suggest to use /* */ instead of //",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c2264a_a9f3b8df",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-28T06:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad359c6f_f3be9393",
       "range": {
         "startLine": 52,
         "startChar": 4,
@@ -198,6 +336,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dac3ad2_4e1645bd",
+        "filename": "secure_fw/partitions/firmware_update/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-28T06:40:35Z",
+      "side": 1,
+      "message": "Thanks for pointing it out.\nFixed.",
+      "parentUuid": "4914e574_06210a31",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 34
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e47f36c_4e52fee7",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/CMakeLists.txt",
         "patchSetId": 1
@@ -221,6 +383,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b22e7008_592cd785",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-28T06:40:35Z",
+      "side": 1,
+      "message": "Make sense.",
+      "parentUuid": "1e47f36c_4e52fee7",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1adc7b9e_2493e304",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 1
@@ -232,6 +418,30 @@
       "writtenOn": "2022-10-26T08:49:48Z",
       "side": 1,
       "message": "I\u0027m wondering if\n\n  for (x \u003d 0, x \u003c FWU_CONCURRENTLY_UPDATE_COMPONENTS; x++)\n\nworks the same.\nAs FWU_CONCURRENTLY_UPDATE_COMPONENTS is a preprocessor constant, compiler may optimize this for() when FWU_CONCURRENTLY_UPDATE_COMPONENTS \u003d\u003d 1.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cd791c_abecedcf",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-28T06:40:35Z",
+      "side": 1,
+      "message": "I did not try that. But I think that depends on the compiler.",
+      "parentUuid": "1adc7b9e_2493e304",
       "range": {
         "startLine": 68,
         "startChar": 4,
