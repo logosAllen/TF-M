@@ -47,10 +47,13 @@ fih_int tfm_hal_verify_static_boundaries(void);
  *         the runtime of the system, including the SPE/NSPE and partition
  *         boundaries.
  *
+ * \param[out]   boundary        Pointer of the boundary value
+ *
  * \return TFM_HAL_SUCCESS - the isolation boundaries have been set up.
  *         TFM_HAL_ERROR_GENERIC - failed to set up the isolation boundaries.
  */
-FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(void);
+FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(
+                                                uintptr_t *p_spm_boundary);
 
 /**
  * \brief  Activate one Secure Partition boundary.

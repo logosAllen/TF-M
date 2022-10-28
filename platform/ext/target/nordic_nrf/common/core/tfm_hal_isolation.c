@@ -19,6 +19,9 @@
 #include "array.h"
 #include "load/spm_load_api.h"
 
+#define PROT_BOUNDARY_VAL \
+    ((1U << HANDLE_ATTR_PRIV_POS) & HANDLE_ATTR_PRIV_MASK)
+
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
 REGION_DECLARE(Image$$, TFM_APP_CODE_START, $$Base);
@@ -41,7 +44,8 @@ struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 static uint32_t n_configured_regions = 0;
 enum tfm_hal_status_t mpu_init_cfg(void);
 
-enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
+enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(
+                                            uintptr_t *p_spm_boundary)
 {
     /* Set up isolation boundaries between SPE and NSPE */
     sau_and_idau_cfg();
@@ -57,6 +61,8 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     if (mpu_init_cfg() != TFM_HAL_SUCCESS) {
         return TFM_HAL_ERROR_GENERIC;
     }
+
+    *p_spm_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
 
     return TFM_HAL_SUCCESS;
 }
@@ -78,13 +84,16 @@ tfm_hal_bind_boundary(const struct partition_load_info_t *p_ldinf,
 #else
     privileged = IS_PARTITION_PSA_ROT(p_ldinf);
 #endif
-
-    ns_agent = IS_PARTITION_NS_AGENT(p_ldinf);
-    partition_attrs = ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
-                       HANDLE_ATTR_PRIV_MASK;
-    partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &
-                        HANDLE_ATTR_NS_MASK;
-    *p_boundary = (uintptr_t)partition_attrs;
+    if (privileged) {
+        *p_boundary = (uintptr_t)PROT_BOUNDARY_VAL;;
+    } else {
+        ns_agent = IS_PARTITION_NS_AGENT(p_ldinf);
+        partition_attrs = ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
+                        HANDLE_ATTR_PRIV_MASK;
+        partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &
+                            HANDLE_ATTR_NS_MASK;
+        *p_boundary = (uintptr_t)partition_attrs;
+    }
 
     for (uint32_t i = 0; i < p_ldinf->nassets; i++) {
         const struct asset_desc_t *p_asset =

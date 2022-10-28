@@ -21,7 +21,11 @@
 #include "load/spm_load_api.h"
 #include "tfm_hal_isolation.h"
 
-enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
+#define PROT_BOUNDARY_VAL \
+    ((1U << HANDLE_ATTR_PRIV_POS) & HANDLE_ATTR_PRIV_MASK)
+
+enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(
+                                            uintptr_t *p_spm_boundary)
 {
     Cy_PDL_Init(CY_DEVICE_CFG);
 
@@ -36,6 +40,8 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     if (bus_masters_cfg() != TFM_PLAT_ERR_SUCCESS) {
         return TFM_HAL_ERROR_GENERIC;
     }
+
+    *p_spm_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
 
     return TFM_HAL_SUCCESS;
 }
@@ -125,6 +131,12 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
             return TFM_HAL_ERROR_GENERIC;
         }
     }
+
+    if (privileged == true) {
+        *p_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
+        return TFM_HAL_SUCCESS;
+    }
+
     partition_attrs = ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
                         HANDLE_ATTR_PRIV_MASK;
     partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &
