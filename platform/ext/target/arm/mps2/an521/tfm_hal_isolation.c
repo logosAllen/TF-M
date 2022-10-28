@@ -28,6 +28,8 @@
 
 /* It can be retrieved from the MPU_TYPE register. */
 #define MPU_REGION_NUM                  8
+#define PROT_BOUNDARY_VAL \
+    ((1U << HANDLE_ATTR_PRIV_POS) & HANDLE_ATTR_PRIV_MASK)
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 static uint32_t n_configured_regions = 0;
@@ -283,7 +285,8 @@ fih_int tfm_hal_verify_static_boundaries(void)
 }
 #endif /* TFM_FIH_PROFILE_ON */
 
-FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(void)
+FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(
+                                                uintptr_t *p_spm_boundary)
 {
     fih_int fih_rc = FIH_FAILURE;
     /* Set up isolation boundaries between SPE and NSPE */
@@ -331,6 +334,8 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(void)
         FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
+
+    *p_spm_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
 
     FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
 }
@@ -437,6 +442,7 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
                 if (fih_not_eq(fih_rc, fih_int_encode(ARM_DRIVER_OK))) {
                     FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
                 }
+                continue;
             } else {
                 FIH_CALL(ppc_en_secure_unpriv, fih_rc,
                          plat_data_ptr->periph_ppc_bank,
@@ -475,6 +481,11 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
 #endif
     }
 #endif /* CONFIG_TFM_MMIO_REGION_ENABLE == 1 */
+
+    if (privileged == true) {
+        *p_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
+        return TFM_HAL_SUCCESS;
+    }
 
 #if TFM_LVL == 3
     partition_attrs <<= HANDLE_PER_ATTR_BITS;

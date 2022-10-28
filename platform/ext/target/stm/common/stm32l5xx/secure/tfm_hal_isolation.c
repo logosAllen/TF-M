@@ -29,6 +29,9 @@
 
 /* It can be retrieved from the MPU_TYPE register. */
 #define MPU_REGION_NUM                  8
+#define PROT_BOUNDARY_VAL \
+    ((1U << HANDLE_ATTR_PRIV_POS) & HANDLE_ATTR_PRIV_MASK)
+
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 static uint32_t n_configured_regions = 0;
 struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
@@ -148,7 +151,8 @@ const struct mpu_armv8m_region_cfg_t region_cfg[] = {
 #endif /* TFM_LVL == 3 */
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
-enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
+enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(
+                                            uintptr_t *p_spm_boundary)
 {
     /* Set up isolation boundaries between SPE and NSPE */
     gtzc_init_cfg();
@@ -207,6 +211,8 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
         return TFM_HAL_ERROR_GENERIC;
     }
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
+
+    *p_spm_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
 
     return TFM_HAL_SUCCESS;
 }
@@ -323,6 +329,11 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
             partition_attrs |= HANDLE_ATTR_RW_POS;
         }
 #endif
+    }
+
+    if (privileged) {
+        *p_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
+        return TFM_HAL_SUCCESS;
     }
 
 #if TFM_LVL == 3
