@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd48ee1f_870f4ad0",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-10-28T05:57:00Z",
+      "side": 1,
+      "message": "Two questions:\n1. The TFM_PARTITION_TEST_SECURE_SERVICES is added to tfm_partition_defs (in test repo), should these two be added to it instead?\n2. Is tfm_partition_defs required anymore?",
+      "range": {
+        "startLine": 278,
+        "startChar": 8,
+        "endLine": 279,
+        "endChar": 61
+      },
+      "revId": "5dc062f9a8a9aa8b53e7cbf42bbe55c1f67a587a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
