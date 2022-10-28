@@ -27,6 +27,8 @@
 
 /* It can be retrieved from the MPU_TYPE register. */
 #define MPU_REGION_NUM                  8
+#define PROT_BOUNDARY_VAL \
+    ((1U << HANDLE_ATTR_PRIV_POS) & HANDLE_ATTR_PRIV_MASK)
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 static uint32_t n_configured_regions = 0;
@@ -47,7 +49,8 @@ REGION_DECLARE(Image$$, TFM_SP_META_PTR, $$ZI$$Limit);
 
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
-enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
+enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(
+                                            uintptr_t *p_spm_boundary)
 {
     /* Set up isolation boundaries between SPE and NSPE */
     sau_and_idau_cfg();
@@ -146,6 +149,8 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
                       HARDFAULT_NMI_ENABLE);
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
+    *p_spm_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
+
     return TFM_HAL_SUCCESS;
 }
 
@@ -217,6 +222,7 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
             if (privileged) {
                 ppc_clr_secure_unpriv(plat_data_ptr->periph_ppc_bank,
                                       plat_data_ptr->periph_ppc_loc);
+                continue;
             } else {
                 ppc_en_secure_unpriv(plat_data_ptr->periph_ppc_bank,
                                      plat_data_ptr->periph_ppc_loc);
@@ -242,6 +248,11 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
             }
         }
 #endif
+    }
+
+    if (privileged == true) {
+        *p_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
+        return TFM_HAL_SUCCESS;
     }
 
     partition_attrs = ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &

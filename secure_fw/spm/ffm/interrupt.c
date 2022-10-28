@@ -21,6 +21,8 @@
 
 #include "load/spm_load_api.h"
 
+extern uintptr_t spm_boundary;
+
 #if TFM_LVL != 1
 extern void tfm_flih_func_return(psa_flih_result_t result);
 
@@ -157,8 +159,7 @@ void spm_handle_interrupt(void *p_pt, const struct irq_load_info_t *p_ildi)
 #if TFM_LVL == 1
         flih_result = p_ildi->flih_func();
 #else
-        if (GET_PARTITION_PRIVILEGED_MODE(p_part->p_ldinf) ==
-                                                TFM_PARTITION_PRIVILEGED_MODE) {
+        if (p_part->boundary == spm_boundary) {
             flih_result = p_ildi->flih_func();
         } else {
             flih_result = tfm_flih_deprivileged_handling(
