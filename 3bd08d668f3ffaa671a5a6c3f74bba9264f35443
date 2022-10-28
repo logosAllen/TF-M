@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee40a954_18f477b6",
+        "filename": "platform/ext/target/arm/musca_b1/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-28T04:24:46Z",
+      "side": 0,
+      "message": "A minor concern: FWU depends on platform support and bootloader and therefore it is disabled by default unless platform explicitly enables it.\nSo far TF-M Profiles either disable FWU by default since only platforms can decide whether it is supported or not.\nIn other words, FWU might become special (different from other SPs) if it is removed here as it can only be enabled via command line or user-defined config file.\n\nI\u0027m wondering if we can add a PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT flag. Platform can set it here in config.cmake. Then Profiles enables FWU if this flag is set.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "3bd08d668f3ffaa671a5a6c3f74bba9264f35443",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
