@@ -22,6 +22,30 @@
       },
       "revId": "5dc062f9a8a9aa8b53e7cbf42bbe55c1f67a587a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef6ae37_455a1890",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-10-28T06:03:42Z",
+      "side": 1,
+      "message": "\u003e The TFM_PARTITION_TEST_SECURE_SERVICES is added to tfm_partition_defs (in test repo), should these two be added to it instead?\n\nTFM_PARTITION_TEST_SECURE_SERVICES is just a secure partition to trigger secure tests. It is irrelevant to whether a NS/S test is enabled.\n\n\u003e Is tfm_partition_defs required anymore?\nHmmm, it looks like I shall not put this two flags here.",
+      "parentUuid": "cd48ee1f_870f4ad0",
+      "range": {
+        "startLine": 278,
+        "startChar": 8,
+        "endLine": 279,
+        "endChar": 61
+      },
+      "revId": "5dc062f9a8a9aa8b53e7cbf42bbe55c1f67a587a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
