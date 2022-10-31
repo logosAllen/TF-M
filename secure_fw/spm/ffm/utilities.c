@@ -7,6 +7,7 @@
 #include <inttypes.h>
 #include "fih.h"
 #include "utilities.h"
+#include "tfm.h"
 #include "tfm_hal_platform.h"
 
 void tfm_core_panic(void)
