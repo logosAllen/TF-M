@@ -12,6 +12,7 @@
 #include <stdbool.h>
 #include "psa/client.h"
 #include "psa/service.h"
+#include "tfm.h"
 
 /**
  * \brief This function handles the specific programmer error cases.

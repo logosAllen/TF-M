@@ -8,6 +8,7 @@
 #define __PSA_INTERFACE_REDIRECT_H__
 
 #include "psa/framework_feature.h"
+#include "tfm.h"
 
 #if CONFIG_TFM_PSA_API_SUPERVISOR_CALL == 1
 
