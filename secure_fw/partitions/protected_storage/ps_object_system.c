@@ -152,7 +152,7 @@ static psa_status_t ps_write_object(uint32_t wrt_size)
                        PSA_STORAGE_FLAG_NONE);
 }
 
-#endif /* !PS_ENCRYPTION */
+#endif /* PS_ENCRYPTION == 0 */
 
 psa_status_t ps_system_prepare(void)
 {
