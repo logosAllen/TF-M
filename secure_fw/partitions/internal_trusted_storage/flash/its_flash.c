@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,8 +8,9 @@
 #include "its_flash.h"
 
 #include "flash_fs/its_flash_fs.h"
+#include "tfm.h"
 
-#ifdef ITS_RAM_FS
+#if (ITS_RAM_FS == 1)
 #ifndef ITS_RAM_FS_SIZE
 #error "ITS_RAM_FS_SIZE must be defined by the target in flash_layout.h"
 #endif
