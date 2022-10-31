@@ -30,6 +30,9 @@ target_include_directories(tfm_config
 
 target_compile_definitions(tfm_config
     INTERFACE
+        $<$<STREQUAL:${PS_CRYPTO_AEAD_ALG},PSA_ALG_GCM>:PS_CRYPTO_AEAD_ALG_GCM>
+        $<$<STREQUAL:${PS_CRYPTO_AEAD_ALG},PSA_ALG_CCM>:PS_CRYPTO_AEAD_ALG_CCM>
+        $<$<BOOL:${PS_ENCRYPTION}>:PS_ENCRYPTION>
         $<$<BOOL:${CRYPTO_HW_ACCELERATOR}>:CRYPTO_HW_ACCELERATOR>
         $<$<BOOL:${TEST_PSA_API}>:TEST_PSA_API=${TEST_PSA_API}>
         $<$<STREQUAL:${TEST_PSA_API},CRYPTO>:PSA_API_TEST_CRYPTO>
