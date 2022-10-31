@@ -132,8 +132,8 @@ DEFAULT_IRQ_HANDLER(FLEXCOMM8_IRQHandler)
 #pragma GCC diagnostic ignored "-Wpedantic"
 #endif
 
-extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
-       const VECTOR_TABLE_Type __VECTOR_TABLE[] __VECTOR_TABLE_ATTRIBUTE = {
+extern const VECTOR_TABLE_Type __Vectors[];
+       const VECTOR_TABLE_Type __Vectors[] __VECTOR_TABLE_ATTRIBUTE = {
   (VECTOR_TABLE_Type)(&__INITIAL_SP),            /*      Initial Stack Pointer */
   Reset_Handler,                     /* Reset Handler */
   NMI_Handler,                       /* NMI Handler*/
