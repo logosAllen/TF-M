@@ -30,5 +30,8 @@
 /* Only enable multi-part operations in Hash, MAC, AEAD and symmetric ciphers, to optimize memory footprint in resource-constrained devices */
 #define CRYPTO_SINGLE_PART_FUNCS_DISABLED   1
 
+/* Size of the ITS internal data transfer buffer */
+#define ITS_BUF_SIZE                        32
+
 
 #endif /* __CONFIG_PROFILE_SMALL_H__ */

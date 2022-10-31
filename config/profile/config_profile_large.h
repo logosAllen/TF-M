@@ -8,4 +8,9 @@
 #ifndef __CONFIG_PROFILE_LARGE_H__
 #define __CONFIG_PROFILE_LARGE_H__
 
+
+/* Size of the ITS internal data transfer buffer */
+#define ITS_BUF_SIZE                        64
+
+
 #endif /* __CONFIG_PROFILE_LARGE_H__ */

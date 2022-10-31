@@ -10,6 +10,7 @@
 #include <stdbool.h>
 
 #include "psa/storage_common.h"
+#include "tfm.h"
 #include "tfm_internal_trusted_storage.h"
 #include "its_utils.h"
 

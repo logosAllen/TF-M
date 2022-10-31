@@ -45,6 +45,7 @@ endif()
 target_compile_definitions(tfm_config
     INTERFACE
         $<$<BOOL:${TEST_PSA_API}>:${TEST_PSA_API}>
+        $<$<STREQUAL:${TEST_PSA_API},CRYPTO>:PSA_API_TEST_CRYPTO>
         $<$<STREQUAL:${CRYPTO_HW_ACCELERATOR_TYPE},cc312>:CRYPTO_HW_ACCELERATOR_CC312>
 )
 
