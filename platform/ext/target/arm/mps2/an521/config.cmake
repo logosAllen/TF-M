@@ -16,6 +16,9 @@ set(PLATFORM_HAS_ISOLATION_L3_SUPPORT ON    CACHE BOOL    "Platform supports Iso
 set(PLATFORM_SLIH_IRQ_TEST_SUPPORT    ON    CACHE BOOL    "Platform supports SLIH IRQ tests")
 set(PLATFORM_FLIH_IRQ_TEST_SUPPORT    ON    CACHE BOOL    "Platform supports FLIH IRQ tests")
 
+# This is a reference platform that can easily accomodate the RSASSA-PSS test in the Crypto regression
+set(TFM_CRYPTO_TEST_ALG_RSASSA_PSS_VERIFICATION ON    CACHE BOOL    "Enable the RSASSA-PSS verification test")
+
 # Make FLIH IRQ test as the default IRQ test on AN521
 set(TEST_NS_SLIH_IRQ                  OFF   CACHE BOOL    "Whether to build NS regression Second-Level Interrupt Handling tests")
 
