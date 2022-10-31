@@ -109,7 +109,11 @@
 #define S_DATA_LIMIT    (S_DATA_START + S_DATA_SIZE - 1)
 
 /* Size of vector table: 75 interrupt handlers + 4 bytes MPS initial value */
+#if defined(__ICCARM__)
+#define S_CODE_VECTOR_TABLE_SIZE    (0x170) //IAR adds 0x40 (vector_table_M.s)
+#else
 #define S_CODE_VECTOR_TABLE_SIZE    (0x130)
+#endif
 
 /* Non-secure regions */
 #define NS_IMAGE_PRIMARY_AREA_OFFSET \
