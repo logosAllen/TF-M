@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include "config_impl.h"
 #include "current.h"
+#include "tfm.h"
 #include "tfm_arch.h"
 #include "lists.h"
 #include "thread.h"
