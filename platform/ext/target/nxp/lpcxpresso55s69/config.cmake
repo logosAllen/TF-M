@@ -19,6 +19,7 @@ set(NXP_SDK_GIT_TAG                     "MCUX_2.10.0"   CACHE STRING    "The ver
 set(PLATFORM_DEFAULT_ATTEST_HAL         OFF             CACHE BOOL      "Use default attest hal implementation.")
 
 ############################ Partitions ########################################
+#TODO: Use header file
 set(PS_NUM_ASSETS                       "5"             CACHE STRING    "The maximum number of assets to be stored in the Protected Storage area")
 set(PS_MAX_ASSET_SIZE                   "512"           CACHE STRING    "The maximum asset size to be stored in the Protected Storage area")
 

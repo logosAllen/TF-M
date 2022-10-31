@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,6 +11,7 @@
 #include <stdint.h>
 
 #include "psa/protected_storage.h"
+#include "tfm.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,7 +24,7 @@ extern "C" {
  */
 struct ps_obj_table_info_t {
     uint32_t fid;      /*!< File ID in the file system */
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     uint8_t *tag;      /*!< Pointer to the MAC value of AEAD object */
 #else
     uint32_t version;  /*!< Object version */

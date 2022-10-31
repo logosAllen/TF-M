@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,7 +12,8 @@
 
 #include "cmsis_compiler.h"
 #include "psa/internal_trusted_storage.h"
-#ifdef PS_ENCRYPTION
+#include "tfm.h"
+#if (PS_ENCRYPTION == 1)
 #include "ps_encrypted_object.h"
 #endif
 #include "ps_object_defs.h"
@@ -20,7 +21,7 @@
 #include "ps_utils.h"
 #include "tfm_ps_req_mngr.h"
 
-#ifndef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 0)
 /* Gets the size of object written to the object system below */
 #define PS_OBJECT_SIZE(max_size) (PS_OBJECT_HEADER_SIZE + (max_size))
 #define PS_OBJECT_START_POSITION  0
@@ -47,7 +48,7 @@ __STATIC_INLINE void ps_init_empty_object(
     /* Set all object data to 0 */
     (void)memset(obj, PS_DEFAULT_EMPTY_BUFF_VAL, PS_MAX_OBJECT_SIZE);
 
-#ifndef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 0)
     /* Initialize object version */
     obj->header.version = 0;
 #endif
@@ -78,7 +79,7 @@ static psa_status_t ps_remove_old_data(uint32_t old_fid)
     return psa_its_remove(old_fid);
 }
 
-#ifndef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 0)
 enum read_type_t {
     READ_HEADER_ONLY = 0,
     READ_ALL_OBJECT,
@@ -152,7 +153,7 @@ static psa_status_t ps_write_object(uint32_t wrt_size)
                        PSA_STORAGE_FLAG_NONE);
 }
 
-#endif /* !PS_ENCRYPTION */
+#endif /* PS_ENCRYPTION == 0 */
 
 psa_status_t ps_system_prepare(void)
 {
@@ -165,7 +166,7 @@ psa_status_t ps_system_prepare(void)
      */
     err = ps_object_table_init(g_ps_object.data);
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     g_obj_tbl_info.tag = g_ps_object.header.crypto.ref.tag;
 #endif
 
@@ -187,7 +188,7 @@ psa_status_t ps_object_read(psa_storage_uid_t uid, int32_t client_id,
     }
 
     /* Read object */
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     g_ps_object.header.crypto.ref.uid = uid;
     g_ps_object.header.crypto.ref.client_id = client_id;
 
@@ -230,7 +231,7 @@ psa_status_t ps_object_create(psa_storage_uid_t uid, int32_t client_id,
     uint32_t old_fid = PS_INVALID_FID;
     uint32_t fid_am_reserved = 1;
 
-#ifndef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 0)
     uint32_t wrt_size;
 #endif
 
@@ -244,7 +245,7 @@ psa_status_t ps_object_create(psa_storage_uid_t uid, int32_t client_id,
      */
     err = ps_object_table_get_obj_tbl_info(uid, client_id, &g_obj_tbl_info);
     if (err == PSA_SUCCESS) {
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
         /* Read the object */
         g_ps_object.header.crypto.ref.uid = uid;
         g_ps_object.header.crypto.ref.client_id = client_id;
@@ -299,7 +300,7 @@ psa_status_t ps_object_create(psa_storage_uid_t uid, int32_t client_id,
         goto clear_data_and_return;
     }
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     g_ps_object.header.crypto.ref.uid = uid;
     g_ps_object.header.crypto.ref.client_id = client_id;
 
@@ -348,7 +349,7 @@ psa_status_t ps_object_write(psa_storage_uid_t uid, int32_t client_id,
     psa_status_t err;
     uint32_t old_fid;
 
-#ifndef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 0)
     uint32_t wrt_size;
 #endif
 
@@ -361,7 +362,7 @@ psa_status_t ps_object_write(psa_storage_uid_t uid, int32_t client_id,
     }
 
     /* Read the object */
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     g_ps_object.header.crypto.ref.uid = uid;
     g_ps_object.header.crypto.ref.client_id = client_id;
 
@@ -414,7 +415,7 @@ psa_status_t ps_object_write(psa_storage_uid_t uid, int32_t client_id,
         goto clear_data_and_return;
     }
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     g_ps_object.header.crypto.ref.uid = uid;
     g_ps_object.header.crypto.ref.client_id = client_id;
 
@@ -466,7 +467,7 @@ psa_status_t ps_object_get_info(psa_storage_uid_t uid, int32_t client_id,
         return err;
     }
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     g_ps_object.header.crypto.ref.uid = uid;
     g_ps_object.header.crypto.ref.client_id = client_id;
 
@@ -502,7 +503,7 @@ psa_status_t ps_object_delete(psa_storage_uid_t uid, int32_t client_id)
         return err;
     }
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     g_ps_object.header.crypto.ref.uid = uid;
     g_ps_object.header.crypto.ref.client_id = client_id;
 

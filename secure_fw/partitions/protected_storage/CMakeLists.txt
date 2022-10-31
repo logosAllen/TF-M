@@ -32,8 +32,8 @@ target_sources(tfm_app_rot_partition_ps
         ps_object_system.c
         ps_object_table.c
         ps_utils.c
-        $<$<BOOL:${PS_ENCRYPTION}>:crypto/ps_crypto_interface.c>
-        $<$<BOOL:${PS_ENCRYPTION}>:ps_encrypted_object.c>
+        crypto/ps_crypto_interface.c
+        ps_encrypted_object.c
         # The test_ps_nv_counters.c will be used instead, when PS secure test is
         # ON and PS_TEST_NV_COUNTERS is ON
         $<$<NOT:$<AND:$<BOOL:${TEST_S_PS}>,$<BOOL:${PS_TEST_NV_COUNTERS}>>>:nv_counters/ps_nv_counters.c>

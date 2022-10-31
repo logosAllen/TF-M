@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,8 +11,9 @@
 #include <stdint.h>
 
 #include "psa/protected_storage.h"
+#include "tfm.h"
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
 #include "crypto/ps_crypto_interface.h"
 #endif
 
@@ -33,7 +34,7 @@ struct ps_object_info_t {
  * \brief Metadata attached as a header to object data before storage.
  */
 struct ps_obj_header_t {
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     union ps_crypto_t crypto;     /*!< Crypto metadata */
 #else
     uint32_t version;              /*!< Object version */

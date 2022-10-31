@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -15,6 +15,7 @@
 #include "nv_counters/ps_nv_counters.h"
 #include "psa/internal_trusted_storage.h"
 #include "ps_utils.h"
+#include "tfm.h"
 #include "tfm_ps_defs.h"
 
 /* FIXME: Duplicated from flash info */
@@ -33,7 +34,7 @@
  * \brief Object table information structure.
  */
 struct ps_obj_table_entry_t {
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     uint8_t tag[PS_TAG_LEN_BYTES];  /*!< MAC value of AEAD object */
 #else
     uint32_t version;               /*!< File version */
@@ -54,13 +55,13 @@ struct ps_obj_table_entry_t {
  * \brief Object table structure.
  */
 struct ps_obj_table_t {
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
   union ps_crypto_t crypto;      /*!< Crypto metadata. */
 #endif
 
   uint8_t version;               /*!< PS object system version. */
 
-#ifndef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 0)
   uint8_t swap_count;            /*!< Swap counter to distinguish 2 different
                                   *   object tables.
                                   */
@@ -148,7 +149,7 @@ static struct ps_obj_table_ctx_t ps_obj_table_ctx;
 #define PS_CRYPTO_ASSOCIATED_DATA(crypto) ((uint8_t *)crypto + \
                                             PS_NON_AUTH_OBJ_TABLE_SIZE)
 
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 1)
 #define PS_OBJ_TABLE_AUTH_DATA_SIZE (PS_OBJ_TABLE_SIZE - \
                                      PS_NON_AUTH_OBJ_TABLE_SIZE)
 
@@ -203,7 +204,7 @@ struct ps_obj_table_init_ctx_t {
                                                              *   table X is
                                                              *   valid
                                                              */
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 1)
     uint32_t nvc_1;        /*!< Non-volatile counter value 1 */
     uint32_t nvc_3;        /*!< Non-volatile counter value 3 */
 #endif /* PS_ROLLBACK_PROTECTION */
@@ -277,8 +278,8 @@ __STATIC_INLINE psa_status_t ps_object_table_fs_write_table(
     return PSA_SUCCESS;
 }
 
-#ifdef PS_ENCRYPTION
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ENCRYPTION == 1)
+#if (PS_ROLLBACK_PROTECTION == 1)
 /**
  * \brief Aligns all PS non-volatile counters.
  *
@@ -514,7 +515,7 @@ __STATIC_INLINE void ps_object_table_authenticate_ctx_tables(
     }
 }
 #endif /* PS_ROLLBACK_PROTECTION */
-#endif /* PS_ENCRYPTION */
+#endif /* PS_ENCRYPTION == 1 */
 
 /**
  * \brief Saves object table in the persistent memory.
@@ -528,7 +529,7 @@ static psa_status_t ps_object_table_save_table(
 {
     psa_status_t err;
 
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 1)
     uint32_t nvc_1 = 0;
 
     err = ps_increment_nv_counter(TFM_PS_NV_COUNTER_1);
@@ -554,14 +555,14 @@ static psa_status_t ps_object_table_save_table(
     }
 #endif /* PS_ROLLBACK_PROTECTION */
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     /* Set object table key */
     err = ps_crypto_setkey(ps_table_key_label, sizeof(ps_table_key_label));
     if (err != PSA_SUCCESS) {
         return err;
     }
 
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 1)
     /* Generate authentication tag from the current table content and PS
      * NV counter 1.
      */
@@ -580,11 +581,11 @@ static psa_status_t ps_object_table_save_table(
     if (err != PSA_SUCCESS) {
         return err;
     }
-#endif /* PS_ENCRYPTION */
+#endif /* PS_ENCRYPTION == 1 */
 
     err = ps_object_table_fs_write_table(obj_table);
 
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 1)
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -631,7 +632,7 @@ __STATIC_INLINE void ps_object_table_validate_version(
 static psa_status_t ps_set_active_object_table(
                                 const struct ps_obj_table_init_ctx_t *init_ctx)
 {
-#ifndef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 0)
     uint8_t table0_swap_count =
                              init_ctx->p_table[PS_OBJ_TABLE_IDX_0]->swap_count;
     uint8_t table1_swap_count =
@@ -671,7 +672,7 @@ static psa_status_t ps_set_active_object_table(
         return PSA_SUCCESS;
     }
 
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 1)
     if (init_ctx->table_state[PS_OBJ_TABLE_IDX_1] ==
                                                     PS_OBJ_TABLE_NVC_1_VALID) {
         /* Table 0 is invalid, the active one is table 1 */
@@ -841,7 +842,7 @@ psa_status_t ps_object_table_init(uint8_t *obj_data)
     struct ps_obj_table_init_ctx_t init_ctx = {
         .p_table = {&ps_obj_table_ctx.obj_table, NULL},
         .table_state = {PS_OBJ_TABLE_VALID, PS_OBJ_TABLE_VALID},
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 1)
         .nvc_1 = 0U,
         .nvc_3 = 0U,
 #endif /* PS_ROLLBACK_PROTECTION */
@@ -852,14 +853,14 @@ psa_status_t ps_object_table_init(uint8_t *obj_data)
     /* Read table from the file system */
     ps_object_table_fs_read_table(&init_ctx);
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     /* Set object table key */
     err = ps_crypto_setkey(ps_table_key_label, sizeof(ps_table_key_label));
     if (err != PSA_SUCCESS) {
         return err;
     }
 
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 1)
     /* Authenticate table */
     err = ps_object_table_nvc_authenticate(&init_ctx);
     if (err != PSA_SUCCESS) {
@@ -874,7 +875,7 @@ psa_status_t ps_object_table_init(uint8_t *obj_data)
     if (err != PSA_SUCCESS) {
         return err;
     }
-#endif /* PS_ENCRYPTION */
+#endif /* PS_ENCRYPTION == 1 */
 
     /* Check tables version */
     ps_object_table_validate_version(&init_ctx);
@@ -891,7 +892,7 @@ psa_status_t ps_object_table_init(uint8_t *obj_data)
         return err;
     }
 
-#ifdef PS_ROLLBACK_PROTECTION
+#if (PS_ROLLBACK_PROTECTION == 1)
     /* Align PS NV counters */
     err = ps_object_table_align_nv_counters(init_ctx.nvc_1);
     if (err != PSA_SUCCESS) {
@@ -899,7 +900,7 @@ psa_status_t ps_object_table_init(uint8_t *obj_data)
     }
 #endif /* PS_ROLLBACK_PROTECTION */
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     ps_crypto_set_iv(&ps_obj_table_ctx.obj_table.crypto);
 #endif
 
@@ -953,11 +954,11 @@ psa_status_t ps_object_table_set_obj_tbl_info(psa_storage_uid_t uid,
     uint32_t idx = 0;
     uint32_t backup_idx = 0;
     struct ps_obj_table_entry_t backup_entry = {
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
         .tag = {0U},
 #else
         .version = 0U,
-#endif /* PS_ENCRYPTION */
+#endif /* PS_ENCRYPTION == 1 */
         .uid = TFM_PS_INVALID_UID,
         .client_id = 0,
     };
@@ -980,7 +981,7 @@ psa_status_t ps_object_table_set_obj_tbl_info(psa_storage_uid_t uid,
     p_table->obj_db[idx].client_id = client_id;
 
     /* Add new object information */
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     (void)memcpy(p_table->obj_db[idx].tag, obj_tbl_info->tag,
                  PS_TAG_LEN_BYTES);
 #else
@@ -1016,7 +1017,7 @@ psa_status_t ps_object_table_get_obj_tbl_info(psa_storage_uid_t uid,
 
     obj_tbl_info->fid = PS_OBJECT_FS_ID(idx);
 
-#ifdef PS_ENCRYPTION
+#if (PS_ENCRYPTION == 1)
     (void)memcpy(obj_tbl_info->tag, p_table->obj_db[idx].tag,
                  PS_TAG_LEN_BYTES);
 #else
