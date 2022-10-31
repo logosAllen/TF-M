@@ -37,5 +37,8 @@
 /* Size of the ITS internal data transfer buffer */
 #define ITS_BUF_SIZE                        32
 
+/* The maximal number of secure services that are connected or requested at the same time */
+#define CONFIG_TFM_CONN_HANDLE_MAX_NUM      3
+
 
 #endif /* __CONFIG_PROFILE_SMALL_H__ */
