@@ -16,6 +16,24 @@
       "message": "Interesting. Why other platforms do not require this definition?",
       "revId": "8a413b85acabe129e106babae170cc6f99be3a66",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179d001d_7c6d50e6",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/startup_lpcxpresso55s69.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-11-01T12:47:13Z",
+      "side": 1,
+      "message": "Most of the platforms trying to use the CMSIS macros/templates.\n\nWhy this definition is required?\n\nBecause of this line:\nhttps://github.com/NXPmicro/mcux-sdk/blob/main/devices/LPC55S69/system_LPC55S69_cm33_core0.c#L261\nYou can see a hardcoded, compiler dependent extern variable here. CMSIS provides macros, to prevent this compatibility issue (__VECTOR_TABLE in this case).\n\nPlease check the CM33 system code, for reference:\nhttps://github.com/ARM-software/CMSIS_5/blob/5.9.0/Device/ARM/ARMCM33/Source/system_ARMCM33.c#L80\n\nVector table define using the same macro:\nhttps://github.com/ARM-software/CMSIS_5/blob/5.9.0/Device/ARM/ARMCM33/Source/startup_ARMCM33.c#L91\n\nI would like to suggest that this should be fixed in the nxp mcu sdk, after that we can revert this change, because this definition won\u0027t needed anymore.",
+      "parentUuid": "f9e9acde_1f590ea0",
+      "revId": "8a413b85acabe129e106babae170cc6f99be3a66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
