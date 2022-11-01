@@ -107,7 +107,10 @@ int main(void)
      * Prioritise secure exceptions to avoid NS being able to pre-empt
      * secure SVC or SecureFault. Do it before PSA API initialization.
      */
-    tfm_arch_set_secure_exception_priorities();
+    FIH_CALL(tfm_arch_set_secure_exception_priorities, fih_rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+         tfm_core_panic();
+    }
 
     /* Move to handler mode for further SPM initialization. */
     tfm_core_handler_mode();
