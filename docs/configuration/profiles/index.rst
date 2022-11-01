@@ -27,7 +27,9 @@ TF-M Profiles details are discussed in the links below.
     :maxdepth: 1
     :glob:
 
-    *
+     Small <tfm_profile_small>
+     Medium <tfm_profile_medium>
+     Large <tfm_profile_large>
 
 --------------
 
