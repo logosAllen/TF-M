@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d85dda0_31ef3250",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2022-11-01T07:59:31Z",
+      "side": 1,
+      "message": "0x130 worked for all compilers including IAR before. \nStrange, why does IAR require additional 0x30 now? What has changed? Added a dead vector table or aligning?\n\nIt looks like TFM has to fix its IAR linker files, as IAR \"now\" adds two vector tables: https://e2e.ti.com/support/microcontrollers/arm-based-microcontrollers-group/arm-based-microcontrollers/f/arm-based-microcontrollers-forum/432871/problem-running-example-code-with-c-and-i-jet-probe",
+      "revId": "0aeca6c3bb1b1a5f33fab127dd648ff352ea3a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
