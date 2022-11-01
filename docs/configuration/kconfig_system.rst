@@ -1,3 +1,5 @@
+.. _Kconfig_system:
+
 ##################
 The Kconfig System
 ##################
