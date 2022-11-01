@@ -1,3 +1,5 @@
+.. _Header_configuration:
+
 #############################
 The Header File Config System
 #############################
