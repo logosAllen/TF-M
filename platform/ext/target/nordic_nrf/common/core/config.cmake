@@ -25,7 +25,6 @@ set(NULL_POINTER_EXCEPTION_DETECTION    FALSE       CACHE BOOL
 
 
 # Not supported for nRF platforms.
-set(ATTEST_INCLUDE_OPTIONAL_CLAIMS      OFF         CACHE BOOL "")
 set(CRYPTO_NV_SEED                      OFF         CACHE BOOL "Use stored NV seed to provide entropy")
 
 set(PLATFORM_SLIH_IRQ_TEST_SUPPORT      ON          CACHE BOOL    "Platform supports SLIH IRQ tests")
