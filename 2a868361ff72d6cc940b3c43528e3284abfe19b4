@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a3a4f9_1b9d3e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "Nice to see how quickly this is following the publication of the specification!",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb926ac_ae9b6f34",
+        "filename": "docs/technical_references/design_docs/media/fwu-states.svg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "It might be good to update this with the 1.0-beta published SVG file: https://arm-software.github.io/psa-api/fwu/1.0/_images/fwu-states.svg\n\nThat version renders better across platforms.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "076b8829_df0dbc85",
@@ -49,6 +83,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33e55e12_222ee941",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "manifest cannot be NULL as it is passed by value. Was manifest meant to be a const pointer?",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700c765d_d2258aad",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "Most of this file has been taken from a pre-release of the reference header file. The published 1.0-beta header file is more naturally sequenced (instead of alphabetically by API element), and is easier to read as related API elements are grouped together. See https://github.com/ARM-software/psa-api/blob/main/headers/fwu/1.0/psa/update.h",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5894a112_c2dbe685",
         "filename": "interface/include/psa/update.h",
         "patchSetId": 2
@@ -72,6 +140,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "110c6cf2_8bb23f94",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "It is not clear what this structure is for - it is not referenced in the API?",
+      "parentUuid": "5894a112_c2dbe685",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2e935b_09f25d4d",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "PSA_FWU_MAX_DIGEST_SIZE is no longer defined by the Firmware Update API. It is recommended not to use the PSA_ prefix for implementation-defined API elements.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f0fa023_94551a03",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 2
@@ -83,6 +192,143 @@
       "writtenOn": "2022-11-02T15:06:35Z",
       "side": 1,
       "message": "PSA_ERROR_GENERIC_ERROR is  not in the list of return value for psa_fwu_write in the spec 1.0 and neither in the section 5.4.1 Common status codes. I think return value cannot be outside the list defined in the spec. (this error is returned several time in the file ...)",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3f3e10_9bcd1c63",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "This looks like PSA_ERROR_STORAGE_FAILURE would be appropriate here: https://arm-software.github.io/psa-api/status-code/1.0/api/status-codes.html#c.PSA_ERROR_STORAGE_FAILURE",
+      "parentUuid": "7f0fa023_94551a03",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ad05d0_14b6bd91",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "If persistent storage cannot be read or written, it is recommended that PSA_ERROR_STORAGE_ERROR is returned rather than the imprecise GENERIC_ERROR.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670ad9a2_a3604368",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "If the stored data is corrupted then the recommended status code is PSA_ERROR_DATA_CORRUPT, see  https://arm-software.github.io/psa-api/status-code/1.0/api/status-codes.html#c.PSA_ERROR_DATA_CORRUPT",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ac9b3a_6707c75e",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "The implementation assumes that the component Ids are sequential values from 0 to FWU_COMPONENT_ID_MAX. If this is a design constraint on the component Ids, then it would make more sense for this array to be directly indexed by the component Id, rather than have the entries lazily allocated to components during use?\n\nSuch a design would simplify the logic here as the array does not need to be searched for the matching cached component information.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ffa469_3d5c43bc",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "If there are two or more images being concurrently installed, it is possible that a dependency check failure in the second component will leave the first component image as STAGED but the second as CANDIDATE.\n\nThis is incorrect, as a system reboot at this point (for any reason) will result in the bootloader installing just the one image (in STAGED state), and not the other. This breaks the expectation of the Update client.\n\nIf any of the CANDIDATE components have a missing dependency when psa_fwu_install() is called, then _all_ of them remain in CANDIDATE state. See https://arm-software.github.io/psa-api/fwu/1.0/api/api.html#c.psa_fwu_install: the key statement is \"If this verification fails, then PSA_ERROR_DEPENDENCY_NEEDED is returned, and the components will remain in CANDIDATE state\". Perhaps this needs clarifying to precisely identify what \"the components\" refers to? - it is intended to mean \"all the components that were in CANDIDATE state when psa_fwu_intall() was called\".",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2c4472_5a95cf4c",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "You could store the returned error status in the .error field here.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50940863_7e07eb71",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "What happens if there is an error during the bootloader, when trying to complete the installation and execution of a pending image? The Firmware Update API expects that a STAGED image would become FAILED in that situation, and a reason for error provided.\n\nWhat happens if the final installation succeeds in the bootloader, and the new image does not need a TRIAL? The Firmware Update API expects that the new image state is UPDATED, and the component will need to be cleaned by the Update client.\n\nAlthough in both of these it might be simpler to just clean up in the bootloader and report READY for the component; it is harder for the Update client to determine what happened once it restarts, and can lose the reason for failure.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a723d8bc_6accdc5a",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-02T23:39:58Z",
+      "side": 1,
+      "message": "This file is not listed in the design document.\n\nIt also looks like a duplicate of the NSPE interface implementation.",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
