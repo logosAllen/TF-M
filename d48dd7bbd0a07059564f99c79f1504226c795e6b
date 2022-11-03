@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "639fd986_3b773e63",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-03T07:19:48Z",
+      "side": 1,
+      "message": "Also, it should be explicitly linked by the module targets in the following patches.",
+      "parentUuid": "922bfe5c_57b9e0e6",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cfaa5bf_571311a9",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 1
