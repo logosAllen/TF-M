@@ -90,6 +90,46 @@
       },
       "revId": "1f2e82ce4330bb43ec345ef5a4aeb00e5da915fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37696daa_507ea5e2",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-03T02:45:55Z",
+      "side": 1,
+      "message": "These verifications seem to be needed only when FIH is enabled. Please define a specific function for them. Please take \u0027tfm_hal_verify_static_boundaries\u0027 in AN521 as a reference.",
+      "revId": "1f2e82ce4330bb43ec345ef5a4aeb00e5da915fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be868576_fd1e83d9",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-03T02:45:55Z",
+      "side": 1,
+      "message": "Does other checks also need this delay?\n\nBTW, if TFM_FIH_PROFILE is HIGH, there will be fih_delay in FIH_CALL. So every function called via FIH_CALL will be protected by fih_delay and no explicit delay protection is needed any more.",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 13
+      },
+      "revId": "1f2e82ce4330bb43ec345ef5a4aeb00e5da915fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
