@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c7f93a_a85c3e1a",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-03T08:54:35Z",
+      "side": 0,
+      "message": "I believe you can remove these codes, and the manifest_attribute_to_int as well.",
+      "range": {
+        "startLine": 391,
+        "startChar": 8,
+        "endLine": 395,
+        "endChar": 93
+      },
+      "revId": "67de385c821044be3ad625634cf3b2a63277b3db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
