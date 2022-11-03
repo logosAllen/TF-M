@@ -9,8 +9,31 @@
 #include "tfm_plat_defs.h"
 #include "tfm_plat_test.h"
 #include "device_definition.h"
+#include "platform_base_address.h"
 
 #define TIMER_RELOAD_VALUE          (16*1024*1024)
+
+static const struct timer_cmsdk_dev_cfg_t CMSDK_TIMER0_DEV_CFG_S = {
+    .base = CMSDK_TIMER0_BASE_S
+};
+static struct timer_cmsdk_dev_data_t CMSDK_TIMER0_DEV_DATA_S = {
+    .is_initialized = 0
+};
+struct timer_cmsdk_dev_t CMSDK_TIMER0_DEV_S = {
+    &(CMSDK_TIMER0_DEV_CFG_S),
+    &(CMSDK_TIMER0_DEV_DATA_S)
+};
+
+static const struct timer_cmsdk_dev_cfg_t CMSDK_TIMER1_DEV_CFG_NS = {
+    .base = CMSDK_TIMER1_BASE_NS
+};
+static struct timer_cmsdk_dev_data_t CMSDK_TIMER1_DEV_DATA_NS = {
+    .is_initialized = 0
+};
+struct timer_cmsdk_dev_t CMSDK_TIMER1_DEV_NS = {
+    &(CMSDK_TIMER1_DEV_CFG_NS),
+    &(CMSDK_TIMER1_DEV_DATA_NS)
+};
 
 void tfm_plat_test_secure_timer_start(void)
 {
@@ -20,6 +43,10 @@ void tfm_plat_test_secure_timer_start(void)
     timer_cmsdk_set_reload_value(&CMSDK_TIMER0_DEV_S, TIMER_RELOAD_VALUE);
     timer_cmsdk_enable(&CMSDK_TIMER0_DEV_S);
     timer_cmsdk_enable_interrupt(&CMSDK_TIMER0_DEV_S);
+}
+
+void tfm_plat_test_secure_timer_clear_intr(void) {
+    timer_cmsdk_clear_interrupt(&CMSDK_TIMER0_DEV_S);
 }
 
 void tfm_plat_test_secure_timer_stop(void)

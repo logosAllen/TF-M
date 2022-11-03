@@ -68,7 +68,6 @@ target_sources(platform_s
         nrfx_glue.c
         native_drivers/mpu_armv8m_drv.c
         native_drivers/spu.c
-        $<$<OR:$<BOOL:${TFM_S_REG_TEST}>,$<BOOL:${TFM_NS_REG_TEST}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
 )
 
 if (NRF_HW_INIT_RESET_ON_BOOT)
@@ -110,6 +109,22 @@ target_compile_options(platform_s
         ${COMPILER_CMSE_FLAG}
 )
 
+if (TEST_NS_FLIH_IRQ)
+target_sources(tfm_app_rot_partition_flih_test
+    PRIVATE
+        # FLIH test Partition accesses the timer as ARoT Partition.
+        plat_irq_test.c
+)
+endif()
+
+if (TEST_NS_SLIH_IRQ)
+target_sources(tfm_app_rot_partition_slih_test
+    PRIVATE
+        # SLIH test Partition accesses the timer as ARoT Partition.
+        plat_irq_test.c
+)
+endif()
+
 target_compile_definitions(platform_s
     PUBLIC
         $<$<BOOL:${TEST_PSA_API}>:PSA_API_TEST_ENABLED>
@@ -123,7 +138,6 @@ target_sources(platform_ns
         cmsis_drivers/Driver_USART.c
         ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
         nrfx_glue.c
-        plat_test.c
 )
 
 target_include_directories(platform_ns

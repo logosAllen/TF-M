@@ -230,37 +230,6 @@ struct syscounter_armv8_m_cntrl_dev_t SYSCOUNTER_CNTRL_ARMV8_M_DEV_S = {
     &(SYSCOUNTER_CNTRL_ARMV8_M_DEV_DATA_S)
 };
 
-/* System timers */
-static const struct systimer_armv8_m_dev_cfg_t SYSTIMER0_ARMV8_M_DEV_CFG_S
-#ifdef TEST_NS_SLIH_IRQ
-    TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_SLIH_TEST", "APP-ROT")
-#elif defined(TEST_NS_FLIH_IRQ)
-    TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_FLIH_TEST", "APP-ROT")
-#endif
-    = {
-    .base = SYSTIMER0_ARMV8_M_BASE_S,
-    .default_freq_hz = SYSTIMER0_ARMV8M_DEFAULT_FREQ_HZ
-};
-static struct systimer_armv8_m_dev_data_t SYSTIMER0_ARMV8_M_DEV_DATA_S
-#ifdef TEST_NS_SLIH_IRQ
-    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_SLIH_TEST", "APP-ROT")
-#elif defined(TEST_NS_FLIH_IRQ)
-    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_FLIH_TEST", "APP-ROT")
-#endif
-    = {
-    .is_initialized = false
-};
-struct systimer_armv8_m_dev_t SYSTIMER0_ARMV8_M_DEV_S
-#ifdef TEST_NS_SLIH_IRQ
-    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_SLIH_TEST", "APP-ROT")
-#elif defined(TEST_NS_FLIH_IRQ)
-    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_FLIH_TEST", "APP-ROT")
-#endif
-    = {
-    &(SYSTIMER0_ARMV8_M_DEV_CFG_S),
-    &(SYSTIMER0_ARMV8_M_DEV_DATA_S)
-};
-
 /* ARM MPC SIE 300 driver structures */
 /* Ranges controlled by this SRAM_MPC */
 static const struct mpc_sie_memory_range_t MPC_SRAM_RANGE_S = {

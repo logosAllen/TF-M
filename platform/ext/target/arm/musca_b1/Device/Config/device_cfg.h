@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2022 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -64,10 +64,8 @@
 #define UART1_PL011_NS
 
 /* CMSDK Timers */
-#define CMSDK_TIMER0_S
 #define CMSDK_TIMER0_NS
 #define CMSDK_TIMER1_S
-#define CMSDK_TIMER1_NS
 
 /* GFC-100 EFlash controller */
 #define GFC100_EFLASH0_S
