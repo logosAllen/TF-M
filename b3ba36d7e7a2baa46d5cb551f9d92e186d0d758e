@@ -70,6 +70,30 @@
       },
       "revId": "b3ba36d7e7a2baa46d5cb551f9d92e186d0d758e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f897c5d8_aa6e330b",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2022-11-03T10:05:56Z",
+      "side": 1,
+      "message": "Sorry, 2.1 should of been ``ALIGN(32) : ALIGN(128)`` - this gives following linking error: \n```\n[ 89%] Linking C executable ../bin/tfm_s.axf\nc:/infineon/tools/modustoolbox/tools_2.4/gcc/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld.exe: warning: start of section .gnu.sgstubs changed by 64\nMemory region         Used Size  Region Size  %age Used\n           FLASH:      123632 B       446 KB     27.07%\n             RAM:       56532 B         1 MB      5.39%\ncollect2.exe: error: ld returned 1 exit status\nmake[2]: *** [secure_fw/CMakeFiles/tfm_s.dir/build.make:251: bin/tfm_s.axf] Error 1\nmake[1]: *** [CMakeFiles/Makefile2:956: secure_fw/CMakeFiles/tfm_s.dir/all] Error 2\nmake: *** [Makefile:136: all] Error 2\n\n```\n\n`ALIGN(32) : ALIGN(64)` works for me for an521",
+      "parentUuid": "64772fe0_ad6be3d4",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "b3ba36d7e7a2baa46d5cb551f9d92e186d0d758e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
