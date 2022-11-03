@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fed8d414_21921f02",
+        "filename": "secure_fw/partitions/crypto/config_crypto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-03T10:25:22Z",
+      "side": 1,
+      "message": "There are two ways to set the stack size:\n1. Directly set \"stack_size: 0x1B00\" in manifest, so that it doesn\u0027t matter whether CRYPTO_STACK_SIZE is set in this header file. \n2. Set \"stack_size: CRYPTO_STACK_SIZE\" in manifest, and the size is set in this header file.",
+      "parentUuid": "15e5888d_58ade642",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "a207ef7d297e385a9dd564d100ccf8c23c436891",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57b69bda_38365235",
         "filename": "secure_fw/partitions/crypto/tfm_crypto.yaml",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-02T12:18:54Z",
       "side": 1,
       "message": "Can we expand what we mean here?",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "a207ef7d297e385a9dd564d100ccf8c23c436891",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061db3cb_57e29b2d",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-03T10:25:22Z",
+      "side": 1,
+      "message": "Forget to remove this comment... Sorry...",
+      "parentUuid": "57b69bda_38365235",
       "range": {
         "startLine": 15,
         "startChar": 2,
