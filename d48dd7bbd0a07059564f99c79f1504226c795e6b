@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388516d6_71ae07d3",
+        "filename": "secure_fw/partitions/platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-03T06:11:14Z",
+      "side": 0,
+      "message": "Doesn\u0027t it need to link the tfm_config target?",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 43
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
