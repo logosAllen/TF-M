@@ -54,6 +54,7 @@ target_sources(bl1
 target_include_directories(bl1
     PRIVATE
         ${CMAKE_SOURCE_DIR}/platform/include
+        ${CMAKE_SOURCE_DIR}/platform/ext/cmsis
         ../Device/Include
 )
 
