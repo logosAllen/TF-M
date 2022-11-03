@@ -61,8 +61,6 @@
 
 
 /* System Timer Armv8-M */
-#define SYSTIMER0_ARMV8_M_S
-
 #define SYSTIMER1_ARMV8_M_NS
 
 #define SYSTIMER0_ARMV8M_DEFAULT_FREQ_HZ    (32000000ul)

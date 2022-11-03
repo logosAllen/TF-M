@@ -101,7 +101,6 @@ target_sources(platform_s
         Native_Driver/cache_drv.c
         ${CMAKE_CURRENT_SOURCE_DIR}/Native_Driver/timer_cmsdk_drv.c
         Libraries/mt25ql_flash_lib.c
-        ${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
 
@@ -109,6 +108,24 @@ target_compile_options(platform_s
     PUBLIC
         ${COMPILER_CMSE_FLAG}
 )
+
+if (TEST_NS_FLIH_IRQ)
+target_sources(tfm_app_rot_partition_flih_test
+    PRIVATE
+        # FLIH test Partition accesses the timer as ARoT Partition.
+        Native_Driver/timer_cmsdk_drv.c
+        plat_irq_test.c
+)
+endif()
+
+if (TEST_NS_SLIH_IRQ)
+target_sources(tfm_app_rot_partition_slih_test
+    PRIVATE
+        # SLIH test Partition accesses the timer as ARoT Partition.
+        Native_Driver/timer_cmsdk_drv.c
+        plat_irq_test.c
+)
+endif()
 
 # To configure S and NS timer in S side for FP interrupt test
 target_compile_definitions(platform_s

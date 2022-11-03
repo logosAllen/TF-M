@@ -300,30 +300,6 @@ struct ppc_sse200_dev_t APB_PPCEXP3_DEV_S = {
 #endif
 
 /* CMSDK Timer driver structures */
-#ifdef CMSDK_TIMER0_S
-static const struct cmsdk_timer_dev_cfg_t CMSDK_TIMER0_DEV_CFG_S
-#ifdef TEST_NS_SLIH_IRQ
-    TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_SLIH_TEST", "APP-ROT")
-#elif defined(TEST_NS_FLIH_IRQ)
-    TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_FLIH_TEST", "APP-ROT")
-#endif
-    = {.base = CMSDK_TIMER0_BASE_S};
-static struct cmsdk_timer_dev_data_t CMSDK_TIMER0_DEV_DATA_S
-#ifdef TEST_NS_SLIH_IRQ
-    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_SLIH_TEST", "APP-ROT")
-#elif defined(TEST_NS_FLIH_IRQ)
-    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_FLIH_TEST", "APP-ROT")
-#endif
-    = {.is_initialized = 0};
-
-struct cmsdk_timer_dev_t CMSDK_TIMER0_DEV_S
-#ifdef TEST_NS_SLIH_IRQ
-    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_SLIH_TEST", "APP-ROT")
-#elif defined(TEST_NS_FLIH_IRQ)
-    TFM_LINK_SET_RW_IN_PARTITION_SECTION("TFM_SP_FLIH_TEST", "APP-ROT")
-#endif
-       = {&(CMSDK_TIMER0_DEV_CFG_S), &(CMSDK_TIMER0_DEV_DATA_S)};
-#endif
 #ifdef CMSDK_TIMER0_NS
 static const struct cmsdk_timer_dev_cfg_t CMSDK_TIMER0_DEV_CFG_NS = {
     .base = CMSDK_TIMER0_BASE_NS};
@@ -340,14 +316,6 @@ static struct cmsdk_timer_dev_data_t CMSDK_TIMER1_DEV_DATA_S = {
     .is_initialized = 0};
 struct cmsdk_timer_dev_t CMSDK_TIMER1_DEV_S = {&(CMSDK_TIMER1_DEV_CFG_S),
                                                &(CMSDK_TIMER1_DEV_DATA_S)};
-#endif
-#ifdef CMSDK_TIMER1_NS
-static const struct cmsdk_timer_dev_cfg_t CMSDK_TIMER1_DEV_CFG_NS = {
-    .base = CMSDK_TIMER1_BASE_NS};
-static struct cmsdk_timer_dev_data_t CMSDK_TIMER1_DEV_DATA_NS = {
-    .is_initialized = 0};
-struct cmsdk_timer_dev_t CMSDK_TIMER1_DEV_NS = {&(CMSDK_TIMER1_DEV_CFG_NS),
-                                                &(CMSDK_TIMER1_DEV_DATA_NS)};
 #endif
 
 /* ARM MPC SSE 200 driver structures */
