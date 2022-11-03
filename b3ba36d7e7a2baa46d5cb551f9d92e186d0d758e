@@ -22,6 +22,30 @@
       },
       "revId": "b3ba36d7e7a2baa46d5cb551f9d92e186d0d758e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce5cd2d_b93df220",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2022-11-03T09:16:24Z",
+      "side": 1,
+      "message": "Hi Kevin,\n\nA little explanation here, first ALIGN(32) (before `:`) is \"optional location argument\" it specifies the address of the section, the second ALIGN(32) is alignment we are used to. \nSeveral lines above we update location counter after VECTORS section: `. \u003d ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE;`\n\n1. If we inly use `: ALIGN(32)` - it will ignore the update of location counter and place veneers right after VECTORS, ignoring the padding that we have added.\n2. If we use both `ALIGN(32) : ALIGN(32)` - everything works, but if:\n2.1. Second ALIGN is bigger than first ALIGN (e.g. `ALIGN(32) : ALIGN(64)`) then linking error will be generated\n2.2 Second ALIGN is smaller than first ALIGN (e.g. `ALIGN(32) : ALIGN(16)`) then result will be same as `ALIGN(32) : ALIGN(32)`\n3. If we just use first align `ALIGN(32) :` then everything works as before but we dont have redundancy and can avoid weird behavior in future\n\nHope this explains the situation.",
+      "parentUuid": "3e2ac854_6e84e2df",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "b3ba36d7e7a2baa46d5cb551f9d92e186d0d758e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
