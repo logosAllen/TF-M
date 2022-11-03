@@ -110,9 +110,24 @@ target_sources(platform_s
         ./driver_ppu.c
         ./driver_dap.c
         ./Device/Source/device_definition.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
+
+if (TEST_NS_FLIH_IRQ)
+target_sources(tfm_app_rot_partition_flih_test
+    PRIVATE
+        # FLIH test Partition accesses the timer as ARoT Partition.
+        plat_irq_test.c
+)
+endif()
+
+if (TEST_NS_SLIH_IRQ)
+target_sources(tfm_app_rot_partition_slih_test
+    PRIVATE
+        # SLIH test Partition accesses the timer as ARoT Partition.
+        plat_irq_test.c
+)
+endif()
 
 target_compile_definitions(platform_s
     PRIVATE
@@ -143,7 +158,6 @@ target_sources(platform_ns
         ./mailbox/platform_multicore.c
         ./CMSIS_Driver/Driver_USART.c
         ./Device/Source/device_definition.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
 )
 
 target_include_directories(platform_ns

@@ -13,6 +13,18 @@
 /* Interrupt interval is set to 1 ms */
 #define TIMER_RELOAD_VALUE          (SYSTIMER0_ARMV8M_DEFAULT_FREQ_HZ / 1000)
 
+static const struct systimer_armv8_m_dev_cfg_t SYSTIMER0_ARMV8_M_DEV_CFG_S = {
+    .base = SYSTIMER0_ARMV8_M_BASE_S,
+    .default_freq_hz = SYSTIMER0_ARMV8M_DEFAULT_FREQ_HZ
+};
+static struct systimer_armv8_m_dev_data_t SYSTIMER0_ARMV8_M_DEV_DATA_S = {
+    .is_initialized = false
+};
+struct systimer_armv8_m_dev_t SYSTIMER0_ARMV8_M_DEV_S = {
+    &(SYSTIMER0_ARMV8_M_DEV_CFG_S),
+    &(SYSTIMER0_ARMV8_M_DEV_DATA_S)
+};
+
 void tfm_plat_test_secure_timer_start(void)
 {
     systimer_armv8_m_init(&SYSTIMER0_ARMV8_M_DEV_S);

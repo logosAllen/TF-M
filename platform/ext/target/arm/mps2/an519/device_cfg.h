@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2019 ARM Limited
+ * Copyright (c) 2016-2022 ARM Limited
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -41,9 +41,7 @@
 #define ARM_UART1_NS
 
 /* CMSDK Timers */
-#define CMSDK_TIMER0_S
 #define CMSDK_TIMER0_NS
 #define CMSDK_TIMER1_S
-#define CMSDK_TIMER1_NS
 
 #endif  /* __ARM_LTD_DEVICE_CFG_H__ */

@@ -106,16 +106,26 @@ target_sources(platform_s
         native_drivers/syscounter_armv8-m_cntrl_drv.c
         native_drivers/uart_cmsdk_drv.c
         tfm_peripherals_def.c
-        $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
 
-target_sources(tfm_sprt
+if (TEST_NS_FLIH_IRQ)
+target_sources(tfm_app_rot_partition_flih_test
     PRIVATE
-        # SLIH test Partition and FLIH test Partition access the timer as ARoT Partitions.
-        # Put the driver to SPRT so that both SLIH and FLIH tests can access it.
-        $<$<OR:$<BOOL:${TEST_NS_SLIH_IRQ}>,$<BOOL:${TEST_NS_FLIH_IRQ}>>:${CMAKE_CURRENT_SOURCE_DIR}/native_drivers/systimer_armv8-m_drv.c>
+        # FLIH test Partition accesses the timer as ARoT Partition.
+        native_drivers/systimer_armv8-m_drv.c
+        plat_irq_test.c
 )
+endif()
+
+if (TEST_NS_SLIH_IRQ)
+target_sources(tfm_app_rot_partition_slih_test
+    PRIVATE
+        # SLIH test Partition accesses the timer as ARoT Partition.
+        native_drivers/systimer_armv8-m_drv.c
+        plat_irq_test.c
+)
+endif()
 
 target_compile_options(platform_s
     PUBLIC
