@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64d0645c_663993f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-03T11:43:28Z",
+      "side": 1,
+      "message": "There are some behaviours in this implementation that are not properly explored in the Firmware Update API specification. For example, the MCUboot integration always sets the PSA_FWU_FLAG_VOLATILE_STAGING, and installation success or failure over a reboot results in TRIAL or READY state (rather than TRIAL, UPDATED or FAILED).\n\nThe specification doesn\u0027t currently describe these variant behaviours (some others are in Appendix C).\n\nWould it be a good idea/helpful to provide coverage of \u0027transient staging\u0027 in the final v1.0 specification?\n\nI posted a comment in the previous batch, and one here, about some possible concerns with an implementation that automatically does the \u0027clean\u0027 transition (e.g. during bootloader installation), bypassing the UPDATED or FAILED states in the full state model. The API does not currently permit such \u0027short cuts\u0027 through the state model: but does the behaviour of MCUboot mean that this implementation cannot properly follow the specification state model?\n\nEither this implementation should be aligned with the current spec, or we could consider relaxing the specification for v1.0.0 to permit implementations to skip over some states - along with a discussion of the tradeoffs in such short cuts.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cb926ac_ae9b6f34",
         "filename": "docs/technical_references/design_docs/media/fwu-states.svg",
         "patchSetId": 2
@@ -250,6 +267,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8a6c425_09950b94",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-03T11:43:28Z",
+      "side": 1,
+      "message": "Does MCUBoot always discard WRITING or CANDIDATE images that have not been staged with a call to install()?\n\nIf so, is the result of that discard a dirty firmware store for the component (i.e. FAILED), or a clean one (i.e. READY)?",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6ac9b3a_6707c75e",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 2
@@ -295,6 +329,40 @@
       "writtenOn": "2022-11-02T23:39:58Z",
       "side": 1,
       "message": "You could store the returned error status in the .error field here.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ab2ea3_6cd96b43",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-03T11:43:28Z",
+      "side": 1,
+      "message": "info is not fully initialised. Is TF-M compiled with options that zero-initialise all local variables? - if not, then the call to psa_write() in L361 can transfer residual stack data from this partition to the caller.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9a3c46_f7c2036f",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-03T11:43:28Z",
+      "side": 1,
+      "message": "TRIVAL -\u003e TRIAL",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
