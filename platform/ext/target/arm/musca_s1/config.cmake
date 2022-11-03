@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
 # Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
@@ -11,6 +11,11 @@ set(CRYPTO_HW_ACCELERATOR               ON          CACHE BOOL      "Whether to 
 set(CRYPTO_NV_SEED                      OFF         CACHE BOOL      "Use stored NV seed to provide entropy")
 set(TFM_CRYPTO_TEST_ALG_CFB             OFF         CACHE BOOL      "Test CFB cryptography mode")
 set(PLATFORM_GPLED_ENABLED              OFF         CACHE BOOL      "Use the general purpose LEDs on the platform board")
+set(PLATFORM_SLIH_IRQ_TEST_SUPPORT      ON          CACHE BOOL      "Platform supports SLIH IRQ tests")
+set(PLATFORM_FLIH_IRQ_TEST_SUPPORT      ON          CACHE BOOL      "Platform supports FLIH IRQ tests")
+
+# Make FLIH IRQ test as the default IRQ test on Musca-S1
+set(TEST_NS_SLIH_IRQ                    OFF         CACHE BOOL      "Whether to build NS regression Second-Level Interrupt Handling tests")
 
 if(BL2)
     set(BL2_TRAILER_SIZE                0x800       CACHE STRING    "Trailer size")

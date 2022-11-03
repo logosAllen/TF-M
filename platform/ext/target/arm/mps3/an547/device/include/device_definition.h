@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -160,10 +160,6 @@ extern struct syscounter_armv8_m_read_dev_t SYSCOUNTER_READ_ARMV8_M_DEV_NS;
 #endif
 
 /* System timers */
-#ifdef SYSTIMER0_ARMV8_M_S
-#include "systimer_armv8-m_drv.h"
-extern struct systimer_armv8_m_dev_t SYSTIMER0_ARMV8_M_DEV_S;
-#endif
 #ifdef SYSTIMER0_ARMV8_M_NS
 #include "systimer_armv8-m_drv.h"
 extern struct systimer_armv8_m_dev_t SYSTIMER0_ARMV8_M_DEV_NS;

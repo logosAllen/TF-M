@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,8 +9,23 @@
 #include "tfm_plat_defs.h"
 #include "tfm_plat_test.h"
 #include "device_definition.h"
+#include "platform_description.h"
 
 #define TIMER_RELOAD_VALUE          (16*1024*1024)
+
+static const struct timer_cmsdk_dev_cfg_t CMSDK_TIMER0_DEV_CFG_S = {
+    .base = MUSCA_S1_CMSDK_TIMER0_S_BASE};
+static struct timer_cmsdk_dev_data_t CMSDK_TIMER0_DEV_DATA_S = {
+    .is_initialized = 0};
+struct timer_cmsdk_dev_t CMSDK_TIMER0_DEV_S = {&(CMSDK_TIMER0_DEV_CFG_S),
+                                               &(CMSDK_TIMER0_DEV_DATA_S)};
+
+static const struct timer_cmsdk_dev_cfg_t CMSDK_TIMER1_DEV_CFG_NS = {
+    .base = MUSCA_S1_CMSDK_TIMER1_NS_BASE};
+static struct timer_cmsdk_dev_data_t CMSDK_TIMER1_DEV_DATA_NS = {
+    .is_initialized = 0};
+struct timer_cmsdk_dev_t CMSDK_TIMER1_DEV_NS = {&(CMSDK_TIMER1_DEV_CFG_NS),
+                                                &(CMSDK_TIMER1_DEV_DATA_NS)};
 
 void tfm_plat_test_secure_timer_start(void)
 {
@@ -26,6 +41,10 @@ void tfm_plat_test_secure_timer_stop(void)
 {
     timer_cmsdk_disable(&CMSDK_TIMER0_DEV_S);
     timer_cmsdk_disable_interrupt(&CMSDK_TIMER0_DEV_S);
+    timer_cmsdk_clear_interrupt(&CMSDK_TIMER0_DEV_S);
+}
+
+void tfm_plat_test_secure_timer_clear_intr(void) {
     timer_cmsdk_clear_interrupt(&CMSDK_TIMER0_DEV_S);
 }
 
