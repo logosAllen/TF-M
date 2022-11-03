@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922bfe5c_57b9e0e6",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-03T03:38:17Z",
+      "side": 1,
+      "message": "Suggest moving to set_config.cmake.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfaa5bf_571311a9",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-03T03:38:17Z",
+      "side": 1,
+      "message": "BUILD_INTERFACE is not useful in our project, please remove it.",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62289e28_4beaf10a",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-03T03:38:17Z",
+      "side": 1,
+      "message": "Suggest moving to set_config.cmake.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6bcbf8_173aa84e",
+        "filename": "secure_fw/include/tfm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-03T03:38:17Z",
+      "side": 1,
+      "message": "Any better naming?\nPerhaps, CONFIG_HEADER_FILE? To distingush with the CMake config file genreated by kconfig tool.",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4817c1_babf9379",
+        "filename": "secure_fw/include/tfm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-03T03:38:17Z",
+      "side": 1,
+      "message": "Please add commments to explain what are these files.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba4e926_fc92a33d",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-03T03:38:17Z",
+      "side": 1,
+      "message": "What\u0027s this link for?",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
