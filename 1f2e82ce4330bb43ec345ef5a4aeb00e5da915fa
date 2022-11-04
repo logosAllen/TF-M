@@ -153,6 +153,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42009b8e_7f936ae7",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T01:52:36Z",
+      "side": 1,
+      "message": "Hi Michel, do you mean that the configurations could be already locked before changing them here, in your platform?",
+      "parentUuid": "019fe42c_0bcdcb76",
+      "revId": "1f2e82ce4330bb43ec345ef5a4aeb00e5da915fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be868576_fd1e83d9",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
         "patchSetId": 18
