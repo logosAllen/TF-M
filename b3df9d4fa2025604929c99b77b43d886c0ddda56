@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e0310b_18336911",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2022-11-04T00:32:19Z",
+      "side": 1,
+      "message": "Is there a reason we\u0027re turning off this warning, rather than pushing the fix to the issue to MbedTLS?",
+      "revId": "b3df9d4fa2025604929c99b77b43d886c0ddda56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
