@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1bd2a6_16973100",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-11-04T17:56:16Z",
+      "side": 1,
+      "message": "Inside #ifdef PLATFORM_HAS_BOOT_DMA",
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e486e31_f65fb5cb",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-11-04T17:56:16Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 92,
+        "startChar": 117,
+        "endLine": 92,
+        "endChar": 123
+      },
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c286bfe_cdc7ec23",
+        "filename": "platform/ext/common/boot_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-11-04T17:56:16Z",
+      "side": 1,
+      "message": "Not sure this default implementation is needed any more, now that the DMA usage is guarded by ifdefs",
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3e6a8e_4c69da0a",
+        "filename": "platform/ext/target/arm/rss/common/bl2/boot_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-11-04T17:56:16Z",
+      "side": 1,
+      "message": "*const",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d819be1_6b5ecfc0",
+        "filename": "platform/ext/target/arm/rss/common/device/source/armclang/rss_bl2.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-11-04T17:56:16Z",
+      "side": 1,
+      "message": "Are these scatter/linker files needed? Can\u0027t see any difference to the common ones",
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
