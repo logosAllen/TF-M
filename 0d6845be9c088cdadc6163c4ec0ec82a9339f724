@@ -231,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02645559_c86bcf1f",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T08:40:35Z",
+      "side": 1,
+      "message": "Yes, but when you find a line like this, there is no meaning to continue execution.",
+      "parentUuid": "1cbefba3_0c0fc6b6",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "406e78f6_48787ea4",
         "filename": "tools/kconfig/tfm_kconfig.py",
         "patchSetId": 1
@@ -313,6 +337,30 @@
       "side": 1,
       "message": "Shall we operate the un-set configs in cmake?\nSet as OFF \u003d not defined I think.",
       "parentUuid": "3e93d3b1_78d1854f",
+      "range": {
+        "startLine": 60,
+        "startChar": 28,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfbd910_f6b90775",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T08:40:35Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "fb883b65_2faf61f9",
       "range": {
         "startLine": 60,
         "startChar": 28,
