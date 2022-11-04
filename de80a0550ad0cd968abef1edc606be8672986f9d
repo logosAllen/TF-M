@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d22c58_9f8d0d85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 31
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-11-04T14:29:16Z",
+      "side": 1,
+      "message": "I would suggest to use S_BUILD instead of SPE_BUILD, because we use it to build tfm_s not tfm_spe and we have NS_BUILD for tfm_ns.",
+      "revId": "de80a0550ad0cd968abef1edc606be8672986f9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0af2cc_fb6708cc",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-11-04T14:29:16Z",
+      "side": 1,
+      "message": "Why not NS_BUILD? There are other places where you use NS instead of NS_BUILD.",
+      "revId": "de80a0550ad0cd968abef1edc606be8672986f9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a42500c_de9bfc57",
+        "filename": "platform/ext/accelerator/CMakeLists.txt",
+        "patchSetId": 31
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-11-04T14:29:16Z",
+      "side": 1,
+      "message": "What about ?\nif(BL_BUILD AND BL1 AND PLATFORM_DEFAULT_BL1)\n\nInstead of:\nif(BL_BUILD)\n    if(BL1 AND PLATFORM_DEFAULT_BL1)",
+      "revId": "de80a0550ad0cd968abef1edc606be8672986f9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
