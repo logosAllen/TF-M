@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01090a13_1ab7893e",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "Add a description what it does, simple one.",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943f1343_624415cb",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "folder",
+      "range": {
+        "startLine": 29,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3430c4_858116d2",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "in_component_options",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c828cb5_1df236c5",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "component options.",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3663d0_5ff65875",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "missing continue?",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406e78f6_48787ea4",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "Blank line please.",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e93d3b1_78d1854f",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "Probably, line.startswith(\u0027CONFIG_\u0027)\nBTW, you don\u0027t handle \"not set\" options, do you?",
+      "range": {
+        "startLine": 60,
+        "startChar": 28,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acce9f94_95fd0bcc",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "\"prefix\" and \"suffix\" sounds wired.",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb457b34_3c178c01",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "Component options.",
+      "range": {
+        "startLine": 83,
+        "startChar": 18,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd86341_4965c27b",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "Missing \"continue\"?",
+      "range": {
+        "startLine": 89,
+        "startChar": 12,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a70ffaa_182983cb",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "Add comments on what is going on.",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163fcb2d_a9df6a8b",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "Why not put it out of any methods, e.g., the begining of the script.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 28
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699ef723_cb89069f",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-04T06:14:55Z",
+      "side": 1,
+      "message": "An extra blank line is recommanded",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 20
+      },
+      "revId": "0d6845be9c088cdadc6163c4ec0ec82a9339f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
