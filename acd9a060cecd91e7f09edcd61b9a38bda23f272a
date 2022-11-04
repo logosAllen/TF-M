@@ -16,6 +16,24 @@
       "message": "Changes are good, but may I know where the requirement to compulsory include measurement description in token comes from? \nAs I can see, the PSA Attestation API 1.0 issue 2 specification, measurement description is not required in sw components claim. Is the spec being updated?\n\nThank you\nMaulik ",
       "revId": "acd9a060cecd91e7f09edcd61b9a38bda23f272a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5a7917_afa37644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-11-04T14:41:26Z",
+      "side": 1,
+      "message": "Hi Maulik,\nmeasurement description is an optional attribute of the measurement claim. It was always included in the token. I think this #ifdef was added accidentally. Adding it anyway is compliant with the spec.\nTamas",
+      "parentUuid": "7f5bdb63_216fa953",
+      "revId": "acd9a060cecd91e7f09edcd61b9a38bda23f272a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
