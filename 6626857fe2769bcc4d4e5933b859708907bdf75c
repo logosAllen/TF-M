@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ccbf18_6f794302",
+        "filename": "lib/ext/t_cose/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fd58212_52dc4fcd",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "6626857fe2769bcc4d4e5933b859708907bdf75c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cd59d02_926bc7c3",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a2ec97_e1e19066",
+        "filename": "platform/ext/target/nordic_nrf/common/core/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd59d02_926bc7c3",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "6626857fe2769bcc4d4e5933b859708907bdf75c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3993feb9_424fd940",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-03T07:48:48Z",
       "side": 1,
       "message": "ATTESTATION",
+      "range": {
+        "startLine": 8,
+        "startChar": 27,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "6626857fe2769bcc4d4e5933b859708907bdf75c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d88d31_ab2939e8",
+        "filename": "secure_fw/partitions/initial_attestation/config_attest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3993feb9_424fd940",
       "range": {
         "startLine": 8,
         "startChar": 27,

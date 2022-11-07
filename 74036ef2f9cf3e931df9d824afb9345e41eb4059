@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98df01a_6367caf3",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:52:30Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "beb86d7d_37d868da",
+      "range": {
+        "startLine": 97,
+        "startChar": 19,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "74036ef2f9cf3e931df9d824afb9345e41eb4059",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18b0217d_5ac6b8cd",
@@ -70,6 +94,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8de9039_0639ddb0",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:52:30Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "5a33d052_b3a697b3",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 28
+      },
+      "revId": "74036ef2f9cf3e931df9d824afb9345e41eb4059",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30342985_0c773952",
@@ -83,6 +131,30 @@
       "writtenOn": "2022-11-03T06:45:54Z",
       "side": 0,
       "message": "Does any bl2 codes uses the compile definition?\nI don\u0027t see any.\nCould this be legacy issue?",
+      "range": {
+        "startLine": 219,
+        "startChar": 52,
+        "endLine": 219,
+        "endChar": 78
+      },
+      "revId": "74036ef2f9cf3e931df9d824afb9345e41eb4059",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd38c88_74a48e10",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:52:30Z",
+      "side": 0,
+      "message": "Not sure. Leave it as is for the time being.",
+      "parentUuid": "30342985_0c773952",
       "range": {
         "startLine": 219,
         "startChar": 52,
