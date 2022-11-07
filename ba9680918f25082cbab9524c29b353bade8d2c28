@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00f836e1_61c40bec",
+        "filename": "secure_fw/partitions/internal_trusted_storage/config_its.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:53:16Z",
+      "side": 1,
+      "message": "Not needed for this single line comment? 🤔",
+      "parentUuid": "79ab0e8f_7498e244",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 103
+      },
+      "revId": "ba9680918f25082cbab9524c29b353bade8d2c28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa189850_2104e659",
         "filename": "secure_fw/partitions/internal_trusted_storage/config_its.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-03T07:02:51Z",
       "side": 1,
       "message": "Need a check:\nPS_VALIDATE_METADATA_FROM_FLASH and !ITS_VALIDATE_METADATA_FROM_FLASH\nRef: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/internal_trusted_storage/CMakeLists.txt#n73",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "ba9680918f25082cbab9524c29b353bade8d2c28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8f750e_eb0059a5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/config_its.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa189850_2104e659",
       "range": {
         "startLine": 23,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee01002_c1791ed5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/config_its.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "071cde5d_b9cc7aca",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "ba9680918f25082cbab9524c29b353bade8d2c28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e16dbb3d_2ea3f040",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-03T07:02:51Z",
       "side": 1,
       "message": "Add warning message of force overriding.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "ba9680918f25082cbab9524c29b353bade8d2c28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a948fc6_8da46ed1",
+        "filename": "secure_fw/partitions/internal_trusted_storage/config_its.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16dbb3d_2ea3f040",
       "range": {
         "startLine": 36,
         "startChar": 1,
