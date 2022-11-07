@@ -69,6 +69,24 @@
       "parentUuid": "126236c7_125c4656",
       "revId": "3228b70c54fa6088f3070deeaa1541a81582aaa6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7d86f3_6ada70db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2022-11-07T12:33:35Z",
+      "side": 1,
+      "message": "\u003e If it only affects Mbed TLS, you could move the extra warning options to secure_fw/partitions/crypto/CMakeLists.txt:186 where there are already some similar ones\n\nThanks for the suggestion. I\u0027ve updated this patch accordingly.",
+      "parentUuid": "4d4dbaef_a16ac485",
+      "revId": "3228b70c54fa6088f3070deeaa1541a81582aaa6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
