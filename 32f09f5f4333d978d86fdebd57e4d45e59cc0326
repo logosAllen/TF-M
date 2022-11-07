@@ -16,6 +16,24 @@
       "message": "This looks reasonable to me.\n\nKevin Townsend: Did you report this to the MbedTLS project?\n\nFrom what I could tell this looks like it happens when MBEDTLS_AES_DECRYPT_ALT is defined.\nAnd there was also similar warnings on the FTx tables when MBEDTLS_AES_ENCRYPT_ALT is defined.",
       "revId": "32f09f5f4333d978d86fdebd57e4d45e59cc0326",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4107d604_356dc8fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2022-11-07T12:47:57Z",
+      "side": 1,
+      "message": "\u003e This looks reasonable to me.\n\u003e \n\u003e Kevin Townsend: Did you report this to the MbedTLS project?\n\u003e \n\u003e From what I could tell this looks like it happens when MBEDTLS_AES_DECRYPT_ALT is defined.\n\u003e And there was also similar warnings on the FTx tables when MBEDTLS_AES_ENCRYPT_ALT is defined.\n\nI\u0027ve asked David Brown (who is already a contributor to MbedTLS) to try to get the issues fixed upstream as well, although the process of integrating those changes into an MbedTLS release, then TF-M and then into Zephyr will be quite slow.",
+      "parentUuid": "e5b94a25_7bc7655b",
+      "revId": "32f09f5f4333d978d86fdebd57e4d45e59cc0326",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
