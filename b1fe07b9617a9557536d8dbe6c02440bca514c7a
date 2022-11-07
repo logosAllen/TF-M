@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e7c4e4_b75d3926",
+        "filename": "secure_fw/partitions/internal_trusted_storage/config_its.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-07T08:05:03Z",
+      "side": 1,
+      "message": "Why not combine them into one?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "b1fe07b9617a9557536d8dbe6c02440bca514c7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
