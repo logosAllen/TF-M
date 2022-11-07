@@ -119,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "995f2e4d_c67bc4e3",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e1ce46_534a3de4",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96447d50_fb9e76b4",
@@ -155,6 +179,48 @@
       "writtenOn": "2022-10-26T08:49:48Z",
       "side": 1,
       "message": "Can line 22 indentation be aligned to other 2nd level lines?",
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59e66a8_f53d014e",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Removed these functions.",
+      "parentUuid": "96447d50_fb9e76b4",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173844d4_41751e83",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Removed these functions.",
+      "parentUuid": "21f2590d_31345ab4",
       "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -220,6 +286,30 @@
       "side": 1,
       "message": "Hmmm, let\u0027s double check. I thought it was 100 char usually and 140-char exception if necessary.",
       "parentUuid": "85ccaa72_ed614635",
+      "range": {
+        "startLine": 128,
+        "startChar": 95,
+        "endLine": 128,
+        "endChar": 118
+      },
+      "revId": "2d780c8e7934c60527ccedbb60f70aae68a38ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acc2c2e_d7b54b45",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce4be233_8db64689",
       "range": {
         "startLine": 128,
         "startChar": 95,

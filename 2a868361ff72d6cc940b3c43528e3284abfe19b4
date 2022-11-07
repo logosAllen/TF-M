@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a0167e_5582c2a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Thanks for the review! I have addressed all the comments. Can you review it again?",
+      "parentUuid": "b2a3a4f9_1b9d3e64",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb926ac_ae9b6f34",
@@ -52,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4beb7af8_05ba1d5d",
+        "filename": "docs/technical_references/design_docs/media/fwu-states.svg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb926ac_ae9b6f34",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "076b8829_df0dbc85",
@@ -65,6 +101,30 @@
       "writtenOn": "2022-11-02T08:58:52Z",
       "side": 1,
       "message": "Is this partition feature? This paragraph is dicussing the partition feautreus.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07e5a40_94a6300f",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Yes, \"image preparation\" is from the PSA FWU API spec.",
+      "parentUuid": "076b8829_df0dbc85",
       "range": {
         "startLine": 23,
         "startChar": 2,
@@ -98,6 +158,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92978858_ddabb4b9",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da59d49_802a4acb",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33e55e12_222ee941",
@@ -115,6 +199,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e719f5ab_b652a5fd",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33e55e12_222ee941",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "700c765d_d2258aad",
@@ -128,6 +230,24 @@
       "writtenOn": "2022-11-02T23:39:58Z",
       "side": 1,
       "message": "Most of this file has been taken from a pre-release of the reference header file. The published 1.0-beta header file is more naturally sequenced (instead of alphabetically by API element), and is easier to read as related API elements are grouped together. See https://github.com/ARM-software/psa-api/blob/main/headers/fwu/1.0/psa/update.h",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2dee9ac_b3968959",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "700c765d_d2258aad",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -181,6 +301,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdb0c26a_03523996",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "110c6cf2_8bb23f94",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e2e935b_09f25d4d",
         "filename": "interface/include/psa/update.h",
         "patchSetId": 2
@@ -192,6 +336,24 @@
       "writtenOn": "2022-11-02T23:39:58Z",
       "side": 1,
       "message": "PSA_FWU_MAX_DIGEST_SIZE is no longer defined by the Firmware Update API. It is recommended not to use the PSA_ prefix for implementation-defined API elements.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3b3059_83bf9565",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e2e935b_09f25d4d",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -233,6 +395,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b8e45c3_7338de77",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Make sense.",
+      "parentUuid": "df3f3e10_9bcd1c63",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59ad05d0_14b6bd91",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 2
@@ -250,6 +430,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dbd51c2_3a60a857",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Updated to PSA_ERROR_STORAGE_ERROR_FAILURE.",
+      "parentUuid": "59ad05d0_14b6bd91",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "670ad9a2_a3604368",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 2
@@ -261,6 +459,24 @@
       "writtenOn": "2022-11-02T23:39:58Z",
       "side": 1,
       "message": "If the stored data is corrupted then the recommended status code is PSA_ERROR_DATA_CORRUPT, see  https://arm-software.github.io/psa-api/status-code/1.0/api/status-codes.html#c.PSA_ERROR_DATA_CORRUPT",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d599079c_1c068e24",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "670ad9a2_a3604368",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -284,6 +500,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "966dbdce_0152b1d3",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "MCUbot does not discard the data in the secondary slot if that image is not installed. To support a resuming a FWU process after reboot, the data like how many the image is downloaded needs to be written into the shared memory between TFM and MCUboot. In this version, I would like to support PSA_FWU_FLAG_VOLATILE_STAGING only. After the v1.7 release, I will add support of non-volatile.\nI added the constrain this the document.\n\nIt is READY after reboot.",
+      "parentUuid": "e8a6c425_09950b94",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6ac9b3a_6707c75e",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 2
@@ -295,6 +529,24 @@
       "writtenOn": "2022-11-02T23:39:58Z",
       "side": 1,
       "message": "The implementation assumes that the component Ids are sequential values from 0 to FWU_COMPONENT_ID_MAX. If this is a design constraint on the component Ids, then it would make more sense for this array to be directly indexed by the component Id, rather than have the entries lazily allocated to components during use?\n\nSuch a design would simplify the logic here as the array does not need to be searched for the matching cached component information.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61bcbbdc_3287823d",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "This is really a good comment.\n\nEven if we assume that the component Ids are sequential values from 0 to FWU_COMPONENT_ID_MAX, the active components(components that are in a OTA process) can only some of the components. For example, there are components 0, 1, 2 ,3, 4,5 on the device while only component 2 and component 5 are in an OTA process. The fwu_ctx only needs to store the content of component 2 and 5. So the fwu_ctx is defined with the size of FWU_CONCURRENTLY_UPDATE_COMPONENTS instead of FWU_COMPONENT_ID_MAX.\nComparing the solution you mentioned, some RAM can be saved. If FWU_CONCURRENTLY_UPDATE_COMPONENTS is 1, then the efficiency of getting the ctx for a component is the same in the solution you proposed and the existing one.\n\nI noticed that the \u0027bool in_use\u0027 is redundant. It can be replaced by checking a valid \u0027component\u0027. I will remove this field.\n\nWhen making this assumption, I thought it over and found no reason to not follow a sequential component value. But there may be some reason I cannot figure out. So I would like to remove this assumption and leave the macro COMPONENTS_ITER to the fwu_config.h. How do you think about?",
+      "parentUuid": "a6ac9b3a_6707c75e",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -318,6 +570,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "154e75c0_f028763c",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "d1ffa469_3d5c43bc",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e2c4472_5a95cf4c",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 2
@@ -329,6 +599,24 @@
       "writtenOn": "2022-11-02T23:39:58Z",
       "side": 1,
       "message": "You could store the returned error status in the .error field here.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85b8955_2bdf3778",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2c4472_5a95cf4c",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -350,6 +638,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c228e7_a494448c",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5ab2ea3_6cd96b43",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d9a3c46_f7c2036f",
@@ -363,6 +669,24 @@
       "writtenOn": "2022-11-03T11:43:28Z",
       "side": 1,
       "message": "TRIVAL -\u003e TRIAL",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06658fe_73de1f50",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d9a3c46_f7c2036f",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -386,6 +710,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94566830_9d0caea0",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "In this implementation, MCUboot does not report a failed updated to FWU.\nTo record the error and a new image is updated successfully, MCUboot should record that information and tells them with FWU. Let\u0027s move that into the next version.\nPersonally, I think that distinguishing UPDATED and READY makes no much sense. The image which is not a valid one(for example the old image) will be deleted by MCUboot(or other bootloaders) if a new image is chosen to run. I mean when to delete the old image should already managed by bootloader. That is a basic functionality of a bootloader. But the FWU also requires that actions which seems reduplicative with the functionality of bootloader.",
+      "parentUuid": "50940863_7e07eb71",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a723d8bc_6accdc5a",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_secure_api.c",
         "patchSetId": 2
@@ -397,6 +739,24 @@
       "writtenOn": "2022-11-02T23:39:58Z",
       "side": 1,
       "message": "This file is not listed in the design document.\n\nIt also looks like a duplicate of the NSPE interface implementation.",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb916bd_1f000f78",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-07T09:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a723d8bc_6accdc5a",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
