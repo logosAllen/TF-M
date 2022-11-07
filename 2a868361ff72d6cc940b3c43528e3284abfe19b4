@@ -323,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8568ec1f_8c08190d",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bdb0c26a_03523996",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e2e935b_09f25d4d",
@@ -446,6 +470,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "587aa146_e876c0e7",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3dbd51c2_3a60a857",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670ad9a2_a3604368",
@@ -518,6 +560,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15912b42_011e553d",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "Perhaps this approach to volatile staging should be covered in the 1.0.0 specification then.",
+      "parentUuid": "966dbdce_0152b1d3",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6ac9b3a_6707c75e",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 2
@@ -547,6 +607,24 @@
       "side": 1,
       "message": "This is really a good comment.\n\nEven if we assume that the component Ids are sequential values from 0 to FWU_COMPONENT_ID_MAX, the active components(components that are in a OTA process) can only some of the components. For example, there are components 0, 1, 2 ,3, 4,5 on the device while only component 2 and component 5 are in an OTA process. The fwu_ctx only needs to store the content of component 2 and 5. So the fwu_ctx is defined with the size of FWU_CONCURRENTLY_UPDATE_COMPONENTS instead of FWU_COMPONENT_ID_MAX.\nComparing the solution you mentioned, some RAM can be saved. If FWU_CONCURRENTLY_UPDATE_COMPONENTS is 1, then the efficiency of getting the ctx for a component is the same in the solution you proposed and the existing one.\n\nI noticed that the \u0027bool in_use\u0027 is redundant. It can be replaced by checking a valid \u0027component\u0027. I will remove this field.\n\nWhen making this assumption, I thought it over and found no reason to not follow a sequential component value. But there may be some reason I cannot figure out. So I would like to remove this assumption and leave the macro COMPONENTS_ITER to the fwu_config.h. How do you think about?",
       "parentUuid": "a6ac9b3a_6707c75e",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6df58e_d0b6cada",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "I hadn\u0027t spotted that aspect of this array. If organised properly, though, this is just 8 bytes per component. I suspect that there is alot more code managing the indirection, than there is data in a full array, but perhaps RAM saving is more important.",
+      "parentUuid": "61bcbbdc_3287823d",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -722,6 +800,24 @@
       "side": 1,
       "message": "In this implementation, MCUboot does not report a failed updated to FWU.\nTo record the error and a new image is updated successfully, MCUboot should record that information and tells them with FWU. Let\u0027s move that into the next version.\nPersonally, I think that distinguishing UPDATED and READY makes no much sense. The image which is not a valid one(for example the old image) will be deleted by MCUboot(or other bootloaders) if a new image is chosen to run. I mean when to delete the old image should already managed by bootloader. That is a basic functionality of a bootloader. But the FWU also requires that actions which seems reduplicative with the functionality of bootloader.",
       "parentUuid": "50940863_7e07eb71",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe63771_2ac45853",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "The separation of UPDATED from READY covers two use cases:\n\n1. To isolate a potentially expensive erase operation within the psa_fwu_clean() call, for components that are installed directly (i.e. not via bootloader), and not carry out the erase operation as part of psa_fwu_install() or psa_fwu_accept() or psa_fwu_start(). This permits a latency-sensitive system to choose to do the psa_fwu_clean() when it is least disruptive.\n\n2. To enable a bootloader installation to report a successful update to the Update client, without the client needing to store information that it was going to reboot to complete an installation. If the expectation is that systems will typically report their firmware status to an OTA server/status tracker when they restart anyway, then this use case may have less value for the API.\n\nThe first use case came out of requirements for the API design. The second falls out naturally when extending that behaviour and balancing the state model. However, I can understand that some systems might prefer to complete the erase activity as part of the bootloader, when latency is typically not an issue for the application?\n\nAs I mentioned in one of the overall comments: should this make us review the API spec, that currently requires the bootloader to leave a STAGED component in FAILED, TRIAL or UPDATED state.",
+      "parentUuid": "94566830_9d0caea0",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },

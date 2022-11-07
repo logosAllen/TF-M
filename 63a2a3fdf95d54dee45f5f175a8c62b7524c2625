@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeac406b_44361a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "A few of logic bugs remain in the update, one is a NSPE-controlled buffer overflow, and some feedback on your questions.\n\nI am collating some items for consideration in the 1.0-final version of the API specification.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe57cd0_66a64551",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "You might want to retain the copyright copyright and BSD licence that you used in previous revisions of the header.\n\nAs the copyright holder of the reference header, Arm is permitted to license the derived contents under a different licence.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60630139_abf8fa46",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "You need to replace the template comment. I think the comment in Patchset 2 was good.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b1824c_233eba2a",
+        "filename": "interface/src/tfm_fwu_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "This change is not required. The manifest size was available to the service as msg-\u003ein_size[1], when the manifest buffer was transferred as in_vec[1] (now in in_vec[2] in this patchset).",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40a4c40_a74b0c3f",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "Missing a check that no manifest is provided: manifest_size \u003d\u003d 0.\n\nThe spec requires that an implementation that uses a bundled manifest returns PSA_ERROR_INVALID_ARGUMENT when a caller provides a detached manifest; it should not ignore a provided manifest.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1502249c_a23f3458",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "Why do we need to open the flash area for a second CANDIDATE image prior to calling flash_area_read(), but not have to do this for the image we are checking dependencies on (call to flash_area_read() in L262)?",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4bad2c9_6d97bbe8",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "If there are two components being updated, it is possible that the first call succeeds (so the first image will be updated by MCUboot on next boot), but the second fails (so it won\u0027t be updated)?\n\nIf so, then a failure in any call to boot_set_pending_multi() would require doing some form of \u0027undo\u0027 or \u0027abort\u0027 on any calls that had just succeed on preceding candidates in the input array.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5229d1_8a170450",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/tfm_bootloader_fwu_abstraction.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "Presume the pointer here could be const?",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167b702e_4d272ad4",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "If this condition fails, then the framework is broken (not the caller). The number reported by in_size[] MUST be available for reading - and L98 has already done this test.\n\nL98 specifically checks for exactly the right size, which is a better correctness test than the test of the return from psa_read().\n\nSuggest replacing this test with a debug assertion?",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754178f8_bf5927b8",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "As noted against the client implementation: the manifest buffer size is available in msg-\u003ein_size[2] (in this patchset). No need to pass as a separate parameter.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579ddfb3_0d13a31a",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "!! Stack buffer overflow: when manifest_size (controlled by caller) exceeds TFM_CONFIG_MAX_MANIFEST_SIZE.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa61b12_0ff304fc",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "It is harder to analyse the logic of this loop with the potential early returns. Given that with this result status, there is no change made to the component status, it would be clearer to move this condition test before the loop.\n\nThis leaves the loop to make the correct change to all of the CANDIDATE components before returning the status.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a81aa1_67e1a1a8",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-07T23:32:16Z",
+      "side": 1,
+      "message": "This might return too early: if there are multiple components that are candidate state, then all them must be transitioned to FAILED before returning.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
