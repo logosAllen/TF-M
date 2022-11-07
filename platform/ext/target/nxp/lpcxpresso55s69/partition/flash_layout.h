@@ -65,11 +65,12 @@
 
 #define FLASH_S_PARTITION_SIZE              (0x28000) /* S partition: 160 KB */
 #define FLASH_NS_PARTITION_SIZE             (0x18000) /* NS partition: 96 KB */
-#define FLASH_MAX_PARTITION_SIZE            ((FLASH_S_PARTITION_SIZE >   \
-                                             FLASH_NS_PARTITION_SIZE) ? \
-                                             FLASH_S_PARTITION_SIZE :    \
-                                             FLASH_NS_PARTITION_SIZE)
 
+#if (FLASH_S_PARTITION_SIZE > FLASH_NS_PARTITION_SIZE)
+#define FLASH_MAX_PARTITION_SIZE FLASH_S_PARTITION_SIZE
+#else
+#define FLASH_MAX_PARTITION_SIZE FLASH_NS_PARTITION_SIZE
+#endif
 #else /* NO BL2 */
 
 #define FLASH_S_PARTITION_SIZE              (0x50000)       /* S partition: 320 kB*/
