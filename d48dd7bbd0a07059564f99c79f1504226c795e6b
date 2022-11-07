@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8befec_0a31e0f5",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "639fd986_3b773e63",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cfaa5bf_571311a9",
@@ -71,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3d4e0a_b2dfd8ea",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cfaa5bf_571311a9",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62289e28_4beaf10a",
@@ -84,6 +132,30 @@
       "writtenOn": "2022-11-03T03:38:17Z",
       "side": 1,
       "message": "Suggest moving to set_config.cmake.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e423b77_1dc13590",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62289e28_4beaf10a",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -119,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "343175a0_da643b8b",
+        "filename": "secure_fw/include/tfm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:48:46Z",
+      "side": 1,
+      "message": "Changed to TFM_CONFIG_HEADER_FILE",
+      "parentUuid": "8d6bcbf8_173aa84e",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb4817c1_babf9379",
         "filename": "secure_fw/include/tfm.h",
         "patchSetId": 1
@@ -130,6 +226,30 @@
       "writtenOn": "2022-11-03T03:38:17Z",
       "side": 1,
       "message": "Please add commments to explain what are these files.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea5ff9e_2549b2ce",
+        "filename": "secure_fw/include/tfm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb4817c1_babf9379",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -153,6 +273,30 @@
       "writtenOn": "2022-11-03T03:38:17Z",
       "side": 1,
       "message": "What\u0027s this link for?",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "d48dd7bbd0a07059564f99c79f1504226c795e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d6f6eb_9fc31d4b",
+        "filename": "secure_fw/partitions/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:48:46Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "1ba4e926_fc92a33d",
       "range": {
         "startLine": 13,
         "startChar": 8,
