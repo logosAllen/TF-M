@@ -33,6 +33,23 @@
       "message": "Hi Joakim, can I merge this?",
       "revId": "0b29b2fa5077b5fa370135f44e7c8b65a3e99050",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788d4e82_7f471241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-11-07T12:46:25Z",
+      "side": 1,
+      "message": "Needs to be reworked, as it is now it will not compile in TF-M without out-of-tree header files.",
+      "revId": "0b29b2fa5077b5fa370135f44e7c8b65a3e99050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
