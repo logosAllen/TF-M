@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367aa00d_896ff61a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-07T02:57:36Z",
+      "side": 1,
+      "message": "The idea looks nice while can you please show a more clear include order of alignment definitions?\nIt looks like platform specific linker alignment header files shall be included before the common one. May I know how to guarantee it in the implementation?",
+      "revId": "cc5c7fcb3d2936ef172f67df95a08ba37035195f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7d37e11_9d90d22b",
