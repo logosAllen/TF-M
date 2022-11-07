@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34fc149c_c8d2980f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-11-07T09:11:28Z",
+      "side": 1,
+      "message": "Hey, good spot - this should have always worked and I guess was a mistake when we introduced PLATFORM_DEFAULT_OTP_WRITABLE",
+      "revId": "2f75673d9a6f9ca41a152222dabb037672cb62e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
