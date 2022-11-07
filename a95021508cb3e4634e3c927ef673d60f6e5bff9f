@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e38efca_e001a0a5",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-07T13:41:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea1bd2a6_16973100",
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e486e31_f65fb5cb",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-04T17:56:16Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 92,
+        "startChar": 117,
+        "endLine": 92,
+        "endChar": 123
+      },
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306184c7_93330bbb",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-07T13:41:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e486e31_f65fb5cb",
       "range": {
         "startLine": 92,
         "startChar": 117,
@@ -58,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b90ba7_5532ba99",
+        "filename": "platform/ext/common/boot_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-07T13:41:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c286bfe_cdc7ec23",
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3e6a8e_4c69da0a",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-11-04T17:56:16Z",
       "side": 1,
       "message": "*const",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2f74cb_c708deb4",
+        "filename": "platform/ext/target/arm/rss/common/bl2/boot_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-07T13:41:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc3e6a8e_4c69da0a",
       "range": {
         "startLine": 19,
         "startChar": 30,
@@ -112,6 +196,24 @@
       "side": 1,
       "message": "Using common linker files, the link for bl2 fails because of missing _StackSeal symbol. Hence the only changes here compared to the common linker script is the addition of STACKSEAL.",
       "parentUuid": "4d819be1_6b5ecfc0",
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e333ade0_9949892b",
+        "filename": "platform/ext/target/arm/rss/common/device/source/armclang/rss_bl2.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-07T13:41:13Z",
+      "side": 1,
+      "message": "So, as discussed, I will remove the CMSE compile option as not required in boot mode and update the library so as to bypass memory attribute checks.",
+      "parentUuid": "8d6fbf0f_43271ad9",
       "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
