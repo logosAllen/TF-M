@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69adceb2_511c5aab",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09f4208_d5d20b86",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "67de385c821044be3ad625634cf3b2a63277b3db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1461254d_ba2b85b9",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-03T08:37:28Z",
       "side": 1,
       "message": "Add warning message.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 8
+      },
+      "revId": "67de385c821044be3ad625634cf3b2a63277b3db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37abfffa_99074df5",
+        "filename": "secure_fw/spm/include/config_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-07T02:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1461254d_ba2b85b9",
       "range": {
         "startLine": 24,
         "startChar": 1,
