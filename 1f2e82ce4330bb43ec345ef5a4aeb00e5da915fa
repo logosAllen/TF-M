@@ -171,6 +171,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9f5054f_37e5764b",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-11-07T10:00:07Z",
+      "side": 1,
+      "message": "In stm32u5xx, The SCB-\u003eVTOR is set and locked in the Reset_Handler of TF-M . Locking the VTOR in this device , is also locking SCB-\u003eAIRCR. So SCB_AIRCR_PRIS_Msk is set in reset_handler before locking the VTOR. Early lock of VTOR is done to avoid any modification, that could prevent from catching unexpected event in a un-controled handler. That\u0027s why the early is done.",
+      "parentUuid": "42009b8e_7f936ae7",
+      "revId": "1f2e82ce4330bb43ec345ef5a4aeb00e5da915fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be868576_fd1e83d9",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
         "patchSetId": 18
