@@ -96,6 +96,24 @@
       "message": "Are these scatter/linker files needed? Can\u0027t see any difference to the common ones",
       "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6fbf0f_43271ad9",
+        "filename": "platform/ext/target/arm/rss/common/device/source/armclang/rss_bl2.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-07T10:36:15Z",
+      "side": 1,
+      "message": "Using common linker files, the link for bl2 fails because of missing _StackSeal symbol. Hence the only changes here compared to the common linker script is the addition of STACKSEAL.",
+      "parentUuid": "4d819be1_6b5ecfc0",
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
