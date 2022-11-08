@@ -198,6 +198,18 @@ each logical block corresponds to one physical flash erase sector (the smallest
 unit that can erased), but the ``TFM_HAL_ITS_SECTORS_PER_BLOCK`` configuration
 below allows a number of contiguous erase sectors to form one logical block.
 
+Storage Isolation
+=================
+The service expects that platform provide code to isolate storage used for ITS.
+Platform can provide optional C definitions to describe numbered MMIO regions
+that will be protected by isolation subsystem:
+
+- ``ITS_PROTECT_REGION_ADDR`` - absolute address of ITS storage numbered MMIO region.
+- ``ITS_PROTECT_REGION_SIZE`` - size of ITS storage numbered MMIO region.
+
+Otherwise platform should provide isolation of ITS memory regions without
+relying on numbered MMIO assets.
+
 Internal Trusted Storage Service HAL
 ====================================
 The ITS service requires the platform to implement the ITS HAL, defined in
