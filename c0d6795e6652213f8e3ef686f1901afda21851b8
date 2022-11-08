@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d81aa1a0_380f98fe",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-11-08T03:55:06Z",
+      "side": 1,
+      "message": "Check if an FIH_RET_TYPE is needed.",
+      "parentUuid": "da53c114_3a043493",
+      "revId": "c0d6795e6652213f8e3ef686f1901afda21851b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "522c1591_9d7ecc9d",
         "filename": "secure_fw/spm/ffm/interrupt.c",
         "patchSetId": 3
