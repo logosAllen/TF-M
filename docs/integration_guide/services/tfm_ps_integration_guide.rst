@@ -204,6 +204,18 @@ header size (``PS_OBJECT_HEADER_SIZE``) which is defined in
 ``ps_object_defs.h``. The ``PS_OBJECT_HEADER_SIZE`` changes based on the
 ``PS_ENCRYPTION`` flag status.
 
+Storage Isolation
+=================
+The service expects that platform provide code to isolate storage used for PS.
+Platform can provide optional C definitions to describe numbered MMIO regions
+that will be protected by isolation subsystem:
+
+- ``PS_PROTECT_REGION_ADDR`` - absolute address of PS storage numbered MMIO region.
+- ``PS_PROTECT_REGION_SIZE`` - size of PS storage numbered MMIO region.
+
+Otherwise platform should provide isolation of PS memory regions without
+relying on numbered MMIO assets.
+
 Protected Storage Service HAL
 =============================
 The PS service requires the platform to implement the PS HAL, defined in

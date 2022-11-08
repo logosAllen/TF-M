@@ -311,11 +311,19 @@ flash_layout.h:
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_HAL_PS_PROGRAM_UNIT       | Smallest flash programmable unit in bytes                         | used by protected storage partition       |
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
+    |PS_PROTECT_REGION_ADDR        | Absolute address of PS storage numbered MMIO region               | used by internal trusted storage partition|
+    +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
+    |PS_PROTECT_REGION_SIZE        | Size of PS storage numbered MMIO region.                          | used by internal trusted storage partition|
+    +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_HAL_ITS_FLASH_DRIVER      | Name as defined in the CMSIS flash drivers                        | used by internal trusted storage partition|
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_HAL_ITS_SECTORS_PER_BLOCK | Number of physical erase sectors per logical ITS block            | used by internal trusted storage partition|
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_HAL_ITS_PROGRAM_UNIT      | Smallest flash programmable unit in bytes                         | used by internal trusted storage partition|
+    +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
+    |ITS_PROTECT_REGION_ADDR       | Absolute address of ITS storage numbered MMIO region              | used by internal trusted storage partition|
+    +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
+    |ITS_PROTECT_REGION_SIZE       | Size of ITS storage numbered MMIO region.                         | used by internal trusted storage partition|
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+
     |TFM_NV_COUNTERS_AREA_SIZE     | Allocated size for the NV counters data in flash                  | if using TF-M templates                   |
     +------------------------------+-------------------------------------------------------------------+-------------------------------------------+

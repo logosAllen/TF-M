@@ -24,5 +24,19 @@
       "version_policy": "STRICT",
       "mm_iovec": "enable",
     }
+  ],
+  "mmio_regions": [
+    {
+      "conditional": "ITS_PROTECT_REGION_ADDR",
+      "base": "ITS_PROTECT_REGION_ADDR",
+      "size": "ITS_PROTECT_REGION_SIZE",
+      "permission": "READ-WRITE"
+    },
+    {
+      "conditional": "PS_PROTECT_REGION_ADDR",
+      "base": "PS_PROTECT_REGION_ADDR",
+      "size": "PS_PROTECT_REGION_SIZE",
+      "permission": "READ-WRITE"
+    }
   ]
 }
