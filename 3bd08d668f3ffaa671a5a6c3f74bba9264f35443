@@ -46,6 +46,30 @@
       },
       "revId": "3bd08d668f3ffaa671a5a6c3f74bba9264f35443",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f192c2a5_8db82f8a",
+        "filename": "platform/ext/target/arm/musca_b1/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-11-08T13:40:42Z",
+      "side": 0,
+      "message": "Ah apologies I forgot about this - it\u0027s related to config base disabling partitions by default, which means we don\u0027t have the dependencies for FWU. In the more general case, I don\u0027t think platforms should be mandating partitions - there are many reasonable usecases for musca_b1 that don\u0027t need FWU.\n\nIMO what we _do_ need is a better mechanism for platforms to declare which partitions they support. Then we can have some logic in the profiles which enables FWU if it\u0027s suported (as it\u0027s enabling all partitions).",
+      "parentUuid": "34596c02_90fd90f3",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "3bd08d668f3ffaa671a5a6c3f74bba9264f35443",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
