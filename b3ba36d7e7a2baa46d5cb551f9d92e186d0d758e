@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b65114a6_a5854b19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2022-11-08T08:22:37Z",
+      "side": 1,
+      "message": "I fully agree with Kevin, the alignment is not wrong it is redundant. So I will change a commit message to describe that. This way it will be clear why this change is made.\nI will inform you once patch is fixed",
+      "parentUuid": "c3c312bf_405e8c62",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "b3ba36d7e7a2baa46d5cb551f9d92e186d0d758e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e2ac854_6e84e2df",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 2
