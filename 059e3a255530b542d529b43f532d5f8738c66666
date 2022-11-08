@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a6d30f_23765ad8",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-08T11:26:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b282ff1_3acbbeb8",
+      "range": {
+        "startLine": 54,
+        "startChar": 93,
+        "endLine": 54,
+        "endChar": 94
+      },
+      "revId": "059e3a255530b542d529b43f532d5f8738c66666",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c604c3_97abc861",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-07T17:08:20Z",
       "side": 1,
       "message": "Although it probably works with these zeroed out because the MPU will be disabled, it could cause some surprising behaviour if the MPU was actually enabled for some reason. I would suggest changing the dma350_get_memattr() instead, to have:\n\n    #ifdef PLATFORM_HAS_BOOT_DMA\n        /* Boot code executes in secure \u0026 privileged mode */\n        memattr.nonsecure \u003d false;\n        memattr.unprivileged \u003d false;\n        Selected_MPU \u003d MPU;\n    #else /* PLATFORM_HAS_BOOT_DMA */\n    [CMSE ifdef block]\n    #endif /* PLATFORM_HAS_BOOT_DMA */\n\nThen the attributes and shareability will be correctly set by the existing logic in dma350_get_memattr()",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 33
+      },
+      "revId": "059e3a255530b542d529b43f532d5f8738c66666",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acec7f83_569b9129",
+        "filename": "platform/ext/target/arm/rss/common/libraries/dma350_lib.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-08T11:26:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44c604c3_97abc861",
       "range": {
         "startLine": 252,
         "startChar": 0,
