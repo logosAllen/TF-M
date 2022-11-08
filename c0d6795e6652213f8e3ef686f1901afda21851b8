@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54fc2b9_fe0de3c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-11-08T03:54:21Z",
+      "side": 1,
+      "message": "Define a new function to be used by platform to tell if a boundary switch is needed.\n\nThe intention is that, the boundary handle is encoded by platform, hence SPM could not decide if a switch is doable by simply comparing the handle.\n\nThere are other places to be replaced, search for \"-\u003eboundary\" to get all places to be changed.\nSo does the HAL implementations...",
+      "revId": "c0d6795e6652213f8e3ef686f1901afda21851b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da53c114_3a043493",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-11-08T03:54:21Z",
+      "side": 1,
+      "message": "define a new function here:\n\n/**\n * \\brief  This API let the platform decide if a boundary switch is needed.\n *         The boundary encoding scheme is decided by the platform.\n *\n * \\param[in]   boundary_from    The current boundary to be switched.\n * \\param[in]   boundary_to    The target boundary to be switched to.\n *\n * \\return true  - a switching is needed.\n *         false - do not need a switch.\n */\n\nbool tfm_hal_boundary_need_switch(uintptr_t boundary_from, uintptr_t boundary_to);",
+      "revId": "c0d6795e6652213f8e3ef686f1901afda21851b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522c1591_9d7ecc9d",
+        "filename": "secure_fw/spm/ffm/interrupt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-11-08T03:54:21Z",
+      "side": 1,
+      "message": "if (tfm_hal_boundary_need_switch(spm_boundary, p_part-\u003eboundary)) { ...",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 18
+      },
+      "revId": "c0d6795e6652213f8e3ef686f1901afda21851b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
