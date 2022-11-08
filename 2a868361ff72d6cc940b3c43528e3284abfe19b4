@@ -578,6 +578,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "910f4b39_72d613cf",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "15912b42_011e553d",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6ac9b3a_6707c75e",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 2
@@ -625,6 +643,24 @@
       "side": 1,
       "message": "I hadn\u0027t spotted that aspect of this array. If organised properly, though, this is just 8 bytes per component. I suspect that there is alot more code managing the indirection, than there is data in a full array, but perhaps RAM saving is more important.",
       "parentUuid": "61bcbbdc_3287823d",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931958b2_ba442e95",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Updated to use component as the index directly as the code size is decreased after that.",
+      "parentUuid": "fb6df58e_d0b6cada",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -818,6 +854,24 @@
       "side": 1,
       "message": "The separation of UPDATED from READY covers two use cases:\n\n1. To isolate a potentially expensive erase operation within the psa_fwu_clean() call, for components that are installed directly (i.e. not via bootloader), and not carry out the erase operation as part of psa_fwu_install() or psa_fwu_accept() or psa_fwu_start(). This permits a latency-sensitive system to choose to do the psa_fwu_clean() when it is least disruptive.\n\n2. To enable a bootloader installation to report a successful update to the Update client, without the client needing to store information that it was going to reboot to complete an installation. If the expectation is that systems will typically report their firmware status to an OTA server/status tracker when they restart anyway, then this use case may have less value for the API.\n\nThe first use case came out of requirements for the API design. The second falls out naturally when extending that behaviour and balancing the state model. However, I can understand that some systems might prefer to complete the erase activity as part of the bootloader, when latency is typically not an issue for the application?\n\nAs I mentioned in one of the overall comments: should this make us review the API spec, that currently requires the bootloader to leave a STAGED component in FAILED, TRIAL or UPDATED state.",
       "parentUuid": "94566830_9d0caea0",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34701d3_35924427",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "How about creating an issue on GitHub and discussing it there?",
+      "parentUuid": "4fe63771_2ac45853",
       "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "374a5ecb_efa59d3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Address all the comments. Thanks for the review.",
+      "parentUuid": "aeac406b_44361a88",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fe57cd0_66a64551",
         "filename": "interface/include/psa/update.h",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-07T23:32:16Z",
       "side": 1,
       "message": "You might want to retain the copyright copyright and BSD licence that you used in previous revisions of the header.\n\nAs the copyright holder of the reference header, Arm is permitted to license the derived contents under a different licence.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774f9ff8_7b4a676b",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Are you suggesting also adding the BSD-3 license?",
+      "parentUuid": "1fe57cd0_66a64551",
       "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d003d973_995792e1",
+        "filename": "interface/include/psa/update.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60630139_abf8fa46",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0b1824c_233eba2a",
@@ -69,6 +123,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb478f8_8aaf4bc0",
+        "filename": "interface/src/tfm_fwu_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b1824c_233eba2a",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b40a4c40_a74b0c3f",
@@ -82,6 +154,24 @@
       "writtenOn": "2022-11-07T23:32:16Z",
       "side": 1,
       "message": "Missing a check that no manifest is provided: manifest_size \u003d\u003d 0.\n\nThe spec requires that an implementation that uses a bundled manifest returns PSA_ERROR_INVALID_ARGUMENT when a caller provides a detached manifest; it should not ignore a provided manifest.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d8f0e6_ec0a8f5a",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b40a4c40_a74b0c3f",
       "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2898fbba_2e0c5c58",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "open is to get the flash area for that image. flash_area_open has already been called for the image in line 262 when the image is downloaded. Its flash area is stored in the ctx. Line 261 gets the fap directly from ctx.",
+      "parentUuid": "1502249c_a23f3458",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4bad2c9_6d97bbe8",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 3
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fae25ccf_c1212557",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Good point!\nFixed.",
+      "parentUuid": "f4bad2c9_6d97bbe8",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b5229d1_8a170450",
         "filename": "secure_fw/partitions/firmware_update/bootloader/tfm_bootloader_fwu_abstraction.h",
         "patchSetId": 3
@@ -133,6 +259,24 @@
       "writtenOn": "2022-11-07T23:32:16Z",
       "side": 1,
       "message": "Presume the pointer here could be const?",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411c0eee_c8772c49",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/tfm_bootloader_fwu_abstraction.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5229d1_8a170450",
       "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -156,6 +300,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eded452d_a9b869a8",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "If the framework has already protected the return num, I would like to remove this check and all similar checks in this file.",
+      "parentUuid": "167b702e_4d272ad4",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "754178f8_bf5927b8",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 3
@@ -167,6 +329,24 @@
       "writtenOn": "2022-11-07T23:32:16Z",
       "side": 1,
       "message": "As noted against the client implementation: the manifest buffer size is available in msg-\u003ein_size[2] (in this patchset). No need to pass as a separate parameter.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455cc8a2_ae6dcc76",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "754178f8_bf5927b8",
       "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -188,6 +368,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b028005e_b63c49fb",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "579ddfb3_0d13a31a",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daa61b12_0ff304fc",
@@ -205,6 +403,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55395ea0_64384d4c",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa61b12_0ff304fc",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50a81aa1_67e1a1a8",
@@ -218,6 +434,24 @@
       "writtenOn": "2022-11-07T23:32:16Z",
       "side": 1,
       "message": "This might return too early: if there are multiple components that are candidate state, then all them must be transitioned to FAILED before returning.",
+      "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c15a183_d37ccf9f",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-08T08:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a81aa1_67e1a1a8",
       "revId": "63a2a3fdf95d54dee45f5f175a8c62b7524c2625",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
