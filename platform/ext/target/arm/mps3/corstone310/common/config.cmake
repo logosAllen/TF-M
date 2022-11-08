@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2021-2023, Arm Limited. All rights reserved.
 # Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
@@ -16,6 +16,9 @@ set(DEFAULT_NS_SCATTER                ON    CACHE BOOL    "Use default NS scatte
 
 # Make FLIH IRQ test as the default IRQ test on Corstone-310
 set(TEST_NS_SLIH_IRQ                  OFF   CACHE BOOL    "Whether to build NS regression Second-Level Interrupt Handling tests")
+
+set(FLASH_S_PARTITION_SIZE   "0x60000"    CACHE STRING    "Secure code size")
+set(FLASH_NS_PARTITION_SIZE  "0x320000"   CACHE STRING    "Non-secure code size")
 
 if(BL2)
     set(BL2_TRAILER_SIZE 0x800 CACHE STRING "Trailer size")
