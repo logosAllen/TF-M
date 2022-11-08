@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7645cf7f_4c42c881",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2022-11-08T16:12:17Z",
+      "side": 1,
+      "message": "Commit message is fixed, I think we can approve and merge this patch",
+      "parentUuid": "39c6b995_57e949f9",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "b3ba36d7e7a2baa46d5cb551f9d92e186d0d758e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e2ac854_6e84e2df",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 2
