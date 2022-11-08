@@ -41,8 +41,12 @@ psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
         /* Initialize hash_length to zero */
         out_vec[0].len = 0;
 
-        return psa_hash_compute(iov->alg, input, input_length,
-                                hash, hash_size, &out_vec[0].len);
+        status = psa_hash_compute(iov->alg, input, input_length,
+                                  hash, hash_size, &out_vec[0].len);
+        if (status != PSA_SUCCESS) {
+            out_vec[0].len = 0;
+        }
+        return status;
 #endif
     }
 
@@ -125,6 +129,8 @@ psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
         status = psa_hash_finish(operation, hash, hash_size, &out_vec[1].len);
         if (status == PSA_SUCCESS) {
             goto release_operation_and_return;
+        } else {
+            out_vec[1].len = 0;
         }
     }
     break;
