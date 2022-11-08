@@ -189,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34b0e7e6_20814aba",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-08T02:23:27Z",
+      "side": 1,
+      "message": "Thanks, Michel. I think the checks are only required to harden the fault injections.\nIf the codes in your Reset_Handler are executed normally, then you wouldn\u0027t need to worry.\nXinyu\u0027s suggestion is to make the checks enabled only when FIH is required.\nThis means, put the priority checks into a function and call it in tfm_arch_set_secure_exception_priorities on the condition of #ifdef TFM_FIH_PROFILE_ON:\n#ifdef #ifdef TFM_FIH_PROFILE_ON\nFIH_CALL(tfm_arch_verify_secure_exception_priorities, fih_rc);\n...\n#endif",
+      "parentUuid": "b9f5054f_37e5764b",
+      "revId": "1f2e82ce4330bb43ec345ef5a4aeb00e5da915fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be868576_fd1e83d9",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
         "patchSetId": 18
