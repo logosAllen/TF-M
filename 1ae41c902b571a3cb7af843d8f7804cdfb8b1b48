@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688d11f8_75880c9a",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "FWU_COMPONENT_NUMBER is a count of the components. If they start at zero, then the range is 0 to (FWU_COMPONENT_NUMBER-1), and FWU_COMPONENT_ID_MAX ought to be FWU_COMPONENT_NUMBER-1?",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef5d7d3_00e125d6",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "Might it be good for this to initialise (x) to 0? - otherwise this is relying on that happening in the preceeding code that uses this macro? This makes it exactly equivalent to the variant with the loop.",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf378b1d_0f78f435",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "Would this structure pack better if in_use and component_state were together?",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5c617f_d9ea96df",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "To be pedantic:\n\n* If the caller passes a invec[0] that is not exactly a psa_fwu_component_t object, then that should be probably treated as a call programmer error, not an invalid argument.\n\n* Whereas if the invec[1] is bigger than the internal manifest buffer it is probably a PSA_ERROR_NOT_SUPPORTED - the caller has exceeded this implementation\u0027s limit for manifests.",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbbdb04_b51e7982",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "Another \u0027TRIVAL\u0027 -\u003e \u0027TRIAL\u0027 typo.",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e0869a_bf9fd222",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "Cast not required: the conversion from type[] to const type* is trivial and implicit.",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c740c42_31c8c54a",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "This implementation also can be non-atomic if there are multiple images in TRIAL state, and one of the underlying bootloader functions fails for some reason.\n\nThis could lead to broken dependencies on the next reboot, if there is a TRIAL image that is rolled back, and one that is accepted. However, I am not sure what kind of recovery is possible here if the bootloader succeeds to mark one image as accepted but not the other.\n\nTo have this be properly atomic, it maybe needs the bootloader HAL to accept all TRIAL images in a single API call - and leave the issue of implementing atomicity to the BL. The risk of failure is much less than for staging installation, as this is mostly just clearing a trial flag - so this might be acceptable to leave as a fix-in-future?",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8827a442_9bebe1b7",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "This implementation also (cf psa_fwu_accept) suffers from the problem of non-atomicity which can result in an inconsistent roll back if the rejection of multiple staged images is not all-or-none.\n\nFor example, if one image is correctly rejected, but a second one fails to be rejected - then a subsequent reboot might still install the second image, despite not having all its dependencies satisfied. (unless the bootloader is required to verify dependencies during boot-time installation?)\n\n[This problem does not affect TRIAL state images, as a reboot following partial rejection will still automatically roll back the image still in TRIAL state.]",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6773a7_9a50c4c4",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "In the logic for psa_fwu_accept(), it seems possible for a component to be in_use but in TRIAL state. This code here does not accomodate that possibility.\n\n(I think this does not affect the MCUboot integration as that only support install-at-reboot components, but might impact other installers?)",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

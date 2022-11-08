@@ -878,6 +878,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f96c783c_98ac860e",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-08T13:34:59Z",
+      "side": 1,
+      "message": "That is the idea. I wanted to iterate through this review process to resolve which items can/should be resolved in the TF-M implementation, and what use cases fall out as needing documentation or flexibility in the API specification.\n\nI will raise one or more issues in psa-api this week as a result of this review discussion",
+      "parentUuid": "d34701d3_35924427",
+      "revId": "2a868361ff72d6cc940b3c43528e3284abfe19b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a723d8bc_6accdc5a",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_secure_api.c",
         "patchSetId": 2
