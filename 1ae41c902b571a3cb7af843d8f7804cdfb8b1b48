@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1b680f7_4582f0f1",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-09T08:05:08Z",
+      "side": 1,
+      "message": "Is this the only reason that the bootloader could fail this operation?\n\nFor example, does the TF-M HAL allow a bootloader to carry out a verification/authentication of the image at this point and report this via a specific error code? - or is authentication only done during the boot-time installation?",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ef5d7d3_00e125d6",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 4
