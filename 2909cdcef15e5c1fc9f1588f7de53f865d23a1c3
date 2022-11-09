@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53dbcfb_c9b638c8",
+        "filename": "secure_fw/partitions/crypto/crypto_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-09T10:24:10Z",
+      "side": 1,
+      "message": "It looks to be duplicated to line 86.",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "2909cdcef15e5c1fc9f1588f7de53f865d23a1c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
