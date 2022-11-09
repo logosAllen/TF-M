@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868cd9ac_092bb3e9",
+        "filename": "secure_fw/partitions/crypto/crypto_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-11-09T02:18:57Z",
+      "side": 1,
+      "message": "May I know why you reset len to output_size here while reset len to 0 in psa_cipher_update?",
+      "range": {
+        "startLine": 172,
+        "startChar": 29,
+        "endLine": 172,
+        "endChar": 40
+      },
+      "revId": "674837706fcdbfd70bd79df05314ca0d64085966",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
