@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf045fe_5b529187",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-09T08:43:08Z",
+      "side": 1,
+      "message": "are common implementations",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "ff1a3d4c0d226e736ae2a2b27d89c39a5b6a7051",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c3d4e0_71ef5dc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-09T08:43:08Z",
+      "side": 1,
+      "message": "Can you please ask for Xinyu\u0027s help to upload a patch to enable check against platform/ext/common in cppcheck? Please try to run this patch test with that cppecheck change to verify the results.",
+      "revId": "ff1a3d4c0d226e736ae2a2b27d89c39a5b6a7051",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
