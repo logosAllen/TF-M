@@ -97,6 +97,25 @@ run the following ``srec_cat`` commands::
         <SCP BL1 image> -Binary -offset 0x320000 \
         -o flash.bin -Binary
 
+If XIP mode is enabled, the following ``srec_cat`` command should be run to
+create the flash image::
+
+    srec_cat \
+        bl2_signed.bin -Binary -offset 0x0 \
+        bl2_signed.bin -Binary -offset 0x10000 \
+        tfm_s.bin -Binary -offset 0x020000 \
+        tfm_ns.bin -Binary -offset 0x080000 \
+        tfm_s.bin -Binary -offset 0x0E0000 \
+        tfm_ns.bin -Binary -offset 0x140000 \
+        <Host AP BL1 image> -Binary -offset 0x1A0000 \
+        <SCP BL1 image> -Binary -offset 0x220000 \
+        <Host AP BL1 image>  -Binary -offset 0x2A0000 \
+        <SCP BL1 image> -Binary -offset 0x320000 \
+        tfm_s_sic_tables_signed.bin -Binary -offset 0x3A0000 \
+        tfm_ns_sic_tables_signed.bin -Binary -offset 0x3AA000 \
+        tfm_s_sic_tables_signed.bin -Binary -offset 0x3B4000 \
+        tfm_ns_sic_tables_signed.bin -Binary -offset 0x3BE000 \
+        -o flash.bin -Binary
 
 Once the flash image is created, it can be combined with the host FIP to create
 a combined host flash image::
