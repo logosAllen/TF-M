@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa888a9_14d1a440",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-10T14:45:23Z",
+      "side": 1,
+      "message": "This stack allocation could be eliminated for configurations that enable MM_IOVEC?",
+      "revId": "e1033a6315cc757a5a24fb4a141792b4aef3e53f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ad99aa_41be51c2",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-10T14:45:23Z",
+      "side": 1,
+      "message": "In FF-M, a zero-length invec must not be memory mapped: \"It is a PROGRAMMER ERROR to try and map a zero-length input or output vector.\"\n\nThis call should be within the conditional block below. Alternatively, this function has nothing to do if block_size\u003d\u003d0, so that test could be made before the #if PSA_FRAMEWORK_HAS_MM_IOVEC check, and trigger and early return.",
+      "revId": "e1033a6315cc757a5a24fb4a141792b4aef3e53f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6521aa97_735fb0ae",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-10T14:45:23Z",
+      "side": 1,
+      "message": "Technically not needed: FF-M is clear that psa_read() writes every byte in the output buffer up to the length returned by the function. Not sure if the compiler might warnof uninitialised variable though?",
+      "revId": "e1033a6315cc757a5a24fb4a141792b4aef3e53f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448bf511_cc88d3bf",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-10T14:45:23Z",
+      "side": 1,
+      "message": "This loop is logically more complex than necessary. psa_read() has been designed for efficient implementation of loops such as this. You can ask for more data than is present in the invec, and psa_read() will output the remaining data, and return the number of bytes output, without error. This is true even when all the data has already been output.\n\nSo, this loop could be written as:\n\nwhile (true) {\n        write_size \u003d psa_read(msg-\u003ehandle, 2, block, sizeof(block));\n        if (write_size \u003c sizeof(block))\n            break;\n\n        status \u003d fwu_bootloader_load_image(component,\n                                           image_offset,\n                                           block,\n                                           sizeof(block));\n        if (status !\u003d PSA_SUCCESS) {\n            return status;\n        }\n        image_offset +\u003d sizeof(block);\n}\nif (write_size !\u003d 0) {\n    status \u003d fwu_bootloader_load_image(component,\n                                       image_offset,\n                                       block,\n                                       write_size);\n}\n\nThis writes full blocks within the loop, and manages a final incomplete block afterwards, so the write_size variable never needs to be preserved over a function call.",
+      "revId": "e1033a6315cc757a5a24fb4a141792b4aef3e53f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

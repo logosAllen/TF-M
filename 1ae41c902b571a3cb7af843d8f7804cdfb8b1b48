@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8f66f9a_7d0ec520",
+        "filename": "docs/technical_references/design_docs/tfm_fwu_service.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-10T14:45:23Z",
+      "side": 1,
+      "message": "Still off by one in the following note. The highest component id value is FWU_COMPONENT_NUMBER-1",
+      "parentUuid": "5f956c9e_6195133a",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1b680f7_4582f0f1",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 4
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "The later one. This implementation is the MCUboot based HAL implementation. Authentication only done during the boot-time installation.",
       "parentUuid": "d1b680f7_4582f0f1",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5a7655_1e84b0d1",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-10T14:45:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f136b0cb_09fe1254",
       "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "Yes. Good point.",
       "parentUuid": "bf378b1d_0f78f435",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f92695_02a61f89",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-10T14:45:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11be81be_cb791eb4",
       "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -312,6 +366,24 @@
       "side": 1,
       "message": "Bootloader should verify dependencies during every time booting up. Dependency check should be something like the signature check which should be done no matter OTA is supported or not.\nIf rejecting one component in the HAL api fails, what do you expect for those has been rejected successfully? Recover them or ignore that error and continue rejecting the rest components?",
       "parentUuid": "8827a442_9bebe1b7",
+      "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a49652_918262b3",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-10T14:45:23Z",
+      "side": 1,
+      "message": "If the bootloader checks dependencies prior to installation (or after trial installation of the image that was still STAGED) - then I suppose the bootloader will roll back the new image as a dependency is not available. \n\n\u003e what do you expect for those has been rejected successfully?\n\nI am not sure. Distributed transactions in general need a two-phase commit. Moving two images from STAGED to FAILED atomically (in persistent memory) needs such a protocol to be entirely robust. I don\u0027t know if that is necessary here if the dependency check is repeated at boot, and will cause the partial rejection to be completed.",
+      "parentUuid": "b9075bbd_8d441ec4",
       "revId": "1ae41c902b571a3cb7af843d8f7804cdfb8b1b48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
