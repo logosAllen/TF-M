@@ -150,7 +150,7 @@ fih_int copy_and_decrypt_image(uint32_t image_id)
      * values to a sensible range. In this case, we choose 1024 as the bound as
      * it is the same as the max amount of signatures as a H=10 LMS key.
      */
-    if (image_to_decrypt->protected_values.security_counter >= 1024) {
+    if (image_after_decrypt->protected_values.security_counter >= 1024) {
         FIH_RET(FIH_FAILURE);
     }
 
