@@ -10,7 +10,7 @@
 #define __TFM_PERIPHERALS_DEF_H__
 
 #include "platform_irq.h"
-#include "target_cfg.h"
+#include "arm_common_target_cfg.h"
 
 #ifdef __cplusplus
 extern "C" {
