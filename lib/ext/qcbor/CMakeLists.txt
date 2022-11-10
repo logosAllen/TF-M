@@ -12,7 +12,7 @@ set(FETCHCONTENT_QUIET FALSE)
 
 # Default configuration of QCBOR repository
 set(QCBOR_PATH      "DOWNLOAD"  CACHE PATH      "Path to qcbor (or DOWNLOAD to fetch automatically")
-set(QCBOR_VERSION   "b0e70332"  CACHE STRING    "The version of qcbor to use")
+set(QCBOR_VERSION   "306cfc26"  CACHE STRING    "The version of qcbor to use")
 
 if ("${QCBOR_PATH}" STREQUAL "DOWNLOAD")
     FetchContent_Declare(qcbor
@@ -28,36 +28,25 @@ if ("${QCBOR_PATH}" STREQUAL "DOWNLOAD")
     endif()
 endif()
 
-add_library(tfm_qcbor_s STATIC EXCLUDE_FROM_ALL)
+add_subdirectory(${QCBOR_PATH} ${CMAKE_CURRENT_BINARY_DIR}/QCBOR)
 
-target_sources(tfm_qcbor_s
-    PRIVATE
-        ${QCBOR_PATH}/src/ieee754.c
-        ${QCBOR_PATH}/src/qcbor_encode.c
-        ${QCBOR_PATH}/src/qcbor_decode.c
-        ${QCBOR_PATH}/src/UsefulBuf.c
-)
+set_target_properties(qcbor PROPERTIES EXCLUDE_FROM_ALL TRUE)
 
-target_compile_definitions(tfm_qcbor_s
-    PRIVATE
-        QCBOR_DISABLE_FLOAT_HW_USE
-)
-
-target_include_directories(tfm_qcbor_s
+target_compile_definitions(qcbor
     PUBLIC
-        $<BUILD_INTERFACE:${QCBOR_PATH}/inc>
+        # Entirely disable the floating point support
+        # in the qcbor library to reduce code size.
+        QCBOR_DISABLE_FLOAT_HW_USE
+        USEFULBUF_DISABLE_ALL_FLOAT
+        QCBOR_DISABLE_PREFERRED_FLOAT
+)
+
+target_compile_options(qcbor
+    PUBLIC
+        ${COMPILER_CP_FLAG}
+)
+
+target_include_directories(qcbor
     INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-        $<BUILD_INTERFACE:${QCBOR_PATH}/inc/qcbor>
-)
-
-target_link_libraries(tfm_qcbor_s
-    PRIVATE
-        tfm_attestation_defs
-        tfm_t_cose_defs
-)
-
-target_compile_options(tfm_qcbor_s
-    PRIVATE
-        ${COMPILER_CP_FLAG}
 )

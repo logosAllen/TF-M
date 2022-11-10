@@ -50,10 +50,10 @@ target_link_libraries(tfm_psa_rot_partition_attestation
     PRIVATE
         platform_s
         tfm_config
-        tfm_qcbor_s
         tfm_t_cose_s
         tfm_sprt
         tfm_boot_status
+        qcbor
 )
 
 target_compile_definitions(tfm_psa_rot_partition_attestation
