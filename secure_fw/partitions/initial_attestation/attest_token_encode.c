@@ -10,7 +10,7 @@
  */
 
 #include "attest_token.h"
-#include "qcbor.h"
+#include "qcbor/qcbor.h"
 #ifdef SYMMETRIC_INITIAL_ATTESTATION
 #include "t_cose_mac0_sign.h"
 #else

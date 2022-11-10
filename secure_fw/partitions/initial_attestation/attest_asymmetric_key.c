@@ -13,7 +13,7 @@
 #include "tfm_plat_device_id.h"
 #include "t_cose_standard_constants.h"
 #include "q_useful_buf.h"
-#include "qcbor.h"
+#include "qcbor/qcbor.h"
 #include "tfm_crypto_defs.h"
 
 #define ATTEST_ECC_PUBLIC_KEY_SIZE \
