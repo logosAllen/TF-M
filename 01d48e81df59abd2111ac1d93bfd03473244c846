@@ -33,6 +33,23 @@
       "message": "Looks OK for Arm platforms",
       "revId": "01d48e81df59abd2111ac1d93bfd03473244c846",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4bafc9d_ae8ba099",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-10T10:06:55Z",
+      "side": 1,
+      "message": "Shall this block be put before line 77 default config?\nI guess you put it here since CONFIG_TFM_SPM_BACKEND is missing before config_default.cmake.\n\nAs the default isolation level is level 1, it could be reasonable now to set SFN as the default backend.\nWe can switch the conditional checks and keep them above.\n\n    if (CONFIG_TFM_SPM_BACKEND STREQUAL \"IPC\")\n        include(config/tfm_ipc_config_default.cmake)\n    else() #The default backend is *SFN*\n        include(config/tfm_ipc_config_default.cmake)\n    endif()",
+      "revId": "01d48e81df59abd2111ac1d93bfd03473244c846",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
