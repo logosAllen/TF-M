@@ -25,7 +25,7 @@ architectures. In pre-Armv8-M architectures physical core isolation is required.
 TF-M implements PSA-FF-M defined IPC and SFN mechanisms to allow communication
 between isolated firmware partitions. TF-M is highly configurable allowing users
 to only include the required secure services and features. Project provides
-‘TF-M base’ build with just TF-M core and platform drivers and 4 predefined
+:ref:`Base_configuration` build with just TF-M core and platform drivers and 4 predefined
 configurations known as :ref:`tf-m_profiles`. TF-M Profiles or TF-M base can
 be configured to include required services and features as described in the
 :ref:`tf-m_configuration` section.
