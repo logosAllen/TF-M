@@ -69,7 +69,7 @@ endif()
 target_include_directories(platform_s
     PUBLIC
         .
-        ../common
+        ${PLATFORM_DIR}/ext/common
         cmsis_drivers
         cmsis_drivers/config
         device
@@ -79,7 +79,7 @@ target_include_directories(platform_s
         native_drivers
         partition
         services/src
-        ${PLATFORM_DIR}/..
+        ${CMAKE_SOURCE_DIR}
 )
 
 target_sources(platform_s
@@ -136,8 +136,8 @@ target_sources(platform_ns
 target_include_directories(platform_ns
     PUBLIC
         .
-        ../common
-        ${PLATFORM_DIR}/..
+        ${PLATFORM_DIR}/ext/common
+        ${CMAKE_SOURCE_DIR}
         cmsis_drivers
         cmsis_drivers/config
         device
@@ -174,8 +174,9 @@ if(BL2)
 
         PRIVATE
             .
-            ${PLATFORM_DIR}/..
+            ${CMAKE_SOURCE_DIR}
             native_drivers
+            ${PLATFORM_DIR}/ext/common
     )
 endif()
 
@@ -184,8 +185,9 @@ endif()
 target_sources(tfm_spm
     PRIVATE
         target_cfg.c
-        tfm_hal_isolation.c
         tfm_hal_platform.c
-        faults.c
-        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c>
+        ${PLATFORM_DIR}/ext/common/faults.c
+        ${PLATFORM_DIR}/ext/common/tfm_hal_platform_v8m.c
+        ${PLATFORM_DIR}/ext/common/tfm_hal_isolation_v8m.c
+        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${PLATFORM_DIR}/ext/common/tfm_interrupts.c>
 )

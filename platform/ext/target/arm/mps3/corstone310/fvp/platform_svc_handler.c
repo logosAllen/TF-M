@@ -8,7 +8,7 @@
 #include "cmsis.h"
 #include "dma350_checker_layer.h"
 #include "platform_svc_numbers.h"
-#include "target_cfg.h"
+#include "target_cfg_v8m.h"
 #include "tfm_hal_platform.h"
 #include "tfm_platform_system.h"
 
