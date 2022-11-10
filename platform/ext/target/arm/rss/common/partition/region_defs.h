@@ -106,8 +106,12 @@
             (FLASH_NS_PARTITION_SIZE - BL2_HEADER_SIZE - BL2_TRAILER_SIZE)
 
 /* Secure regions */
-/* Secure Code executes from VM1 */
+/* Secure Code executes from VM1, or XIP from flash via the SIC */
+#ifndef RSS_XIP
 #define S_CODE_START    (S_IMAGE_LOAD_ADDRESS + BL2_HEADER_SIZE)
+#else
+#define S_CODE_START    (RSS_RUNTIME_S_XIP_BASE_S)
+#endif /* !RSS_XIP */
 #define S_CODE_SIZE     (IMAGE_S_CODE_SIZE)
 #define S_CODE_LIMIT    (S_CODE_START + S_CODE_SIZE - 1)
 
@@ -119,17 +123,29 @@
 #define S_CODE_VECTOR_TABLE_SIZE    (0x1C0)
 
 /* Non-secure regions */
-/* Non-Secure Code executes from VM1 */
+/* Non-Secure Code executes from VM1, or XIP from flash via the SIC */
+#ifdef RSS_XIP
+#define NS_CODE_START   (RSS_RUNTIME_NS_XIP_BASE_NS)
+#else
 #define NS_CODE_START   (VM1_BASE_NS + NS_DATA_SIZE + BL2_HEADER_SIZE)
+#endif /* !RSS_XIP */
 #define NS_CODE_SIZE    (IMAGE_NS_CODE_SIZE)
 #define NS_CODE_LIMIT   (NS_CODE_START + NS_CODE_SIZE - 1)
 
-/* Non-Secure Data stored in VM1. */
+/* Non-Secure Data stored after secure data, or in VM1. */
+#ifdef RSS_XIP
+#define NS_DATA_START   (VM0_BASE_NS + S_DATA_SIZE)
+#else
 #define NS_DATA_START   (VM1_BASE_NS)
+#endif
 #define NS_DATA_LIMIT   (NS_DATA_START + NS_DATA_SIZE - 1)
 
 /* NS partition information is used for MPC and SAU configuration */
+#ifdef RSS_XIP
+#define NS_PARTITION_START RSS_RUNTIME_NS_XIP_BASE_NS
+#else
 #define NS_PARTITION_START (NS_CODE_START)
+#endif /* RSS_XIP */
 #define NS_PARTITION_SIZE (FLASH_NS_PARTITION_SIZE - BL2_HEADER_SIZE \
                            - BL2_TRAILER_SIZE)
 
