@@ -55,7 +55,11 @@ endif()
 
 # Load profile config, setting options not already set
 if (TFM_PROFILE)
-    include(config/profile/${TFM_PROFILE}.cmake)
+    if(TFM_PROFILE STREQUAL "profile_regression")
+        include(config/tests/${TFM_PROFILE}.cmake)
+    else()
+        include(config/profile/${TFM_PROFILE}.cmake)
+    endif()
 endif()
 
 include(${CMAKE_SOURCE_DIR}/config/tfm_build_log_config.cmake)
