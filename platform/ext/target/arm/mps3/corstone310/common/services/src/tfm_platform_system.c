@@ -6,7 +6,7 @@
  */
 
 #include "tfm_platform_system.h"
-#include "target_cfg.h"
+#include "arm_common_target_cfg.h"
 #include "cmsis.h"
 #include "tfm_hal_platform.h"
 
