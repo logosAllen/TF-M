@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-23, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,9 +12,9 @@
 #include "device_definition.h"
 #include "flash_map/flash_map.h"
 
-#define RSS_ATU_REGION_INPUT_IMAGE_SLOT_0 0
-#define RSS_ATU_REGION_INPUT_IMAGE_SLOT_1 1
-#define RSS_ATU_REGION_OUTPUT_IMAGE_SLOT  2
+#define RSS_ATU_REGION_INPUT_IMAGE_SLOT_0 2
+#define RSS_ATU_REGION_INPUT_IMAGE_SLOT_1 3
+#define RSS_ATU_REGION_OUTPUT_IMAGE_SLOT  4
 
 #define HOST_BOOT_AP_LOAD_BASE_S  HOST_BOOT_IMAGE0_LOAD_BASE_S
 #define HOST_BOOT_SCP_LOAD_BASE_S HOST_BOOT_IMAGE1_LOAD_BASE_S
