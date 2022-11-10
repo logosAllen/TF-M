@@ -18,7 +18,7 @@
 #include "platform_s_device_definition.h"
 #include "platform_base_address.h"
 #include "dma350_drv.h"
-#include "target_cfg.h"
+#include "target_cfg_v8m.h"
 
 struct platform_data_t tfm_peripheral_dma0_ch0 = {
         DMA_350_BASE_S + 0x1000,

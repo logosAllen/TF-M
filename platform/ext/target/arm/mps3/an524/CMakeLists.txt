@@ -69,7 +69,7 @@ target_include_directories(platform_s
         partition
         device/include
         device/config
-        ${PLATFORM_DIR}/..
+        ${CMAKE_SOURCE_DIR}
 )
 
 target_sources(platform_s
@@ -86,6 +86,7 @@ target_sources(platform_s
         native_drivers/uart_cmsdk_drv.c
         native_drivers/timer_cmsdk_drv.c
         native_drivers/ppc_sse200_drv.c
+        tfm_peripherals_def.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
 
@@ -126,11 +127,12 @@ target_sources(platform_ns
 target_include_directories(platform_ns
     PUBLIC
         .
-        ${PLATFORM_DIR}/..
+        ${CMAKE_SOURCE_DIR}
         device/include
         device/config
         native_drivers
         cmsis_drivers/config
+        ${PLATFORM_DIR}/ext/common
 )
 
 #========================= Platform BL2 =======================================#
@@ -153,8 +155,9 @@ if(BL2)
             cmsis_drivers/config
         PRIVATE
             .
-            ${PLATFORM_DIR}/..
+            ${CMAKE_SOURCE_DIR}
             native_drivers
+            ${PLATFORM_DIR}/ext/common
     )
 endif()
 
@@ -163,8 +166,9 @@ endif()
 target_sources(tfm_spm
     PRIVATE
         target_cfg.c
-        tfm_hal_isolation.c
         tfm_hal_platform.c
-        faults.c
-        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c>
+        ${PLATFORM_DIR}/ext/common/faults_v8m.c
+        ${PLATFORM_DIR}/ext/common/tfm_hal_platform_v8m.c
+        ${PLATFORM_DIR}/ext/common/tfm_hal_isolation_v8m.c
+        $<$<OR:$<BOOL:${CONFIG_TFM_FLIH_API}>,$<BOOL:${CONFIG_TFM_SLIH_API}>>:${PLATFORM_DIR}/ext/common/tfm_interrupts.c>
 )

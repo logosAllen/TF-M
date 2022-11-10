@@ -1,15 +1,14 @@
 /*
- * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
 #include "cmsis.h"
-#include "target_cfg.h"
-#include "Driver_Common.h"
-#include "exception_info.h"
+#include "target_cfg_v8m.h"
 #include "utilities.h"
+#include "exception_info.h"
 
 void C_MPC_Handler(void)
 {
