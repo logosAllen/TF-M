@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c4a4b2_3aaf4f49",
+        "filename": "platform/ext/target/arm/corstone1000/tfm_hal_isolation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2022-11-11T08:18:45Z",
+      "side": 1,
+      "message": "\u003e This function is more clearly placed on each platform\n\nNot sure what this means. \nHaving this function implemented in each platform has a lot of redundancy, which may lead to the confusion of TFM newcomers.\n\nWe have usage of __WEAK in platform/ext/common/tfm_hal_its.c file for tfm_hal_its_fs_info() function, I think for this function we can do the same thing. Code will be simpler, cleaner and less redundant this way",
+      "parentUuid": "53af74da_7f6ace17",
+      "revId": "26d348ba70a01fe111ec5f039ac407c99243ddcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0268940b_fd19e88a",
