@@ -16,6 +16,24 @@
       "message": "Hi @Kevin, you can replicate the issue by modifying one of the existing crypto tests that call psa_export_public_key() to pass an output buffer (much) smaller than the expected size (current size passed). It should panic on NS as well as S. (doable on AN521 FVP)",
       "revId": "a11b64ed6f99a378ed5be3289a027997e5c32575",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd727a2_3eba10a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-11T11:29:53Z",
+      "side": 1,
+      "message": "I also tested your proposed approach of avoiding the psa_write altogether when the status returned from the API is not PSA_SUCCESS. This unfortunately hits a corner case with psa_import_key() which in case of error should not override the psa_key_id_t * it receives as input with invalid values. The API still needs to write the outvec in case PSA_SUCCESS is not returned, taking care of the proper key_id to write back. For this reason, I prefer to keep this fix as it gives me more control of what is happening.",
+      "parentUuid": "51918add_2a8bfcd9",
+      "revId": "a11b64ed6f99a378ed5be3289a027997e5c32575",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
