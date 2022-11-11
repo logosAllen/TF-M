@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a4a934_d2c34134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-11-11T09:08:05Z",
+      "side": 1,
+      "message": "Nordic Platform (most likely) broken.\nNeed to verify these but currently struggling with build issues on TF-M master branch.\nI have submitted fixes already, the QCBOR build error is the most important.\n\nWill come back with a suggestion for solution.",
+      "revId": "542d9f45f032534fd14bb77b42aaa5a241633d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a518b4_96424b45",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-11-11T09:08:05Z",
+      "side": 0,
+      "message": "This change cannot done I think.\nplat_test.c has some additional functions in the nordic platform that is needed by the PSA archeticeture tests.",
+      "revId": "da0414eb769940f625c0b31a9cd080de8214f724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
