@@ -139,6 +139,24 @@
       "parentUuid": "448bf511_cc88d3bf",
       "revId": "e1033a6315cc757a5a24fb4a141792b4aef3e53f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22865694_705a57b9",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2022-11-11T12:11:13Z",
+      "side": 1,
+      "message": "If the caller provides a buffer that is an exact multiple of sizeof(block), then there will be a final call to psa_read() that reads zero bytes. Otherwise the last call to psa_read() will return \u003c sizeof(block) and break out of the loop.\n\nImplementations that track the remaining bytes to avoid this occasionally-redundant call to psa_read() have a larger code footprint. So it is a trade-off - depends on implementation priorities.",
+      "parentUuid": "6dbd745b_3da22635",
+      "revId": "e1033a6315cc757a5a24fb4a141792b4aef3e53f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
