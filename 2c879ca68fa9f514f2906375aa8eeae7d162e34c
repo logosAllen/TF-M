@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e65836_6c51f850",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-11T07:45:54Z",
+      "side": 1,
+      "message": "If it is the path to header file, what about specifying it as \"TFM_CONFIG_HEADER_FILE\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45fa3b43_595663ab",
+        "filename": "config/profile/config_profile_large.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-11T07:45:54Z",
+      "side": 1,
+      "message": "Is it empty intentionally?\nWill it be filled by configs later?",
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06cb4b4_d438a3e5",
+        "filename": "config/profile/profile_large.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-11T07:45:54Z",
+      "side": 1,
+      "message": "The docstring shall be identical in all the places.",
+      "range": {
+        "startLine": 10,
+        "startChar": 112,
+        "endLine": 10,
+        "endChar": 152
+      },
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c320b6da_c90dd0a1",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-11T07:45:54Z",
+      "side": 1,
+      "message": "message(DEBUG ?",
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940efec9_84efb72e",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-11T07:45:54Z",
+      "side": 1,
+      "message": "I\u0027d suggest to switch the if()/else():\n\n     if(NOT EXISTS ${TFM_CONFIG_FILE_ABS})\n         message(FATAL_ERROR \"${TFM_CONFIG_FILE} does not exist\")\n     endif()\n\n     message(DEBUG \"TFM_CONFIG_HEADER_FILE set to ${TFM_CONFIG_FILE_ABS}\")\n     \n     target_compile_definitions(tfm_config\n         INTERFACE\n              TFM_CONFIG_HEADER_FILE\u003d\"${TFM_CONFIG_FILE_ABS}\"\n     )",
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce3529a_5851928c",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-11T07:45:54Z",
+      "side": 1,
+      "message": "It can be moved to config_default.cmake.",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2310980_893294e6",
+        "filename": "secure_fw/include/tfm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-11T07:45:54Z",
+      "side": 1,
+      "message": "Will it be too specific to check the details here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 6
+      },
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
