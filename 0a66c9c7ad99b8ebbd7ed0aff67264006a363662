@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d8829c1_40efd29c",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-11T02:29:35Z",
+      "side": 1,
+      "message": "It is tricky. I\u0027m not sure if it is necessary to list it besides other TF-M Profiles.\nTF-M Profiles are defined to aligned specific scenarios, especially the PSA Certified PP guidelines, whilst this profile is only for regression tests.\nPutting those together can be a bit confusing.",
+      "parentUuid": "108a400f_59daa206",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 7
+      },
+      "revId": "0a66c9c7ad99b8ebbd7ed0aff67264006a363662",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc62eb6b_459e265f",
         "filename": "config/tests/profile_regression.cmake",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-10T10:40:22Z",
       "side": 1,
       "message": "I think this regression profile belongs to tests and shall be in tf-m-test repo",
+      "revId": "0a66c9c7ad99b8ebbd7ed0aff67264006a363662",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf93624_16e8ca17",
+        "filename": "config/tests/profile_regression.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-11T02:29:35Z",
+      "side": 1,
+      "message": "It can be more difficult then. tf-m-test repo is not fetched until https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/17686/1/config/set_config.cmake#93. At this stage, configurations specified by tf-m-tests is unavailable.\n\nActually the configurations here only touch SP selection. It can still be decoupled from tf-m-tests.",
+      "parentUuid": "dc62eb6b_459e265f",
       "revId": "0a66c9c7ad99b8ebbd7ed0aff67264006a363662",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
