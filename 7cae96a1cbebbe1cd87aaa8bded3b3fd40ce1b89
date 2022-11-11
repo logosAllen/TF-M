@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd0190bf_af9bd169",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-11-11T09:03:52Z",
+      "side": 1,
+      "message": "This is my build configuration:\ncmake -GNinja -S. -Bb -DTFM_PLATFORM\u003dnrf5340dk_nrf5340_cpuapp \n-DTFM_TOOLCHAIN_FILE\u003dtoolchain_GNUARM.cmake\n-DCROSS_COMPILE\u003dzephyr-sdk-0.15.0/arm-zephyr-eabi/bin/arm-zephyr-eabi\n\narm-zephyr-eabi-gcc --version\narm-zephyr-eabi-gcc (Zephyr SDK 0.15.0) 12.1.0\n\nThis will be what how we build TF-M in the Zephyr Project and the nRF Connect SDK.\nI think it is just the newer GCC version that produces these warnings.\nWe also have a lot of warnings on similar code in library mode at the 1.6.0 version.",
+      "parentUuid": "ef0f9761_0986b841",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "7cae96a1cbebbe1cd87aaa8bded3b3fd40ce1b89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36ef41d7_b765cfd7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-11T06:47:34Z",
       "side": 1,
       "message": "That\u0027s interesting, what\u0027s the reason behind it?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "7cae96a1cbebbe1cd87aaa8bded3b3fd40ce1b89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2786b9_02c7d265",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-11-11T09:03:52Z",
+      "side": 1,
+      "message": "I don\u0027t know. I found it very weird, but my assumption was that these files were copy pasted from CMSIS, and IMO the function should be changed to use a uint64_t pointer there.",
+      "parentUuid": "36ef41d7_b765cfd7",
       "range": {
         "startLine": 17,
         "startChar": 0,
