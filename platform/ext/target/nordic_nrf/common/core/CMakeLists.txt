@@ -123,7 +123,7 @@ target_sources(platform_ns
         cmsis_drivers/Driver_USART.c
         ${HAL_NORDIC_PATH}/nrfx/drivers/src/nrfx_uarte.c
         nrfx_glue.c
-        plat_test.c
+        $<$<BOOL:${TEST_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/pal_plat_test.c>
 )
 
 target_include_directories(platform_ns
