@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50034fc9_dc0c34e0",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-14T06:36:10Z",
+      "side": 1,
+      "message": "Agree to be more specific.",
+      "parentUuid": "a1e65836_6c51f850",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45fa3b43_595663ab",
         "filename": "config/profile/config_profile_large.h",
         "patchSetId": 3
@@ -136,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75f9e36e_0d18f87a",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-14T06:36:10Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "940efec9_84efb72e",
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce3529a_5851928c",
         "filename": "config/set_config.cmake",
         "patchSetId": 3
@@ -147,6 +189,30 @@
       "writtenOn": "2022-11-11T07:45:54Z",
       "side": 1,
       "message": "It can be moved to config_default.cmake.",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1214b511_191e48a1",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-14T06:36:10Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a configuration, more like a local variable.",
+      "parentUuid": "0ce3529a_5851928c",
       "range": {
         "startLine": 112,
         "startChar": 4,

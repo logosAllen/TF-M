@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ce3d067_7592555a",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-14T06:36:10Z",
+      "side": 1,
+      "message": "[Minor]Then you can simplify it to\nif (PROJECT_CONFIG_FILE)\nas empty string is also FALSE.",
+      "parentUuid": "26434298_04779259",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "e95b4d8b27580e45821680890e1737ebe8bab8f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f52fb25_8bb2b9f9",
         "filename": "config/set_config.cmake",
         "patchSetId": 2
