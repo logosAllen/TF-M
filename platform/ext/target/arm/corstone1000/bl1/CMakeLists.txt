@@ -55,6 +55,7 @@ target_include_directories(bl1
     PRIVATE
         ${CMAKE_SOURCE_DIR}/platform/include
         ../Device/Include
+        ${CMAKE_SOURCE_DIR}/platform/ext/cmsis
 )
 
 # target_add_scatter_file(bl1) cannot be used as it would add the platform_region_defs dependency
@@ -194,6 +195,8 @@ target_sources(bl1_main
         $<$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>:${CMAKE_SOURCE_DIR}/platform/ext/common/template/nv_counters.c>
         $<$<OR:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>,$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_SOURCE_DIR}/platform/ext/common/template/flash_otp_nv_counters_backend.c>
         $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:${CMAKE_SOURCE_DIR}/platform/ext/common/template/otp_flash.c>
+        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_SOURCE_DIR}/platform/ext/accelerator/cc312/otp_cc312.c>
+
 )
 
 target_link_libraries(bl1_main
