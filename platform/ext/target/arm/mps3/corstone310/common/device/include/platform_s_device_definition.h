@@ -66,6 +66,7 @@ extern struct mpc_sie_dev_t MPC_SRAM_DEV_S;
 extern struct mpc_sie_dev_t MPC_QSPI_DEV_S;
 extern struct mpc_sie_dev_t MPC_ISRAM0_DEV_S;
 extern struct mpc_sie_dev_t MPC_ISRAM1_DEV_S;
+extern struct mpc_sie_dev_t MPC_DDR4_DEV_S;
 
 #ifdef CORSTONE310_FVP
 /* DMA350 driver structures */
