@@ -123,6 +123,24 @@
       "parentUuid": "fbf93624_16e8ca17",
       "revId": "0a66c9c7ad99b8ebbd7ed0aff67264006a363662",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4079017d_cf8df933",
+        "filename": "config/tests/profile_regression.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-14T08:33:25Z",
+      "side": 1,
+      "message": "Hmmm, if platform specific config.cmake checks SP setting, both approaches may not work as expected.\nIf those SP checks can be moved from config.cmake to later places, it might be more convenient for users to use TEST_NS/TEST_S to enable regression tests, rather than using a \"special\" profile.",
+      "parentUuid": "64aef6af_e6d41f4f",
+      "revId": "0a66c9c7ad99b8ebbd7ed0aff67264006a363662",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
