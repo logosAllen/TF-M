@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68fdef8b_0857bc56",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-14T12:58:36Z",
+      "side": 1,
+      "message": "Is it identical to\n\n    #if !PLATFORM_NV_COUNTER_MODULE_DISABLED\n\nwhich can be a bit more simple",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "9053a4a2157255cd580d06d09932ab89049efdc6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
