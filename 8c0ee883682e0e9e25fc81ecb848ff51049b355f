@@ -16,6 +16,24 @@
       "message": "Hi, there is a simplest patch to provide optional protection of ITS/PS flash storage using ITS service partition named MMIO assets.\n\nIdeally it would be nice to implement partition extension point that should allow platform/application vendors to integrate additional YAML files. This extension can include platform/application specific MMIO/IRQ settings or even services and dependencies. Partition parser could join extended features with ones provided by partition YAML.\n\nE.g. RSS platform can define `tfm_initial_attestation_ext.yaml` which can look like this:\n{\n  \"extensions\": [\n    {\n      \"name\": \"TFM_SP_INITIAL_ATTESTATION\",\n      \"dependencies\": [\n        \"TFM_MEASURED_BOOT\"\n      ]\n    }\n  ]\n}",
       "revId": "8c0ee883682e0e9e25fc81ecb848ff51049b355f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4deeaea6_380a732c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-14T02:03:18Z",
+      "side": 1,
+      "message": "Add Jamie for potential RSS related changes",
+      "parentUuid": "e3dd42f8_7cb84576",
+      "revId": "8c0ee883682e0e9e25fc81ecb848ff51049b355f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
