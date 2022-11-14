@@ -157,6 +157,24 @@
       "parentUuid": "6dbd745b_3da22635",
       "revId": "e1033a6315cc757a5a24fb4a141792b4aef3e53f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f25816a_b8450361",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-14T02:19:04Z",
+      "side": 1,
+      "message": "In isolation level 2 or higher, psa_read needs to execute an SVC call which, as an exception routing, costs a bit much. Compared to that cost, I think it is worth to cost several bytes footprint.",
+      "parentUuid": "22865694_705a57b9",
+      "revId": "e1033a6315cc757a5a24fb4a141792b4aef3e53f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
