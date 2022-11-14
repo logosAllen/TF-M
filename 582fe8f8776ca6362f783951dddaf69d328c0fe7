@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573364b5_47b0f2e6",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-14T07:51:04Z",
+      "side": 1,
+      "message": "Some issues found in regression tests.\nSince platform specific config.cmake is included at the very early beginning, even before Profiles are included, TFM_PARTITION_CRYPTO is not set yet.\nThis block will only take effect when users enable TFM_PARTITION_CRYPTO via command line. I\u0027m wondering whether it is available here with Kconfig/header files integrated.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "582fe8f8776ca6362f783951dddaf69d328c0fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
