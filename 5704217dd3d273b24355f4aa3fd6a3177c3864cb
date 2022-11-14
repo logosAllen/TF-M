@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62febb77_6d6dbaa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-14T12:05:01Z",
+      "side": 1,
+      "message": "Tested regression and ACK manually on FVP. This cherry picks the other change available on master that has passed CI. @Ken you can use this one as a base for porting the other fix for 1.6.1 release.",
+      "revId": "5704217dd3d273b24355f4aa3fd6a3177c3864cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
