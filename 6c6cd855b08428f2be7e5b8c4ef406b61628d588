@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d695d736_42155b47",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-14T10:17:56Z",
+      "side": 1,
+      "message": "-o?",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86351e89_5d3c6893",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-14T10:17:56Z",
+      "side": 1,
+      "message": "Add more details on how it works, for example, it parses the .config ...",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d387bef_3ff843ba",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-14T10:17:56Z",
+      "side": 1,
+      "message": "I think you should compile them in advance, out of the for loop.",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014ee038_2853f70f",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-14T10:17:56Z",
+      "side": 1,
+      "message": "Do the menus write config automatically?",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
