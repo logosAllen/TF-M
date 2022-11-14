@@ -94,6 +94,30 @@
       },
       "revId": "3bd08d668f3ffaa671a5a6c3f74bba9264f35443",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde81e5c_8dfe2584",
+        "filename": "platform/ext/target/arm/musca_b1/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-14T07:39:36Z",
+      "side": 0,
+      "message": "Hi Raef, yep, so I proposed to use PLATFORM_HAS_FWU_SUPPORT to indicate whether a platform can support FWU with SW/HW functionalities. Then FWU can be removed from config.cmake and let users/Profiles to decide.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/17662/1/platform/ext/target/arm/musca_b1/config.cmake",
+      "parentUuid": "e0496ec5_f29f3194",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "3bd08d668f3ffaa671a5a6c3f74bba9264f35443",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
