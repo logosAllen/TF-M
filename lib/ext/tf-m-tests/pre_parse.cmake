@@ -43,3 +43,8 @@ endif()
 if (EXTRA_S_TEST_SUITES_PATHS)
     set(TFM_S_REG_TEST ON)
 endif()
+
+if (TFM_NS_REG_TEST OR TFM_S_REG_TEST)
+    message("dfadafdafafdafdafdfad")
+    include(${CMAKE_SOURCE_DIR}/config/tests/regression_config.cmake)
+endif()
