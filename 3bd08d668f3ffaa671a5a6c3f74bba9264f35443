@@ -70,6 +70,30 @@
       },
       "revId": "3bd08d668f3ffaa671a5a6c3f74bba9264f35443",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0496ec5_f29f3194",
+        "filename": "platform/ext/target/arm/musca_b1/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-14T02:32:39Z",
+      "side": 0,
+      "message": "Have you created the patch for \"a better mechanism for platforms to declare which partitions they support.\"? I am interested in it.",
+      "parentUuid": "f192c2a5_8db82f8a",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "3bd08d668f3ffaa671a5a6c3f74bba9264f35443",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
