@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c601d5_880f69ae",
+        "filename": "tools/templates/partition_intermedia.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-14T09:01:35Z",
+      "side": 1,
+      "message": "Is it possible to:\n#include \"config_{{manifest.name.lower()}}.h\"?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "7ea81c771687183b9c32a43a5ca9adcc177aeb6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
