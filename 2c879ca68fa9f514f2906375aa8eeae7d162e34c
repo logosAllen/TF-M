@@ -41,6 +41,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9165f6_46a6a44a",
+        "filename": "config/profile/config_profile_large.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-14T03:21:43Z",
+      "side": 1,
+      "message": "\u003e Is it empty intentionally?\nYes. This patch only introduce the total architecture of header files. \n\n\u003e Will it be filled by configs later?\nYes. \nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/17532/4/config/profile/config_profile_large.h",
+      "parentUuid": "45fa3b43_595663ab",
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a06cb4b4_d438a3e5",
@@ -77,6 +95,24 @@
       "writtenOn": "2022-11-11T07:45:54Z",
       "side": 1,
       "message": "message(DEBUG ?",
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d8eaa8_20ee3029",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-14T03:21:43Z",
+      "side": 1,
+      "message": "Completely removed.",
+      "parentUuid": "c320b6da_c90dd0a1",
       "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -134,6 +170,30 @@
       "writtenOn": "2022-11-11T07:45:54Z",
       "side": 1,
       "message": "Will it be too specific to check the details here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 6
+      },
+      "revId": "2c879ca68fa9f514f2906375aa8eeae7d162e34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de15dea_66814417",
+        "filename": "secure_fw/include/tfm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-14T03:21:43Z",
+      "side": 1,
+      "message": "Moved to partition config files.",
+      "parentUuid": "c2310980_893294e6",
       "range": {
         "startLine": 55,
         "startChar": 0,
