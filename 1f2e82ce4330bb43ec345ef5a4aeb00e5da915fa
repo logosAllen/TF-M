@@ -225,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ef179af_d3bdd8d0",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2022-11-14T14:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dad902e1_30ca9dca",
+      "revId": "1f2e82ce4330bb43ec345ef5a4aeb00e5da915fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be868576_fd1e83d9",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
         "patchSetId": 18
