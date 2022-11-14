@@ -22,6 +22,30 @@
       },
       "revId": "c46a1d3be19c29c1e8b0d670b9f0603d8c504230",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515bc62c_28225208",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-14T03:27:37Z",
+      "side": 1,
+      "message": "PS_ENCRYPTION is moved. PS_CRYPTO_AEAD_ALG can be left here.",
+      "parentUuid": "3449261b_2f31a722",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "c46a1d3be19c29c1e8b0d670b9f0603d8c504230",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
