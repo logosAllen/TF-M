@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2f4e34_9a93e99e",
+        "filename": "config/profile/config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-15T06:48:20Z",
+      "side": 1,
+      "message": "Is it a must to define this flag with value 1?\nDoes #define alone work?\nTherefore, you don\u0027t have to change all the #ifdef to #if xxxx \u003d\u003d 1",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "9d6611c3d4443ad4b567fe685bc33b89204cbc1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9e73e2_dd7ee39a",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-15T06:48:20Z",
+      "side": 1,
+      "message": "Those HW accelerator config shall be put to platform or crypto folders.",
+      "range": {
+        "startLine": 35,
+        "startChar": 58,
+        "endLine": 35,
+        "endChar": 85
+      },
+      "revId": "9d6611c3d4443ad4b567fe685bc33b89204cbc1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e591b429_d1fb0983",
+        "filename": "secure_fw/partitions/crypto/config_crypto.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-15T06:48:20Z",
+      "side": 1,
+      "message": "Would it be more clear to keep this setting in PSA Arch test specific config?\nI\u0027d suggest to just keep common value here.",
+      "revId": "9d6611c3d4443ad4b567fe685bc33b89204cbc1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e364b87_c285e78e",
+        "filename": "secure_fw/partitions/crypto/config_crypto.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-15T06:48:20Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 29,
+        "startChar": 45,
+        "endLine": 29,
+        "endChar": 68
+      },
+      "revId": "9d6611c3d4443ad4b567fe685bc33b89204cbc1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
