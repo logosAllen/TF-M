@@ -33,6 +33,23 @@
       "message": "Verified okay in my side.\n\nAnyone can check if the expression is reasonable that define an array to reference the symbols defined in linker?",
       "revId": "8a79746e3643696a209f61f0ccd53634ece92d3d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9a26d3_f2beba22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-15T14:02:33Z",
+      "side": 1,
+      "message": "LGTM.\n\nLet\u0027s skip CI on the release branch as currently is not possible to have it run automatically (tried a lot of different combinations). But we are verifying them manually so it\u0027s ok.",
+      "revId": "8a79746e3643696a209f61f0ccd53634ece92d3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
