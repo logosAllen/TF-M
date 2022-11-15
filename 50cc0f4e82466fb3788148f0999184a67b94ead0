@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183cafe3_9688c19a",
+        "filename": "Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-11-15T10:24:23Z",
+      "side": 1,
+      "message": "Indentation of config options is not used for the two largest users of KConfig.\n\nLinux and Zephyr.\n\nDeviating from this standard may cause tooling issues and may also confuse users already familiar with Linux/Zephyr.\n\nhttps://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html",
+      "revId": "50cc0f4e82466fb3788148f0999184a67b94ead0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad1db84_264c3627",
+        "filename": "Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-11-15T10:24:23Z",
+      "side": 1,
+      "message": "range 2 3 if CONFIG_TFM_SPM_BACKEND_IPC",
+      "revId": "50cc0f4e82466fb3788148f0999184a67b94ead0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9027bed5_77be1931",
+        "filename": "lib/ext/tf-m-tests/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-11-15T10:24:23Z",
+      "side": 1,
+      "message": "Inconsistent use of default n.\n\nIt should either always be omitted, or always included.\n\nOtherwise the reader may believe it has some significance.\n\nI\u0027d recommend always omitting it.",
+      "revId": "50cc0f4e82466fb3788148f0999184a67b94ead0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
