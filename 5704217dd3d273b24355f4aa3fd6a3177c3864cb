@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99053977_9d17e573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-15T10:09:36Z",
+      "side": 1,
+      "message": "I can try to run a CI manually maybe. But this patch has been verified on the master branch using the CI. Do we really need to verify it again using the CI also on this branch?",
+      "parentUuid": "c7fb049b_d1de22aa",
+      "revId": "5704217dd3d273b24355f4aa3fd6a3177c3864cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57972409_5f8b7b20",
