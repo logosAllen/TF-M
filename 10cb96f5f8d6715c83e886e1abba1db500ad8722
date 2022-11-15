@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e2bd16_0584ca72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-15T05:47:59Z",
+      "side": 1,
+      "message": "Hi David, is it necessary to base this patch on nordic one? It looks like these 2 patches are independent.\nIt might simplify the review dependencies if  you can just rebase this one to master branch.",
+      "revId": "10cb96f5f8d6715c83e886e1abba1db500ad8722",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
