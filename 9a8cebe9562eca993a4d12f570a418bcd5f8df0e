@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04dc1d70_bbcc7f59",
+        "filename": "secure_fw/partitions/internal_trusted_storage/config_its.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-15T08:51:51Z",
+      "side": 1,
+      "message": "For switch type options, by checking \"#ifndef SOME_SWITCH\" it could have two meanings:\n\nThe user didn\u0027t define it (they don\u0027t care about it)\nThe user disabled it.\n\nOr another interruption, users could not explicitly turn off switch type options.",
+      "parentUuid": "bc0349e4_ab03cff8",
+      "revId": "9a8cebe9562eca993a4d12f570a418bcd5f8df0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03120a23_709b4fd8",
         "filename": "secure_fw/partitions/internal_trusted_storage/config_its.h",
         "patchSetId": 6
@@ -54,6 +72,30 @@
       "writtenOn": "2022-11-15T07:03:48Z",
       "side": 1,
       "message": "This file is included in the its_flash.h header file. No need to include it again here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "9a8cebe9562eca993a4d12f570a418bcd5f8df0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058c7f9e_f20dab3e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-15T08:51:51Z",
+      "side": 1,
+      "message": "It\u0027s not recommended to rely on other header files to include a required header file",
+      "parentUuid": "81dd1a11_fdea8e08",
       "range": {
         "startLine": 10,
         "startChar": 9,
