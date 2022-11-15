@@ -51,6 +51,24 @@
       "message": "Will remove my -1 when the additional patch is included.",
       "revId": "542d9f45f032534fd14bb77b42aaa5a241633d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a6af5e_023b4e6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-11-15T16:02:45Z",
+      "side": 1,
+      "message": "Thanks Joakim for the patch, I think we can merge it independently from our chain.",
+      "parentUuid": "12403384_1ae2e1ff",
+      "revId": "542d9f45f032534fd14bb77b42aaa5a241633d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
