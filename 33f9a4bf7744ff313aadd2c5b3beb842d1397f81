@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1ff2db9_9144e82b",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-15T07:41:19Z",
+      "side": 1,
+      "message": "I am not familiar to DMA, this is probably a stupid question: id DMA transfer always from one direction to the other? I mean why the write API is not implemented based on dma? I am thinking that if dma is also supported in write, it would be really helpful for FWU service.",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 20
+      },
+      "revId": "33f9a4bf7744ff313aadd2c5b3beb842d1397f81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "701abb0a_a94e46a1",
         "filename": "config/config_default.cmake",
         "patchSetId": 11
