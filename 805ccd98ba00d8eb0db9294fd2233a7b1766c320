@@ -50,6 +50,23 @@
       "message": "Other reviewers please review. I will merge when another +1 received. Or please merge as I have already given +1.",
       "revId": "805ccd98ba00d8eb0db9294fd2233a7b1766c320",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2764ac4_3eee84fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-15T10:04:54Z",
+      "side": 1,
+      "message": "CI failure seems unrelated and generic:\n\n1 error\n\n\tat org.codehaus.groovy.control.ErrorCollector.failIfErrors(ErrorCollector.java:309)\n\tat org.codehaus.groovy.control.CompilationUnit.applyToSourceUnits(CompilationUnit.java:981)\n\tat org.codehaus.groovy.control.CompilationUnit.doPhaseOperation(CompilationUnit.java:626)\n\tat org.codehaus.groovy.control.CompilationUnit.compile(CompilationUnit.java:575)\n\tat groovy.lang.GroovyClassLoader.doParseClass(GroovyClassLoader.java:323)\n\tat groovy.lang.GroovyClassLoader.parseClass(GroovyClassLoader.java:293)\n\tat groovy.lang.GroovyShell.parseClass(GroovyShell.java:677)\n\tat groovy.lang.GroovyShell.parse(GroovyShell.java:689)\n\tat org.jenkinsci.plugins.workflow.cps.CpsGroovyShell.doParse(CpsGroovyShell.java:142)\n\tat org.jenkinsci.plugins.workflow.cps.CpsGroovyShell.reparse(CpsGroovyShell.java:127)\n\tat org.jenkinsci.plugins.workflow.cps.CpsFlowExecution.parseScript(CpsFlowExecution.java:561)\n\tat org.jenkinsci.plugins.workflow.cps.CpsFlowExecution.start(CpsFlowExecution.java:513)\n\tat org.jenkinsci.plugins.workflow.job.WorkflowRun.run(WorkflowRun.java:335)\n\tat hudson.model.ResourceController.execute(ResourceController.java:101)\n\tat hudson.model.Executor.run(Executor.java:442)\nFinished: FAILURE",
+      "revId": "805ccd98ba00d8eb0db9294fd2233a7b1766c320",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
