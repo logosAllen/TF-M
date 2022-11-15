@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55beaa79_208f3897",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T06:15:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d695d736_42155b47",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86351e89_5d3c6893",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-14T10:17:56Z",
       "side": 1,
       "message": "Add more details on how it works, for example, it parses the .config ...",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f62b40_dd8139c9",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T06:15:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86351e89_5d3c6893",
       "range": {
         "startLine": 54,
         "startChar": 36,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce2e3f2_c4636248",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T06:15:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "656cf1d2_1a0a83cf",
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ed85c6_af831570",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-11-14T13:50:30Z",
       "side": 1,
       "message": "Maybe a description of what the file we are parsing looks like would help understand the code that follows.",
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0385ef7a_4771c485",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T06:15:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0ed85c6_af831570",
       "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -117,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20b5f34d_71267628",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T06:15:57Z",
+      "side": 1,
+      "message": "I have changed to line.startwith",
+      "parentUuid": "249be757_c645e76d",
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae6c0f6a_4220e224",
         "filename": "tools/kconfig/tfm_kconfig.py",
         "patchSetId": 5
@@ -128,6 +230,24 @@
       "writtenOn": "2022-11-14T13:50:30Z",
       "side": 1,
       "message": "What about Kconfig string options that contain these symbols?\n\nCONFIG_SOME_OPTION\u003d\"# end of \"",
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294bca72_473a999d",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T06:15:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae6c0f6a_4220e224",
       "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -157,6 +277,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af873645_b2f84f3c",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T06:15:57Z",
+      "side": 1,
+      "message": "Then I\u0027ll miss the process to extract the in_component_optiions flag. That\u0027s why I searched line by line.",
+      "parentUuid": "3d387bef_3ff843ba",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "837e7e71_13cda4f2",
         "filename": "tools/kconfig/tfm_kconfig.py",
         "patchSetId": 5
@@ -168,6 +312,24 @@
       "writtenOn": "2022-11-14T13:50:30Z",
       "side": 1,
       "message": "\"It is good practice to use the with keyword when dealing with file objects. The advantage is that the file is properly closed after its suite finishes, even if an exception is raised at some point. Using with is also much shorter than writing equivalent try-finally blocks:\"\n\nhttps://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files",
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f998f095_b2211c7d",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T06:15:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837e7e71_13cda4f2",
       "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -185,6 +347,30 @@
       "writtenOn": "2022-11-14T10:17:56Z",
       "side": 1,
       "message": "Do the menus write config automatically?",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "6c6cd855b08428f2be7e5b8c4ef406b61628d588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b066de3_5fc5ddde",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T06:15:57Z",
+      "side": 1,
+      "message": "No.",
+      "parentUuid": "014ee038_2853f70f",
       "range": {
         "startLine": 158,
         "startChar": 16,
