@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701abb0a_a94e46a1",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-15T05:46:31Z",
+      "side": 1,
+      "message": "Should it be moved to bootloader specific config file?",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "33f9a4bf7744ff313aadd2c5b3beb842d1397f81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccbddc8_785b50c5",
+        "filename": "platform/include/boot_dma.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-15T05:46:31Z",
+      "side": 1,
+      "message": "If this function is used in boot loader, can it be moved to bl2 folder?",
+      "revId": "33f9a4bf7744ff313aadd2c5b3beb842d1397f81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
