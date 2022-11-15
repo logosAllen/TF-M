@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2016-2023 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,8 +14,42 @@
  * limitations under the License.
  */
 
-#ifndef __DRIVER_MPC_COMMON_H__
-#define __DRIVER_MPC_COMMON_H__
+#ifndef __DRIVER_MPC_SIE_H__
+#define __DRIVER_MPC_SIE_H__
+
+#include "Driver_MPC_Common.h"
+#include "mpc_sie_drv.h"
+
+/*
+ * \brief Translates error codes from native API to CMSIS API.
+ *
+ * \param[in] err  Error code to translate (\ref mpc_sie_error_t).
+ *
+ * \return Returns CMSIS error code.
+ */
+static inline int32_t mpc_sie_error_trans(enum mpc_sie_error_t err)
+{
+    switch(err) {
+    case MPC_SIE_ERR_NONE:
+        return ARM_DRIVER_OK;
+    case MPC_SIE_INVALID_ARG:
+        return ARM_DRIVER_ERROR_PARAMETER;
+    case MPC_SIE_NOT_INIT:
+        return ARM_MPC_ERR_NOT_INIT;
+    case MPC_SIE_ERR_NOT_IN_RANGE:
+        return ARM_MPC_ERR_NOT_IN_RANGE;
+    case MPC_SIE_ERR_NOT_ALIGNED:
+        return ARM_MPC_ERR_NOT_ALIGNED;
+    case MPC_SIE_ERR_INVALID_RANGE:
+        return ARM_MPC_ERR_INVALID_RANGE;
+    case MPC_SIE_ERR_RANGE_SEC_ATTR_NON_COMPATIBLE:
+        return ARM_MPC_ERR_RANGE_SEC_ATTR_NON_COMPATIBLE;
+    case MPC_SIE_UNSUPPORTED_HARDWARE_VERSION:
+    case MPC_SIE_ERR_GATING_NOT_PRESENT:
+    default:
+        return ARM_MPC_ERR_UNSPECIFIED;
+    }
+}
 
 #define ARM_DRIVER_MPC(MPC_NAME, MPC_DEV) \
 static int32_t MPC_NAME##_Initialize(void) \
@@ -24,7 +58,7 @@ static int32_t MPC_NAME##_Initialize(void) \
  \
     ret = mpc_sie_init(&MPC_DEV); \
  \
-    return error_trans(ret); \
+    return mpc_sie_error_trans(ret); \
 } \
  \
 static int32_t MPC_NAME##_Uninitialize(void) \
@@ -39,7 +73,7 @@ static int32_t MPC_NAME##_GetBlockSize(uint32_t *blk_size) \
  \
     ret = mpc_sie_get_block_size(&MPC_DEV, blk_size); \
  \
-    return error_trans(ret); \
+    return mpc_sie_error_trans(ret); \
 } \
  \
 static int32_t MPC_NAME##_GetCtrlConfig(uint32_t *ctrl_val) \
@@ -48,7 +82,7 @@ static int32_t MPC_NAME##_GetCtrlConfig(uint32_t *ctrl_val) \
  \
     ret = mpc_sie_get_ctrl(&MPC_DEV, ctrl_val); \
  \
-    return error_trans(ret); \
+    return mpc_sie_error_trans(ret); \
 } \
  \
 static int32_t MPC_NAME##_SetCtrlConfig(uint32_t ctrl) \
@@ -57,7 +91,7 @@ static int32_t MPC_NAME##_SetCtrlConfig(uint32_t ctrl) \
  \
     ret = mpc_sie_set_ctrl(&MPC_DEV, ctrl); \
  \
-    return error_trans(ret); \
+    return mpc_sie_error_trans(ret); \
 } \
  \
 static int32_t MPC_NAME##_GetRegionConfig(uintptr_t base, \
@@ -69,7 +103,7 @@ static int32_t MPC_NAME##_GetRegionConfig(uintptr_t base, \
     ret = mpc_sie_get_region_config(&MPC_DEV, base, limit, \
                                     (enum mpc_sie_sec_attr_t*)attr); \
  \
-    return error_trans(ret); \
+    return mpc_sie_error_trans(ret); \
 } \
  \
 static int32_t MPC_NAME##_ConfigRegion(uintptr_t base, \
@@ -81,7 +115,7 @@ static int32_t MPC_NAME##_ConfigRegion(uintptr_t base, \
     ret = mpc_sie_config_region(&MPC_DEV, base, limit, \
                                 (enum mpc_sie_sec_attr_t)attr); \
  \
-    return error_trans(ret); \
+    return mpc_sie_error_trans(ret); \
 } \
  \
 static int32_t MPC_NAME##_EnableInterrupt(void) \
@@ -90,7 +124,7 @@ static int32_t MPC_NAME##_EnableInterrupt(void) \
  \
     ret = mpc_sie_irq_enable(&MPC_DEV); \
  \
-    return error_trans(ret); \
+    return mpc_sie_error_trans(ret); \
 } \
  \
 static void MPC_NAME##_DisableInterrupt(void) \
@@ -129,6 +163,6 @@ ARM_DRIVER_MPC Driver_##MPC_NAME = { \
     .ClearInterrupt   = MPC_NAME##_ClearInterrupt, \
     .InterruptState   = MPC_NAME##_InterruptState, \
     .LockDown         = MPC_NAME##_LockDown, \
-};
+}
 
-#endif  /* __DRIVER_MPC_COMMON_H */
+#endif  /* __DRIVER_MPC_SIE_H__ */
