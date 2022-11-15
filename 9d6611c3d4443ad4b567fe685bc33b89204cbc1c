@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc414df2_3f14b4ba",
+        "filename": "config/profile/config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-15T08:45:42Z",
+      "side": 1,
+      "message": "The problem is within the default config headers (config_some_sp.h).\nFor switch type options, by checking \"#ifndef SOME_SWITCH\" it could have two meanings:\n- The user didn\u0027t define it (they don\u0027t care about it)\n- The user disabled it.\n\nOr another interruption, users could not explicitly turn off switch type options.",
+      "parentUuid": "ea2f4e34_9a93e99e",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "9d6611c3d4443ad4b567fe685bc33b89204cbc1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e9e73e2_dd7ee39a",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 6
@@ -60,6 +84,24 @@
       "writtenOn": "2022-11-15T06:48:20Z",
       "side": 1,
       "message": "Would it be more clear to keep this setting in PSA Arch test specific config?\nI\u0027d suggest to just keep common value here.",
+      "revId": "9d6611c3d4443ad4b567fe685bc33b89204cbc1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f477ae7_1b07ad8e",
+        "filename": "secure_fw/partitions/crypto/config_crypto.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-15T08:45:42Z",
+      "side": 1,
+      "message": "I think we can add a dedicated file for PSA Arch test configs and let the config_tfm.h include it.",
+      "parentUuid": "e591b429_d1fb0983",
       "revId": "9d6611c3d4443ad4b567fe685bc33b89204cbc1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
