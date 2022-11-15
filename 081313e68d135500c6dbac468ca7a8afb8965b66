@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b96a339_e8512192",
+        "filename": "docs/configuration/kconfig_system.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2022-11-15T09:20:46Z",
+      "side": 1,
+      "message": "I am unable to read this paragraph.\n\nIt is important that Kconfig options can have different default values depending on the platform. Meaning, somehow, the platform must be fed in to Kconfig. E.g. through an env var that is used to source a different Kconfig source file for each platform.\n\nsource ${platform}.Kconfig\n\nAlso, it is important that the user be able to override platform configuration that is intended to be user-configurable. E.g. the isolation level should be user-configurable, but which partitions are supported by the platform should not.",
+      "revId": "081313e68d135500c6dbac468ca7a8afb8965b66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
