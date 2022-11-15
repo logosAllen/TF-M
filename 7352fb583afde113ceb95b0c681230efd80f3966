@@ -22,6 +22,30 @@
       },
       "revId": "7352fb583afde113ceb95b0c681230efd80f3966",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef411633_19eb0fb8",
+        "filename": "lib/ext/tf-m-tests/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-15T09:02:32Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/17547/5/lib/ext/tf-m-tests/Kconfig#62\nAs it depends on FWU, imply cannot set it if FWU is not enabled.\n\n\u0027Select\u0027 can ignore the dependency, so I use \u0027imply\u0027 here.",
+      "parentUuid": "0126232b_dd2645a5",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "7352fb583afde113ceb95b0c681230efd80f3966",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
