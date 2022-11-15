@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7196bd51_25728096",
+        "filename": "secure_fw/partitions/crypto/crypto_asymmetric.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-15T10:00:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57972409_5f8b7b20",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "5704217dd3d273b24355f4aa3fd6a3177c3864cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3302ac7_3033f7c5",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-15T06:12:29Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "5704217dd3d273b24355f4aa3fd6a3177c3864cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1153577f_8c5b69f0",
+        "filename": "secure_fw/partitions/crypto/crypto_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-15T10:00:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3302ac7_3033f7c5",
       "range": {
         "startLine": 2,
         "startChar": 22,
@@ -104,6 +152,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a58800e_faea85a4",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-15T10:00:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded3952e_e17b347f",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "5704217dd3d273b24355f4aa3fd6a3177c3864cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd1693cd_67adf76e",
@@ -127,6 +199,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3193869d_9230bc88",
+        "filename": "secure_fw/partitions/crypto/crypto_key_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-15T10:00:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd1693cd_67adf76e",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "5704217dd3d273b24355f4aa3fd6a3177c3864cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a127272_0a2095ab",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-11-15T06:12:29Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "5704217dd3d273b24355f4aa3fd6a3177c3864cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65647c6a_2925f029",
+        "filename": "secure_fw/partitions/crypto/crypto_mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-15T10:00:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a127272_0a2095ab",
       "range": {
         "startLine": 2,
         "startChar": 22,
