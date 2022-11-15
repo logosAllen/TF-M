@@ -16,6 +16,24 @@
       "message": "I\u0027m currently happy with the alignment to the specification, except for the items that I have noted to raise against the spec for clarification or relaxation:\n\n* Clarify the expected behaviors when staging is transient. The current plan is to implement support for persistent staging in a later vresion.\n\n* Relax the requirements around component states following reboot. MCUboot does not currently report the outcome of an attempted install-over-reboot, so the Update service is unable to differentiate between a failed install (old firmware active, new firmware discarded) and a successful, non-trial, install (new firmware active, old firmware discarded). In both cases the service will report READY (instead of FAILED or UPDATED0, as if the psa_fwu_clean() function had already been called.",
       "revId": "01219340353928ab0df3ed00a46633793f06376b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b5f17e_5e6bc5c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-11-15T06:14:14Z",
+      "side": 1,
+      "message": "Thanks so much for the detailed review!",
+      "parentUuid": "0058903e_190dc0e9",
+      "revId": "01219340353928ab0df3ed00a46633793f06376b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
