@@ -10,6 +10,12 @@
 #define __CONFIG_IMPL_H__
 
 #include "config_tfm.h"
+#include "config_attest.h"
+#include "config_crypto.h"
+#include "config_fwu.h"
+#include "config_its.h"
+#include "config_platform.h"
+#include "config_ps.h"
 
 /* Backends */
 #define {{"%-56s"|format("CONFIG_TFM_SPM_BACKEND_IPC")}} {{config_impl['CONFIG_TFM_SPM_BACKEND_IPC']}}
