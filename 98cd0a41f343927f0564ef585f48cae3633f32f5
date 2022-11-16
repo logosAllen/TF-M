@@ -52,6 +52,24 @@
       "parentUuid": "de5d411d_7e1505e1",
       "revId": "98cd0a41f343927f0564ef585f48cae3633f32f5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef3e690_e85c14d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2022-11-16T21:39:28Z",
+      "side": 1,
+      "message": "Also test repo commit was updated and CI passed https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/17837\n\nI think we can merged the patches",
+      "parentUuid": "ad33f8cf_8730cf34",
+      "revId": "98cd0a41f343927f0564ef585f48cae3633f32f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
