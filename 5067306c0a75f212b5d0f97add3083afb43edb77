@@ -16,6 +16,24 @@
       "message": "A bit concerned here: the original code has a conditional check to wrap this definition\n\n    #if PSA_FRAMEWORK_HAS_MM_IOVEC !\u003d 1\n\nIs this definition identical to original logic if no more conditional check?",
       "revId": "5067306c0a75f212b5d0f97add3083afb43edb77",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7abc57_14445649",
+        "filename": "secure_fw/partitions/firmware_update/config_fwu.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-16T07:31:56Z",
+      "side": 1,
+      "message": "This definition is only used when PSA_FRAMEWORK_HAS_MM_IOVEC !\u003d 1, to set the array size of data_block. So the check is not necessary.",
+      "parentUuid": "a2088f30_ba822501",
+      "revId": "5067306c0a75f212b5d0f97add3083afb43edb77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
