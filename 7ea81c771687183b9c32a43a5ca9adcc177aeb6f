@@ -22,6 +22,30 @@
       },
       "revId": "7ea81c771687183b9c32a43a5ca9adcc177aeb6f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf03ad0f_8d9bcaef",
+        "filename": "tools/templates/partition_intermedia.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-16T15:36:48Z",
+      "side": 1,
+      "message": "Use config_tfm.h instead.",
+      "parentUuid": "90c601d5_880f69ae",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "7ea81c771687183b9c32a43a5ca9adcc177aeb6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
