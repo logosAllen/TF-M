@@ -39,3 +39,6 @@ add_definitions(-DRAM_VECTORS_SUPPORT)
 # Disable default PDL IPC configuration. Use Cy_Platform_Init() in
 # in psoc6_system_init_cm4.c and psoc6_system_init_cm0p.c instead.
 add_definitions(-DCY_IPC_DEFAULT_CFG_DISABLE)
+
+# So far only IPC model is enabled
+set(CONFIG_TFM_SPM_BACKEND              "IPC"       CACHE STRING    "The SPM backend [IPC, SFN]")
