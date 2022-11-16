@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e0cade_2cdfd834",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8bc0df4_5450ea7f",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 57,
+        "endChar": 60
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2872762d_da7fc8e2",
@@ -70,6 +94,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5aba433_00881235",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed1aea9_81bd0898",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 15
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e48fc4_d44f3795",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Using \u0027match\u0027 still requires it?",
+      "parentUuid": "2872762d_da7fc8e2",
+      "range": {
+        "startLine": 63,
+        "startChar": 17,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a705405a_a5c0bded",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-16T09:42:43Z",
       "side": 1,
       "message": "\"not_set\" should be better.",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 13
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111da039_0d5c1203",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a705405a_a5c0bded",
       "range": {
         "startLine": 64,
         "startChar": 11,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b27c8073_f78225c9",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Cannot work.",
+      "parentUuid": "10d9a764_e6dcb1b3",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6b02ff3_2b4af625",
         "filename": "tools/kconfig/tfm_kconfig.py",
         "patchSetId": 6
@@ -129,6 +249,30 @@
       "writtenOn": "2022-11-16T09:42:43Z",
       "side": 1,
       "message": "I think you should use \u0027with\u0027 as well.",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d73d358_0d6f5e4f",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "\u0027With\u0027 is used to write file correctly.",
+      "parentUuid": "d6b02ff3_2b4af625",
       "range": {
         "startLine": 69,
         "startChar": 24,
@@ -187,6 +331,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da6998f2_66ffb37b",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Match is from the beginning, so \u0027^\u0027 is not needed any more?",
+      "parentUuid": "2901927d_416d7df8",
+      "range": {
+        "startLine": 122,
+        "startChar": 47,
+        "endLine": 122,
+        "endChar": 53
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c401bc1_d4dcd5cf",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b581a96_cdcd83e8",
+      "range": {
+        "startLine": 122,
+        "startChar": 16,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba679ef4_a75d9ffc",
         "filename": "tools/kconfig/tfm_kconfig.py",
         "patchSetId": 6
@@ -198,6 +390,30 @@
       "writtenOn": "2022-11-16T09:42:43Z",
       "side": 1,
       "message": "Better to set all variables explicitly.",
+      "range": {
+        "startLine": 128,
+        "startChar": 24,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3ed6a3_99655880",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba679ef4_a75d9ffc",
       "range": {
         "startLine": 128,
         "startChar": 24,
@@ -231,6 +447,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d777572_c8c7db9d",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf777359_8b7cd237",
+      "range": {
+        "startLine": 131,
+        "startChar": 24,
+        "endLine": 131,
+        "endChar": 35
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1de3625_c2ec5e4f",
@@ -254,6 +494,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7b9eca_2348e090",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1de3625_c2ec5e4f",
+      "range": {
+        "startLine": 148,
+        "startChar": 8,
+        "endLine": 148,
+        "endChar": 23
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b43b0694_ae72e4da",
@@ -267,6 +531,30 @@
       "writtenOn": "2022-11-16T09:42:43Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "6fa2eb02b8fed58d088c0da79f42b9f7248998a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194e2ba1_a5609ec2",
+        "filename": "tools/kconfig/tfm_kconfig.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-16T09:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43b0694_ae72e4da",
       "range": {
         "startLine": 152,
         "startChar": 4,
