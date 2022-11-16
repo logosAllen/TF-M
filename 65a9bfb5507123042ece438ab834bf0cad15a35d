@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76843d8a_842ca9a3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-16T15:32:33Z",
+      "side": 1,
+      "message": "PS_RAM_FS",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "65a9bfb5507123042ece438ab834bf0cad15a35d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b610cb3_dacab504",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-16T15:32:33Z",
+      "side": 1,
+      "message": "PS_RAM_FS",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "65a9bfb5507123042ece438ab834bf0cad15a35d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67be6ac0_bc471af5",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-16T15:32:33Z",
+      "side": 1,
+      "message": "!PS_ENCRYPTION",
+      "range": {
+        "startLine": 155,
+        "startChar": 10,
+        "endLine": 155,
+        "endChar": 28
+      },
+      "revId": "65a9bfb5507123042ece438ab834bf0cad15a35d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
