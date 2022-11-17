@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c727454_cadb8f94",
+        "filename": "interface/src/tfm_psa_ns_connection_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-11-17T05:54:09Z",
+      "side": 1,
+      "message": "suggest change to 2018-2022, since this file is copied from tfm_psa_ns_api.c",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "02ae5b45317512db19210d51159aee8e960c5214",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
