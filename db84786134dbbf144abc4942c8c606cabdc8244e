@@ -16,6 +16,29 @@
       "message": "The commit has some dependencies - DNM",
       "revId": "db84786134dbbf144abc4942c8c606cabdc8244e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9984cae4_8b048c5d",
+        "filename": "lib/ext/t_cose/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-17T07:04:27Z",
+      "side": 1,
+      "message": "Suggest to keep NS and S qcbor targets separated. It is the actual build scenario.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "db84786134dbbf144abc4942c8c606cabdc8244e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489d96d6_79ac8270",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-17T07:04:27Z",
+      "side": 0,
+      "message": "It is required if FPU is enabled. Linking might be broken if this flag is not added when FPU is enabled.",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "01cb652428a545cfaef17b46828debfe708cc7cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
