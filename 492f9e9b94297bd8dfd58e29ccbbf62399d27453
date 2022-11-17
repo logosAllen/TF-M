@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35717085_c97427b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000919
+      },
+      "writtenOn": "2022-11-17T09:39:15Z",
+      "side": 1,
+      "message": "This indeed solves the issue of deleting the last file in a block on my board. \n\nI am still wondering a bit why it would only affect me - I would imagine all platforms that use its_flash_nand as ITS flash driver would also see the issue.",
+      "revId": "492f9e9b94297bd8dfd58e29ccbbf62399d27453",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21c5c1ad_e0aa1d9b",
