@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34ead398_3155ac5b",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-17T09:27:45Z",
+      "side": 1,
+      "message": "This is a TF-M extension.",
+      "parentUuid": "9f68bf00_1f3a7bfc",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "16f7b71679260f1df4969c5e68a39acc3469b863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "058f2fe1_9dc58d54",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.yaml",
         "patchSetId": 2
