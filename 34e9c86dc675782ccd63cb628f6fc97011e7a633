@@ -16,6 +16,24 @@
       "message": "STM32 boards didn\u0027t boot up correctly. Can you please help take a look?",
       "revId": "34e9c86dc675782ccd63cb628f6fc97011e7a633",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1377d1ce_cfdc36c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-11-17T09:08:38Z",
+      "side": 1,
+      "message": "Yeah working on it - I had to re-run CI since I wanted to copy what it was doing WRT flashing the image to the board, and we\u0027d lost the previous CI run.",
+      "parentUuid": "1653e683_077de573",
+      "revId": "34e9c86dc675782ccd63cb628f6fc97011e7a633",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
