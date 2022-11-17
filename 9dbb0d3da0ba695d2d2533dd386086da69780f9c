@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880f7190_518fcb38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-17T07:11:55Z",
+      "side": 1,
+      "message": "It is found out that crypto regression test targets are unware of accelerator config flags and config files, during TF-M configurability development. Therefore builds with new configurability fail as crypto test cannot find accelerator config paths.\n\nAccelerator configs are all about Mbed TLS implementation configurations, which belongs to the scope of tfm_mbedcrypto_config_xxx.h while crypto_config_xxx.h only define high-level PSA Crypto features. Therefore, move accelerator config include out of crypto_config_xxx.h.\nCrypto tests only check crypto_config_xxx.h for high-level PSA Crypto feature settings.",
+      "revId": "9dbb0d3da0ba695d2d2533dd386086da69780f9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
