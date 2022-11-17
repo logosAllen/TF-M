@@ -5,7 +5,7 @@
 #
 #-------------------------------------------------------------------------------
 
-if((TEST_NS OR TEST_S) AND NOT TFM_PROFILE)
+if(TEST_NS OR TEST_S)
     # Enable default Secure Partition for tests when secure or non-secure regressions are enabled
 
     set(TFM_PARTITION_INTERNAL_TRUSTED_STORAGE ON       CACHE BOOL      "Enable Internal Trusted Storage partition")
