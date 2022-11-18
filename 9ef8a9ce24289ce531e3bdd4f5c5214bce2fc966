@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caccab08_2af61736",
+        "filename": "secure_fw/spm/include/config_spm.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-18T06:33:39Z",
+      "side": 1,
+      "message": "Why not\n\n    #if CONFIG_TFM_SPM_BACKEND_SFN \u003d\u003d 1\n        ...\n    #else\n        ...\n    #endif",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "9ef8a9ce24289ce531e3bdd4f5c5214bce2fc966",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
