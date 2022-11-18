@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa371cf_a77e2275",
+        "filename": "platform/ext/target/arm/corstone1000/config_tfm_target.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-18T10:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2603f2a3_9655a6b6",
+      "revId": "04bea0a3f5e95e72c3fa88a7b3ec1c0220af0269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b590bdc2_162362b5",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-17T03:24:42Z",
       "side": 1,
       "message": "delete",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "04bea0a3f5e95e72c3fa88a7b3ec1c0220af0269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d516384_f45d6506",
+        "filename": "platform/ext/target/arm/corstone1000/config_tfm_target.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-18T10:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b590bdc2_162362b5",
       "range": {
         "startLine": 26,
         "startChar": 0,
