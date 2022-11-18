@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a48a7ec_69c36a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-11-18T10:58:38Z",
+      "side": 1,
+      "message": "The change appears to be only for the lairdconnectivity board, and not any Nordic board (although this is re-using the Nordic source files).\n\nThe crypto change I don\u0027t understand why is made.\nCan you explain?",
+      "revId": "57cd8950b0cb2b190648d66ccdc4de333a28d5f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94d4a37a_f8d47347",
