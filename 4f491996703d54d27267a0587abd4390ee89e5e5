@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1fcdb2_723a88a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-18T05:53:06Z",
+      "side": 1,
+      "message": "Pls remove \"led by ...\".\n\nIt is an open source project in which nobody leads others.",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "4f491996703d54d27267a0587abd4390ee89e5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6f4dfb_3f6ecc3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-18T05:53:06Z",
+      "side": 1,
+      "message": "It is not the root purpose.\nThose issues shall be fixed just because they are programming issues. We fix issues to make code/project more stable. OpenCI is used to prove that rather than our goal.\n\nPerhaps you can just mention that \"Fixed issues found in static check.\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 49,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "4f491996703d54d27267a0587abd4390ee89e5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e0dbdf_b79b7eb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-18T05:53:06Z",
+      "side": 1,
+      "message": "Can you please ask Xinyu how to enable the static check against platform/ext/common?",
+      "revId": "4f491996703d54d27267a0587abd4390ee89e5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3dfc0b5_04cf5ac8",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-18T05:53:06Z",
+      "side": 1,
+      "message": "It then shall return TFM_PLAT_ERR_SUCCESS otherwise static check may report this as an error.",
+      "range": {
+        "startLine": 249,
+        "startChar": 11,
+        "endLine": 249,
+        "endChar": 14
+      },
+      "revId": "4f491996703d54d27267a0587abd4390ee89e5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
