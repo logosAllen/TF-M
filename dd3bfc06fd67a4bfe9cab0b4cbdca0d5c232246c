@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bf0a560_60f7d26f",
+        "filename": "config/tests/config_test_psa_api.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-11-18T07:29:20Z",
+      "side": 1,
+      "message": "2020-2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "dd3bfc06fd67a4bfe9cab0b4cbdca0d5c232246c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9803d108_d4798ac8",
+        "filename": "config/tests/config_test_psa_api.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-11-18T07:29:20Z",
+      "side": 1,
+      "message": "I think this should be updated, right?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "dd3bfc06fd67a4bfe9cab0b4cbdca0d5c232246c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05ea2a1_a2a82d94",
+        "filename": "platform/ext/accelerator/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-11-18T07:29:20Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "dd3bfc06fd67a4bfe9cab0b4cbdca0d5c232246c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26320231_d12d64b3",
         "filename": "secure_fw/partitions/crypto/config_crypto.h",
         "patchSetId": 8
