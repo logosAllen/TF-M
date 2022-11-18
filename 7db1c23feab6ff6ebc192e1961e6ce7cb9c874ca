@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb9e07e_c6c2db9f",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-18T02:19:31Z",
+      "side": 1,
+      "message": "We should remove this.\nIt\u0027s very hard to define what the \"BASE_DIR\" should be because the PROJECT_CONFIG_HEADER_FILE could be out of tree.\nWe should encourage users to set it with absolute paths.\nSo when the the file does not \"exists\", tell them extra messages - please use absolute paths.",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 126
+      },
+      "revId": "7db1c23feab6ff6ebc192e1961e6ce7cb9c874ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
