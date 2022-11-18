@@ -16,6 +16,75 @@
       "message": "Squash to the first patch?",
       "revId": "b1162aabad7aebc5e4c4f5dd5297bed8b5b61495",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ddf2197_ad81fe84",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-18T09:59:48Z",
+      "side": 1,
+      "message": "isolation",
+      "range": {
+        "startLine": 64,
+        "startChar": 28,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "b1162aabad7aebc5e4c4f5dd5297bed8b5b61495",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71229c15_b3475183",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-18T09:59:48Z",
+      "side": 1,
+      "message": "The comment is a little bit complicated here.\n\nIPC model is set in two situations even though SFN is selected in command line:\n1. islation level \u003d 2/3\n2. Multi cores",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 99
+      },
+      "revId": "b1162aabad7aebc5e4c4f5dd5297bed8b5b61495",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca822f3_151c44e4",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-18T09:59:48Z",
+      "side": 1,
+      "message": "Any warnings or remind about the compulsory change?",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 11
+      },
+      "revId": "b1162aabad7aebc5e4c4f5dd5297bed8b5b61495",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
