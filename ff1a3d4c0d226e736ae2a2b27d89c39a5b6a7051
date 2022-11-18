@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b2473cb2_cf983273",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-11-18T04:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cf045fe_5b529187",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "ff1a3d4c0d226e736ae2a2b27d89c39a5b6a7051",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c4c3d4e0_71ef5dc8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-09T08:43:08Z",
       "side": 1,
       "message": "Can you please ask for Xinyu\u0027s help to upload a patch to enable check against platform/ext/common in cppcheck? Please try to run this patch test with that cppecheck change to verify the results.",
+      "revId": "ff1a3d4c0d226e736ae2a2b27d89c39a5b6a7051",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6244913_ebfb5b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-11-18T04:58:15Z",
+      "side": 1,
+      "message": "This patch has been tested with staging CI and three modifications have been verified valid. I think that other issues of this task may be false alarms and warning messages don\u0027t match reality. So they don\u0027t need to be fixed.",
+      "parentUuid": "c4c3d4e0_71ef5dc8",
       "revId": "ff1a3d4c0d226e736ae2a2b27d89c39a5b6a7051",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
