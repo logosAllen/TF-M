@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96699f64_2bdd58fd",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 54
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-11-18T19:37:37Z",
+      "side": 1,
+      "message": "Do we need to build TF-M-SPE project conditionally when S_BUILD is defined? It will allow to build NS image only.",
+      "revId": "b6d6be5ff38660296b6656675f5b62b685a0049d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a70d14_b0e4cfc5",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 54
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2022-11-18T19:37:37Z",
+      "side": 1,
+      "message": "NS_BUILD ?",
+      "revId": "b6d6be5ff38660296b6656675f5b62b685a0049d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
