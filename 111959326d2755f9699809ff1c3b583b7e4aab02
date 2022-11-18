@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07385ec_c3152897",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-18T09:41:21Z",
+      "side": 0,
+      "message": "FWU has the corresponding PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT, does platform partition has as well?\nIf not, then why is it removed here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "111959326d2755f9699809ff1c3b583b7e4aab02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
