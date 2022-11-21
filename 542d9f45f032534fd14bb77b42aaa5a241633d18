@@ -69,6 +69,24 @@
       "parentUuid": "12403384_1ae2e1ff",
       "revId": "542d9f45f032534fd14bb77b42aaa5a241633d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be7a401_3ebbb3b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2022-11-21T14:48:11Z",
+      "side": 1,
+      "message": "I have to disagree, if this is merged before my patch then the nordic platform has a regression in the history.\nSo the order should be preserved in order to avoid this.",
+      "parentUuid": "97a6af5e_023b4e6b",
+      "revId": "542d9f45f032534fd14bb77b42aaa5a241633d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
