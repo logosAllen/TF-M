@@ -34,6 +34,24 @@
       "parentUuid": "5c053f06_f517fd66",
       "revId": "cf0d919772cd999d9556acad0e25924f96caff0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a52245_6a4b9807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-21T07:25:18Z",
+      "side": 1,
+      "message": "But it fails the build. https://ci.trustedfirmware.org/job/tf-m-build-config/865442/console",
+      "parentUuid": "cf95f20d_a1fb98ae",
+      "revId": "cf0d919772cd999d9556acad0e25924f96caff0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
