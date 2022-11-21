@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c0f2ef_c6a8c7c6",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-21T10:09:48Z",
+      "side": 1,
+      "message": "if NOT USE_KCONFIG_TOOL\nreturn\n\nwould be better.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "56964ba9ca844ecdcbe18f7a467da01655564b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
