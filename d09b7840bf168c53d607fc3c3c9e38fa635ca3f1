@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62544aea_f092ceeb",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-21T07:51:14Z",
+      "side": 1,
+      "message": "Thanks for the suggestion!\nWill do it later. 😊",
+      "parentUuid": "760a6814_db40c7a3",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "d09b7840bf168c53d607fc3c3c9e38fa635ca3f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "623688a8_1a264ab0",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-18T12:41:15Z",
       "side": 1,
       "message": "I think this could be moved to the config header.",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "d09b7840bf168c53d607fc3c3c9e38fa635ca3f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76341a4e_cadf5c19",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-21T07:51:14Z",
+      "side": 1,
+      "message": "This will impact on the definitions for T_COSE. In that case t_cose may also need to include tfm header file.\nhttps://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/changes/31/17531/9/lib/ext/t_cose/CMakeLists.txt#26",
+      "parentUuid": "623688a8_1a264ab0",
       "range": {
         "startLine": 134,
         "startChar": 4,
