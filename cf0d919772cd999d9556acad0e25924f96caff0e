@@ -16,6 +16,24 @@
       "message": "FP test is not supported on Musca-S1 while FP tests is still ON automatically. Probably need a special workaround on Musca-S1",
       "revId": "cf0d919772cd999d9556acad0e25924f96caff0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf95f20d_a1fb98ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-21T07:19:06Z",
+      "side": 1,
+      "message": "It is necessary to debug test issues on Musca-S1 and sse-200 later.",
+      "parentUuid": "5c053f06_f517fd66",
+      "revId": "cf0d919772cd999d9556acad0e25924f96caff0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
