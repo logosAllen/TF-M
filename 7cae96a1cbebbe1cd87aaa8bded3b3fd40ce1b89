@@ -93,6 +93,30 @@
       },
       "revId": "7cae96a1cbebbe1cd87aaa8bded3b3fd40ce1b89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabef948_e3e21b82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-21T03:05:58Z",
+      "side": 1,
+      "message": "IIUC, __STACK_SEAL is just an address instead of a uint64_t variable.\n\n    .msp_stack_seal_res :\n    {\n        . +\u003d 0x8;\n    } \u003e RAM\n    __StackSeal \u003d ADDR(.msp_stack_seal_res);\n\nCan it also solve the problem to define it as an uint32_t *addr instead of an uint32/64_t variable?",
+      "parentUuid": "aa2786b9_02c7d265",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "7cae96a1cbebbe1cd87aaa8bded3b3fd40ce1b89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
