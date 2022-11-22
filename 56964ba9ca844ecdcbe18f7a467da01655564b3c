@@ -22,6 +22,30 @@
       },
       "revId": "56964ba9ca844ecdcbe18f7a467da01655564b3c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d45eb07_362ff4b6",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-22T02:24:32Z",
+      "side": 1,
+      "message": "Cannot return directly, at the end of the file, it includes the project_config.cmake. Otherwise, I need to move it out.",
+      "parentUuid": "42c0f2ef_c6a8c7c6",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "56964ba9ca844ecdcbe18f7a467da01655564b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
