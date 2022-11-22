@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13caeb6_6ab9ee5a",
+        "filename": "secure_fw/partitions/crypto/config_crypto.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-22T04:34:33Z",
+      "side": 1,
+      "message": "It is not only used by Crypto service but also referred by other components, like bootloader",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 6
+      },
+      "revId": "d755b82db7f2b8f34d9bec42b5369dee2e861902",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
