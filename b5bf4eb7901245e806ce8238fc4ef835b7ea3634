@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4445c2e_ed5c1666",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-22T10:01:28Z",
+      "side": 1,
+      "message": "Yep. Actually it is more tricky.\n\nPlatform specific target shall be built before common ones as some platforms add their own implementations into those platform targets. Otherwise, common implementation may break those platform build.\nTherefore, I have to extract those add_library() and put them before platform specific build.",
+      "parentUuid": "9caba6e0_b4c02f44",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "b5bf4eb7901245e806ce8238fc4ef835b7ea3634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56efc113_0c4861fa",
         "filename": "platform/build/ns/CMakeLists.txt",
         "patchSetId": 15
@@ -84,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "916b06ca_c90b7a1b",
+        "filename": "platform/build/ns/CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-22T10:01:28Z",
+      "side": 1,
+      "message": "Hmmm, IIUC, this file is actually built with NS secure side later after NS/S are entirely separated. So in theory, this file can be moved tf-m-tests eventually.\nTherefore, it would be much more natural to refer to TEST_NS/TEST_S.\nRegrading PLATFORM_DEFAULT_UART_STDOUT, if NS implements a NS specific stdio control flag, it is very easy to replace the control logic here. TF-M NS side is just a carrier of non-secure tests after all.\nI don\u0027t expect end-users to integrate TF-M with NS application based this cmake file. But if they prefer to, I\u0027m glad to improve this as they request :)",
+      "parentUuid": "56efc113_0c4861fa",
+      "revId": "b5bf4eb7901245e806ce8238fc4ef835b7ea3634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bc7bf84_70c2e061",
         "filename": "platform/build/ns/CMakeLists.txt",
         "patchSetId": 15
@@ -95,6 +137,24 @@
       "writtenOn": "2022-11-04T14:05:49Z",
       "side": 1,
       "message": "`tfm_ns_interface` target is defined by tf-m-tests. I think we should not use targets defined in example project.\nIf TF-M expects that `tfm_ns_interface` is target that provides interface for any non-secure application, we should move this target from tf-m-tests to trusted-firmware-m repository. Otherwise exclude this target from trusted-firmware-m.\n\nSame problem with `tfm_ns` target.",
+      "revId": "b5bf4eb7901245e806ce8238fc4ef835b7ea3634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2cae83_335b4536",
+        "filename": "platform/build/ns/CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-22T10:01:28Z",
+      "side": 1,
+      "message": "Alternatively this build routine, including this NS CmakeLists.txt, can be moved to tf-m-tests.",
+      "parentUuid": "9bc7bf84_70c2e061",
       "revId": "b5bf4eb7901245e806ce8238fc4ef835b7ea3634",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
