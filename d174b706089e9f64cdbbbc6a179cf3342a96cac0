@@ -16,6 +16,23 @@
       "message": "ON an521 and AN552 FVP:\n\n cmake -S . -B cmake_build -DTFM_PLATFORM\u003dan552 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_GNUARM.cmake \\\n            -DTEST_NS_FPU\u003dON -DTEST_S_FPU\u003dON -DCONFIG_TFM_SPM_BACKEND\u003d\"SFN\"\\\n           -G \"Unix Makefiles\" -DCONFIG_TFM_ENABLE_FP\u003dON -DCMAKE_BUILD_TYPE\u003dRelease -DTFM_ISOLATION_LEVEL\u003d1 -DTFM_TEST_REPO_PATH\u003d\u003cwork\u003e/tf-m-tests\n\ntest patch: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/17888\n\nTest result:\n```\nFPU client partition\u0027\n  TEST: TFM_S_FPU_TEST_1001 - PASSED!\n\u003e Executing \u0027TFM_S_FPU_TEST_1002\u0027\n  Description: \u0027Test reliability of FP context protection after psa calls\u0027\n  TEST: TFM_S_FPU_TEST_1002 - PASSED!\n\u003e Executing \u0027TFM_S_FPU_TEST_1003\u0027\n  Description: \u0027Test FP context protection in S thread after S interrupt\u0027\n  TEST: TFM_S_FPU_TEST_1003 - PASSED!\nTESTSUITE PASSED!\n\n*** Secure test suites summary ***\nTest suite \u0027FPU secure interface test (TFM_S_FPU_TEST_1XXX)\u0027 has PASSED\n\n*** End of Secure test suites ***\nNon-Secure system starting...\n\n#### Execute test suites for the Non-secure area ####\nRunning Test Suite FPU non-secure interface test (TFM_NS_FPU_TEST_1XXX)...\n\u003e Executing \u0027TFM_NS_FPU_TEST_1001\u0027\n  Description: \u0027Clear FP registers in FPU client partition\u0027\n  TEST: TFM_NS_FPU_TEST_1001 - PASSED!\n\u003e Executing \u0027TFM_NS_FPU_TEST_1002\u0027\n  Description: \u0027Test reliability of FP context protection after psa calls\u0027\n  TEST: TFM_NS_FPU_TEST_1002 - PASSED!\n\u003e Executing \u0027TFM_NS_FPU_TEST_1003\u0027\n  Description: \u0027Test FP context protection in NS thread after NS interrupt\u0027\n  TEST: TFM_NS_FPU_TEST_1003 - PASSED!\n\u003e Executing \u0027TFM_NS_FPU_TEST_1004\u0027\n  Description: \u0027Test FP context protection in S thread after NS interrupt\u0027\n  TEST: TFM_NS_FPU_TEST_1004 - PASSED!\nTESTSUITE PASSED!\n\n*** Non-secure test suites summary ***\nTest suite \u0027FPU non-secure interface test (TFM_NS_FPU_TEST_1XXX)\u0027 has PASSED\n\n*** End of Non-secure test suites ***\n```",
       "revId": "d174b706089e9f64cdbbbc6a179cf3342a96cac0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c5e603_ee708f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-22T08:06:36Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/view/TF-M/job/tf-m-static/5543/\nStaging CI passed\ntest with https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/17888",
+      "revId": "d174b706089e9f64cdbbbc6a179cf3342a96cac0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
