@@ -18,6 +18,93 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56128312_30cdc024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-22T03:36:14Z",
+      "side": 1,
+      "message": "Yeah, tf-m repo should not reference test repo stuff.",
+      "parentUuid": "6ad093ee_c13af7e2",
+      "revId": "f80243d18e424fbb073212c939547dc71e6cf80d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf7be7a_429a1055",
+        "filename": "platform/ext/target/arm/mps2/an519/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-22T03:36:14Z",
+      "side": 1,
+      "message": "This should be in the test repo.\nIs it doable?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 46
+      },
+      "revId": "f80243d18e424fbb073212c939547dc71e6cf80d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29fafd2d_9c33ecb1",
+        "filename": "platform/ext/target/arm/mps2/an519/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-22T03:36:14Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "f80243d18e424fbb073212c939547dc71e6cf80d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24eee489_4a9c3e63",
+        "filename": "platform/ext/target/arm/mps2/an519/plat_irq_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-22T03:36:14Z",
+      "side": 1,
+      "message": "Does this make the timers test purpose only?",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 65
+      },
+      "revId": "f80243d18e424fbb073212c939547dc71e6cf80d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f73b1f8_361a3bef",
