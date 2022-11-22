@@ -33,6 +33,24 @@
       "message": "LGTM. One question, why do you create dedicated section in linker script?",
       "revId": "108a317266df0edc948feac6164934bbc3ade351",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d360770_d7eb8311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-22T10:57:43Z",
+      "side": 1,
+      "message": "Hi Ken, I created a separate section so that the changes are consistent with tfm_common_s linker script.",
+      "parentUuid": "40a2bd6d_05663934",
+      "revId": "108a317266df0edc948feac6164934bbc3ade351",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
