@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021f97b3_8270e417",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-22T03:53:28Z",
+      "side": 1,
+      "message": "TFM_SYSTEM_FP probably has been deprecated. Can you please double check?",
+      "range": {
+        "startLine": 54,
+        "startChar": 55,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "6ed394eacf3c94314a449713169dba22f09142e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
