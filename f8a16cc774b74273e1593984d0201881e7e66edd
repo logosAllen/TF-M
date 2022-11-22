@@ -16,6 +16,24 @@
       "message": "May I know the background of this patch? Usually it is out of the scope of TF-M to directly hack Mbed TLS code. Does this issue block anything?",
       "revId": "f8a16cc774b74273e1593984d0201881e7e66edd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd57fa4b_f58e0bf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-22T10:53:52Z",
+      "side": 1,
+      "message": "Hi David, this is trying to decouple the PSA driver code from old mbed TLS APIs. You\u0027re right this is hacking into mbed TLS code; mbed TLS team has this on their plans as well but not working on it at the moment so we wanted to see what we could do on our side to reduce dependencies in the meantime. It looks a bit more convolved to do as also CryptoCell driver stack uses some old mbed TLS APIs. For the time beign I\u0027d like to keep this patch on the backburner (I could mark it WIP), Summer is helping with understanding the driver depedencies. It does not block anything and is not really required in the upcoming release.",
+      "parentUuid": "a09ae964_f19142a6",
+      "revId": "f8a16cc774b74273e1593984d0201881e7e66edd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
