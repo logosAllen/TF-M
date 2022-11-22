@@ -70,6 +70,30 @@
       },
       "revId": "56964ba9ca844ecdcbe18f7a467da01655564b3c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02426100_5cfecdc2",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-11-22T02:37:10Z",
+      "side": 1,
+      "message": "The users may create a project_config.cmake file by the script manually. Not use kconfig tool in cmake. So the last three lines are required.",
+      "parentUuid": "3393efc6_cf5ef625",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "56964ba9ca844ecdcbe18f7a467da01655564b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
