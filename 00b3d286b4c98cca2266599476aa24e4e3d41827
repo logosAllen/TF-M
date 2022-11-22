@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed782af4_d19c18a9",
+        "filename": "Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-22T06:33:19Z",
+      "side": 1,
+      "message": "Backend",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "00b3d286b4c98cca2266599476aa24e4e3d41827",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5def1da_f00fdb27",
+        "filename": "Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-22T06:33:19Z",
+      "side": 1,
+      "message": "Backend",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "00b3d286b4c98cca2266599476aa24e4e3d41827",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e307ab8e_edb41e89",
+        "filename": "Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-11-22T06:33:19Z",
+      "side": 1,
+      "message": "You\u0027ll need an extra config here:\n\nconfig CONFIG_TFM_SPM_BACKEND\n    string\n    default \"IPC\" if TFM_SPM_BACKEND_IPC\n    default \"SFN\" if TFM_SPM_BACKEND_SFN\n    default \"\"",
+      "revId": "00b3d286b4c98cca2266599476aa24e4e3d41827",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
