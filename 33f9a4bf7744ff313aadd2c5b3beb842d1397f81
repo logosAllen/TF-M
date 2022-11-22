@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff1f3224_780ec195",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-22T09:31:27Z",
+      "side": 1,
+      "message": "It does be a platform specific config whilst it is bootloader specific, which imoo is out of TF-M scope.\n(PLATFORM_DEFAULT_BL1 is about bootloader while I\u0027d consider it as a top-level config. Using DMA in bootloader sounds much more detailed config)\nIt can be actually more flexible to move it to bootloader config file.",
+      "parentUuid": "561ab344_7ebb297a",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "33f9a4bf7744ff313aadd2c5b3beb842d1397f81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ccbddc8_785b50c5",
         "filename": "platform/include/boot_dma.h",
         "patchSetId": 11
@@ -126,6 +150,24 @@
       "side": 1,
       "message": "The function is called by flash_map.c (target \u0027bl2\u0027) but is implemented in platform-specific bl2 code  (RSS platform; target \u0027platform_bl2\u0027), so I think the above header should be part of platform_bl2. Also, target \u0027bl2\u0027 is linked against \u0027platform_bl2\u0027, so if we move the above header to bl2, then we might introduce circular dependency as both targets will try to include the same directory.",
       "parentUuid": "7ccbddc8_785b50c5",
+      "revId": "33f9a4bf7744ff313aadd2c5b3beb842d1397f81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1cbd9c_5a22c136",
+        "filename": "platform/include/boot_dma.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-22T09:31:27Z",
+      "side": 1,
+      "message": "I guess it should also work if add the boot_dma_memcpy() in target bl2 directly.\nSee https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/corstone1000/CMakeLists.txt#n36",
+      "parentUuid": "1d570306_13409576",
       "revId": "33f9a4bf7744ff313aadd2c5b3beb842d1397f81",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
