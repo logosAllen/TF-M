@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "493f1d42_6885120a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 35
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-23T06:59:28Z",
+      "side": 1,
+      "message": "Yeah. I was once inclined to use TFM_SOURCE_DIR while I was concerned that it was so similar to CMAKE_SOURCE_DIR such that it may mislead users that it is just a variant of CMAEK_SOURCE_DIR, just like TFM_TOOLCHAIN_FILE/CMAKE_TOOLCHAIN_FILE.",
+      "parentUuid": "cbaeef76_fc0ad4ee",
+      "revId": "9f45375e4e94a2486c0d26cb1200553c4db14a18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1057a57b_a464a66c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 35
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-04T14:45:34Z",
       "side": 1,
       "message": "And use TFM_BINARY_DIR instead of TFM_ROOT_BINARY_DIR?",
+      "revId": "9f45375e4e94a2486c0d26cb1200553c4db14a18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ed0193_2a3090c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 35
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-23T06:59:28Z",
+      "side": 1,
+      "message": "Similar concern.",
+      "parentUuid": "1057a57b_a464a66c",
       "revId": "9f45375e4e94a2486c0d26cb1200553c4db14a18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edc20377_fa857a74",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 35
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-23T06:59:28Z",
+      "side": 1,
+      "message": "Hmmm, I guess I should add a comment about the purpose of this file.\nThis file is an example of integration TF-M SPE side with a NS app, for example, tf-m-tests NS part. It is not implemented as a template or an one-fits-all solution. I just want to convince developers that TF-M integration can be easier.\nSo I\u0027d like to keep those as non-cache internal variables and fix their paths. If developers prefer to integrate TF-M as an external project as this does, they can implement it as whatever fits their special use case.",
+      "parentUuid": "bf25e12e_53f0ee8b",
+      "revId": "9f45375e4e94a2486c0d26cb1200553c4db14a18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcc3c4f2_03bdbeca",
         "filename": "CMakeLists.txt",
         "patchSetId": 35
@@ -65,6 +119,24 @@
       "writtenOn": "2022-11-04T14:45:34Z",
       "side": 1,
       "message": "Why not TFM_ROOT_SOURCE_DIR? Do you assume that config/tfm_platform.cmake can be part of top-level cmake folder?\n\nSame with couple other places.",
+      "revId": "9f45375e4e94a2486c0d26cb1200553c4db14a18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a78f91_ef885fec",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 35
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-23T06:59:28Z",
+      "side": 1,
+      "message": "It does a bit unaligned with other CMAKE_CURRENT_XXX_DIR. I will align them.",
+      "parentUuid": "bcc3c4f2_03bdbeca",
       "revId": "9f45375e4e94a2486c0d26cb1200553c4db14a18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
