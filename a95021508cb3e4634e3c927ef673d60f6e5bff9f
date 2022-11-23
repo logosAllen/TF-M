@@ -216,6 +216,24 @@
       "parentUuid": "8d6fbf0f_43271ad9",
       "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bcd2d9_ca8d2d08",
+        "filename": "platform/ext/target/arm/rss/common/device/source/armclang/rss_bl2.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-23T11:42:19Z",
+      "side": 1,
+      "message": "So CMSE compile option added to generic linker script for bl2 in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/17853",
+      "parentUuid": "e333ade0_9949892b",
+      "revId": "a95021508cb3e4634e3c927ef673d60f6e5bff9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
