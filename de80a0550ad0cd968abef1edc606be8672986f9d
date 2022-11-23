@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fceb7ae_b21d6ef8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 31
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-23T06:31:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8d22c58_9f8d0d85",
+      "revId": "de80a0550ad0cd968abef1edc606be8672986f9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da0af2cc_fb6708cc",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5710888c_a850260f",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-23T06:31:32Z",
+      "side": 1,
+      "message": "NS and NS_BUILD play different roles.\nNS indicates whether NSPE part is included in this build/integration. It is exported to users.\nNS_BUILD is an internal build flag to let CMake know whether it is configuring NSPE part, especially while going through common build scripts.",
+      "parentUuid": "da0af2cc_fb6708cc",
+      "revId": "de80a0550ad0cd968abef1edc606be8672986f9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a42500c_de9bfc57",
         "filename": "platform/ext/accelerator/CMakeLists.txt",
         "patchSetId": 31
@@ -48,6 +84,24 @@
       "writtenOn": "2022-11-04T14:29:16Z",
       "side": 1,
       "message": "What about ?\nif(BL_BUILD AND BL1 AND PLATFORM_DEFAULT_BL1)\n\nInstead of:\nif(BL_BUILD)\n    if(BL1 AND PLATFORM_DEFAULT_BL1)",
+      "revId": "de80a0550ad0cd968abef1edc606be8672986f9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1d7b97_0b4d87e4",
+        "filename": "platform/ext/accelerator/CMakeLists.txt",
+        "patchSetId": 31
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-11-23T06:31:32Z",
+      "side": 1,
+      "message": "BL2 in line 41 is also in this block",
+      "parentUuid": "8a42500c_de9bfc57",
       "revId": "de80a0550ad0cd968abef1edc606be8672986f9d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
