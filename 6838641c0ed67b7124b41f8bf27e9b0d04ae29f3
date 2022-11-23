@@ -16,6 +16,24 @@
       "message": "Can you please attach the manual test result of ACK Crypto test?",
       "revId": "6838641c0ed67b7124b41f8bf27e9b0d04ae29f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78ad3b5_cebc8a9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-23T10:08:09Z",
+      "side": 1,
+      "message": "All build passed. Tests are still running. Let\u0027s wait for the results. \nhttps://ci.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/5880/",
+      "parentUuid": "5db51ad0_e7501a5d",
+      "revId": "6838641c0ed67b7124b41f8bf27e9b0d04ae29f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
