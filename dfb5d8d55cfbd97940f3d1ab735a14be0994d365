@@ -16,6 +16,24 @@
       "message": "Is it also required in release/1.7.x?",
       "revId": "dfb5d8d55cfbd97940f3d1ab735a14be0994d365",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe905ca_6487ab70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000872
+      },
+      "writtenOn": "2022-11-23T09:49:22Z",
+      "side": 1,
+      "message": "Yes\nthe plan is after getting this MR approved I\u0027ll cherry-pick it onto the release/1.7.x\nOr Is there another approach?",
+      "parentUuid": "5f671e28_6e6bece7",
+      "revId": "dfb5d8d55cfbd97940f3d1ab735a14be0994d365",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
