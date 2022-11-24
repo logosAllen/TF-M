@@ -106,6 +106,90 @@ with the higher version number.
 The ROM binary should be placed in RSS ROM at ``0x11000000`` and the flash
 binary should be placed at ``0x31000000``.
 
+RSS provisioning
+----------------
+
+The LifeCycle Manager controls access to the RSS OTP, and includes a
+state-machine that controls Lifecycle-state transitions. The LCM is derived from
+the OTP management and state machine components of the CryptoCell-3XX series
+accelerators, and will be familiar to those who have work with them.
+
+When the chip hasn't been provisioned, the OTP is blank, when means the LCM is
+in "Virgin" TP mode state. The first item for provisioning must be to set the
+LCM to either test-chip mode "TCI" or production-chip mode "PCI". In TCI mode
+the RTL key is masked to avoid disclosure, several OTP fields are changed from
+write-only to read-write, to aid in debugging, and debugging is not limited in
+secure provisioning mode.
+
+Once the TP mode has been set, the chip is then is Chip Manufacturer
+provisioning state "CM". This mode is intended for the provisioning of the HUK,
+GUK, CM provisioning key, CM code-encryption key, the root-of-trust public key
+and the CM config. To provision these fields, The firmware must first a
+provisioning bundle via a side-band channel (UART or debug interface). This
+bundle either contains just the keys, or more usually the keys and also
+provisioning code. The chip must then enter secure provisioning mode by setting
+the SP_ENABLE register. This causes a reset (but does not clear the RSS SRAMs),
+and allows access to the RTL key by exporting it to the KMU. The RSS must then
+decrypt and authenticate the bundle using the RTL key. Under TCI mode the RTL
+key is zeroed, so encryption and signing must use a zeroed key. Once the CM
+provisioning bundle has been unpacked, run if it contains code, and the CM
+values have been set. The RSS must be cold-reset.
+
+The RSS will then be in Device Manufacturer provisioning state "DM". This state
+is designed to provision the DM provisioning key, the DM code-encryption key and
+the DM config. The procedure follows the same steps as the CM provisioning flow,
+with the exception that the bundle will now be encrypted and signed using the CM
+provisioning key. Once the provisioning bundle has been unpacked/run, the RSS
+must be cold-reset.
+
+The device will now be in Secure Enable "SE" mode. Debug may be limited based on
+the hardware DCU mask for SE state. Provisioning will not be run on boot.
+
+RSS key management
+------------------
+
+The RSS has has a hardware key-management chain to prevent key disclosure to
+compromised software. This chain involves the LifeCycle Manager "LCM)", the Key
+Management Unit "KMU", and the cryptographic accelerator which in current RSS
+builds is a CryptoCell-3XX series accelerator.
+
+Hardware protected keys (henceforth "Hardware Keys") are stored in the LCM, in
+protected keyslots. On production-mode "PCI" chips these slots are write-only.
+They are protected during provisioning from disclosure by Secure Provisioning
+"SP" mode disabling debug, and the encryption with either the RTL key or the CM
+provisioning key. On boot, the LCM checks the integrity of the store hardware
+keys by comparing with a stored zero-count, and if this check succeeds it
+exports the keys to the KMU over a private memory bus.
+
+The KMU has between 2 and 32 hardware keyslots, which are 256 bit (32 byte) in
+size. Between 0 and 8 of these are hardware keyslots, and correspond to the
+hardware keyslots in the LCM. These slots are filled by the key export from the
+LCM, and have their permissions preconfigured so they are not readable or
+writable by software. Software KMU keyslots (keyslots that are not defined in
+hardware as hardware keyslots) can be read and written, and then subsequently
+locked to prevent reading and writing, so that they behave like hardware
+keyslots. This allows trusted immutable firmware to set up keys for less-trusted
+later stage code, which can be used but cannot be read. KMU keyslots can be
+exported over another private bus to the cryptographic accelerator. Hardware
+keyslots can be invalidated, making them unusable until a hard reset.
+
+The cryptographic accelerator receives the key into a write-only key register,
+and then can use it to perform cryptographic operations. For the CryptoCell-3XX
+series, this is limited to AES. As with the previous stages, software cannot
+retrieve the key, only use it. Note that currently this can only be used with
+the cc3xx_rom_lib driver, not the cryptocell-312-runtime driver, as the latter
+requires modification. Note that this path is the only way to use hardware
+protected keys on the RSS, they cannot be used by software cryptographic
+libraries as then the key material would be accessible.
+
+The RSS uses this functionality to allow key derivation (based on NIST SP800-108
+with an RSA-based PRF that can utilise the hardware keys as described above)
+from the HUK and GUK. This allows the derivation of the CCA platform attestation
+key / delegated attestation root key without allowing access to the GUK
+directly. As a further security measure, these keys are derived by ROM/OTP code,
+and the HUK and GUK are then invalidated so they cannot be used by the runtime
+firmware and BL2.
+
 --------------
 
 *Copyright (c) 2022, Arm Limited. All rights reserved.*
