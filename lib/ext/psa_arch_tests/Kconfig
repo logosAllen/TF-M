@@ -8,8 +8,7 @@
 menu "PSA Arch Test"
 
 choice
-    prompt "Which (if any) of the PSA API tests should be compiled"
-    depends on !(TFM_S_REG_TEST || TFM_NS_REG_TEST)
+    prompt "PSA API Test Suite"
 
     config TEST_PSA_API_NONE
         bool "None"
@@ -41,7 +40,6 @@ endchoice
 
 config TEST_PSA_API
     string
-    depends on !(TFM_S_REG_TEST || TFM_NS_REG_TEST)
     default "" if TEST_PSA_API_NONE
     default "IPC" if TEST_PSA_API_IPC
     default "CRYPTO" if TEST_PSA_API_CRYPTO
