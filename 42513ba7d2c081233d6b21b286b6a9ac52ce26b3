@@ -16,6 +16,23 @@
       "message": "Verify passed with:\ncmake -B build -S ./ -G\"Unix Makefiles\" -DTFM_PLATFORM\u003dnxp/lpcxpresso55s69 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_IARARM.cmake -DTFM_ISOLATION_LEVEL\u003d2 -DTEST_NS\u003dTrue -DTEST_S\u003dTrue -DTEST_BL2\u003dTrue -DCMAKE_BUILD_TYPE\u003dRelwithdebinfo -DTEST_PSA_API\u003dOFF -DBL2\u003dFalse -DTFM_PROFILE\u003dprofile_medium",
       "revId": "42513ba7d2c081233d6b21b286b6a9ac52ce26b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a555f9_1948c888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-11-25T07:10:12Z",
+      "side": 1,
+      "message": "ASM looks fine (__Vector label is in the same place as __vector_table):\n\n.intvec78\n__Vectors\n__vector_table\nER_VECTORS$$Base\nLR_CODE$$Base\n        0x10000000:    DCD      0x300007F8",
+      "revId": "42513ba7d2c081233d6b21b286b6a9ac52ce26b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
