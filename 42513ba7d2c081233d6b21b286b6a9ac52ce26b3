@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dccf345_f48b602b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2022-11-25T08:28:41Z",
+      "side": 1,
+      "message": "typeof() is not part of the C standard, it is only a GCC extension, which MAY supperts other compilers. That\u0027s why we should avoid the usage of it.",
+      "revId": "42513ba7d2c081233d6b21b286b6a9ac52ce26b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4ffc63f_b701f8d0",
