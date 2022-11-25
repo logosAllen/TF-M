@@ -33,6 +33,23 @@
       "message": "ASM looks fine (__Vector label is in the same place as __vector_table):\n\n.intvec78\n__Vectors\n__vector_table\nER_VECTORS$$Base\nLR_CODE$$Base\n        0x10000000:    DCD      0x300007F8",
       "revId": "42513ba7d2c081233d6b21b286b6a9ac52ce26b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ffc63f_b701f8d0",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/startup_lpcxpresso55s69.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2022-11-25T07:41:57Z",
+      "side": 1,
+      "message": "FYI:\nIAR 9.30.1 (in our SDK) has no issue with the previous definition:\nextern typeof(__vector_table) __attribute__ ((alias (\"__vector_table\"))) __Vectors;",
+      "revId": "42513ba7d2c081233d6b21b286b6a9ac52ce26b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
