@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55bdf32a_594c4314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-25T11:44:21Z",
+      "side": 1,
+      "message": "There was a typo in one modified statement, and I took the chance to put the commas slightly differently",
+      "revId": "729622492be3725b673213954f315be25638012a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f670c3_79068967",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-25T11:44:21Z",
+      "side": 1,
+      "message": "...which, because of the property of the OTP that does not allow 1-bits to be set to 0-bits, allows detection...",
+      "range": {
+        "startLine": 163,
+        "startChar": 63,
+        "endLine": 165,
+        "endChar": 16
+      },
+      "revId": "729622492be3725b673213954f315be25638012a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

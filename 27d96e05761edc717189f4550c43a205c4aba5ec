@@ -253,6 +253,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f1e949_5a03e60d",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-25T11:44:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca10f259_a6c764c4",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 5
+      },
+      "revId": "27d96e05761edc717189f4550c43a205c4aba5ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3ab340f_f9a3d5fc",
@@ -384,6 +408,30 @@
       "side": 1,
       "message": "This actually isn\u0027t true - it can be done automatically via the `swreset` register, which is how we currently run the provisioning stages on every boot.",
       "parentUuid": "f3c0f3df_a429dbdd",
+      "range": {
+        "startLine": 136,
+        "startChar": 29,
+        "endLine": 136,
+        "endChar": 37
+      },
+      "revId": "27d96e05761edc717189f4550c43a205c4aba5ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4be600_29f6a8bf",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-25T11:44:21Z",
+      "side": 1,
+      "message": "ah true, no need to specify \"manually\"",
+      "parentUuid": "4594d18d_d5ebc9c4",
       "range": {
         "startLine": 136,
         "startChar": 29,
@@ -652,6 +700,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d588758_424c73e6",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-25T11:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81475a4e_cc4795a9",
+      "range": {
+        "startLine": 153,
+        "startChar": 66,
+        "endLine": 154,
+        "endChar": 6
+      },
+      "revId": "27d96e05761edc717189f4550c43a205c4aba5ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6fecc2a_56cec752",
@@ -736,6 +808,30 @@
       "side": 1,
       "message": "It\u0027s not quite a parity check I think, as they seem to usually only use one bit for a one error detect, we use 32 bits and the properties of OTP to detect all errors. I think parity check is likely to misinterpreted, but I\u0027ll update the description.",
       "parentUuid": "9e8c7711_6c98b2ba",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "27d96e05761edc717189f4550c43a205c4aba5ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc98cf02_2bab0050",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-11-25T11:44:21Z",
+      "side": 1,
+      "message": "Yes I think it\u0027s more robust than standard parity check, but I couldn\u0027t find any better way to phrase it as well 😊 Spotted a typo in the updated statement",
+      "parentUuid": "5b667d2e_176ccacd",
       "range": {
         "startLine": 161,
         "startChar": 5,
