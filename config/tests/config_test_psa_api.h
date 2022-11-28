@@ -73,7 +73,7 @@
 #define CRYPTO_SINGLE_PART_FUNCS_DISABLED      0
 
 /* The stack size of the Crypto Secure Partition */
-#define CRYPTO_STACK_SIZE                      0x1B00
+#define CRYPTO_STACK_SIZE                      0x2100
 
 /* FWU Partition Configs */
 
