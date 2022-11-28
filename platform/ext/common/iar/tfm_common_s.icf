@@ -191,6 +191,17 @@ keep {block TFM_SHARED_DATA, block ARM_LIB_STACK};
 
 define block ER_TFM_DATA          with alignment = 8 {readwrite};
 
+#ifdef PLATFORM_FLASH_DRIVER_COPY_TO_RAM
+initialize by copy {
+    ro object *libflash_drivers*,
+};
+
+define block TFM_FLASH_DATA  with fixed order, alignment = 8 {
+       rw section .text,
+       rw section .rodata
+       };
+#endif
+
 /* The runtime partition placed order is same as load partition */
 define block ER_PART_RT_POOL      with alignment = 4 {
     zi section .bss.part_runtime_priority_lowest,
@@ -320,6 +331,10 @@ define block DATA with fixed order {
         * (defined(__ARM8M_BASELINE__) && (__CORE__ == __ARM8M_BASELINE__)) || \
         * (defined(__ARM8EM_MAINLINE__) && (__CORE__ == __ARM8EM_MAINLINE__)) */
 
+#ifdef PLATFORM_FLASH_DRIVER_COPY_TO_RAM
+    block TFM_FLASH_DATA,
+#endif
+
 #if defined(CONFIG_TFM_PARTITION_META)
     block TFM_SP_META_PTR,
 #endif
@@ -362,7 +377,6 @@ define block PRIV_DATA with fixed order {
 #if defined(ENABLE_HEAP)
     block ARM_LIB_HEAP,
 #endif
-
     block ER_TFM_DATA,
 
     block ER_PART_RT_POOL,

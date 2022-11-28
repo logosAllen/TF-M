@@ -154,6 +154,13 @@ LR_CODE S_CODE_START S_CODE_SIZE {
     STACKSEAL +0 EMPTY 0x8 {
     }
 
+#ifdef PLATFORM_FLASH_DRIVER_COPY_TO_RAM
+    /* Flash drivers code that gets copied from Flash */
+    TFM_FLASH_DATA +0 ALIGN 4 {
+        *libflash_drivers* (.text, .text.*, .rodata, .rodata.*)
+    }
+#endif
+
     ER_TFM_DATA +0 {
         * (+RW +ZI)
     }

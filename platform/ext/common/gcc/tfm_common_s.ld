@@ -103,6 +103,11 @@ SECTIONS
         LONG (ADDR(.ER_CODE_SRAM))
         LONG (SIZEOF(.ER_CODE_SRAM) / 4)
 #endif
+#if defined(PLATFORM_FLASH_DRIVER_COPY_TO_RAM)
+        LONG (LOADADDR(.TFM_FLASH_DATA))
+        LONG (ADDR(.TFM_FLASH_DATA))
+        LONG (SIZEOF(.TFM_FLASH_DATA) / 4)
+#endif
         __copy_table_end__ = .;
     } > FLASH
 
@@ -281,6 +286,15 @@ SECTIONS
         __HeapLimit = .;
         __heap_limit = .; /* Add for _sbrk */
     } > RAM
+#endif
+
+#ifdef PLATFORM_FLASH_DRIVER_COPY_TO_RAM
+    .TFM_FLASH_DATA : ALIGN(4)
+    {
+        *libflash_drivers*:*(.text*)
+        *libflash_drivers*:*(.rodata*)
+        . = ALIGN(4); /* This alignment is needed to make the section size 4 bytes aligned */
+    } > RAM AT> FLASH
 #endif
 
 #if defined(CONFIG_TFM_PARTITION_META)

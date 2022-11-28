@@ -136,6 +136,17 @@ define block STACKSEAL with size = 0x8 { };
 
 define block ER_TFM_DATA          with alignment = 8 {readwrite};
 
+#ifdef PLATFORM_FLASH_DRIVER_COPY_TO_RAM
+initialize by copy {
+    ro object *libflash_drivers*,
+};
+
+define block TFM_FLASH_DATA  with fixed order, alignment = 8 {
+       rw section .text,
+       rw section .rodata
+       };
+#endif
+
 /* The runtime partition placed order is same as load partition */
 define block ER_PART_RT_POOL      with alignment = 4 {
     zi section .bss.part_runtime_priority_lowest,
@@ -298,6 +309,10 @@ define block DATA with fixed order {
     block PT_{{partition.manifest.name}}_PRIVATE_DATA_END,
    {% endif %}
 {% endfor %}
+
+#ifdef PLATFORM_FLASH_DRIVER_COPY_TO_RAM
+    block TFM_FLASH_DATA,
+#endif
 
 #if defined(CONFIG_TFM_PARTITION_META)
     block TFM_SP_META_PTR,

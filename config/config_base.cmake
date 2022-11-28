@@ -101,6 +101,8 @@ set(BL1_TRAILER_SIZE                    0x000       CACHE STRING    "BL1 Trailer
 set(BL2_HEADER_SIZE                     0x000       CACHE STRING    "BL2 Header size")
 set(BL2_TRAILER_SIZE                    0x000       CACHE STRING    "BL2 Trailer size")
 
+set(PLATFORM_FLASH_DRIVER_COPY_TO_RAM   OFF         CACHE STRING    "Copy libflash_drivers from flash to RAM")
+
 ############################ Partitions ########################################
 set(TFM_PARTITION_PROTECTED_STORAGE     OFF         CACHE BOOL      "Enable Protected Storage partition")
 set(PS_ENCRYPTION                       ON          CACHE BOOL      "Enable encryption for Protected Storage partition")
