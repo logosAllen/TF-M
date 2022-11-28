@@ -63,7 +63,14 @@ tfm_invalid_config((NOT (TFM_PARTITION_FIRMWARE_UPDATE OR CONFIG_TFM_BOOT_STORE_
 get_property(MCUBOOT_ALIGN_VAL_LIST CACHE MCUBOOT_ALIGN_VAL PROPERTY STRINGS)
 tfm_invalid_config(BL2 AND (NOT MCUBOOT_ALIGN_VAL IN_LIST MCUBOOT_ALIGN_VAL_LIST))
 
-####################### Code sharing ###########################################
+########################## Partition Dependencies ##############################
+
+tfm_invalid_config(TFM_PARTITION_CRYPTO AND NOT TFM_PARTITION_INTERNAL_TRUSTED_STORAGE)
+tfm_invalid_config(TFM_PARTITION_INITIAL_ATTESTATION AND NOT TFM_PARTITION_CRYPTO)
+tfm_invalid_config(TFM_PARTITION_FIRMWARE_UPDATE AND NOT (TFM_PARTITION_PLATFORM AND TFM_PARTITION_CRYPTO AND PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT))
+tfm_invalid_config(TFM_PARTITION_PROTECTED_STORAGE AND NOT (TFM_PARTITION_INTERNAL_TRUSTED_STORAGE AND TFM_PARTITION_PLATFORM AND TFM_PARTITION_CRYPTO))
+
+########################## Code sharing ########################################
 
 set(TFM_CODE_SHARING_PLATFORM_LISTS arm/mps2/an521 arm/musca_b1) # Without crypto hw acceleration
 tfm_invalid_config(NOT TFM_CODE_SHARING STREQUAL "OFF" AND NOT TFM_PLATFORM IN_LIST TFM_CODE_SHARING_PLATFORM_LISTS)
@@ -77,14 +84,14 @@ tfm_invalid_config(PLATFORM_DEFAULT_NV_COUNTERS AND  NOT PLATFORM_DEFAULT_OTP_WR
 tfm_invalid_config(TFM_DUMMY_PROVISIONING AND (PLATFORM_DEFAULT_OTP AND NOT PLATFORM_DEFAULT_OTP_WRITEABLE))
 tfm_invalid_config(TFM_NS_NV_COUNTER_AMOUNT GREATER 3)
 
-####################### Firmware Update Parttion ###############################
+########################## Firmware Update Parttion ############################
 
 tfm_invalid_config(NOT PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT AND TFM_PARTITION_FIRMWARE_UPDATE)
 tfm_invalid_config(TFM_PARTITION_FIRMWARE_UPDATE AND NOT TFM_PARTITION_PLATFORM)
 tfm_invalid_config((MCUBOOT_UPGRADE_STRATEGY STREQUAL "DIRECT_XIP" OR MCUBOOT_UPGRADE_STRATEGY STREQUAL "RAM_LOAD") AND TFM_PARTITION_FIRMWARE_UPDATE)
 tfm_invalid_config(TFM_PARTITION_FIRMWARE_UPDATE AND NOT MCUBOOT_DATA_SHARING)
 
-####################### Protected Storage Parttion ###############################
+########################## Protected Storage Parttion ##########################
 
 tfm_invalid_config(TFM_PARTITION_PROTECTED_STORAGE AND NOT TFM_PARTITION_INTERNAL_TRUSTED_STORAGE)
 # PS only uses the platform partition when PS_ROLLBACK_PROTECTION is ON, but
@@ -96,25 +103,25 @@ tfm_invalid_config(TFM_PARTITION_PROTECTED_STORAGE AND NOT TFM_PARTITION_PLATFOR
 get_property(TFM_FIH_PROFILE_LIST CACHE TFM_FIH_PROFILE PROPERTY STRINGS)
 tfm_invalid_config(NOT TFM_FIH_PROFILE IN_LIST TFM_FIH_PROFILE_LIST)
 
-########################### TF-M initial attestation #####################################
+########################## TF-M initial attestation ############################
 
 tfm_invalid_config(ATTEST_INCLUDE_TEST_CODE AND NOT (TEST_NS_ATTESTATION OR TEST_S_ATTESTATION))
 
-######################## TF-M Profile config check #############################
+########################## TF-M Profile config check ###########################
 
 tfm_invalid_config(TFM_PROFILE STREQUAL "profile_small" AND CONFIG_TFM_SPM_BACKEND_IPC)
 
-########################### Test check config ##################################
+########################## Test check config ###################################
 
 if(TFM_S_REG_TEST OR TFM_NS_REG_TEST)
     include(${TFM_TEST_PATH}/config/check_config.cmake)
 endif()
 
-###################### Compiler check for FP support ###########################
+########################## Compiler check for FP support #######################
 
 include(config/cp_check.cmake)
 
-###################### Platform-specific checks ################################
+########################## Platform-specific checks ############################
 
 if (EXISTS ${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/check_config.cmake)
     include(platform/ext/target/${TFM_PLATFORM}/check_config.cmake)
