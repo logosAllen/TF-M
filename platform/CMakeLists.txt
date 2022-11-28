@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2023, Arm Limited. All rights reserved.
 # Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
@@ -283,6 +283,7 @@ target_compile_definitions(platform_region_defs
         BL2_TRAILER_SIZE=${BL2_TRAILER_SIZE}
         BL1_HEADER_SIZE=${BL1_HEADER_SIZE}
         BL1_TRAILER_SIZE=${BL1_TRAILER_SIZE}
+        $<$<BOOL:${PLATFORM_FLASH_DRIVER_COPY_TO_RAM}>:PLATFORM_FLASH_DRIVER_COPY_TO_RAM>
         $<$<BOOL:${PLATFORM_DEFAULT_BL1}>:PLATFORM_DEFAULT_BL1>
         $<$<BOOL:${SECURE_UART1}>:SECURE_UART1>
         DAUTH_${DEBUG_AUTHENTICATION}
