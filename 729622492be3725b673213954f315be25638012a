@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4251b473_45602384",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-11-29T11:26:00Z",
+      "side": 1,
+      "message": "I think there\u0027s enough here to justify its own document in the RSS directory. Better to keep the readme as just a quick start guide.\n\nI\u0027m adding the necessary doc indexing for it in this patch: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/18135",
+      "revId": "729622492be3725b673213954f315be25638012a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80df29d5_0c2f2e2c",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-11-29T11:26:00Z",
+      "side": 1,
+      "message": "duplicate",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 11
+      },
+      "revId": "729622492be3725b673213954f315be25638012a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7f670c3_79068967",
         "filename": "docs/platform/arm/rss/readme.rst",
         "patchSetId": 3
