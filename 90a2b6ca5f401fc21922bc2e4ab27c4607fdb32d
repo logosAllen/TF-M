@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "820d90d7_cf87261e",
+        "filename": "bl1/bl1_2/scripts/create_bl2_img.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-29T13:40:56Z",
+      "side": 1,
+      "message": "Is this check needed since we are always padding the bl2_code to partition size @line 107.  So effectively we always have len(image) \u003d  bl2_partition_size.  May be we should add this check before padding.\ni.e. if len(bl2_code) \u003e bl2_partition_size?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 35
+      },
+      "revId": "90a2b6ca5f401fc21922bc2e4ab27c4607fdb32d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
