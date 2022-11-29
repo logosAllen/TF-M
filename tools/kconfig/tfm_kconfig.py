@@ -179,7 +179,12 @@ if __name__ == '__main__':
     def_config = ''
     mtime_prv = 0
 
-    if args.platform_path and os.path.exists(args.platform_path):
+    if args.platform_path:
+        if not os.path.exists(args.platform_path):
+            logging.error('Platform path {} doesn\'t exist!'.
+                    format(os.path.join(os.getcwd(), args.platform_path)))
+            exit(1)
+
         platform_abs_path = os.path.abspath(args.platform_path)
         def_config = os.path.join(platform_abs_path, 'defconfig')
 
