@@ -16,6 +16,24 @@
       "message": "Is it also required in release 1.7.0",
       "revId": "a4d8db5766ecfd20815c06948e08e20c72ff49c8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2954f0_018c9757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-29T13:29:37Z",
+      "side": 1,
+      "message": "IMO: Since we can still build without providing explicit paths, it is not urgent \u0026 mandatory. But if we have time, we should include it.",
+      "parentUuid": "aba3b4d4_1d9d6499",
+      "revId": "a4d8db5766ecfd20815c06948e08e20c72ff49c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
