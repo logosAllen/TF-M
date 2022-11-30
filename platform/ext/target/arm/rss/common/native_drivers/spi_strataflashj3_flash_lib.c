@@ -8,6 +8,7 @@
 
 #include "spi_strataflashj3_flash_lib.h"
 #include "cfi_drv.h"
+#include "platform_base_address.h"
 
 
 #define MAX_PROGRAM_SIZE                128 /* should be less than page size */
@@ -117,8 +118,7 @@ enum strataflashj3_error_t cfi_strataflashj3_program(
         return STRATAFLASHJ3_ERR_WRONG_ARGUMENT;
     }
 
-    /* Check the limits */
-    if ((addr + cnt) > (dev->total_sector_cnt * dev->sector_size)) {
+    if (addr < HOST_ACCESS_BASE_S || addr + cnt > HOST_ACCESS_LIMIT_S) {
         return STRATAFLASHJ3_ERR_WRONG_ARGUMENT;
     }
 
@@ -163,7 +163,8 @@ enum strataflashj3_error_t cfi_strataflashj3_read(struct cfi_strataflashj3_dev_t
     if(addr == 0xFFFFFFFF){
 	return STRATAFLASHJ3_ERR_WRONG_ARGUMENT;
     }
-    if ((addr + cnt) > (dev->total_sector_cnt * dev->sector_size)) {
+
+    if (addr < HOST_ACCESS_BASE_S || addr + cnt > HOST_ACCESS_LIMIT_S) {
         return STRATAFLASHJ3_ERR_WRONG_ARGUMENT;
     }
 
