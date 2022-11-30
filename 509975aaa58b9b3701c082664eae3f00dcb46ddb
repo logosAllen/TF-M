@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e54680_76bb8118",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-11-30T02:54:08Z",
+      "side": 1,
+      "message": "Changes in this patch looks good to me. \nPlease double check whether all errors and warnings in this dir reported by cppcheck are fixed. \nOnce all errors and warnings are fixed, please create a CI patch to enable cppcheck in this dir. Thanks!",
+      "revId": "509975aaa58b9b3701c082664eae3f00dcb46ddb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
