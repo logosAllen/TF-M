@@ -117,11 +117,6 @@ enum strataflashj3_error_t cfi_strataflashj3_program(
         return STRATAFLASHJ3_ERR_WRONG_ARGUMENT;
     }
 
-    /* Check the limits */
-    if ((addr + cnt) > (dev->total_sector_cnt * dev->sector_size)) {
-        return STRATAFLASHJ3_ERR_WRONG_ARGUMENT;
-    }
-
     if ((addr % MAX_PROGRAM_SIZE) != 0) {
         /* unaligned addr */
         remaining_space = MAX_PROGRAM_SIZE - (addr % MAX_PROGRAM_SIZE);
@@ -162,9 +157,6 @@ enum strataflashj3_error_t cfi_strataflashj3_read(struct cfi_strataflashj3_dev_t
     /* Check the limits */
     if(addr == 0xFFFFFFFF){
 	return STRATAFLASHJ3_ERR_WRONG_ARGUMENT;
-    }
-    if ((addr + cnt) > (dev->total_sector_cnt * dev->sector_size)) {
-        return STRATAFLASHJ3_ERR_WRONG_ARGUMENT;
     }
 
     while (remaining_bytes) {
