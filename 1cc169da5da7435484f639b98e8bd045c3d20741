@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5154312_e33cb4a1",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-11-30T17:00:43Z",
+      "side": 1,
+      "message": "This change is really hard to review because the diff is so complex. I suppose the whole section is indented and then there are some further changes inside. Please can you split the change into adding the if() and corresponding indentation and then any other changes in a separate review.",
+      "revId": "1cc169da5da7435484f639b98e8bd045c3d20741",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
