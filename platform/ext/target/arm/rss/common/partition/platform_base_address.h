@@ -131,16 +131,18 @@
 
 /* Secure Host region */
 #define HOST_ACCESS_BASE_S               0x70000000 /* Can access the Host region based on ATU config */
-#define HOST_ACCESS_LIMIT_S              (HOST_ACCESS_BASE_S + HOST_ACCESS_SIZE - 1)
+#define HOST_ACCESS_LIMIT_S              ((uint32_t)HOST_ACCESS_BASE_S + (uint32_t)HOST_ACCESS_SIZE - 1)
 
 /* ATU regions open in bootloader and runtime */
 #define HOST_UART0_BASE_S                (HOST_ACCESS_BASE_S + 0xFF00000) /* UART 0 Secure base address */
 /* ATU regions open in BL1 */
-#define HOST_FLASH0_BASE_S               (HOST_ACCESS_BASE_S + 0x200000) /* Host flash 0 address */
+#define HOST_FLASH0_IMAGE0_BASE_S        (HOST_ACCESS_BASE_S + 0x200000) /* Host flash image 0 input address */
+#define HOST_FLASH0_IMAGE1_BASE_S        (HOST_ACCESS_BASE_S + 0x300000) /* Host flash image 1 input address */
 /* ATU regions open in BL2 */
 #define HOST_BOOT_AP_STORE_BASE_S        (HOST_ACCESS_BASE_S + 0x000000) /* Host boot AP output address */
 #define HOST_BOOT_SCP_STORE_BASE_S       (HOST_ACCESS_BASE_S + 0x100000) /* Host boot SCP output address */
-#define HOST_FLASH0_BASE_S               (HOST_ACCESS_BASE_S + 0x200000) /* Host flash 0 address */
+#define HOST_FLASH0_IMAGE0_BASE_S        (HOST_ACCESS_BASE_S + 0x200000) /* Host flash image 0 input address */
+#define HOST_FLASH0_IMAGE1_BASE_S        (HOST_ACCESS_BASE_S + 0x300000) /* Host flash image 1 input address */
 /* ATU regions open at runtime */
 #define FWU_HOST_IMAGE_BASE_S            (HOST_ACCESS_BASE_S + 0x000000) /* Region to allow writing new RSS FW images */
 #define HOST_COMMS_MAPPABLE_BASE_S       (HOST_ACCESS_BASE_S + 0x100000) /* Region into which to map host comms pointers */
