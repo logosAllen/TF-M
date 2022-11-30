@@ -84,7 +84,11 @@ struct uart_cmsdk_dev_t ARM_UART0_DEV_NS = {
 
 #if (defined (SPI_STRATAFLASHJ3_S) && defined (CFI_S))
 static const struct cfi_dev_cfg_t CFI_DEV_CFG_S = {
-    .base = HOST_FLASH0_BASE_S
+    /* Define this to 0 so we can pass a 32 bit RSS address into the flash
+     * driver, as the flash may not be mapped contiguously or predictably within
+     * the RSS memory space.
+     */
+    .base = HOST_ACCESS_BASE_S,
 };
 struct cfi_dev_t CFI_DEV_S = {
     .cfg = &CFI_DEV_CFG_S,
