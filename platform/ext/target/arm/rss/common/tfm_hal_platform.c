@@ -61,7 +61,11 @@ uint32_t tfm_hal_get_ns_VTOR(void)
 
 uint32_t tfm_hal_get_ns_MSP(void)
 {
+#ifndef RSS_XIP
     return *((uint32_t *)memory_regions.non_secure_code_start);
+#else
+    return RSS_RUNTIME_NS_XIP_BASE_S;
+#endif /* RSS_XIP */
 }
 
 uint32_t tfm_hal_get_ns_entry_point(void)
