@@ -9,15 +9,38 @@
 #include <stdint.h>
 #include <string.h>
 
-#include "config_crypto.h"
+#include "tfm_sp_log.h"
 
+#include "config_crypto.h"
+#include "psa/crypto.h"
 #include "crypto_library.h"
 
+/*
+ * \brief This Mbed TLS include is needed to initialise the memory allocator
+ *        of the library used for internal allocations
+ */
+#include "mbedtls/memory_buffer_alloc.h"
+/*
+ * \brief This Mbed TLS include is needed to set the mbedtls_printf to the
+ *        function required by the TF-M framework in order to be able to
+ *        print to terminal through mbedtls_printf
+ */
+#include "mbedtls/platform.h"
+/*
+ * \brief This Mbed TLS include is needed to retrieve version information for
+ *        display
+ */
 #include "mbedtls/build_info.h"
 
 #ifndef MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
 #error "MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER must be selected in Mbed TLS config file"
 #endif
+
+/**
+ * \brief Static buffer to be used by Mbed Crypto for memory allocations
+ *
+ */
+static uint8_t mbedtls_mem_buf[CRYPTO_ENGINE_BUF_SIZE] = {0};
 
 /*!
  * \defgroup tfm_crypto_library Set of functions implementing the abstractions of the underlying cryptographic
@@ -44,5 +67,21 @@ void tfm_crypto_core_library_get_version(char *version, size_t version_size)
     memcpy(version, MBEDTLS_VERSION_STRING_FULL,
            version_size < sizeof(MBEDTLS_VERSION_STRING_FULL) ?
            version_size : sizeof(MBEDTLS_VERSION_STRING_FULL));
+}
+
+psa_status_t tfm_crypto_core_library_init(void)
+{
+    /* Initialise the Mbed Crypto memory allocator to use static memory
+     * allocation from the provided buffer instead of using the heap
+     */
+    mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf,
+                                     CRYPTO_ENGINE_BUF_SIZE);
+
+    /* mbedtls_printf is used to print messages including error information. */
+#if (TFM_PARTITION_LOG_LEVEL >= TFM_PARTITION_LOG_LEVEL_ERROR)
+    mbedtls_platform_set_printf(printf);
+#endif
+
+    return PSA_SUCCESS;
 }
 /*!@}*/
