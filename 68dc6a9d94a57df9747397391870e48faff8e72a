@@ -46,6 +46,30 @@
       },
       "revId": "68dc6a9d94a57df9747397391870e48faff8e72a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f875a2_0fe40680",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2022-12-01T16:13:30Z",
+      "side": 0,
+      "message": "Agreed",
+      "parentUuid": "624d42c2_f39aa29d",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 6
+      },
+      "revId": "68dc6a9d94a57df9747397391870e48faff8e72a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
