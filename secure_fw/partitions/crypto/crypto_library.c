@@ -44,6 +44,8 @@ void tfm_crypto_core_library_get_version(char *version, size_t version_size)
         version[0] = '\0';
     }
 
-    memcpy(version, MBEDTLS_VERSION_STRING_FULL, sizeof(MBEDTLS_VERSION_STRING_FULL));
+    memcpy(version, MBEDTLS_VERSION_STRING_FULL,
+           version_size < sizeof(MBEDTLS_VERSION_STRING_FULL) ?
+           version_size : sizeof(MBEDTLS_VERSION_STRING_FULL));
 }
 /*!@}*/
