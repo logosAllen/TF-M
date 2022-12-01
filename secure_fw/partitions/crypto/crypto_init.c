@@ -16,6 +16,8 @@
 #include "crypto_check_config.h"
 #include "tfm_plat_crypto_keys.h"
 
+#include "crypto_library.h"
+
 /*
  * \brief This Mbed TLS include is needed to initialise the memory allocator
  *        of the library used for internal allocations
@@ -268,6 +270,10 @@ static psa_status_t tfm_crypto_engine_init(void)
     }
     LOG_INFFMT("\033[0;32mcomplete.\033[0m\r\n");
 #endif /* CRYPTO_NV_SEED */
+
+    char version[18];
+    tfm_crypto_core_library_get_version(version, sizeof(version));
+    LOG_INFFMT("[INF][Crypto] PSA Crypto core library identifier: \033[0;32m%s\033[0m\r\n", version);
 
     /* Initialise the Mbed Crypto memory allocator to use static memory
      * allocation from the provided buffer instead of using the heap
