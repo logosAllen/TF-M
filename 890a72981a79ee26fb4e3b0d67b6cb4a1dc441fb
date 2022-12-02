@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc3eca8_a658cc17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-12-02T11:10:41Z",
+      "side": 1,
+      "message": "Hi Chris, it\u0027s good to bump the compiler version but changing it in the release branch will invalidate part of the test results and will cause retesting with the new version. Additionally, updating CI tools is risky too. Suggest applying this change to the master branch and exclude it from the release.\nWe can mention the need of CLang v6.13 for PSoC platform in the release notes.",
+      "revId": "890a72981a79ee26fb4e3b0d67b6cb4a1dc441fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
