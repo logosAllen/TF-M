@@ -43,6 +43,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df8e31bf_6ae4c74a",
+        "filename": "docs/releases/1.7.0.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-06T05:15:18Z",
+      "side": 1,
+      "message": "PSA 2.0.0 attestation profile and ARM_CCA supported in initial attestation.\nNeed Tamas help to clarify the updates of initial attestation. Arm official website still only claims PROFILE_1.",
+      "revId": "8308c3b9e0eb9ae19f36918a5b433cde41fd6b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91de2340_7acc3d4d",
+        "filename": "docs/releases/1.7.0.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-06T05:15:18Z",
+      "side": 1,
+      "message": "Switch over to upstream QCBOR",
+      "revId": "8308c3b9e0eb9ae19f36918a5b433cde41fd6b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2b6db1e_2097963b",
         "filename": "docs/releases/1.7.0.rst",
         "patchSetId": 1
@@ -234,6 +268,29 @@
       "side": 1,
       "message": "Agree to Sherry.",
       "parentUuid": "f207d01b_d87cb1e8",
+      "revId": "8308c3b9e0eb9ae19f36918a5b433cde41fd6b2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7180b3fa_72415c47",
+        "filename": "docs/releases/1.7.0.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-06T05:15:18Z",
+      "side": 1,
+      "message": "Probably a full name here?",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 7
+      },
       "revId": "8308c3b9e0eb9ae19f36918a5b433cde41fd6b2c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
