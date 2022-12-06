@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfde81eb_48e67df0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-06T02:48:26Z",
+      "side": 1,
+      "message": "LGTM.\nminor comment: perhaps it can be mentioned that only ${CMAKE_SOURCE_DIR}/platform in platform CMakeLists.txt are replaced.\nPlatform config files shall not be replaced.",
+      "revId": "095a829407f95800dd544abba054384bc01190fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e233d812_57ef0735",
