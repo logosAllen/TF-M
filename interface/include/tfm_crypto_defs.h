@@ -13,8 +13,6 @@ extern "C" {
 #endif
 
 #include <stdint.h>
-#include <limits.h>
-#include "tfm_api.h"
 #include "psa/crypto.h"
 #ifdef PLATFORM_DEFAULT_CRYPTO_KEYS
 #include "crypto_keys/tfm_builtin_key_ids.h"
@@ -193,7 +191,17 @@ enum tfm_crypto_random_func_id {
 };
 #undef X
 
+/*
+ * Macro to encode a function ID
+ */
 #define FUNC_ID(func_id)    (((func_id) & 0xFF) << 8)
+
+/*
+ * Macro to determine the group_id corresponding to a function_id by
+ * accessing the tfm_crypto_func_sid table
+ */
+#define TFM_CRYPTO_GET_GROUP_ID(_function_id)    \
+                        ((enum tfm_crypto_group_id)((_function_id) & 0xFF))
 
 /*
  * Numerical progressive value identifying a function API exposed through
@@ -255,27 +263,6 @@ enum tfm_crypto_func_sid {
 
 };
 #undef X
-
-/**
- * \brief Define an invalid value for an SID
- *
- */
-#define TFM_CRYPTO_SID_INVALID (~0x0u)
-
-/**
- * \brief This value is used to mark an handle as invalid.
- *
- */
-#define TFM_CRYPTO_INVALID_HANDLE (0x0u)
-
-/**
- * \brief Define miscellaneous literal constants that are used in the service
- *
- */
-enum {
-    TFM_CRYPTO_NOT_IN_USE = 0,
-    TFM_CRYPTO_IN_USE = 1
-};
 
 #ifdef __cplusplus
 }
