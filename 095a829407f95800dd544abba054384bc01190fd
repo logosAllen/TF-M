@@ -16,6 +16,24 @@
       "message": "Looks like there are a few in platform/ns/CMakeLists.txt and secure_fw/spm/CMakeLists.txt too - can you please fix those as well?",
       "revId": "095a829407f95800dd544abba054384bc01190fd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb8ddca_5946f167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-06T02:41:50Z",
+      "side": 1,
+      "message": "Perhaps secure_fw/spm/CMakeLists.txt may be unable to get PLATFORM_DIR value.\nIIUC, PLATFORM_DIR is only available under platform/.",
+      "parentUuid": "e233d812_57ef0735",
+      "revId": "095a829407f95800dd544abba054384bc01190fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
