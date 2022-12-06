@@ -105,7 +105,8 @@ static void spm_thread_fn(void)
         SET_CURRENT_COMPONENT(p_part);
 
         if (p_part->p_ldinf->entry != 0) {
-            if (((sfn_init_fn_t)p_part->p_ldinf->entry)() < PSA_SUCCESS) {
+            psa_status_t status = ((sfn_init_fn_t)p_part->p_ldinf->entry)();
+            if (status < PSA_SUCCESS) {
                 tfm_core_panic();
             }
         }
