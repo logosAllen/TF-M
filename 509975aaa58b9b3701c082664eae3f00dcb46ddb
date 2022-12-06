@@ -33,6 +33,29 @@
       "message": "Put a -1 to wait for corresponding CI change.",
       "revId": "509975aaa58b9b3701c082664eae3f00dcb46ddb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d209e3_4c45ea92",
+        "filename": "platform/ext/common/template/flash_otp_nv_counters_backend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-06T05:22:33Z",
+      "side": 1,
+      "message": "What\u0027s the return type of OTP_NV_COUNTERS_FLASH_DEV.EraseSector()?\nIf it is the type of ARM_DRIVER_OK, it probably shall be re-implemented as:\n\n    int32_t err;\n\n    ...\n    for (...) {\n        ...\n        err \u003d OTP_NV_COUNTERS_FLASH_DEV.EraseSector(idx);\n        if (err !\u003d ARM_DRIVER_OK) {\n            return TFM_PLAT_ERR_SYSTEM_ERR;\n        }\n    }\n\n    return TFM_PLAT_ERR_SUCCESS;",
+      "range": {
+        "startLine": 243,
+        "startChar": 8,
+        "endLine": 243,
+        "endChar": 35
+      },
+      "revId": "509975aaa58b9b3701c082664eae3f00dcb46ddb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
