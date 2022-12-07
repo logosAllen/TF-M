@@ -114,6 +114,98 @@
       },
       "revId": "3ada532a5e502d5fda5b937b9c6c9611075dea38",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452aa5f8_8feb0106",
+        "filename": "docs/releases/1.7.0.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-07T04:11:39Z",
+      "side": 1,
+      "message": "Update",
+      "range": {
+        "startLine": 64,
+        "startChar": 56,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "revId": "3ada532a5e502d5fda5b937b9c6c9611075dea38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc782fd_d7360616",
+        "filename": "docs/releases/1.7.0.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-07T04:11:39Z",
+      "side": 1,
+      "message": "Can I suggest to build Medium-ARoT-less on Musca-B1 instead for profiling results?\nIt is required by PSA Certified that ARoT-less PP shall support secure image update. By default Medium-ARoT-less build will fail if FWU is disabled. So it might be misleading to give a result with FWU hacked.\nIt could be more helpful to provide a typical result of default Medium-ARoT-less configuration.",
+      "range": {
+        "startLine": 64,
+        "startChar": 38,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "3ada532a5e502d5fda5b937b9c6c9611075dea38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42edc57d_f3d7f4fb",
+        "filename": "docs/releases/1.7.0.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-07T04:11:39Z",
+      "side": 1,
+      "message": "\"tfm_s\" can be more precise.\n\"secure\" might be misunderstand as a combination of both bl and tfm.",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 17
+      },
+      "revId": "3ada532a5e502d5fda5b937b9c6c9611075dea38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06aa2f25_6ea1ee5c",
+        "filename": "docs/releases/1.7.0.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-07T04:11:39Z",
+      "side": 1,
+      "message": "QCBOR and t_cose are both external 3rd party library and included by attestation.\nIf QCBOR is listed explicitly, t_cose shall be listed as well.\nAlternatively, I\u0027d suggest to remove QCBOR entry as it is not the focus.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 94
+      },
+      "revId": "3ada532a5e502d5fda5b937b9c6c9611075dea38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
