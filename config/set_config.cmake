@@ -9,32 +9,12 @@
 # docs/getting_started/tfm_build_instructions.rst under Cmake Configuration. If
 # the sequence is updated here the docs must also be updated.
 
-# The default build type is MinSizeRel. If debug symbols are needed then
-# -DCMAKE_BUILD_TYPE=debug should be used (likewise with other build types)
-if (NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE "MinSizeRel" CACHE STRING "Build type: [Debug, Release, RelWithDebInfo, MinSizeRel]" FORCE)
-endif()
-
-if (TFM_LIB_MODEL)
-    message(FATAL_ERROR "Library Model is deprecated, please DO NOT use TFM_LIB_MODEL anymore."
-                        "SFN model is a replacement for Library Model. You can use -DCONFIG_TFM_SPM_BACKEND=SFN to select SFN model.")
-endif()
-
-# Load extra config
-if (TFM_EXTRA_CONFIG_PATH)
-    include(${TFM_EXTRA_CONFIG_PATH})
-endif()
-
-# Set TF-M project config header file
-add_library(tfm_config INTERFACE)
-
 # Load PSA config, setting options not already set
 if (TEST_PSA_API)
     include(config/tests/config_test_psa_api.cmake)
 endif()
 
 # Load build type config, setting options not already set
-string(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWERCASE)
 if (EXISTS ${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
     include(${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
 endif()
@@ -62,8 +42,6 @@ endif()
 if(TFM_S_REG_TEST OR TFM_NS_REG_TEST)
     include(${CMAKE_CURRENT_LIST_DIR}/tests/regression_config.cmake)
 endif()
-
-include(${CMAKE_SOURCE_DIR}/config/tfm_build_log_config.cmake)
 
 # Load TF-M model specific default config
 # Load IPC backend config if isolation level is explicitly specified to 2/3 or IPC backend is
@@ -104,26 +82,11 @@ include(config/config_base.cmake)
 # are coupled.
 include(lib/ext/tf-m-tests/fetch_repo.cmake)
 
+# Load TF-M regression test suites setting
+if (TFM_NS_REG_TEST OR TFM_S_REG_TEST)
+    include(${TFM_TEST_PATH}/config/set_config.cmake)
+endif()
+
 # Set secure log configs
 # It also depends on regression test config.
 include(config/tfm_secure_log.cmake)
-
-# Set user defined TF-M config header file
-if(PROJECT_CONFIG_HEADER_FILE)
-    if(NOT EXISTS ${PROJECT_CONFIG_HEADER_FILE})
-        message(FATAL_ERROR "${PROJECT_CONFIG_HEADER_FILE} does not exist! Please use absolute path.")
-    endif()
-    target_compile_definitions(tfm_config
-        INTERFACE
-            PROJECT_CONFIG_HEADER_FILE="${PROJECT_CONFIG_HEADER_FILE}"
-    )
-endif()
-
-# Set platform defined TF-M config header file
-set(TARGET_CONFIG_HEADER_FILE "${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config_tfm_target.h")
-if(EXISTS ${TARGET_CONFIG_HEADER_FILE})
-    target_compile_definitions(tfm_config
-        INTERFACE
-            TARGET_CONFIG_HEADER_FILE="${TARGET_CONFIG_HEADER_FILE}"
-    )
-endif()
