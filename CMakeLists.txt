@@ -49,7 +49,18 @@ string(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWERCASE)
 # Configure TFM_PLATFORM
 include(${CMAKE_SOURCE_DIR}/config/tfm_platform.cmake)
 
-include(config/set_config.cmake)
+if (USE_KCONFIG_TOOL)
+    include(${CMAKE_SOURCE_DIR}/config/kconfig.cmake)
+    # When not using Kconfig, the test repo is fetched during set_config.cmake to handle the configs
+    # of test repo.
+    # While in the using Kconfig case, configurations are all handled in Kconfig system.
+    # But the test repo still needs to be fetched.
+    include(lib/ext/tf-m-tests/fetch_repo.cmake)
+else()
+    ############################ Set and check config ##############################
+    include(config/set_config.cmake)
+    include(${CMAKE_SOURCE_DIR}/config/check_config.cmake)
+endif()
 
 include(config/post_config.cmake)
 
@@ -96,10 +107,6 @@ add_subdirectory(platform)
 if(CRYPTO_HW_ACCELERATOR)
     add_subdirectory(platform/ext/accelerator)
 endif()
-
-############################ Config Check ######################################
-
-include(${CMAKE_SOURCE_DIR}/config/check_config.cmake)
 
 ################################################################################
 
