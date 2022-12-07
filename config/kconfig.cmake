@@ -1,15 +1,11 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2022, Arm Limited. All rights reserved.
+# Copyright (c) 2022-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
 
 cmake_minimum_required(VERSION 3.15)
-
-if (NOT USE_KCONFIG_TOOL)
-    return()
-endif()
 
 set(DOTCONFIG_FILE              "${CMAKE_BINARY_DIR}/.config")
 set(ROOT_KCONFIG                "${CMAKE_SOURCE_DIR}/Kconfig")

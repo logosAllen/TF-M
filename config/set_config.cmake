@@ -24,9 +24,6 @@ if (EXISTS ${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config.cmake)
     include(platform/ext/target/${TFM_PLATFORM}/config.cmake)
 endif()
 
-# Load configs generated from Kconfig
-include(${CMAKE_SOURCE_DIR}/config/kconfig.cmake)
-
 # Parse tf-m-tests config prior to platform specific config.cmake
 # Some platforms select different configuration according when regression tests
 # are enabled.

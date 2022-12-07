@@ -24,7 +24,15 @@ include(remote_library)
 
 ############################ CONFIGURATION #####################################
 include(config/pre_config.cmake)
-include(config/set_config.cmake)
+
+if (USE_KCONFIG_TOOL)
+    include(${CMAKE_SOURCE_DIR}/config/kconfig.cmake)
+    # Configuration is done in a single place, fetch test repo afterwords.
+    include(lib/ext/tf-m-tests/fetch_repo.cmake)
+else()
+    include(config/set_config.cmake)
+endif()
+
 include(config/post_config.cmake)
 
 ############################### Compiler configuration #########################
