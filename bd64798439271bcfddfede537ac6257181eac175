@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dfc1d8a_7e27ae3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000872
+      },
+      "writtenOn": "2022-12-07T14:53:04Z",
+      "side": 1,
+      "message": "Ninja build log (part):\n[743/752] Linking C static library tf-m-tests/secure_client_srv/libtfm_psa_rot_partition_secure_client_service.a\n[744/752] Linking C static library secure_fw/partitions/ns_agent_mailbox/libtfm_psa_rot_partition_ns_agent_mailbox.a\n[745/752] Linking C static library secure_fw/partitions/protected_storage/libtfm_app_rot_partition_ps.a\n[746/752] Linking C static library secure_fw/spm/libtfm_spm.a\n[747/752] Linking C executable bin/tfm_s.axf\nMemory region         Used Size  Region Size  %age Used \n           FLASH:      230356 B       373 KB     60.31%\n             RAM:       78664 B       136 KB     56.49%\n[748/752] Generating ../bin/tfm_s.bin\n[749/752] Generating ../bin/tfm_s.hex\n[750/752] Generating ../bin/tfm_s.elf\n[751/752] Generating tfm_s_signed.bin\n[751/752] Install the project...\n-- Install configuration: \"Release\"\n-- Installing: /home/mohoma01/workspace/tests/trusted-firmware-m/build/install/include/metal/alloc.h\n-- Installing: /home/mohoma01/workspace/tests/trusted-firmware-m/build/install/include/metal/assert.h\n-- Installing: /home/mohoma01/workspace/tests/trusted-firmware-m/build/install/include/metal/atomic.h\n-- Installing: /home/mohoma01/workspace/tests/trusted-firmware-m/build/install/include/metal/cache.h\n",
+      "revId": "bd64798439271bcfddfede537ac6257181eac175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
