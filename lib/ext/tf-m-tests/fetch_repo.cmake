@@ -38,4 +38,18 @@ if (NS OR TFM_S_REG_TEST OR TFM_NS_REG_TEST OR TEST_BL2 OR TEST_BL1_1 OR TEST_BL
     if (TFM_NS_REG_TEST OR TFM_S_REG_TEST)
         include(${TFM_TEST_PATH}/config/set_config.cmake)
     endif()
+
+    # Download erpc
+    if (CONFIG_TFM_RPC_FRAMEWORK)
+        fetch_remote_library(
+            LIB_NAME                erpc
+            LIB_SOURCE_PATH_VAR     ERPC_REPO_PATH
+            LIB_BASE_DIR            "${CMAKE_BINARY_DIR}/lib/ext"
+            FETCH_CONTENT_ARGS
+                GIT_REPOSITORY      https://github.com/EmbeddedRPC/erpc.git
+                GIT_TAG             80d71588a6d9cf9c5fa5adabe9e3d8de53bb445a
+                GIT_PROGRESS        TRUE
+        )
+    endif()
+
 endif()
