@@ -7,10 +7,6 @@
 
 cmake_minimum_required(VERSION 3.15)
 
-if (NOT USE_KCONFIG_TOOL)
-    return()
-endif()
-
 set(DOTCONFIG_FILE              "${CMAKE_BINARY_DIR}/.config")
 set(ROOT_KCONFIG                "${CMAKE_SOURCE_DIR}/Kconfig")
 set(PLATFORM_PATH               "${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}")
