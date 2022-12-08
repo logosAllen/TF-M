@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "333bf548_c54e95c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-12-08T10:08:22Z",
+      "side": 1,
+      "message": "These changes are for documentation only which builds correctly in \u0027tf-m-build-docs\u0027 job. There is no reason to wait for full release test completion in 3hours so I am confident to give +2 and merge this patch.",
+      "revId": "2c9603219856f03853e2c41a202d704e1ca96f49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
