@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cdc7c3e_96963b89",
+        "filename": "docs/releases/1.7.0.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-12-08T08:14:00Z",
+      "side": 1,
+      "message": "Ack.\nThanks, Kevin",
+      "parentUuid": "c1ecdde5_63009742",
+      "revId": "f5a1e4661e6f05859d4d6e13356d0bbb4a0ca0c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7ef4a2c_db51a2d8",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-12-08T03:20:51Z",
       "side": 1,
       "message": "Hi Anton,\nSorry my comment may be misleading. Let me make myself clear.\nThe values in this line does not match the value shown in the .map file I compiled in ubuntu armclang v6.18. I think the value got in windows is the same as in ubuntu.\nI compared the value I got with the values in this line, the delta value is exactly the same as the value shown in line (incl. Padding) of Library Totals in the .map file in all these configurations. So I guess the value of that line is missed when computing the total value. You can also check whether the total value here matches the value shown in the \"Code (inc. data)   RO Data    RW Data    ZI Data      Debug\" line of the .map file.\n\nTake the basic configuration for example, line 3113 is missed when calculating the total value:\nLine 3111    ----------------------------------------------------------------------\nLine 3112      8304        466        804        136       1508     149778   Library Totals\nLine 3113        36          0          0          0         27          0   (incl. Padding)\nLine 3114\nLine 3115    ----------------------------------------------------------------------",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 94
+      },
+      "revId": "f5a1e4661e6f05859d4d6e13356d0bbb4a0ca0c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dab4519_86c19588",
+        "filename": "docs/releases/1.7.0.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2022-12-08T08:14:00Z",
+      "side": 1,
+      "message": "Ah, got you. You are right. Those few bytes (36 and 27) were ignored as negligible. This table is to show the scale, distribution and compare profiles. Thanks for double checking. I will add those paddings to the total.",
+      "parentUuid": "f7ef4a2c_db51a2d8",
       "range": {
         "startLine": 97,
         "startChar": 1,
