@@ -89,7 +89,10 @@ list(APPEND CONFIG_FILE_LIST
 set(KCONFIG_ENV_VARS "TFM_BASE=${CMAKE_SOURCE_DIR} \
                       TFM_VERSION=${TFM_VERSION} \
                       PLATFORM_PATH=${PLATFORM_PATH} \
-                      CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}")
+                      TFM_SYSTEM_PROCESSOR=${TFM_SYSTEM_PROCESSOR} \
+                      TFM_SYSTEM_ARCHITECTURE=${TFM_SYSTEM_ARCHITECTURE} \
+                      CONFIG_TFM_FP_ARCH=${CONFIG_TFM_FP_ARCH} \
+                      CRYPTO_HW_ACCELERATOR_TYPE=${CRYPTO_HW_ACCELERATOR_TYPE}")
 
 if(MENUCONFIG)
     # Note: Currently, only GUI menuconfig can be supported with CMake integration

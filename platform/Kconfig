@@ -7,6 +7,60 @@
 
 menu "Platform options"
 
+################################# Platform dependencies ########################
+
+config PLATFORM_SVC_HANDLERS
+    bool
+    default n
+
+config PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT
+    bool
+    default n
+
+config PLATFORM_HAS_ISOLATION_L3_SUPPORT
+    bool
+    default n
+    help
+        Platform supports Isolation level 3
+
+################################# Multi-core and TZ ############################
+
+config TFM_MULTI_CORE_TOPOLOGY
+    bool
+    default n
+    select TFM_PARTITION_NS_AGENT_MAILBOX
+    help
+      Dual-cpu architecture
+
+config CONFIG_TFM_USE_TRUSTZONE
+    bool
+    default n
+    select TFM_PARTITION_NS_AGENT_TZ
+    help
+      Enable use of TrustZone to transition between NSPE and SPE
+
+################################# Test dependencies ############################
+
+config PS_TEST_NV_COUNTERS
+    bool
+    default y
+    help
+      Use the test NV counters to test Protected Storage rollback scenarios
+
+config PLATFORM_SLIH_IRQ_TEST_SUPPORT
+    bool
+    default n
+    help
+      Platform supports SLIH IRQ tests
+
+config PLATFORM_FLIH_IRQ_TEST_SUPPORT
+    bool
+    default n
+    help
+      Platform supports FLIH IRQ tests
+
+################################# Platform default #############################
+
 config PLATFORM_DEFAULT_BL1
     bool "Use default BL1"
     default y
@@ -14,6 +68,9 @@ config PLATFORM_DEFAULT_BL1
 config PLATFORM_DEFAULT_ATTEST_HAL
     bool "Use default attest hal implementation"
     default y
+
+comment "Default nv counter implementation depends on OTP writable"
+    depends on !PLATFORM_DEFAULT_OTP_WRITEABLE
 
 config PLATFORM_DEFAULT_NV_COUNTERS
     bool "Use default nv counter implementation"
@@ -56,7 +113,153 @@ config PLATFORM_DEFAULT_SYSTEM_RESET_HALT
     bool "Use default system reset/halt implementation"
     default y
 
-config PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT
-    bool
+################################# Others #######################################
+
+config NUM_MAILBOX_QUEUE_SLOT
+    int "Number of mailbox queue slots"
+    default 1
+
+comment "Platform specific inter-core communication depends on multi-core platform"
+    depends on !TFM_MULTI_CORE_TOPOLOGY
+
+config TFM_PLAT_SPECIFIC_MULTI_CORE_COMM
+    bool "Use a platform specific inter-core communication"
+    depends on TFM_MULTI_CORE_TOPOLOGY
+    help
+      Whether to use a platform specific inter-core communication instead of
+      mailbox in dual-cpu topology
+
+config SECURE_UART1
+    bool "Enable secure UART1"
     default n
+
+comment "Provision with dummy values depends on OTP writable"
+    depends on !PLATFORM_DEFAULT_OTP_WRITEABLE
+
+config TFM_DUMMY_PROVISIONING
+    bool "Provision with dummy values"
+    default y
+    depends on PLATFORM_DEFAULT_OTP_WRITEABLE
+    help
+      NOT to be used in production
+
+config PLATFORM_IS_FVP
+    bool "Enable FVP or FPGA build of the platform."
+    default n
+
+################################# Crypto dependencies ##########################
+
+comment "Crypto hardware accelerator depends on platform support"
+    depends on RYPTO_HW_ACCELERATOR_TYPE = "None"
+
+config CRYPTO_HW_ACCELERATOR
+    bool "Enable the crypto hardware accelerator"
+    depends on $(CRYPTO_HW_ACCELERATOR_TYPE) != "None"
+
+comment "OTP/NV_COUNTERS emulation in RAM depends on OTP and NV counters"
+    depends on !(PLATFORM_DEFAULT_OTP || PLATFORM_DEFAULT_NV_COUNTERS)
+
+config OTP_NV_COUNTERS_RAM_EMULATION
+    bool "Enable OTP/NV_COUNTERS emulation in RAM"
+    default n
+    depends on PLATFORM_DEFAULT_OTP || PLATFORM_DEFAULT_NV_COUNTERS
+    help
+      Enable OTP/NV_COUNTERS emulation in RAM. Has no effect on non-default
+      implementations of the OTP and NV_COUNTERS
+
+config TFM_NS_NV_COUNTER_AMOUNT
+    int "Numbers of NS NV counters"
+    default 0
+    range 0 3
+
+################################# Debug authentication #########################
+
+choice
+    prompt "Debug authentication setting"
+    default DEBUG_AUTHENTICATION_CHIP_DEFAULT
+
+    config DEBUG_AUTHENTICATION_CHIP_DEFAULT
+        bool "Chip default"
+    config DEBUG_AUTHENTICATION_NONE
+        bool "None"
+    config DEBUG_AUTHENTICATION_NS_ONLY
+        bool "Non-secure only"
+    config DEBUG_AUTHENTICATION_FULL
+        bool "Full"
+endchoice
+
+config DEBUG_AUTHENTICATION
+    string
+    default "CHIP_DEFAULT" if DEBUG_AUTHENTICATION_CHIP_DEFAULT
+    default "NONE" if DEBUG_AUTHENTICATION_NONE
+    default "NS_ONLY" if DEBUG_AUTHENTICATION_NS_ONLY
+    default "FULL" if DEBUG_AUTHENTICATION_FULL
+
+################################# PSA ADAC #####################################
+
+config PLATFORM_PSA_ADAC_SECURE_DEBUG
+    bool "Use psa-adac secure debug"
+    default n
+
+config PLATFORM_PSA_ADAC_SOURCE_PATH
+    string "Path to source dir of psa-adac"
+    default "DOWNLOAD"
+
+config PLATFORM_PSA_ADAC_VERSION
+    string "The version of psa-adac to use"
+    default "427923cc0152578d536fb2065154d5d0dd874910"
+
+################################# FPU ####################################
+
+menu "FPU/MVE"
+
+    config CONFIG_TFM_LAZY_STACKING
+        bool
+        default n
+        help
+          Enable lazy stacking
+
+    config CONFIG_TFM_ENABLE_CP10CP11
+        bool
+        default n
+        help
+          Make FPU and MVE operational when SPE and/or NSPE require FPU or MVE
+          usage. This alone only enables the coprocessors CP10-CP11, whereas
+          CONFIG_TFM_FLOAT_ABI=hard along with  CONFIG_TFM_ENABLE_FP,
+          CONFIG_TFM_ENABLE_MVE or CONFIG_TFM_ENABLE_MVE_FP compiles the
+          code with hardware FP or MVE instructions and ABI.
+
+    config CONFIG_TFM_ENABLE_FP
+        bool "Enable FP usage"
+        depends on $(CONFIG_TFM_FP_ARCH) != ""
+        default n
+        select CONFIG_TFM_LAZY_STACKING
+        select CONFIG_TFM_ENABLE_CP10CP11
+
+    config CONFIG_TFM_ENABLE_MVE
+        bool "Enable integer MVE usage"
+        default n
+        select CONFIG_TFM_LAZY_STACKING
+        select CONFIG_TFM_ENABLE_CP10CP11
+
+    config CONFIG_TFM_ENABLE_MVE_FP
+        bool "Enable floating-point MVE usage"
+        depends on $(CONFIG_TFM_FP_ARCH) != ""
+        default n
+        select CONFIG_TFM_LAZY_STACKING
+        select CONFIG_TFM_ENABLE_CP10CP11
+
+    config CONFIG_TFM_FLOAT_ABI
+        string "Float abi"
+        default "hard"  if CONFIG_TFM_ENABLE_FP || CONFIG_TFM_ENABLE_MVE || CONFIG_TFM_ENABLE_MVE_FP
+        default "soft"
+        help
+          Set float abi hard to enable hardware floating-point instructions and
+          hardware floating-point linkage.
+
+          Set float abi soft, meaning software library functions for
+          floating-point operations and software floating-point linkage.
+
+endmenu
+
 endmenu
