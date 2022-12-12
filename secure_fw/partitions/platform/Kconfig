@@ -6,7 +6,6 @@
 #-------------------------------------------------------------------------------
 
 menu "Platform partition component configs"
-    depends on TFM_PARTITION_PLATFORM
 
 config PLATFORM_SERVICE_INPUT_BUFFER_SIZE
     int "Size of input buffer"
