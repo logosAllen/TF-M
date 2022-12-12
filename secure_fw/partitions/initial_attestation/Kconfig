@@ -6,7 +6,6 @@
 #-------------------------------------------------------------------------------
 
 menu "Attestation component configs"
-    depends on TFM_PARTITION_INITIAL_ATTESTATION
 
 config ATTEST_INCLUDE_OPTIONAL_CLAIMS
     bool "Include optional claims in initial attestation token"
@@ -18,6 +17,8 @@ config ATTEST_INCLUDE_COSE_KEY_ID
 
 choice
     prompt "Set the initial attestation token profile"
+    default ATTEST_TOKEN_PROFILE_PSA_IOT_1
+
     config ATTEST_TOKEN_PROFILE_PSA_IOT_1
         bool "PSA_IOT_1"
     config ATTEST_TOKEN_PROFILE_PSA_2_0_0
