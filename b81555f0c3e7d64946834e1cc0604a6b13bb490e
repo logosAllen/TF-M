@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a1c5dae_37258b96",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-12T03:59:03Z",
+      "side": 1,
+      "message": "It can be simplified as:\n\n    FPU test issue has not been fixed yet on Musca-S1.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "b81555f0c3e7d64946834e1cc0604a6b13bb490e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e15de50_577aa52d",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-12T03:59:03Z",
+      "side": 1,
+      "message": "It is unnecessary to mention other platforms. It is a normal and expected result that this test passes on platforms.\nFurthermore, \"like AN521 and AN522\" is confusing. Is it like musca-b1 failure or like interrupt triggered successfully?",
+      "range": {
+        "startLine": 36,
+        "startChar": 74,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "b81555f0c3e7d64946834e1cc0604a6b13bb490e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dda9ba2_b465d70c",
+        "filename": "docs/integration_guide/tfm_fpu_support.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-12T03:59:03Z",
+      "side": 1,
+      "message": "The code actually disables it. Shall we make it more clear?\n\n    FPU test is disabled by default on Musca-S1 until the issue is fixed.",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "b81555f0c3e7d64946834e1cc0604a6b13bb490e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83944e4a_7a3e0c3a",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_platform.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-12T03:59:03Z",
+      "side": 1,
+      "message": "Term \"thread\" and term \"FPU service\" are overlapped. Besides, an \"ARoT service\" is of course a \"secure\" one.\nIMO, it mixes several concepts which can be simplified actually.\nWhat about:\n\n    On isolation level 2, FPU test ARoT service runs in unprivileged mode.\n    set SCB.CC.USERSETMPEND as 1 to enable FPU test service to access STIR register.",
+      "range": {
+        "startLine": 67,
+        "startChar": 66,
+        "endLine": 67,
+        "endChar": 73
+      },
+      "revId": "b81555f0c3e7d64946834e1cc0604a6b13bb490e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a132f73a_6c0a35ac",
+        "filename": "platform/ext/target/arm/musca_s1/config.cmake",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-12T03:59:03Z",
+      "side": 1,
+      "message": "Suggest to move it into musca-b1 specific config check file.\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/check_config.cmake#n120",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 76
+      },
+      "revId": "b81555f0c3e7d64946834e1cc0604a6b13bb490e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
