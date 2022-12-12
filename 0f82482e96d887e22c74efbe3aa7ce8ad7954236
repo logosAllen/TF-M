@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4971fa_903b71b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-12-12T07:24:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13da6f9d_3155e925",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "0f82482e96d887e22c74efbe3aa7ce8ad7954236",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88e5d9e4_621536fe",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-12T06:43:56Z",
       "side": 1,
       "message": "integrated",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "0f82482e96d887e22c74efbe3aa7ce8ad7954236",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56492a79_630d827e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-12-12T07:24:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88e5d9e4_621536fe",
       "range": {
         "startLine": 10,
         "startChar": 8,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6878f3b9_a6e78aaf",
+        "filename": "lib/ext/tf-m-tests/fetch_repo.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-12-12T07:24:52Z",
+      "side": 1,
+      "message": "maybe. But I refer to upper CMSIS methods. I think maybe it is easy to maintain tests related library here.",
+      "parentUuid": "791c038c_987125fe",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "0f82482e96d887e22c74efbe3aa7ce8ad7954236",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "caa06118_45ca260f",
         "filename": "lib/ext/tf-m-tests/repo_config_default.cmake",
         "patchSetId": 1
@@ -100,6 +172,30 @@
       "writtenOn": "2022-12-12T06:43:56Z",
       "side": 1,
       "message": "It can be moved to tf-m-tests test config if eRPC can be downloaded by tf-m-tests build.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "0f82482e96d887e22c74efbe3aa7ce8ad7954236",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6adfd4c_b7702fba",
+        "filename": "lib/ext/tf-m-tests/repo_config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-12-12T07:24:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "caa06118_45ca260f",
       "range": {
         "startLine": 15,
         "startChar": 0,
