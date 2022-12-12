@@ -1,12 +1,11 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2022, Arm Limited. All rights reserved.
+# Copyright (c) 2022-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
 
 menu "ITS component configs"
-    depends on TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
 
 config ITS_CREATE_FLASH_LAYOUT
     bool "Create flash FS"
@@ -30,17 +29,14 @@ config ITS_VALIDATE_METADATA_FROM_FLASH
 
 config ITS_MAX_ASSET_SIZE
     int "Maximum stored asset size"
+    # When building for the PSA Crypto API tests, ensure the ITS max asset
+    # size is set to at least the size of the largest asset created by the
+    # tests
+    default 1229 if TEST_PSA_API_CRYPTO
     default 512
     help
       The maximum asset size to be stored in the Internal Trusted Storage
       area
-
-config ITS_NUM_ASSETS
-    int "Maximum stored assets number"
-    default 10
-    help
-      The maximum number of assets to be stored in the Internal Trusted
-      Storage area
 
 config ITS_BUF_SIZE
     int "Size of the ITS internal data transfer buffer"
@@ -48,6 +44,13 @@ config ITS_BUF_SIZE
     help
       Size of the ITS internal data transfer buffer (defaults to
       ITS_MAX_ASSET_SIZE if not set)
+
+config ITS_NUM_ASSETS
+    int "Maximum stored assets number"
+    default 10
+    help
+      The maximum number of assets to be stored in the Internal Trusted
+      Storage area
 
 config ITS_STACK_SIZE
     hex "Stack size"

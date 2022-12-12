@@ -1,12 +1,11 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2022, Arm Limited. All rights reserved.
+# Copyright (c) 2022-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
 
 menu "PS component configs"
-    depends on TFM_PARTITION_PROTECTED_STORAGE
 
 config PS_CREATE_FLASH_LAYOUT
     bool "Create flash FS"
@@ -24,12 +23,15 @@ config PS_RAM_FS
 config PS_ROLLBACK_PROTECTION
     bool "Enable rollback protection"
     default y
+    depends on !PLATFORM_NV_COUNTER_MODULE_DISABLED
+    select PS_ENCRYPTION
     help
       Enable rollback protection for Protected Storage partition
 
 config PS_VALIDATE_METADATA_FROM_FLASH
     bool "Validate filesystem metadata"
     default y
+    select ITS_VALIDATE_METADATA_FROM_FLASH
     help
       Validate filesystem metadata every time it is read from flash
 

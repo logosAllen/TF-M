@@ -1,12 +1,11 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2022, Arm Limited. All rights reserved.
+# Copyright (c) 2022-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
 
 menu "Platform partition component configs"
-    depends on TFM_PARTITION_PLATFORM
 
 config PLATFORM_SERVICE_INPUT_BUFFER_SIZE
     int "Size of input buffer"
