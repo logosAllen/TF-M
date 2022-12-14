@@ -62,3 +62,12 @@ set(TEST_NS_MULTI_CORE                  OFF        CACHE BOOL     "Whether to bu
 
 configure_file(${CMAKE_CURRENT_LIST_DIR}/manifest/tfm_manifest_list.yaml ${CMAKE_BINARY_DIR}/tools/tfm_manifest_list.yaml)
 set(TFM_MANIFEST_LIST                   ${CMAKE_BINARY_DIR}/tools/tfm_manifest_list.yaml CACHE FILEPATH "TF-M native Secure Partition manifests list file")
+
+if (RSS_XIP)
+set(PLATFORM_DEFAULT_IMAGE_SIGNING      OFF       CACHE BOOL    "Use default image signing implementation")
+set(BL2_HEADER_SIZE                     0x400     CACHE STRING  "BL2 Header size")
+set(BL2_TRAILER_SIZE                    0x400     CACHE STRING  "BL2 Trailer size")
+
+set(MCUBOOT_S_IMAGE_FLASH_AREA_NUM      10        CACHE STRING  "ID of the flash area containing the primary Secure image")
+set(MCUBOOT_NS_IMAGE_FLASH_AREA_NUM     11        CACHE STRING  "ID of the flash area containing the primary Non-Secure image")
+endif()
