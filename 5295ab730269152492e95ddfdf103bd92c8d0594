@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52efea74_323ace3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-14T09:39:10Z",
+      "side": 1,
+      "message": "Would it decouple the dependencies more by moving crypto_library.h and crypot_library.c into a mebdlts folder? Later an alternative crypto library can be added into another folder. It will be selected during options in runtime.",
+      "revId": "5295ab730269152492e95ddfdf103bd92c8d0594",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5352a82e_13ff89e4",
@@ -14,6 +31,69 @@
       "writtenOn": "2022-12-14T03:03:26Z",
       "side": 1,
       "message": "Do we need to add this header file? seems no code changes in it and do not use declarations in tfm_crypto_key.h",
+      "revId": "5295ab730269152492e95ddfdf103bd92c8d0594",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1726231a_0048e0f3",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-14T09:39:10Z",
+      "side": 1,
+      "message": "Will those mbed TLS specific stuff/init be moved to a special file later?",
+      "revId": "5295ab730269152492e95ddfdf103bd92c8d0594",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28eb527c_214037ea",
+        "filename": "secure_fw/partitions/crypto/crypto_library.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-14T09:39:10Z",
+      "side": 1,
+      "message": "May I know how the length is calucated?",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "5295ab730269152492e95ddfdf103bd92c8d0594",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f9ddc6_d0683098",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_key.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-14T09:39:10Z",
+      "side": 1,
+      "message": "Must the owner be a secure partition? Can it be a NS app?",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 22
+      },
       "revId": "5295ab730269152492e95ddfdf103bd92c8d0594",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
