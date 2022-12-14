@@ -53,7 +53,7 @@ int setup_aligned_atu_slot(uint64_t physical_address, uint32_t size,
         || aligned_physical_address + *atu_slot_size > HOST_FLASH0_BASE + HOST_FLASH0_BASE
         || aligned_physical_address + *atu_slot_size < aligned_physical_address
         || aligned_physical_address + *atu_slot_size < *atu_slot_size
-        || *atu_slot_size > 0x100000
+        || *atu_slot_size > HOST_IMAGE_MAX_SIZE
         || *alignment_offset > boundary) {
         return 1;
     }
@@ -132,8 +132,8 @@ int host_flash_atu_get_fip_offsets(uint64_t fip_offsets[2])
 #endif /* RSS_GPT_SUPPORT */
 
 #ifdef RSS_GPT_SUPPORT
-    physical_address = HOST_FLASH0_BASE + FLASH_AREA_IMAGE_SECTOR_SIZE;
-    rc = setup_aligned_atu_slot(physical_address, FLASH_AREA_IMAGE_SECTOR_SIZE,
+    physical_address = HOST_FLASH0_BASE + FLASH_LBA_SIZE;
+    rc = setup_aligned_atu_slot(physical_address, FLASH_LBA_SIZE,
                                 page_size, RSS_ATU_REGION_TEMP_SLOT,
                                 HOST_FLASH0_TEMP_BASE_S, &alignment_offset,
                                 &atu_slot_size);
@@ -154,7 +154,7 @@ int host_flash_atu_get_fip_offsets(uint64_t fip_offsets[2])
     }
 
     physical_address = HOST_FLASH0_BASE
-                       + header.list_lba * FLASH_AREA_IMAGE_SECTOR_SIZE;
+                       + header.list_lba * FLASH_LBA_SIZE;
     rc = setup_aligned_atu_slot(physical_address,
                                 header.list_entry_size * header.list_num, page_size,
                                 RSS_ATU_REGION_TEMP_SLOT,
@@ -173,7 +173,7 @@ int host_flash_atu_get_fip_offsets(uint64_t fip_offsets[2])
         return rc;
     }
 
-    fip_offsets[0] = entry.first_lba * FLASH_AREA_IMAGE_SECTOR_SIZE;
+    fip_offsets[0] = entry.first_lba * FLASH_LBA_SIZE;
 
     rc = gpt_get_list_entry_by_name(HOST_FLASH0_TEMP_BASE_S + alignment_offset,
                                     header.list_num, header.list_entry_size,
@@ -184,7 +184,7 @@ int host_flash_atu_get_fip_offsets(uint64_t fip_offsets[2])
         return rc;
     }
 
-    fip_offsets[1] = entry.first_lba * FLASH_AREA_IMAGE_SECTOR_SIZE;
+    fip_offsets[1] = entry.first_lba * FLASH_LBA_SIZE;
 
     err = atu_uninitialize_region(&ATU_DEV_S,
                                   RSS_ATU_REGION_TEMP_SLOT);
