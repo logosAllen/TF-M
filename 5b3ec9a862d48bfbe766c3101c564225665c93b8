@@ -62,6 +62,29 @@
       },
       "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4493ab_ebe00ae7",
+        "filename": "secure_fw/partitions/crypto/crypto_library.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-15T06:19:58Z",
+      "side": 1,
+      "message": "Could \"version\" be a bit mebd TLS specific?\nWould \"get_info\" or \"get_string\" be more general?",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
