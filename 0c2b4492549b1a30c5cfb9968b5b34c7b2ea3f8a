@@ -93,6 +93,54 @@
       },
       "revId": "0c2b4492549b1a30c5cfb9968b5b34c7b2ea3f8a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2f95c7_dc1d9c89",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T13:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8c2116_a07e8a70",
+      "range": {
+        "startLine": 265,
+        "startChar": 17,
+        "endLine": 265,
+        "endChar": 19
+      },
+      "revId": "0c2b4492549b1a30c5cfb9968b5b34c7b2ea3f8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb1cdc7_b7a7da87",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T13:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab070e2_ee1c5671",
+      "range": {
+        "startLine": 265,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 21
+      },
+      "revId": "0c2b4492549b1a30c5cfb9968b5b34c7b2ea3f8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
