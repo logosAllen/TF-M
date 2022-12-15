@@ -10,9 +10,6 @@
 #include "tfm_hal_platform.h"
 #include "tfm_plat_defs.h"
 #include "uart_stdout.h"
-#if defined(TEST_NS_FPU) || defined(TEST_S_FPU)
-#include "test_interrupt.h"
-#endif
 
 extern const struct memory_region_limits memory_regions;
 
@@ -48,17 +45,6 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_platform_init(void)
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
-
-#if defined(TEST_S_FPU) || defined(TEST_NS_FPU)
-    /* Set IRQn in secure mode */
-    NVIC_ClearTargetState(TFM_FPU_S_TEST_IRQ);
-
-    /* Register FPU secure test interrupt handler */
-    NVIC_SetVector(TFM_FPU_S_TEST_IRQ, (uint32_t)TFM_FPU_S_TEST_Handler);
-
-    /* Enable FPU secure test interrupt */
-    NVIC_EnableIRQ(TFM_FPU_S_TEST_IRQ);
-#endif
 
 #if defined(TEST_NS_FPU)
     /* Set IRQn in non-secure mode */
