@@ -87,6 +87,30 @@
       },
       "revId": "db84786134dbbf144abc4942c8c606cabdc8244e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf933ae_161b13c2",
+        "filename": "lib/ext/t_cose/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-12-15T15:02:26Z",
+      "side": 1,
+      "message": "Sorry, for some reason the link jumps to the other commit.\n\nThanks for the explanation.\nUnfortunately the S and NS images are built within the same CMake environment/process and I couldn\u0027t include the \"native\" CMake file again from the\nQCBOR repo. I reverted most of my changes - now we define a separate NS library \n and test library target (as before).\nI see some advantage here in completely separating the build process of TF-M and the NS test images.",
+      "parentUuid": "d51d15da_2e92cbf8",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "db84786134dbbf144abc4942c8c606cabdc8244e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
