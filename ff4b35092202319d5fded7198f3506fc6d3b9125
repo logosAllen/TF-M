@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5a1eb92_71e04451",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T10:02:17Z",
+      "side": 1,
+      "message": "Not sure, here the TF-M crypto init is performing different steps,i.e.\n\nprovisioning\nlibrary init\nhw init (if using legacy drivers)\n\nand for every module we output a message in this fashion. I am not sure why the library init should be particuarly confusing in this sense.",
+      "parentUuid": "cc29e15c_af8feae1",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 49
+      },
+      "revId": "ff4b35092202319d5fded7198f3506fc6d3b9125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f60245a9_8f6bb013",
         "filename": "secure_fw/partitions/crypto/crypto_library.h",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-15T06:35:05Z",
       "side": 1,
       "message": "Still a minor comment on this \"core\" keyword. If it is used to describe the \"backend\" or \"underlying\" library, \"core\" can mislead users about the relationship between TF-M Crypto service and crypto libraries.",
+      "range": {
+        "startLine": 72,
+        "startChar": 24,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "ff4b35092202319d5fded7198f3506fc6d3b9125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8955ec1e_5c649f48",
+        "filename": "secure_fw/partitions/crypto/crypto_library.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T10:02:17Z",
+      "side": 1,
+      "message": "yes will remove core and just leave library.",
+      "parentUuid": "f60245a9_8f6bb013",
       "range": {
         "startLine": 72,
         "startChar": 24,
