@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02aa5299_22fafb5f",
+        "filename": "secure_fw/partitions/crypto/crypto_library.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-15T11:15:03Z",
+      "side": 1,
+      "message": "Hmmm, it sounds quite coupled with this hard-coded number 18 and the function which calls this API.\nCan I suggest:\n- Since it is guaranteed that by Mbed TLS itself that MBEDTLS_VERSION_STRING_FULL always \u003c 18, can this function checks all the size against MBEDTLS_VERSION_STRING_FULL, instead of hard-coded 18?\n- Can this function return error code instead of void type to indicate that get() doesn\u0027t succeed? Even though putting a `\\0` can avoid serious crash, it is still confusing for caller to figure out whether the version is valid or something was just broken",
+      "parentUuid": "a94597c3_853fa98c",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f11f20b7_0c562232",
         "filename": "secure_fw/partitions/crypto/crypto_library.c",
         "patchSetId": 2
