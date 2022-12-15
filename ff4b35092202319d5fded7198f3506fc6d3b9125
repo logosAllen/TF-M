@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8d0e422_5db0f3f3",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T17:41:50Z",
+      "side": 1,
+      "message": "we could explicitly repeat the body of the message, i.e. :\n\n[INF][Crypto] Initialising something...\n[INF][Crypto] Initialising something... complete.\n\ncurrently you get the print like this instead:\n[INF][Crypto] Initialising something... complete.\n\nI have seen both styles used for example during Linux boot prompts. I guess it\u0027s just up to personal taste. Let me know if you want to go through a particular strategy here.",
+      "parentUuid": "e5a1eb92_71e04451",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 49
+      },
+      "revId": "ff4b35092202319d5fded7198f3506fc6d3b9125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f60245a9_8f6bb013",
         "filename": "secure_fw/partitions/crypto/crypto_library.h",
         "patchSetId": 3
