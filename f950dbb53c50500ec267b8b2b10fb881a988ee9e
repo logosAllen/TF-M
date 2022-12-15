@@ -52,6 +52,24 @@
       "parentUuid": "80dd36b1_66bcd4dd",
       "revId": "f950dbb53c50500ec267b8b2b10fb881a988ee9e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a038ae0_64178c69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T10:12:45Z",
+      "side": 1,
+      "message": "No, as stated above mbed TLS in the future will drop completely support for ALT implementations so there won\u0027t be an alternative method to perform symbol replacement (for any mbed TLS symbol). The only way would be to write a dedicated software driver to comply with the PSA driver interface, and that software driver would need to have an empty CCM decryption, i.e. pointing to the encryption function to do the decryption, and suppress the fallback to mbed TLS to avoid the mbed TLS functions to be linked in the final binary. For more details on this mechanism here: https://github.com/Mbed-TLS/mbedtls/blob/development/docs/proposed/psa-driver-interface.md",
+      "parentUuid": "f751ebc0_2219eb2a",
+      "revId": "f950dbb53c50500ec267b8b2b10fb881a988ee9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
