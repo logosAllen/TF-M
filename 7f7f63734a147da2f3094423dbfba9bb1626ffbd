@@ -16,6 +16,24 @@
       "message": "It looks something is missing in this change?",
       "revId": "7f7f63734a147da2f3094423dbfba9bb1626ffbd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb629d67_fa3af632",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-12-15T08:07:47Z",
+      "side": 1,
+      "message": "It depends on an MCUboot change which is WIP. This change is meant to be able to execute the FIH CI job in MCUBoot CI env.\n\nI will let you know when the changes is ready for review.",
+      "parentUuid": "81572646_0afcab4a",
+      "revId": "7f7f63734a147da2f3094423dbfba9bb1626ffbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
