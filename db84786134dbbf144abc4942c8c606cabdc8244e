@@ -63,6 +63,30 @@
       },
       "revId": "db84786134dbbf144abc4942c8c606cabdc8244e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51d15da_2e92cbf8",
+        "filename": "lib/ext/t_cose/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-15T03:59:27Z",
+      "side": 1,
+      "message": "I guess the comment is more about FP, right?\n\nRegarding the split of s and ns qcbor, in more and more multi-core scenarios, the ns and s libraries are built with different configs. It may brings in build/link error if NS and S share the same binary. Also, it is difficult to figure out which config set (NS or S) is used in this shared library.\nIt might be the similar case in FP usage (NS and S enables different FP settings)\n\nBesides, QCBOR or t_cose is usually not necessary in RTOS in actual use cases. It is more clear to developers to split NS/S qcbor library and therefore they can just skip qcbor_ns during integration.",
+      "parentUuid": "4d91eb91_4e5a5c5d",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "db84786134dbbf144abc4942c8c606cabdc8244e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

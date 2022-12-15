@@ -46,6 +46,30 @@
       },
       "revId": "01cb652428a545cfaef17b46828debfe708cc7cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b899408f_3d27636d",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-15T03:59:27Z",
+      "side": 0,
+      "message": "Please see https://tf-m-user-guide.trustedfirmware.org/integration_guide/tfm_fpu_support.html?highlight\u003dcompiler_#fp-abi-type-for-spe-and-nspe.\n\nIt is required to make sure all lined libraries consist of the same FP ABI type even though the libraries don\u0027t enable FPU at all.\n\nIt is removed from each library in the build split PoC (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13200/57/lib/ext/qcbor/CMakeLists.txt). But it will take some time to merge PoC back into master.",
+      "parentUuid": "a122d71d_5e754f79",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "01cb652428a545cfaef17b46828debfe708cc7cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
