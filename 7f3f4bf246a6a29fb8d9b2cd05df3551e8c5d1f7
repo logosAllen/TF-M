@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529b04c3_19a20dfe",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-15T11:19:28Z",
+      "side": 1,
+      "message": "nit: it may look more clear to move this #if block at the end of the whole #if TFM_LVL\u003d\u003d3 block.\n\n    #if TFM_LVL \u003d\u003d 3\n        struct mpu_armv8m_region_cfg_t localcfg;\n        uint32_t i;\n        const struct asset_desc_t *rt_mem;\n        fih_int fih_rc \u003d FIH_FAILURE;\n    #if CONFIG_TFM_MMIO_REGION_ENABLE \u003d\u003d 1\n        uint32_t mmio_index;\n        struct platform_data_t *plat_data_ptr;\n    #endif\n    #endif /* TFM_LVL \u003d\u003d 3 */",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 6
+      },
+      "revId": "7f3f4bf246a6a29fb8d9b2cd05df3551e8c5d1f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
