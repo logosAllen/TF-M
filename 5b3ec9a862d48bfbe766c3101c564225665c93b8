@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b288140d_a7f58458",
+        "filename": "secure_fw/partitions/crypto/crypto_library.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T09:40:36Z",
+      "side": 1,
+      "message": "they handled differently as in case version_size is 0 I don\u0027t even add the terminator, while if the size is not enough, at least put a string terminator in it.",
+      "parentUuid": "09ddd866_c362fa1f",
+      "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75b66c96_32b1249f",
         "filename": "secure_fw/partitions/crypto/crypto_library.c",
         "patchSetId": 2
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a94597c3_853fa98c",
+        "filename": "secure_fw/partitions/crypto/crypto_library.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T09:40:36Z",
+      "side": 1,
+      "message": "the length can change between releases but is guaranteed not to be greater than 18. Since we can\u0027t know from TF-M we impose that the buffer must be 18. If it\u0027s not 18 (but still different than 0), we put just a terminator in it to avoid any printing issues.",
+      "parentUuid": "75b66c96_32b1249f",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f11f20b7_0c562232",
         "filename": "secure_fw/partitions/crypto/crypto_library.c",
         "patchSetId": 2
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-15T06:13:14Z",
       "side": 1,
       "message": "Hmmm, is it aligned with line 43?\nline 43 checked size with a hard-coded number 18 while here memcpy just copies data with a length defined in the macro.",
+      "range": {
+        "startLine": 47,
+        "startChar": 20,
+        "endLine": 47,
+        "endChar": 47
+      },
+      "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4717c8ed_6782d3bd",
+        "filename": "secure_fw/partitions/crypto/crypto_library.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T09:40:36Z",
+      "side": 1,
+      "message": "the guarantee is that sizeof(MBEDTLS_VERSION_STRING_FULL) will never be greater than 18. We validated that the buffer passed is 18 so this copy is correct.",
+      "parentUuid": "f11f20b7_0c562232",
       "range": {
         "startLine": 47,
         "startChar": 20,
@@ -100,6 +166,30 @@
       "writtenOn": "2022-12-15T06:24:09Z",
       "side": 1,
       "message": "I\u0027m wondering the meaning of \"core\" here as the function description actually calls the crypto library as \"backend\".\nPerhaps \"tfm_crypto_library_get_xxx\" alone sounds good enough?",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4041fccb_c251e1f5",
+        "filename": "secure_fw/partitions/crypto/crypto_library.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T09:40:36Z",
+      "side": 1,
+      "message": "I originally meant this to be a \"core_library\" module, but probably better to rename just to library so that would be tfm_crypto_library_get_info(). Will change.",
+      "parentUuid": "9431aac8_8b9ab927",
       "range": {
         "startLine": 54,
         "startChar": 16,
