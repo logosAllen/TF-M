@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c724473_2314eb8e",
+        "filename": "secure_fw/partitions/crypto/crypto_library.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T13:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b288140d_a7f58458",
+      "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75b66c96_32b1249f",
@@ -202,6 +220,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af96e55_a49b2c97",
+        "filename": "secure_fw/partitions/crypto/crypto_library.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T13:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4717c8ed_6782d3bd",
+      "range": {
+        "startLine": 47,
+        "startChar": 20,
+        "endLine": 47,
+        "endChar": 47
+      },
+      "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f4493ab_ebe00ae7",
@@ -262,6 +304,30 @@
       "side": 1,
       "message": "I originally meant this to be a \"core_library\" module, but probably better to rename just to library so that would be tfm_crypto_library_get_info(). Will change.",
       "parentUuid": "9431aac8_8b9ab927",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "5b3ec9a862d48bfbe766c3101c564225665c93b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7d8371_b2404802",
+        "filename": "secure_fw/partitions/crypto/crypto_library.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-15T13:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4041fccb_c251e1f5",
       "range": {
         "startLine": 54,
         "startChar": 16,
