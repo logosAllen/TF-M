@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8934736c_1f8ee9f3",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2022-12-15T03:28:41Z",
+      "side": 1,
+      "message": "How about using a macro instead of it?",
+      "range": {
+        "startLine": 265,
+        "startChar": 17,
+        "endLine": 265,
+        "endChar": 19
+      },
+      "revId": "0c2b4492549b1a30c5cfb9968b5b34c7b2ea3f8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
