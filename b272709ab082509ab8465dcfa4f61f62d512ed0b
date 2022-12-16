@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9b5c5c4_5b30004f",
+        "filename": "bl1/bl1_2/bl1_dummy_rotpk.prv",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-16T14:01:12Z",
+      "side": 1,
+      "message": "argh I hate this thing! 😄",
+      "parentUuid": "3ada8b99_1e893ce2",
+      "revId": "b272709ab082509ab8465dcfa4f61f62d512ed0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0b5188e_a94a202e",
         "filename": "secure_fw/partitions/crypto/crypto_library.c",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2022-12-16T13:20:08Z",
       "side": 1,
       "message": "`tfm_key_id` is more descriptive",
+      "range": {
+        "startLine": 171,
+        "startChar": 31,
+        "endLine": 171,
+        "endChar": 38
+      },
+      "revId": "b272709ab082509ab8465dcfa4f61f62d512ed0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f76e40_613ee91b",
+        "filename": "secure_fw/partitions/crypto/crypto_library.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-16T14:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0b5188e_a94a202e",
       "range": {
         "startLine": 171,
         "startChar": 31,
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-16T13:20:08Z",
       "side": 1,
       "message": "Is this a straight move for documentation / organisation purposes only?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "b272709ab082509ab8465dcfa4f61f62d512ed0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c4d878_b0d02e27",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2022-12-16T14:01:12Z",
+      "side": 1,
+      "message": "yes, I just moved the static function up and the public functions down so that they can be easily grouped using doxygen delimiters for \\defgroup",
+      "parentUuid": "bf3f48b0_5fe88c25",
       "range": {
         "startLine": 117,
         "startChar": 0,
