@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3397f88b_55423bad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-12-16T13:05:00Z",
+      "side": 1,
+      "message": "Looks fine. I\u0027d be tempted to maybe rename this file to \"crypto_library_mbedtls.c\" though, to make it clearer that it\u0027s just the MbedTLS implementation of crypto_library.h",
+      "revId": "411891279b603a2bfb11e6e817d93457436dfd2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
