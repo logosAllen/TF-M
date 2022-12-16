@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "81ecfaf1_cb66a3cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-12-16T14:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfde81eb_48e67df0",
+      "revId": "095a829407f95800dd544abba054384bc01190fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e233d812_57ef0735",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Perhaps secure_fw/spm/CMakeLists.txt may be unable to get PLATFORM_DIR value.\nIIUC, PLATFORM_DIR is only available under platform/.",
       "parentUuid": "e233d812_57ef0735",
+      "revId": "095a829407f95800dd544abba054384bc01190fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3aa046_35189ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2022-12-16T14:55:57Z",
+      "side": 1,
+      "message": "Commit message updated to reflect that current change only updates Arm platform cmake files.",
+      "parentUuid": "acb8ddca_5946f167",
       "revId": "095a829407f95800dd544abba054384bc01190fd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
