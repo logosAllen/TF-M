@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf8ed58c_4d4093aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-19T03:50:04Z",
+      "side": 1,
+      "message": "The tittle is very clear while the message body is a bit complex 😊\n\nI\u0027d suggest to simplify it as\n\n    Support FPU with Armclang on AN521 and AN522.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c2977e_c92a386c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-19T03:50:04Z",
+      "side": 1,
+      "message": "Can you please double check the Armclang version to mitigate VLLDM Instruction Security Vulnerability?\nPlease also try multiple Armclang versions to verify the settings, especially the latest Armclang version. Please attach the brief build and test results.\n",
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73cb076e_3cd14d3c",
         "filename": "config/cp_check.cmake",
         "patchSetId": 1
@@ -19,6 +59,75 @@
         "startChar": 38,
         "endLine": 19,
         "endChar": 46
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e456d681_c553fdfc",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-19T03:50:04Z",
+      "side": 1,
+      "message": "Why skip checking Armclang?\nThis is a HW vulnerability: https://developer.arm.com/Arm%20Security%20Center/VLLDM%20Instruction%20Security%20Vulnerability. It is mitigated via toolchain.\nIIUC, it shall not be allowed to enable FPU if an Arm compiler version doesn\u0027t support the fix.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69492495_cbbdc85d",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/startup_an521.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-19T03:50:04Z",
+      "side": 1,
+      "message": "It seems irrelevant to Arm clang support.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5347eb51_138e608c",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-19T03:50:04Z",
+      "side": 1,
+      "message": "So if CONFIG_TFM_FLOAT_ABI \u003d\u003d hard, shall CMAKE_ASM_CPU_FLAG be set with .fp as line 115 does?",
+      "range": {
+        "startLine": 101,
+        "startChar": 70,
+        "endLine": 101,
+        "endChar": 88
       },
       "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
