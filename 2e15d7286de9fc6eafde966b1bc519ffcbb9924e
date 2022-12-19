@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7674e9_ab7dc477",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-19T18:51:25Z",
+      "side": 1,
+      "message": "\"BL2_DATA\" to be consistent with the others",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "2e15d7286de9fc6eafde966b1bc519ffcbb9924e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a93c6f_8ca2c1d9",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-19T18:51:25Z",
+      "side": 1,
+      "message": "VM0",
+      "range": {
+        "startLine": 110,
+        "startChar": 29,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "2e15d7286de9fc6eafde966b1bc519ffcbb9924e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f041af8_39ce3c37",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-19T18:51:25Z",
+      "side": 1,
+      "message": "Can we replace it with NS_IMAGE_LOAD_ADDRESS like for the S_CODE_START?",
+      "range": {
+        "startLine": 124,
+        "startChar": 25,
+        "endLine": 124,
+        "endChar": 51
+      },
+      "revId": "2e15d7286de9fc6eafde966b1bc519ffcbb9924e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39de10cb_cdab2b5e",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-19T18:51:25Z",
+      "side": 1,
+      "message": "End comment should be on the next line",
+      "range": {
+        "startLine": 181,
+        "startChar": 10,
+        "endLine": 181,
+        "endChar": 12
+      },
+      "revId": "2e15d7286de9fc6eafde966b1bc519ffcbb9924e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca22aa6f_5a87ab87",
+        "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-19T18:51:25Z",
+      "side": 1,
+      "message": "License should stay as Apache",
+      "revId": "2e15d7286de9fc6eafde966b1bc519ffcbb9924e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d3695b_d20a63a5",
+        "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-19T18:51:25Z",
+      "side": 1,
+      "message": "The change primary-\u003esecondary looks wrong here",
+      "revId": "2e15d7286de9fc6eafde966b1bc519ffcbb9924e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6496e916_8b912c33",
+        "filename": "platform/ext/target/arm/rss/tc/rss_memory_sizes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-19T18:51:25Z",
+      "side": 1,
+      "message": "Should be Apache for platform files",
+      "revId": "2e15d7286de9fc6eafde966b1bc519ffcbb9924e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78fe22b_066d9f80",
+        "filename": "platform/ext/target/arm/rss/tc/rss_memory_sizes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-19T18:51:25Z",
+      "side": 1,
+      "message": "Seems like an odd choice of size? It\u0027s somewhere in between what the FVP defaults to (8MB) and the expected size on the platform.",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 63
+      },
+      "revId": "2e15d7286de9fc6eafde966b1bc519ffcbb9924e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
