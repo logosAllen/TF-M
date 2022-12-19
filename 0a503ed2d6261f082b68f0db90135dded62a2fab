@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73cb076e_3cd14d3c",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2022-12-19T03:26:38Z",
+      "side": 1,
+      "message": "What about the check for ARMCLANG？\n\nIf this check is for GNU specific? Why not use \"if (CMAKE_C_COMPILER_ID STREQUAL \"GNU\")\" instead to avoid any confusion?",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
