@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a33e87_a30c4fc9",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-20T16:09:32Z",
+      "side": 1,
+      "message": "Isn\u0027t it easier to use the combined one?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34e898a_8f2e7fbf",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-20T16:09:32Z",
+      "side": 1,
+      "message": "It\u0027s platform dependent, so should be \"for example for the TC platform\"",
+      "range": {
+        "startLine": 118,
+        "startChar": 54,
+        "endLine": 118,
+        "endChar": 72
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6816e301_fc89d84d",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-20T16:09:32Z",
+      "side": 1,
+      "message": "Should they be closed again at the end of BL1?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1f5916_faad6475",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-20T16:09:32Z",
+      "side": 1,
+      "message": "I think the original names made more sense, because this is a common RSS file, where it\u0027s not defined exactly which firmwares RSS is loading. Up to the platform-specific code to interpret what image 0,1 etc actually is.",
+      "range": {
+        "startLine": 137,
+        "startChar": 13,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34006ac4_8d2b9e63",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-20T16:09:32Z",
+      "side": 1,
+      "message": "duplicate? Also should either be at HOST_ACCESS_BASE_S+0, or right at the end to avoid getting in the way of adding further host image windows",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 99
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed99bbf_82157736",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/host_flash_atu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-20T16:09:32Z",
+      "side": 1,
+      "message": "what happened to regions 0, 1 and 2?",
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8319221b_939059a2",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/host_flash_atu.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-20T16:09:32Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a8e84c_3f107508",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/host_flash_atu.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2022-12-20T16:09:32Z",
+      "side": 1,
+      "message": "Needs some documentation",
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
