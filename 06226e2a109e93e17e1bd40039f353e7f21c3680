@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b3cf14_0e9f813c",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-12-20T17:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e82101_1363997f",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 41
+      },
+      "revId": "06226e2a109e93e17e1bd40039f353e7f21c3680",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "292934c1_76e0192e",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e67833_fe6879f3",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/spi_strataflashj3_flash_lib.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-12-20T17:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292934c1_76e0192e",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 7
+      },
+      "revId": "06226e2a109e93e17e1bd40039f353e7f21c3680",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6fc0db_94d4ce28",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-20T15:38:06Z",
       "side": 1,
       "message": "looks unnecessary",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "06226e2a109e93e17e1bd40039f353e7f21c3680",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977f0bbc_5aa4b830",
+        "filename": "platform/ext/target/arm/rss/tc/host_base_address.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2022-12-20T17:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6fc0db_94d4ce28",
       "range": {
         "startLine": 25,
         "startChar": 0,
