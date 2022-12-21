@@ -1,0 +1,12 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2023, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+config TFM_SYSTEM_PROCESSOR
+    default "cortex-m23"
+
+config TFM_SYSTEM_ARCHITECTURE
+    default "armv8-m.base"
