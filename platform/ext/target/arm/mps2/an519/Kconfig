@@ -1,0 +1,17 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2022, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+config AN519
+    bool
+    default y
+    select CONFIG_TFM_USE_TRUSTZONE
+    select PLATFORM_SLIH_IRQ_TEST_SUPPORT
+    select PLATFORM_FLIH_IRQ_TEST_SUPPORT
+
+config BL2_TRAILER_SIZE
+    default 0x10000 if BL2
+    default 0x10400
