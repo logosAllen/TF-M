@@ -1,0 +1,10 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2022, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+CONFIG_MCUBOOT_IMAGE_NUMBER=1
+CONFIG_MCUBOOT_UPGRADE_STRATEGY_DIRECT_XIP=y
+CONFIG_MBEDCRYPTO_BUILD_TYPE="minsizerel"

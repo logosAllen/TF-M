@@ -1,0 +1,34 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2022, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+config TFM_SYSTEM_PROCESSOR
+    default "cortex-m33"
+
+config TFM_SYSTEM_ARCHITECTURE
+    default "armv8-m.main"
+
+config TFM_SYSTEM_DSP
+    bool
+    default n
+
+config CONFIG_TFM_FP_ARCH
+    default "fpv5-d16"
+
+config AN521
+    bool
+    default y
+    select CONFIG_TFM_USE_TRUSTZONE
+    select PLATFORM_HAS_ISOLATION_L3_SUPPORT
+    select PLATFORM_SLIH_IRQ_TEST_SUPPORT
+    select PLATFORM_FLIH_IRQ_TEST_SUPPORT
+
+config TFM_EXTRA_GENERATED_FILE_LIST_PATH
+    default "${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/arm/mps2/an521/generated_file_list.yaml"
+
+config BL2_TRAILER_SIZE
+    default 0x10000 if BL2
+    default 0x10400
