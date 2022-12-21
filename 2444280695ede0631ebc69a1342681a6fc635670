@@ -16,6 +16,24 @@
       "message": "CI triggered manually: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-static/5680/\n(associated patch review for the test repo and new QCBOR version)",
       "revId": "2444280695ede0631ebc69a1342681a6fc635670",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7194b9c7_55845b6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-21T02:09:38Z",
+      "side": 1,
+      "message": "Failed due to CI issues.",
+      "parentUuid": "e28f743a_9c85f3aa",
+      "revId": "2444280695ede0631ebc69a1342681a6fc635670",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
