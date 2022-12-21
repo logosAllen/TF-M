@@ -1,0 +1,9 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2022, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+CONFIG_CRYPTO_HW_ACCELERATOR=y
+CONFIG_TFM_CRYPTO_TEST_ALG_CFB=n

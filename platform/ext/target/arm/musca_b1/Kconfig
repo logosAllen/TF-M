@@ -1,0 +1,44 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2022, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+config TFM_SYSTEM_PROCESSOR
+    default "cortex-m33"
+
+config TFM_SYSTEM_ARCHITECTURE
+    default "armv8-m.main"
+
+config CRYPTO_HW_ACCELERATOR_TYPE
+    default "cc312"
+
+config MUSCA_B1
+    bool
+    default y
+    select CONFIG_TFM_USE_TRUSTZONE
+    select PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT
+    select PLATFORM_SLIH_IRQ_TEST_SUPPORT
+    select PLATFORM_HAS_ISOLATION_L3_SUPPORT
+    select MCUBOOT_DATA_SHARING
+    select PLATFORM_GPLED_SUPPORTED if PLATFORM_GPLED_ENABLED
+
+config TFM_EXTRA_GENERATED_FILE_LIST_PATH
+    default "${CMAKE_SOURCE_DIR}/platform/ext/target/arm/musca_b1/generated_file_list.yaml"
+
+config PSA_API_TEST_TARGET
+    string
+    default "musca_b1"
+
+config BL2_TRAILER_SIZE
+    default 0x800 if BL2
+    default 0xc00
+
+config PLATFORM_GPLED_ENABLED
+    bool "Enable GPLED"
+    default n
+
+config PLATFORM_GPLED_SUPPORTED
+    bool
+    default n
