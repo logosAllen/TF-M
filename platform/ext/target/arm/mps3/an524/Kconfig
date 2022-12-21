@@ -1,0 +1,25 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2022, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+config TFM_SYSTEM_PROCESSOR
+    string
+    default "cortex-m33"
+
+config TFM_SYSTEM_ARCHITECTURE
+    default "armv8-m.main"
+
+config TFM_SYSTEM_DSP
+    bool
+    default n
+
+config AN524
+    bool
+    default y
+    select CONFIG_TFM_USE_TRUSTZONE
+
+config BL2_TRAILER_SIZE
+    default 0x800 if !BL2
