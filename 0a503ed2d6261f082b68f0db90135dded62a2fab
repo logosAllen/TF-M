@@ -251,6 +251,30 @@
       },
       "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0e8b87_9f3775ad",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-22T07:40:44Z",
+      "side": 1,
+      "message": "Why ASM flag shall be set as .nofp when float abi \u003d\u003d hard?\nIt is totally different from lin 115",
+      "parentUuid": "8bafb405_c0f7df2f",
+      "range": {
+        "startLine": 101,
+        "startChar": 70,
+        "endLine": 101,
+        "endChar": 88
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
