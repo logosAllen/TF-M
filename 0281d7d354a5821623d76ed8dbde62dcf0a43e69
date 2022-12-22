@@ -401,6 +401,115 @@
       },
       "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6473c0_f6fb133f",
+        "filename": "config/build_type/minsizerel.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-22T09:58:08Z",
+      "side": 1,
+      "message": "What about CONFIG_MBEDCRYPTO_BUILD_TYPE?",
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59143824_966efc62",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-22T09:58:08Z",
+      "side": 1,
+      "message": "This heading may be misleading that all the following configs are excluded from Kconfig.\nA # comment should be enough.",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99a4771_247e63a1",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-22T09:58:08Z",
+      "side": 1,
+      "message": "Is it necessary to separate the paths from dependencies?\nImo, it might be more convenient to put all the configures together for the same dependency.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11d6c63_3c41ba9d",
+        "filename": "platform/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-22T09:58:08Z",
+      "side": 1,
+      "message": "I\u0027d strongly suggest to remove CPU/platform HW attribute into Kconfig. It will be misleading that those attribute can be changed.\nBesides, it is inconvenient to maintain two set of same configurations under platform.\n\nI\u0027d suggest to keep them as preload.cmake and include it before Kconfig starts.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc03e111_3f3f23e1",
+        "filename": "platform/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2022-12-22T09:58:08Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
