@@ -22,6 +22,30 @@
       },
       "revId": "74b50596aefef11f49e50fd1f7043bdb4837fa2f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9bd5f9f_ba6ec29a",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T02:11:52Z",
+      "side": 0,
+      "message": "I think configs set in \"subdirectory\" can only make effect on parent directories by appending the \"PARENT_SCOPE\" argument.\nI searched a little bit, there is no PARENT_SCOPE.\nSo I think it should work.",
+      "parentUuid": "6c6cfd18_9bb4b0fb",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 47
+      },
+      "revId": "74b50596aefef11f49e50fd1f7043bdb4837fa2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

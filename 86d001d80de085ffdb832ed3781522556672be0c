@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102d4549_820d3375",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T02:11:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1aa7b5b_44df9611",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "86d001d80de085ffdb832ed3781522556672be0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d6ea9e1_826fc33c",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19e5075_dcfb74b5",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T02:11:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d6ea9e1_826fc33c",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "86d001d80de085ffdb832ed3781522556672be0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78e249cd_7d1c91d1",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-21T08:59:56Z",
       "side": 1,
       "message": "It is a bit vague. tf-m-tests should be always fetched if tests are selected, no matter whether kconfig is used or not.\n\nThe only difference is when tf-m-tests is fetched. So the comment here shall specify why tf-m-tests is fetched here.\n\nAlternatively, this branch can be wrapped in a specific file like set_config.cmake",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "revId": "86d001d80de085ffdb832ed3781522556672be0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd75a7f_159f3752",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T02:11:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78e249cd_7d1c91d1",
       "range": {
         "startLine": 57,
         "startChar": 6,
