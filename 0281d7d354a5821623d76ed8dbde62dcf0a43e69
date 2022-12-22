@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eac69037_d73b0766",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T06:40:59Z",
+      "side": 1,
+      "message": "Yes, they are in different formats as they are different config systems.\nThat\u0027s why I wouldn\u0027t expect a Kconfig user would provide a CMake format config file.\nThe two config files should be exclusive as the two systems are.",
+      "parentUuid": "e2983a03_a314692c",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c179482_76f851af",
         "filename": "Kconfig",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "These are configurated in set_config.cmake. As you skip the file when using Kconfig build system, how to set the build log now?",
       "parentUuid": "16f28d04_21e77f99",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb394a2_97fac566",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T06:40:59Z",
+      "side": 1,
+      "message": "That\u0027s something you or I need to figure out. 😉",
+      "parentUuid": "833e92eb_586b6ede",
       "range": {
         "startLine": 43,
         "startChar": 34,
@@ -238,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01d38524_15aacd8e",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T06:40:59Z",
+      "side": 1,
+      "message": "This is a build system stuff to me.\nI\u0027m expecting the Kconfig system to cover \"TF-M configs\" only.",
+      "parentUuid": "bcbac3bd_1da381e5",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 24
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31c3f017_53508f94",
         "filename": "Kconfig",
         "patchSetId": 1
@@ -273,6 +345,30 @@
       "side": 1,
       "message": "They really cannot enable it. I still think the remind is necessary if some one wants to test this feature and they have a supported platform, they can choose the supported one.",
       "parentUuid": "31c3f017_53508f94",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 8
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db04cf1_05a311f4",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T06:40:59Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "a3b305ba_34cc9f0f",
       "range": {
         "startLine": 194,
         "startChar": 0,
