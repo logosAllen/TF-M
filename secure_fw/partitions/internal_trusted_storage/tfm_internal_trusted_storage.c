@@ -209,6 +209,7 @@ psa_status_t tfm_its_init(void)
     }
 #endif /* PS_CREATE_FLASH_LAYOUT */
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */
+        LOG_INFFMT("tfm_its_init result %x.\r\n", status);
 
     return status;
 }

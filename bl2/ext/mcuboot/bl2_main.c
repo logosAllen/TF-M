@@ -75,6 +75,7 @@ static void do_boot(struct boot_rsp *rsp)
                                          rsp->br_image_off +
                                          rsp->br_hdr->ih_hdr_size);
     }
+    BOOT_LOG_INF("handling to TF-M");
 
 #if MCUBOOT_LOG_LEVEL > MCUBOOT_LOG_LEVEL_OFF || TEST_BL2
     stdio_uninit();

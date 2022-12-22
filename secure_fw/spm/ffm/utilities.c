@@ -9,9 +9,14 @@
 #include "fih.h"
 #include "utilities.h"
 #include "tfm_hal_platform.h"
+#include "tfm_arch.h"
 
 void tfm_core_panic(void)
-{
+{  uint32_t lr;
+
+    lr = __get_LR();
+    SPMLOG_DBGMSGVAL("tfm_core_panic lr= ", lr);
+
     fih_delay();
 
 #ifdef CONFIG_TFM_HALT_ON_CORE_PANIC

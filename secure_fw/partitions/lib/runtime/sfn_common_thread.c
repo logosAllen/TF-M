@@ -12,6 +12,7 @@
 
 #include "psa/error.h"
 #include "psa/service.h"
+#include "tfm_spm_log.h"
 
 void common_sfn_thread(void)
 {
@@ -27,6 +28,7 @@ void common_sfn_thread(void)
     signal_mask = (1 << meta->n_sfn) - 1;
 
     if (sfn_init && sfn_init() != PSA_SUCCESS) {
+        SPMLOG_DBGMSGVAL("sfn_init() failed error code: ", (uint32_t)sfn_init);
         psa_panic();
     }
 

@@ -54,7 +54,10 @@ static fih_int tfm_core_init(void)
     /* Perform provisioning. */
     if (tfm_plat_provisioning_is_required()) {
         plat_err = tfm_plat_provisioning_perform();
+        SPMLOG_DBGMSGVAL("tfm_plat_provisioning_perform: ", plat_err);
+
         if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+            SPMLOG_INFMSG("tfm_plat_provisioning_perform result=\r\n");
             FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
         }
     } else {
@@ -116,6 +119,7 @@ int main(void)
          tfm_core_panic();
     }
 #endif
+    SPMLOG_INFMSG("Enterring tfm_core_handler_mode. ");
 
     /* Move to handler mode for further SPM initialization. */
     tfm_core_handler_mode();

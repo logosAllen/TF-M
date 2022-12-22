@@ -106,6 +106,8 @@ static void spm_thread_fn(void)
 
         if (p_part->p_ldinf->entry != 0) {
             if (((sfn_init_fn_t)p_part->p_ldinf->entry)() < PSA_SUCCESS) {
+                SPMLOG_DBGMSGVAL("p_part->p_ldinf->entry failed error code: ", p_part->p_ldinf->pid);
+
                 tfm_core_panic();
             }
         }
