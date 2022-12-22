@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ea4499fe_7abd2170",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-12-22T05:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8ed58c_4d4093aa",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8c2977e_c92a386c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -82,6 +106,54 @@
         "startChar": 4,
         "endLine": 19,
         "endChar": 48
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6a491c_4f6cf3c8",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-12-22T05:43:06Z",
+      "side": 1,
+      "message": "Modify the test command to verify the HW vulnerability.",
+      "parentUuid": "e456d681_c553fdfc",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4542d614_d7927a6e",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-12-22T05:43:06Z",
+      "side": 1,
+      "message": "The current strategy is that different test commands for different compilers",
+      "parentUuid": "73cb076e_3cd14d3c",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 46
       },
       "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -147,6 +219,30 @@
       "writtenOn": "2022-12-19T03:50:04Z",
       "side": 1,
       "message": "So if CONFIG_TFM_FLOAT_ABI \u003d\u003d hard, shall CMAKE_ASM_CPU_FLAG be set with .fp as line 115 does?",
+      "range": {
+        "startLine": 101,
+        "startChar": 70,
+        "endLine": 101,
+        "endChar": 88
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bafb405_c0f7df2f",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-12-22T05:43:06Z",
+      "side": 1,
+      "message": "if CONFIG_TFM_FLOAT_ABI \u003d\u003d hard, CMAKE_ASM_CPU_FLAG be set with .nofp here.",
+      "parentUuid": "5347eb51_138e608c",
       "range": {
         "startLine": 101,
         "startChar": 70,
