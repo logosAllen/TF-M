@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4925a778_0a274f99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2022-12-22T11:10:42Z",
+      "side": 1,
+      "message": "I had to update the TFM_EXTRAS_REPO_VERSION for RSS platform, but\nthe rest of the failures were caused by a license issue (it seems to be working now).",
+      "revId": "e7042ccddcb55046019184351f499d766440053b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
