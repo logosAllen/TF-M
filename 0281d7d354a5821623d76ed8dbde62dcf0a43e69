@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2983a03_a314692c",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-22T05:41:02Z",
+      "side": 1,
+      "message": "I don\u0027t think they are equivalent as this file is CMAKE format file which is same as before. Your example seems is defconfig format file.",
+      "parentUuid": "77212ada_4eff8b7e",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c179482_76f851af",
         "filename": "Kconfig",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-22T03:58:40Z",
       "side": 1,
       "message": "Profiles are not expected to be set in menuconfigs either.\nThey can be selected using the same mechanism as before.",
+      "range": {
+        "startLine": 19,
+        "startChar": 34,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92341913_10b06962",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-22T05:41:02Z",
+      "side": 1,
+      "message": "I really do not want to bring them to Kconfig but please refer the line 39, as you can see, we need to remind the dependency of medium arotless.",
+      "parentUuid": "5c179482_76f851af",
       "range": {
         "startLine": 19,
         "startChar": 34,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "833e92eb_586b6ede",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-22T05:41:02Z",
+      "side": 1,
+      "message": "These are configurated in set_config.cmake. As you skip the file when using Kconfig build system, how to set the build log now?",
+      "parentUuid": "16f28d04_21e77f99",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0223a5a3_2071a7e3",
         "filename": "Kconfig",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-22T03:58:40Z",
       "side": 1,
       "message": "What\u0027s the renaming for?",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b8aed3_cafc53d3",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-22T05:41:02Z",
+      "side": 1,
+      "message": "The two file tfm_ipc_config_default.cmake and tfm_sfn_config_default.cmake are skipped as they are in set_config.cmake. But as the remove, we still need the tow configs with \u0027CONFIG_\u0027 prefix.",
+      "parentUuid": "0223a5a3_2071a7e3",
       "range": {
         "startLine": 111,
         "startChar": 12,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcbac3bd_1da381e5",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-22T05:41:02Z",
+      "side": 1,
+      "message": "Can you give me the reason? Why this single one cannot be added and any other? This patch is to expand the scope of configs in Kconfig system.",
+      "parentUuid": "ad218ca5_a8aa9074",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 24
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31c3f017_53508f94",
         "filename": "Kconfig",
         "patchSetId": 1
@@ -129,6 +249,30 @@
       "writtenOn": "2022-12-22T03:58:40Z",
       "side": 1,
       "message": "Please remove this, it depends on the architecture. Users wouldn\u0027t be able to \"enable\" it.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 8
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b305ba_34cc9f0f",
+        "filename": "Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-22T05:41:02Z",
+      "side": 1,
+      "message": "They really cannot enable it. I still think the remind is necessary if some one wants to test this feature and they have a supported platform, they can choose the supported one.",
+      "parentUuid": "31c3f017_53508f94",
       "range": {
         "startLine": 194,
         "startChar": 0,
