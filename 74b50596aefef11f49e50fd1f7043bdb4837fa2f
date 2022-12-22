@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea191c6e_e917aa98",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T09:28:06Z",
+      "side": 1,
+      "message": "Understood, will try to make it clearer.",
+      "parentUuid": "9d048cf3_244199d3",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "74b50596aefef11f49e50fd1f7043bdb4837fa2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1294135e_4a299d24",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Better to specify it in commit message",
       "parentUuid": "bc6dd0ba_28e8ec98",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "74b50596aefef11f49e50fd1f7043bdb4837fa2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a91602_88d0e604",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-22T09:28:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74f57dc2_7adbc19a",
       "range": {
         "startLine": 54,
         "startChar": 15,
