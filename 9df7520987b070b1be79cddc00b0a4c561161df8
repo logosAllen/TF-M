@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f241037_c829e1fa",
+        "filename": "Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-23T09:48:20Z",
+      "side": 0,
+      "message": "Cmake does this as well and DOES NOT notice the user.\n\nIn menuconfig, if L2, the choice is always IPC, and they can see it in the menu.\nIn command line, if L2, and SFN is set in .conf, Kconfig tool will report an error.\n\nThe original mechanism is a little bit confusing to use. If I want to set L2. I need to change SFN to IPC first and then back to this option to enter 2, it is really unfriendly.",
+      "parentUuid": "69ce99bd_cd8b2337",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "9df7520987b070b1be79cddc00b0a4c561161df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "034ab434_1407d9df",
         "filename": "config/kconfig.cmake",
         "patchSetId": 2
