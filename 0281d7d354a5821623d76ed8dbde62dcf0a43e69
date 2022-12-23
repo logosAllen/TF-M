@@ -629,6 +629,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "177e2030_61a0b1dc",
+        "filename": "platform/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-23T09:30:00Z",
+      "side": 1,
+      "message": "- In the Kconfig system, they are constants as well.\n- They are \"constants\" rather than configurations.\n- They do share some steps.\nI don\u0027t think it\u0027s usaual to pass config options (even non-promptable ones \u003cconstants\u003e) via env. variables.\nIt would make the standalone usage of the tool very inconvenient because of passing many env. variables.",
+      "parentUuid": "7c0992bd_0d1c6938",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "0281d7d354a5821623d76ed8dbde62dcf0a43e69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc03e111_3f3f23e1",
         "filename": "platform/Kconfig",
         "patchSetId": 1
