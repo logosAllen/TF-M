@@ -22,6 +22,30 @@
       },
       "revId": "b506f174b4e44de1bb83c129a8bda3d0c837281c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b97e8b7_e70b897d",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-23T08:04:08Z",
+      "side": 1,
+      "message": "See David Hu\u0027s comment, as preload.cmake is outside Kconfig part. I\u0027d like to remove them.",
+      "parentUuid": "86316834_8e61616c",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "b506f174b4e44de1bb83c129a8bda3d0c837281c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
