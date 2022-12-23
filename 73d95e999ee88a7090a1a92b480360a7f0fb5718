@@ -282,6 +282,30 @@
       },
       "revId": "73d95e999ee88a7090a1a92b480360a7f0fb5718",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "decbdec2_e9f19e45",
+        "filename": "docs/configuration/kconfig_system.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-23T02:14:14Z",
+      "side": 1,
+      "message": "I mean the usage of \"-DCONFIG_FOO\u003dy\"",
+      "parentUuid": "3dffe286_0769c198",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "73d95e999ee88a7090a1a92b480360a7f0fb5718",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
