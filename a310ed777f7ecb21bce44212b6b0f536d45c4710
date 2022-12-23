@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5eeced7_3ae8116c",
+        "filename": "platform/ext/target/arm/musca_b1/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2022-12-23T07:52:03Z",
+      "side": 1,
+      "message": "This is never used.\nI believe you can remove it.",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "a310ed777f7ecb21bce44212b6b0f536d45c4710",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
