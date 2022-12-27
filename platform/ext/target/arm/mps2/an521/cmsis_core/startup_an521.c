@@ -22,6 +22,9 @@
  */
 
 #include "cmsis.h"
+#if defined(TEST_NS_FPU) || defined(TEST_S_FPU)
+#include "test_interrupt.h"
+#endif
 
 /*----------------------------------------------------------------------------
   External References
@@ -224,7 +227,11 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
   UARTTX3_Handler,                   /*  39: UART 3 TX Handler */
   UARTRX4_Handler,                   /*  40: UART 4 RX Handler */
   UARTTX4_Handler,                   /*  41: UART 4 TX Handler */
+#if defined(TEST_S_FPU) || defined(TEST_NS_FPU)
+  TFM_FPU_S_TEST_Handler,
+#else
   UART0_Combined_Handler,            /*  42: UART 0 Combined Handler */
+#endif
   UART1_Combined_Handler,            /*  43: UART 1 Combined Handler */
   UART2_Combined_Handler,            /*  44: UART 2 Combined Handler */
   UART3_Combined_Handler,            /*  45: UART 3 Combined Handler */
