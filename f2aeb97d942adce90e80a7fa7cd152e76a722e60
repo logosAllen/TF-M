@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43dff5cb_33f58f01",
+        "filename": "config/pre_config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2022-12-27T02:13:05Z",
+      "side": 1,
+      "message": "The configs in build log file have prefix \"CONFIG_\" and will be operated by kconfig.cmake thus it comes a warning.\n\nI\u0027d suggest move it behind kconfig.cmake.",
+      "revId": "f2aeb97d942adce90e80a7fa7cd152e76a722e60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
