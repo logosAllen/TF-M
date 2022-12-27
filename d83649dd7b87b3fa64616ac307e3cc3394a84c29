@@ -22,6 +22,30 @@
       },
       "revId": "d83649dd7b87b3fa64616ac307e3cc3394a84c29",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40ba7f5_5f83cb82",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/startup_an521.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-12-27T06:08:30Z",
+      "side": 1,
+      "message": "Static interrupt configuration is implemented here to replace dynamic configuration in tfm_hal_platform.c in order to avoid memory fault.",
+      "parentUuid": "77437681_6c0157a8",
+      "range": {
+        "startLine": 231,
+        "startChar": 37,
+        "endLine": 231,
+        "endChar": 71
+      },
+      "revId": "d83649dd7b87b3fa64616ac307e3cc3394a84c29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

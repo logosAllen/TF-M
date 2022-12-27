@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3d219d_6ca7b8e7",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-12-27T06:08:30Z",
+      "side": 0,
+      "message": "Agree",
+      "parentUuid": "f594a561_ee00614a",
+      "revId": "4cb4aaf01527e901f0ad106c0d6e61ee3d40c2cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5006b61f_7ead2efc",
@@ -67,6 +85,30 @@
       "writtenOn": "2022-12-22T07:43:07Z",
       "side": 0,
       "message": "So where are those functions moved to?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "4cb4aaf01527e901f0ad106c0d6e61ee3d40c2cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c226d763_5e322442",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-12-27T06:08:30Z",
+      "side": 0,
+      "message": "Static configuration has realized this function in startup_an521.c. So these codes are deleted.",
+      "parentUuid": "5006b61f_7ead2efc",
       "range": {
         "startLine": 53,
         "startChar": 0,
