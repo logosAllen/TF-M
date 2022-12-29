@@ -323,6 +323,30 @@
       },
       "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df9a4e0_8cf9854d",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2022-12-29T05:21:43Z",
+      "side": 1,
+      "message": "when float abi ！\u003d hard， nofp disables floating-point hardware",
+      "parentUuid": "8e0e8b87_9f3775ad",
+      "range": {
+        "startLine": 101,
+        "startChar": 70,
+        "endLine": 101,
+        "endChar": 88
+      },
+      "revId": "0a503ed2d6261f082b68f0db90135dded62a2fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
