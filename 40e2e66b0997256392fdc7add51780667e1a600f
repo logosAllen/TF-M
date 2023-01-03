@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e22cc28_54b8a71d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-03T03:28:10Z",
+      "side": 1,
+      "message": "Please put more details here.\nI cannot get the difference between \"dynamic\" and \"static\" setting.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4980d1e4_9918dafe",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/startup_an521.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-03T03:28:10Z",
+      "side": 1,
+      "message": "It requires a dedicated comment as well.",
+      "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
