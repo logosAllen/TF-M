@@ -217,6 +217,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc0d7269_75746091",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-03T02:50:36Z",
+      "side": 1,
+      "message": "\u003e This patch set is to make Kconfig system independent as possible as we can.\n\nIt is a vague purpose: why those two config system must be independent as possible as you can? What\u0027s the benefit?",
+      "parentUuid": "637d6959_4bd2c9a6",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "b506f174b4e44de1bb83c129a8bda3d0c837281c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ad32de_a7109e72",
         "filename": "platform/Kconfig",
         "patchSetId": 2
