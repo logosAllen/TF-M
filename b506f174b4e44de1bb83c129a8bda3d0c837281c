@@ -313,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7670c400_342105a8",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-01-03T04:07:23Z",
+      "side": 1,
+      "message": "My idea is that the long-term coexistence of the two solutions is inconvenient for us developers. Our current patch is a transitional state of the final solution.\n\nFrom your analysis, we can see that the inconvenience is not Kconfig itself, it is indeed a very convenient tool. The main trouble is the maintenance difficulty caused by the coexistence of the two solutions. Our current solution is to provide an environment for usage and test, which is convenient for users to use and experience it during this time.\n\nI don\u0027t think the short-term coexistence mode will have many bad effects on the long-term future. No matter whether the customer or we  choose to replace the CMake solution in the end, we will have designed and maintained the Kconfig system, if these patches can be merged.",
+      "parentUuid": "f84aaf7c_b7693cce",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "b506f174b4e44de1bb83c129a8bda3d0c837281c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ad32de_a7109e72",
         "filename": "platform/Kconfig",
         "patchSetId": 2
