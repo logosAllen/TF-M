@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -139,12 +139,19 @@ uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t exc_return,
         svc_args = psp;
     }
 
-    /*
-     * Stack contains:
-     * r0, r1, r2, r3, r12, r14 (lr), the return address and xPSR
-     * First argument (r0) is svc_args[0]
-     */
     if (is_return_secure_stack(exc_return)) {
+        /*
+         * If DCRS is 1 then Stack contains:
+         * r0, r1, r2, r3, r12, r14 (lr), the return address and xPSR
+         * First argument (r0) is svc_args[0]
+         *
+         * If DCRS is 0 then the stack contains the following too before the caller-saved registers:
+         * Integrity signature, res, r4, r5, r6, r7, r8, r9, r10, r11
+         */
+        if ((exc_return & EXC_RETURN_DCRS) == 0) {
+            /* In this case offset the svc_args and only use the caller-saved registers*/
+            svc_args = &svc_args[10];
+        }
         /* SV called directly from secure context. Check instruction for
          * svc_number
          */
