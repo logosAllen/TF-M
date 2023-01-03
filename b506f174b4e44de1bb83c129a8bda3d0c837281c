@@ -337,6 +337,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67348420_3ac85e5a",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-03T05:13:58Z",
+      "side": 1,
+      "message": "Please be careful when you are talking about \"long-term\" solution.\nYou are talking about a plan which is not fully discussed or agreed by stakeholders.\nMake sure your proposal are accepted by community, before you start making another ground-breaking change.\n\nI don\u0027t think it is decided yet that Kconfig configure system will replace anything. Both configure systems are working under the same TF-M build framework. Your current implementation shall be based on this fact.\n\nIf your justification is that KConfig cannot work without a dedicated preload file, it is reasonable for me to bring in another preload file.",
+      "parentUuid": "7670c400_342105a8",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "b506f174b4e44de1bb83c129a8bda3d0c837281c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ad32de_a7109e72",
         "filename": "platform/Kconfig",
         "patchSetId": 2
