@@ -385,6 +385,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c346364_36b6bdaf",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-03T06:10:17Z",
+      "side": 1,
+      "message": "NO.\nIt shall not be our purpose to support other projects to port Kconfig alone from TF-M into another downstream project. That only makes things more complex.\n\nHow do you know the specific requirements of integrating Kconfig in another project and therefore what is convenient and what is not? Either users can integrate the whole TF-M, or they should customize the build based on their own use cases.\n\nPlease focus on current usage scenario so far.",
+      "parentUuid": "f9ed485c_d519f3eb",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "b506f174b4e44de1bb83c129a8bda3d0c837281c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ad32de_a7109e72",
         "filename": "platform/Kconfig",
         "patchSetId": 2
