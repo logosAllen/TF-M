@@ -265,6 +265,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a895675f_6623478b",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-01-03T03:06:10Z",
+      "side": 1,
+      "message": "The purpose is to make Kconfig system replace current cmake configuration system if it is really convenient and helpful for developers. We need to provide an independent environment for users to use and test, and then give the feedback. I think this is the benefit. If we keep it mixed with Cmake system, it is not very easy to use, and we cannot collect the real and exhaustive feedbacks.",
+      "parentUuid": "cc0d7269_75746091",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "b506f174b4e44de1bb83c129a8bda3d0c837281c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ad32de_a7109e72",
         "filename": "platform/Kconfig",
         "patchSetId": 2
