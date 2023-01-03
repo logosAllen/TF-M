@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "035978e9_537a28b2",
+        "filename": "platform/ext/target/arm/drivers/flash/sst26vf064b/spi_sst26vf064b_flash_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2023-01-03T08:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d58b827_31e18d23",
+      "revId": "377658fc9e9220c733c7907a55eec830686c7bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe15112_ff6a1d2a",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7885f7cd_019babfc",
+        "filename": "platform/ext/target/arm/drivers/flash/sst26vf064b/spi_sst26vf064b_flash_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2023-01-03T08:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fe15112_ff6a1d2a",
+      "revId": "377658fc9e9220c733c7907a55eec830686c7bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60ce76ad_940b8877",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-12-01T16:37:33Z",
       "side": 1,
       "message": "Could we add a comment here to explain why we did this, for instance, The upper layer expects flash is uniform; all blocks have the same size",
+      "revId": "377658fc9e9220c733c7907a55eec830686c7bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a119b1_e41868df",
+        "filename": "platform/ext/target/arm/drivers/flash/sst26vf064b/spi_sst26vf064b_flash_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2023-01-03T08:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60ce76ad_940b8877",
       "revId": "377658fc9e9220c733c7907a55eec830686c7bdf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
