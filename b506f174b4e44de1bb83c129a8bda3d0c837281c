@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "637d6959_4bd2c9a6",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-01-03T02:27:27Z",
+      "side": 1,
+      "message": "Thanks for the detail explanation.\n\n* It\u0027s a good idea that we shouldn\u0027t put the content in preload.cmake and config.cmake together in Kconfig file. I\u0027d like to create two files, Kconfig for preload.cmake and Kconfig.defconfig for config.cmake. And Kconfig.defconfig includes(source) Kconfig.\n\n\u003e  so far Kconfig cannot run standalone without cmake system. So imo, it makes sense to let Kconfig and cmake config to share preload.cmake.\n* This patch set is to make Kconfig system independent as possible as we can. I admit that there is still a lot of work accomplished by Cmake, but the key configuration process can be finished by Kconfig system currently by these patches. The content in preload.cmake is \u0027constant\u0027 and it is necessary to parse them to Kconfig system as some other configs depend on them. So we don\u0027t need to share the preload.cmake but duplicate a copy to transmit these \u0027constant\u0027.",
+      "parentUuid": "b1121f8d_a24d093d",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "b506f174b4e44de1bb83c129a8bda3d0c837281c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ad32de_a7109e72",
         "filename": "platform/Kconfig",
         "patchSetId": 2
