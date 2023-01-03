@@ -241,6 +241,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1a46d34_618703ed",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-01-03T03:05:00Z",
+      "side": 1,
+      "message": "I think it\u0027s not about \"independent\", it\u0027s more about \"compatibility\".\nAs a new alternative (\"independent\") config system, do we need to make it compatible with the old config system?\nMy answer is no for now because we\u0027re keeping the CMake config system.\nIf the platforms and users do not want to migrate or use the new system, they can still use the old one.",
+      "parentUuid": "cc0d7269_75746091",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "b506f174b4e44de1bb83c129a8bda3d0c837281c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ad32de_a7109e72",
         "filename": "platform/Kconfig",
         "patchSetId": 2
