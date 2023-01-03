@@ -43,13 +43,12 @@ add_dependencies(docs tfm_docs_userguide_html)
 add_custom_command(OUTPUT "${SPHINXCFG_OUTPUT_PATH}/latex/TF-M.tex"
     OUTPUT "${SPHINXCFG_OUTPUT_PATH}/latex/"
     COMMAND "${SPHINX_EXECUTABLE}" -b latex "${SPHINXCFG_SOURCE_PATH}" "${SPHINXCFG_OUTPUT_PATH}/latex"
-    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
-    DEPENDS tfm_docs_sphinx_cfg
+    WORKING_DIRECTORY "${SPHINXCFG_SOURCE_PATH}"
     DEPENDS ${SPHINXCFG_DOC_FILES}
 )
 add_custom_command(OUTPUT "${SPHINXCFG_OUTPUT_PATH}/latex/TF-M.pdf"
     COMMAND ${PDFLATEX_COMPILER} TF-M.tex
-    COMMAND ${CMAKE_COMMAND} -E copy TF-M.tex ${SPHINXCFG_OUTPUT_PATH}/tf-m_user_guide.pdf
+    COMMAND ${CMAKE_COMMAND} -E copy TF-M.pdf ${SPHINXCFG_OUTPUT_PATH}/tf-m_user_guide.pdf
     WORKING_DIRECTORY ${SPHINXCFG_OUTPUT_PATH}/latex/
     DEPENDS "${SPHINXCFG_OUTPUT_PATH}/latex/TF-M.tex"
 )
