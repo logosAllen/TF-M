@@ -139,6 +139,24 @@
       "parentUuid": "bcc3c4f2_03bdbeca",
       "revId": "9f45375e4e94a2486c0d26cb1200553c4db14a18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bd6bff_de242fc6",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 35
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-04T08:05:06Z",
+      "side": 1,
+      "message": "After a second thought, I\u0027d like to keep it as it is. Those lines will be changed in later patches. Unnecessary to specially update them here.",
+      "parentUuid": "52a78f91_ef885fec",
+      "revId": "9f45375e4e94a2486c0d26cb1200553c4db14a18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
