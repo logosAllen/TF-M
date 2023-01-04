@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2023, Arm Limited. All rights reserved.
  * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon
  *  * company) or an affiliate of Cypress Semiconductor Corporation. All rights
  *   * reserved.
@@ -109,15 +109,27 @@ __attribute__((naked)) void PendSV_Handler(void)
         "   beq     v8m_pendsv_exit                     \n" /* No schedule */
         "   cpsid   i                                   \n"
         "   mrs     r2, psp                             \n"
-        "   stmdb   r2!, {r4-r11}                       \n" /* Save callee */
+        "   ands    r3, lr, "M2S(EXC_RETURN_DCRS)"      \n" /* Check DCRS */
+        "   itt     ne                                  \n" /* Skip saving callee */
+        "   stmdbne r2!, {r4-r11}                       \n" /* Save callee */
+        "   subne   r2, #8                              \n" /* SP offset for
+                                                             * reserved additional state context,
+                                                             * integrity signature
+                                                             */
         "   stmia   r0, {r2, lr}                        \n" /* Save curr ctx:
                                                              * PSP, LR
                                                              */
         "   ldmia   r1!, {r2, lr}                       \n" /* Load next ctx:
                                                              * PSP, LR
                                                              */
+        "   ands    r3, lr, "M2S(EXC_RETURN_DCRS)"      \n" /* Check DCRS */
+        "   itt     ne                                  \n" /* Skip loading callee */
+        "   addne   r2, #8                              \n" /* SP offset for
+                                                             * reserved additional state context,
+                                                             * integrity signature
+                                                             */
+        "   ldmiane r2!, {r4-r11}                       \n" /* Load callee */
         "   ldr     r3, [r1]                            \n" /* Load sp_limit */
-        "   ldmia   r2!, {r4-r11}                       \n" /* Restore callee */
         "   msr     psp, r2                             \n"
         "   msr     psplim, r3                          \n"
         "   cpsie   i                                   \n"
@@ -151,7 +163,13 @@ __attribute__((naked)) void SVC_Handler(void)
     "BX      lr                             \n"
     "to_flih_func:                          \n"
     "PUSH    {r2, r3}                       \n" /* PSP PSPLIM */
-    "PUSH    {r4-r11}                       \n"
+    "ANDS    r3, lr, "M2S(EXC_RETURN_DCRS)" \n" /* Check DCRS */
+    "ITT     ne                             \n" /* Skip saving callee */
+    "PUSHNE  {r4-r11}                       \n" /* Save callee */
+    "SUBSNE  sp, #8                         \n" /* SP offset for
+                                                 * reserved additional state context,
+                                                 * integrity signature
+                                                 */
     "LDR     r4, ="M2S(STACK_SEAL_PATTERN)" \n" /* clear r4-r11 */
     "MOV     r5, r4                         \n"
     "MOV     r6, r4                         \n"
@@ -164,7 +182,13 @@ __attribute__((naked)) void SVC_Handler(void)
     "BX      lr                             \n"
     "from_flih_func:                        \n"
     "POP     {r4, r5}                       \n" /* Seal stack */
-    "POP     {r4-r11}                       \n"
+    "ANDS    r3, lr, "M2S(EXC_RETURN_DCRS)" \n" /* Check DCRS */
+    "ITT     ne                             \n" /* Skip loading callee */
+    "ADDSNE  sp, #8                         \n" /* SP offset for
+                                                 * reserved additional state context,
+                                                 * integrity signature
+                                                 */
+    "POPNE   {r4-r11}                       \n" /* Load callee */
     "POP     {r1, r2}                       \n" /* PSP PSPLIM */
     "BX      lr                             \n"
     );
