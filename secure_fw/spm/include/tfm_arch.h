@@ -84,6 +84,8 @@ struct tfm_state_context_t {
 
 /* Context addition to state context */
 struct tfm_additional_context_t {
+    uint32_t    integ_sign;    /* Integrity signature */
+    uint32_t    reserved;      /* Reserved */
     uint32_t    callee[8];     /* R4-R11. NOT ORDERED!! */
 };
 
