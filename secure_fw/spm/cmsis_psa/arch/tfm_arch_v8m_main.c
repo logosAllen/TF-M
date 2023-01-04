@@ -109,15 +109,23 @@ __attribute__((naked)) void PendSV_Handler(void)
         "   beq     v8m_pendsv_exit                     \n" /* No schedule */
         "   cpsid   i                                   \n"
         "   mrs     r2, psp                             \n"
-        "   stmdb   r2!, {r4-r11}                       \n" /* Save callee */
+        "   movs    r3, #"M2S(EXC_RETURN_STACK_RULE)"   \n" /* Check DCRS */
+        "   ands    r3, lr                              \n"
+        "   ite     ne                                  \n"
+        "   stmdbne r2!, {r4-r11}                       \n" /* Save callee */
+        "   subseq  r2, #8                              \n" /* Saved, skip */
         "   stmia   r0, {r2, lr}                        \n" /* Save curr ctx:
                                                              * PSP, LR
                                                              */
         "   ldmia   r1!, {r2, lr}                       \n" /* Load next ctx:
                                                              * PSP, LR
                                                              */
+        "   movs    r3, #"M2S(EXC_RETURN_STACK_RULE)"   \n" /* Check DCRS */
+        "   ands    r3, lr                              \n"
+        "   ite     ne                                  \n"
+        "   ldmiane r2!, {r4-r11}                       \n" /* Load callee */
+        "   addseq  r2, #8                              \n" /* Loaded, skip */
         "   ldr     r3, [r1]                            \n" /* Load sp_limit */
-        "   ldmia   r2!, {r4-r11}                       \n" /* Restore callee */
         "   msr     psp, r2                             \n"
         "   msr     psplim, r3                          \n"
         "   cpsie   i                                   \n"
