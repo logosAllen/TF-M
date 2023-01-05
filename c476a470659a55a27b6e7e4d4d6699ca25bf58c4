@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b086b32_d2836014",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a33e87_a30c4fc9",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34e898a_8f2e7fbf",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-20T16:09:32Z",
       "side": 1,
       "message": "It\u0027s platform dependent, so should be \"for example for the TC platform\"",
+      "range": {
+        "startLine": 118,
+        "startChar": 54,
+        "endLine": 118,
+        "endChar": 72
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17a3909_df47d73f",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d34e898a_8f2e7fbf",
       "range": {
         "startLine": 118,
         "startChar": 54,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26074010_d3ffc50c",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:11Z",
+      "side": 1,
+      "message": "This is fixed by the later GPT patch, which does reorganisation. I can add it here but I\u0027d prefer to avoid doing it as it\u0027d just be overwritten later.",
+      "parentUuid": "6816e301_fc89d84d",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa1f5916_faad6475",
         "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
         "patchSetId": 9
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-20T16:09:32Z",
       "side": 1,
       "message": "I think the original names made more sense, because this is a common RSS file, where it\u0027s not defined exactly which firmwares RSS is loading. Up to the platform-specific code to interpret what image 0,1 etc actually is.",
+      "range": {
+        "startLine": 137,
+        "startChar": 13,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6763e36d_ff4b6abf",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:11Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll add some abstraction",
+      "parentUuid": "aa1f5916_faad6475",
       "range": {
         "startLine": 137,
         "startChar": 13,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24b1ff03_b04f1333",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:11Z",
+      "side": 1,
+      "message": "Duplicated since it\u0027s open both in BL1 and BL2. I guess moving it would help with expansion, but it\u0027s again removed in a later patch.",
+      "parentUuid": "34006ac4_8d2b9e63",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 99
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ed99bbf_82157736",
         "filename": "platform/ext/target/arm/rss/tc/bl2/host_flash_atu.c",
         "patchSetId": 9
@@ -129,6 +249,24 @@
       "writtenOn": "2022-12-20T16:09:32Z",
       "side": 1,
       "message": "what happened to regions 0, 1 and 2?",
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c69c56_92c2e7a7",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/host_flash_atu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:11Z",
+      "side": 1,
+      "message": "0 and 1 are later reserved for XIP (2 would have been the XIP region for BL2 if were were using that). Since this one is minor I\u0027ll fix here and then unfix later in the XIP patches.",
+      "parentUuid": "4ed99bbf_82157736",
       "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -156,6 +294,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fb2fb5_7d0716b3",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/host_flash_atu.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8319221b_939059a2",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5a8e84c_3f107508",
@@ -169,6 +331,24 @@
       "writtenOn": "2022-12-20T16:09:32Z",
       "side": 1,
       "message": "Needs some documentation",
+      "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302781ac_6c04a427",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/host_flash_atu.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a8e84c_3f107508",
       "revId": "c476a470659a55a27b6e7e4d4d6699ca25bf58c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
