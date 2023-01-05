@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a82c24a8_7c495ab3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-01-05T02:29:22Z",
+      "side": 1,
+      "message": "FPU is already supported, this is to support IRQ test with FPU on L3.\nPS: Can you mention the platform name here if there is nothing to be changed on AN552?",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e22cc28_54b8a71d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -26,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49097703_bc0720cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-01-05T02:29:22Z",
+      "side": 1,
+      "message": "I wonder why an521 causes the issue but AN552 does not. Does an552 already support \u0027dynamically\u0027?",
+      "parentUuid": "0e22cc28_54b8a71d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4980d1e4_9918dafe",
         "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/startup_an521.c",
         "patchSetId": 1
@@ -37,6 +84,24 @@
       "writtenOn": "2023-01-03T03:28:10Z",
       "side": 1,
       "message": "It requires a dedicated comment as well.",
+      "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd58095_d1600267",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/startup_an521.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-01-05T02:29:22Z",
+      "side": 1,
+      "message": "We\u0027d better move the \u0027if define\u0027 out as the condition statement breaks the code style here. In the file where define the function of the Handler, you can make it do nothing if it does not define FPU test.",
+      "parentUuid": "4980d1e4_9918dafe",
       "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
