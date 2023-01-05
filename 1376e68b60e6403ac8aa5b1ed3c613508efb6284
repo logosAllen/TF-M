@@ -34,6 +34,24 @@
       "parentUuid": "504edc0a_63e56dc1",
       "revId": "1376e68b60e6403ac8aa5b1ed3c613508efb6284",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5555449_b4fa2357",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-05T03:25:50Z",
+      "side": 0,
+      "message": "It doesn\u0027t makes sense. If this interrupt line is not enabled, how can CPU respond to interrupt?\nLine 54 makes sure interrupt pending status is cleared before interrupt is enabled. Otherwise, spurious interrupt may occurs.",
+      "parentUuid": "8a741cf2_298ff214",
+      "revId": "1376e68b60e6403ac8aa5b1ed3c613508efb6284",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
