@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48411b9_fb8e06c4",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d5bd3ae_f5b8968e",
+      "range": {
+        "startLine": 314,
+        "startChar": 8,
+        "endLine": 314,
+        "endChar": 34
+      },
+      "revId": "9c663755e0c4bfa89fefcdde93e8cc9e9e0c0ebf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c38ff710_f02d4105",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-12-21T12:24:39Z",
       "side": 1,
       "message": "Should be Apache",
+      "revId": "9c663755e0c4bfa89fefcdde93e8cc9e9e0c0ebf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ed9199_7359fe13",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/sic_drv.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c38ff710_f02d4105",
       "revId": "9c663755e0c4bfa89fefcdde93e8cc9e9e0c0ebf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4882057_168a20ab",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/sic_drv.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac06839_8aee5926",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 109,
+        "endChar": 33
+      },
+      "revId": "9c663755e0c4bfa89fefcdde93e8cc9e9e0c0ebf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e6c4136_b7d72507",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-12-21T12:24:39Z",
       "side": 1,
       "message": "Could use some documentation for the functions",
+      "revId": "9c663755e0c4bfa89fefcdde93e8cc9e9e0c0ebf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06896499_5ebd5cca",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/sic_drv.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-05T16:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e6c4136_b7d72507",
       "revId": "9c663755e0c4bfa89fefcdde93e8cc9e9e0c0ebf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
