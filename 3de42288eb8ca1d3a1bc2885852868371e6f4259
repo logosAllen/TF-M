@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca0b846_d4d5d22e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-01-06T15:44:23Z",
+      "side": 1,
+      "message": "The new QCBOR PR has been merged.\nPatches have been verified with the staging CI: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-static/115/\nPending reviews (on which this review depends):\n1. new CI patch to update the QCBOR version: https://review.trustedfirmware.org/c/ci/tf-m-job-configs/+/18668\n2. tf-m-tests: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/17756\n",
+      "revId": "3de42288eb8ca1d3a1bc2885852868371e6f4259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
