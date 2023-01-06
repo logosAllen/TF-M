@@ -70,6 +70,24 @@
       "parentUuid": "a5555449_b4fa2357",
       "revId": "1376e68b60e6403ac8aa5b1ed3c613508efb6284",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab43ee5_c9347835",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-01-06T07:27:59Z",
+      "side": 0,
+      "message": "In tfm_peripherals_def.h, TFM_FPU_S_TEST_IRQ is defined as UART0_IRQn(42). When isolation level   \u003d\u003d 3, calling NVIC_SetVector will cause a memory fault. So the setting of this interrupt handler is put the array named __VECTOR_TABLE in startup_an521.c. I will check whether it still needs to call NVIC_EnableIRQ.",
+      "parentUuid": "504edc0a_63e56dc1",
+      "revId": "1376e68b60e6403ac8aa5b1ed3c613508efb6284",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
