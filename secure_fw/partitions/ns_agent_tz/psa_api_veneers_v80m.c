@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -53,8 +53,10 @@
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API */
 
 #elif CONFIG_TFM_PSA_API_SFN_CALL == 1
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
 #pragma required = psa_close_sfn
 #pragma required = psa_connect_sfn
+#endif
 #pragma required = psa_call_pack_sfn
 #pragma required = psa_framework_version_sfn
 #pragma required = psa_version_sfn
