@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -72,6 +72,7 @@ static const struct boot_data_access_policy access_policy_table[] = {
 #ifdef TFM_PARTITION_MEASURED_BOOT
     {TFM_SP_MEASURED_BOOT, TLV_MAJOR_MBS},
 #endif
+    {INVALID_PARTITION_ID, TLV_MAJOR_INVALID},
 };
 
 /*!
