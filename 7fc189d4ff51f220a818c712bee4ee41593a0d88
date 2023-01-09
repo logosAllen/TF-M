@@ -1,0 +1,227 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7375ee3c_7585ce01",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "Secure address",
+      "range": {
+        "startLine": 149,
+        "startChar": 106,
+        "endLine": 149,
+        "endChar": 113
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64c7118_28ad9c5f",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "Non-secure address",
+      "range": {
+        "startLine": 151,
+        "startChar": 107,
+        "endLine": 151,
+        "endChar": 114
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e0130db_7a30711b",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "Generally more readable to put the positive case first, unless there\u0027s a good reason not to.",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 111,
+        "endChar": 4
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2e3572_e3ec0d63",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "Should the code sizes be different as well? There won\u0027t be the header \u0026 trailer in the XIP case",
+      "range": {
+        "startLine": 116,
+        "startChar": 24,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1111620_23686897",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "should not be !",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0796f84_4a9a26c3",
+        "filename": "platform/ext/target/arm/rss/common/target_cfg.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "Instead of being removed entirely, it should configure the SIC MPC for the same region",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4234442f_d7069823",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "Missing copyright header",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1552893a_09f2c4c0",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "Would be preferable to pass it as a parameter rather than relying on global variable",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a437f9_38ee8170",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "Since this function does nothing and looks like it\u0027s unused, could it be removed? Or is there a future expected use?",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2ee8b6_0ccf7c56",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "This second case is mostly duplication of the first, the code could be reduced by doing it the following way:\n- Set table, flash offset, size, etc. variables conditionally on image_id\u0026image_off\n- Rest of the code follows unconditionally",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9a5777_b715987a",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-09T18:03:19Z",
+      "side": 1,
+      "message": "These aren\u0027t used",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
