@@ -157,6 +157,7 @@ SECTIONS
 
     /**** PSA RoT RO part (CODE + RODATA) start here */
     . = ALIGN(TFM_LINKER_PSA_ROT_LINKER_CODE_ALIGNMENT);
+    Image$$TFM_ROT_CODE_START$$Base = .;
     Image$$TFM_PSA_CODE_START$$Base = .;
 
     .TFM_PSA_ROT_LINKER : ALIGN(TFM_LINKER_PSA_ROT_LINKER_CODE_ALIGNMENT)
@@ -193,7 +194,7 @@ SECTIONS
 
     /**** APPLICATION RoT RO part (CODE + RODATA) end here */
     Image$$TFM_APP_CODE_END$$Base = .;
-
+    Image$$TFM_ROT_CODE_END$$Base = .;
 #if defined(S_CODE_SRAM_ALIAS_BASE)
     .ER_CODE_SRAM : ALIGN(4)
     {
