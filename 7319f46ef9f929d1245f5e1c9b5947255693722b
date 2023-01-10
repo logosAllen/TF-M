@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebebce7b_67588109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-01-10T03:14:54Z",
+      "side": 1,
+      "message": "Looks fine, as we got further optimization so I wont insist encapsulating the \u0027set_state\u0027 and \u0027set_return_value\u0027 in one function.",
+      "revId": "7319f46ef9f929d1245f5e1c9b5947255693722b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a0ca57a_5792d1a9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-01-10T03:14:54Z",
+      "side": 1,
+      "message": "TODO Later: This one is quite un-nature, let\u0027s create a mechanism to change this. Ideally there should be a type value somewhere (in loadinfo?) indicating the type of partition.",
+      "range": {
+        "startLine": 91,
+        "startChar": 17,
+        "endLine": 91,
+        "endChar": 26
+      },
+      "revId": "7319f46ef9f929d1245f5e1c9b5947255693722b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
