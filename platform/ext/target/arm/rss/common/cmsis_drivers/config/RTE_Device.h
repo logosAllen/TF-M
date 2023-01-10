@@ -31,6 +31,10 @@
 // <i> Configuration settings for Driver_VM1_MPC in component ::Drivers:MPC
 #define   RTE_VM1_MPC                 1
 
+// <q> MPC (Memory Protection Controller) [Driver_SIC_MPC]
+// <i> Configuration settings for Driver_SIC_MPC in component ::Drivers:MPC
+#define   RTE_SIC_MPC                 1
+
 // <q> PPC (Peripheral Protection Controller) [PPC_RSS_MAIN0]
 // <i> Configuration settings for Driver_PPC_RSS_MAIN0 in component ::Drivers:PPC
 #define   RTE_PPC_RSS_MAIN0             1
