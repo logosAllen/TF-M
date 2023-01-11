@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ef227c_38628081",
+        "filename": "config/pre_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-01-11T08:33:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51e0cc45_cd5fd38b",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "a163bc96e29c80b63ce3e43d0d2ed08e9448decb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bf6e905_6d79db35",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "445be3ca_c38b2732",
+        "filename": "config/pre_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-01-11T08:33:38Z",
+      "side": 1,
+      "message": "It will be used later.\nCould move back and move it here when required.",
+      "parentUuid": "0bf6e905_6d79db35",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 64
+      },
+      "revId": "a163bc96e29c80b63ce3e43d0d2ed08e9448decb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2d6a792_32a1f569",
         "filename": "config/set_config.cmake",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2023-01-10T07:49:22Z",
       "side": 1,
       "message": "Can it be moved to post_config.cmake as well?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 7
+      },
+      "revId": "a163bc96e29c80b63ce3e43d0d2ed08e9448decb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a9670b_0e7cbecb",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-01-11T08:33:38Z",
+      "side": 1,
+      "message": "No, this is part of the config process.\nKconfig will have its own process.",
+      "parentUuid": "c2d6a792_32a1f569",
       "range": {
         "startLine": 80,
         "startChar": 0,
