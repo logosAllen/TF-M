@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be97e42b_836e2cb7",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7375ee3c_7585ce01",
+      "range": {
+        "startLine": 149,
+        "startChar": 106,
+        "endLine": 149,
+        "endChar": 113
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f64c7118_28ad9c5f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-09T18:03:19Z",
       "side": 1,
       "message": "Non-secure address",
+      "range": {
+        "startLine": 151,
+        "startChar": 107,
+        "endLine": 151,
+        "endChar": 114
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd3143c_fd72c0f5",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f64c7118_28ad9c5f",
       "range": {
         "startLine": 151,
         "startChar": 107,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe63e95_4f1fb2f5",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e0130db_7a30711b",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 111,
+        "endChar": 4
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d2e3572_e3ec0d63",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-09T18:03:19Z",
       "side": 1,
       "message": "Should the code sizes be different as well? There won\u0027t be the header \u0026 trailer in the XIP case",
+      "range": {
+        "startLine": 116,
+        "startChar": 24,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9a6921_b02c14e6",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d2e3572_e3ec0d63",
       "range": {
         "startLine": 116,
         "startChar": 24,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb22ae0_27b9b253",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1111620_23686897",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0796f84_4a9a26c3",
@@ -129,6 +249,24 @@
       "writtenOn": "2023-01-09T18:03:19Z",
       "side": 1,
       "message": "Instead of being removed entirely, it should configure the SIC MPC for the same region",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f01bf9_67cb88c7",
+        "filename": "platform/ext/target/arm/rss/common/target_cfg.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0796f84_4a9a26c3",
       "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -150,6 +288,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efcaf78_c0d79242",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4234442f_d7069823",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1552893a_09f2c4c0",
@@ -163,6 +319,24 @@
       "writtenOn": "2023-01-09T18:03:19Z",
       "side": 1,
       "message": "Would be preferable to pass it as a parameter rather than relying on global variable",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3b776b_64daf83e",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1552893a_09f2c4c0",
       "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -184,6 +358,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e7471d_b820a73b",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Yeah I designed this interface to be generic, but in reality I don\u0027t think there\u0027s enough benefit to doing that. I doubt it\u0027ll evolve that much.",
+      "parentUuid": "63a437f9_38ee8170",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be2ee8b6_0ccf7c56",
@@ -201,6 +393,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819f6b3f_6b1e3c41",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2ee8b6_0ccf7c56",
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd9a5777_b715987a",
@@ -214,6 +424,30 @@
       "writtenOn": "2023-01-09T18:03:19Z",
       "side": 1,
       "message": "These aren\u0027t used",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "7fc189d4ff51f220a818c712bee4ee41593a0d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d25541_7e783ce6",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd9a5777_b715987a",
       "range": {
         "startLine": 12,
         "startChar": 0,
