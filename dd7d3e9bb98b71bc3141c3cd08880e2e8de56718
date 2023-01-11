@@ -63,6 +63,30 @@
       },
       "revId": "dd7d3e9bb98b71bc3141c3cd08880e2e8de56718",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c295b24a_a0c8e02e",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-01-11T15:28:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb753f27_7ef1e128",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "dd7d3e9bb98b71bc3141c3cd08880e2e8de56718",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
