@@ -16,6 +16,24 @@
       "message": "Should probably be guarded with RSS_XIP, same as the SIC_S below",
       "revId": "05ac115f27380238e86f4e83a76dd126f7edc1b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87665c4_a9844899",
+        "filename": "platform/ext/target/arm/rss/common/device/config/device_cfg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-11T12:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f4d67dc_e93fafe4",
+      "revId": "05ac115f27380238e86f4e83a76dd126f7edc1b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
