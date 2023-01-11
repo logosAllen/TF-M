@@ -140,6 +140,30 @@
       },
       "revId": "fe4e48e1dc2225d05b04d82f5cf4456b69b99cb6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277ed4c3_63bc1260",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/spi_strataflashj3_flash_lib.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-01-11T15:27:38Z",
+      "side": 1,
+      "message": "Yes, with public here I just meant not static, i.e. accessible from other modules. Anyway, I think we currently lack an unified strategy (especially in platform code!) to require or not pointer validation, so it\u0027s probably not a discussion for this review.",
+      "parentUuid": "964e2660_28588fb0",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "fe4e48e1dc2225d05b04d82f5cf4456b69b99cb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
