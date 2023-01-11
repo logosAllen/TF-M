@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c1b01a_021c0815",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-11T16:41:11Z",
+      "side": 1,
+      "message": "Secure for this one as well",
+      "range": {
+        "startLine": 150,
+        "startChar": 106,
+        "endLine": 150,
+        "endChar": 113
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419e2410_4f71f1ac",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-11T16:41:11Z",
+      "side": 1,
+      "message": "Looks like this ifdef could be eliminated by just defining NS_PARTITION_START/SIZE to NS_CODE_START/SIZE since they match each other either way.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 20
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9421dc42_9cffeda4",
+        "filename": "platform/ext/target/arm/rss/common/target_cfg.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-11T16:41:11Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed, TF-M will panic if platform init returns an error",
+      "range": {
+        "startLine": 369,
+        "startChar": 8,
+        "endLine": 369,
+        "endChar": 18
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8ca53b_b5cafc16",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/boot_hal_bl2.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-11T16:41:11Z",
+      "side": 1,
+      "message": "this is unused",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3c58a9_5b8199dd",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-11T16:41:11Z",
+      "side": 1,
+      "message": "This part can be common too by using xip_region_base_addr",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 78
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf459ec4_676b209b",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-11T16:41:11Z",
+      "side": 1,
+      "message": "Missing return in case of error",
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7d0624_b4735055",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-11T16:41:11Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7d9395_bb3fae4d",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-11T16:41:11Z",
+      "side": 1,
+      "message": "Further simplifying this... since the only field used from this struct is the image offset, that could be passed as a plain unit32_t and then the MCUBoot dependency would be avoided",
+      "range": {
+        "startLine": 39,
+        "startChar": 42,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
