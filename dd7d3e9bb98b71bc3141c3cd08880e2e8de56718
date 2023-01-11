@@ -87,6 +87,29 @@
       },
       "revId": "dd7d3e9bb98b71bc3141c3cd08880e2e8de56718",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abbc9efe_f94ab021",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/boot_hal_bl2.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-11T16:27:51Z",
+      "side": 1,
+      "message": "Why change it to hardcoded?",
+      "range": {
+        "startLine": 96,
+        "startChar": 56,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "dd7d3e9bb98b71bc3141c3cd08880e2e8de56718",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
