@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -17,7 +17,7 @@
 #define EXC_RETURN_INDICATOR                    (0xFFUL << 24)
 #define EXC_RETURN_RES1                         (0x1FFFFUL << 7)
 #define EXC_RETURN_SECURE_STACK                 (1UL << 6)
-#define EXC_RETURN_STACK_RULE                   (1UL << 5)
+#define EXC_RETURN_DCRS                         (1UL << 5)
 #define EXC_RETURN_FPU_FRAME_BASIC              (1UL << 4)
 #define EXC_RETURN_MODE_THREAD                  (1UL << 3)
 #define EXC_RETURN_STACK_PROCESS                (1UL << 2)
@@ -28,21 +28,21 @@
 /* Initial EXC_RETURN value in LR when a thread is loaded at the first time */
 #define EXC_RETURN_THREAD_S_PSP                                 \
         EXC_RETURN_INDICATOR | EXC_RETURN_RES1 |                \
-        EXC_RETURN_SECURE_STACK | EXC_RETURN_STACK_RULE |       \
+        EXC_RETURN_SECURE_STACK | EXC_RETURN_DCRS |             \
         EXC_RETURN_FPU_FRAME_BASIC | EXC_RETURN_MODE_THREAD |   \
         EXC_RETURN_STACK_PROCESS | EXC_RETURN_RES0 |            \
         EXC_RETURN_EXC_SECURE
 
 #define EXC_RETURN_THREAD_S_MSP                                 \
         EXC_RETURN_INDICATOR | EXC_RETURN_RES1 |                \
-        EXC_RETURN_SECURE_STACK | EXC_RETURN_STACK_RULE |       \
+        EXC_RETURN_SECURE_STACK | EXC_RETURN_DCRS |             \
         EXC_RETURN_FPU_FRAME_BASIC | EXC_RETURN_MODE_THREAD |   \
         EXC_RETURN_STACK_MAIN | EXC_RETURN_RES0 |               \
         EXC_RETURN_EXC_SECURE
 
 #define EXC_RETURN_HANDLER_S_MSP                                \
         EXC_RETURN_INDICATOR | EXC_RETURN_RES1 |                \
-        EXC_RETURN_SECURE_STACK | EXC_RETURN_STACK_RULE |       \
+        EXC_RETURN_SECURE_STACK | EXC_RETURN_DCRS |             \
         EXC_RETURN_FPU_FRAME_BASIC |                            \
         EXC_RETURN_STACK_MAIN | EXC_RETURN_RES0 |               \
         EXC_RETURN_EXC_SECURE
