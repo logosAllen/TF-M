@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3a8a0c_86de688b",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-12T10:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c1b01a_021c0815",
+      "range": {
+        "startLine": 150,
+        "startChar": 106,
+        "endLine": 150,
+        "endChar": 113
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "419e2410_4f71f1ac",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-11T16:41:11Z",
       "side": 1,
       "message": "Looks like this ifdef could be eliminated by just defining NS_PARTITION_START/SIZE to NS_CODE_START/SIZE since they match each other either way.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 20
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4f7a3a_ee283eb3",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-12T10:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "419e2410_4f71f1ac",
       "range": {
         "startLine": 147,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1cb19d_9e4b11a4",
+        "filename": "platform/ext/target/arm/rss/common/target_cfg.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-12T10:58:12Z",
+      "side": 1,
+      "message": "Oops, this was leftover from debugging.",
+      "parentUuid": "9421dc42_9cffeda4",
+      "range": {
+        "startLine": 369,
+        "startChar": 8,
+        "endLine": 369,
+        "endChar": 18
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc8ca53b_b5cafc16",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-11T16:41:11Z",
       "side": 1,
       "message": "this is unused",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57be94b_590cff84",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/boot_hal_bl2.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-12T10:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc8ca53b_b5cafc16",
       "range": {
         "startLine": 96,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f81536_c59308c1",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-12T10:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d3c58a9_5b8199dd",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 78
+      },
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf459ec4_676b209b",
@@ -133,6 +253,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8872d3_7e919432",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-12T10:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf459ec4_676b209b",
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca7d0624_b4735055",
@@ -146,6 +284,24 @@
       "writtenOn": "2023-01-11T16:41:11Z",
       "side": 1,
       "message": "ditto",
+      "revId": "679ca6768710381931d4b419872d25f85106141f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8775ea0a_1c6b721a",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/sic_boot.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-12T10:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca7d0624_b4735055",
       "revId": "679ca6768710381931d4b419872d25f85106141f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
