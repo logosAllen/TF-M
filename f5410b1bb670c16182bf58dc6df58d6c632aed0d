@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c23c82_e1f204d8",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-12T17:23:00Z",
+      "side": 1,
+      "message": "Please update copyright years to 2023 in modified files",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "f5410b1bb670c16182bf58dc6df58d6c632aed0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0226cfd_5f584269",
+        "filename": "platform/ext/target/arm/rss/tc/host_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-12T17:23:00Z",
+      "side": 1,
+      "message": "The size should be be reduced to account for the above increase in base address",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "f5410b1bb670c16182bf58dc6df58d6c632aed0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
