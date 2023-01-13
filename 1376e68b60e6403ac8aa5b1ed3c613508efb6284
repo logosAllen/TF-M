@@ -106,6 +106,24 @@
       "parentUuid": "5ab43ee5_c9347835",
       "revId": "1376e68b60e6403ac8aa5b1ed3c613508efb6284",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd01c2e_81e9f079",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-01-13T03:41:24Z",
+      "side": 0,
+      "message": "Line 54 and 60 both need to be reserved to ensure that interrupts response correctly.",
+      "parentUuid": "91dd4dd6_459b8ee3",
+      "revId": "1376e68b60e6403ac8aa5b1ed3c613508efb6284",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

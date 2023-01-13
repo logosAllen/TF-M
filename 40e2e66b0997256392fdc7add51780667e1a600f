@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e070294f_d43fa1fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-01-13T03:41:24Z",
+      "side": 1,
+      "message": "The first word has named specific platform.",
+      "parentUuid": "a82c24a8_7c495ab3",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e22cc28_54b8a71d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc542618_c9792bd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-01-13T03:41:24Z",
+      "side": 1,
+      "message": "AN552 doesn\u0027t support isolation level 3. The issue only happens under isolation level \u003d\u003d 3.",
+      "parentUuid": "49097703_bc0720cf",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4980d1e4_9918dafe",
         "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/startup_an521.c",
         "patchSetId": 1
@@ -102,6 +150,24 @@
       "side": 1,
       "message": "We\u0027d better move the \u0027if define\u0027 out as the condition statement breaks the code style here. In the file where define the function of the Handler, you can make it do nothing if it does not define FPU test.",
       "parentUuid": "4980d1e4_9918dafe",
+      "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33c548c_8ee38a8f",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/startup_an521.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-01-13T03:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd58095_d1600267",
       "revId": "40e2e66b0997256392fdc7add51780667e1a600f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
