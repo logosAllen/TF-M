@@ -19,15 +19,62 @@ set(DOTCONFIG_FILE      ${OUTPUT_DIR}/.config)
 set(ROOT_KCONFIG        ${CMAKE_SOURCE_DIR}/Kconfig)
 set(PLATFORM_KCONFIG    ${TARGET_PLATFORM_PATH}/Kconfig)
 
-if (NOT EXISTS ${PLATFORM_KCONFIG})
-    message(WARNING "The platform does not support Kconfig! \
+# This function parses the input ${cmake_file} to get normal CMake variables and their values in the
+# format of set(_VAR_ _VALUE_).
+# And append the variable-value pair in Kconfig file format into the ${out_var}
+function(convert_normal_cmake_config_to_kconfig cmake_file out_var)
+    # Operate on a local var and write back to the out_var later
+    set(local_var ${${out_var}})
+
+    file(STRINGS ${cmake_file} LINES)
+    foreach(LINE ${LINES})
+        # Search for strings match set(_VAR_ _VALUE_)
+        string(REGEX MATCH "^set[ \t\r\n]*\\(([A-Za-z0-9_]*)[ \t\r\n]*([^ \t\r\n]*)\\)"
+               OUT_STRING ${LINE})
+        if(NOT OUT_STRING OR NOT CMAKE_MATCH_COUNT EQUAL 2)
+            continue()
+        endif()
+
+        set(CONFIG_OPTION ${CMAKE_MATCH_1})
+        set(CONFIG_VAL    ${CMAKE_MATCH_2})
+
+        # Translater CMake bool to Kconfig one
+        string(REGEX REPLACE "^(TRUE|ON|1)$"   "y" CONFIG_VAL ${CONFIG_VAL})
+        string(REGEX REPLACE "^(FALSE|OFF|0)$" "n" CONFIG_VAL ${CONFIG_VAL})
+
+        # Add double quotation marks for strings that do not have
+        if(NOT CONFIG_VAL MATCHES "^(y|n)$" AND # Not bool
+           NOT CONFIG_VAL MATCHES "^0x[0-9a-fA-F]+$" AND # Not Hex int
+           NOT CONFIG_VAL MATCHES "^[0-9]+$" AND # Not Decimal int
+           NOT CONFIG_VAL MATCHES "^\".*\"$") # Not quoted string
+            # Must be a string without double quotation marks
+            set(CONFIG_VAL \"${CONFIG_VAL}\")
+        endif()
+        string(APPEND local_var "config ${CONFIG_OPTION}\n    default ${CONFIG_VAL}\n")
+    endforeach()
+
+    set(${out_var} ${local_var} PARENT_SCOPE)
+endfunction()
+
+if(EXISTS ${PLATFORM_KCONFIG})
+    set(PLATFORM_KCONFIG_PATH   ${TARGET_PLATFORM_PATH})
+else()
+    message(WARNING "The platform does not have Kconfig file! \
                      It is not guarenteed that the Kconfig system works as expected \
                      because it is not aware of the config settings in config.cmake \
                      config_tfm_target.h and cannot change them either.")
 
-    if (EXISTS ${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config.cmake)
-        include(platform/ext/target/${TFM_PLATFORM}/config.cmake)
+    set(PLATFORM_KCONFIG_OPTIONS "")
+    convert_normal_cmake_config_to_kconfig(${TARGET_PLATFORM_PATH}/preload.cmake PLATFORM_KCONFIG_OPTIONS)
+
+    if (EXISTS ${TARGET_PLATFORM_PATH}/config.cmake)
+        include(${TARGET_PLATFORM_PATH}/config.cmake)
+        convert_normal_cmake_config_to_kconfig(${TARGET_PLATFORM_PATH}/config.cmake PLATFORM_KCONFIG_OPTIONS)
     endif()
+
+    file(WRITE ${CMAKE_BINARY_DIR}/platform/Kconfig ${PLATFORM_KCONFIG_OPTIONS})
+
+    set(PLATFORM_KCONFIG_PATH   ${CMAKE_BINARY_DIR}/platform)
 endif()
 
 # Platform config file
@@ -48,7 +95,7 @@ list(APPEND CONFIG_FILE_LIST
 # Set up ENV variables for the tfm_kconfig.py which are then consumed by Kconfig files.
 set(KCONFIG_ENV_VARS "TFM_BASE=${CMAKE_SOURCE_DIR} \
                       TFM_VERSION=${TFM_VERSION} \
-                      PLATFORM_PATH=${TARGET_PLATFORM_PATH} \
+                      PLATFORM_PATH=${PLATFORM_KCONFIG_PATH} \
                       CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}")
 
 if(MENUCONFIG)
