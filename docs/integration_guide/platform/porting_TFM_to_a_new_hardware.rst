@@ -237,8 +237,7 @@ config.cmake:
 
     This file is use to setup default build configuration for TF-M.
 
-    It must specify the values below, and should also specify other
-    configuration values that are fixed for the platform.
+    It must specify the values below.
 
     +------------------------------+-------------------------------------------------------------------+
     |    name                      |        description                                                |
@@ -247,6 +246,23 @@ config.cmake:
     +------------------------------+-------------------------------------------------------------------+
     |TFM_MULTI_CORE_TOPOLOGY       | NSPE runs on a separate CPU to SPE                                |
     +------------------------------+-------------------------------------------------------------------+
+
+    And should also specify other optional configuration values that are fixed for the platform.
+    The default values are empty.
+
+    +-------------------------------------+------------------------------------------------------------+
+    |    name                             |        description                                         |
+    +=====================================+============================================================+
+    |PLATFORM_HAS_ISOLATION_L3_SUPPORT    | Whether the platform has isolation level 3 support         |
+    +-------------------------------------+------------------------------------------------------------+
+    |PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT | Wheter the platform has firmware update support            |
+    +-------------------------------------+------------------------------------------------------------+
+    |PLATFORM_SLIH_IRQ_TEST_SUPPORT       | Wheter the platform has SLIH test support                  |
+    +-------------------------------------+------------------------------------------------------------+
+    |PLATFORM_FLIH_IRQ_TEST_SUPPORT       | Wheter the platform has FLIH test support                  |
+    +-------------------------------------+------------------------------------------------------------+
+    |PSA_API_TEST_TARGET                  | The target platform name of PSA API test                   |
+    +-------------------------------------+------------------------------------------------------------+
 
     [config_cmake_]
 
@@ -706,8 +722,8 @@ Annex
 ::
 
     [config_cmake]
-    set(CONFIG_TFM_USE_TRUSTZONE            ON          CACHE BOOL      "Enable use of TrustZone to transition between NSPE and SPE")
-    set(TFM_MULTI_CORE_TOPOLOGY             OFF         CACHE BOOL      "Whether to build for a dual-cpu architecture")
+    set(CONFIG_TFM_USE_TRUSTZONE            ON)
+    set(TFM_MULTI_CORE_TOPOLOGY             OFF)
     set(BL2                                 OFF         CACHE BOOL      "Whether to build BL2")
     set(NS                                  FALSE       CACHE BOOL      "Whether to build NS app" FORCE)
 
