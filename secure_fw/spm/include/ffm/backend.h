@@ -64,6 +64,21 @@ psa_signal_t backend_wait(struct partition_t *p_pt, psa_signal_t signal_mask);
  */
 void backend_wake_up(struct partition_t *p_pt);
 
+/**
+ * \brief Set the asserted signal pattern in current partition.
+ */
+uint32_t assert_signal(struct partition_t *p_pt, psa_signal_t signal);
+
+/**
+ * \brief Set the wait signal pattern in current partition.
+ */
+psa_signal_t wait_signals(struct partition_t *p_pt, psa_signal_t signals);
+
+/**
+ * \brief Query the state of current thread.
+ */
+uint32_t query_state(struct thread_t *p_thrd, uint8_t *avail_retval,
+                                              uint32_t *p_retval);
 
 /* The component list, and a MACRO indicate this is not a common global. */
 extern struct partition_head_t partition_listhead;
