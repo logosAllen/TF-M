@@ -102,7 +102,6 @@ psa_status_t backend_messaging(struct service_t *service,
 {
     struct partition_t *p_owner = NULL;
     psa_signal_t signal = 0;
-    struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
 
     if (!handle || !service || !service->p_ldinf || !service->partition) {
         return PSA_ERROR_PROGRAMMER_ERROR;
@@ -111,21 +110,10 @@ psa_status_t backend_messaging(struct service_t *service,
     p_owner = service->partition;
     signal = service->p_ldinf->signal;
 
-    CRITICAL_SECTION_ENTER(cs_assert);
-
     UNI_LIST_INSERT_AFTER(p_owner, handle, p_handles);
 
     /* Messages put. Update signals */
-    p_owner->signals_asserted |= signal;
-
-    if (p_owner->signals_waiting & signal) {
-        if (p_owner->thrd.state == THRD_STATE_BLOCK) {
-            thrd_set_state(&p_owner->thrd, THRD_STATE_RUNNABLE);
-            tfm_arch_set_context_ret_code(p_owner->thrd.p_context_ctrl,
-                        (p_owner->signals_asserted & p_owner->signals_waiting));
-        }
-        p_owner->signals_waiting &= ~signal;
-    }
+    assert_signal(p_owner, signal);
 
     /*
      * If it is a NS request via RPC, it is unnecessary to block current
@@ -133,10 +121,8 @@ psa_status_t backend_messaging(struct service_t *service,
      */
 
     if (!is_tfm_rpc_msg(handle)) {
-        thrd_set_state(&handle->p_client->thrd, THRD_STATE_BLOCK);
-        handle->p_client->signals_asserted |= TFM_IPC_REPLY_SIGNAL;
+        wait_signals(handle->p_client, TFM_IPC_REPLY_SIGNAL);
     }
-    CRITICAL_SECTION_LEAVE(cs_assert);
 
     handle->status = TFM_HANDLE_STATUS_ACTIVE;
 
@@ -145,21 +131,12 @@ psa_status_t backend_messaging(struct service_t *service,
 
 psa_status_t backend_replying(struct conn_handle_t *handle, int32_t status)
 {
-    struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
-
-    CRITICAL_SECTION_ENTER(cs_assert);
-
     if (is_tfm_rpc_msg(handle)) {
         tfm_rpc_client_call_reply(handle, status);
     } else {
-        if (handle->p_client->signals_asserted & TFM_IPC_REPLY_SIGNAL) {
-            thrd_set_state(&handle->p_client->thrd, THRD_STATE_RUNNABLE);
-            tfm_arch_set_context_ret_code(handle->p_client->thrd.p_context_ctrl,
-                                        status);
-            handle->p_client->signals_asserted &= ~TFM_IPC_REPLY_SIGNAL;
-        }
+        assert_signal(handle->p_client, TFM_IPC_REPLY_SIGNAL);
+        handle->p_client->val_to_ret = (uintptr_t)status;
     }
-    CRITICAL_SECTION_LEAVE(cs_assert);
 
     /*
      * 'psa_reply' exists in IPC model only and returns 'void'. Return
@@ -195,6 +172,7 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
 
     THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
               TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_pldi->flags)));
+    p_pt->thrd.query_state = query_state;
 
 #if (CONFIG_TFM_PSA_API_CROSS_CALL == 1) && defined(CONFIG_TFM_USE_TRUSTZONE)
     if (IS_PARTITION_NS_AGENT(p_pldi)) {
@@ -234,38 +212,82 @@ uint32_t backend_system_run(void)
     return control;
 }
 
-psa_signal_t backend_wait(struct partition_t *p_pt, psa_signal_t signal_mask)
+psa_signal_t wait_signals(struct partition_t *p_pt, psa_signal_t signals)
 {
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
     psa_signal_t ret_signal;
 
-    /*
-     * 'backend_wait()' sets the waiting signal mask for partition, and
-     * blocks the partition thread state to wait for signals.
-     * These changes should be inside the ciritical section to avoid
-     * 'signal_waiting' or the thread state to be changed by interrupts
-     * while this function is reading or writing values.
-     */
+    if (!p_pt) {
+        tfm_core_panic();
+    }
+
     CRITICAL_SECTION_ENTER(cs_assert);
 
-    ret_signal = p_pt->signals_asserted & signal_mask;
+    ret_signal = p_pt->signals_asserted & signals;
     if (ret_signal == 0) {
-        p_pt->signals_waiting = signal_mask;
-        thrd_set_state(&p_pt->thrd, THRD_STATE_BLOCK);
+        p_pt->signals_waiting = signals;
     }
+
     CRITICAL_SECTION_LEAVE(cs_assert);
 
     return ret_signal;
 }
 
-void backend_wake_up(struct partition_t *p_pt)
+uint32_t assert_signal(struct partition_t *p_pt, psa_signal_t signal_mask)
 {
-    if (p_pt->thrd.state == THRD_STATE_BLOCK) {
-        thrd_set_state(&p_pt->thrd, THRD_STATE_RUNNABLE);
-        tfm_arch_set_context_ret_code(p_pt->thrd.p_context_ctrl,
-                            (p_pt->signals_asserted & p_pt->signals_waiting));
+    struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
+
+    if (!p_pt) {
+        tfm_core_panic();
     }
-    p_pt->signals_waiting = 0;
+
+    CRITICAL_SECTION_ENTER(cs_assert);
+    p_pt->signals_asserted |= signal_mask;
+    CRITICAL_SECTION_LEAVE(cs_assert);
+
+    return PSA_SUCCESS;
+}
+
+uint32_t query_state(struct thread_t *p_thrd, uint8_t *avail_retval,
+                                                    uint32_t *p_retval)
+{
+    struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
+    struct partition_t *p_pt = NULL;
+    uint32_t state = p_thrd->state;
+    psa_signal_t signal_ret = 0;
+
+    /* Get current thrd partition. */
+    p_pt = TO_CONTAINER(p_thrd->p_context_ctrl,
+                            struct partition_t, ctx_ctrl);
+
+    CRITICAL_SECTION_ENTER(cs_assert);
+
+    signal_ret = p_pt->signals_waiting & p_pt->signals_asserted;
+
+    if (signal_ret) {
+        /* If any waiting signal is asserted. */
+        *avail_retval = THRD_RETURN_VALUE_AVAIL;
+        state = THRD_STATE_RUNNABLE;
+
+        if (signal_ret == TFM_IPC_REPLY_SIGNAL) {
+            /* Return the status. */
+            p_pt->signals_asserted &= ~TFM_IPC_REPLY_SIGNAL;
+            *p_retval = (uint32_t)p_pt->val_to_ret;
+        } else {
+            /* Return the asserted signal. */
+            *p_retval = signal_ret;
+        }
+
+        p_pt->signals_waiting = (p_pt->signals_waiting == PSA_WAIT_ANY) ?
+                            0 : (p_pt->signals_waiting & (~signal_ret));
+
+    } else if (p_pt->signals_waiting != 0) {
+        /* If no waiting signal is asserted, block the thread. */
+        state = THRD_STATE_BLOCK;
+    }
+
+    CRITICAL_SECTION_LEAVE(cs_assert);
+    return state;
 }
 
 uint64_t ipc_schedule(void)
