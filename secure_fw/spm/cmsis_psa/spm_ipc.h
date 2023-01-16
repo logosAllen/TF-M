@@ -122,6 +122,7 @@ struct partition_t {
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
     struct context_ctrl_t              ctx_ctrl;
     struct thread_t                    thrd;            /* IPC model */
+    int32_t                            val_to_ret;
 #else
     uint32_t                           state;           /* SFN model */
 #endif
@@ -388,5 +389,10 @@ psa_status_t cross_call_entering_c(uintptr_t fn_addr, uintptr_t frame_addr);
 void cross_call_exiting_c(psa_status_t status, uintptr_t frame_addr);
 
 #endif
+
+/**
+ * \brief Query the state of current thread.
+ */
+uint32_t query_state(struct thread_t *p_thrd);
 
 #endif /* __SPM_IPC_H__ */

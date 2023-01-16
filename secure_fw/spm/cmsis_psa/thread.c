@@ -28,11 +28,16 @@ struct thread_t *thrd_next(void)
      * First runnable thread has highest priority since threads are
      * sorted by priority.
      */
-    while (p_thrd && p_thrd->state != THRD_STATE_RUNNABLE) {
+    while (p_thrd) {
+
+        /* Change thread state if any signal changed */
+        p_thrd->state = p_thrd->query_state(p_thrd);
+
+        if (p_thrd->state == THRD_STATE_RUNNABLE) {
+            return p_thrd;
+        }
         p_thrd = p_thrd->next;
     }
-
-    return p_thrd;
 }
 
 static void insert_by_prior(struct thread_t **head, struct thread_t *node)

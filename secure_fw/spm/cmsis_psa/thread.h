@@ -29,6 +29,10 @@
 #define THRD_SUCCESS              0
 #define THRD_ERR_GENERIC          1
 
+/* Thread return state */
+#define THRD_READY_TO_RETURN      1
+#define THRD_NOT_READY_TO_RETURN  0
+
 /* Thread entry function type */
 typedef void (*thrd_fn_t)(void *);
 
@@ -36,12 +40,19 @@ typedef void (*thrd_fn_t)(void *);
 #define THRD_GENERAL_EXIT  ((thrd_fn_t)(0xFFFFFFFE))
 
 /* Thread context */
+struct thread_t;
+
+/* Query thread state function type */
+typedef uint32_t (*thrd_cb_t)(struct thread_t *p_thrd);
+
 struct thread_t {
     uint8_t         priority;           /* Priority                          */
     uint8_t         state;              /* State                             */
     uint16_t        flags;              /* Flags and align, DO NOT REMOVE!   */
     void            *p_context_ctrl;    /* Context control (sp, splimit, lr) */
     struct thread_t *next;              /* Next thread in list               */
+    thrd_cb_t       query_state;        /* Query state function pointer      */
+    uint8_t         ready_to_return;    /* Return context if runnable        */
 };
 
 /*
@@ -64,6 +75,7 @@ extern struct thread_t *p_curr_thrd;
                         (p_thrd)->state          = THRD_STATE_CREATING;  \
                         (p_thrd)->flags          = 0;                    \
                         (p_thrd)->p_context_ctrl = p_ctx_ctrl;           \
+                        (p_thrd)->ready_to_return = THRD_NOT_READY_TO_RETURN; \
                     } while (0)
 
 /*
