@@ -110,6 +110,7 @@ struct partition_t {
     void                               *p_metadata;
     struct context_ctrl_t              ctx_ctrl;
     struct thread_t                    thrd;            /* IPC model */
+    uintptr_t                          val_to_ret;
 #else
     uint32_t                           state;           /* SFN model */
 #endif
