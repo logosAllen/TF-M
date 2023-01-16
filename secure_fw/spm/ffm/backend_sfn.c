@@ -149,7 +149,7 @@ uint32_t backend_system_run(void)
     return EXC_RETURN_THREAD_PSP;
 }
 
-psa_signal_t backend_wait(struct partition_t *p_pt, psa_signal_t signal_mask)
+psa_signal_t wait_signal(struct partition_t *p_pt, psa_signal_t signal_mask)
 {
     while (!(p_pt->signals_asserted & signal_mask))
         ;
