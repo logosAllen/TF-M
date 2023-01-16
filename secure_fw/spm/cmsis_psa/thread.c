@@ -24,11 +24,24 @@ static struct thread_t *p_rnbl_head = NULL; /* Point to the first runnable. */
 struct thread_t *thrd_next(void)
 {
     struct thread_t *p_thrd = RNBL_HEAD;
+    uint32_t p_retval = 0;
+    uint8_t ret_state = THRD_RETURN_NOT_ALLOWED;
+
     /*
      * First runnable thread has highest priority since threads are
      * sorted by priority.
      */
-    while (p_thrd && p_thrd->state != THRD_STATE_RUNNABLE) {
+    while (p_thrd) {
+        /* Change thread state if any signal changed */
+        p_thrd->state = p_thrd->query_state(p_thrd, &ret_state, &p_retval);
+
+        if (p_thrd->state == THRD_STATE_RUNNABLE) {
+            if (ret_state == THRD_RETURN_ALLOWED) {
+                tfm_arch_set_context_ret_code(p_thrd->p_context_ctrl, p_retval);
+            }
+            break;
+        }
+
         p_thrd = p_thrd->next;
     }
 
