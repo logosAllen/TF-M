@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,7 +9,6 @@
 #define __CONFIG_PARTITION_ITS_H__
 
 #include "config_tfm.h"
-#include "config_ps.h"
 
 /* Create flash FS if it doesn't exist for Internal Trusted Storage partition */
 #ifndef ITS_CREATE_FLASH_LAYOUT
