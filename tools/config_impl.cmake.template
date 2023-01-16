@@ -8,11 +8,27 @@
 
 ########{{utilities.donotedit_warning}}########
 
-set(CONFIG_TFM_CONNECTION_BASED_SERVICE_API {{config_impl['CONFIG_TFM_CONNECTION_BASED_SERVICE_API']}} PARENT_SCOPE)
+# If this cmake file is included in the root level of a NS build, build will throw out warnings
+# setting won't take effect.
+# Only set those configs with PARENT_SCOPE when it is not included in root level.
+get_directory_property(not_root_level PARENT_DIRECTORY)
 
-set(CONFIG_TFM_PSA_API_SFN_CALL             {{config_impl['CONFIG_TFM_PSA_API_SFN_CALL']}}             PARENT_SCOPE)
-set(CONFIG_TFM_PSA_API_CROSS_CALL           {{config_impl['CONFIG_TFM_PSA_API_CROSS_CALL']}}           PARENT_SCOPE)
-set(CONFIG_TFM_PSA_API_SUPERVISOR_CALL      {{config_impl['CONFIG_TFM_PSA_API_SUPERVISOR_CALL']}}      PARENT_SCOPE)
+if(not_root_level)
+    set(CONFIG_TFM_CONNECTION_BASED_SERVICE_API {{config_impl['CONFIG_TFM_CONNECTION_BASED_SERVICE_API']}} PARENT_SCOPE)
 
-set(CONFIG_TFM_FLIH_API     {{config_impl['CONFIG_TFM_FLIH_API']}}    PARENT_SCOPE)
-set(CONFIG_TFM_SLIH_API     {{config_impl['CONFIG_TFM_SLIH_API']}}    PARENT_SCOPE)
+    set(CONFIG_TFM_PSA_API_SFN_CALL             {{config_impl['CONFIG_TFM_PSA_API_SFN_CALL']}}             PARENT_SCOPE)
+    set(CONFIG_TFM_PSA_API_CROSS_CALL           {{config_impl['CONFIG_TFM_PSA_API_CROSS_CALL']}}           PARENT_SCOPE)
+    set(CONFIG_TFM_PSA_API_SUPERVISOR_CALL      {{config_impl['CONFIG_TFM_PSA_API_SUPERVISOR_CALL']}}      PARENT_SCOPE)
+
+    set(CONFIG_TFM_FLIH_API     {{config_impl['CONFIG_TFM_FLIH_API']}}    PARENT_SCOPE)
+    set(CONFIG_TFM_SLIH_API     {{config_impl['CONFIG_TFM_SLIH_API']}}    PARENT_SCOPE)
+else()
+    set(CONFIG_TFM_CONNECTION_BASED_SERVICE_API {{config_impl['CONFIG_TFM_CONNECTION_BASED_SERVICE_API']}})
+
+    set(CONFIG_TFM_PSA_API_SFN_CALL             {{config_impl['CONFIG_TFM_PSA_API_SFN_CALL']}})
+    set(CONFIG_TFM_PSA_API_CROSS_CALL           {{config_impl['CONFIG_TFM_PSA_API_CROSS_CALL']}})
+    set(CONFIG_TFM_PSA_API_SUPERVISOR_CALL      {{config_impl['CONFIG_TFM_PSA_API_SUPERVISOR_CALL']}})
+
+    set(CONFIG_TFM_FLIH_API     {{config_impl['CONFIG_TFM_FLIH_API']}})
+    set(CONFIG_TFM_SLIH_API     {{config_impl['CONFIG_TFM_SLIH_API']}})
+endif()
