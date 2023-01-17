@@ -4,52 +4,15 @@ TF-M Platforms
 
 .. toctree::
     :maxdepth: 2
-    :caption: arm
 
-    arm/index
-
-.. toctree::
-    :maxdepth: 1
-    :caption: NXP
-    :glob:
-
-    nxp/**
-
-.. toctree::
-    :maxdepth: 1
-    :caption: Cypress
-    :glob:
-
-    cypress/psoc64/index
-
-.. toctree::
-    :maxdepth: 2
-    :caption: STM
-    :glob:
-
-    stm/index
-
-.. toctree::
-    :maxdepth: 1
-    :caption: Nordic
-    :glob:
-
-    nordic_nrf/**
-
-.. toctree::
-    :maxdepth: 1
-    :caption: Laird Connectivity
-    :glob:
-
-    lairdconnectivity/**
-
-.. toctree::
-    :maxdepth: 1
-    :caption: Nuvoton
-    :glob:
-
-    nuvoton/**
+    Arm <arm/index>
+    NXP <nxp/index>
+    Cypress <cypress/index>
+    STMICROELECTRONICS <stm/index>
+    Nordic <nordic_nrf/index>
+    Laird Connectivity <lairdconnectivity/index>
+    Nuvoton <nuvoton/index>
 
 --------------
 
-*Copyright (c) 2020-2021, Arm Limited. All rights reserved.*
+*Copyright (c) 2020-2023, Arm Limited. All rights reserved.*
