@@ -25,6 +25,13 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${RSS_GPT_SUPPORT}>:RSS_GPT_SUPPORT>
 )
 
+#========================= Platform common interface ==========================#
+
+target_include_directories(platform_common_interface
+    INTERFACE
+        platform_common
+)
+
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
@@ -205,6 +212,11 @@ if (TFM_PARTITION_CRYPTO)
             ./device/include
             ./device/config
     )
+
+    target_compile_definitions(platform_crypto_keys
+        PUBLIC
+            ATTEST_KEY_BITS=${ATTEST_KEY_BITS}
+    )
 endif()
 
 #========================= Platform Non-Secure ================================#
@@ -299,6 +311,7 @@ target_compile_options(platform_bl2
 
 target_link_libraries(platform_bl2
     PRIVATE
+        psa_interface
         $<$<AND:$<BOOL:${CONFIG_TFM_BOOT_STORE_MEASUREMENTS}>,$<BOOL:${TFM_PARTITION_MEASURED_BOOT}>>:tfm_boot_status>
 )
 
