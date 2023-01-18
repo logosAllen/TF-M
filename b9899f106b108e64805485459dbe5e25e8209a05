@@ -16,6 +16,46 @@
       "message": "Good idea, IMHO.",
       "revId": "b9899f106b108e64805485459dbe5e25e8209a05",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d7997d_17fdef25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-01-18T16:55:29Z",
+      "side": 1,
+      "message": "It would be nice to also list the idle partition with the list of partitions output by tools/tfm_parse_manifest_list.py, but that looks very difficult.\n\nThis makes the idle partition consistent with the rest from a code perspective.",
+      "revId": "b9899f106b108e64805485459dbe5e25e8209a05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d5fb56_1d8fe7ec",
+        "filename": "secure_fw/partitions/idle_partition/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-01-18T16:55:29Z",
+      "side": 1,
+      "message": "2023?",
+      "range": {
+        "startLine": 3,
+        "startChar": 21,
+        "endLine": 3,
+        "endChar": 25
+      },
+      "revId": "b9899f106b108e64805485459dbe5e25e8209a05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
