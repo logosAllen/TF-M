@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "3d7e4e54d594f368098ec1c14c05982b181da26e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee69cb2_1944b994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-19T03:02:34Z",
+      "side": 1,
+      "message": "Minor question: Are the sender/receiver instances, the receive function and the reply function always in the same domain?",
+      "revId": "3d7e4e54d594f368098ec1c14c05982b181da26e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
