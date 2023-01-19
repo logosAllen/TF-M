@@ -33,6 +33,24 @@
       "message": "Minor question: Are the sender/receiver instances, the receive function and the reply function always in the same domain?",
       "revId": "3d7e4e54d594f368098ec1c14c05982b181da26e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54d9207_f3ba7fa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-19T15:22:38Z",
+      "side": 1,
+      "message": "Yes, in all cases the code that reads from the MHU is called from the interrupt handler, so it\u0027s always privileged and there\u0027s no isolation between MHUs (and it also means all MHU interrupts need to have the same priority to avoid re-entrancy). Same with reply function which is called from the SPM.\n\nThis is fine for the current usage, but a more hardened design would be something like:\n- Immediately call spm_handle_interrupt() in the MHU interrupt handler\n- Mailbox partition is responsible for reading the MHU\n- Change the SPM to send the reply via the mailbox partition instead of directly calling the RPC reply function.\nThat would make it possible to isolate different MHUs by having one mailbox partition per MHU and making the mailbox partitions unpriv and enabling L3 isolation.",
+      "parentUuid": "cee69cb2_1944b994",
+      "revId": "3d7e4e54d594f368098ec1c14c05982b181da26e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
