@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58bc7a2a_b284b446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-01-19T11:54:09Z",
+      "side": 1,
+      "message": "Thanks Summer. could you manually verify that this works correctly on both AN521 and Musca-S1 in particular?\n\nI think we also need to have the CI patches to be updated to fetch mbed tls 3.3.0",
+      "revId": "12fa3178dba8230fa4859245f8353cdb614cf537",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
