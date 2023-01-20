@@ -34,6 +34,24 @@
       "parentUuid": "58bc7a2a_b284b446",
       "revId": "12fa3178dba8230fa4859245f8353cdb614cf537",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90e509a_a85bbf2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-01-20T21:50:42Z",
+      "side": 1,
+      "message": "Thanks - I think we could trigger a CI run with mbed tls 3.3.0 in a staging area, if i remember correctly we did some something similar for last update. probably xinyu could help with the details of how to do it.",
+      "parentUuid": "5e527e0c_675dfb76",
+      "revId": "12fa3178dba8230fa4859245f8353cdb614cf537",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
