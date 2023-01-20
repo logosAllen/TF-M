@@ -58,7 +58,7 @@ SECTIONS
     ASSERT(. <= ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE, ".TFM_VECTORS section size overflow.")
     . = ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE;
 
-#ifdef CONFIG_TFM_USE_TRUSTZONE
+#if defined(CONFIG_TFM_USE_TRUSTZONE) && !defined(TFM_LINKER_VENEERS_LOCATION_END)
     /*
      * Place the CMSE Veneers (containing the SG instruction) after the code, in
      * a separate at least 32 bytes aligned region so that the SAU can
@@ -68,16 +68,17 @@ SECTIONS
     {
         *(.gnu.sgstubs*)
     } > FLASH
-    Image$$ER_VENEER$$Base = ADDR(.gnu.sgstubs);
-    Image$$VENEER_ALIGN$$Limit = ALIGN(TFM_LINKER_VENEERS_ALIGNMENT);
 
     /* GCC always places veneers at the end of .gnu.sgstubs section, so the only
      * way to align the end of .gnu.sgstubs section is to align start of the
      * next section */
-    .copy.table : ALIGN(TFM_LINKER_VENEERS_ALIGNMENT)
-#else
-    .copy.table : ALIGN(4)
+    .sgstubs_end : ALIGN(TFM_LINKER_VENEERS_ALIGNMENT)
+    {
+        sg_end_unused = .;
+    } > FLASH
 #endif
+
+    .copy.table : ALIGN(4)
     {
         __copy_table_start__ = .;
 #ifdef RAM_VECTORS_SUPPORT
@@ -417,6 +418,28 @@ SECTIONS
     Image$$TFM_UNPRIV_CODE$$RO$$Base = ADDR(.TFM_UNPRIV_CODE);
     Image$$TFM_UNPRIV_CODE$$RO$$Limit = ADDR(.TFM_UNPRIV_CODE) + SIZEOF(.TFM_UNPRIV_CODE);
 
+#if defined(CONFIG_TFM_USE_TRUSTZONE) && defined(TFM_LINKER_VENEERS_LOCATION_END)
+    /*
+     * Place the CMSE Veneers (containing the SG instruction) after the code, in
+     * a separate at least 32 bytes aligned region so that the SAU can
+     * programmed to just set this region as Non-Secure Callable.
+     */
+    .gnu.sgstubs TFM_LINKER_VENEERS_START :
+    {
+        *(.gnu.sgstubs*)
+    } > FLASH
+
+    /* GCC always places veneers at the end of .gnu.sgstubs section, so the only
+     * way to align the end of .gnu.sgstubs section is to align start of the
+     * next section */
+    .sgstubs_end TFM_LINKER_VENEERS_END :
+    {
+        sg_end_unused = .;
+    } > FLASH
+
+    ASSERT ((Image$$VENEER_ALIGN$$Limit - Image$$ER_VENEER$$Base) <= TFM_LINKER_VENEERS_SIZE, "Veneer region overflowed")
+#endif
+
 #ifdef RAM_VECTORS_SUPPORT
     .ramVectors (NOLOAD) : ALIGN(TFM_LINKER_RAM_VECTORS_ALIGNMENT)
     {
@@ -503,6 +526,11 @@ SECTIONS
     } > RAM AT> FLASH
 
     ASSERT(S_RAM_CODE_START % 4 == 0, "S_RAM_CODE_START must be divisible by 4")
+#endif
+
+#if defined(CONFIG_TFM_USE_TRUSTZONE)
+    Image$$ER_VENEER$$Base = ADDR(.gnu.sgstubs);
+    Image$$VENEER_ALIGN$$Limit = ADDR(.sgstubs_end);
 #endif
 
     Load$$LR$$LR_NS_PARTITION$$Base = NS_PARTITION_START;
