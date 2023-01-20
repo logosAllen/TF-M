@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4ce4eb_75546fee",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 24
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-20T20:12:08Z",
+      "side": 1,
+      "message": "Add a reference to https://trustedfirmware-a.readthedocs.io/en/latest/getting_started/tools-build.html?highlight\u003dfiptool#building-and-using-the-fip-tool in case the reader isn\u0027t familiar with fiptool",
+      "range": {
+        "startLine": 92,
+        "startChar": 40,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "2c3fce464b9ac3e730fb5b343ff9dc106f0b3516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4cf1b1_d65d33e8",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 24
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-20T20:12:08Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 92,
+        "startChar": 31,
+        "endLine": 92,
+        "endChar": 39
+      },
+      "revId": "2c3fce464b9ac3e730fb5b343ff9dc106f0b3516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f70a8f_dc5fadc0",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 24
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-20T20:12:08Z",
+      "side": 1,
+      "message": "Should it be in double backticks instead of single?",
+      "range": {
+        "startLine": 110,
+        "startChar": 38,
+        "endLine": 110,
+        "endChar": 47
+      },
+      "revId": "2c3fce464b9ac3e730fb5b343ff9dc106f0b3516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba640e1_e07f2b97",
+        "filename": "platform/ext/target/arm/rss/common/fip_parser/gpt.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-20T20:12:08Z",
+      "side": 1,
+      "message": "Should probably be idx + sizeof(gpt_entry_t) \u003c\u003d list_base + atu_slot_size since a whole entry will be read beyond idx.\n\nCould also be better to check just once before the loop that the full size of entries fits.",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 44
+      },
+      "revId": "2c3fce464b9ac3e730fb5b343ff9dc106f0b3516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0d5024_ef5852ad",
+        "filename": "platform/ext/target/arm/rss/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-20T20:12:08Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "2c3fce464b9ac3e730fb5b343ff9dc106f0b3516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7345e8ac_c751f9cc",
+        "filename": "platform/ext/target/arm/rss/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-20T20:12:08Z",
+      "side": 1,
+      "message": "base + base ?",
+      "range": {
+        "startLine": 55,
+        "startChar": 55,
+        "endLine": 55,
+        "endChar": 90
+      },
+      "revId": "2c3fce464b9ac3e730fb5b343ff9dc106f0b3516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240b6a54_7dd73570",
+        "filename": "platform/ext/target/arm/rss/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-20T20:12:08Z",
+      "side": 1,
+      "message": "What does it represent?",
+      "range": {
+        "startLine": 58,
+        "startChar": 28,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "2c3fce464b9ac3e730fb5b343ff9dc106f0b3516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2522ab02_5e6e42b8",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/spi_strataflashj3_flash_lib.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-20T20:12:08Z",
+      "side": 1,
+      "message": "This is a bit unfortunate because it makes it no longer a generic driver. Can it be avoided?",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 70
+      },
+      "revId": "2c3fce464b9ac3e730fb5b343ff9dc106f0b3516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1497f9a9_27d196a9",
+        "filename": "platform/ext/target/arm/rss/common/tfm_hal_platform.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-20T20:12:08Z",
+      "side": 1,
+      "message": "Would be better if this data structure had the correct value for XIP as well. What about the other two functions here using the same value as well?",
+      "range": {
+        "startLine": 65,
+        "startChar": 25,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "2c3fce464b9ac3e730fb5b343ff9dc106f0b3516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
