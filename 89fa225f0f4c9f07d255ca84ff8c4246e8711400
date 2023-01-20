@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e548c099_b98b3548",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-01-20T21:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53072e1e_1b4cf82d",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "89fa225f0f4c9f07d255ca84ff8c4246e8711400",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10a402c4_3761e9be",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-18T09:57:26Z",
       "side": 1,
       "message": "We should add doxygen style documentation for this structure in particular as the fields are not obvious. In general, it would be good to add doxygen style docs to all public functions (if we have time to start with this module and this patch, it would be good).",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "89fa225f0f4c9f07d255ca84ff8c4246e8711400",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775d359a_02000f95",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_dma.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-01-20T21:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a402c4_3761e9be",
       "range": {
         "startLine": 20,
         "startChar": 0,
