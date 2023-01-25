@@ -33,6 +33,24 @@
       "message": "Nice patch. But probably for our IDE it will be necessary to validate patch even if path is not equal to \"DOWNLOAD\". What about:\n\n1. Introducing a new boolean argument to `fetch_remote_library` like `LIB_FORCE_PATCH`. And call apply_patches if `LIB_FORCE_PATCH` is true or \"${${ARG_LIB_SOURCE_PATH_VAR}}\" is equal to \"DOWNLOAD\".\n\nfunction(fetch_remote_library)\n# ...\n  set(oneValueArgs LIB_NAME LIB_SOURCE_PATH_VAR LIB_BINARY_PATH_VAR LIB_BASE_DIR LIB_PATCH_DIR LIB_FORCE_PATCH)\n\n# ...\n\n    if (\"${${ARG_LIB_SOURCE_PATH_VAR}}\" STREQUAL \"DOWNLOAD\")\n        # ... same code\n\n        # Patch library after download\n        set(${ARG_LIB_FORCE_PATCH_VAR} ON CACHE PATH \"Patch library if necessary\" FORCE)\n    endif()\n\n    if (ARG_LIB_PATCH_DIR AND \"${${ARG_LIB_FORCE_PATCH_VAR}}\")\n        # look for patch files\n        file(GLOB PATCH_FILES \"${ARG_LIB_PATCH_DIR}/*.patch\")\n\n        if(PATCH_FILES)\n            # Apply patches for existing sources\n            apply_patches(\"${${ARG_LIB_SOURCE_PATH_VAR}}\" \"${PATCH_FILES}\")\n        endif()\n\n        # Mark that library has been patched\n        set(${ARG_LIB_FORCE_PATCH_VAR} OFF CACHE PATH \"Library has been patched\" FORCE)\n    endif()\n\n\n2. Add library specific configuration variable that will be used like this example for psa_arch_tests library:\nfetch_remote_library(\n    LIB_NAME                psa_arch_tests\n    LIB_SOURCE_PATH_VAR     PSA_ARCH_TESTS_PATH\n    LIB_PATCH_DIR           ${CMAKE_CURRENT_LIST_DIR}\n    LIB_FORCE_PATCH         PSA_ARCH_TESTS_FORCE_PATCH\n    FETCH_CONTENT_ARGS\n        GIT_REPOSITORY      ${PSA_ARCH_TESTS_REMOTE}\n        GIT_TAG             ${PSA_ARCH_TESTS_VERSION}\n        GIT_SHALLOW         FALSE\n        GIT_PROGRESS        TRUE\n        GIT_SUBMODULES      \"\"\n)\n\n# code in config_default.cmake\nset(PSA_ARCH_TESTS_FORCE_PATCH       OFF         CACHE BOOL      \"Patch PSA arch tests library\")\n",
       "revId": "7cc807479dfb8e1919a85e4e3f479a2b71e16067",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3dad59_cb41d0f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-01-25T08:44:16Z",
+      "side": 1,
+      "message": "So by your argument you want the following behavior?\n\nPSA_ARCH_TESTS_PATH\u003d\"Download\"\nDownload and apply patches.\n\nPSA_ARCH_TESTS_PATH\u003d\"/local/path/psa_arch_tests\"\nUse local path unmodified.\n\nPSA_ARCH_TESTS_PATH\u003d\"/local/path/psa_arch_tests\"\nPSA_ARCH_TESTS_FORCE_PATCH\u003dTrue\nUse local path and apply patches.\n\nDoes it make sense to have a switch for each repository download?\nWhat about having a global switch for all downloads.\nFETCH_REMOTE_LIBRARY_APPLY_PATCH\u003dON/OFF?",
+      "parentUuid": "2a4cb9de_abd68ba9",
+      "revId": "7cc807479dfb8e1919a85e4e3f479a2b71e16067",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
