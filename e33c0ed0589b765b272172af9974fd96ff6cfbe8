@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cc60e6_013cd805",
+        "filename": "platform/ext/target/arm/rss/common/cmsis_drivers/Driver_USART_cmsdk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-25T10:08:58Z",
+      "side": 1,
+      "message": "I\u0027ve been updating all the files I\u0027ve edited since 20222, since this patch was originally uploaded then - I\u0027ve seen others just update all the files to 2023, but this is slightly more correct as I understand copyright (though a huge pain to do comparatively)\n\nBut since I\u0027ve now updated the file, it\u0027ll get a 2023 date",
+      "parentUuid": "84166f0a_b575c210",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "e33c0ed0589b765b272172af9974fd96ff6cfbe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5ab8efa_f8db256c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-25T09:40:16Z",
       "side": 1,
       "message": "Should this be checked before setting dev-\u003edata-\u003ebuadrate \u003d buadrate;? As baudrate and bauddiv seem to be coupled\nOr will the whole dev struct be thrown out in the error case?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "e33c0ed0589b765b272172af9974fd96ff6cfbe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc0c56d_903eaa88",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/uart_cmsdk_drv.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-25T10:08:58Z",
+      "side": 1,
+      "message": "So generally we\u0027d avoid changing copied driver files (since then we end up with a bunch of duplicates with slight differences between then).\n\nBut in this case the fix does seem obvious, so I\u0027ll update it.",
+      "parentUuid": "d5ab8efa_f8db256c",
       "range": {
         "startLine": 99,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddee63a_cc78479c",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/uart_cmsdk_drv.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-25T10:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9c7740_18a84435",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 19
+      },
+      "revId": "e33c0ed0589b765b272172af9974fd96ff6cfbe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c82b7012_07619d5f",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-25T09:40:16Z",
       "side": 1,
       "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "e33c0ed0589b765b272172af9974fd96ff6cfbe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7538a9e6_42771ee3",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/uart_cmsdk_drv.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-25T10:08:58Z",
+      "side": 1,
+      "message": "Same as the other one, but not edited :) I do wish that gerrit/git had some better UX for files that were directly copied. It\u0027s fine with moves but won\u0027t indicate that a file is an exact duplicate.",
+      "parentUuid": "c82b7012_07619d5f",
       "range": {
         "startLine": 2,
         "startChar": 22,
