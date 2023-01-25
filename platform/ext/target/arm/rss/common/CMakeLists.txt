@@ -318,7 +318,6 @@ target_compile_definitions(platform_bl2
 
 target_sources(platform_bl1_1
     PRIVATE
-        ./bl1/boot_hal_bl1_1.c
         ./device/source/device_definition.c
         ./device/source/host_device_definition.c
         ./device/source/system_core_init.c
@@ -379,7 +378,6 @@ target_link_libraries(cc312_rom
 
 target_sources(platform_bl1_2
     PRIVATE
-        ./bl1/boot_hal_bl1_2.c
         ./rss_key_derivation.c
 )
 

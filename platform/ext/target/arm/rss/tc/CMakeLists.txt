@@ -78,6 +78,7 @@ target_include_directories(platform_bl2
 
 target_sources(platform_bl1_1
     PRIVATE
+        bl1/boot_hal_bl1_1.c
         host_drivers/cfi_drv.c
         cmsis_drivers/Driver_Flash.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/flash/strata/spi_strataflashj3_flash_lib.c
@@ -95,6 +96,7 @@ target_include_directories(platform_bl1_1_interface
 
 target_include_directories(platform_bl1_2
     PUBLIC
+        ./bl1/boot_hal_bl1_2.c
         ./host_drivers
         ${PLATFORM_DIR}/ext/target/arm/drivers/flash/common
         ${PLATFORM_DIR}/ext/target/arm/drivers/flash/strata
