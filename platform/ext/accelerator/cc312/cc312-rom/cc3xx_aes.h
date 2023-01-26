@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,6 +9,7 @@
 #define CC3XX_AES_H
 
 #include "cc3xx_error.h"
+#include "cc3xx_dev.h"
 
 #include <stdint.h>
 #include <stddef.h>
@@ -44,10 +45,11 @@ typedef enum {
     CC3XX_AES_KEY_ID_USER_KEY = 0xFFU, /*!< Key input into registers manually */
 } cc3xx_aes_key_id_t;
 
-cc3xx_err_t cc3xx_aes(cc3xx_aes_key_id_t key_id, const uint8_t *key,
-                    cc3xx_aes_keysize_t key_size, const uint8_t* in, size_t
-                    in_len, uint8_t* iv, uint8_t *out,
-                    cc3xx_aes_direction_t direction, cc3xx_aes_mode_t mode);
+cc3xx_err_t cc3xx_aes(struct cc3xx_dev_t *dev, cc3xx_aes_key_id_t key_id,
+                      const uint8_t *key, cc3xx_aes_keysize_t key_size,
+                      const uint8_t* in, size_t in_len, uint8_t* iv,
+                      uint8_t *out, cc3xx_aes_direction_t direction,
+                      cc3xx_aes_mode_t mode);
 
 #ifdef __cplusplus
 }
