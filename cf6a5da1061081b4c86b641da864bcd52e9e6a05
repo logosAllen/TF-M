@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0cbd5e_8f32c41b",
+        "filename": "platform/ext/common/tfm_hal_isolation_v8m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-01-26T22:20:21Z",
+      "side": 1,
+      "message": "I realise that this isn\u0027t changed with this patch, but the patch did draw my attention to it.\n\nhttps://tf-m-user-guide.trustedfirmware.org/technical_references/design_docs/ff_isolation.html  in the section titled \"Example Region Numbers under Isolation Level 3\" it says (under the table) that \"This is the configuration chosen by the reference implementation\" and later that \"The default memory map is not involved in this example, because it grants PSA RoT domain program (especially SPM) the ability to access the place not covered in an explicitly defined region. In a system lack of enough MPU regions, the default memory map can be applied, in this case, the whole image layout needs to be audited to find out if the uncovered region contains garbage or gadget data which could provide an attack.\" but it seems that the default memory map actually is used in the reference example code. Is that document out of date, or am I misunderstanding something?",
+      "revId": "cf6a5da1061081b4c86b641da864bcd52e9e6a05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
