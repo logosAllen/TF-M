@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25509cb1_b06dd16f",
+        "filename": "platform/ext/target/arm/rss/common/cmsis_drivers/Driver_MPC.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-01-26T10:37:49Z",
+      "side": 1,
+      "message": "Align with above",
+      "range": {
+        "startLine": 415,
+        "startChar": 39,
+        "endLine": 415,
+        "endChar": 42
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87727761_fab85706",
+        "filename": "platform/ext/target/arm/rss/common/cmsis_drivers/Driver_MPC.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-01-26T10:37:49Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 416,
+        "startChar": 39,
+        "endLine": 416,
+        "endChar": 42
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4943e03a_7bc21bde",
+        "filename": "platform/ext/target/arm/rss/common/cmsis_drivers/Driver_MPC.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-01-26T10:37:49Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 427,
+        "startChar": 36,
+        "endLine": 427,
+        "endChar": 39
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444f217a_dcac26b2",
+        "filename": "platform/ext/target/arm/rss/common/cmsis_drivers/Driver_MPC.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-01-26T10:37:49Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 428,
+        "startChar": 36,
+        "endLine": 428,
+        "endChar": 39
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99465ee6_6302bc78",
+        "filename": "platform/ext/target/arm/rss/common/device/include/device_definition.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-01-26T10:37:49Z",
+      "side": 1,
+      "message": "Header will be included multiple times if MPC_VM0_S, MPC_VM1_S and MPC_SIC_S are defined",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
