@@ -51,6 +51,24 @@
       "parentUuid": "2a4cb9de_abd68ba9",
       "revId": "7cc807479dfb8e1919a85e4e3f479a2b71e16067",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f192d127_75a85ab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-01-26T10:50:56Z",
+      "side": 1,
+      "message": "Good point, what if we will have individual settings and global settings too. So, it will look like this:\n\nFETCH_REMOTE_LIBRARY_APPLY_PATCH\u003dOFF # OFF by default\n\nPSA_ARCH_TESTS_FORCE_PATCH\u003d${FETCH_REMOTE_LIBRARY_APPLY_PATCH} # Use default value\n\nSo, it will be possible to override default behavior for all libraries or for any subset of libraries.",
+      "parentUuid": "9b3dad59_cb41d0f2",
+      "revId": "7cc807479dfb8e1919a85e4e3f479a2b71e16067",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
