@@ -14,16 +14,15 @@
  * limitations under the License.
  */
 
-#ifndef __DEVICE_CFG_H__
-#define __DEVICE_CFG_H__
-
-#include "host_device_cfg.h"
+#ifndef __COMMON_DEVICE_CFG_H__
+#define __COMMON_DEVICE_CFG_H__
 
 /**
- * \file device_cfg.h
+ * \file common_device_cfg.h
  * \brief
- * This is the device configuration file with only used peripherals
+ * This is the common device configuration file with only used peripherals
  * defined and configured via the secure and/or non-secure base address.
+ * These devices are shared between all sub-platforms.
  */
 
 /* ARM Memory Protection Controller (MPC) */
@@ -92,4 +91,4 @@
 #define DMA350_DMA0_CH2_S
 #define DMA350_DMA0_CH3_S
 
-#endif  /* __DEVICE_CFG_H__ */
+#endif  /* __COMMON_DEVICE_CFG_H__ */

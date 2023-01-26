@@ -132,8 +132,7 @@ target_sources(platform_s
     PRIVATE
         cmsis_drivers/Driver_MPC.c
         cmsis_drivers/Driver_PPC.c
-        device/source/device_definition.c
-        device/source/host_device_definition.c
+        device/source/common_device_definition.c
         device/source/system_core_init.c
         libraries/dma350_lib.c
         native_drivers/atu_rss_drv.c
@@ -212,8 +211,7 @@ endif()
 
 target_sources(platform_ns
     PRIVATE
-        device/source/device_definition.c
-        device/source/host_device_definition.c
+        device/source/common_device_definition.c
         device/source/system_core_init.c
         $<$<BOOL:${RSS_DEBUG_UART}>:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_drivers/Driver_USART_cmsdk.c>
         $<$<BOOL:${RSS_DEBUG_UART}>:${PLATFORM_DIR}/ext/target/arm/drivers/usart/cmsdk/uart_cmsdk_drv.c>
@@ -245,8 +243,7 @@ target_include_directories(platform_ns
 target_sources(platform_bl2
     PRIVATE
         tfm_hal_platform_reset.c
-        device/source/device_definition.c
-        device/source/host_device_definition.c
+        device/source/common_device_definition.c
         device/source/system_core_init.c
         $<$<BOOL:${PLATFORM_HAS_BOOT_DMA}>:${CMAKE_CURRENT_SOURCE_DIR}/libraries/dma350_lib.c>
         native_drivers/atu_rss_drv.c
@@ -318,8 +315,7 @@ target_compile_definitions(platform_bl2
 
 target_sources(platform_bl1_1
     PRIVATE
-        ./device/source/device_definition.c
-        ./device/source/host_device_definition.c
+        ./device/source/common_device_definition.c
         ./device/source/system_core_init.c
         ./fip_parser/fip_parser.c
         ./fip_parser/fip_parser.c

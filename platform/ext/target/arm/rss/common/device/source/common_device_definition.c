@@ -23,7 +23,7 @@
  * driver structures.
  */
 
-#include "device_definition.h"
+#include "common_device_definition.h"
 #include "platform_base_address.h"
 
 /* Arm ATU driver structures */

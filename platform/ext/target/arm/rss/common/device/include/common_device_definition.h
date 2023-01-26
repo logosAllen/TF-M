@@ -23,11 +23,10 @@
  * driver structures.
  */
 
-#ifndef __DEVICE_DEFINITION_H__
-#define __DEVICE_DEFINITION_H__
+#ifndef __COMMON_DEVICE_DEFINITION_H__
+#define __COMMON_DEVICE_DEFINITION_H__
 
-#include "device_cfg.h"
-#include "host_device_definition.h"
+#include "common_device_cfg.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -233,4 +232,4 @@ extern struct dma350_ch_dev_t DMA350_DMA0_CH3_DEV_S;
 }
 #endif
 
-#endif  /* __DEVICE_DEFINITION_H__ */
+#endif  /* __COMMON_DEVICE_DEFINITION_H__ */
