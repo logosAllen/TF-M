@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,17 +11,20 @@
 #include "cc3xx_reg_defs.h"
 #include "cc3xx_error.h"
 
-cc3xx_err_t cc3xx_lcs_get(cc3xx_lcs_t* lcs){
+cc3xx_err_t cc3xx_lcs_get(struct cc3xx_dev_t *dev, cc3xx_lcs_t* lcs)
+{
+    struct _cc3xx_reg_map_t *p_cc3xx = (struct _cc3xx_reg_map_t *)dev->cfg->base;
+
     uint32_t code = 0;
 
     /* Wait until the NVM controller is idle */
-    while (! (*CC3XX_REG_NVM_NVM_IS_IDLE & 0b1U)) {}
+    while (! (p_cc3xx->nvm.nvm_is_idle & 0b1U)) {}
 
-    if (! (*CC3XX_REG_NVM_LCS_IS_VALID & 0b1U)) {
+    if (! (p_cc3xx->nvm.lcs_is_valid & 0b1U)) {
         return CC3XX_ERR_INVALID_LCS;
     }
 
-    code = *CC3XX_REG_NVM_LCS_REG & 0b111U;
+    code = p_cc3xx->nvm.lcs_reg & 0b111U;
 
     switch(code) {
         case CC3XX_LCS_CM_CODE:
@@ -43,7 +46,8 @@ cc3xx_err_t cc3xx_lcs_get(cc3xx_lcs_t* lcs){
     return CC3XX_ERR_SUCCESS;
 }
 
-const char* cc3xx_lcs_get_name(cc3xx_lcs_t lcs) {
+const char* cc3xx_lcs_get_name(cc3xx_lcs_t lcs)
+{
     switch(lcs) {
         case cc3xx_lcs_cm:
             return "LCS_CM";

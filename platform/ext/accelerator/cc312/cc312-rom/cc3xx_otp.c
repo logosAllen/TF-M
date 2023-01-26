@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -13,12 +13,19 @@
 #include <stddef.h>
 #include <string.h>
 
-void cc3xx_otp_wait_until_fuse_programming_complete(void) {
-    while (! (*CC3XX_REG_NVM_AIB_FUSE_PROG_COMPLETED & 1)) {}
+void cc3xx_otp_wait_until_fuse_programming_complete(struct cc3xx_dev_t *dev) {
+    struct _cc3xx_reg_map_t *p_cc3xx = (struct _cc3xx_reg_map_t *)dev->cfg->base;
+
+    while (! (p_cc3xx->nvm.aib_fuse_prog_completed & 1)) {}
 }
 
-cc3xx_err_t cc3xx_otp_write(uint8_t *otp_addr, size_t size, const uint8_t *buf)
+cc3xx_err_t cc3xx_otp_write(struct cc3xx_dev_t *dev, uint8_t *otp_addr,
+                            size_t size, const uint8_t *buf)
 {
+    /* TODO refactor this implementation to use the p_cc3xx and not require
+     * addresses as input */
+    struct _cc3xx_reg_map_t *p_cc3xx = (struct _cc3xx_reg_map_t *)dev->cfg->base;
+    (void)p_cc3xx;
     uint32_t* word_ptr;
     uint32_t current_word;
     uint32_t word;
@@ -66,7 +73,7 @@ cc3xx_err_t cc3xx_otp_write(uint8_t *otp_addr, size_t size, const uint8_t *buf)
         memcpy(((uint8_t*)&word) + start_offset, buf + in_done, copy_size);
 
         *word_ptr = word;
-        cc3xx_otp_wait_until_fuse_programming_complete();
+        cc3xx_otp_wait_until_fuse_programming_complete(dev);
 
         in_done += copy_size;
     }
@@ -74,8 +81,13 @@ cc3xx_err_t cc3xx_otp_write(uint8_t *otp_addr, size_t size, const uint8_t *buf)
     return CC3XX_ERR_SUCCESS;
 }
 
-cc3xx_err_t cc3xx_otp_read(const uint8_t *otp_addr, size_t size, uint8_t *buf)
+cc3xx_err_t cc3xx_otp_read(struct cc3xx_dev_t *dev, const uint8_t *otp_addr,
+                           size_t size, uint8_t *buf)
 {
+    /* TODO refactor this implementation to use the p_cc3xx and not require
+     * addresses as input */
+    struct _cc3xx_reg_map_t *p_cc3xx = (struct _cc3xx_reg_map_t *)dev->cfg->base;
+    (void)p_cc3xx;
     uint32_t* word_ptr;
     uint32_t word;
     uint32_t start_offset;

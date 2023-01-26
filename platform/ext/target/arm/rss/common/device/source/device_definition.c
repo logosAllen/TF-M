@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2023 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -529,4 +529,19 @@ struct dma350_ch_dev_t DMA350_DMA0_CH3_DEV_S = {
             .channel = 3},
     .data = {0}
 };
+
+#ifdef CC3XX_S
+static struct cc3xx_dev_cfg_t CC3XX_DEV_CFG_S = {
+    .base = CC3XX_BASE_S,
+    .rng = {
+        .max_attempts = 16,
+        .subsampling_rate = 0x1337,
+        .ring_oscillator_id = 0,
+    }
+};
+struct cc3xx_dev_t CC3XX_DEV_S = {
+    .cfg = &(CC3XX_DEV_CFG_S)
+};
+#endif
+
 #endif
