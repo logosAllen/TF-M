@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2023 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -233,6 +233,12 @@ extern struct dma350_ch_dev_t DMA350_DMA0_CH2_DEV_S;
 #ifdef DMA350_DMA0_CH3_S
 extern struct dma350_ch_dev_t DMA350_DMA0_CH3_DEV_S;
 #endif
+
+#ifdef CC3XX_S
+#include "cc3xx_dev.h"
+extern struct cc3xx_dev_t CC3XX_DEV_S;
+#endif
+
 
 #ifdef __cplusplus
 }
