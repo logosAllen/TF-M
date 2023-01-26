@@ -239,6 +239,12 @@ extern struct dma350_ch_dev_t DMA350_DMA0_CH2_DEV_S;
 extern struct dma350_ch_dev_t DMA350_DMA0_CH3_DEV_S;
 #endif
 
+#ifdef CC3XX_S
+#include "cc3xx_dev.h"
+extern struct cc3xx_dev_t CC3XX_DEV_S;
+#endif
+
+
 #ifdef __cplusplus
 }
 #endif

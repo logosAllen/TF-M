@@ -84,6 +84,9 @@
 /* Arm LCM */
 #define LCM_S
 
+/* Arm CC3XX */
+#define CC3XX_S
+
 /* DMA350 defines */
 #define DMA350_DMA0_S
 #define DMA350_DMA0_CHANNEL_COUNT 4
