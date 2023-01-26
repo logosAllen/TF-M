@@ -116,6 +116,7 @@ target_include_directories(platform_s
         partition
         services/src
         ${PLATFORM_DIR}/..
+        ../../../../accelerator/cc312/cc312-rom/
 )
 
 target_sources(platform_s
@@ -201,6 +202,7 @@ if (TFM_PARTITION_CRYPTO)
             ./native_drivers
             ./device/include
             ./device/config
+            ../../../../accelerator/cc312/cc312-rom/
     )
 endif()
 
@@ -235,6 +237,7 @@ target_include_directories(platform_ns
         device/source/armclang
         native_drivers
         partition
+        ../../../../accelerator/cc312/cc312-rom/
 )
 
 #========================= Platform BL2 =======================================#
@@ -281,6 +284,7 @@ target_include_directories(platform_bl2
         partition
         services/src
         libraries
+        ../../../../accelerator/cc312/cc312-rom/
 
     PRIVATE
         ${PLATFORM_DIR}/..
@@ -344,6 +348,7 @@ target_include_directories(platform_bl1_interface
         ./device/include
         ./native_drivers
         ./fip_parser
+        ../../../../accelerator/cc312/cc312-rom/
 )
 
 target_compile_definitions(platform_bl1
