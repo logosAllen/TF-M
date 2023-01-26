@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2023 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -80,6 +80,9 @@
 
 /* Arm LCM */
 #define LCM_S
+
+/* Arm CC3XX */
+#define CC3XX_S
 
 /* DMA350 defines */
 #define DMA350_DMA0_S
