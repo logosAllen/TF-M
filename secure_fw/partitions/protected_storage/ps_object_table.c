@@ -73,7 +73,7 @@ struct ps_obj_table_t {
 };
 
 #ifdef PS_ENCRYPTION
-static uint8_t ps_table_key_label[] = "table_key_label";
+static const uint8_t ps_table_key_label[] = "table_key_label";
 #endif
 
 /* Object table indexes */
