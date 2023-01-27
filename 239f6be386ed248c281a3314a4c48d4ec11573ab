@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b149341b_3e2be53a",
+        "filename": "platform/ext/target/arm/rss/common/cmsis_drivers/Driver_MPC.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-27T14:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25509cb1_b06dd16f",
+      "range": {
+        "startLine": 415,
+        "startChar": 39,
+        "endLine": 415,
+        "endChar": 42
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87727761_fab85706",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-26T10:37:49Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 416,
+        "startChar": 39,
+        "endLine": 416,
+        "endChar": 42
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95514f1e_674dcab7",
+        "filename": "platform/ext/target/arm/rss/common/cmsis_drivers/Driver_MPC.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-27T14:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87727761_fab85706",
       "range": {
         "startLine": 416,
         "startChar": 39,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2323fbe9_69a915bb",
+        "filename": "platform/ext/target/arm/rss/common/cmsis_drivers/Driver_MPC.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-27T14:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4943e03a_7bc21bde",
+      "range": {
+        "startLine": 427,
+        "startChar": 36,
+        "endLine": 427,
+        "endChar": 39
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "444f217a_dcac26b2",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "872b74ab_fa4ada06",
+        "filename": "platform/ext/target/arm/rss/common/cmsis_drivers/Driver_MPC.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-27T14:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "444f217a_dcac26b2",
+      "range": {
+        "startLine": 428,
+        "startChar": 36,
+        "endLine": 428,
+        "endChar": 39
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99465ee6_6302bc78",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-01-26T10:37:49Z",
       "side": 1,
       "message": "Header will be included multiple times if MPC_VM0_S, MPC_VM1_S and MPC_SIC_S are defined",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "239f6be386ed248c281a3314a4c48d4ec11573ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d756e48d_6aead08b",
+        "filename": "platform/ext/target/arm/rss/common/device/include/device_definition.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-27T14:33:35Z",
+      "side": 1,
+      "message": "Yeah that\u0027s fine, the header guards prevent that being a problem",
+      "parentUuid": "99465ee6_6302bc78",
       "range": {
         "startLine": 185,
         "startChar": 0,
