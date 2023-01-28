@@ -52,6 +52,24 @@
       "parentUuid": "6840b303_1f8eeac4",
       "revId": "748eda0044b1cf9a79c6a7cc58e70c5ccce40804",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d95bd1_16748528",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-01-28T08:02:14Z",
+      "side": 1,
+      "message": "Yes, in this patch only - which means this patch does not work alone.\nI will include(${TFM_TEST_PATH}/config/set_config.cmake) back and remove it in one of the following patches.",
+      "parentUuid": "ec7e4e50_b0fc1467",
+      "revId": "748eda0044b1cf9a79c6a7cc58e70c5ccce40804",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
