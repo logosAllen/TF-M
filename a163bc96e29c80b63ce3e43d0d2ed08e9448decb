@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36cadfaa_63b7f2ff",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-29T02:34:38Z",
+      "side": 1,
+      "message": "Can you move the comment into a separated line?",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 93
+      },
+      "revId": "a163bc96e29c80b63ce3e43d0d2ed08e9448decb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51e0cc45_cd5fd38b",
         "filename": "config/pre_config.cmake",
         "patchSetId": 6
