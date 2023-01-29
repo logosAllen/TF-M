@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f5292c_5d211cc0",
+        "filename": "config/cp_check.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-29T06:00:14Z",
+      "side": 0,
+      "message": "IIUC, probably it should add another check against (FP enabled AND (NOT GNU OR NOT Armclang))",
+      "range": {
+        "startLine": 10,
+        "startChar": 81,
+        "endLine": 10,
+        "endChar": 105
+      },
+      "revId": "47a88f2bdd7757d5119a1bd70ec7a2f97f51bd5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
