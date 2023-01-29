@@ -16,6 +16,24 @@
       "message": "Put a -1 for further discussion.\nIs this location limit specific to Nordic platforms? Would it sound reasonable to add a Nordic specific linker script undert Nodirc folder to implement those requirements?",
       "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb0156d_782acf59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-01-29T12:16:32Z",
+      "side": 1,
+      "message": "That is what we currently have, and we don\u0027t want to keep it this way.\nThis means that we have to keep updating our linker file copy every time the main one is changed to keep up with the changes.\n\nThis is a maintenance burden on us, as well as a source for bugs.\nWe would prefer to have a location specific ifdef in the main one so that we stay up to date on the common changes.\n\nThe reason for this PR is that the current version that we have no longer compiles for Isolation level 2 (or more precise, not level 1).",
+      "parentUuid": "e6ebd9eb_dfd4d110",
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
