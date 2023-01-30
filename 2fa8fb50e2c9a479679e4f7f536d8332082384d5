@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79db08ff_48fcff6e",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-01-30T09:22:34Z",
+      "side": 1,
+      "message": "I understand your point of view. There are indeed several reasons for moving to use builtin keys, some can be deduced by what follows in the doc, but in brief, the most important are:\n\n1. Access those keys uniformly using the PSA Crypto API like other volatile keys, without the need of having special logic for reading keys and loading as volatile\n2. Avoid key duplication in case multiple partitions need to access the same key\n3. Allow access to the NS world suject to policy (using HAL, only S is able to retrieve the key unless some complex logic is added to TF-M)\n4. Avoid TF-M specific implementation and call flows (e.g. what we used to do for HUK KDF)\n5. Follow a correct abstraction that delegates key handling to the key management part of PSA Crypto core (it shouldn\u0027t be up to the TF-M Crypto to perform key handling in this context)\n6. Leverage a capability that PSA Crypto core has, without the need to duplicate such mechanisms in TF-M Crypto shim layer.\n\nWill try to organize this info in this section",
+      "parentUuid": "e6add86e_b1dfe699",
+      "range": {
+        "startLine": 23,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "2fa8fb50e2c9a479679e4f7f536d8332082384d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f1200f3_718c896a",
         "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
         "patchSetId": 1
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "Hmmm, imo, the core/driver concepts are defined by Mbed TLS from the perspective of PSA crypto implementation:\n\"An *implementation* of the PSA Cryptography API is composed of a core and zero or more drivers.\"\n\nCan I suggest to copy this line above here? Therefore, we can only mention \"core\"/\"driver\" in following paragraphs.",
       "parentUuid": "a7ee96aa_20016a72",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "2fa8fb50e2c9a479679e4f7f536d8332082384d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e8659c_81806379",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-01-30T09:22:34Z",
+      "side": 1,
+      "message": "MAkes sense to quote that line from [1] directly here, will change.",
+      "parentUuid": "1a61b0af_f2a9c4e8",
       "range": {
         "startLine": 101,
         "startChar": 12,
