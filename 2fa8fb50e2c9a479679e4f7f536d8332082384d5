@@ -399,6 +399,30 @@
       },
       "revId": "2fa8fb50e2c9a479679e4f7f536d8332082384d5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbfba1e_8f3e071d",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-30T02:20:37Z",
+      "side": 1,
+      "message": "Can those descriptions be added to the callback function declaration?\nFor example, in the callback ops structure:\n\n    struct callback_ops {\n       /*\n        * Loader function of the platform HUK\n        * ...\n        */\n       xx (*tfm_plat_get_huk)(...);\n       /*\n        * ....\n        */\n       xx (*yy)(...);\n    };\n\nPlease note this is a template/example implementation. Those function descriptions are lost if a platform implements its own callbacks.",
+      "parentUuid": "369d715a_a9ca6eef",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "2fa8fb50e2c9a479679e4f7f536d8332082384d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
