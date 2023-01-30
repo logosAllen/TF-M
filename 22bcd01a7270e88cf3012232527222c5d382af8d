@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a80a55d1_631af532",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-01-30T10:43:49Z",
+      "side": 1,
+      "message": "There is really only one platform-specific difference, the location of the veneers. The rest can remain the same.\n\nAn example of something that needs to be updated is the ENABLE_HEAP setting that currently does not compile.\nWhen I tried to look into the history to figure out the correct change to apply I struggled because the linker scripts are now very different.\nThere are a lot of changes that we are missing.\nSometimes these changes are applied to our linker script but most of the time not.\n\nNow we are stuck with a 1.7.0 release that does not compile in isolation level 2 for nordic and laird platforms.\n\nThe null-pointer detection can be applied to the other platforms as well I think. It is just using the MPU to trigger faults on access to address 0.",
+      "parentUuid": "d016da18_d1fa6c87",
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a0158e6_e699b885",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 2
