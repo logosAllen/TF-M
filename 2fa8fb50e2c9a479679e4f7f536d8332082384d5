@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6add86e_b1dfe699",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-30T01:48:26Z",
+      "side": 1,
+      "message": "I\u0027d ask for more details about why the builtin keys must be managed by Crypto service. IIUC, it is the (missing) key point in this document to use Mbed TLS builtin key implementation to replace existing HAL functions.\n\nAlternatively, can it be rephrased that TF-M relies on PSA Crypto service to manage builtin keys (as well as other types of keys)? It might sound more convincing and can skip some explanations.",
+      "parentUuid": "4b36cb74_ea7bd30a",
+      "range": {
+        "startLine": 23,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "2fa8fb50e2c9a479679e4f7f536d8332082384d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f1200f3_718c896a",
         "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
         "patchSetId": 1
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "It\u0027s defined in [1]. This is a description of a driver following the driver spec, it\u0027s assumed that the reader familiarises with [1] before reading this (For the core concept, especially in the Introduction section of [1]).",
       "parentUuid": "cd438222_dd7b5a0a",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "2fa8fb50e2c9a479679e4f7f536d8332082384d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a61b0af_f2a9c4e8",
+        "filename": "docs/technical_references/design_docs/tfm_builtin_keys.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-30T01:48:26Z",
+      "side": 1,
+      "message": "Hmmm, imo, the core/driver concepts are defined by Mbed TLS from the perspective of PSA crypto implementation:\n\"An *implementation* of the PSA Cryptography API is composed of a core and zero or more drivers.\"\n\nCan I suggest to copy this line above here? Therefore, we can only mention \"core\"/\"driver\" in following paragraphs.",
+      "parentUuid": "a7ee96aa_20016a72",
       "range": {
         "startLine": 101,
         "startChar": 12,
