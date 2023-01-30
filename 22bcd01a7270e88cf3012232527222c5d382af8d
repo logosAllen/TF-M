@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d016da18_d1fa6c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-01-30T09:28:24Z",
+      "side": 1,
+      "message": "I don\u0027t it\u0027s a good idea to put too many platform-specific items in the common scripts either.\nThe linker scripts should be platform specific. It couples with the isolation hardware and software settings as well.\nI think the common linker script is suitable only for platforms using SAU, MPU etc... If you have a different HW mechanism for isolations, then it is encouraged to have your own linker scripts and isolation implementations.\nThen you should be able to be decoupled with the common ones.\n\nDo you have any examples where you \"have to keep updating our linker file copy every time the main one is changed to keep up with the changes\"?",
+      "parentUuid": "4f009acc_6694625b",
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a0158e6_e699b885",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 2
