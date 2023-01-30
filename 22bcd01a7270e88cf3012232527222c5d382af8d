@@ -34,6 +34,24 @@
       "parentUuid": "e6ebd9eb_dfd4d110",
       "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f009acc_6694625b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-01-30T06:32:30Z",
+      "side": 1,
+      "message": "Hmmm, I understand your purpose and concern. Whilst it becomes more complex and difficult to maintain this common linker script if all the platform specific changes are moved here.\nI guess the common script is quite stable now (at least for a while). If this common script is changed later, it may still bring troubles to the platform specific part.\n\nIn the meantime, do you think if the current change could be more general?\nFor example, null pointer detection is quite platform specific while it can sound more general to support platform to define the start address of code region.\nBesides, is it possible to enable putting veneer region at an arbitrary address? It can be more general than just putting it at the end of memory space.",
+      "parentUuid": "cdb0156d_782acf59",
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
