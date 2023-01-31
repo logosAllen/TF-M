@@ -12,6 +12,7 @@
 #include "psa/initial_attestation.h"
 #include "psa/crypto.h"
 #include "attest.h"
+#include "config_attest_check.h"
 
 #include "array.h"
 #include "psa/framework_feature.h"
