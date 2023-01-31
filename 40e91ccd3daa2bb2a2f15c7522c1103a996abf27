@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a07a0e_4d6702c4",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 30
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-31T17:42:24Z",
+      "side": 1,
+      "message": "with only one fip, it\u0027s just a no-op",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "40e91ccd3daa2bb2a2f15c7522c1103a996abf27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de2645d_5d7df331",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 30
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-31T17:42:24Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 37
+      },
+      "revId": "40e91ccd3daa2bb2a2f15c7522c1103a996abf27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888ea39e_b93a40b4",
+        "filename": "platform/ext/target/arm/rss/common/device/source/host_device_definition.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-31T17:42:24Z",
+      "side": 1,
+      "message": "Comment needs updating",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "40e91ccd3daa2bb2a2f15c7522c1103a996abf27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5e859c_b721dbcd",
+        "filename": "platform/ext/target/arm/rss/tc/bl2/boot_hal_bl2.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-01-31T17:42:24Z",
+      "side": 1,
+      "message": "const int",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "40e91ccd3daa2bb2a2f15c7522c1103a996abf27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
