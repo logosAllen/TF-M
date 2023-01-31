@@ -12,26 +12,22 @@
 
 /* Create flash FS if it doesn't exist for Internal Trusted Storage partition */
 #ifndef ITS_CREATE_FLASH_LAYOUT
-#pragma message("ITS_CREATE_FLASH_LAYOUT is defaulted to 1. Please check and set it explicitly.")
-#define ITS_CREATE_FLASH_LAYOUT          1
+#error "ITS_CREATE_FLASH_LAYOUT must be explicitly set. Default value: 1."
 #endif
 
 /* Enable emulated RAM FS for platforms that don't have flash for Internal Trusted Storage partition */
 #ifndef ITS_RAM_FS
-#pragma message("ITS_RAM_FS is defaulted to 0. Please check and set it explicitly.")
-#define ITS_RAM_FS                       0
+#error "ITS_RAM_FS must be explicitly set.  Default value: 0."
 #endif
 
 /* Validate filesystem metadata every time it is read from flash */
 #ifndef ITS_VALIDATE_METADATA_FROM_FLASH
-#pragma message("ITS_VALIDATE_METADATA_FROM_FLASH is defaulted to 1. Please check and set it explicitly.")
-#define ITS_VALIDATE_METADATA_FROM_FLASH 1
+#error "ITS_VALIDATE_METADATA_FROM_FLASH must be explicitly set. Default value: 1."
 #endif
 
 /* The maximum asset size to be stored in the Internal Trusted Storage */
 #ifndef ITS_MAX_ASSET_SIZE
-#pragma message("ITS_MAX_ASSET_SIZE is defaulted to 512. Please check and set it explicitly.")
-#define ITS_MAX_ASSET_SIZE               512
+#error "ITS_MAX_ASSET_SIZE must be explicitly set. Default value: 0x200."
 #endif
 
 /*
@@ -39,20 +35,17 @@
  * (Default to the max asset size so that all requests can be handled in one iteration.)
  */
 #ifndef ITS_BUF_SIZE
-#pragma message("ITS_BUF_SIZE is defaulted to ITS_MAX_ASSET_SIZE. Please check and set it explicitly.")
-#define ITS_BUF_SIZE                     ITS_MAX_ASSET_SIZE
+#error "ITS_BUF_SIZE must be explicitly set. Default value: ITS_MAX_ASSET_SIZE."
 #endif
 
 /* The maximum number of assets to be stored in the Internal Trusted Storage */
 #ifndef ITS_NUM_ASSETS
-#pragma message("ITS_NUM_ASSETS is defaulted to 10. Please check and set it explicitly.")
-#define ITS_NUM_ASSETS                   10
+#error "ITS_NUM_ASSETS must be explicitly set. Default value: 10."
 #endif
 
 /* The stack size of the Internal Trusted Storage Secure Partition */
 #ifndef ITS_STACK_SIZE
-#pragma message("ITS_STACK_SIZE is defaulted to 0x720. Please check and set it explicitly.")
-#define ITS_STACK_SIZE                   0x720
+#error "ITS_STACK_SIZE must be explicitly set. Default value: 0X720."
 #endif
 
 #endif /* __CONFIG_PARTITION_ITS_H__ */
