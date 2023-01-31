@@ -7,9 +7,11 @@
  *
  */
 #include <string.h>
-#include "config_its.h"
-#include "tfm_internal_trusted_storage.h"
 
+#include "config_tfm.h"
+#include "config_its_check.h"
+
+#include "tfm_internal_trusted_storage.h"
 #include "tfm_hal_its.h"
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 #include "tfm_hal_ps.h"
