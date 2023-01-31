@@ -5,9 +5,10 @@
  *
  */
 
-#include "config_platform.h"
-#include "platform_sp.h"
+#include "config_tfm.h"
+#include "config_platform_check.h"
 
+#include "platform_sp.h"
 #include "tfm_platform_system.h"
 #include "load/partition_defs.h"
 #include "psa_manifest/pid.h"
