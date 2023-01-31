@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f3cd12_106e4344",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-31T17:41:49Z",
+      "side": 1,
+      "message": "This should work for any derivation key. Is this comment correct?",
+      "range": {
+        "startLine": 149,
+        "startChar": 18,
+        "endLine": 149,
+        "endChar": 21
+      },
+      "revId": "3f067e350e01beffaaa120da27421b176a408b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7e7bc1_b7be13bb",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-31T17:41:49Z",
+      "side": 1,
+      "message": "I think just swapping to psa and not providing the option might be easier - Is there a particular reason to leave the legacy option?",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "3f067e350e01beffaaa120da27421b176a408b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
