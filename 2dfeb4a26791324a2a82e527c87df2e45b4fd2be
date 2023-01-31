@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f994c743_9300a817",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2023-01-31T12:03:16Z",
+      "side": 1,
+      "message": "Since this is a register mapping variable does it make sense to be volatile? \nI am a bit concerned of what the compiler will do when it waits for the crypto_busy thing. Ignoring this will be a serious bug.",
+      "revId": "2dfeb4a26791324a2a82e527c87df2e45b4fd2be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
