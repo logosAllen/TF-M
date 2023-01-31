@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1f3ed1_d351ee76",
+        "filename": "platform/ext/target/arm/rss/common/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-31T16:30:28Z",
+      "side": 1,
+      "message": "This has changed from PSA_KEY_USAGE_VERIFY_HASH to PSA_KEY_USAGE_DERIVE. If it\u0027s being shared between the host keys then it shouldn\u0027t be named with the _s, it should be general.",
+      "range": {
+        "startLine": 265,
+        "startChar": 43,
+        "endLine": 265,
+        "endChar": 63
+      },
+      "revId": "8c638ab7e710c3227aeba48f77cf8218165231ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87ae3ba_71a0abfb",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-31T16:30:28Z",
+      "side": 1,
+      "message": "why g_? I can\u0027t work it out from context",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "8c638ab7e710c3227aeba48f77cf8218165231ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48de0d50_89eb5547",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-31T16:30:28Z",
+      "side": 1,
+      "message": "This should have a check on the key location - the builtin_key_loader shouldn\u0027t be running init functions for keys with different locations, which might not even have an init function etc (but still need to be in that list).",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 2
+      },
+      "revId": "8c638ab7e710c3227aeba48f77cf8218165231ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
