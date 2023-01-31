@@ -34,6 +34,24 @@
       "parentUuid": "f994c743_9300a817",
       "revId": "2dfeb4a26791324a2a82e527c87df2e45b4fd2be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f260588_b71613a2",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-01-31T13:28:33Z",
+      "side": 1,
+      "message": "All of the indiviual members of the map are volatile via the CMSIS-standard __IM, __IOM and __OM types.\n\nThis pattern is standard among the device drivers we use - I suspect the reason not to expose the register map like that is that the cc3xx_dev_t is the interface to (and the configuration of) the device, so by doing it this we don\u0027t expose the actual registers outside the driver, allowing changes to the register map without interface incompatibility (Unlikely that we\u0027d end up updating the register map in this case I know). I\u0027d prefer to keep it aligned to the other drivers since it\u0027s not particularly onerous to have this statement at the start of functions.",
+      "parentUuid": "e082e0a8_d871adaa",
+      "revId": "2dfeb4a26791324a2a82e527c87df2e45b4fd2be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
