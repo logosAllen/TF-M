@@ -16,6 +16,11 @@ set(CONFIG_TFM_SPM_BACKEND                 "SFN" CACHE STRING "The SPM backend [
 ############################ PARTITION CONFIGURATION  ##########################
 
 set(TFM_PARTITION_CRYPTO                   ON    CACHE BOOL "Enable Crypto partition")
+# Profile Small assigns a much smller heap size for backend crypto library as
+# asymmetric cryptography is not enabled.
+# Assign 0x200 bytes for each operation and totally 0x800 byets for max 4
+# concurrent operation as set in CRYPTO_CONC_OPER_NUM above
+set(CRYPTO_ENGINE_BUF_SIZE                 0x400 CACHE STRING    "Heap size for the crypto backend")
 set(TFM_PARTITION_INTERNAL_TRUSTED_STORAGE ON    CACHE BOOL "Enable Internal Trusted Storage partition")
 set(TFM_PARTITION_PLATFORM                 OFF   CACHE BOOL "Enable the TF-M Platform partition")
 set(TFM_PARTITION_PROTECTED_STORAGE        OFF   CACHE BOOL "Enable Protected Storage partition")
