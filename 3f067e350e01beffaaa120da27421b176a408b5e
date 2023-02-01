@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9cafead_596d8feb",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-01T09:12:43Z",
+      "side": 1,
+      "message": "Correct, the comment is wrong. will change.",
+      "parentUuid": "22f3cd12_106e4344",
+      "range": {
+        "startLine": 149,
+        "startChar": 18,
+        "endLine": 149,
+        "endChar": 21
+      },
+      "revId": "3f067e350e01beffaaa120da27421b176a408b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e7e7bc1_b7be13bb",
         "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-31T17:41:49Z",
       "side": 1,
       "message": "I think just swapping to psa and not providing the option might be easier - Is there a particular reason to leave the legacy option?",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "3f067e350e01beffaaa120da27421b176a408b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85da90df_bf836eb0",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-01T09:12:43Z",
+      "side": 1,
+      "message": "it was mainly for performance. PSA interface introduced quite a few overhead in terms of calls (and layers traversed) while mbedtls_hkdf() is quite straightforward. So I thought if a platform is indeed based on mbedtls, it might just want to call that function.\n\nOf course this won\u0027t work well when the key derivation is accelerated by hardware, but for the time being key derivation psa api don\u0027t support yet drivers acceleration from what I can understand from reading the source code.",
+      "parentUuid": "8e7e7bc1_b7be13bb",
       "range": {
         "startLine": 195,
         "startChar": 1,
