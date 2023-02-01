@@ -69,6 +69,24 @@
       "message": "Hi Summer, just a reminder, if you could provide some verification of this patch (triggering a manual pipeline with mbed tls 3.3.0, for example), it should be enough as a verification step. Also maybe running manually on musca-s1 to double check that particular configuration (both enabling and disabling the PAS Crypto driver API for CryptoCell).",
       "revId": "12fa3178dba8230fa4859245f8353cdb614cf537",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28971e0_4442603d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-02-01T08:53:10Z",
+      "side": 1,
+      "message": "Thanks Antonio, I will manually verify it on musca s1 board and also trigger CI to verify other boards too ~",
+      "parentUuid": "8726934a_bfeb76bc",
+      "revId": "12fa3178dba8230fa4859245f8353cdb614cf537",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
