@@ -159,6 +159,30 @@
       },
       "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d07e31c_4a829f8a",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-01T13:06:56Z",
+      "side": 1,
+      "message": "Ken. I don\u0027t understand how you can comment out the lines from 514~550.\nThat includes the placement of the veneers.\n\nIf I remove 515~550 I get this error:\nno address assigned to the veneers output section .gnu.sgstubs.\n\nIf I remove the first part, 515~524 I get this error:\naddress 0x20007c20 of bin/tfm_s.axf section `.gnu.sgstubs\u0027 is not within region `FLASH\u0027\nbin/tfm_s.axf section `.sg_end_dummy\u0027 will not fit in region `FLASH\u0027\naddress 0x20007c20 of bin/tfm_s.axf section `.gnu.sgstubs\u0027 is not within region `FLASH\u0027\nERROR: CMSE stub (.gnu.sgstubs section) too far (0x20007c00) from destination (0x12620)",
+      "parentUuid": "def15bfc_36c3b6d4",
+      "range": {
+        "startLine": 516,
+        "startChar": 17,
+        "endLine": 516,
+        "endChar": 23
+      },
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
