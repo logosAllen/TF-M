@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0800db7_6f3fd5b0",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-01T07:28:33Z",
+      "side": 1,
+      "message": "uintptr_t may be proper, the return value may be various types: a value, a pointer. Here is the logic layer, hence we use uintptr_t to get the longest  number bandwidth.\n\nBut as the hardware bandwidth is 32bit, hence the hardware related context member is defined as uint32_t, there would be a type cast when setting uintptr_t to uint32_t. When hardware changes bandwidth to other values (16 or 64), we just need to update hardware sources code and no touching on logic layer sources.",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 11
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8222eb85_78540223",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-01T07:28:33Z",
+      "side": 1,
+      "message": "I was thinking if we need to rename this to:\n\nTHRD_STATE_BLOCK_BY_API, because the block here is set by caller initiatively.\n\nAnd also think if there are some unused values, we can depricate them.\n\nFor useful definitions, check if we could define them as bits. Bit is easy for calculating deltas, which MAY ease the delta operations:\n\n   if (curr - prev \u003d\u003d THRD_STATE_RUNABLE) /* From API BLOCK to runable, check if a return value to be set */",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a848d19_c53a53fb",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-01T07:28:33Z",
+      "side": 1,
+      "message": "Is this related to \u0027State codes\u0027 above?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad5aa11_3abaefc2",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-01T07:28:33Z",
+      "side": 1,
+      "message": ", uintptr_t *p_retval) /* To set return values. */",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e56893_0a14ebec",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-01T07:28:33Z",
+      "side": 1,
+      "message": "Query decided state from owner",
+      "range": {
+        "startLine": 54,
+        "startChar": 43,
+        "endLine": 54,
+        "endChar": 71
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be79bd0_74c5be2b",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-01T07:28:33Z",
+      "side": 1,
+      "message": "no need to add this one.",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c3b722_5fbf3a97",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-01T07:28:33Z",
+      "side": 1,
+      "message": "check if need to define one function to operate signals. The name can be:\n\n  assert_clear_signals\n  operate_signals -- not good, purpose is not clear enough?\n  any other suggestions?\n\nThis function can be used to assert or clear signals.",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 20
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383ff42b_509e9a73",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-01T07:28:33Z",
+      "side": 1,
+      "message": "you can use a pointer to hold the return value, and the \u0027state\u0027 to decide if setting return value is needed.\n\nReminder: psa_close do not need to return a value, check if this needs to be considerate.",
+      "range": {
+        "startLine": 246,
+        "startChar": 38,
+        "endLine": 246,
+        "endChar": 44
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
