@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "989acc31_a198a856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-01T15:53:12Z",
+      "side": 1,
+      "message": "This is required for newer versions of mcuboot only. To be unblocked only when mcuboot tag gets updated to the new release. Mark -1 to block accidental merges.",
+      "revId": "993d7582b4a7e8f7bdef00bf0596b0bba89c435d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
