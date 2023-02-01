@@ -183,6 +183,29 @@
       },
       "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fbe956_989fca97",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-01T09:38:53Z",
+      "side": 1,
+      "message": "Suggest to use “goto” with caution when unnecessary. Maybe replaced by the following code.\ndo {\n    if (signal_ret) {\n        if (signal_ret \u003d\u003d TFM_IPC_REPLY_SIGNAL) {\n            /* Return the status. */\n            p_pt-\u003esignals_asserted \u0026\u003d ~TFM_IPC_REPLY_SIGNAL;\n        } else {\n            /* Return the asserted signal. */\n            p_pt-\u003eval_to_ret \u003d signal_ret;\n        }\n\n        p_pt-\u003esignals_waiting \u003d (p_pt-\u003esignals_waiting \u003d\u003d PSA_WAIT_ANY) ?\n                        0 : (p_pt-\u003esignals_waiting \u0026 (~signal_ret));\n\n        ret \u003d THRD_STATE_RUNNABLE;\n        p_thrd-\u003eready_to_return \u003d THRD_READY_TO_RETURN;\n        break;\n    }\n\n    /* If no waiting signal is asserted, block the thread. */\n    if (p_pt-\u003esignals_waiting !\u003d 0) {\n        ret \u003d THRD_STATE_BLOCK;\n    }\n} while (0);\n\nCRITICAL_SECTION_LEAVE(cs_assert);\nreturn ret;",
+      "range": {
+        "startLine": 275,
+        "startChar": 13,
+        "endLine": 275,
+        "endChar": 17
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
