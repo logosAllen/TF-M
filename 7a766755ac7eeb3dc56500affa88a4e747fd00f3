@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449c8204_d975b779",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-01T15:52:06Z",
+      "side": 1,
+      "message": "This is wrong as well, obviously :) need to use the correct define",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "7a766755ac7eeb3dc56500affa88a4e747fd00f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
