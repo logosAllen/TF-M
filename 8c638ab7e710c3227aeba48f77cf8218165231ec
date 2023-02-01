@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab3af68_33578c5c",
+        "filename": "platform/ext/target/arm/rss/common/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-01T10:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b7a993f_5035362c",
+      "range": {
+        "startLine": 265,
+        "startChar": 43,
+        "endLine": 265,
+        "endChar": 63
+      },
+      "revId": "8c638ab7e710c3227aeba48f77cf8218165231ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f87ae3ba_71a0abfb",
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "you\u0027re right, will change.",
       "parentUuid": "48de0d50_89eb5547",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 2
+      },
+      "revId": "8c638ab7e710c3227aeba48f77cf8218165231ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6572a7_559cb84c",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-01T10:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e0b930_240e7347",
       "range": {
         "startLine": 180,
         "startChar": 0,
