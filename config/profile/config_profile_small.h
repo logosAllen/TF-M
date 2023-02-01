@@ -24,9 +24,6 @@
 
 /* Crypto Partition Configs */
 
-/* Heap size for the crypto backend */
-#define CRYPTO_ENGINE_BUF_SIZE                 0x400
-
 /* The max number of concurrent operations that can be active (allocated) at any time in Crypto */
 #define CRYPTO_CONC_OPER_NUM                   4
 

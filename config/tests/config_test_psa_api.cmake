@@ -34,6 +34,11 @@ if ("${TEST_PSA_API}" STREQUAL "STORAGE")
     set(TFM_PARTITION_PLATFORM                 ON       CACHE BOOL      "Enable Platform partition")
 endif()
 
+# CRYPTO_ENGINE_BUF_SIZE needs to be much larger for PSA API tests.
+if(NOT (CRYPTO_ENGINE_BUF_SIZE GREATER 0x5000))
+    set(CRYPTO_ENGINE_BUF_SIZE                 0x5000   CACHE STRING    "Heap size for the crypto backend")
+endif()
+
 target_compile_definitions(tfm_config
     INTERFACE
         $<$<STREQUAL:${TEST_PSA_API},CRYPTO>:TEST_PSA_API_CRYPTO>

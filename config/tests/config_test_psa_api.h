@@ -24,12 +24,6 @@
 
 /* Crypto Partition Configs */
 
-/*
- * Heap size for the crypto backend
- * CRYPTO_ENGINE_BUF_SIZE needs to be much larger for PSA API tests.
- */
-#define CRYPTO_ENGINE_BUF_SIZE                 0x5000
-
 /* The max number of concurrent operations that can be active (allocated) at any time in Crypto */
 #define CRYPTO_CONC_OPER_NUM                   8
 
