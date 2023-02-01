@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0278579d_764f99dc",
+        "filename": "platform/ext/target/arm/rss/common/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-01T09:15:23Z",
+      "side": 1,
+      "message": "sorry, will double check again. I thought I had read correctly the original function but might have misunderstood this part.",
+      "parentUuid": "1a1f3ed1_d351ee76",
+      "range": {
+        "startLine": 265,
+        "startChar": 43,
+        "endLine": 265,
+        "endChar": 63
+      },
+      "revId": "8c638ab7e710c3227aeba48f77cf8218165231ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f87ae3ba_71a0abfb",
         "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
         "patchSetId": 3
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f37d2082_279909fa",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-01T09:15:23Z",
+      "side": 1,
+      "message": "It\u0027s just a prefix to identify non-local variables (i.e. globals) accessed by the function. I think it helps when reading the code to understand the type of accesses in a simple way.",
+      "parentUuid": "f87ae3ba_71a0abfb",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "8c638ab7e710c3227aeba48f77cf8218165231ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48de0d50_89eb5547",
         "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2023-01-31T16:30:28Z",
       "side": 1,
       "message": "This should have a check on the key location - the builtin_key_loader shouldn\u0027t be running init functions for keys with different locations, which might not even have an init function etc (but still need to be in that list).",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 2
+      },
+      "revId": "8c638ab7e710c3227aeba48f77cf8218165231ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e0b930_240e7347",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-01T09:15:23Z",
+      "side": 1,
+      "message": "you\u0027re right, will change.",
+      "parentUuid": "48de0d50_89eb5547",
       "range": {
         "startLine": 180,
         "startChar": 0,
