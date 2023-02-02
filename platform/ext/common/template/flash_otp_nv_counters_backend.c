@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -311,7 +311,11 @@ enum tfm_plat_err_t write_otp_nv_counters_flash(uint32_t offset, const void *dat
     size_t end;
     size_t input_idx = 0;
     size_t input_copy_size;
+#if (TFM_HAL_ITS_PROGRAM_UNIT == 1)
+    uint8_t *swap_count;
+#else
     uint32_t *swap_count;
+#endif
     uint8_t swap_count_buf[TFM_HAL_ITS_PROGRAM_UNIT];
 
     start = round_down(offset, TFM_OTP_NV_COUNTERS_SECTOR_SIZE);
@@ -428,13 +432,19 @@ enum tfm_plat_err_t write_otp_nv_counters_flash(uint32_t offset, const void *dat
     }
 
 #if (TFM_HAL_ITS_PROGRAM_UNIT == 1)
-    swap_count = (uint32_t*)(swap_count_buf);
+    swap_count = (uint8_t*)(swap_count_buf);
 #else
     swap_count = (uint32_t*)(swap_count_buf + (offsetof(struct flash_otp_nv_counters_region_t, swap_count) %
                                                TFM_HAL_ITS_PROGRAM_UNIT));
 #endif
+
     *swap_count += 1;
+
+#if (TFM_HAL_ITS_PROGRAM_UNIT == 1)
+    if (*swap_count == UINT8_MAX) {
+#else
     if (*swap_count == UINT32_MAX) {
+#endif
         *swap_count = 1;
     }
     err = (enum tfm_plat_err_t)OTP_NV_COUNTERS_FLASH_DEV.ProgramData(TFM_OTP_NV_COUNTERS_AREA_ADDR +
