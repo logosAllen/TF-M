@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "214bcd32_8ebfdfd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-02T16:29:32Z",
+      "side": 1,
+      "message": "I have tried to remove the duplication as much as possible.\n\nI cannot make it go away completely. In order to put it in a different location in flash it has to be in a different location in the linker script.\n\nAlso our alignment is more complicated compared to the standard one.\nWhere the ARM SAU allows you more freedom the NRF SPU is more restrictive.\nWe need to place it at the end of a 32KB / 16 KB aligned flash page.\nThe expression is therefore more complicated than a simple address alignment on 32 bytes.\n\nI have made them as similar as possible otherwise.",
+      "parentUuid": "633371a3_4cb0173b",
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd978457_bb7361b2",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 2
@@ -139,6 +157,30 @@
       "writtenOn": "2023-02-02T09:32:08Z",
       "side": 1,
       "message": "IIUC, the general idea is that the actual code shall start at a particular place.\nInstead of adding padding in vector section, what about specifying the start address of code section in flash? It can be more general and decouple the detailed platform specific limitation.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 44
+      },
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81eaa24_4ccecf25",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-02T16:29:32Z",
+      "side": 1,
+      "message": "Thank you for the feedback.\n\nI\u0027ve taken this part of the patch as a separate commit:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19187",
+      "parentUuid": "dd978457_bb7361b2",
       "range": {
         "startLine": 56,
         "startChar": 12,
@@ -305,6 +347,30 @@
       "side": 1,
       "message": "Now I now what is going, I split the changes into 5 commits, so with just this change the nordic platform will not be using this linker file.\n\nYou need to take the last commit in the relation chain:\nUse this https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/18939",
       "parentUuid": "e5c35721_3c36d600",
+      "range": {
+        "startLine": 516,
+        "startChar": 17,
+        "endLine": 516,
+        "endChar": 23
+      },
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95927729_a8c6475f",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-02T16:29:32Z",
+      "side": 1,
+      "message": "Update:\n\nBy moving it further up the linker script, before all of the RAM / DATA sections I no longer required the sg_start_dummy section.\nIt is now removed.",
+      "parentUuid": "570dd6dd_fb06cb6c",
       "range": {
         "startLine": 516,
         "startChar": 17,
