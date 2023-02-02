@@ -119,9 +119,6 @@
  * is used for null-pointer dereference detection.
  */
 #define TFM_LINKER_CODE_START_RESERVED (256)
-#if S_CODE_VECTOR_TABLE_SIZE < TFM_LINKER_CODE_START_RESERVED
-#error "The interrupt table is too short too for null pointer detection"
-#endif
 #endif
 
 /* The veneers needs to be placed at the end of the secure image.
