@@ -70,6 +70,24 @@
       "parentUuid": "7f260588_b71613a2",
       "revId": "2dfeb4a26791324a2a82e527c87df2e45b4fd2be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953a26db_a4de42e8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2023-02-02T09:35:40Z",
+      "side": 1,
+      "message": "Thank you for the explanation Raef ;) You are right that since all the members of the struct are volatile my concern is not applicable here.\nAnd I understand that you would like to follow the same approach as other drivers.\n\nLet me ask another question, I saw that you now pass the device object as a function argument. Is there any plan for a device to have multiple instances of CryptoCell or is this also to make the driver closer to the other drivers in the system?",
+      "parentUuid": "09d831c0_5e1e7ade",
+      "revId": "2dfeb4a26791324a2a82e527c87df2e45b4fd2be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
