@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "317bcf74_f3cf58a9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-02T09:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0800db7_6f3fd5b0",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 11
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8222eb85_78540223",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-01T07:28:33Z",
       "side": 1,
       "message": "I was thinking if we need to rename this to:\n\nTHRD_STATE_BLOCK_BY_API, because the block here is set by caller initiatively.\n\nAnd also think if there are some unused values, we can depricate them.\n\nFor useful definitions, check if we could define them as bits. Bit is easy for calculating deltas, which MAY ease the delta operations:\n\n   if (curr - prev \u003d\u003d THRD_STATE_RUNABLE) /* From API BLOCK to runable, check if a return value to be set */",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8db9c14_e7bb5390",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-02T09:32:44Z",
+      "side": 1,
+      "message": "Not necessary now.",
+      "parentUuid": "8222eb85_78540223",
       "range": {
         "startLine": 17,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4776554_d58fe55f",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-02T09:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a848d19_c53a53fb",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ad5aa11_3abaefc2",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-01T07:28:33Z",
       "side": 1,
       "message": ", uintptr_t *p_retval) /* To set return values. */",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2aeef6_974b3e0f",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-02T09:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad5aa11_3abaefc2",
       "range": {
         "startLine": 46,
         "startChar": 47,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9031a52_b6e87ee1",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-02T09:32:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5e56893_0a14ebec",
+      "range": {
+        "startLine": 54,
+        "startChar": 43,
+        "endLine": 54,
+        "endChar": 71
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be79bd0_74c5be2b",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-02-01T07:28:33Z",
       "side": 1,
       "message": "no need to add this one.",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2508f3_4f948872",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-02T09:32:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8be79bd0_74c5be2b",
       "range": {
         "startLine": 55,
         "startChar": 20,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ee45821_c1124f63",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-02T09:32:44Z",
+      "side": 1,
+      "message": "I use wait/assert signals. Can be optimized.",
+      "parentUuid": "b3c3b722_5fbf3a97",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 20
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "383ff42b_509e9a73",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 1
@@ -175,6 +343,30 @@
       "writtenOn": "2023-02-01T07:28:33Z",
       "side": 1,
       "message": "you can use a pointer to hold the return value, and the \u0027state\u0027 to decide if setting return value is needed.\n\nReminder: psa_close do not need to return a value, check if this needs to be considerate.",
+      "range": {
+        "startLine": 246,
+        "startChar": 38,
+        "endLine": 246,
+        "endChar": 44
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ea12b9_1f33f9c7",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-02T09:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383ff42b_509e9a73",
       "range": {
         "startLine": 246,
         "startChar": 38,
@@ -198,6 +390,30 @@
       "writtenOn": "2023-02-01T09:38:53Z",
       "side": 1,
       "message": "Suggest to use “goto” with caution when unnecessary. Maybe replaced by the following code.\ndo {\n    if (signal_ret) {\n        if (signal_ret \u003d\u003d TFM_IPC_REPLY_SIGNAL) {\n            /* Return the status. */\n            p_pt-\u003esignals_asserted \u0026\u003d ~TFM_IPC_REPLY_SIGNAL;\n        } else {\n            /* Return the asserted signal. */\n            p_pt-\u003eval_to_ret \u003d signal_ret;\n        }\n\n        p_pt-\u003esignals_waiting \u003d (p_pt-\u003esignals_waiting \u003d\u003d PSA_WAIT_ANY) ?\n                        0 : (p_pt-\u003esignals_waiting \u0026 (~signal_ret));\n\n        ret \u003d THRD_STATE_RUNNABLE;\n        p_thrd-\u003eready_to_return \u003d THRD_READY_TO_RETURN;\n        break;\n    }\n\n    /* If no waiting signal is asserted, block the thread. */\n    if (p_pt-\u003esignals_waiting !\u003d 0) {\n        ret \u003d THRD_STATE_BLOCK;\n    }\n} while (0);\n\nCRITICAL_SECTION_LEAVE(cs_assert);\nreturn ret;",
+      "range": {
+        "startLine": 275,
+        "startChar": 13,
+        "endLine": 275,
+        "endChar": 17
+      },
+      "revId": "5c72446006950e8e94f848d90a74dbcd1b1c7664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7699419d_80d6df1f",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-02T09:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40fbe956_989fca97",
       "range": {
         "startLine": 275,
         "startChar": 13,
