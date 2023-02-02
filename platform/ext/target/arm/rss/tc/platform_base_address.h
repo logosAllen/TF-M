@@ -53,6 +53,12 @@
 #define RSS_DEBUG_UART0_BASE_NS          0xE0305000 /* Debug UART attached to RSS subsystem */
 #define RSS_DEBUG_UART0_BASE_S           0xF0305000 /* Debug UART attached to RSS subsystem */
 
+#ifdef RSS_DEBUG_UART
+#define RSS_STD_UART_BASE                RSS_DEBUG_UART0_BASE_S
+#else
+#define RSS_STD_UART_BASE                HOST_UART0_BASE_NS
+#endif
+
 /* SIC -- 1 MiB */
 #define MPC_SIC_RANGE_BASE_NS            (SIC_HOST_BASE_NS)
 #define MPC_SIC_RANGE_LIMIT_NS           (SIC_HOST_BASE_NS + SIC_MAPPABLE_SIZE-1)
