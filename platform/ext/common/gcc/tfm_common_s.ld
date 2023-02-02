@@ -58,6 +58,11 @@ SECTIONS
     ASSERT(. <= ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE, ".TFM_VECTORS section size overflow.")
     . = ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE;
 
+    .TFM_CODE_START :
+    {
+        . = MAX(., TFM_LINKER_CODE_START_RESERVED);
+    } > FLASH
+
 #if defined(CONFIG_TFM_USE_TRUSTZONE) && !defined(TFM_LINKER_VENEERS_LOCATION_END)
     /*
      * Place the CMSE Veneers (containing the SG instruction) after the code, in
