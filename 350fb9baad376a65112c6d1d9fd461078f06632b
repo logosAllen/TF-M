@@ -16,6 +16,29 @@
       "message": "Is it possible to use header files for configuration options instead of CMake variables? \nTF-M strategy is to minimise dependency on build system, hense CMake options and move most of them to header files like config_tfm_target.h",
       "revId": "350fb9baad376a65112c6d1d9fd461078f06632b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4f828e_acfe1fb1",
+        "filename": "platform/ext/target/arm/mps3/corstone310/common/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-02T02:18:44Z",
+      "side": 1,
+      "message": "nit: it would be nice to align those fields with other lines.",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "350fb9baad376a65112c6d1d9fd461078f06632b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
