@@ -16,6 +16,24 @@
       "message": "Even this file is ending with .txt but it is not a document file.",
       "revId": "535e65f929575de3c811aa3d0b1b1afe4b8e347e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82957cc9_c6bbbb03",
+        "filename": "docs/requirements.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-02-02T10:52:07Z",
+      "side": 1,
+      "message": "True. This is python dependency list with a conventional name. It shall be next to the documentation if we want to move hosting to ReadTheDocs in future.",
+      "parentUuid": "5d293941_44a73659",
+      "revId": "535e65f929575de3c811aa3d0b1b1afe4b8e347e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
