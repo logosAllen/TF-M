@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "633371a3_4cb0173b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-02T09:19:25Z",
+      "side": 1,
+      "message": "I am not sure how to make it completely independent on linker address. Having it at the beginning or end is a much easier option IMO.\n\nIt is not completely duplicated though, I\u0027m not sure how to make them equal.\nI\u0027m not that familiar with linker script, could you make a suggestion?\n\nI need this changes for the nordic and laird platforms to work again.",
+      "parentUuid": "778d8c24_d2a32d25",
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a0158e6_e699b885",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 2
@@ -217,6 +235,30 @@
       "side": 1,
       "message": "Well, found I am using default gnuarm.cmake, guess you made some changes in your local file to introduce necessary preprocessors?",
       "parentUuid": "2d07e31c_4a829f8a",
+      "range": {
+        "startLine": 516,
+        "startChar": 17,
+        "endLine": 516,
+        "endChar": 23
+      },
+      "revId": "22bcd01a7270e88cf3012232527222c5d382af8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570dd6dd_fb06cb6c",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-02T09:19:25Z",
+      "side": 1,
+      "message": "Now I now what is going, I split the changes into 5 commits, so with just this change the nordic platform will not be using this linker file.\n\nYou need to take the last commit in the relation chain:\nUse this https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/18939",
+      "parentUuid": "e5c35721_3c36d600",
       "range": {
         "startLine": 516,
         "startChar": 17,
