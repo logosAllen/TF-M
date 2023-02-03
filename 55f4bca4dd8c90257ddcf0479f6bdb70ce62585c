@@ -16,6 +16,24 @@
       "message": "Can this be divided into two patches one for adding support for GPT and another for FIP support?",
       "revId": "55f4bca4dd8c90257ddcf0479f6bdb70ce62585c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45caad45_59711a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-03T13:53:26Z",
+      "side": 1,
+      "message": "Not easily enough to be worth the effort IMO. In any case we\u0027re planning to merge both, and they won\u0027t cherry-pick easily onto downstream RSS implementations.",
+      "parentUuid": "5d79dd6a_365464a7",
+      "revId": "55f4bca4dd8c90257ddcf0479f6bdb70ce62585c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
