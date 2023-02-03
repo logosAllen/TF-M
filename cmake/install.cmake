@@ -1,6 +1,6 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2020-2023, Arm Limited. All rights reserved.
-# Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+# Copyright (c) 2022-2023 Cypress Semiconductor Corporation (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -132,9 +132,14 @@ if (TFM_PARTITION_NS_AGENT_TZ)
     endif()
 endif()
 
+install(FILES   ${INTERFACE_INC_DIR}/os_wrapper/common.h
+                ${INTERFACE_INC_DIR}/os_wrapper/mutex.h
+        DESTINATION ${INSTALL_INTERFACE_INC_DIR}/os_wrapper)
+
 if (CONFIG_TFM_USE_TRUSTZONE)
-    install(FILES       ${INTERFACE_SRC_DIR}/tfm_ns_interface.c.example
-            DESTINATION ${INSTALL_INTERFACE_SRC_DIR})
+    install(FILES       ${INTERFACE_SRC_DIR}/os_wrapper/tfm_ns_interface_rtos.c
+                        ${INTERFACE_SRC_DIR}/os_wrapper/tfm_ns_interface_bare_metal.c
+            DESTINATION ${INSTALL_INTERFACE_SRC_DIR}/os_wrapper)
 endif()
 
 if (TFM_PARTITION_PROTECTED_STORAGE)
