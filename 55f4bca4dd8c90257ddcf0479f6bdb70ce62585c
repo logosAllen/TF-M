@@ -52,6 +52,24 @@
       "parentUuid": "45caad45_59711a68",
       "revId": "55f4bca4dd8c90257ddcf0479f6bdb70ce62585c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbd0a9b_14a55d10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-02-03T14:21:46Z",
+      "side": 1,
+      "message": "To have a better commit history, addition of GPT followed by addition of FIP parser would be good. GPT parser itself can be used by other modules/driver other than FIP.",
+      "parentUuid": "5bfdf97d_073da28c",
+      "revId": "55f4bca4dd8c90257ddcf0479f6bdb70ce62585c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
