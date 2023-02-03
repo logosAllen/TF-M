@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796bad0a_5bf849a6",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-03T07:28:59Z",
+      "side": 1,
+      "message": "Looking at this, I have an idea. Not sure if it works.\nKeep this section only and remove the \"duplicated\" one.\nPlatforms specify TFM_LINKER_VENEERS_START and SIZE probably.\nThe only different of putting veneer at beginning or end is the start address of the copy_table.\nSo platforms should probably specify it as well?\n\nAny ideas, guys?\nBTW, I didn\u0027t see the definition of TFM_LINKER_VENEERS_START.",
+      "range": {
+        "startLine": 427,
+        "startChar": 17,
+        "endLine": 427,
+        "endChar": 42
+      },
+      "revId": "22677bcacfaa4b63427a0cc6790a6a53895ce1e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
