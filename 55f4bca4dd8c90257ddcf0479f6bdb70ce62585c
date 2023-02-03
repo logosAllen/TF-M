@@ -70,6 +70,24 @@
       "parentUuid": "5bfdf97d_073da28c",
       "revId": "55f4bca4dd8c90257ddcf0479f6bdb70ce62585c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b491c509_e4b94388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-03T15:40:41Z",
+      "side": 1,
+      "message": "I doubt it\u0027d be worth the engineering time, given that this is ready to be merged currently. Reusing the GPT parser is possible without splitting the patch by copying the files, I don\u0027t think splitting it would help.",
+      "parentUuid": "9cbd0a9b_14a55d10",
+      "revId": "55f4bca4dd8c90257ddcf0479f6bdb70ce62585c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
