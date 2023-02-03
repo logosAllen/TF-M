@@ -14,12 +14,11 @@
 #include "utilities.h"
 
 #include "psa/client.h"
+#include "tfm_psa_call_pack.h"
 
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
 #include "spm.h"
 #include "ffm/psa_api.h"
-#elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-#include "tfm_psa_call_pack.h"
 #endif
 
 /*
@@ -187,17 +186,7 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
         "   bne    reent_panic4                               \n"
         "   pop    {r2, r3}                                   \n"
         "   push   {r4, lr}                                   \n"
-#if CONFIG_TFM_PSA_API_CROSS_CALL == 1
-        "   push   {r0-r3}                                    \n"
-        "   ldr    r0, =tfm_spm_client_psa_call               \n"
-        "   mov    r1, sp                                     \n"
-        "   bl     spm_interface_cross_dispatcher             \n"
-        "   pop    {r0-r3}                                    \n"
-#elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   bl     psa_call_pack_sfn                          \n"
-#else
-        "   svc    "M2S(TFM_SVC_PSA_CALL)"                    \n"
-#endif
+        "   bl     "M2S(tfm_psa_call_pack)"                   \n"
         "   bl     clear_caller_context                       \n"
         "   pop    {r1, r2}                                   \n"
         "   mov    lr, r2                                     \n"
