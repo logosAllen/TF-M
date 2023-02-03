@@ -14,12 +14,11 @@
 #include "utilities.h"
 
 #include "psa/client.h"
+#include "tfm_psa_call_pack.h"
 
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
 #include "spm.h"
 #include "ffm/psa_api.h"
-#elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-#include "tfm_psa_call_pack.h"
 #endif
 
 /*
@@ -108,18 +107,7 @@ uint32_t tfm_psa_framework_version_veneer(void)
         "   cmp    r2, r3                                     \n"
         "   bne    reent_panic1                               \n"
         "   push   {r4, lr}                                   \n"
-
-#if CONFIG_TFM_PSA_API_CROSS_CALL == 1
-        "   push   {r0-r3}                                    \n"
-        "   ldr    r0, =tfm_spm_client_psa_framework_version  \n"
-        "   mov    r1, sp                                     \n"
-        "   bl     spm_interface_cross_dispatcher             \n"
-        "   pop    {r0-r3}                                    \n"
-#elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   bl     psa_framework_version_sfn                  \n"
-#else
-        "   svc    "M2S(TFM_SVC_PSA_FRAMEWORK_VERSION)"       \n"
-#endif
+        "   bl     "M2S(psa_framework_version)"               \n"
         "   bl     clear_caller_context                       \n"
         "   pop    {r1, r2}                                   \n"
         "   mov    lr, r2                                     \n"
@@ -146,17 +134,7 @@ uint32_t tfm_psa_version_veneer(uint32_t sid)
         "   bne    reent_panic2                               \n"
 
         "   push   {r4, lr}                                   \n"
-#if CONFIG_TFM_PSA_API_CROSS_CALL == 1
-        "   push   {r0-r3}                                    \n"
-        "   ldr    r0, =tfm_spm_client_psa_version            \n"
-        "   mov    r1, sp                                     \n"
-        "   bl     spm_interface_cross_dispatcher             \n"
-        "   pop    {r0-r3}                                    \n"
-#elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   bl     psa_version_sfn                            \n"
-#else
-        "   svc    "M2S(TFM_SVC_PSA_VERSION)"                 \n"
-#endif
+        "   bl     "M2S(psa_version)"                         \n"
         "   bl     clear_caller_context                       \n"
         "   pop    {r1, r2}                                   \n"
         "   mov    lr, r2                                     \n"
@@ -187,17 +165,7 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
         "   bne    reent_panic4                               \n"
         "   pop    {r2, r3}                                   \n"
         "   push   {r4, lr}                                   \n"
-#if CONFIG_TFM_PSA_API_CROSS_CALL == 1
-        "   push   {r0-r3}                                    \n"
-        "   ldr    r0, =tfm_spm_client_psa_call               \n"
-        "   mov    r1, sp                                     \n"
-        "   bl     spm_interface_cross_dispatcher             \n"
-        "   pop    {r0-r3}                                    \n"
-#elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   bl     psa_call_pack_sfn                          \n"
-#else
-        "   svc    "M2S(TFM_SVC_PSA_CALL)"                    \n"
-#endif
+        "   bl     "M2S(tfm_psa_call_pack)"                   \n"
         "   bl     clear_caller_context                       \n"
         "   pop    {r1, r2}                                   \n"
         "   mov    lr, r2                                     \n"
@@ -225,19 +193,8 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
         "   ldr    r3, ="M2S(STACK_SEAL_PATTERN)"             \n"
         "   cmp    r2, r3                                     \n"
         "   bne    reent_panic3                               \n"
-
         "   push   {r4, lr}                                   \n"
-#if CONFIG_TFM_PSA_API_CROSS_CALL == 1
-        "   push   {r0-r3}                                    \n"
-        "   ldr    r0, =tfm_spm_client_psa_connect            \n"
-        "   mov    r1, sp                                     \n"
-        "   bl     spm_interface_cross_dispatcher             \n"
-        "   pop    {r0-r3}                                    \n"
-#elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   bl     psa_connect_sfn                            \n"
-#else
-        "   svc    "M2S(TFM_SVC_PSA_CONNECT)"                 \n"
-#endif
+        "   bl     "M2S(psa_connect)"                         \n"
         "   bl     clear_caller_context                       \n"
         "   pop    {r1, r2}                                   \n"
         "   mov    lr, r2                                     \n"
@@ -264,17 +221,7 @@ void tfm_psa_close_veneer(psa_handle_t handle)
         "   bne    reent_panic5                               \n"
 
         "   push   {r4, lr}                                   \n"
-#if CONFIG_TFM_PSA_API_CROSS_CALL == 1
-        "   push   {r0-r3}                                    \n"
-        "   ldr    r0, =tfm_spm_client_psa_close              \n"
-        "   mov    r1, sp                                     \n"
-        "   bl     spm_interface_cross_dispatcher             \n"
-        "   pop    {r0-r3}                                    \n"
-#elif CONFIG_TFM_PSA_API_SFN_CALL == 1
-        "   bl     psa_close_sfn                              \n"
-#else
-        "   svc    "M2S(TFM_SVC_PSA_CLOSE)"                   \n"
-#endif
+        "   bl     "M2S(psa_close)"                           \n"
         "   bl     clear_caller_context                       \n"
         "   pop    {r1, r2}                                   \n"
         "   mov    lr, r2                                     \n"
