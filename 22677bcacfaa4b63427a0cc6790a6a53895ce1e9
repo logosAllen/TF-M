@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bfceee0_f52426e4",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-03T09:32:46Z",
+      "side": 1,
+      "message": "Instead of adding a new veneer section which is placed at the platform specific address, I suggest distinguishing these two cases here: set the start and end address of veneer section differently in these two cases. One example could be:\n\n#if defined(CONFIG_TFM_USE_TRUSTZONE)\n#if !defined(TFM_LINKER_VENEERS_LOCATION_END)\n    .gnu.sgstubs ALIGN(TFM_LINKER_VENEERS_ALIGNMENT) :\n#else\n    copy_table_start_address \u003d .;\n    .gnu.sgstubs TFM_LINKER_VENEERS_START :\n#endif\n    /*\n     * Place the CMSE Veneers (containing the SG instruction) after the code, in\n     * a separate at least 32 bytes aligned region so that the SAU can\n     * programmed to just set this region as Non-Secure Callable.\n     */\n    {\n        *(.gnu.sgstubs*)\n    } \u003e FLASH\n\n    /* GCC always places veneers at the end of .gnu.sgstubs section, so the only\n     * way to align the end of .gnu.sgstubs section is to align start of the\n     * next section */\n#if !defined(TFM_LINKER_VENEERS_LOCATION_END)\n    copy_table_start_address \u003d .;\n    .sgstubs_end : ALIGN(TFM_LINKER_VENEERS_ALIGNMENT)\n#else\n    .sgstubs_end TFM_LINKER_VENEERS_END :\n#endif\n    {\n    } \u003e FLASH\n    Image$$ER_VENEER$$Base \u003d ADDR(.gnu.sgstubs);\n    Image$$VENEER_ALIGN$$Limit \u003d ADDR(.sgstubs_end);\n    . \u003d copy_table_start_address;\n#endif\n    .copy.table ALIGN(4): ALIGN(4)\n    {\n        __copy_table_start__ \u003d .;",
+      "revId": "22677bcacfaa4b63427a0cc6790a6a53895ce1e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "796bad0a_5bf849a6",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 4
