@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9788d3a6_da5fc509",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "p means pointer.\n\nUsing uintptr_t has two purposes: a) Using longest bitfield width for variable. b) The return value MAY be pointer in general cases. And in TFM we just return signals and handle. The handle, can be derived from pointers.\n\nSo we use uintptr_t as type, but the name you can just say \u0027val_to_ret\u0027.\n\n  uinptr_t    val_to_ret;",
+      "range": {
+        "startLine": 113,
+        "startChar": 39,
+        "endLine": 113,
+        "endChar": 47
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2327cd_ab409621",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "retval is fine. This is not \u0027pointer for return value\u0027 but return value itself.",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb047724_467c8443",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "\u0027avail_retval\u0027 sounds better.",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec274ef4_79b39070",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "If there is only AVAIL macro, it is fine to set it as AVAIL, so we can save one MACRO.",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed3042d_3f957509",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "if \u0027ret_state\u0027 can\u0027t be TRUE when statue is not runnable, we can just use:\n\n  if (ret_state \u003d\u003d THRD_RETURN_ALLOWED)\n      set_returnval(...);\n\n  if (p_thrd-\u003estate \u003d\u003d THRD_STATE_RUNNABLE)\n      break;",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4d45c9_f7fc2ad1",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "Two options here, a):\nRename to THRD_RETURN_VALUE_AVAIL\nAnd it should be fine just define one MACRO, as what we need is just \u003d\u003d or !\u003d.\n\nb) Use a bool type and avoid defining these MACROs:\n\n  thread_cb_t(..., bool *p_retval_avail, ...);\n\n  bool retval_is_avail \u003d false;\n  thread_cb_t(\u0026thrd, \u0026retval_is_avail, \u0026retval);",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82400d3a_330f208b",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "Good, here use \u0027p_retval\u0027.",
+      "range": {
+        "startLine": 46,
+        "startChar": 85,
+        "endLine": 46,
+        "endChar": 93
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18807dd3_e23ccdea",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "We need an assert to simplify such security checking code.",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 13
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8872283e_b41153f3",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "Now PendSV is set by calling thrd_next() when function ends. This is not proper, as thrd_next can be called in two different contexts - one in SPM API EXITing place and one in PendSV. We need to make sure thrd_next() is only called by schedule (In PendSV), to skip race conditions for globals defined in thread.c.\n\nPlease read lines below, try to understand it.\n\nSo here we need to add check code to decide if a PendSV is needed. This may cause a couple of prototype changing, look into it.\n\nExample:\n\n  A general API routine is:\n  psa_api -\u003e tfm_spm_xxx -\u003e .... (backend or svc)...\n\n\n  psa_api():\n    /* Replace the existing THRD_EXPECTING_SCHEDULE */\n    if (tfm_spm_xxx() \u003d\u003d SHOULD_SCHEDULE)\n        ICSR.PendSV \u003d 1;",
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be4cfca_3a8ddf41",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "Here are possible options:\n\n- If signal_ret is \u0027REPLY\u0027, return-value has been set in partition_t::val_to_ret.\n- If signal_ret is not \u0027REPLY, return signals.\n\nSo the logic should be simple:\n\n  signal_ret \u003d ...\n\n  if (signal_ret) {\n      *p_retval_avail \u003d 1;\n      state \u003d RUNABLE;\n      if (signal_ret \u003d\u003d TFM_IPC_REPLY_SIGNAL) {\n          *p_retval \u003d (uint32_t)p_pt-\u003ep_retval;\n          p_pt-\u003esignals_asserted \u0026\u003d ~TFM_IPC_REPLY_SIGNAL;\n      } else {\n          *p_retval \u003d signal_ret;\n      }\n  } else {\n      state \u003d THRD_API_BLOCK;\n  }\n\n  CS_LEAVE();\n\n  return state;",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 15
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e692bf_289f7a2c",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "@Chendi,\nWhy do-while(0)? I had thought you were trying to use do-while(cond) to simplify the layers of if-condition.",
+      "range": {
+        "startLine": 264,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 7
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3ad22d_14936bee",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "just \u0027signals\u0027 should be fine.",
+      "range": {
+        "startLine": 152,
+        "startChar": 64,
+        "endLine": 152,
+        "endChar": 75
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b742ee_d98248da",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "\u0027wait_signals\u0027, need a S.",
+      "range": {
+        "startLine": 152,
+        "startChar": 13,
+        "endLine": 152,
+        "endChar": 24
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd72670a_69d97d1c",
+        "filename": "secure_fw/spm/include/ffm/backend.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-03T07:43:40Z",
+      "side": 1,
+      "message": "Change line. Even the column is 100 chars now, but as the current stlyling is narrow as 80, please use 80 to make it looks more align.",
+      "range": {
+        "startLine": 80,
+        "startChar": 66,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
