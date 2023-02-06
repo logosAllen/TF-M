@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33632a4_e31a6e72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:52:23Z",
+      "side": 1,
+      "message": "A general comment: can those non-cache configs be put at the end of each config file Since they are usually fixed? It can let users to more easily see and modify cache configs.",
+      "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6163aaf_2eb496c1",
+        "filename": "docs/integration_guide/platform/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:52:23Z",
+      "side": 1,
+      "message": "Probably this sentence can be separated from line 240.\nCan it be rephrased as\n\n    \"The configurations below control optional features which rely on platform specific implementation. Users shall implement corresponding functionalities and explicitly set the configuration to enable the feature.\"",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 96
+      },
+      "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572e2a6d_ea952a34",
+        "filename": "docs/integration_guide/platform/porting_TFM_to_a_new_hardware.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:52:23Z",
+      "side": 1,
+      "message": "\"Those features are disabled by default\".\n\"Empty\" only describe the pure value. The behavior or setting is not specified actually.",
+      "range": {
+        "startLine": 251,
+        "startChar": 27,
+        "endLine": 251,
+        "endChar": 32
+      },
+      "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1eb498_ef71442c",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:52:23Z",
+      "side": 1,
+      "message": "I\u0027d suggest to keep those 2 configs as it is. They are brought up to fit mixed-topology platforms, which may support both Trustzone and dual-core.\nSo users might switch between trustzone-based and dual-core-based implementations on a platform.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
