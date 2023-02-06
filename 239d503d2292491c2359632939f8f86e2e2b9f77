@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae75f55_ff54018d",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-06T11:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1dbd971_c58079d3",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 66
+      },
+      "revId": "239d503d2292491c2359632939f8f86e2e2b9f77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f90c329d_8c39b9cc",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-03T18:05:09Z",
       "side": 1,
       "message": "This check doesn\u0027t seem right with BL1_2 code in ITCM",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 6
+      },
+      "revId": "239d503d2292491c2359632939f8f86e2e2b9f77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe36118_a111bad5",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-06T11:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f90c329d_8c39b9cc",
       "range": {
         "startLine": 211,
         "startChar": 0,
