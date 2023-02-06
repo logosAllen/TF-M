@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb65bfb2_5602feba",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9788d3a6_da5fc509",
+      "range": {
+        "startLine": 113,
+        "startChar": 39,
+        "endLine": 113,
+        "endChar": 47
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b2327cd_ab409621",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-03T07:43:40Z",
       "side": 1,
       "message": "retval is fine. This is not \u0027pointer for return value\u0027 but return value itself.",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf5d0e4_e98028e0",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b2327cd_ab409621",
       "range": {
         "startLine": 27,
         "startChar": 13,
@@ -93,6 +141,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e068438_af3138cf",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb047724_467c8443",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b740b898_f32b429f",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec274ef4_79b39070",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fed3042d_3f957509",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-03T07:43:40Z",
       "side": 1,
       "message": "if \u0027ret_state\u0027 can\u0027t be TRUE when statue is not runnable, we can just use:\n\n  if (ret_state \u003d\u003d THRD_RETURN_ALLOWED)\n      set_returnval(...);\n\n  if (p_thrd-\u003estate \u003d\u003d THRD_STATE_RUNNABLE)\n      break;",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af041ed2_c7cfd9f9",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed3042d_3f957509",
       "range": {
         "startLine": 39,
         "startChar": 16,
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d9128ee_6ebd0727",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca4d45c9_f7fc2ad1",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82400d3a_330f208b",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-02-03T07:43:40Z",
       "side": 1,
       "message": "Good, here use \u0027p_retval\u0027.",
+      "range": {
+        "startLine": 46,
+        "startChar": 85,
+        "endLine": 46,
+        "endChar": 93
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf6a1be_143ce3f9",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82400d3a_330f208b",
       "range": {
         "startLine": 46,
         "startChar": 85,
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8329e656_6638f5d3",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Sorry, I cannot get it.",
+      "parentUuid": "18807dd3_e23ccdea",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 13
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8872283e_b41153f3",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
@@ -204,6 +396,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee2c37f8_4dbfaba4",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "I will create another patch to optimize it.",
+      "parentUuid": "8872283e_b41153f3",
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4be4cfca_3a8ddf41",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 7
@@ -215,6 +425,30 @@
       "writtenOn": "2023-02-03T07:43:40Z",
       "side": 1,
       "message": "Here are possible options:\n\n- If signal_ret is \u0027REPLY\u0027, return-value has been set in partition_t::val_to_ret.\n- If signal_ret is not \u0027REPLY, return signals.\n\nSo the logic should be simple:\n\n  signal_ret \u003d ...\n\n  if (signal_ret) {\n      *p_retval_avail \u003d 1;\n      state \u003d RUNABLE;\n      if (signal_ret \u003d\u003d TFM_IPC_REPLY_SIGNAL) {\n          *p_retval \u003d (uint32_t)p_pt-\u003ep_retval;\n          p_pt-\u003esignals_asserted \u0026\u003d ~TFM_IPC_REPLY_SIGNAL;\n      } else {\n          *p_retval \u003d signal_ret;\n      }\n  } else {\n      state \u003d THRD_API_BLOCK;\n  }\n\n  CS_LEAVE();\n\n  return state;",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 15
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd2b7fc_bcc3ef78",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4be4cfca_3a8ddf41",
       "range": {
         "startLine": 263,
         "startChar": 4,
@@ -294,6 +528,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee04d16b_ff9b0c71",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab3ad22d_14936bee",
+      "range": {
+        "startLine": 152,
+        "startChar": 64,
+        "endLine": 152,
+        "endChar": 75
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a24ebb1_8f21d54c",
+        "filename": "secure_fw/spm/ffm/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b742ee_d98248da",
+      "range": {
+        "startLine": 152,
+        "startChar": 13,
+        "endLine": 152,
+        "endChar": 24
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd72670a_69d97d1c",
@@ -307,6 +589,30 @@
       "writtenOn": "2023-02-03T07:43:40Z",
       "side": 1,
       "message": "Change line. Even the column is 100 chars now, but as the current stlyling is narrow as 80, please use 80 to make it looks more align.",
+      "range": {
+        "startLine": 80,
+        "startChar": 66,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "b274f7f768e0d89ad0ea397d13ab335c4b11348f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08bccc9d_be8e1b63",
+        "filename": "secure_fw/spm/include/ffm/backend.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T03:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd72670a_69d97d1c",
       "range": {
         "startLine": 80,
         "startChar": 66,
