@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f96f94d_535bcb2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:04:10Z",
+      "side": 1,
+      "message": "It can be split into 2 sentences and extended.\n- Specify the \"potential sync issue\"\n- Show the mitigation that \"Move management of thread state into PendSV to fix issues.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66359a35_a7a73629",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:04:10Z",
+      "side": 1,
+      "message": "Why is it an uinptr_t?",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d7c174_dfa041da",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:04:10Z",
+      "side": 1,
+      "message": "Can the following definition pass?\n\nstruct thread_t {\n    uint8_t         priority;           /* Priority                          */\n    uint8_t         state;              /* State                             */\n    uint16_t        flags;              /* Flags and align, DO NOT REMOVE!   */\n    void            *p_context_ctrl;    /* Context control (sp, splimit, lr) */\n    struct thread_t *next;              /* Next thread in list               */\n    uint32_t (*query_state)(struct thread_t *, uint8_t *, uint32_t *);        /* Query decided state from owner    */\n};",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3143099b_822c2296",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:04:10Z",
+      "side": 1,
+      "message": "Can it be put in line 251?",
+      "range": {
+        "startLine": 252,
+        "startChar": 52,
+        "endLine": 252,
+        "endChar": 71
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ffc74b_e7e4469a",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:04:10Z",
+      "side": 1,
+      "message": "What value is avail_retval if signal_ret !\u003d 0? It looks like it will be left as it is.\nBesides, it seems avail_retval is only meaningful when state \u003d\u003d RUNNING.\nSo why specially define an avail_retval when return \"state\" can tell the same result.",
+      "range": {
+        "startLine": 269,
+        "startChar": 24,
+        "endLine": 269,
+        "endChar": 47
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98eb132_65f0a8b1",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:04:10Z",
+      "side": 1,
+      "message": "Pls use if()/else() instead of ? :, which is difficult to read.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 72
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12035c69_c25370fb",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:04:10Z",
+      "side": 1,
+      "message": "\u003d\u003d?\nThe comment below says \"no waiting signal\"",
+      "range": {
+        "startLine": 284,
+        "startChar": 37,
+        "endLine": 284,
+        "endChar": 40
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
