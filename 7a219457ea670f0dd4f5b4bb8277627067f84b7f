@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037ec312_c27e5155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-06T15:35:28Z",
+      "side": 1,
+      "message": "Did some tests, it\u0027s roughly a 5-7% size penalty from passing the device in as a struct vs it being a macro, which seem unnecessary to pay.",
+      "revId": "7a219457ea670f0dd4f5b4bb8277627067f84b7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
