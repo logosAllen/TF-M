@@ -33,6 +33,24 @@
       "message": "CheckPatch treat this warning as an error:\n\u003e secure_fw/spm/cmsis_psa/spm.h:108: WARNING:LINE_SPACING: Missing a blank line after declarations\n\nThis warning does not make sense here because CheckPatch wrongly take this line as the end of declarations. \n\nPlease ignore this failure reported by CheckPatch here.",
       "revId": "8d258beb23d1d9bc6723bba2c6ba8a0109bd514c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0731eae3_6a1d5bcd",
+        "filename": "secure_fw/spm/cmsis_psa/spm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-06T06:07:39Z",
+      "side": 1,
+      "message": "Thanks for pointing out it!",
+      "parentUuid": "57688bd9_c6bad214",
+      "revId": "8d258beb23d1d9bc6723bba2c6ba8a0109bd514c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
