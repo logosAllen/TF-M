@@ -16,6 +16,144 @@
       "message": "A nice change to modularize SPM configs. LGTM.",
       "revId": "8e08a063c3ef9f9627688e47f4ed5dd46fb6734c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6393c9_6f5c77c9",
+        "filename": "secure_fw/partitions/crypto/Kconfig.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:12:48Z",
+      "side": 1,
+      "message": "May I know why those 2 configs are move around?",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "8e08a063c3ef9f9627688e47f4ed5dd46fb6734c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05f04c3_8900b296",
+        "filename": "secure_fw/partitions/firmware_update/Kconfig.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:12:48Z",
+      "side": 1,
+      "message": "Unnecessary?",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "8e08a063c3ef9f9627688e47f4ed5dd46fb6734c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0301ad82_bfbfe350",
+        "filename": "secure_fw/partitions/initial_attestation/Kconfig.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:12:48Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "8e08a063c3ef9f9627688e47f4ed5dd46fb6734c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c425d4_d18283b4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/Kconfig.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:12:48Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "8e08a063c3ef9f9627688e47f4ed5dd46fb6734c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ca8918_8f726068",
+        "filename": "secure_fw/partitions/platform/Kconfig.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:12:48Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "8e08a063c3ef9f9627688e47f4ed5dd46fb6734c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7b7363_e2faf48b",
+        "filename": "secure_fw/partitions/protected_storage/Kconfig.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T06:12:48Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "8e08a063c3ef9f9627688e47f4ed5dd46fb6734c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
