@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -22,6 +22,11 @@ uint32_t CC_PAL_logMask = 0xFFFFFFFF;
 
 void CC_PalLogInit(void){}
 
+#ifndef BL2
+#define printf  tfm_sp_log_printf
+#define vprintf tfm_sp_log_vprintf
+#endif
+
 void CC_PalLog(int level, const char* format, ...)
 {
     (void) level;
@@ -38,9 +43,9 @@ void CC_PalLog(int level, const char* format, ...)
     va_start(args, format);
 
     /* CC312 lib doesn't insert CR characters, so it's done here */
-    strcpy(buf, format);
-    buf[format_len] = '\r';
+    memcpy(buf, format, format_len);
+    buf[format_len]   = '\r';
+    buf[format_len+1] = '\n';
 
-    // TODO: replace with print function that works at higher isolation levels
     vprintf(buf, args);
 }
