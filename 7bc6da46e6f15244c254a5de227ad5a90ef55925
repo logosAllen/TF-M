@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5694431f_d380aa18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T06:30:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f96f94d_535bcb2a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66359a35_a7a73629",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-06T06:04:10Z",
       "side": 1,
       "message": "Why is it an uinptr_t?",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0d48fc_f87366c4",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T06:30:03Z",
+      "side": 1,
+      "message": "See Ken\u0027s comment here.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19073/1/secure_fw/spm/cmsis_psa/spm_ipc.h",
+      "parentUuid": "66359a35_a7a73629",
       "range": {
         "startLine": 113,
         "startChar": 4,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e91c2953_d11c2290",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T06:30:03Z",
+      "side": 1,
+      "message": "Of course it can be. I just wanted to make code a little bit pretty.",
+      "parentUuid": "f8d7c174_dfa041da",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3143099b_822c2296",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 9
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-06T06:04:10Z",
       "side": 1,
       "message": "Can it be put in line 251?",
+      "range": {
+        "startLine": 252,
+        "startChar": 52,
+        "endLine": 252,
+        "endChar": 71
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabb89a9_c21090d9",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T06:30:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3143099b_822c2296",
       "range": {
         "startLine": 252,
         "startChar": 52,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b76f77f8_f6c8e371",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T06:30:03Z",
+      "side": 1,
+      "message": "If the branch works and the state change is Block-\u003eRunnable, it can be judged by state only.\n\nHowever it can be RUNNABLE -\u003e RUNNABLE, and the p_retval is NULL.",
+      "parentUuid": "46ffc74b_e7e4469a",
+      "range": {
+        "startLine": 269,
+        "startChar": 24,
+        "endLine": 269,
+        "endChar": 47
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b98eb132_65f0a8b1",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 9
@@ -129,6 +249,30 @@
       "writtenOn": "2023-02-06T06:04:10Z",
       "side": 1,
       "message": "Pls use if()/else() instead of ? :, which is difficult to read.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 72
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4163f80f_8a97827e",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T06:30:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b98eb132_65f0a8b1",
       "range": {
         "startLine": 280,
         "startChar": 0,
@@ -152,6 +296,30 @@
       "writtenOn": "2023-02-06T06:04:10Z",
       "side": 1,
       "message": "\u003d\u003d?\nThe comment below says \"no waiting signal\"",
+      "range": {
+        "startLine": 284,
+        "startChar": 37,
+        "endLine": 284,
+        "endChar": 40
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac538d38_7a3e3c27",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-06T06:30:03Z",
+      "side": 1,
+      "message": "Sorry here a little bit confusing.\n\nIf signals_waiting \u003d 0x1, and we asserted 0x1, it means a waiting signal is asserted, or ready. It will first enter the above branch. However if 0x1 is not asserted, and signals_waiting !\u003d 0, it means \u0027If no waiting signals is asserted\u0027.\n\nI will make the comment better to understand.",
+      "parentUuid": "12035c69_c25370fb",
       "range": {
         "startLine": 284,
         "startChar": 37,
