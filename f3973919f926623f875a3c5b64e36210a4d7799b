@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc8879f_44022f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-02-06T04:21:07Z",
+      "side": 1,
+      "message": "Thanks Raef, RSS can build succesfully now. By the way it also needs cryptography package to be higher 3.1 version, otherwise build failed with:\ntrusted-firmware-m/bl1/bl1_2/scripts/create_bl2_img.py\", line 58, in derive_encryption_key\n    return Cipher(algorithms.AES(encrypt_key), modes.ECB()).encryptor().update(state_hash)\nTypeError: __init__() missing 1 required positional argument: \u0027backend\u0027\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19261\n",
+      "revId": "f3973919f926623f875a3c5b64e36210a4d7799b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d75d5e57_e5d356e6",
