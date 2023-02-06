@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af6b03d_c500a393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-06T12:14:49Z",
+      "side": 1,
+      "message": "CI issue was because of the \"platform: nordic_nrf: Use the common linker files\" referencing the SG stubs when they are not used, this should be fixed now.",
+      "revId": "f849b89b5f3b3eb15b7931740679d029aaffe679",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
