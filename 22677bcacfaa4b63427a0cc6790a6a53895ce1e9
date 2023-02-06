@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de1bd5ef_b1f24fa8",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-06T11:28:14Z",
+      "side": 1,
+      "message": "In order to place the code at desired place it needs to be placed at the correct location in the linker file.\n\nThe only way to get rid of the duplication is to define the veneers as a macro, and call it in the right place in the linker script (this is what we currently had in the nordic linker script for different veneers location).\n\n\n#ifndef TFM_LINKER_VENEERS_START\n#define TFM_LINKER_VENEERS_START ALIGN(TFM_LINKER_VENEERS_ALIGNMENT)\n#endif\n\n#ifndef TFM_LINKER_VENEERS_END\n#define TFM_LINKER_VENEERS_END ALIGN(TFM_LINKER_VENEERS_ALIGNMENT)\n#endif\n\n\n#define VENEERS() \\\n    /* \\\n     * Place the CMSE Veneers (containing the SG instruction) after the code, in \\\n     * a separate at least 32 bytes aligned region so that the SAU can \\\n     * programmed to just set this region as Non-Secure Callable. \\\n     */ \\\n    .gnu.sgstubs TFM_LINKER_VENEERS_START : \\\n    { \\\n        *(.gnu.sgstubs*) \\\n    } \u003e FLASH \\ \n    /* GCC always places veneers at the end of .gnu.sgstubs section, so the only \\\n     * way to align the end of .gnu.sgstubs section is to align start of the \\\n     * next section */ \\\n    .sgstubs_end TFM_LINKER_VENEERS_END : \\\n    { \\\n        sg_end_unused \u003d .; \\\n    } \u003e FLASH \\\n    Image$$ER_VENEER$$Base \u003d ADDR(.gnu.sgstubs); \\\n    Image$$VENEER_ALIGN$$Limit \u003d ADDR(.sgstubs_end);\n\n...\n\n/* Veneers placed after interrupt table */\n#if defined(CONFIG_TFM_USE_TRUSTZONE) \u0026\u0026 !defined(TFM_LINKER_VENEERS_LOCATION_END)\nVENEERS()\n#endif\n\n...\n\n/* Veneers placed at end of code */\n#if defined(CONFIG_TFM_USE_TRUSTZONE) \u0026\u0026 defined(TFM_LINKER_VENEERS_LOCATION_END)\nVENEERS()\n#endif",
+      "parentUuid": "df06b348_75231185",
+      "revId": "22677bcacfaa4b63427a0cc6790a6a53895ce1e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "796bad0a_5bf849a6",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 4
