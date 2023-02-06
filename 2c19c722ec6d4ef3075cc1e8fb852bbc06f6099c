@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa04978_b662dcd9",
+        "filename": "secure_fw/spm/ffm/tfm_boot_data.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-06T08:10:14Z",
+      "side": 1,
+      "message": "Sorry my point was that this additional element and the check below were both unnecessary.\nIf this invalid padding is added but the check below is removed, errors may occur.\n\nNot sure why IAR requires this protection. A C array length is usually fixed and specially this table is const.\nIf IAR does enforce to implement this element, the check below can be simplified by setting the looping limit as *array_size - 1*.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 46
+      },
+      "revId": "2c19c722ec6d4ef3075cc1e8fb852bbc06f6099c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
