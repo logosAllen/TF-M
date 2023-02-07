@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -14,7 +14,11 @@
 
 #ifdef TEST_PSA_API_CRYPTO
 #undef CRYPTO_STACK_SIZE
+#ifdef CC312_LEGACY_DRIVER_API_ENABLED
 #define CRYPTO_STACK_SIZE                      0x2100
+#else
+#define CRYPTO_STACK_SIZE                      0x2200
+#endif
 #endif
 
 #endif /* __CONFIG_TFM_TARGET_H__ */
