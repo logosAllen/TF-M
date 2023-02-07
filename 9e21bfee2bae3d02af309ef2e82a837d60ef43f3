@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97aa20ce_884c6361",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-07T02:06:55Z",
+      "side": 1,
+      "message": "It indicates that if BL2 is not enabled, SP log is in use instead. But if BL2 is enabled, \"original\" printf() is still used so it sounds like this heap overflow issue still exists. Do I misunderstand anything?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "9e21bfee2bae3d02af309ef2e82a837d60ef43f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
