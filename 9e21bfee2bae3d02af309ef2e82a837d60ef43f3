@@ -94,6 +94,30 @@
       },
       "revId": "9e21bfee2bae3d02af309ef2e82a837d60ef43f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc623d4_f29c2601",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-07T09:24:21Z",
+      "side": 1,
+      "message": "I saw this pattern from some of the platform files, I think that we pass -DBL2 only to the files that are part of the BL2 build, and we don\u0027t pass it to the files that are part of the TF-M build. For this reason I think this is correctly working: this file is actually built two times, but when it\u0027s for the BL2 stage, it has -DBL2, while for the runtime firmware (i.e. the Crypto service platform code) it does not have it.",
+      "parentUuid": "9d87f562_624ce4ab",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "9e21bfee2bae3d02af309ef2e82a837d60ef43f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
