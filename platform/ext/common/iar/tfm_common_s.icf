@@ -50,6 +50,7 @@ define block ER_TFM_CODE with fixed order, alignment = 8, maximum size = S_CODE_
 
 define block TFM_UNPRIV_CODE with alignment = TFM_LINKER_UNPRIV_CODE_ALIGNMENT {
        section SFN,
+       section .psa_api_table_svc,
        readonly
        };
 

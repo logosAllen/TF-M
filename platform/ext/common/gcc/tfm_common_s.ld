@@ -402,6 +402,7 @@ SECTIONS
     .TFM_UNPRIV_CODE : ALIGN(TFM_LINKER_UNPRIV_CODE_ALIGNMENT)
     {
         *(SFN)
+        *(.psa_api_table_svc)
         *(.text*)
 
         KEEP(*(.init))

@@ -334,6 +334,7 @@ SECTIONS
     .TFM_UNPRIV_CODE : ALIGN(GTZC_FLASH_ALIGN)
     {
         *(SFN)
+        *(.psa_api_table_svc)
         *(.text*)
 
         KEEP(*(.init))

@@ -31,6 +31,7 @@ LR_CODE S_CODE_START {
     /**** Unprivileged Secure code start here */
     TFM_UNPRIV_CODE +0 ALIGN 32 {
         *(SFN)
+        *(.psa_api_table_svc)
         *armlib*
         *libtfm_sprt.a (+RO)
     }

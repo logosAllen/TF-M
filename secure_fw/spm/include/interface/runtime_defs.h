@@ -19,6 +19,7 @@ typedef psa_status_t (*sfn_init_fn_t)(void);
 
 struct runtime_metadata_t {
     uintptr_t       entry;          /* Entry function invoked by sprt_main */
+    const struct psa_api_table_t       *psa_api_table;       /* Entry function for psa_psa_api_table */
     uint32_t        n_sfn;          /* Number of Secure FuNctions */
     service_fn_t    sfn_table[];    /* Secure FuNctions Table */
 };
