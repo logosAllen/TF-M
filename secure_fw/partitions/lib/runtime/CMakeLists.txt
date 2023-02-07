@@ -44,7 +44,9 @@ target_compile_definitions(tfm_partition_defs
         $<$<BOOL:${TFM_SP_LOG_RAW_ENABLED}>:TFM_SP_LOG_RAW_ENABLED>
 )
 
-target_include_directories(tfm_partitions
-    INTERFACE
+target_include_directories(tfm_sprt
+    PUBLIC
         $<BUILD_INTERFACE:$<$<BOOL:${CONFIG_TFM_PARTITION_META}>:${CMAKE_CURRENT_SOURCE_DIR}/include>>
-)
+    PRIVATE
+        $<$<BOOL:${CONFIG_TFM_PARTITION_META}>:${CMAKE_CURRENT_SOURCE_DIR}>
+    )
