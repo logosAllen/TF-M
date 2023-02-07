@@ -16,6 +16,24 @@
       "message": "How about include it directly in the root CMakeLists.txt, after add_subdirectory(tools)?",
       "revId": "55489b0b28c2b7e99c18ab763c6d3629c63be5de",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80aabc79_1afa47a1",
+        "filename": "tools/config_impl.cmake.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-07T08:50:52Z",
+      "side": 1,
+      "message": "Can I know the difference?\nIt can be probably more clear to hide it in install cmake file, than in root CMakeLists.txt. It is unnecessary to export this regression specific install to users in root CMake file.",
+      "parentUuid": "4763db6d_3a2fef4b",
+      "revId": "55489b0b28c2b7e99c18ab763c6d3629c63be5de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
