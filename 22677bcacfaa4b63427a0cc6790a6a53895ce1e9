@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3248e34e_17c58f0a",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-07T02:51:47Z",
+      "side": 1,
+      "message": "The current solution in your patch can work. But the veneer section is, as you said, duplicated. Using the VENEER macro solution can avoid this issue a lot. My proposed solution is distinguishing the start and end addressES directly to avoid duplicating the veneer section. And the code I posted has been verified. I  suggest either adding the veneer macro as you suggested and listing the veneer section twice or distinguishing the addresses as I posted.",
+      "parentUuid": "de1bd5ef_b1f24fa8",
+      "revId": "22677bcacfaa4b63427a0cc6790a6a53895ce1e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "796bad0a_5bf849a6",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 4
