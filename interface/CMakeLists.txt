@@ -59,6 +59,7 @@ target_sources(tfm_sprt
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_platform_api.c>
         $<$<BOOL:${TFM_PARTITION_PROTECTED_STORAGE}>:${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_ps_api.c>
         ${CMAKE_CURRENT_SOURCE_DIR}/src/tfm_psa_call_pack.c
+        $<$<BOOL:${CONFIG_TFM_SPM_BACKEND_IPC}>:${CMAKE_CURRENT_SOURCE_DIR}/src/psa_api_ipc.c>
 )
 
 target_compile_definitions(tfm_sprt
