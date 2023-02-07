@@ -16,6 +16,23 @@
       "message": "Coupled with tf-m-tests change: https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/19272",
       "revId": "8033ba236baf442daedeaf6afb939c362eba03fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f9499a_1b1d864b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-07T07:01:21Z",
+      "side": 1,
+      "message": "How about change the \"#include config_\u003cpartition\u003e.h\" in BL and NS to \"#include \"tfm_config.h\"?\nI think solves the issue as well.",
+      "revId": "8033ba236baf442daedeaf6afb939c362eba03fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
