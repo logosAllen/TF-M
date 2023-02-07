@@ -70,6 +70,24 @@
       "parentUuid": "6a03e6f1_c9d86e85",
       "revId": "9527a3e81b06062c61f10293c418c4e62e29202d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f00022d_d2bc543f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-07T10:20:04Z",
+      "side": 1,
+      "message": "Ok, I will add the ifdef for S_CODE_VECTOR_TABLE_SIZE.\nSince you already merged this I have added it here:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/18935",
+      "parentUuid": "811641e3_2b7ae999",
+      "revId": "9527a3e81b06062c61f10293c418c4e62e29202d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
