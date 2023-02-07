@@ -51,6 +51,24 @@
       "parentUuid": "34f9499a_1b1d864b",
       "revId": "8033ba236baf442daedeaf6afb939c362eba03fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "251c60c0_2258cabf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-07T07:06:57Z",
+      "side": 1,
+      "message": "Does this (https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/19272) solve the issue you describe?\nIf yes, then is this an \"additional\" change?\nThe idea here sounds good. My only question is who should include the \"config_xxx_check.h\"?\nSo far I saw one \"main\" file for one Partition.",
+      "parentUuid": "9746aa37_5c6219fa",
+      "revId": "8033ba236baf442daedeaf6afb939c362eba03fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
