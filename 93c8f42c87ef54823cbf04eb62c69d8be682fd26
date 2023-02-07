@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea123a7_6e20b2dd",
+        "filename": "platform/ext/target/arm/musca_s1/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-07T11:16:35Z",
+      "side": 1,
+      "message": "fix looks good, maybe worth to add a comment here specifying why the PS partition is required with the new driver interface and Crypto ACK tests, as it\u0027s not obvious to me.",
+      "revId": "93c8f42c87ef54823cbf04eb62c69d8be682fd26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
