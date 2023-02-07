@@ -19,6 +19,7 @@
 #include "tfm_hal_memory_symbols.h"
 #include "tfm_hal_isolation.h"
 #include "tfm_hal_platform.h"
+#include "psa_api_interface.h"
 #include "tfm_rpc.h"
 #include "ffm/backend.h"
 #include "utilities.h"
@@ -29,6 +30,27 @@
 
 /* Declare the global component list */
 struct partition_head_t partition_listhead;
+
+#if TFM_LVL == 1
+const struct psa_api_table_t psa_api_table_cross = {
+                                 (uintptr_t)tfm_psa_call_pack_cross,
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
+                                 (uintptr_t)psa_connect_cross,
+                                 (uintptr_t)psa_close_cross,
+#endif
+                                 (uintptr_t)psa_version_cross,
+                                 (uintptr_t)psa_framework_version_cross};
+#else
+__attribute__((section(".psa_api_table_svc")))
+const struct psa_api_table_t psa_api_table_svc = {
+                                 (uintptr_t)tfm_psa_call_pack_svc,
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
+                                 (uintptr_t)psa_connect_svc,
+                                 (uintptr_t)psa_close_svc,
+#endif
+                                 (uintptr_t)psa_version_svc,
+                                 (uintptr_t)psa_framework_version_svc};
+#endif
 
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
 /* Instance for SPM_THREAD_CONTEXT */
@@ -78,6 +100,12 @@ static void prv_process_metadata(struct partition_t *p_pt)
                                     ARCH_CTXCTRL_ALLOCATED_PTR(ctx_ctrl);
 
     p_rt_meta->entry = p_pt_ldi->entry;
+#if TFM_LVL == 1
+    p_rt_meta->psa_api_table = &psa_api_table_cross;
+#else
+    /* TODO: ABI for PRoT partitions needs to be updated based on implementations. */
+    p_rt_meta->psa_api_table = &psa_api_table_svc;
+#endif
     p_rt_meta->n_sfn = 0;
     p_sfn_table = p_rt_meta->sfn_table;
 
