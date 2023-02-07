@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be770896_5f162953",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-07T10:19:04Z",
+      "side": 1,
+      "message": "sherryzhang, Kevin Peng:\nSorry, I didn\u0027t fully understand the suggestion first.\nI tried it now, but I cannot make sherrys change work without changing the expression of the nordic veneers start.\nWith the unaltered suggestion I get section overlap because the expression just aligns it on the nearest SPU page boundary.\nTo make it work like it did before I need to know which SPU page boundary I want to align on, which requires knowing the size of the CODE in flash.\nIt is easier to make my VENEERS macro solution work instead.\nI have uploaded this now.\n\nI will see if I can possibly improve this later to include your suggestion.",
+      "parentUuid": "11a2e5dd_47500805",
+      "revId": "22677bcacfaa4b63427a0cc6790a6a53895ce1e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "796bad0a_5bf849a6",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 4
