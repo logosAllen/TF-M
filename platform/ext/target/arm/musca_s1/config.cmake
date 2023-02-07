@@ -20,3 +20,7 @@ endif()
 
 set(CONFIG_TFM_USE_TRUSTZONE            ON          CACHE BOOL     "Enable use of TrustZone to transition between NSPE and SPE")
 set(TFM_MULTI_CORE_TOPOLOGY             OFF         CACHE BOOL     "Whether to build for a dual-cpu architecture")
+
+if ((NOT ${CC312_LEGACY_DRIVER_API_ENABLED}) AND ("${TEST_PSA_API}" STREQUAL "CRYPTO"))
+    set(TFM_PARTITION_PROTECTED_STORAGE ON          CACHE BOOL      "Enable Protected Storage partition")
+endif()
