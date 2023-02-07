@@ -16,6 +16,52 @@
       "message": "Changed to use config_tfm_target.h for configuration.",
       "revId": "ba28e52479060987e1c8149845ee9fbbc1457a3e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd13d299_4333982d",
+        "filename": "platform/ext/target/arm/mps3/corstone310/common/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-07T02:38:16Z",
+      "side": 1,
+      "message": "Can it directly include \"config_tfm_target.h\"?\nBoth header files are under corstone310 folder. It is more convenient to include config_tfm_target.h.\n\nTARGET_CONFIG_HEADER_FILE is a config flag passed from tfm_config target. It is a long pass routine in CMake build. It may bring in unnecessary trouble to refer to TARGET_CONFIG_HEADER_FILE.",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "ba28e52479060987e1c8149845ee9fbbc1457a3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d291a7c8_c868e02f",
+        "filename": "platform/ext/target/arm/mps3/corstone310/common/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-07T02:38:16Z",
+      "side": 1,
+      "message": "This indentation is usually unnecessary.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "ba28e52479060987e1c8149845ee9fbbc1457a3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
