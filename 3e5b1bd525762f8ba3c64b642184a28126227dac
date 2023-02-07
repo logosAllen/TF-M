@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04216bf5_221fd473",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-02-07T17:15:30Z",
+      "side": 1,
+      "message": "Line ending was debated and agreed in Tech Forum to follow Linux style (LF\u003d\u0027\\n\u0027) and let platforms replace it in UART driver to CRLF for Windows terminals, potentially controlled by a build option.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
