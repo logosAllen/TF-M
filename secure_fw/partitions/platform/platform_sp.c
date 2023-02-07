@@ -38,6 +38,7 @@ enum tfm_platform_err_t platform_sp_system_reset(void)
     return TFM_PLATFORM_ERR_SUCCESS;
 }
 
+#if !PLATFORM_NV_COUNTER_MODULE_DISABLED
 static enum tfm_platform_err_t nv_counter_permissions_check(
         int32_t client_id,
         enum tfm_nv_counter_t nv_counter_no,
@@ -70,6 +71,7 @@ static enum tfm_platform_err_t nv_counter_permissions_check(
         return TFM_PLATFORM_ERR_NOT_SUPPORTED;
     }
 }
+#endif
 
 static psa_status_t platform_sp_system_reset_psa_api(const psa_msg_t *msg)
 {
