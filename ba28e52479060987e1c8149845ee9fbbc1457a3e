@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1731571_2a77bb0b",
+        "filename": "platform/ext/target/arm/mps3/corstone310/common/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2023-02-07T15:59:37Z",
+      "side": 1,
+      "message": "I was following the documentation under https://tf-m-user-guide.trustedfirmware.org/configuration/header_file_system.html, and there was no other example.\nUsing \"config_tfm_target.h\" could be problematic, because flash_layout.h is also used in bl2 build.",
+      "parentUuid": "fd13d299_4333982d",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "ba28e52479060987e1c8149845ee9fbbc1457a3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d291a7c8_c868e02f",
         "filename": "platform/ext/target/arm/mps3/corstone310/common/partition/flash_layout.h",
         "patchSetId": 3
