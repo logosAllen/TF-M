@@ -142,6 +142,30 @@
       },
       "revId": "9e21bfee2bae3d02af309ef2e82a837d60ef43f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193bf46a_62d7879d",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-07T09:38:18Z",
+      "side": 1,
+      "message": "If all files were to get the BL2 flag this patch wouldn\u0027t work though...",
+      "parentUuid": "225e531d_1d93a6b3",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "9e21bfee2bae3d02af309ef2e82a837d60ef43f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
