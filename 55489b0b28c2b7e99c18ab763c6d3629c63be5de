@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4763db6d_3a2fef4b",
+        "filename": "tools/config_impl.cmake.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-07T07:42:21Z",
+      "side": 1,
+      "message": "How about include it directly in the root CMakeLists.txt, after add_subdirectory(tools)?",
+      "revId": "55489b0b28c2b7e99c18ab763c6d3629c63be5de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
