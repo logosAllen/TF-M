@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad963ea_7e5549ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T09:56:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "70ac7cf2_0ce77c8c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "399e4a56_16a8b04b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-08T02:52:04Z",
       "side": 1,
       "message": "Seems the issue is caused by the the size of the heap and is not related to the removable of heap in release and minisize mode?",
+      "range": {
+        "startLine": 12,
+        "startChar": 36,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7edd8127_d82ac0ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T09:56:53Z",
+      "side": 1,
+      "message": "yes, the problem is related to the small size of the heap. if i bring it back to 0x1000, printf/vprintf keeps working. but anyway, it\u0027s better to keep it as 0x200 and use the tfm_sp_log_vprintf",
+      "parentUuid": "399e4a56_16a8b04b",
       "range": {
         "startLine": 12,
         "startChar": 36,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50b9fc2f_a1dda389",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T09:56:53Z",
+      "side": 1,
+      "message": "I am running out of ideas on how to fix this... 😊 if we don\u0027t go for the weak attribute, the alternative would be to rename tfm_sp_log_vprintf to vprintf (similarly to what has been done for the printf)... but I am not sure about the wider impact of that",
+      "parentUuid": "3d5d55ee_1eeca51c",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06ee6492_89be35ba",
         "filename": "platform/ext/accelerator/cc312/cc312_log.c",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-07T17:44:00Z",
       "side": 1,
       "message": "A dropped message may mislead and cost time in debugging. How about printing a fixed warning here like: \n\n   tfm_sp_log_vprintf(\"CC312 Too long logging message :(((\\n\");",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620fb803_223ff8fa",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T09:56:53Z",
+      "side": 1,
+      "message": "I am not sure there is a huge gain in doing this...",
+      "parentUuid": "06ee6492_89be35ba",
       "range": {
         "startLine": 42,
         "startChar": 7,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "830fe127_6619eed5",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T09:56:53Z",
+      "side": 1,
+      "message": "ah didn\u0027t know this. I will change.",
+      "parentUuid": "04216bf5_221fd473",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f01946c5_aaf39934",
         "filename": "platform/ext/accelerator/cc312/cc312_log.c",
         "patchSetId": 4
@@ -129,6 +249,24 @@
       "writtenOn": "2023-02-08T02:52:04Z",
       "side": 1,
       "message": "va_end is missed?",
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51154ed2_7240acd6",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T09:56:53Z",
+      "side": 1,
+      "message": "ah yes, it was like that in the original code as well, but I will get it fixed",
+      "parentUuid": "f01946c5_aaf39934",
       "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
