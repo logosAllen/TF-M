@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d5d55ee_1eeca51c",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-08T03:35:58Z",
+      "side": 1,
+      "message": "Hmmm, it is not recommended to use weak attribute. It may bring some troubles in linking stage: it also depends on the order of linking.",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06ee6492_89be35ba",
         "filename": "platform/ext/accelerator/cc312/cc312_log.c",
         "patchSetId": 4
