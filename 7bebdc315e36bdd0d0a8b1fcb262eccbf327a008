@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd935078_177d02f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "Use signals to drive FFM API procedures",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9721e770_6da554c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "For your reference,maybe too nagging, please abstract it:\n\nA partition would be blocked by waiting for two items: a replied status or signals. The existing implementation creates two waiting objects for these two items respectively. Because signals have wider usage, if the replied status can also be represented with a signal, the two different waiting objects and related logic could be unified into one.\n\nAfter the waiting logic is converted into signal-oriented, the existing synchronous API calling mechanism - such as setting thread status and injecting return values - can be updated. The synchronous mechanism concludes functions and data to be called into one context, big critical sections need to be available when calling to ensure there is no data inconsistency. Using signals to communicate between FF-M API layer and thread management can separate the contexts so big critical sections can be avoided.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5d5fe1_6733bb56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "APIs",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26afcb49_ffde46e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "just",
+      "range": {
+        "startLine": 19,
+        "startChar": 56,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddd22c5_8d809667",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "\u0027SPM\u0027, or \u0027FFM API layer\u0027",
+      "range": {
+        "startLine": 19,
+        "startChar": 16,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece4b8c8_29af9130",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "Scheduler now manages threads by querying the signal state in the partition with an assigned callback. The scheduler runs in an individual context provided by PendSV mode.",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc499747_c299b1fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "The partition behaviours when scheduler queries the state:",
+      "range": {
+        "startLine": 23,
+        "startChar": 49,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1161233_b7b36d43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "Looks better, almost close to a merge.",
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f23dac1_387fa35b",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "Align with above line.",
+      "range": {
+        "startLine": 46,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 56
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef880a28_51a12c22",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "This stands for \u0027critical section for asserting signal\u0027.\n\nWell, let\u0027s replace all \u0027cs_assert\u0027 in this file into \u0027cs_signal\u0027",
+      "range": {
+        "startLine": 217,
+        "startChar": 30,
+        "endLine": 217,
+        "endChar": 40
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5193d5f_4ed3970f",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "\u0027signal\u0027",
+      "range": {
+        "startLine": 236,
+        "startChar": 62,
+        "endLine": 236,
+        "endChar": 73
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f68a4f_e45aa8ba",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-08T07:55:06Z",
+      "side": 1,
+      "message": "Here you can just set signals_waiting into ZERO to indicate caller has got the API return value, and it is runnable. Otherwise, a sequence like this would bring you into trouble:\n\n- Thread A has got one expected signal, and now it is running. But its asserted signals are all consumed so there are no asserted signals.\n- An IRQ happened and requested scheduling.\n- Scheduler would just set this thread to API_BLOCK as waiting \u0026 asserted \u003d\u003d 0, which is not true, it is not blocked on API.",
+      "range": {
+        "startLine": 287,
+        "startChar": 12,
+        "endLine": 287,
+        "endChar": 33
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
