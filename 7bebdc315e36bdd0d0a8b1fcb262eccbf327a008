@@ -202,6 +202,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5346f3e5_0f5d587d",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-08T08:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f23dac1_387fa35b",
+      "range": {
+        "startLine": 46,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 56
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef880a28_51a12c22",
@@ -215,6 +239,30 @@
       "writtenOn": "2023-02-08T07:55:06Z",
       "side": 1,
       "message": "This stands for \u0027critical section for asserting signal\u0027.\n\nWell, let\u0027s replace all \u0027cs_assert\u0027 in this file into \u0027cs_signal\u0027",
+      "range": {
+        "startLine": 217,
+        "startChar": 30,
+        "endLine": 217,
+        "endChar": 40
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0a4f5b_3de0e1e2",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-08T08:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef880a28_51a12c22",
       "range": {
         "startLine": 217,
         "startChar": 30,
@@ -248,6 +296,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a4331b_f073aa42",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-08T08:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5193d5f_4ed3970f",
+      "range": {
+        "startLine": 236,
+        "startChar": 62,
+        "endLine": 236,
+        "endChar": 73
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f68a4f_e45aa8ba",
@@ -261,6 +333,30 @@
       "writtenOn": "2023-02-08T07:55:06Z",
       "side": 1,
       "message": "Here you can just set signals_waiting into ZERO to indicate caller has got the API return value, and it is runnable. Otherwise, a sequence like this would bring you into trouble:\n\n- Thread A has got one expected signal, and now it is running. But its asserted signals are all consumed so there are no asserted signals.\n- An IRQ happened and requested scheduling.\n- Scheduler would just set this thread to API_BLOCK as waiting \u0026 asserted \u003d\u003d 0, which is not true, it is not blocked on API.",
+      "range": {
+        "startLine": 287,
+        "startChar": 12,
+        "endLine": 287,
+        "endChar": 33
+      },
+      "revId": "7bebdc315e36bdd0d0a8b1fcb262eccbf327a008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c86857_5375c07a",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-08T08:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f68a4f_e45aa8ba",
       "range": {
         "startLine": 287,
         "startChar": 12,
