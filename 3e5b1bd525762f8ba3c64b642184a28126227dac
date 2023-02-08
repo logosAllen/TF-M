@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34760b8_2d301fc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T14:31:34Z",
+      "side": 1,
+      "message": "rephrased",
+      "parentUuid": "7edd8127_d82ac0ac",
+      "range": {
+        "startLine": 12,
+        "startChar": 36,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d5d55ee_1eeca51c",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I am running out of ideas on how to fix this... 😊 if we don\u0027t go for the weak attribute, the alternative would be to rename tfm_sp_log_vprintf to vprintf (similarly to what has been done for the printf)... but I am not sure about the wider impact of that",
       "parentUuid": "3d5d55ee_1eeca51c",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a708cb3_57510539",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T14:31:34Z",
+      "side": 1,
+      "message": "trying with renaming vprintf...",
+      "parentUuid": "50b9fc2f_a1dda389",
       "range": {
         "startLine": 22,
         "startChar": 15,
@@ -189,6 +237,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0927b5_55f55a3d",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T14:31:34Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "620fb803_223ff8fa",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04216bf5_221fd473",
@@ -236,6 +308,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58025b0e_eec9a15e",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T14:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "830fe127_6619eed5",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f01946c5_aaf39934",
@@ -267,6 +363,24 @@
       "side": 1,
       "message": "ah yes, it was like that in the original code as well, but I will get it fixed",
       "parentUuid": "f01946c5_aaf39934",
+      "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3c293e_e1f6dbde",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T14:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51154ed2_7240acd6",
       "revId": "3e5b1bd525762f8ba3c64b642184a28126227dac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
