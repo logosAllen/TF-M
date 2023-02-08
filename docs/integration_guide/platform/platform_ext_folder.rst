@@ -122,6 +122,10 @@ of the target.
 
 - ``TFM_SYSTEM_DSP``: Whether the target has the DSP feature of the given
   ``TFM_SYSTEM_PROCESSOR``
+
+- ``CONFIG_TFM_FP_ARCH``: The FP architecture used by the target. The format is
+  the same as the format used in the ``-mfpu`` argument of GNUARM or ARMCLANG.
+
 - ``CRYPTO_HW_ACCELERATOR_TYPE``: The type of cryptographic accelerator the
   target has, if it has one. This maps exactly to the subdirectories of
   ``platform/ext/accelerator``

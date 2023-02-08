@@ -109,9 +109,7 @@ The following CMake configurations configure ``COMPILER_CP_FLAG`` in TF-M SPE.
   FP architecture is processor dependent. For GNUARM compiler, example value
   are: auto, fpv5-d16, fpv5-sp-d16, etc.
 
-  Default value of ``CONFIG_TFM_FP_ARCH`` for GNUARM compiler is fpv5-sp-d16.
-
-  This parameter shall be specified by platform. Please check compiler
+  This parameter shall be specified by platform in preload.cmake. Please check compiler
   reference manual and processor hardware manual for more details to set
   correct FPU configuration for platform.
 
