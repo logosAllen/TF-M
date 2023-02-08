@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fdcc91_f10ba669",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_asn1_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T12:59:06Z",
+      "side": 1,
+      "message": "ah sorry,I blanket-changed the year for all source.",
+      "parentUuid": "423fee74_1e3598aa",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "727418219a65ff299060f98e76aeff8802666149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f224a8e9_e5d41874",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b535bb_3d39d1d8",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_internal_drbg_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T12:59:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f224a8e9_e5d41874",
+      "revId": "727418219a65ff299060f98e76aeff8802666149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e5b058d_f42239c3",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-02-08T02:46:17Z",
       "side": 1,
       "message": "same",
+      "revId": "727418219a65ff299060f98e76aeff8802666149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c83cae_8001a625",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-08T12:59:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5b058d_f42239c3",
       "revId": "727418219a65ff299060f98e76aeff8802666149",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
