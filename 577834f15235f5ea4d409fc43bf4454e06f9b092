@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7cfe75_8f4c4ecd",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-08T02:39:01Z",
+      "side": 1,
+      "message": "The vector table should always be placed at the hardware decided address, so the reservation starts here. Is my understanding correct?\nAlso adding some comments for this reservation in the source code should be better.",
+      "revId": "577834f15235f5ea4d409fc43bf4454e06f9b092",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
