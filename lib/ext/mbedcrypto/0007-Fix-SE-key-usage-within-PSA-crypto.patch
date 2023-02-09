@@ -1,0 +1,25 @@
+From 5c1529f8124df30675ed2de8625018fd4250f8f6 Mon Sep 17 00:00:00 2001
+From: Benjamin Baratte <benjamin.baratte@st.com>
+Date: Thu, 9 Feb 2023 10:35:01 +0100
+Subject: [PATCH 7/8] Fix SE key usage within PSA crypto
+
+---
+ library/psa_crypto.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/library/psa_crypto.c b/library/psa_crypto.c
+index a700a3ce..33bdcf9b 100644
+--- a/library/psa_crypto.c
++++ b/library/psa_crypto.c
+@@ -1511,7 +1511,7 @@ static psa_status_t psa_validate_key_attributes(
+     }
+     else
+     {
+-        if( !psa_is_valid_key_id( psa_get_key_id( attributes ), 0 ) )
++        if( !psa_is_valid_key_id( psa_get_key_id( attributes ), 1 ) )
+             return( PSA_ERROR_INVALID_ARGUMENT );
+     }
+ 
+-- 
+2.32.0.windows.2
+
