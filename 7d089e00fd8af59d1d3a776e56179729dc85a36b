@@ -16,6 +16,29 @@
       "message": "Locally verified. Apply a quick merge.",
       "revId": "7d089e00fd8af59d1d3a776e56179729dc85a36b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448ca75e_62d22835",
+        "filename": "secure_fw/spm/ffm/tfm_boot_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-09T03:40:20Z",
+      "side": 1,
+      "message": "Just out of curious: any particular reason to move it from last one to the first?",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "7d089e00fd8af59d1d3a776e56179729dc85a36b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
