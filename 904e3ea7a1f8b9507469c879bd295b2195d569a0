@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f4f24d_c9fb7ebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-09T06:03:20Z",
+      "side": 1,
+      "message": "Can you clarify how PS is \"needed\" in PSA Arch crypto test?\n- Does PSA arch crypto test use PS to execute crypto operations?\n- or PSA arch crypto test relies on PS to implement crypto operation?\n\nIt might be an unusual case if it is the later one.",
+      "revId": "904e3ea7a1f8b9507469c879bd295b2195d569a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
