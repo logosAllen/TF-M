@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22876a6_3ff17b84",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-09T05:26:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "526b4136_b825da76",
+      "range": {
+        "startLine": 260,
+        "startChar": 24,
+        "endLine": 260,
+        "endChar": 28
+      },
+      "revId": "9b701844e3602381840f3201fa416e17249f70bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bddce32_d001db65",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "046e2a7f_9216c055",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-09T05:26:39Z",
+      "side": 1,
+      "message": "I think 0 is intuitive here. A macro like PSA_NONE_SIGNAL or similar one may not be better.",
+      "parentUuid": "4bddce32_d001db65",
+      "range": {
+        "startLine": 283,
+        "startChar": 32,
+        "endLine": 283,
+        "endChar": 33
+      },
+      "revId": "9b701844e3602381840f3201fa416e17249f70bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f720c1b_de24989a",
         "filename": "secure_fw/spm/ffm/psa_api.c",
         "patchSetId": 12
@@ -77,6 +125,30 @@
       "writtenOn": "2023-02-09T03:25:20Z",
       "side": 1,
       "message": "Does this variable also need to be updated?",
+      "range": {
+        "startLine": 480,
+        "startChar": 39,
+        "endLine": 480,
+        "endChar": 50
+      },
+      "revId": "9b701844e3602381840f3201fa416e17249f70bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f137f2_cb0904d5",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-09T05:26:39Z",
+      "side": 1,
+      "message": "It requires to change the definitions of other irrelevant functions in this patch.",
+      "parentUuid": "3f720c1b_de24989a",
       "range": {
         "startLine": 480,
         "startChar": 39,
