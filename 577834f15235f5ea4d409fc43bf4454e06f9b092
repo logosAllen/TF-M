@@ -70,6 +70,24 @@
       "parentUuid": "e85af72b_9845f41a",
       "revId": "577834f15235f5ea4d409fc43bf4454e06f9b092",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425eff52_7f2cec14",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-09T02:32:20Z",
+      "side": 1,
+      "message": "Hi Joakim, if you think this patch is optional on Nordic, can you please re-sort this series of patches and move this one at the end?\nWe can then quickly merge all the mandatory ones and discuss about this one in detail.",
+      "parentUuid": "6869abdc_5220fcf5",
+      "revId": "577834f15235f5ea4d409fc43bf4454e06f9b092",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
