@@ -67,12 +67,12 @@ void backend_wake_up(struct partition_t *p_pt);
 /**
  * \brief Set the asserted signal pattern in current partition.
  */
-uint32_t assert_signal(struct partition_t *p_pt, psa_signal_t signal);
+psa_status_t assert_signal(struct partition_t *p_pt, psa_signal_t signal);
 
 /**
  * \brief Set the wait signal pattern in current partition.
  */
-psa_signal_t wait_signals(struct partition_t *p_pt, psa_signal_t signals);
+psa_status_t wait_signals(struct partition_t *p_pt, psa_signal_t signals);
 
 /**
  * \brief Query the state of current thread.
