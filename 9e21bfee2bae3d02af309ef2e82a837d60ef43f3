@@ -262,6 +262,30 @@
       },
       "revId": "9e21bfee2bae3d02af309ef2e82a837d60ef43f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bedfb96_4651fc2f",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-09T08:21:05Z",
+      "side": 1,
+      "message": "I\u0027m working on this patch to split bootloader build and TF-M build.\npatch: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13199.\nHope it can solve this issue thoroughly.",
+      "parentUuid": "e2f5d4b5_7b8dfba9",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "9e21bfee2bae3d02af309ef2e82a837d60ef43f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
