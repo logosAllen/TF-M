@@ -50,6 +50,24 @@
       "message": "Ok, I see your already merged patch, I didn\u0027t know you had these already in the pipeline.\n\nIf you prefer to just close this PR then I can do that.\n\nI\u0027m not sure how TF-M and documentation on the web-page is, but if there is a 1.7.0 version then I think this should be added to the 1.7.0 release branch.\nIt\u0027s hard to do this work without the right documentation.\n\nAlso, I think this should be part of, or referenced from, the integration guide, as that is what I would expect to have all of the information I needed to integration my platform.",
       "revId": "3035d6937f672e7c088ff38a5d99ca483f66eeb2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe2c7f4_03f98ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-09T13:52:51Z",
+      "side": 1,
+      "message": "They are not merged yet, I can add a reference to this from the integration guide as it\u0027s a good idea. there is no specific documentation for the releases, so this means that as soon these updates become visible, they will be available from the rendered documentation on the website. Planning to merge those two patches after the mbed tls 3.3 work is finalized (it\u0027s a metter of days).",
+      "parentUuid": "67f9a8fe_d2e5d9e9",
+      "revId": "3035d6937f672e7c088ff38a5d99ca483f66eeb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
