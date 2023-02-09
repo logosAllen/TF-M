@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07db276f_f9210228",
+        "filename": "secure_fw/partitions/lib/runtime/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 0,
+      "message": "It is an interface target includes all the partition targets like tfm_psa_rot_partition_crypto and so on.",
+      "parentUuid": "9ef29ff0_8909b2c3",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "5fd40991b09df0a143c4b37a5dd314841c71eb8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b278a94_0ae8ff64",
         "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-09T02:35:04Z",
       "side": 0,
       "message": "Then I think these *_sfn implementation should be removed in tfm_psa_call_pack.h?",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "5fd40991b09df0a143c4b37a5dd314841c71eb8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642aae45_581bb08a",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7b278a94_0ae8ff64",
       "range": {
         "startLine": 15,
         "startChar": 9,

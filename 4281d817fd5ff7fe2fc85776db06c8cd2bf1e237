@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4134ae5d_4ed88b98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 1,
+      "message": "Seems the limit number of a line has changed to 120?",
+      "parentUuid": "b30441cc_91ad8e89",
+      "range": {
+        "startLine": 9,
+        "startChar": 72,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "4281d817fd5ff7fe2fc85776db06c8cd2bf1e237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8ff6b8de_5ead6e23",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22b5bbfd_291bd6f2",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 1,
+      "message": "Make sense.",
+      "parentUuid": "9307dd2e_c0cd386d",
+      "range": {
+        "startLine": 62,
+        "startChar": 80,
+        "endLine": 62,
+        "endChar": 105
+      },
+      "revId": "4281d817fd5ff7fe2fc85776db06c8cd2bf1e237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e62e7b2_2d4fcaab",
         "filename": "interface/include/tfm_psa_call_pack.h",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2023-02-09T02:35:04Z",
       "side": 1,
       "message": "Not very clear about if interface folder is exposed to users (partitions), this file is really an \u0027internal\u0027 file so do not need to expose to users.\n\nWe have to expose tfm_psa_call_pack to make it an interface, because the default psa_call has 6 parameters that can not cross boundaries easily, both secuirty boundary in veneer and SVC when crossing privilege.\n\nBut other functions with suffix \u0027svc\u0027 or \u0027cross\u0027 are internal, they are called by SPRT instead of partitions.\n\nPlease find an internal header file for it.\n\n\n  partitions.c  ----------\u003e  interface.h\n  (needn\u0027t know *_svc/cross) ^\n                             |\n                             psa_api.c  ---\u003e internal.h\n                             (Knows and calls *_svc/cross by internal.h)",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "4281d817fd5ff7fe2fc85776db06c8cd2bf1e237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fd039e_c4b09149",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e62e7b2_2d4fcaab",
       "range": {
         "startLine": 44,
         "startChar": 13,
@@ -104,6 +176,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2a724e_61c29f9b",
+        "filename": "interface/src/tfm_psa_apis_internal_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2f5394f_8df01103",
+      "revId": "4281d817fd5ff7fe2fc85776db06c8cd2bf1e237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbcec96c_16af055e",
@@ -123,6 +213,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93084bb9_463111fd",
+        "filename": "interface/src/tfm_psa_apis_internal_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 1,
+      "message": "I didn\u0027t try, but I think the assembly code should be the same. To make the source code shorter, your suggestion should make sense. Wil updated it.",
+      "parentUuid": "fbcec96c_16af055e",
+      "revId": "4281d817fd5ff7fe2fc85776db06c8cd2bf1e237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d40fccb7_57effd2d",
         "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
         "patchSetId": 4
@@ -134,6 +242,24 @@
       "writtenOn": "2023-02-09T02:35:04Z",
       "side": 1,
       "message": "I was thinking if this file can be put into sprt, as our final goal is to let partition linking towards sprt only for runtime interfaces.\n\nBut moving this file into SPRT would cause misleading that user think they could call SPM APIs directly because SPRT did so, unless we gave enough comments to tell user do not modify SPRT unless they understand the SPM logic.\n\nWhat is your opionon?",
+      "revId": "4281d817fd5ff7fe2fc85776db06c8cd2bf1e237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5ed819_1ec4c3db",
+        "filename": "secure_fw/spm/cmsis_psa/psa_interface_sfn.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 1,
+      "message": "This file should be at the same position as the newly added psa_api_ipc.c. So I think it should be put into sprt. We can add that kind of information into the document to explain the possible misleading.\nI propose make a new patch for this issue.",
+      "parentUuid": "d40fccb7_57effd2d",
       "revId": "4281d817fd5ff7fe2fc85776db06c8cd2bf1e237",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -161,6 +287,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae204708_4e53d4e3",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8ed0b2c_a092e5c2",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "4281d817fd5ff7fe2fc85776db06c8cd2bf1e237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1cbcfcf_b6f91df7",
@@ -174,6 +324,30 @@
       "writtenOn": "2023-02-09T02:35:04Z",
       "side": 1,
       "message": "PRoT accessing SPM API is the current implementation. There may be implementations that still have boundaries between PRoT partitions and SPM. So simplify the TODO:\n\n   TODO: ABI for PRoT partitions needs to be updated based on implementations.\n\nWell, as we leave the possibility for user to decide if there are boundaries between PRoT and SPM, which means here our implementation is somewhat hard-coded. This part needs to be considerate in separate topic.",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "revId": "4281d817fd5ff7fe2fc85776db06c8cd2bf1e237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5090a0_dfc21413",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T09:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1cbcfcf_b6f91df7",
       "range": {
         "startLine": 91,
         "startChar": 13,
