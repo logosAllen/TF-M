@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785ca2d5_4439f91e",
+        "filename": "lib/ext/psa-adac/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-09T06:22:58Z",
+      "side": 1,
+      "message": "Can this also be workaround by switch line 265 and line 266? https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/cmake/remote_library.cmake#n265\nOr can this GIT_PROGRESS be set in line 267 (https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/cmake/remote_library.cmake#n266) so it is unnecessary to insert it in every lib fetch?",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "4c1f433547ca3776910586f316a1111e7becb5af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
