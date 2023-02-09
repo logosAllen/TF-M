@@ -15,5 +15,6 @@
 #define SPM_ERROR_VERSION          ((psa_status_t)-251)
 #define SPM_ERROR_MEMORY_CHECK     ((psa_status_t)-252)
 #define SPM_ERROR_GENERIC          ((psa_status_t)-253)
+#define STATUS_MARKED_SCHEDULABLE  ((psa_status_t)-254)
 
 #endif /* __INTERNAL_STATUS_CODE_H__ */
