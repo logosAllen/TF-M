@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640f6dd6_b6a97f8a",
+        "filename": "secure_fw/partitions/crypto/config_engine_buf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-02-09T03:39:09Z",
+      "side": 1,
+      "message": "In that case, is it possible to remove this definition from CMake target \"tfm_config\"? 🤔",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "11a4b973b92f42e480c76254475af45e748064ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
