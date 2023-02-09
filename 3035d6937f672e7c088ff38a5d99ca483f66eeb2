@@ -16,6 +16,23 @@
       "message": "@Antonio. Could you look over this and see if is correct.\nI was able to get our out-of-tree key loading to work, but \nI am still not sure I got all of the references right.",
       "revId": "3035d6937f672e7c088ff38a5d99ca483f66eeb2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2805cb8_b6010c12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-09T13:36:42Z",
+      "side": 1,
+      "message": "Hi Joakim,\n\nthis looks correct. Incidentally I have gone through a substantial refactoring of the current implementation of the tfm_builtin_key_driver with the changes available here:\n\nhttps://review.trustedfirmware.org/q/topic:%22tfm_builtin_key_loader%22+(status:open%20OR%20status:merged)\n\nI have rewritten the docs and fixed the name of the function entry points as well as part of that rework. It should be also simpler to follow and with a better abstraction. I was planning to get that merged in after the mbed tls 3.3 merge.",
+      "revId": "3035d6937f672e7c088ff38a5d99ca483f66eeb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
