@@ -52,6 +52,24 @@
       "parentUuid": "5fe67e61_e8524719",
       "revId": "577834f15235f5ea4d409fc43bf4454e06f9b092",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6869abdc_5220fcf5",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-09T02:12:19Z",
+      "side": 1,
+      "message": "I didn\u0027t see that kind of requirement in other platforms currently. Need others\u0027 feedback.",
+      "parentUuid": "e85af72b_9845f41a",
+      "revId": "577834f15235f5ea4d409fc43bf4454e06f9b092",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
