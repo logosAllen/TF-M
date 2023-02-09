@@ -1,0 +1,227 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7ea2d7_7c1aedb0",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_dma.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "include added with no other changes?",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a112d2e7_6d2ba184",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 90,
+        "startChar": 23,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856e6e27_c98fc0e2",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "unwanted newline",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49fc9f1_f90eeaab",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "(Not a new issue) This may generate unaligned accesses if res wasn\u0027t allocated as an array of 32-bit types.",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 19
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e57a9c0_8d91aa42",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_init.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "unwanted newline",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1740e1_63cc3b4a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_lcs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "copyright year changed with no other changes",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f239e2_a17d8e53",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_otp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 16,
+        "startChar": 51,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518cadb5_cd3b97ad",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_otp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656e4900_3af4c422",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_reg_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "Looks like it only depends on the cmsis_compiler.h helper macros rather than the whole of cmsis.h",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5356334_61205e05",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "Is it really needed in platform_s, platform_ns and platform_bl2?",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e092c2e_b122076b",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-09T16:08:37Z",
+      "side": 1,
+      "message": "${PLATFORM_DIR}/ext/[....] would be more resilient against this file moving",
+      "range": {
+        "startLine": 335,
+        "startChar": 8,
+        "endLine": 335,
+        "endChar": 19
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
