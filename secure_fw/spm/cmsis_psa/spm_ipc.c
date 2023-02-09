@@ -519,5 +519,11 @@ void spm_assert_signal(void *p_pt, psa_signal_t signal)
 
     partition->signals_asserted |= signal;
 
+    /* In SFN backend, there is only one thread, no thread switch. */
+#if CONFIG_TFM_SPM_BACKEND_SFN != 1
+        if (partition->signals_waiting & signal) {
+            tfm_arch_trigger_pendsv();
+        }
+#endif
     CRITICAL_SECTION_LEAVE(cs_signal);
 }
