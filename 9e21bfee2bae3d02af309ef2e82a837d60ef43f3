@@ -334,6 +334,30 @@
       },
       "revId": "9e21bfee2bae3d02af309ef2e82a837d60ef43f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bf9a0e_4d095a90",
+        "filename": "platform/ext/accelerator/cc312/cc312_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-09T09:51:18Z",
+      "side": 1,
+      "message": "I asked the question above since it is quite important to TF-M isolation. If the original one is used rather than the expected one, the isolation might be broken.",
+      "parentUuid": "3c4cccaf_94dc24bc",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "9e21bfee2bae3d02af309ef2e82a837d60ef43f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
