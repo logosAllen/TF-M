@@ -88,6 +88,24 @@
       "parentUuid": "6869abdc_5220fcf5",
       "revId": "577834f15235f5ea4d409fc43bf4454e06f9b092",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b752dcf5_ac9a259f",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-09T10:50:50Z",
+      "side": 1,
+      "message": "I have re-sorted the series of commit so that this is now last.\nThe other patches can now be merged and we can resolve this discussion later.\n\nI tried to include the reservation in the S_CODE_VECTOR_TABLE_SIZE definition, but that was not working without an additional change in the common linker script.\nHowever, for our current set of boards the S_CODE_VECTOR_TABLE_SIZE is always large enough. I have therefore just added asserts to verify this.\n\nThe options are therefore these.\n1. Continue to have just build asserts, i.e abandoning this patch.\n2. Apply this patch for CODE start reservation.\n3. Make it possible to include the reservation in S_CODE_VECTOR_TABLE_START.\n\nFor 3 we need to make this change to the common linker script:\n\ndiff --git a/platform/ext/common/gcc/tfm_common_s.ld b/platform/ext/common/gcc/tfm_common_s.ld\nindex ebfbf9668..b91804455 100644\n--- a/platform/ext/common/gcc/tfm_common_s.ld\n+++ b/platform/ext/common/gcc/tfm_common_s.ld\n@@ -89,7 +89,7 @@ SECTIONS\n     VENEERS()\n #endif\n \n-    .copy.table : ALIGN(4)\n+    .copy.table ALIGN(4) : ALIGN(4)\n     {\n         __copy_table_start__ \u003d .;\n #ifdef RAM_VECTORS_SUPPORT",
+      "parentUuid": "425eff52_7f2cec14",
+      "revId": "577834f15235f5ea4d409fc43bf4454e06f9b092",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
