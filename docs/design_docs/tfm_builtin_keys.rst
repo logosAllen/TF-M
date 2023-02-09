@@ -60,33 +60,33 @@ partition.
 This is done by hooking two functions into the
 ``library/psa_crypto_driver_wrappers.c`` file. These functions are:
 
-1) ``tfm_key_loader_get_builtin_key``
-2) ``tfm_key_loader_get_builtin_key_len``
+1) ``tfm_builtin_key_loader_get_key_buffer``
+2) ``tfm_builtin_key_loader_get_key_buffer_size``
 
 The flow for these functions being used is:
 
 1) A request is made to a PSA Crypto API that references a key by a key
    handle.
 2) The PSA Crypto core layer checks that the handle is inside the builtin keys
-    region, and then if the key has not yet been loaded into a transient Mbed
-    TLS keyslot calls ``tfm_plat_builtin_key_get_lifetime_and_slot`` (which is a
-    wrapper around ``mbedtls_psa_platform_get_builtin_key``), which is defined
-    in ``crypto_keys.h``. This function maps each builtin key to a driver, which
-    in most cases is the default ``tfm_builtin_key_loader`` via
-    ``TFM_BUILTIN_KEY_LOADER_KEY_LOCATION``. The function also returns a slot
-    number, which is a driver-specific index to specify the key.
+   region, and then if the key has not yet been loaded into a transient Mbed
+   TLS keyslot calls ``tfm_plat_builtin_key_get_lifetime_and_slot`` (which is a
+   wrapper around ``mbedtls_psa_platform_get_builtin_key``), which is defined
+   in ``tfm_plat_crypto_keys.h``. This function maps each builtin key to a driver, which
+   in most cases is the default ``tfm_builtin_key_loader_get_key_buffer`` via
+   ``TFM_BUILTIN_KEY_LOADER_KEY_LOCATION``. The function also returns a slot
+   number, which is a driver-specific index to specify the key.
 3) This location and slot index then calls
    ``psa_driver_wrapper_get_builtin_key``, which for the key location
    ``TFM_BUILTIN_KEY_LOADER_KEY_LOCATION`` (the new location value that is bound
    to the TF-M builtin keys driver) calls the previously hooked function
-   ``tfm_key_loader_get_builtin_key``.
+   ``tfm_builtin_key_loader_get_key_buffer``.
 4) This function, along with its counterpart
-   ``tfm_key_loader_get_builtin_key_len``, allow Mbed TLS to copy the
+   ``tfm_builtin_key_loader_get_key_buffer_size``, allow Mbed TLS to copy the
    key material into an internal keyslot, which is then used whenever further
    calls to using that same builtin key ID are made.
 
 In order to load the keys into the tfm_key_loader memory (in the crypto
-partition), ``crypto_keys.h`` defines a function ``tfm_plat_load_builtin_keys``
+partition), ``tfm_plat_crypto_keys.h`` defines a function ``tfm_builtin_key_loader_load_key``
 which is responsible for loading all builtin keys into and driver that requires
 loading.
 
@@ -98,11 +98,11 @@ Technical details
 Builtin key IDs and overriding
 ------------------------------
 
-TF-M builtin key IDs are defined in ``interface/include/tfm_crypto_defs.h`` by
+TF-M builtin key IDs are defined in ``interface/include/crypto_keys/tfm_builtin_key_ids.h`` by
 the enum ``tfm_key_id_builtin_t``. They are allocated inside the range that PSA
 considers to be builtin keys. A platform can specify extra builtin key IDs by
 setting the ``PLATFORM_DEFAULT_CRYPTO_KEYS`` variable to ``OFF``, creating the
-header ``platform_builtin_key_ids.h``, and specifying new keys and IDs.
+header ``tfm_builtin_key_ids.h``, and specifying new keys and IDs.
 
 --------------------------
 Builtin key access control
