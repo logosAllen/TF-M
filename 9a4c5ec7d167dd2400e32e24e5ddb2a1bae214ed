@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92937934_aca66121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-09T03:17:33Z",
+      "side": 1,
+      "message": "Thanks a lot for the update",
+      "revId": "9a4c5ec7d167dd2400e32e24e5ddb2a1bae214ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13052f5c_b2754b42",
+        "filename": "docs/integration_guide/platform/platform_ext_folder.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-09T03:17:33Z",
+      "side": 1,
+      "message": "What about \"floating-point hardware\"?\n\nI would copy the description from GNU 😊 (\"floating-point hardware\" is more accurate than \"arch\" on a specific platform)",
+      "range": {
+        "startLine": 126,
+        "startChar": 30,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "9a4c5ec7d167dd2400e32e24e5ddb2a1bae214ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73304f5f_e4cae3ed",
+        "filename": "docs/integration_guide/platform/platform_ext_folder.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-09T03:17:33Z",
+      "side": 1,
+      "message": "What about \"The value will be transferred to ``-mfpu`` argument of GNUARM or ARMCLANG\"?",
+      "range": {
+        "startLine": 126,
+        "startChar": 66,
+        "endLine": 127,
+        "endChar": 78
+      },
+      "revId": "9a4c5ec7d167dd2400e32e24e5ddb2a1bae214ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
