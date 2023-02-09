@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75ece5d_fcc72ff5",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_dma.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "To fix a warning from the previous remapping change",
+      "parentUuid": "5d7ea2d7_7c1aedb0",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a112d2e7_6d2ba184",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-09T16:08:37Z",
       "side": 1,
       "message": "void",
+      "range": {
+        "startLine": 90,
+        "startChar": 23,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702b416f_a36086e2",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a112d2e7_6d2ba184",
       "range": {
         "startLine": 90,
         "startChar": 23,
@@ -58,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f0372a_c95f1edb",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "856e6e27_c98fc0e2",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b49fc9f1_f90eeaab",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-02-09T16:08:37Z",
       "side": 1,
       "message": "(Not a new issue) This may generate unaligned accesses if res wasn\u0027t allocated as an array of 32-bit types.",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 19
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae1803d_aeb3d1ab",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49fc9f1_f90eeaab",
       "range": {
         "startLine": 205,
         "startChar": 5,
@@ -98,6 +182,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "febd9a45_aa962c9a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_init.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e57a9c0_8d91aa42",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e1740e1_63cc3b4a",
@@ -111,6 +213,30 @@
       "writtenOn": "2023-02-09T16:08:37Z",
       "side": 1,
       "message": "copyright year changed with no other changes",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32eb929d_58f61e63",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_lcs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1740e1_63cc3b4a",
       "range": {
         "startLine": 2,
         "startChar": 21,
@@ -167,6 +293,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0537b29a_ca53b666",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_otp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "518cadb5_cd3b97ad",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "741b6c39_2cae8f0a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_otp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f239e2_a17d8e53",
+      "range": {
+        "startLine": 16,
+        "startChar": 51,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "656e4900_3af4c422",
@@ -180,6 +354,24 @@
       "writtenOn": "2023-02-09T16:08:37Z",
       "side": 1,
       "message": "Looks like it only depends on the cmsis_compiler.h helper macros rather than the whole of cmsis.h",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15fd001_a2334cff",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_reg_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "__IOM, __IM and __OM are in core_armv81mml. Instead, I\u0027ll just define these in the file to avoid a dependency on this file",
+      "parentUuid": "656e4900_3af4c422",
       "revId": "6623de84071ab6100543d824fd672d3a8027785c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -201,6 +393,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c297f0f_674717c4",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "Not needed now we don\u0027t have a CC3XX_DEV_S anymore (previously was)",
+      "parentUuid": "d5356334_61205e05",
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e092c2e_b122076b",
@@ -214,6 +424,30 @@
       "writtenOn": "2023-02-09T16:08:37Z",
       "side": 1,
       "message": "${PLATFORM_DIR}/ext/[....] would be more resilient against this file moving",
+      "range": {
+        "startLine": 335,
+        "startChar": 8,
+        "endLine": 335,
+        "endChar": 19
+      },
+      "revId": "6623de84071ab6100543d824fd672d3a8027785c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "638ba9b6_31f78ed3",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-09T16:27:03Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "1e092c2e_b122076b",
       "range": {
         "startLine": 335,
         "startChar": 8,
