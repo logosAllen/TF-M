@@ -33,6 +33,23 @@
       "message": "Looks good, let\u0027s test it via CI.",
       "revId": "f47083375ebfa967425d848ab0141b6514da3211",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40954c68_8ee1eabc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-10T06:04:22Z",
+      "side": 1,
+      "message": "The armclang map file indicates all the vprint() symbols are linked from TF-M sprtl. So LGTM",
+      "revId": "f47083375ebfa967425d848ab0141b6514da3211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
