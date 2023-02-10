@@ -22,6 +22,30 @@
       },
       "revId": "362b5385f0013475c04a358b989640f8b639da37",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d577d088_931ad069",
+        "filename": "secure_fw/spm/ffm/psa_call_impl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-02-10T08:12:33Z",
+      "side": 1,
+      "message": "Yes. All these files need to be included in this file.",
+      "parentUuid": "16852286_f7afde24",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "362b5385f0013475c04a358b989640f8b639da37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
