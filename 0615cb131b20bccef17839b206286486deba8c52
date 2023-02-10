@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7e7bf14_d27cfca3",
+        "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T07:34:03Z",
+      "side": 1,
+      "message": "When HW FPU is enabled, if no \u0027--fpu\u003d${CONFIG_TFM_FP_ARCH_LINK}\u0027, compilation will fail. The error is that some object files attributes are not compatible with the provided attributes, Tag_ABI_HardFP_use \u003d Permitted VFP use is implied by Tag_FP_arch (\u003d0), Tag_DSP_extension \u003d This code was permitted to use Thumb DSP functions as an optional architecture extension above the base architecture as indicated by Tag_CPU_arch (\u003d1).",
+      "parentUuid": "34e44d29_b1ddf757",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f2e244d_f1103698",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-10T03:15:07Z",
       "side": 1,
       "message": "Imo it can be removed as readers usually interpret \"command line\" as the build command line, in which --cpu doesn\u0027t appear.\nIt looks like it is copied from Armclang doc while these are two different contexts.",
+      "range": {
+        "startLine": 221,
+        "startChar": 59,
+        "endLine": 221,
+        "endChar": 92
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96950f25_b4dc74c5",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T07:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2e244d_f1103698",
       "range": {
         "startLine": 221,
         "startChar": 59,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44e8b35_39f4cbe0",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T07:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9625e274_9712afe2",
+      "range": {
+        "startLine": 222,
+        "startChar": 47,
+        "endLine": 222,
+        "endChar": 53
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7dca5f2_97baf5e5",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8d26da_596499b5",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T07:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7dca5f2_97baf5e5",
+      "range": {
+        "startLine": 222,
+        "startChar": 30,
+        "endLine": 223,
+        "endChar": 72
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef3753ee_8c8a0397",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-10T03:15:07Z",
       "side": 1,
       "message": "SoftVFP",
+      "range": {
+        "startLine": 224,
+        "startChar": 35,
+        "endLine": 224,
+        "endChar": 42
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a368b54_34847a91",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T07:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef3753ee_8c8a0397",
       "range": {
         "startLine": 224,
         "startChar": 35,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7036ffe4_db4aedc5",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T07:34:03Z",
+      "side": 1,
+      "message": "\u0027-mfloat-abi\u0027 specifies whether to use hardware instructions or software library functions for floating-point operations for Armclang.",
+      "parentUuid": "eb7f29d2_978a873e",
+      "range": {
+        "startLine": 227,
+        "startChar": 12,
+        "endLine": 227,
+        "endChar": 29
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1250aa7f_062cc22d",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 9
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40dfbb7a_51328d27",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T07:34:03Z",
+      "side": 1,
+      "message": "\u0027CONFIG_TFM_ENABLE_MVE\u0027 and \u0027CONFIG_TFM_ENABLE_MVE_FP\u0027 can also set \u0027CONFIG_TFM_FLOAT_ABI\u0027 as \u0027hard\u0027 although these two configurations are not yet supported for armclang.",
+      "parentUuid": "1250aa7f_062cc22d",
+      "range": {
+        "startLine": 228,
+        "startChar": 12,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc76482c_2129905f",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 9
@@ -175,6 +343,30 @@
       "writtenOn": "2023-02-10T03:15:07Z",
       "side": 1,
       "message": "It could be unnecessary IIUC.",
+      "range": {
+        "startLine": 230,
+        "startChar": 12,
+        "endLine": 230,
+        "endChar": 66
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0748538a_bcd3442a",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T07:34:03Z",
+      "side": 1,
+      "message": "Without \u0027--fpu\u003d${CONFIG_TFM_FP_ARCH_LINK}\u0027, compilation will fail. The specific reasons have been explained earlier in the comment.",
+      "parentUuid": "fc76482c_2129905f",
       "range": {
         "startLine": 230,
         "startChar": 12,
