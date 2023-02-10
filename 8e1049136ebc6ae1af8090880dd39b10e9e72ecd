@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c2474c_44923d4f",
+        "filename": "platform/ext/target/arm/musca_s1/config_tfm_target.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-10T09:52:07Z",
+      "side": 1,
+      "message": "Thanks Summer this makes sense now! I was just wondering if it\u0027s just better to increase the stack size to 0x2200 in general and not just limit to the ACK test case. It\u0027s just a matter of 256 bytes, probably not worth to bother keeping the different options",
+      "range": {
+        "startLine": 18,
+        "startChar": 47,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "8e1049136ebc6ae1af8090880dd39b10e9e72ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
