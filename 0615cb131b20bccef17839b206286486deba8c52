@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e44d29_b1ddf757",
+        "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-10T03:15:07Z",
+      "side": 1,
+      "message": "Please correct me if I misunderstand the spec\nAccording to Armclang reference guide:\n- \"If you specify this option, it overrides any implicit FPU option that appears on the command line, for example, where you use the --cpu option.\"\n- \"The default target FPU architecture is derived from use of the --cpu option.\"\n\nIIUC, this link option is optional if HW FPU is enabled.\nIf HW FPU is not enabled, I guess we can set --fpu\u003dSoftVFP (or None?) to override it.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2e244d_f1103698",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-10T03:15:07Z",
+      "side": 1,
+      "message": "Imo it can be removed as readers usually interpret \"command line\" as the build command line, in which --cpu doesn\u0027t appear.\nIt looks like it is copied from Armclang doc while these are two different contexts.",
+      "range": {
+        "startLine": 221,
+        "startChar": 59,
+        "endLine": 221,
+        "endChar": 92
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9625e274_9712afe2",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-10T03:15:07Z",
+      "side": 1,
+      "message": "option",
+      "range": {
+        "startLine": 222,
+        "startChar": 47,
+        "endLine": 222,
+        "endChar": 53
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7dca5f2_97baf5e5",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-10T03:15:07Z",
+      "side": 1,
+      "message": "The implicit hardware FPU option enforces BL2 to initialize FPU but hardware FPU is not actually enabled in BL2. It will cause BL2 runtime fault.",
+      "range": {
+        "startLine": 222,
+        "startChar": 30,
+        "endLine": 223,
+        "endChar": 72
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3753ee_8c8a0397",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-10T03:15:07Z",
+      "side": 1,
+      "message": "SoftVFP",
+      "range": {
+        "startLine": 224,
+        "startChar": 35,
+        "endLine": 224,
+        "endChar": 42
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7f29d2_978a873e",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-10T03:15:07Z",
+      "side": 1,
+      "message": "So it looks like ASM CP flag is not required in Armclang. Right?",
+      "range": {
+        "startLine": 227,
+        "startChar": 12,
+        "endLine": 227,
+        "endChar": 29
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1250aa7f_062cc22d",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-10T03:15:07Z",
+      "side": 1,
+      "message": "Sorry I know little about relationship between those config flags.\nMay I know what\u0027s the scenario that CONFIG_TFM_FLOAT_ABI \u003d\u003d hard and CONFIG_TFM_ENABLE_FP \u003d\u003d False?",
+      "range": {
+        "startLine": 228,
+        "startChar": 12,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc76482c_2129905f",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-10T03:15:07Z",
+      "side": 1,
+      "message": "It could be unnecessary IIUC.",
+      "range": {
+        "startLine": 230,
+        "startChar": 12,
+        "endLine": 230,
+        "endChar": 66
+      },
+      "revId": "0615cb131b20bccef17839b206286486deba8c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
