@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16664135_dc076024",
+        "filename": "secure_fw/spm/cmsis_psa/internal_status_code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-10T03:46:37Z",
+      "side": 1,
+      "message": "En, sorry (Another book-eating), but I think STATUS_NEED_SCHEDULE sounds more natural in this case. MARKED means is proper when PendSV is set in SVC, means something has been marked, but it could not be performed at once. Here we are returning a schedulable message to ask caller to perform a scheduling they received the message (in return value).\n\nAnd please leave one blank line from the ERRORS.",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "25547c77bcf58a3554250d81b29b01e5d51750a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
