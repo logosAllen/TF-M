@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92c69ad8_c1cc4e1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T06:31:30Z",
+      "side": 1,
+      "message": "The addresses of the vector table are typically mapped to eFlash banks on a normal device, so it\u0027s not writable, though physically it\u0027s not ROM but eFlash on most TF-M platforms",
+      "parentUuid": "794f49ef_54014cfb",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "b34851d26c88b9ea60a512d360d621186a0a30d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38ad3bb8_b7a571fd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-10T03:23:42Z",
       "side": 1,
       "message": "If the vector table isn\u0027t relocated to SRAM before NVIC_SetVector() sets interrupt handler, calling NVIC_SetVector() will cause a memory fault.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "b34851d26c88b9ea60a512d360d621186a0a30d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec335378_420b7f4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T06:31:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38ad3bb8_b7a571fd",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-10T03:23:42Z",
       "side": 1,
       "message": "What\u0027s the difference by setting it in startup_an521.c?\nI\u0027m not sure it will relocate vector table into SRAM by setting it in startup_an521.c",
+      "range": {
+        "startLine": 12,
+        "startChar": 11,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "b34851d26c88b9ea60a512d360d621186a0a30d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06602204_abb7e52f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-10T06:31:30Z",
+      "side": 1,
+      "message": "If TEST_NS_FPU \u003d ON or TEST_S_FPU \u003d ON, MACRO “UART0_Combined_Handler” will replace function name \"TFM_FPU_S_TEST_Handler\" during precompilation process. Interrupt handler corresponding to interrupt number 42 named as \"UART0_Combined_Handler\" in the vector table isn\u0027t modified in the meantime. So setting it in startup_an521.c doesn\u0027t need to relocate vector table into SRAM.",
+      "parentUuid": "083f6d1b_9beab275",
       "range": {
         "startLine": 12,
         "startChar": 11,
