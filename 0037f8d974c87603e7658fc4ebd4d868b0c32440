@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6a99c0_c49032a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-10T11:51:57Z",
+      "side": 1,
+      "message": "not entirely sure what happened, but looks like it did not rebase on top of mbed tls 3.3.0 as part of the CI run, although the gerrit review shows it as a rebased. Can I suggest to rebase it once more and retrigger the CI?",
+      "revId": "0037f8d974c87603e7658fc4ebd4d868b0c32440",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
