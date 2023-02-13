@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc562318_f3c98a18",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-02-13T06:53:23Z",
+      "side": 1,
+      "message": "Should it include \"config_tfm.h\" first?",
+      "revId": "6432a9fbf1a584b97a736ef3e5793ea7adf8fd66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
