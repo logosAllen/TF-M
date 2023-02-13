@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0fc70c_74cc5814",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-13T03:15:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92c69ad8_c1cc4e1c",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "b34851d26c88b9ea60a512d360d621186a0a30d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ad3bb8_b7a571fd",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "If TEST_NS_FPU \u003d ON or TEST_S_FPU \u003d ON, MACRO “UART0_Combined_Handler” will replace function name \"TFM_FPU_S_TEST_Handler\" during precompilation process. Interrupt handler corresponding to interrupt number 42 named as \"UART0_Combined_Handler\" in the vector table isn\u0027t modified in the meantime. So setting it in startup_an521.c doesn\u0027t need to relocate vector table into SRAM.",
       "parentUuid": "083f6d1b_9beab275",
+      "range": {
+        "startLine": 12,
+        "startChar": 11,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "b34851d26c88b9ea60a512d360d621186a0a30d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d3b436_8c0e7d2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-13T03:15:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06602204_abb7e52f",
       "range": {
         "startLine": 12,
         "startChar": 11,
