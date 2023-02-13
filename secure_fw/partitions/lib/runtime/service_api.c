@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2023 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -31,3 +33,14 @@ void tfm_flih_func_return(psa_flih_result_t result)
                    );
 }
 #endif /* TFM_LVL != 1 */
+
+#ifdef CONFIG_TFM_USE_TRUSTZONE
+__attribute__ ((naked))
+uint32_t tfm_core_get_ns_entry_point(void)
+{
+    __ASM volatile(
+        "SVC    "M2S(TFM_SVC_GET_NS_ENTRY_POINT)"          \n"
+        "BX     lr                                         \n"
+        );
+}
+#endif /* CONFIG_TFM_USE_TRUSTZONE */

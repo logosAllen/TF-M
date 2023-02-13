@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2023 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -21,5 +23,14 @@
 int32_t tfm_core_get_boot_data(uint8_t major_type,
                                struct tfm_boot_data *boot_data,
                                uint32_t len);
+
+#ifdef CONFIG_TFM_USE_TRUSTZONE
+/**
+ * \brief Retrieve NSPE entry point address.
+ *
+ * \return NSPE entry point address.
+ */
+uint32_t tfm_core_get_ns_entry_point(void);
+#endif /* CONFIG_TFM_USE_TRUSTZONE */
 
 #endif /* __SERVICE_API_H__ */

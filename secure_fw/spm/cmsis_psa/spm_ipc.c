@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2018-2023, Arm Limited. All rights reserved.
- * Copyright (c) 2021-2022 Cypress Semiconductor Corporation (an Infineon
+ * Copyright (c) 2021-2023 Cypress Semiconductor Corporation (an Infineon
  * company) or an affiliate of Cypress Semiconductor Corporation. All rights
  * reserved.
  *
@@ -41,6 +41,7 @@
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
 #include "tfm_nspm.h"
+#include "tfm_hal_platform.h"
 
 #if !(defined CONFIG_TFM_CONN_HANDLE_MAX_NUM) || (CONFIG_TFM_CONN_HANDLE_MAX_NUM == 0)
 #error "CONFIG_TFM_CONN_HANDLE_MAX_NUM must be defined and not zero."
@@ -66,6 +67,16 @@ TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct conn_handle_t),
 #endif
 
 static uint32_t loop_index;
+
+#ifdef CONFIG_TFM_USE_TRUSTZONE
+static void tfm_init_on_core_nspe(void) {
+    /* SCB_NS.VTOR points to the Non-secure vector table base address */
+    SCB_NS->VTOR = tfm_hal_get_ns_VTOR_on_core();
+
+    /* Setups Main stack pointer of the non-secure code */
+    __TZ_set_MSP_NS(tfm_hal_get_ns_MSP());
+}
+#endif /* CONFIG_TFM_USE_TRUSTZONE */
 
 /*
  * A handle instance psa_handle_t allocated inside SPM is actually a memory
@@ -463,6 +474,11 @@ uint32_t tfm_spm_init(void)
 
     /* Init the nonsecure context. */
     tfm_nspm_ctx_init();
+
+#ifdef CONFIG_TFM_USE_TRUSTZONE
+    /* Initialize on core NSPE */
+    tfm_init_on_core_nspe();
+#endif /* CONFIG_TFM_USE_TRUSTZONE */
 
     while (1) {
         partition = load_a_partition_assuredly(PARTITION_LIST_ADDR);

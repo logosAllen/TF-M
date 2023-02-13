@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2017-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2023 Cypress Semiconductor Corporation (an Infineon company)
+ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -187,6 +189,11 @@ uint32_t tfm_core_svc_handler(uint32_t *msp, uint32_t exc_return,
                                             (struct context_flih_ret_t *)msp);
         break;
 #endif
+#ifdef CONFIG_TFM_USE_TRUSTZONE
+    case TFM_SVC_GET_NS_ENTRY_POINT:
+        svc_args[0] = tfm_hal_get_ns_entry_point();
+        break;
+#endif /* CONFIG_TFM_USE_TRUSTZONE */
 #if TFM_SP_LOG_RAW_ENABLED
     case TFM_SVC_OUTPUT_UNPRIV_STRING:
         svc_args[0] = tfm_hal_output_spm_log((const char *)svc_args[0],
