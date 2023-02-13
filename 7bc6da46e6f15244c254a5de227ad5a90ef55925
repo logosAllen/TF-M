@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f61e5c1_b360aa64",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-13T03:43:41Z",
+      "side": 1,
+      "message": "I have a different opinion here.\nIf the return value shall be general enough, uint32_t might be a better choice. uintptr_t actually implies that this is a pointer, type casted into int type.",
+      "parentUuid": "ef0d48fc_f87366c4",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "7bc6da46e6f15244c254a5de227ad5a90ef55925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8d7c174_dfa041da",
         "filename": "secure_fw/spm/cmsis_psa/thread.h",
         "patchSetId": 9
