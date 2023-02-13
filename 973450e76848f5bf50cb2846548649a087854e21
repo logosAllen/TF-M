@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dfdab9e_caed2b1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-13T08:39:34Z",
+      "side": 1,
+      "message": "merging",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62524869_88541de0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-13T08:39:34Z",
+      "side": 1,
+      "message": "recognize/detect/discover/perceive?",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da192582_1349e408",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-13T08:39:34Z",
+      "side": 1,
+      "message": "For Kconfig specified cmake configs, I\u0027d like to add KCONFIG prefix or suffix.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4f9ae0_a8456430",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-13T08:39:34Z",
+      "side": 1,
+      "message": "set(PLATFORM_CONFIG \"\") # put it to line 21\n\nand then here, to split the definition and modification. \nif (EXISTS ${PLATFORM_CONFIG})\n    set(PLATFORM_CONFIG ${PLATFORM_PATH}/defconfig)\nendif()",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e3d96fa_b9e5fd2b",
         "filename": "config/kconfig.cmake",
         "patchSetId": 8
@@ -26,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e866f931_2a5fb46d",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-13T08:39:34Z",
+      "side": 1,
+      "message": "TFM_SOURCE_DIR?",
+      "parentUuid": "8e3d96fa_b9e5fd2b",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ada2b8eb_d266c4cb",
         "filename": "config/kconfig.cmake",
         "patchSetId": 8
@@ -37,6 +153,30 @@
       "writtenOn": "2023-02-06T09:21:02Z",
       "side": 1,
       "message": "What does it mean here by only GUI menuconfig can integrated with CMake?",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 82
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c778559f_ac75cd70",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-13T08:39:34Z",
+      "side": 1,
+      "message": "TUI cannot be embedded in CMAKE configuration process. The past solution is embedding it into build process.",
+      "parentUuid": "ada2b8eb_d266c4cb",
       "range": {
         "startLine": 55,
         "startChar": 28,
@@ -95,6 +235,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9422830d_f7b7c611",
+        "filename": "docs/configuration/kconfig_system.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-13T08:39:34Z",
+      "side": 1,
+      "message": "Need a blank line.",
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c8a7641_b0836d66",
         "filename": "docs/configuration/kconfig_system.rst",
         "patchSetId": 8
@@ -106,6 +263,30 @@
       "writtenOn": "2023-02-06T09:21:02Z",
       "side": 1,
       "message": "This level of heading should use ---------------------\n\nBesides, may I know why we must describe its usage as a standalone script? Can we only highlight how TF-M Kconfig system works in this document?\nI\u0027d suggest to remove this section and ask readers to read the tool readme.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7829870d_236f35dd",
+        "filename": "docs/configuration/kconfig_system.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-13T08:39:34Z",
+      "side": 1,
+      "message": "Good idea.",
+      "parentUuid": "4c8a7641_b0836d66",
       "range": {
         "startLine": 49,
         "startChar": 0,
