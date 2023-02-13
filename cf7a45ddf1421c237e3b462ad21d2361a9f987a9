@@ -34,6 +34,24 @@
       "parentUuid": "b818fa0c_01803030",
       "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a0d2b9_5d1ecb14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2023-02-13T16:47:17Z",
+      "side": 1,
+      "message": "Btw, without jsonschema we are getting a build failure like this,\n\n[  3%] Generating psa_crypto_driver_wrappers.c\nTraceback (most recent call last):\n  File \"rss/build/lib/ext/mbedcrypto-src/library/../scripts/generate_driver_wrappers.py\", line 29, in \u003cmodule\u003e\n    import jsonschema\nModuleNotFoundError: No module named \u0027jsonschema\u0027\nmake[5]: *** [mbedtls/library/CMakeFiles/mbedcrypto.dir/build.make:147: mbedtls/library/psa_crypto_driver_wrappers.c] Error 1\nmake[4]: *** [CMakeFiles/Makefile2:210: mbedtls/library/CMakeFiles/mbedcrypto.dir/all] Error 2\nmake[3]: *** [Makefile:136: all] Error 2\nmake[2]: *** [platform/target/common/CMakeFiles/cpak_public.dir/build.make:82: platform/target/common/cpak_generator/cpak_generator] Error 2\nmake[1]: *** [CMakeFiles/Makefile2:3329: platform/target/common/CMakeFiles/cpak_public.dir/all] Error 2\nmake: *** [Makefile:136: all] Error 2",
+      "parentUuid": "cecf70d6_1108dee4",
+      "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
