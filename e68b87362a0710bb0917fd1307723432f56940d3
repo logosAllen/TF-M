@@ -192,6 +192,30 @@
       },
       "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88353dc_2aa6a33c",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-13T07:42:42Z",
+      "side": 1,
+      "message": "Maybe we can create TZ_SUPOORT and MULTI_CORE_SUPPORT. These original two configs are kept to indicate usage.",
+      "parentUuid": "50392061_df83fbb4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
