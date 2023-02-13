@@ -16,6 +16,23 @@
       "message": "https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/247/",
       "revId": "2fd38169cafa267da818506944449accdf8aa10a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349b117c_76bd9ada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-02-13T08:45:12Z",
+      "side": 1,
+      "message": "Hi Sherry,\n\nplease incorporate the memory zeroize changes from this patch.\n\nThanks,\nTamas",
+      "revId": "2fd38169cafa267da818506944449accdf8aa10a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
