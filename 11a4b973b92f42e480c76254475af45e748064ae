@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "154fdd14_5420589b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-02-13T05:56:49Z",
+      "side": 1,
+      "message": "LGTM. Thanks!",
+      "revId": "11a4b973b92f42e480c76254475af45e748064ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "640f6dd6_b6a97f8a",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Hmmm, it makes a lot of sense.",
       "parentUuid": "640f6dd6_b6a97f8a",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "11a4b973b92f42e480c76254475af45e748064ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce05f8f_3709c6c8",
+        "filename": "secure_fw/partitions/crypto/config_engine_buf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-02-13T05:56:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "285790b2_a078eec9",
       "range": {
         "startLine": 20,
         "startChar": 12,
