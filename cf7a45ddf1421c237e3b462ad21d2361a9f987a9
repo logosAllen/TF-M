@@ -16,6 +16,24 @@
       "message": "Just setting -1 to block merging until Tintu can clarify his own -1. I assume jsonschema is a new requirement from  mbed tls 3.3.0, is there any particular concern here?",
       "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cecf70d6_1108dee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2023-02-13T16:44:46Z",
+      "side": 1,
+      "message": "I got confused about whether to add it here as the dependency is already marked in mbedcrypto-src/scripts/driver.requirements.txt\nBut even in that case, we may need to update our documentation - https://tf-m-user-guide.trustedfirmware.org/getting_started/index.html#install-python-dependencies to specify these additional dependencies are to be taken care. \nWhat is your suggestion?",
+      "parentUuid": "b818fa0c_01803030",
+      "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
