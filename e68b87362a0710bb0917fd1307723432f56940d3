@@ -216,6 +216,30 @@
       },
       "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe7a2cc_c48b3a5a",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-13T10:05:01Z",
+      "side": 1,
+      "message": "\u003e I\u0027d rather believe they should be fixed in user level and be changed (probably providing different config.cmake files) in integration level.\n\nSo far it is the case as you mentioned. But it is unclear if a fixed value will break partner\u0027s ongoing development. I may confirm with some stakeholders.\n\n\u003e Maybe we can create TZ_SUPOORT and MULTI_CORE_SUPPORT. These original two configs are kept to indicate usage.\n\nIt is definitely an option. But CONFIG_TFM_USE_TRUSTZONE and TFM_MULTI_CORE_TOPOLOGY are still unnecessary for implementation switch.\nIt may make the implementation more complex since it requires additional check against SUPPORT flag.\nAs CONFIG_TFM_USE_TRUSTZONE and TFM_MULTI_CORE_TOPOLOGY are mainly set by platform developers, their implementations can be simplified.",
+      "parentUuid": "b88353dc_2aa6a33c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
