@@ -52,6 +52,24 @@
       "parentUuid": "cecf70d6_1108dee4",
       "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "213c59cb_27d289e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-13T23:40:42Z",
+      "side": 1,
+      "message": "I believe that indeed this should be tracked by the mbed TLS specific requirements.txt. But TF-M should add a note in the build instructions clarifying, especially as this is something new that has been introduced with mbed TLS 3.3.0 and is specific to the driver autogen framework.",
+      "parentUuid": "75a0d2b9_5d1ecb14",
+      "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
