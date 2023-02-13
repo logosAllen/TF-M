@@ -16,6 +16,24 @@
       "message": "Should it include \"config_tfm.h\" first?",
       "revId": "6432a9fbf1a584b97a736ef3e5793ea7adf8fd66",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bb63b5_a14e8650",
+        "filename": "secure_fw/partitions/initial_attestation/tfm_attest_req_mngr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-13T06:55:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc562318_f3c98a18",
+      "revId": "6432a9fbf1a584b97a736ef3e5793ea7adf8fd66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
