@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c6fa432_f1955e0e",
+        "filename": "docs/integration_guide/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-14T14:38:16Z",
+      "side": 1,
+      "message": "There is actually two problems with Mutex and TF-M in zephyr.\nThe first was what you can see we have already fixed, trying to lock a mutex before the mutex system has been initialized by the kernel.\nThe second is that in zephyr mutex\u0027es cannot be called from interrupt context and be blocking (i.e only using K_NO_WAIT).\nThat means that in an interrupt context we cannot call the TF-M interface functions.\nThe reason why we would want to is to call the Platform Service Reset function from the Zephyrs fatal error handler, for example to reset the system on a hardfault.\n\nA little off-topic I know.",
+      "parentUuid": "aea2a45e_e74c31e2",
+      "revId": "7e42ba0237958ea431bd2e495c4d617f84824f1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "043fd13b_ae23892f",
         "filename": "interface/include/os_wrapper/mutex.h",
         "patchSetId": 1
