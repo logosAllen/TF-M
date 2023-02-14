@@ -122,9 +122,9 @@ Arm Platforms
 MPS2, MPS3, Musca(A,B1,S1)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Mark Horvath
-    :email: `Mark.Horvath@arm.com <mark.horvath@arm.com>`__
-    :github: `mark-horvath-arm <https://github.com/mark-horvath-arm>`__
+David Hazi
+    :email: `David.Hazi@arm.com <david.hazi@arm.com>`__
+    :github: `david-hazi-arm <https://github.com/david-hazi-arm>`__
 
 Corstone1000
 ^^^^^^^^^^^^
