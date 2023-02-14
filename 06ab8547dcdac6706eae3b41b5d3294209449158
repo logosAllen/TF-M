@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c98d60e_5c99e61b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-02-14T07:17:48Z",
+      "side": 1,
+      "message": "Boot:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "06ab8547dcdac6706eae3b41b5d3294209449158",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130ed6cf_201a6fe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-02-14T07:17:48Z",
+      "side": 1,
+      "message": "Sorry Sherry, I forgot to add the link to my patch. Thanks for looking for it. I have a few minor comments.",
+      "revId": "06ab8547dcdac6706eae3b41b5d3294209449158",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535162ec_f3b05276",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-02-14T07:17:48Z",
+      "side": 1,
+      "message": "What is the current policy regarding the update of copyright dates? Please, update all files accordingly.",
+      "range": {
+        "startLine": 3,
+        "startChar": 22,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "06ab8547dcdac6706eae3b41b5d3294209449158",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692dd1d7_4555655c",
+        "filename": "bl2/src/security_cnt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-02-14T07:17:48Z",
+      "side": 1,
+      "message": "fih_ret",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "06ab8547dcdac6706eae3b41b5d3294209449158",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
