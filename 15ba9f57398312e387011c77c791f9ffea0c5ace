@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "466aee8e_cc8ca6a5",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-14T08:16:55Z",
+      "side": 1,
+      "message": "THREAD_STATE_RUNNABLE_RET_VAL_AVAIL can also remove the \"avail_reval\".",
+      "parentUuid": "e2c80f9e_c9ac038c",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "15ba9f57398312e387011c77c791f9ffea0c5ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dee267b0_1f53c12e",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 17
