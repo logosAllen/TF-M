@@ -20,3 +20,5 @@ add_compile_definitions(
     USE_HAL_DRIVER
 )
 set(PSA_API_TEST_TARGET stm32l562e_dk)
+#Add the support of extra test for ST SAFE function test 
+set(TFM_EXTRAS_REPO_PATH                "DOWNLOAD" CACHE PATH    "Path to tf-m-extras repo (or DOWNLOAD to fetch automatically")
