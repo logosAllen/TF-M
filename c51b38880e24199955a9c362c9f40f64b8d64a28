@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a696fb9_46e27322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-14T03:23:00Z",
+      "side": 1,
+      "message": "Hi,\n\nCould you try these two items:\n\n- Please try to put Trustzone initialization in Trustzone-specific code, such as\u0027tfm_spm_ns_ctx.c\u0027.\n- Please create a valid \u0027runtime_metadata_t\u0027 for Trustzone NS Agent, put the NSPE launch address in one of the members, fetch it in NS Agent main instead of creating extra SVC. Check function \u0027prv_process_metadata\u0027 for example.\n\nTrustzone implementation is a bit special, it has two parts: TZ NS Agent and dedicated secure context management. Secure context management manages multiple TZ NS Agent contexts (Default is ONE). \u0027tfm_spm_ns_ctx.c\u0027 is the module for secure context management, hence it would be proper to put Truszone init code there (Even though now the code is not proper for calling \u0027tfm_nspm_ctx_init\u0027 in \u0027spm_init\u0027, it should get called earlier than \u0027spm_init\u0027).\n\nFor TZ NS Agent, it is a \u0027special\u0027 partition, it has more duty to do compared to a general secure partition, such as IDLE processing later, so it has to use a special entry function, and special launching code instead of psa_wait loop.\n",
+      "revId": "c51b38880e24199955a9c362c9f40f64b8d64a28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c1e575e_323c0c40",
