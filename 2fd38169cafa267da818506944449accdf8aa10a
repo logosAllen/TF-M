@@ -33,6 +33,24 @@
       "message": "Hi Sherry,\n\nplease incorporate the memory zeroize changes from this patch.\n\nThanks,\nTamas",
       "revId": "2fd38169cafa267da818506944449accdf8aa10a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73849387_d8075859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-14T03:56:14Z",
+      "side": 1,
+      "message": "I just find a patch owned by you which have already done the work. I copied your code into this patch(https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/18309/2/bl2/ext/mcuboot/bl2_main.c#154) and added you as co-auther in the commit message.",
+      "parentUuid": "349b117c_76bd9ada",
+      "revId": "2fd38169cafa267da818506944449accdf8aa10a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
