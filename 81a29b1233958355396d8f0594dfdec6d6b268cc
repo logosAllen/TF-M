@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff26a74_22430d1b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-14T02:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "147e16f8_5268803d",
+      "range": {
+        "startLine": 509,
+        "startChar": 5,
+        "endLine": 509,
+        "endChar": 22
+      },
+      "revId": "81a29b1233958355396d8f0594dfdec6d6b268cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03aac2d3_c1df4be6",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-10T03:40:07Z",
       "side": 1,
       "message": "I think a \u0027static\u0027 qualifier here and moving it several functions upper can skip the prototype in backend.h",
+      "range": {
+        "startLine": 251,
+        "startChar": 9,
+        "endLine": 251,
+        "endChar": 20
+      },
+      "revId": "81a29b1233958355396d8f0594dfdec6d6b268cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9484d063_7230d370",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-14T02:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03aac2d3_c1df4be6",
       "range": {
         "startLine": 251,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a4bc88_fec7161b",
+        "filename": "secure_fw/spm/include/ffm/backend.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-14T02:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a825a05_226b2858",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "81a29b1233958355396d8f0594dfdec6d6b268cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "919357c2_0f601f9c",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-02-10T03:40:07Z",
       "side": 1,
       "message": "As commented, this one can be skipped as it is not exported to other sources.",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 20
+      },
+      "revId": "81a29b1233958355396d8f0594dfdec6d6b268cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714cd182_ede2167a",
+        "filename": "secure_fw/spm/include/ffm/backend.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-14T02:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "919357c2_0f601f9c",
       "range": {
         "startLine": 80,
         "startChar": 9,
