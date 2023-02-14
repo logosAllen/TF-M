@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aea2a45e_e74c31e2",
+        "filename": "docs/integration_guide/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-02-14T12:13:10Z",
+      "side": 1,
+      "message": "This is actually very interesting topic.\n\n1. I am not expert in FP stuff, so i think I will have to ask ARM team for the help here.\n\n2. Our team have faced the problem where first PSA call is done before kernel was started, so `os_wrapper_mutex_acquire` cant acquire mutex and just loops forever (because kernel was not started yet). I was in the process of making fix when I saw that zephyr already does what I was trying to implement: zephyr implementation of dispatch function acquires mutex only if kernel was started:\n```\nif (!is_pre_kernel) {\n    ...\n    k_mutex_lock(\u0026tfm_mutex, K_FOREVER)\n    ...\n}\n```\n\nI will be adding the same thing for a reference implementation of dispatch function, so that psa call will work correctly even if executed before kernel was started. I think I will add a patch to current patch set. Please let me know if there are any concerns regarding this topic",
+      "parentUuid": "9c9ef999_6174358b",
+      "revId": "7e42ba0237958ea431bd2e495c4d617f84824f1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "043fd13b_ae23892f",
         "filename": "interface/include/os_wrapper/mutex.h",
         "patchSetId": 1
