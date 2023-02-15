@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f200c9c4_5b632808",
+        "filename": "secure_fw/spm/cmsis_psa/spm.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-15T07:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf16ac42_a1dc7c6f",
+      "range": {
+        "startLine": 113,
+        "startChar": 39,
+        "endLine": 113,
+        "endChar": 49
+      },
+      "revId": "15ba9f57398312e387011c77c791f9ffea0c5ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa7628d_aee7908b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-14T08:15:47Z",
       "side": 1,
       "message": "I believe all the threads share the same callback function.\nSo I suggest making it a global one and init it in the backend initialization.",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 31
+      },
+      "revId": "15ba9f57398312e387011c77c791f9ffea0c5ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa925e3_928f3991",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-15T07:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa7628d_aee7908b",
       "range": {
         "startLine": 54,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d077d4e5_c8432098",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-15T07:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09a91b9_cd81117f",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "15ba9f57398312e387011c77c791f9ffea0c5ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ead05070_d68c6b72",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-14T08:15:47Z",
       "side": 1,
       "message": "Suggest listing all the situations.\nIIUC, only two\n- the Secure Partition is waiting for signals by psa_wait(), then the return value is just the signal\n- the Secure Partition is waiting for the services to be fulfilled, then the return value comes from the backend_replying() by the server Partition.",
+      "range": {
+        "startLine": 77,
+        "startChar": 54,
+        "endLine": 77,
+        "endChar": 74
+      },
+      "revId": "15ba9f57398312e387011c77c791f9ffea0c5ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dac4f2c_3a6908a7",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-15T07:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ead05070_d68c6b72",
       "range": {
         "startLine": 77,
         "startChar": 54,
@@ -164,6 +260,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4988eede_595b6a09",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-15T07:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "466aee8e_cc8ca6a5",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "15ba9f57398312e387011c77c791f9ffea0c5ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dee267b0_1f53c12e",
@@ -189,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22c3d2d1_9e78aaad",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-15T07:30:41Z",
+      "side": 1,
+      "message": "It means nothing to do, if it is RUNNABLE, still RUNNABLE.",
+      "parentUuid": "dee267b0_1f53c12e",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 5
+      },
+      "revId": "15ba9f57398312e387011c77c791f9ffea0c5ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e332e381_2713161a",
         "filename": "secure_fw/spm/ffm/psa_api.c",
         "patchSetId": 17
@@ -200,6 +344,30 @@
       "writtenOn": "2023-02-14T08:15:47Z",
       "side": 1,
       "message": "Suggest adding \"else()\".",
+      "range": {
+        "startLine": 474,
+        "startChar": 4,
+        "endLine": 476,
+        "endChar": 4
+      },
+      "revId": "15ba9f57398312e387011c77c791f9ffea0c5ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec18536_5fd950a2",
+        "filename": "secure_fw/spm/ffm/psa_api.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-15T07:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e332e381_2713161a",
       "range": {
         "startLine": 474,
         "startChar": 4,
