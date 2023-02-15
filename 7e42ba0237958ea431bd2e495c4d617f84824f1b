@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2ffef21_8d4ecde9",
+        "filename": "docs/integration_guide/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-15T02:33:53Z",
+      "side": 1,
+      "message": "It is usually not permitted to call those PSA functions in NS handler mode.\nIt is required that those PSA functions shall be called in thread mode on Trustzone based platforms and therefore TF-M is triggered in thread mode when Secure World is switched in. If NS side calls PSA functions in NS handler mode, TF-M might work in an undefined behavior.",
+      "parentUuid": "1c6fa432_f1955e0e",
+      "revId": "7e42ba0237958ea431bd2e495c4d617f84824f1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "043fd13b_ae23892f",
         "filename": "interface/include/os_wrapper/mutex.h",
         "patchSetId": 1
