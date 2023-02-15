@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "049d776c_998e3b3d",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-15T09:58:36Z",
+      "side": 1,
+      "message": "Yep, but it is not the case in this patch.\nThis warning might be able to be removed in the following patches.\nSo I would simply this warning in this patch and remove it later if possible.",
+      "parentUuid": "693efd6a_7580a7d9",
+      "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "631a711e_ed4e156b",
         "filename": "config/kconfig.cmake",
         "patchSetId": 7
@@ -67,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "830ee557_b22b9eae",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-15T09:58:36Z",
+      "side": 1,
+      "message": "Well, I was just trying to make every simple patch \"self-contained\".",
+      "parentUuid": "65bbbd9b_8fe00a42",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0743d0b5_23ea62ee",
         "filename": "config/post_config.cmake",
         "patchSetId": 7
@@ -96,6 +138,24 @@
       "side": 1,
       "message": "Sure.",
       "parentUuid": "0743d0b5_23ea62ee",
+      "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5633b1_404edd30",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-15T09:58:36Z",
+      "side": 1,
+      "message": "Putting test Kconfig to test repo?\nThen we would come to a circular situation where you\u0027ll need to download the test repo first to get the test configurations while to download the test repo or not is decided by the test configurations.",
+      "parentUuid": "cfbae36a_cf184a39",
       "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
