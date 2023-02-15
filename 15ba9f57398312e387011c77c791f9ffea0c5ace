@@ -142,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c88ea844_292ae88c",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T06:08:20Z",
+      "side": 1,
+      "message": "THREAD_STATE_RUNNABLE_WITH_RETVAL",
+      "parentUuid": "466aee8e_cc8ca6a5",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "15ba9f57398312e387011c77c791f9ffea0c5ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dee267b0_1f53c12e",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 17
