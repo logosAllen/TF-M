@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68257d9f_123b3819",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "line change at column ~73 here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee3e1d5_8168de26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "dito.",
+      "range": {
+        "startLine": 15,
+        "startChar": 68,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f4e1d7_c74d0585",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "This file can be put under: secure_fw/partitions/lib/runtime.\n\nThis is a file for sprtl internal implementation. A partition would include interface headers and link to sprt directly. The sources under interface folder are files who has to be built by clients.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf28f33_2fcd195c",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "I think these definiations can be moved into psa_api_interface.h, then we can skip the typcast after meta got.\n\n  return PART_METADATA()-\u003epsa_api_lsl-\u003epsa_call_pack(handle,\n                                                     ctrl_param,\n                                                     ...);",
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca2fa27_2741d200",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "align with the \u0027psa_handle_t handle\u0027 in above line, to show these aligned lines are parameters.",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b238b125_3b91f763",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "dito.",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72805c4_def91932",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a742c68_c60166ec",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a486bc5e_8ea94804",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04fe957_c8c2c39d",
+        "filename": "platform/ext/common/gcc/tfm_isolation_l3.ld.template",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "Files have been put into dedicated sources, and those sources are added by ld by name, so you can skip modifying ld and sct.",
+      "range": {
+        "startLine": 224,
+        "startChar": 11,
+        "endLine": 224,
+        "endChar": 28
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087269b3_6de5146d",
+        "filename": "secure_fw/spm/cmsis_psa/psa_api_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "These *_sfn functions should be unnecessary here as it has been defined as \u0027tfm_psa_call_pack\u0027 in the next psa_interface_sfn.c",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5e287c_0d62c041",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "Move this into psa_interface_cross/spm_cross_call.c, and use one extern reference in this file. @Xinyu better ideas? As we are abstracting these extern items.\n\n  const struct psa_api_lsl_t psa_api_lsl_cross \u003d {\n  };",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e47520_ca116da2",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "Just noticed this file is put inside interface... okay, let me investigate the reason.",
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd0e6a0_f58148c7",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "Using const for hinting is a good point, but here we got two blockers:\n\n- SPM modifies this member while booting, which shows inconsistant for overall code.\n- This member is accessed by \u0027internal\u0027 component \u0027sprt\u0027, hence it wont exposed to users.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ecb2ee_ef41cfcc",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:25:34Z",
+      "side": 1,
+      "message": "Try to make it align with other members, including the comments. You can define:\n\n  struct psa_api_lst_t *psa_api;\n\nMinor: table usually means you want to access it by index:\n\n  table[0], table[1]...\n\nHere we use list sounds better -- but as it is a minor issue, you can choose table or list.",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 22,
+        "endChar": 53
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
