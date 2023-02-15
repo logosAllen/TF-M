@@ -251,6 +251,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37ae8e9f_b9c3ee26",
+        "filename": "docs/integration_guide/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-02-15T14:21:06Z",
+      "side": 1,
+      "message": "I agree with Joakim that this discussion is important but off topic. I think if no further objections, we can approve and merge these patches (patches in ns_interface topic: https://review.trustedfirmware.org/q/topic:%22ns_interface%22+(status:open%20OR%20status:merged)) and continue discussion regarding Joakim\u0027s problem in mailing list.",
+      "parentUuid": "e1761fd3_de3b4f77",
+      "revId": "7e42ba0237958ea431bd2e495c4d617f84824f1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "043fd13b_ae23892f",
         "filename": "interface/include/os_wrapper/mutex.h",
         "patchSetId": 1
