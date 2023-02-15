@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adb36a12_2f3da50b",
+        "filename": "platform/ext/common/gcc/tfm_isolation_l3.ld.template",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-15T05:23:15Z",
+      "side": 1,
+      "message": "This section should be put in unprivileged mode. Otherwise, they would be taken as part of the privileged code.",
+      "parentUuid": "e04fe957_c8c2c39d",
+      "range": {
+        "startLine": 224,
+        "startChar": 11,
+        "endLine": 224,
+        "endChar": 28
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "087269b3_6de5146d",
         "filename": "secure_fw/spm/cmsis_psa/psa_api_interface.h",
         "patchSetId": 8
@@ -347,6 +371,30 @@
         "startChar": 40,
         "endLine": 22,
         "endChar": 53
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97335ca9_a7114853",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-15T05:23:15Z",
+      "side": 1,
+      "message": "\"const struct psa_api_table_t       *psa_api_table\" indicates that the value of psa_api_table pointed to cannot be changed. Not the point itself.",
+      "parentUuid": "ffd0e6a0_f58148c7",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 10
       },
       "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
