@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "399a478d_20884c9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-02-15T12:32:39Z",
+      "side": 1,
+      "message": "Current implementation of \u0027runtime_metadata_t\u0027 expects that memory region with meta data is shared between all security partitions. I think it will be good to implement a proper \u0027local thread storage (LTS)\u0027 by moving \u0027runtime_metadata_t\u0027 into partition data space instead of extra shared one and generation of meta data during compilation time. It should allow to save memory.",
+      "parentUuid": "fc42f5fd_5ce68758",
+      "revId": "c51b38880e24199955a9c362c9f40f64b8d64a28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c1e575e_323c0c40",
         "filename": "secure_fw/partitions/lib/runtime/include/service_api.h",
         "patchSetId": 1
