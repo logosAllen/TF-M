@@ -38,11 +38,8 @@
 #pragma required = psa_framework_version
 #pragma required = psa_version
 #pragma required = tfm_psa_call_pack
-/* Following PSA APIs are only needed by connection-based services */
-#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
 #pragma required = psa_connect
 #pragma required = psa_close
-#endif
 
 #endif
 
@@ -211,6 +208,54 @@ void tfm_psa_close_veneer(psa_handle_t handle)
         "   pop    {r1, r2}                                   \n"
         "   mov    lr, r2                                     \n"
         "   mov    r4, r1                                     \n"
+        "   bxns   lr                                         \n"
+
+        "reent_panic5:                                        \n"
+        "   svc    "M2S(TFM_SVC_PSA_PANIC)"                   \n"
+        "   b      .                                          \n"
+    );
+}
+
+#else /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API */
+
+__tz_naked_veneer
+psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
+{
+    __ASM volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                                      \n"
+#endif
+
+        "   ldr    r2, [sp]                                   \n"
+        "   ldr    r3, ="M2S(STACK_SEAL_PATTERN)"             \n"
+        "   cmp    r2, r3                                     \n"
+        "   bne    reent_panic3                               \n"
+
+        "   mov    r0, %0                                     \n"
+        "   bxns   lr                                         \n"
+
+        "reent_panic3:                                        \n"
+        "   svc    "M2S(TFM_SVC_PSA_PANIC)"                   \n"
+        "   b      .                                          \n"
+        :
+        : "r" (PSA_ERROR_NOT_SUPPORTED)
+        : "memory"
+    );
+}
+
+__tz_naked_veneer
+void tfm_psa_close_veneer(psa_handle_t handle)
+{
+    __ASM volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                                      \n"
+#endif
+
+        "   ldr    r2, [sp]                                   \n"
+        "   ldr    r3, ="M2S(STACK_SEAL_PATTERN)"             \n"
+        "   cmp    r2, r3                                     \n"
+        "   bne    reent_panic5                               \n"
+
         "   bxns   lr                                         \n"
 
         "reent_panic5:                                        \n"
