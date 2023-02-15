@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80774855_019ef4a3",
+        "filename": "platform/ext/target/arm/rss/tc/host_flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-15T16:08:05Z",
+      "side": 1,
+      "message": "Ah so the BL2_HEADER_SIZE defined in RSS config.cmake only affects the TF-M images? I suppose it was a mistake to set that to 0x1000 in that case and it could be reverted to the default.",
+      "revId": "9cf5b876ad9370f71fcf286639f4d5a7071e1390",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
