@@ -63,6 +63,30 @@
       },
       "revId": "4c23013e1588409809d082f9b608a394a9d63d4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b23c7a_ad5a7c28",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-15T01:58:01Z",
+      "side": 1,
+      "message": "I\u0027m not the export of linking but it looks ramfunc also relies on a macro base address S_RAM_CODE_START.\nIs it possible to just use the same base address macro and combine the two sections into one?",
+      "parentUuid": "589cd91a_a2d97c5f",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 30
+      },
+      "revId": "4c23013e1588409809d082f9b608a394a9d63d4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
