@@ -290,6 +290,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83dc4739_1c8e8418",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-15T04:52:53Z",
+      "side": 1,
+      "message": "Well, this is spm interface, had thought it was the root interface.",
+      "parentUuid": "85e47520_ca116da2",
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffd0e6a0_f58148c7",
         "filename": "secure_fw/spm/include/interface/runtime_defs.h",
         "patchSetId": 8
