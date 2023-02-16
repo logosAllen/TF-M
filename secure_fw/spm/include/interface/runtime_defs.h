@@ -1,5 +1,8 @@
 /*
  * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2023 Cypress Semiconductor Corporation (an Infineon
+ * company) or an affiliate of Cypress Semiconductor Corporation. All rights
+ * reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -18,7 +21,7 @@ typedef psa_status_t (*service_fn_t)(psa_msg_t *msg);
 typedef psa_status_t (*sfn_init_fn_t)(void);
 
 struct runtime_metadata_t {
-    uintptr_t       entry;          /* Entry function invoked by sprt_main */
+    uintptr_t       entry;          /* Entry function */
     uint32_t        n_sfn;          /* Number of Secure FuNctions */
     service_fn_t    sfn_table[];    /* Secure FuNctions Table */
 };
