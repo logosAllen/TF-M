@@ -194,6 +194,24 @@
       "parentUuid": "796ae390_75da9b12",
       "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de849e3_4efdbbfb",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-16T09:06:54Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t get your point.\nDoes the following routine sound reasonable?\n- Read reg_parse.cmake to decide if tf-m-tests should be downloaded (in pre_config step)\n- Download tf-m-tests if necessary\n- Load tf-m-tests Kconfig in kconfig system if Kconfig used.\n- If kconfig not used, load tf-m-tests config file in cmake.",
+      "parentUuid": "e1978e2a_83b8b5e6",
+      "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
