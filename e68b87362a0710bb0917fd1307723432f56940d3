@@ -240,6 +240,30 @@
       },
       "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57e95c1_dee03320",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-16T02:17:37Z",
+      "side": 1,
+      "message": "Although SUPPORT makes it a little bit complex, it can decouple the platform  feature and TF-M configuration. Currently, when CONFIG_TFM_USE_TRUSTZONE\u003dOFF, it\u0027s requires double check to confirm the reason is TRUSTZONE is not supported or we just disable this configuration.",
+      "parentUuid": "1fe7a2cc_c48b3a5a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "e68b87362a0710bb0917fd1307723432f56940d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
