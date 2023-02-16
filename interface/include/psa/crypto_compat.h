@@ -25,6 +25,11 @@ extern "C" {
 #endif
 
 /*
+ * To support code which uses initialisers based on PSA_KEY_ID_INIT
+ */
+#define PSA_KEY_ID_INIT MBEDTLS_SVC_KEY_ID_INIT
+
+/*
  * To support both openless APIs and psa_open_key() temporarily, define
  * psa_key_handle_t to be equal to psa_key_id_t. Do not mark the
  * type and its utility macros and functions deprecated yet. This will be done
