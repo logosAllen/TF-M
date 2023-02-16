@@ -176,6 +176,24 @@
       "parentUuid": "6a5633b1_404edd30",
       "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1978e2a_83b8b5e6",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T07:02:48Z",
+      "side": 1,
+      "message": "The Kconfig system will cover the test config options so it wouldn\u0027t use this file.",
+      "parentUuid": "796ae390_75da9b12",
+      "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
