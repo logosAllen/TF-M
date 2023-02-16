@@ -66,6 +66,7 @@ target_compile_definitions(tfm_psa_rot_partition_crypto
         $<$<BOOL:CRYPTO_BUILTIN_KEYS>:PSA_CRYPTO_DRIVER_TFM_BUILTIN_KEY>
     PRIVATE
         $<$<STREQUAL:${CRYPTO_HW_ACCELERATOR_TYPE},cc312>:CRYPTO_HW_ACCELERATOR_CC312>
+        MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
 )
 
 ############################ Partition Defs ####################################
@@ -153,6 +154,11 @@ target_compile_options(${MBEDTLS_TARGET_PREFIX}mbedcrypto
         $<$<C_COMPILER_ID:GNU>:-Wno-unused-parameter>
         $<$<C_COMPILER_ID:ARMClang>:-Wno-unused-const-variable>
         $<$<C_COMPILER_ID:ARMClang>:-Wno-unused-parameter>
+)
+
+target_compile_definitions(${MBEDTLS_TARGET_PREFIX}mbedcrypto
+    PRIVATE
+        MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
 )
 
 target_link_libraries(${MBEDTLS_TARGET_PREFIX}mbedcrypto
