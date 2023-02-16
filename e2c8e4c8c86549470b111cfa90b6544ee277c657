@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f840d1_6d7c05b3",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T06:48:52Z",
+      "side": 0,
+      "message": "I think this should be kept.\nThis is the Secure code.\nWhen there is no connection-based services, the APIs do not exist.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "e2c8e4c8c86549470b111cfa90b6544ee277c657",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
