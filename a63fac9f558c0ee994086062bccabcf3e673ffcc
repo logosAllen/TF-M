@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec256bf_b60e247c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-16T05:30:19Z",
+      "side": 1,
+      "message": "Please update documents as https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19359",
+      "revId": "a63fac9f558c0ee994086062bccabcf3e673ffcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d8634c5_f2f17f95",
+        "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-16T05:30:19Z",
+      "side": 1,
+      "message": "Perhaps better to specify it is Armclang specific flag.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "a63fac9f558c0ee994086062bccabcf3e673ffcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
