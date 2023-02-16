@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8340fe09_1d030000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:43:37Z",
+      "side": 1,
+      "message": "So far only the platforms\u0027 preload.cmake and config.cmake.\nIt\u0027s recommended to provide a Kconfig file by each platform.\nThis patch is to make the Kconfig work even on the existing platforms that do not provide one.",
+      "parentUuid": "5feeafdb_b67f4e19",
+      "revId": "f45ba0675c0cf6f66f7a2981e21f1d8bde59e5ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aca12af_7e2dfbf0",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-06T09:30:59Z",
       "side": 1,
       "message": "Can it distinguish a set() in comment?",
+      "revId": "f45ba0675c0cf6f66f7a2981e21f1d8bde59e5ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab0f512_5626957e",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:43:37Z",
+      "side": 1,
+      "message": "Yep, only searches the pattern at the beginning (the \"^\" does this).",
+      "parentUuid": "1aca12af_7e2dfbf0",
       "revId": "f45ba0675c0cf6f66f7a2981e21f1d8bde59e5ec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
