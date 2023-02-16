@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bef360b_3e169bac",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-02-16T00:45:59Z",
+      "side": 1,
+      "message": "I think this name makes the meaning clear - multi-core platforms don\u0027t have an on-core NSPE...",
+      "parentUuid": "75c3864b_29b16b70",
+      "range": {
+        "startLine": 72,
+        "startChar": 24,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "c51b38880e24199955a9c362c9f40f64b8d64a28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "137f5a72_87dd8918",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
@@ -155,6 +179,23 @@
         "endLine": 77,
         "endChar": 41
       },
+      "revId": "c51b38880e24199955a9c362c9f40f64b8d64a28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670bfef9_2d0d977d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-02-16T00:45:59Z",
+      "side": 1,
+      "message": "I\u0027d suggest providing a NOP version (either #define or empty body) in the non-TZ case so the calling code can be unconditional.",
       "revId": "c51b38880e24199955a9c362c9f40f64b8d64a28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
