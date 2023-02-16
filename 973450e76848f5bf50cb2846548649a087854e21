@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1190ce73_0477bdf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:57:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dfdab9e_caed2b1d",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62524869_88541de0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-13T08:39:34Z",
       "side": 1,
       "message": "recognize/detect/discover/perceive?",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536f01bf_7cac0ecf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:57:08Z",
+      "side": 1,
+      "message": "I think \"be aware of\" is good enough.",
+      "parentUuid": "62524869_88541de0",
       "range": {
         "startLine": 13,
         "startChar": 43,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9915bc35_fc9dcb88",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:57:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da192582_1349e408",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f4f9ae0_a8456430",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-13T08:39:34Z",
       "side": 1,
       "message": "set(PLATFORM_CONFIG \"\") # put it to line 21\n\nand then here, to split the definition and modification. \nif (EXISTS ${PLATFORM_CONFIG})\n    set(PLATFORM_CONFIG ${PLATFORM_PATH}/defconfig)\nendif()",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c448110_162c989e",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:57:08Z",
+      "side": 1,
+      "message": "Changed to if()-else().",
+      "parentUuid": "7f4f9ae0_a8456430",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -130,6 +226,30 @@
       "side": 1,
       "message": "TFM_SOURCE_DIR?",
       "parentUuid": "8e3d96fa_b9e5fd2b",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ab00a3_de0510c7",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:57:08Z",
+      "side": 1,
+      "message": "I think David\u0027s referring to CMAKE_SOURCE_DIR.\nThe env. var are used by Kconfig files.\nHaving a \"cmake\" in them does not sound good idea.",
+      "parentUuid": "e866f931_2a5fb46d",
       "range": {
         "startLine": 49,
         "startChar": 26,
@@ -212,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbeffd5c_d2a64b04",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:57:08Z",
+      "side": 1,
+      "message": "Not, users can choose to not save the configurations and then this file will not be generated.",
+      "parentUuid": "99a9f663_5eba02de",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26f64b32_630834a7",
         "filename": "config/kconfig.cmake",
         "patchSetId": 8
@@ -223,6 +367,30 @@
       "writtenOn": "2023-02-06T09:21:02Z",
       "side": 1,
       "message": "So will project_config.cmake override existing settings or not?\nAre configs in project_config.cmake all cache config or not?",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 45
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8f4c5c_0ee08a84",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:57:08Z",
+      "side": 1,
+      "message": "They are cache type and cannot/should not override existing settings (basically those set by platforms), as Kconfig does not know the settings done by platforms.\nThat\u0027s the major limitation of the current system.\nAnd the following patches are to improve this.",
+      "parentUuid": "26f64b32_630834a7",
       "range": {
         "startLine": 84,
         "startChar": 4,
@@ -310,6 +478,30 @@
       "writtenOn": "2023-02-06T09:21:02Z",
       "side": 1,
       "message": "As commented above, imo, it is more essential to describe TF-M Kconfig system as a whole config system. It is the key part of this document (kconfig tool is not.)\nThis section shall be restructured and put at the same heading with Kconfig tool description, instead of as a part of Kconfig tool.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "973450e76848f5bf50cb2846548649a087854e21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6e8202_05c6eeb8",
+        "filename": "docs/configuration/kconfig_system.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-16T08:57:08Z",
+      "side": 1,
+      "message": "Plan to come to the document part later.",
+      "parentUuid": "33ccaaa6_00239e1e",
       "range": {
         "startLine": 95,
         "startChar": 0,
