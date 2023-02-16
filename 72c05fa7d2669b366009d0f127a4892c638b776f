@@ -230,6 +230,24 @@
       "parentUuid": "6de849e3_4efdbbfb",
       "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18f6be8_84332aef",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-16T09:40:42Z",
+      "side": 1,
+      "message": "OK I got your point. I think you are talking about the scenario in which users directly set config via guiconfig instead of via command line.",
+      "parentUuid": "2fed408e_13cdbc72",
+      "revId": "72c05fa7d2669b366009d0f127a4892c638b776f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
