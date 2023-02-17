@@ -242,7 +242,8 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
 
     thrd_start(&p_pt->thrd,
                thrd_entry,
-               THRD_GENERAL_EXIT);
+               THRD_GENERAL_EXIT,
+               NULL);
 }
 
 uint32_t backend_system_run(void)
