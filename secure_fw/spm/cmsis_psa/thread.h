@@ -118,7 +118,7 @@ void thrd_set_state(struct thread_t *p_thrd, uint32_t new_state);
  *    special usages, for example the NS agent.
  *  - The thread is not "started" immediately.
  */
-void thrd_start(struct thread_t *p_thrd, thrd_fn_t fn, thrd_fn_t exit_fn);
+void thrd_start(struct thread_t *p_thrd, thrd_fn_t fn, thrd_fn_t exit_fn, void *param);
 
 /*
  * Get the next thread to run in list.
