@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5868d17_8ff0e8d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-02-17T13:05:56Z",
+      "side": 1,
+      "message": "Hi Ken,\n\nI have analyzed your idea with metadata and I have found it interesting. While digging through metadata stuff I saw another problem with metadata: Currently metadata pointer is is separate section which requires special protection. I have though about this a bit and come up with solution. I have pushed DRAFT changes to https://review.trustedfirmware.org/q/topic:%22ns_agent_tz%22+(status:open%20OR%20status:merged). These changes are draft and are only done to demonstrate my idea. If the draft will look good to you, I will implement final version (with docs update, code cleanup, ...). The idea is to remove metadata ptr and pass pointer to metadata as thread parameter. T\nThis change:\n 1. Frees up 1 MPU region.\n 2. Reduces memory consumption (as no additional section is needed)\n 3. Increases runtime performance (as no metadata pointer update is\n    needed when scheduling the partition)\n 4. Removes matadata cmake config option, thus making the code simpler\n\nCould you please review these patches and let me know your opinion.",
+      "parentUuid": "a3c0f4df_ac64b964",
+      "revId": "c51b38880e24199955a9c362c9f40f64b8d64a28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c1e575e_323c0c40",
         "filename": "secure_fw/partitions/lib/runtime/include/service_api.h",
         "patchSetId": 1
