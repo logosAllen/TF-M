@@ -352,6 +352,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f50b339_3d29a35f",
+        "filename": "interface/include/os_wrapper/mutex.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-02-17T19:07:32Z",
+      "side": 1,
+      "message": "As it is currently documented, if I call the function with a timeout and it returns SUCCESS, I don\u0027t know whether I have the mutex or not, because I don\u0027t know what it will return if a timeout occurs.",
+      "parentUuid": "efbe35e0_54ca0fb0",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 79
+      },
+      "revId": "7e42ba0237958ea431bd2e495c4d617f84824f1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b19012b_4e442cf6",
         "filename": "interface/src/os_wrapper/tfm_ns_interface_bare_metal.c",
         "patchSetId": 1
