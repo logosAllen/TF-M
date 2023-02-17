@@ -169,6 +169,15 @@ psa_status_t backend_replying(struct conn_handle_t *handle, int32_t status)
     return PSA_SUCCESS;
 }
 
+static void *get_thrd_param(struct partition_t *p_pt){
+    if (p_pt->p_ldinf->pid == 0) {
+        /* NS agent TZ expects NSPE entry point as it parameter */
+        return tfm_hal_get_ns_entry_point();
+    } else {
+        return NULL;
+    }
+}
+
 extern void common_sfn_thread(void);
 
 /* Parameters are treated as assuredly */
@@ -214,6 +223,8 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
         /* SFN Partition */
         thrd_entry = POSITION_TO_ENTRY(common_sfn_thread, thrd_fn_t);
     }
+
+    param = get_thrd_param(p_pt);
 
     thrd_start(&p_pt->thrd,
                thrd_entry,
