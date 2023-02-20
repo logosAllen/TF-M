@@ -37,9 +37,13 @@ config ITS_VALIDATE_METADATA_FROM_FLASH
 
 config ITS_MAX_ASSET_SIZE
     int "Maximum asset size"
+    default 1229 if PSA_API_TEST_CRYPTO
     default 512
     help
       The maximum asset size to be stored in the ITS area.
+
+      When building for the PSA Crypto API tests, ensure the ITS max asset size
+      is set to at least the size of the largest asset created by the tests.
 
 config ITS_BUF_SIZE
     int "Internal buffer size"
