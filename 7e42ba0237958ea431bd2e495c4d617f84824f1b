@@ -321,6 +321,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12765422_b45f4ca1",
+        "filename": "docs/integration_guide/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-20T02:09:57Z",
+      "side": 1,
+      "message": "Hi Bohdan,\n\nIf tf-m-tests and tf-m are both changed, a static CI shall be triggered to cover both tf-m-tests and tf-m changes. This per-patch CI can only verify this tf-m patch even though the commit ID of tf-m-tests is updated in code.\n\nI triggered a static CI: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-static/6120/\nPlease check the result.",
+      "parentUuid": "db6d7e77_174984bd",
+      "revId": "7e42ba0237958ea431bd2e495c4d617f84824f1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "043fd13b_ae23892f",
