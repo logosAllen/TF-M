@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb7f226_58510497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T09:57:21Z",
+      "side": 1,
+      "message": "Tested with https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/253/consoleFull. Only psoc64 fails for a known issue which is not related to this patch.",
+      "revId": "4c36873541f9ee2c10ea77ef6b989542aa853a61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
