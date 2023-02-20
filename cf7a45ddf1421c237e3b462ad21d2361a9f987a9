@@ -105,6 +105,24 @@
       "parentUuid": "423e2cc4_c8b3ad4a",
       "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690a0ff1_38909db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-20T19:29:51Z",
+      "side": 1,
+      "message": "We could add a note to remind checking that the requirements for the external component libraries are met (not only mbed TLS, but for example also PSA ACK tests etc), but I wouldn\u0027t want to start listing requirements in the documentation for external libraries because we will likely not track them effectively over time and our documentation will quickly become out of synch... @Anton?",
+      "parentUuid": "5efce755_b90276b5",
+      "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
