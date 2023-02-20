@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c55f1a_74fac6d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68257d9f_123b3819",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee3e1d5_8168de26",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-15T04:25:34Z",
       "side": 1,
       "message": "dito.",
+      "range": {
+        "startLine": 15,
+        "startChar": 68,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e9d4e8_c25a30c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee3e1d5_8168de26",
       "range": {
         "startLine": 15,
         "startChar": 68,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "829bc7f1_f31784da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cf59716_72d96a3b",
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75f4e1d7_c74d0585",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-15T04:25:34Z",
       "side": 1,
       "message": "This file can be put under: secure_fw/partitions/lib/runtime.\n\nThis is a file for sprtl internal implementation. A partition would include interface headers and link to sprt directly. The sources under interface folder are files who has to be built by clients.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c750de1_8f964f62",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f4e1d7_c74d0585",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -104,6 +194,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4faae646_0169d5e2",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf28f33_2fcd195c",
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cca2fa27_2741d200",
@@ -117,6 +225,30 @@
       "writtenOn": "2023-02-15T04:25:34Z",
       "side": 1,
       "message": "align with the \u0027psa_handle_t handle\u0027 in above line, to show these aligned lines are parameters.",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c5b4b5_2adf17ec",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cca2fa27_2741d200",
       "range": {
         "startLine": 16,
         "startChar": 22,
@@ -150,6 +282,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6806adfc_3f6ecddc",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b238b125_3b91f763",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b72805c4_def91932",
@@ -163,6 +319,30 @@
       "writtenOn": "2023-02-15T04:25:34Z",
       "side": 1,
       "message": "void",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f89885d_63f8e95c",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b72805c4_def91932",
       "range": {
         "startLine": 20,
         "startChar": 8,
@@ -196,6 +376,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a452daf_c34389c0",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a742c68_c60166ec",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a486bc5e_8ea94804",
@@ -209,6 +413,30 @@
       "writtenOn": "2023-02-15T04:25:34Z",
       "side": 1,
       "message": "uint32_t",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ac48eb_c6447c20",
+        "filename": "interface/src/psa_api_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a486bc5e_8ea94804",
       "range": {
         "startLine": 22,
         "startChar": 8,
@@ -289,6 +517,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb88e4f0_657958d1",
+        "filename": "secure_fw/spm/cmsis_psa/psa_api_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "087269b3_6de5146d",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e5e287c_0d62c041",
@@ -338,6 +590,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4798e7e_46d2493d",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "This table is only referred here.",
+      "parentUuid": "e313fbe2_fd1581a3",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85e47520_ca116da2",
         "filename": "secure_fw/spm/include/interface/runtime_defs.h",
         "patchSetId": 8
@@ -367,6 +643,24 @@
       "side": 1,
       "message": "Well, this is spm interface, had thought it was the root interface.",
       "parentUuid": "85e47520_ca116da2",
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "104c31fb_aa5e056f",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83dc4739_1c8e8418",
       "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -436,6 +730,30 @@
         "startChar": 4,
         "endLine": 22,
         "endChar": 10
+      },
+      "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7015f776_8f531edb",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T07:04:29Z",
+      "side": 1,
+      "message": "The word \"list\" may mislead users that it is a list of C language grammar. But actually, it is an array. So I prefer \"table\".",
+      "parentUuid": "04ecb2ee_ef41cfcc",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 22,
+        "endChar": 53
       },
       "revId": "0d7b7ea456b2f121a5b48951a2ab8a70cd6909cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
