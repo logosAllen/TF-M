@@ -143,6 +143,11 @@ if(TEST_PSA_API)
     set(TEST_PSA_API_KCONFIG_FILE config/tests/test_psa_api.conf)
 endif()
 
+# Build type config file
+if(EXISTS ${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.conf)
+    set(BUILD_TYPE_KCONFIG_FILE ${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.conf)
+endif()
+
 # TF-M profile config file
 if(TFM_PROFILE)
     set(TFM_PROFILE_KCONFIG_FILE config/profile/${TFM_PROFILE}.conf)
@@ -171,6 +176,7 @@ endif()
 # overridden by later ones.
 list(APPEND CONFIG_FILE_LIST
             ${TEST_PSA_API_KCONFIG_FILE}
+            ${BUILD_TYPE_KCONFIG_FILE}
             ${TFM_PROFILE_KCONFIG_FILE}
             ${CACHE_VAR_CONFIG_FILE}
             ${KCONFIG_CONFIG_FILE}
@@ -224,11 +230,6 @@ include(${KCONFIG_OUTPUT_DIR}/project_config.cmake)
 # Load regression configs overrided by platform
 if(EXISTS ${TARGET_PLATFORM_PATH}/reg_config_override.cmake)
     include(${TARGET_PLATFORM_PATH}/reg_config_override.cmake)
-endif()
-
-# Load build type config, setting options not already set
-if(EXISTS ${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
-    include(${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
 endif()
 
 # Load defaults, setting options not already set
