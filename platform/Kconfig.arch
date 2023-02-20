@@ -129,3 +129,25 @@ config CONFIG_TFM_USE_TRUSTZONE
     default n
     help
       Enable use of TrustZone to transition between NSPE and SPE
+
+################################# Debug authentication #########################
+choice
+    prompt "Debug authentication setting"
+    default DEBUG_AUTHENTICATION_CHIP_DEFAULT
+
+    config DEBUG_AUTHENTICATION_CHIP_DEFAULT
+        bool "Chip default"
+    config DEBUG_AUTHENTICATION_NONE
+        bool "None"
+    config DEBUG_AUTHENTICATION_NS_ONLY
+        bool "Non-secure only"
+    config DEBUG_AUTHENTICATION_FULL
+        bool "Full"
+endchoice
+
+config DEBUG_AUTHENTICATION
+    string
+    default "CHIP_DEFAULT" if DEBUG_AUTHENTICATION_CHIP_DEFAULT
+    default "NONE" if DEBUG_AUTHENTICATION_NONE
+    default "NS_ONLY" if DEBUG_AUTHENTICATION_NS_ONLY
+    default "FULL" if DEBUG_AUTHENTICATION_FULL
