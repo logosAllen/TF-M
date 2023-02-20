@@ -19,11 +19,6 @@ set(DOTCONFIG_FILE      ${KCONFIG_OUTPUT_DIR}/.config)
 set(ROOT_KCONFIG        ${CMAKE_SOURCE_DIR}/Kconfig)
 set(PLATFORM_KCONFIG    ${TARGET_PLATFORM_PATH}/Kconfig)
 
-if(TFM_PROFILE)
-    # Selecting TF-M profiles is not supported yet.
-    message(FATAL_ERROR "Selecting TF-M profiles is not supported yet in Kconfig system!")
-endif()
-
 # This function parses the input ${cmake_file} to get normal CMake variables and their values in the
 # format of set(_VAR_ _VALUE_).
 # And append the variable-value pair in Kconfig file format into the ${out_var}
@@ -148,6 +143,11 @@ if(TEST_PSA_API)
     set(TEST_PSA_API_KCONFIG_FILE config/tests/test_psa_api.conf)
 endif()
 
+# TF-M profile config file
+if(TFM_PROFILE)
+    set(TFM_PROFILE_KCONFIG_FILE config/profile/${TFM_PROFILE}.conf)
+endif()
+
 # Parse command-line variables
 set(CL_CONFIGS "")
 set(CONVERT_CL_VAR TRUE)
@@ -171,6 +171,7 @@ endif()
 # overridden by later ones.
 list(APPEND CONFIG_FILE_LIST
             ${TEST_PSA_API_KCONFIG_FILE}
+            ${TFM_PROFILE_KCONFIG_FILE}
             ${CACHE_VAR_CONFIG_FILE}
             ${KCONFIG_CONFIG_FILE}
             ${COMMAND_LINE_CONFIG_TO_FILE})
