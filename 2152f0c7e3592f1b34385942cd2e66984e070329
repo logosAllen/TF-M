@@ -50,6 +50,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45a104c2_14429954",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-20T07:38:28Z",
+      "side": 1,
+      "message": "As a static variable, it can just be:\n\n  state_query_cb\n\nBecause it won\u0027t be seen in other sources so namespace \u0027thrd\u0027 can be saved.",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "2152f0c7e3592f1b34385942cd2e66984e070329",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bb36c5_8f0afa4b",
+        "filename": "secure_fw/spm/cmsis_psa/thread.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-20T07:38:28Z",
+      "side": 1,
+      "message": "This variable is set locally by function \u0027thrd_set_query_callback\u0027 so it can be \u0027static\u0027 instead of \u0027extern\u0027.\n\n\u0027extern\u0027 means you want to export this variable to others.",
+      "parentUuid": "b08e0ed7_53e82d3c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "2152f0c7e3592f1b34385942cd2e66984e070329",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e86c977e_a26a74bb",
         "filename": "secure_fw/spm/cmsis_psa/thread.h",
         "patchSetId": 21
@@ -84,6 +131,30 @@
       "writtenOn": "2023-02-20T07:29:35Z",
       "side": 1,
       "message": "Ack",
+      "parentUuid": "e86c977e_a26a74bb",
+      "range": {
+        "startLine": 49,
+        "startChar": 19,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "2152f0c7e3592f1b34385942cd2e66984e070329",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7978d348_89262070",
+        "filename": "secure_fw/spm/cmsis_psa/thread.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-20T07:38:28Z",
+      "side": 1,
+      "message": "sounds fine.",
       "parentUuid": "e86c977e_a26a74bb",
       "range": {
         "startLine": 49,
@@ -184,6 +255,53 @@
         "startChar": 17,
         "endLine": 54,
         "endChar": 33
+      },
+      "revId": "2152f0c7e3592f1b34385942cd2e66984e070329",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b74f47_b8b2ae56",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-20T07:38:28Z",
+      "side": 1,
+      "message": "Remove this declaration line.",
+      "parentUuid": "9c0c4a46_ca75dec1",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "2152f0c7e3592f1b34385942cd2e66984e070329",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e113f5f5_ca9b142b",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-20T07:38:28Z",
+      "side": 1,
+      "message": "if the prototype matches exactly, you dont need a type cast here.",
+      "range": {
+        "startLine": 251,
+        "startChar": 39,
+        "endLine": 251,
+        "endChar": 50
       },
       "revId": "2152f0c7e3592f1b34385942cd2e66984e070329",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
