@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda0f2e3_9f096525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-20T09:47:00Z",
+      "side": 1,
+      "message": "Updated PR to use a tag instead of a commit hash.\nChanged to shallow fetching now that we have a tag.",
+      "revId": "008a59feb936591b5e2bad60b95e06efb9044b7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
