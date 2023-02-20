@@ -143,10 +143,10 @@ function(convert_cache_config_to_dotconfig convert_cl_var out_var)
                     set(KCONFIG_OPTION_ITEM "CONFIG_PSA_API_TEST_${CACHE_VAR_VAL_UPPER}=y\r\n")
 
                     if(${CACHE_VAR_VAL_UPPER} STREQUAL "IPC")
-                        # PSA API IPC test requires IPC model to be enabled as
-                        # the choice of PSA_API_TEST_IPC cannot select the
-                        # choice CONFIG_TFM_SPM_BACKEND_IPC.
-                        set(KCONFIG_OPTION_ITEM "${KCONFIG_OPTION_ITEM}CONFIG_CONFIG_TFM_SPM_BACKEND_IPC=y\r\n")
+                        # PSA API IPC test requires IPC model to be enabled while
+                        # the CONFIG_TFM_SPM_BACKEND_IPC cannot be selected or implied because it is a choice.
+                        # It can be only enabled in a Kconfig config file. So append it here.
+                        string(APPEND KCONFIG_OPTION_ITEM "CONFIG_CONFIG_TFM_SPM_BACKEND_IPC=y\r\n")
                     endif()
                 endif()
             elseif(${CACHE_VAR} STREQUAL "CONFIG_CONFIG_TFM_SPM_BACKEND")
@@ -281,9 +281,6 @@ endif()
 if(EXISTS ${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
     include(${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
 endif()
-
-# Include FWU partition configs.
-include(config/tfm_fwu_config.cmake)
 
 # Include coprocessor configs
 include(config/cp_config_default.cmake)
