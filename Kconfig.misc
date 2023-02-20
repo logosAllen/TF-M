@@ -91,3 +91,15 @@ config TFM_EXTRA_PARTITION_PATHS
       manifest files
 
 endmenu
+
+################################# Secure log ###################################
+
+config TFM_SP_LOG_RAW_ENABLED
+    bool
+    default y if TFM_PARTITION_LOG_LEVEL != 0 || TFM_S_REG_TEST || TFM_NS_REG_TEST
+    default n
+
+config TFM_SPM_LOG_RAW_ENABLED
+    bool
+    default y if TFM_SPM_LOG_LEVEL != 0 || TFM_SP_LOG_RAW_ENABLED
+    default n
