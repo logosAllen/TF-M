@@ -143,6 +143,11 @@ if(NOT EXISTS ${PLATFORM_KCONFIG})
 endif()
 get_filename_component(PLATFORM_KCONFIG_PATH ${PLATFORM_KCONFIG} DIRECTORY)
 
+# PSA api test config file
+if(TEST_PSA_API)
+    set(TEST_PSA_API_KCONFIG_FILE config/tests/test_psa_api.conf)
+endif()
+
 # Parse command-line variables
 set(CL_CONFIGS "")
 set(CONVERT_CL_VAR TRUE)
@@ -165,6 +170,7 @@ endif()
 # Note the order of CONFIG_FILE_LIST, as the first loaded configs would be
 # overridden by later ones.
 list(APPEND CONFIG_FILE_LIST
+            ${TEST_PSA_API_KCONFIG_FILE}
             ${CACHE_VAR_CONFIG_FILE}
             ${KCONFIG_CONFIG_FILE}
             ${COMMAND_LINE_CONFIG_TO_FILE})
