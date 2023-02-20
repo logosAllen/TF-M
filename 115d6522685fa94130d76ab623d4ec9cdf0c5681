@@ -16,6 +16,24 @@
       "message": "What if this and similar problems will be solved by introducing a macro that can be redefined in platform and add all necessary libraries and sections.\n\n// Create a new file or use existing\n// #include \"tfm_s_linker.h\"\n#if // condition to validate GCC/ARMCLANG linker\n#define TFM_ER_CODE_SRAM_PATTERN \\\n  *libflash_drivers*:*(.text*) \\\n  *libflash_drivers*:*(.rodata*)\n#endif\n\n// gcc/armclang linker scripts\n.ER_CODE_SRAM : ALIGN(4)\n    {\n       TFM_ER_CODE_SRAM_PATTERN\n       . \u003d ALIGN(4); /* This alignment is needed to make the section size 4 bytes aligned */\n    } \u003e CODE_RAM AT \u003e FLASH",
       "revId": "115d6522685fa94130d76ab623d4ec9cdf0c5681",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d6c3b1_4474fe9c",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2023-02-20T12:24:52Z",
+      "side": 1,
+      "message": "We need one macro for gcc/armclang and another for iar. For the first step I would like to remove musca dependency from common linkers and merge flashdriver and ramfunc regions.\nAfter that we can start working on the macro solution.\nWhat do you think?",
+      "parentUuid": "897b0c20_1537f034",
+      "revId": "115d6522685fa94130d76ab623d4ec9cdf0c5681",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
