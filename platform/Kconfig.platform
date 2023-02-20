@@ -1,0 +1,132 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2023, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+################################# Platform dependencies ########################
+
+config PLATFORM_SVC_HANDLERS
+    bool
+    default n
+
+config PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT
+    bool
+    default n
+
+config PLATFORM_HAS_ISOLATION_L3_SUPPORT
+    bool
+    default n
+    help
+        Platform supports Isolation level 3
+
+config TFM_CODE_SHARING_SUPPORT
+    bool
+    default n
+
+################################# Test dependencies ############################
+
+config PS_TEST_NV_COUNTERS
+    bool
+    default y
+    help
+      Use the test NV counters to test Protected Storage rollback scenarios
+
+config PLATFORM_SLIH_IRQ_TEST_SUPPORT
+    bool
+    default n
+    help
+      Platform supports SLIH IRQ tests
+
+config PLATFORM_FLIH_IRQ_TEST_SUPPORT
+    bool
+    default n
+    help
+      Platform supports FLIH IRQ tests
+
+################################# Platform default #############################
+
+config PLATFORM_DEFAULT_BL1
+    bool "Use default BL1"
+    default y
+
+config PLATFORM_DEFAULT_ATTEST_HAL
+    bool "Use default attest hal implementation"
+    default y
+
+config PLATFORM_DEFAULT_NV_COUNTERS
+    bool "Use default nv counter implementation"
+    default y
+    depends on PLATFORM_DEFAULT_OTP_WRITEABLE
+
+config PLATFORM_DEFAULT_CRYPTO_KEYS
+    bool "Use default crypto keys implementation"
+    default y
+
+config PLATFORM_DEFAULT_ROTPK
+    bool "Use default root of trust public key"
+    default y
+
+config PLATFORM_DEFAULT_IAK
+    bool "Use default initial attestation_key"
+    default y
+
+config PLATFORM_DEFAULT_UART_STDOUT
+    bool "Use default uart stdout implementation"
+    default y
+
+config PLATFORM_DEFAULT_NV_SEED
+    bool "Use default NV seed implementation"
+    default y
+
+config PLATFORM_DEFAULT_OTP
+    bool "Use trusted on-chip flash to implement OTP memory"
+    default y
+
+config PLATFORM_DEFAULT_OTP_WRITEABLE
+    bool "Use OTP memory with write support"
+    default y
+
+config PLATFORM_DEFAULT_PROVISIONING
+    bool "Use default provisioning implementation"
+    default y
+
+config PLATFORM_DEFAULT_SYSTEM_RESET_HALT
+    bool "Use default system reset/halt implementation"
+    default y
+
+config PLATFORM_DEFAULT_IMAGE_SIGNING
+    bool "Use default image signing implementation"
+    default y
+
+config SECURE_UART1
+    bool "Enable secure UART1"
+    default n
+
+config TFM_DUMMY_PROVISIONING
+    bool "Provision with dummy values"
+    default y
+    depends on !PLATFORM_DEFAULT_OTP || PLATFORM_DEFAULT_OTP_WRITEABLE
+    help
+      NOT to be used in production
+
+config TFM_PLAT_SPECIFIC_MULTI_CORE_COMM
+    bool "Use a platform specific inter-core communication"
+    depends on TFM_MULTI_CORE_TOPOLOGY
+    help
+      Whether to use a platform specific inter-core communication instead of
+      mailbox in dual-cpu topology
+
+config OTP_NV_COUNTERS_RAM_EMULATION
+    bool "Enable OTP/NV_COUNTERS emulation in RAM"
+    default n
+    depends on PLATFORM_DEFAULT_OTP || PLATFORM_DEFAULT_NV_COUNTERS
+    help
+      Enable OTP/NV_COUNTERS emulation in RAM. Has no effect on non-default
+      implementations of the OTP and NV_COUNTERS
+
+config TFM_NS_NV_COUNTER_AMOUNT
+    int "Numbers of NS NV counters"
+    default 0
+    range 0 3
