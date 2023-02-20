@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7257e3_67a64927",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T10:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44977d03_5be49559",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "bda5c396b392fbbecea422766b9d7a2a9040fe6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d50d72a_c35d0cc5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-20T09:24:59Z",
       "side": 1,
       "message": "Please check if this is still necessary?",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "bda5c396b392fbbecea422766b9d7a2a9040fe6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6da567_18af4606",
+        "filename": "secure_fw/partitions/lib/runtime/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-02-20T10:05:07Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "3d50d72a_c35d0cc5",
       "range": {
         "startLine": 48,
         "startChar": 27,
