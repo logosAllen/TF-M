@@ -70,6 +70,23 @@
       "parentUuid": "75a0d2b9_5d1ecb14",
       "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423e2cc4_c8b3ad4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-02-20T09:43:50Z",
+      "side": 1,
+      "message": "Added a note to jsonschema requirements in the refreshed crypto integration guide available in this patch:\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19521/1/docs/integration_guide/services/tfm_crypto_integration_guide.rst\n\n@Tintu, if you agree with this, we could abandon this patch here.",
+      "revId": "cf7a45ddf1421c237e3b462ad21d2361a9f987a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
