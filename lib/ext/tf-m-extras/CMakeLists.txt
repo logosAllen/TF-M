@@ -16,6 +16,7 @@ set(TFM_EXTRAS_REPO_VERSION             ""         CACHE STRING  "The version of
 fetch_remote_library(
     LIB_NAME                tf-m-extras
     LIB_SOURCE_PATH_VAR     TFM_EXTRAS_REPO_PATH
+    LIB_PATCH_DIR           ${CMAKE_CURRENT_LIST_DIR}
     FETCH_CONTENT_ARGS
         GIT_REPOSITORY      https://git.trustedfirmware.org/TF-M/tf-m-extras.git
         GIT_TAG             ${TFM_EXTRAS_REPO_VERSION}
