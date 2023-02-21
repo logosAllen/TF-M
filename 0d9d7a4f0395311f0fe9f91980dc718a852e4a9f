@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "692fc616_2990b0f4",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-21T08:17:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a9a2d2e_ab797626",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 7
+      },
+      "revId": "0d9d7a4f0395311f0fe9f91980dc718a852e4a9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2887d6f2_eb72ffad",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1d7b234_4bb52936",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-21T08:17:15Z",
+      "side": 1,
+      "message": "Planned after SVC handler is optimized.",
+      "parentUuid": "2887d6f2_eb72ffad",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 11
+      },
+      "revId": "0d9d7a4f0395311f0fe9f91980dc718a852e4a9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26150bf7_47c856ee",
         "filename": "secure_fw/spm/include/interface/runtime_defs.h",
         "patchSetId": 12
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-21T07:46:35Z",
       "side": 1,
       "message": "Would you mind re-ordering to put the conditional ones to the bottom?\nPlease do the same for other files.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "0d9d7a4f0395311f0fe9f91980dc718a852e4a9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c75ec0_0d701ab4",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-21T08:17:15Z",
+      "side": 1,
+      "message": "There would be conditions for version APIs as well soon.",
+      "parentUuid": "26150bf7_47c856ee",
       "range": {
         "startLine": 30,
         "startChar": 0,
