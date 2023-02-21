@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732dad0b_c6faa26d",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-21T07:37:06Z",
+      "side": 1,
+      "message": "Blank",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "eecaa2d60529e18e35918d4be4d8cf5df5e0c21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae60711_ee617163",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-02-21T07:37:06Z",
+      "side": 1,
+      "message": "I\u0027d like to move this out of set_config.cmake, such as pre_config.cmake. Then Kconfig can load from by CACHE.",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "eecaa2d60529e18e35918d4be4d8cf5df5e0c21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
