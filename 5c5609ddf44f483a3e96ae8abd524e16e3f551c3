@@ -39,6 +39,30 @@
       },
       "revId": "5c5609ddf44f483a3e96ae8abd524e16e3f551c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf68049_7198484f",
+        "filename": "secure_fw/partitions/crypto/crypto_library.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-21T02:45:56Z",
+      "side": 1,
+      "message": "It is actually intended.\nIt is guaranteed that the CRYPTO_ENGINE_BUF_SIZE used in line 66 is always the final value overridden in config_engine_buf.h.\nIf it is mixed in the include list above, the order of includes becomes significant and otherwise the value could be incorrect.",
+      "parentUuid": "3b892f8a_6ece1de1",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "5c5609ddf44f483a3e96ae8abd524e16e3f551c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
