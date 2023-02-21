@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2908aab7_d34d6051",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-21T08:02:49Z",
+      "side": 1,
+      "message": "Not worthy of being mentioned maybe, release mode: 0x34 -\u003e 0x2c. The advantage is to make the source clearer.",
+      "parentUuid": "9bffbb08_abf31560",
+      "range": {
+        "startLine": 9,
+        "startChar": 60,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "4b87ce3a087b77878703faf6a903bd43965cf6b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec38c21_4303d806",
         "filename": "secure_fw/spm/cmsis_psa/tfm_pools.c",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2023-02-21T02:44:21Z",
       "side": 1,
       "message": "Suggest adding a comment on what\u0027s the validation here.",
+      "revId": "4b87ce3a087b77878703faf6a903bd43965cf6b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0ba840_01d606b6",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_pools.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-21T08:02:49Z",
+      "side": 1,
+      "message": "There would be a follow-up patches to change these parts so let it be silence here.",
+      "parentUuid": "9ec38c21_4303d806",
       "revId": "4b87ce3a087b77878703faf6a903bd43965cf6b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
