@@ -22,6 +22,30 @@
       },
       "revId": "3c2e6c949e370f2dbb3b02011135e487f866ca5f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606bc661_91cf1ff2",
+        "filename": "platform/ext/target/arm/musca_b1/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-02-21T13:40:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ec6fc96_a59937b7",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "3c2e6c949e370f2dbb3b02011135e487f866ca5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
