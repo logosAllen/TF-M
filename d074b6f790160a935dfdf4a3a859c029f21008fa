@@ -22,6 +22,30 @@
       },
       "revId": "d074b6f790160a935dfdf4a3a859c029f21008fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883b0b65_31a2f843",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-02-21T10:17:34Z",
+      "side": 1,
+      "message": "Yea, this is typo, should be fixed.\n\nNote that this is draft patch (just to show the general idea). Please let me know if it looks good to you so that we can finish the implementation of this patch (do some cleanup of header files, include directories, cmake)",
+      "parentUuid": "f1d910bf_e2e8d9da",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "d074b6f790160a935dfdf4a3a859c029f21008fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
