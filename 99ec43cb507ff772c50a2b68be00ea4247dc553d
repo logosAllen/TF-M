@@ -16,6 +16,24 @@
       "message": "I think it should also check that size is aligned, otherwise end_log_addr ends up being rounded down by the right shift, giving an unexpectedly small region.",
       "revId": "99ec43cb507ff772c50a2b68be00ea4247dc553d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a3ad30c_417eb823",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/atu_rss_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-02-21T10:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2942e6bd_8ab1be6d",
+      "revId": "99ec43cb507ff772c50a2b68be00ea4247dc553d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
