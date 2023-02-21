@@ -105,6 +105,30 @@
       },
       "revId": "a63fac9f558c0ee994086062bccabcf3e673ffcc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d2b739_0f26bf87",
+        "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-21T09:50:06Z",
+      "side": 1,
+      "message": "This flag is described in the \u0027docs/integration_guide/tfm_fpu_support.rst\u0027. https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19612",
+      "parentUuid": "d83a62a4_b582efd6",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "a63fac9f558c0ee994086062bccabcf3e673ffcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
