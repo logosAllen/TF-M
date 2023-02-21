@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9e8ae2_43673c2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-21T08:16:24Z",
+      "side": 1,
+      "message": "Update documents in another patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19612.",
+      "parentUuid": "9ec256bf_b60e247c",
+      "revId": "a63fac9f558c0ee994086062bccabcf3e673ffcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d8634c5_f2f17f95",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-16T05:30:19Z",
       "side": 1,
       "message": "Perhaps better to specify it is Armclang specific flag.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "a63fac9f558c0ee994086062bccabcf3e673ffcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a65d230_345c5c92",
+        "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-02-21T08:16:24Z",
+      "side": 1,
+      "message": "CONFIG_TFM_FP_ARCH_ASM is designed for armasm to specify \"--fpu\". armasm and armlink have the same option \"--fpu\" and are both used to specify the target FPU architecture. So the supported FPU architecture names can be shared by armasm and armlink.",
+      "parentUuid": "8d8634c5_f2f17f95",
       "range": {
         "startLine": 18,
         "startChar": 4,
