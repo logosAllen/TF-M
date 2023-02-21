@@ -81,6 +81,30 @@
       },
       "revId": "a63fac9f558c0ee994086062bccabcf3e673ffcc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83a62a4_b582efd6",
+        "filename": "platform/ext/target/arm/mps2/an521/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-21T09:26:38Z",
+      "side": 1,
+      "message": "My point is: this flag is only used in Armclang, not in GNUARM or IAR.\nIt should be specified in comment or in document. Otherwise, it will mislead developers that this flag is also required for GNU toolchain. Some developers focus more on gnu toolchain.",
+      "parentUuid": "1a65d230_345c5c92",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "a63fac9f558c0ee994086062bccabcf3e673ffcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
