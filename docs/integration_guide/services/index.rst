@@ -12,6 +12,7 @@ Services
     Protected Storage <tfm_ps_integration_guide>
     Adding a New Service <tfm_secure_partition_addition>
     Manifest Tool <tfm_manifest_tool_user_guide>
+    eRPC Test Framework <tfm_erpc_test_framework>
 
 --------------
 
