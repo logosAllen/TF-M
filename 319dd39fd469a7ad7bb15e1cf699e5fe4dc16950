@@ -46,6 +46,30 @@
       },
       "revId": "319dd39fd469a7ad7bb15e1cf699e5fe4dc16950",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c478db81_c3ad1254",
+        "filename": "interface/src/os_wrapper/tfm_ns_interface_rtos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-22T03:46:00Z",
+      "side": 1,
+      "message": "Hi Bohdan, thanks for the detailed explanation.\n\nIt does be a tricky problem while TF-M is a reference implementation. It is out of the scope of TF-M to cover all the specific scenarios, especially while regarding the reference NS interface.\n\nRegarding this specific issue, hacking tfm_ns_interface_dispatch() will bring troubles immediately: it will break the TF-M integration with FreeRTOS.\nUsers working on FreeRTOS integration will complain and hack tfm_ns_interface_dispatch() to fit their use cases. And other users may also do the same on various RTOS and scenarios. It will frequently break your integration if unfortunately. It eventually becomes a ping-pong conflict. Users will break each other\u0027s integration as long as they are using and hacking this common tfm_ns_interface_dispatch().\n\nI\u0027d like to suggest several alternatives, rather than directly adding OS/use-case specific logic into tfm_ns_interface_dispatch().\n- Putting the check of kernel state in os_wrapper_xxx() functions, which are implemented in your use cases. It makes sure your and other users\u0027 use case won\u0027t conflict.\n- Build this special print() with bare-metal version tfm_ns_interface_dispatch(). This print() is a implementation specific interface and therefore it won\u0027t impact other PSA APIs.\n- Please correct me if I\u0027m wrong but it doesn\u0027t look different if putting a LOG_MSG() after osKernelStart() to indicate NS RTOS kernel started.\n\nIt is also difficult to list all the potential problems. What kind of problems shall be listed? How many details shall be provided to describe a specific problem? Shall a solution be specified as well? Is it allowed to modify the description of a potential problem which might sound like a total new one? Two similar problems may be described in the same bullet but require different solutions.",
+      "parentUuid": "aca5af5e_d0b84e4d",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 44
+      },
+      "revId": "319dd39fd469a7ad7bb15e1cf699e5fe4dc16950",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
