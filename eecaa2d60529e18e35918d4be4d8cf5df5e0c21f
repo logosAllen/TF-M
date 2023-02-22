@@ -45,6 +45,54 @@
       },
       "revId": "eecaa2d60529e18e35918d4be4d8cf5df5e0c21f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352bb3a3_c7412e85",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-22T03:05:17Z",
+      "side": 1,
+      "message": "When users choose to use Kconfig, they should provide a Kconfig equivalent instead of CMake one - KCONFIG_CONFIG_FILE.",
+      "parentUuid": "aae60711_ee617163",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "eecaa2d60529e18e35918d4be4d8cf5df5e0c21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a3f3fb_c438aa42",
+        "filename": "config/set_config.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-22T03:05:17Z",
+      "side": 1,
+      "message": "Should be without space as examples in CMake docs do not have.\nSo I removed all blank spaces in this file.",
+      "parentUuid": "732dad0b_c6faa26d",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "eecaa2d60529e18e35918d4be4d8cf5df5e0c21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
