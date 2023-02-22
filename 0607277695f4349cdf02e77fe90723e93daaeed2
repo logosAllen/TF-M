@@ -22,6 +22,30 @@
       },
       "revId": "0607277695f4349cdf02e77fe90723e93daaeed2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5f368f_9cad4787",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000872
+      },
+      "writtenOn": "2023-02-22T13:44:33Z",
+      "side": 1,
+      "message": "I think it might be helpful to give the user this kind of control, as he/she might want to see warnings and errors only. or in addition to info msgs without the debug messages",
+      "parentUuid": "97adb111_99d04de0",
+      "range": {
+        "startLine": 67,
+        "startChar": 49,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "0607277695f4349cdf02e77fe90723e93daaeed2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
