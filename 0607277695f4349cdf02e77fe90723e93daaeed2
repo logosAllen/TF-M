@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97adb111_99d04de0",
+        "filename": "platform/ext/target/arm/corstone1000/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-22T02:22:12Z",
+      "side": 1,
+      "message": "Can you please align with other lines?\nBTW, if it is not expected to modify PLAT_LOG_LEVEL by users in the build command line, PLAT_LOG_LEVEL can be defined as non-cache variable.",
+      "range": {
+        "startLine": 67,
+        "startChar": 49,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "0607277695f4349cdf02e77fe90723e93daaeed2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
