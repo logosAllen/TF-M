@@ -33,6 +33,24 @@
       "message": "Hi,\n\nCould you merge this change by the end of 22th of February? \n\nA new MCUboot release is in preparation phase. I would like to update the FIH CI script in the MCUboot repo with the TF-M commit hash which includes this change.\n\nThe scripts currently just pointing to my WIP change:\nhttps://github.com/mcu-tools/mcuboot/blob/main/ci/fih-tests_run.sh#L22\n\n",
       "revId": "4c36873541f9ee2c10ea77ef6b989542aa853a61",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5598dcd7_80f87194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-22T02:07:51Z",
+      "side": 1,
+      "message": "Waiting Corstone reviewers to comment.",
+      "parentUuid": "d4b6adf6_16174ac8",
+      "revId": "4c36873541f9ee2c10ea77ef6b989542aa853a61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
