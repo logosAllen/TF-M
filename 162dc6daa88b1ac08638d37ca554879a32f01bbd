@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d4b4a8_88629995",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T02:28:10Z",
+      "side": 1,
+      "message": "Better not mention other technical mechanisms outside TF-M to avoid IP issues.",
+      "range": {
+        "startLine": 209,
+        "startChar": 32,
+        "endLine": 210,
+        "endChar": 36
+      },
+      "revId": "162dc6daa88b1ac08638d37ca554879a32f01bbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521da8e9_a7181266",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T02:28:10Z",
+      "side": 1,
+      "message": "It requires privileged permission to *access* special registers such as `PSPLIMIT`",
+      "revId": "162dc6daa88b1ac08638d37ca554879a32f01bbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65c983a_2c22b255",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T02:28:10Z",
+      "side": 1,
+      "message": "Armv6-M and Armv7-M don\u0027t have PSPLIMIT",
+      "range": {
+        "startLine": 221,
+        "startChar": 54,
+        "endLine": 222,
+        "endChar": 45
+      },
+      "revId": "162dc6daa88b1ac08638d37ca554879a32f01bbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9792a5_20d6ed66",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T02:28:10Z",
+      "side": 1,
+      "message": "It doesn\u0027t fully align with",
+      "range": {
+        "startLine": 226,
+        "startChar": 40,
+        "endLine": 226,
+        "endChar": 65
+      },
+      "revId": "162dc6daa88b1ac08638d37ca554879a32f01bbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4754eace_830d4235",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T02:28:10Z",
+      "side": 1,
+      "message": "in runtime",
+      "range": {
+        "startLine": 226,
+        "startChar": 26,
+        "endLine": 226,
+        "endChar": 38
+      },
+      "revId": "162dc6daa88b1ac08638d37ca554879a32f01bbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b90d1d_973993a2",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T02:28:10Z",
+      "side": 1,
+      "message": "the isolation boundaries are not broken.",
+      "range": {
+        "startLine": 227,
+        "startChar": 75,
+        "endLine": 228,
+        "endChar": 33
+      },
+      "revId": "162dc6daa88b1ac08638d37ca554879a32f01bbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0073d5_944da3ea",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T02:28:10Z",
+      "side": 1,
+      "message": "owner\n\nCaller can be random.",
+      "range": {
+        "startLine": 232,
+        "startChar": 37,
+        "endLine": 232,
+        "endChar": 43
+      },
+      "revId": "162dc6daa88b1ac08638d37ca554879a32f01bbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e46e0ab_e59dc577",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T02:28:10Z",
+      "side": 1,
+      "message": "Can you extend a bit on this bullet?",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 42
+      },
+      "revId": "162dc6daa88b1ac08638d37ca554879a32f01bbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c098057_f6b036d4",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T02:28:10Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of such a naming.\nI\u0027d prefer a longer p_sp_local_storage_t.\n\nIt is difficult to understand this acronym in code if readers don\u0027t read this document in advance.",
+      "range": {
+        "startLine": 263,
+        "startChar": 37,
+        "endLine": 263,
+        "endChar": 41
+      },
+      "revId": "162dc6daa88b1ac08638d37ca554879a32f01bbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
