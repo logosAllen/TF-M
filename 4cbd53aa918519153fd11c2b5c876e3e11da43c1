@@ -34,6 +34,24 @@
       "parentUuid": "97c8af09_44f96d35",
       "revId": "4cbd53aa918519153fd11c2b5c876e3e11da43c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac9bcc7_d3bfa36f",
+        "filename": "config/config_base.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-23T06:42:24Z",
+      "side": 1,
+      "message": "Adding #if PARTITION definitely makes the logic more comprehensive.\nHowever, it also makes header file include more complex. It requires to explicitly add those partition build options into a target (tfm_config for example).\nI guess it is aligned with CMake based config implementation. Partition specific configurations are kept in config_base.cmake even though all SP are disabled.",
+      "parentUuid": "21ce4b04_1420a750",
+      "revId": "4cbd53aa918519153fd11c2b5c876e3e11da43c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
