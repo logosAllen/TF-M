@@ -52,6 +52,24 @@
       "parentUuid": "21ce4b04_1420a750",
       "revId": "4cbd53aa918519153fd11c2b5c876e3e11da43c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8fff7f_6d8f34fb",
+        "filename": "config/config_base.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-23T07:12:10Z",
+      "side": 1,
+      "message": "Yeah, making a header file depending on CMake config options might bring complexities.",
+      "parentUuid": "4ac9bcc7_d3bfa36f",
+      "revId": "4cbd53aa918519153fd11c2b5c876e3e11da43c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
