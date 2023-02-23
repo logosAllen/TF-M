@@ -362,12 +362,25 @@ Here lists the required regions while complying with the rules:
   attributes in general, they are standalone regions in MPU even their
   attributes covers 'A_RWXN'.
 
+Default access rules and implied regions
+========================================
+Hardware protection components MAY have the capability to collect regions not
+explicitly expressed in static or runtime settings, and then assign default
+access rules to the collected regions. These default rules can even group
+non-address-contiguous regions, making them into a single "region" from
+another angle. This doesn't affect the analysis summary above - be aware
+that some regions in the table are not explicitly expressed.
+
+Take the MPU as an example, MPU can assign a default privileged access
+attribute to the regions not explicitly expressed (SPM and PRoT-related
+regions in TF-M case e.g.). This feature can reduce required MPU regions
+and ease the programming because the regions can be put non-address-contiguous
+and skip the expression.
+
 .. important::
-   The default memory map grants PSA RoT domain components the ability to
-   access the place not covered in an explicitly defined region. This
-   characteristic can be used for saving regions. In the case when the default
-   memory map is applied, the uncovered regions need to be audited to make
-   sure all assets are placed properly.
+  When this default access rules mechanism is applied, the
+  non-explicitly-expressed regions must be reviewed to ensure the isolation
+  boundaries are set properly.
 
 Interfaces
 ==========
