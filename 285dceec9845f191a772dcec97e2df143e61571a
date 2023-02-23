@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92f444b_95c09d25",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-23T03:05:25Z",
+      "side": 1,
+      "message": "Should use TARGET_PLATFORM_PATH.",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 70
+      },
+      "revId": "285dceec9845f191a772dcec97e2df143e61571a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
