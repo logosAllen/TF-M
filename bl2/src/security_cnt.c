@@ -16,6 +16,8 @@
 #define TFM_BOOT_NV_COUNTER_2    PLAT_NV_COUNTER_BL2_2   /* NV counter of Image 2 */
 #define TFM_BOOT_NV_COUNTER_3    PLAT_NV_COUNTER_BL2_3   /* NV counter of Image 3 */
 #define TFM_BOOT_NV_COUNTER_MAX  PLAT_NV_COUNTER_BL2_3 + 1
+#define FIH_DECLARE_2(var, val)  \
+        fih_ret FIH_SET(var, val);
 
 static enum tfm_nv_counter_t get_nv_counter_from_image_id(uint32_t image_id)
 {
@@ -38,7 +40,7 @@ static enum tfm_nv_counter_t get_nv_counter_from_image_id(uint32_t image_id)
 
 fih_ret boot_nv_security_counter_init(void)
 {
-    FIH_DECLARE(fih_rc, FIH_FAILURE);
+    FIH_DECLARE_2(fih_rc, FIH_FAILURE);
 
     fih_rc = fih_ret_encode_zero_equality(tfm_plat_init_nv_counter());
 
@@ -48,7 +50,7 @@ fih_ret boot_nv_security_counter_init(void)
 fih_ret boot_nv_security_counter_get(uint32_t image_id, fih_int *security_cnt)
 {
     enum tfm_nv_counter_t nv_counter;
-    FIH_DECLARE(fih_rc, FIH_FAILURE);
+    FIH_DECLARE_2(fih_rc, FIH_FAILURE);
     uint32_t security_cnt_soft;
 
     /* Check if it's a null-pointer. */
