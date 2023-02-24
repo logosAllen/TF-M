@@ -33,6 +33,23 @@
       "message": "Triggered a final CI test: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-static/6184/",
       "revId": "586dc4dcba411442e0d3594ff89f0dd2c9bbcc56",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa4908a_f434b8b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-24T05:41:15Z",
+      "side": 1,
+      "message": "CI build passed with some irrelevant issue in cppcheck.",
+      "revId": "586dc4dcba411442e0d3594ff89f0dd2c9bbcc56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
