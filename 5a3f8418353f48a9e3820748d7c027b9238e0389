@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9b7b848_bb7995ad",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-24T12:24:56Z",
+      "side": 1,
+      "message": "Ah, I think using HAL is a better idea as each partition needs to bind a boundary and we can return the ABI type from HAL.",
+      "parentUuid": "eb95b0b6_f9214a31",
+      "revId": "5a3f8418353f48a9e3820748d7c027b9238e0389",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13a8e5c8_d4939696",
         "filename": "secure_fw/spm/include/interface/runtime_defs.h",
         "patchSetId": 13
