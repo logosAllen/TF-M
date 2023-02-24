@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6129ac0_c2dc734b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-02-24T06:57:02Z",
+      "side": 1,
+      "message": "Since you rename the file name, please update the reference link in other documentations.\nExample:\ntrusted-firmware-m/docs/design_docs/services/index.rst:5:toctree contains reference to nonexisting document \u0027design_docs/services/tfm_secure_partition_runtime_library\u0027",
+      "revId": "7453a0adfafaa6060ba273fd5a2588b70484fa5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
