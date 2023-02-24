@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "febdfedf_e750380c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-02-24T06:29:07Z",
+      "side": 1,
+      "message": "some minor comments ~",
+      "revId": "8fdb5a2e63ff220518dc11745c954fd94d1c9768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c7dab6_c261b5bc",
+        "filename": "secure_fw/spm/cmsis_psa/spm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-02-24T06:29:07Z",
+      "side": 1,
+      "message": "aligned, or put in one line upper",
+      "range": {
+        "startLine": 196,
+        "startChar": 47,
+        "endLine": 196,
+        "endChar": 53
+      },
+      "revId": "8fdb5a2e63ff220518dc11745c954fd94d1c9768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27392afd_322ac2c2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-02-24T06:29:07Z",
+      "side": 1,
+      "message": "suggest to put in one line upper",
+      "revId": "8fdb5a2e63ff220518dc11745c954fd94d1c9768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
