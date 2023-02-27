@@ -234,6 +234,11 @@ target_sources(flash_drivers
         Native_Driver/musca_b1_eflash_drv.c
 )
 
+target_link_libraries(flash_drivers
+    PRIVATE
+        platform_bl2
+)
+
 target_link_libraries(platform_bl2
     PRIVATE
         flash_drivers
