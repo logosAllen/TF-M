@@ -22,6 +22,30 @@
       },
       "revId": "c89d82fa821dee5032d3122c92759cb0d6d493bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce72d21_f09784f2",
+        "filename": "platform/ext/target/arm/musca_b1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-02-27T06:34:45Z",
+      "side": 1,
+      "message": "prefer not, since device_definition.c not only include flash definition.\n\nAnd in current implementation, seems musca b1 needs to enable bl2 always since it includes platform_bl2 in line 242.",
+      "parentUuid": "e5c2f3b3_d61a5dfb",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 0
+      },
+      "revId": "c89d82fa821dee5032d3122c92759cb0d6d493bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
