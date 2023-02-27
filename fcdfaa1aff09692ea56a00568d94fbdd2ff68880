@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b980dad7_61ff3a64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-27T08:30:32Z",
+      "side": 1,
+      "message": "\"THRD_EXPECTING_SCHEDULE() calls thrd_next() to decide whether scheduling is required and when it is required, PendSV will call thrd_next() *again* in ipc_schedule().\nThis duplicated call of thrd_next() can be avoid by returning a status of STATUS_NEED_SCHDULABLE from backend.\"\n\nPlease refine the reset accordingly.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "fcdfaa1aff09692ea56a00568d94fbdd2ff68880",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9e4a7df7_7117d56f",
