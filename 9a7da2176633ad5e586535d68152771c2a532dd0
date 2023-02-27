@@ -70,6 +70,30 @@
       },
       "revId": "9a7da2176633ad5e586535d68152771c2a532dd0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb1d100_09e09460",
+        "filename": "docs/configuration/header_file_system.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-27T09:13:24Z",
+      "side": 1,
+      "message": "Yep. It is required in the previous version: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19663/4/docs/configuration/header_file_system.rst#b44.\n\nTherefore, config_base.h shall consists of the whole list. Therefore, it can ease users to provide a subset of configs in project defined header file.",
+      "parentUuid": "2d41c5bc_fc84c80b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 77
+      },
+      "revId": "9a7da2176633ad5e586535d68152771c2a532dd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
