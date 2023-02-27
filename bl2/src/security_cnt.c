@@ -8,6 +8,7 @@
 #include "bootutil/security_cnt.h"
 #include "../../platform/include/tfm_plat_nv_counters.h"
 #include "../../platform/include/tfm_plat_defs.h"
+#include "fih.h"
 #include "bootutil/fault_injection_hardening.h"
 #include <stdint.h>
 
