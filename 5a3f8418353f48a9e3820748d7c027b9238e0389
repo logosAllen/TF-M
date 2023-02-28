@@ -148,6 +148,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e49bd89_1f090c04",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-02-28T21:45:32Z",
+      "side": 1,
+      "message": "Agree, that providing flexible HAL to let platform select APi version is necessary. \n\nCould you please add me to the review of the follow up patches",
+      "parentUuid": "c9b7b848_bb7995ad",
+      "revId": "5a3f8418353f48a9e3820748d7c027b9238e0389",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a8e5c8_d4939696",
