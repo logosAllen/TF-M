@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75f59fea_4cff37b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-02-28T11:10:42Z",
+      "side": 1,
+      "message": "Upstream TF-M uses quite a recent version from MCUboot. It was updated in the patch linked in my previous post:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19432/7/config/config_base.cmake\n\nTF-M automatically downloads the version of MCUboot at build time which is pointed out by MCUBOOT_VERSION variable.  This can be overwritten if MCUBOOT_PATH is pointing to a local repo. Then it is the user responsibility to keep them in sync.\n\nHowever, I do not know which TF-M version is used by Zephyr CI. \n\nMisalignment might come due to an older TF-M version being used by Zephyr which is not aligned with the recent MCUboot. If this is true then the TF-M version should be updated within Zephyr.\n\nCould you tell which TF-M version is used by Zephyr CI?",
+      "parentUuid": "89d5396a_04897678",
+      "revId": "8a2d746b7138adb2ce8aaace085c6ce47645a95f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1267b9d2_1ed5e083",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 2
