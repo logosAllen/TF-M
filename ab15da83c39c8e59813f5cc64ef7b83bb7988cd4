@@ -22,6 +22,30 @@
       },
       "revId": "ab15da83c39c8e59813f5cc64ef7b83bb7988cd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0134bb7c_f22c2f40",
+        "filename": "platform/ext/target/arm/rss/common/device/source/device_definition.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-02-28T14:38:42Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary here as it will be filled by mpc_sie_init() in mpc_sie_drv.c based on the value reported by the device at runtime",
+      "parentUuid": "6088352f_7b7a91f6",
+      "range": {
+        "startLine": 446,
+        "startChar": 14,
+        "endLine": 446,
+        "endChar": 32
+      },
+      "revId": "ab15da83c39c8e59813f5cc64ef7b83bb7988cd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
