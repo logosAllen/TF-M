@@ -16,6 +16,23 @@
       "message": "This is required for newer versions of mcuboot only. To be unblocked only when mcuboot tag gets updated to the new release. Mark -1 to block accidental merges.",
       "revId": "993d7582b4a7e8f7bdef00bf0596b0bba89c435d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8a6094_123bb6ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-28T13:46:48Z",
+      "side": 1,
+      "message": "@antonio: This PR is a duplicate of https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19432, right? That is merged so this should be closed.",
+      "revId": "993d7582b4a7e8f7bdef00bf0596b0bba89c435d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
