@@ -88,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6ac8c7_60cdfb11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-02-28T10:04:24Z",
+      "side": 1,
+      "message": "The TF-M code base was aligned with the MCUboot change above, here:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19432\n\nWhich version of MCUboot and TF-M is used by the Zephyr CI?",
+      "parentUuid": "12547820_c72eb31e",
+      "revId": "8a2d746b7138adb2ce8aaace085c6ce47645a95f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1267b9d2_1ed5e083",
