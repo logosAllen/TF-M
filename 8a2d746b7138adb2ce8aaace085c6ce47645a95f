@@ -36,6 +36,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc99eee4_e6dcfcea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-02-28T08:33:39Z",
+      "side": 1,
+      "message": "@jamie Can you check if you have a different version of bootutil/fault_injection_hardening.h?\nfih_int_encode_zero_equality and fih_not_equal both appear to be present in the version of mcuboot that I have included. I think you need to fix the MCUBoot version that you are trying to include, since it is not compatible with BL2 from what I can tell.\n",
+      "revId": "8a2d746b7138adb2ce8aaace085c6ce47645a95f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1267b9d2_1ed5e083",
