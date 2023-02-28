@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b8aa9b_ac3c22ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-28T06:44:15Z",
+      "side": 1,
+      "message": "typo or missing something?",
+      "range": {
+        "startLine": 16,
+        "startChar": 68,
+        "endLine": 16,
+        "endChar": 72
+      },
+      "revId": "42426ac3098aadda7f1e2e1c2410914f83fd99cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1c75c0_a853216c",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-28T06:44:15Z",
+      "side": 1,
+      "message": "Can you remove the space between if and (, to align the coding style?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "42426ac3098aadda7f1e2e1c2410914f83fd99cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917167a5_9a516c17",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-02-28T06:44:15Z",
+      "side": 1,
+      "message": "It is off-topic but could be a TODO:\n\nAnother flag PSA_API_TEST_IPC is introduced in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/CMakeLists.txt#n60.\nBetter to use a single one instead.",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "42426ac3098aadda7f1e2e1c2410914f83fd99cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
