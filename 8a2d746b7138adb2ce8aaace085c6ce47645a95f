@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89d5396a_04897678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2023-02-28T10:20:10Z",
+      "side": 1,
+      "message": "We\u0027re trying to use the latest mcuboot version, TF-M version looks to be 1.7.0",
+      "parentUuid": "9f6ac8c7_60cdfb11",
+      "revId": "8a2d746b7138adb2ce8aaace085c6ce47645a95f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1267b9d2_1ed5e083",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 2
