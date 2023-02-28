@@ -94,6 +94,30 @@
       },
       "revId": "ff4185e416aa25e43cc8f2f4a73f6f3e4a6c07da",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19b0d5b_c6a50902",
+        "filename": "secure_fw/partitions/protected_storage/config_ps_check.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-02-28T08:10:32Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "0a487fba_c911cea8",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "ff4185e416aa25e43cc8f2f4a73f6f3e4a6c07da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
