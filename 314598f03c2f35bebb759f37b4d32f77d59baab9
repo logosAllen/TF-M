@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f958ef_9554ef39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-28T06:23:55Z",
+      "side": 1,
+      "message": "Remove redundant namespace \u0027PARTITION\u0027 to make it shorter, and updated the flags bit assignment explanation comments for easier understanding.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "314598f03c2f35bebb759f37b4d32f77d59baab9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f351e6e_6f07dd85",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-28T06:23:55Z",
+      "side": 1,
+      "message": "Remove \"PARTITION_\" prefix.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "314598f03c2f35bebb759f37b4d32f77d59baab9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
