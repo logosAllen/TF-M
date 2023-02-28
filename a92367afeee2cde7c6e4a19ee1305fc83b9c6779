@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f3434c_b4668115",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-02-28T13:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac4253a_24c4c980",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "a92367afeee2cde7c6e4a19ee1305fc83b9c6779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc8ee537_0f0c656f",
@@ -95,6 +119,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31a4368_4cd487ef",
+        "filename": "docs/contributing/contributing_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-02-28T13:59:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e7e40c8_f502296e",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "a92367afeee2cde7c6e4a19ee1305fc83b9c6779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8b7eac_8f2c0ad3",
+        "filename": "docs/contributing/contributing_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-02-28T13:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e7e40c8_f502296e",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "a92367afeee2cde7c6e4a19ee1305fc83b9c6779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07acad68_a2ea3d12",
@@ -126,6 +198,24 @@
       "side": 1,
       "message": "That was the intention, the list is 3rd party IPs different from BSD-3 and with the potential being a part of a run-time image. Tests are not expected to be in a final product and hence are not included. Open for suggestions.",
       "parentUuid": "07acad68_a2ea3d12",
+      "revId": "a92367afeee2cde7c6e4a19ee1305fc83b9c6779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cab060a_18dfd428",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-02-28T13:59:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "994c4542_294c2fbb",
       "revId": "a92367afeee2cde7c6e4a19ee1305fc83b9c6779",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
