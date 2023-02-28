@@ -32,10 +32,12 @@ endif()
 
 ############################## Collect args ####################################
 
-collect_build_cmd_args(CMD_LINE_CONFIGS)
+if(NOT DEFINED CMD_LINE_CONFIGS)
+    collect_build_cmd_args(CMD_LINE_CONFIGS)
+endif()
 list(APPEND TFM_BUILD_CONFIGS ${CMD_LINE_CONFIGS})
 
-########################### Top-level configurations ############################
+########################### Root configurations ############################
 
 # Load extra config
 if(TFM_EXTRA_CONFIG_PATH)
@@ -62,9 +64,6 @@ else()
     endif()
 endif()
 
-# Kconfig doesn't fully support regression test configuration. Rely on reg_parse.cmake to
-# setup the basic regression flags.
-include(${TFM_SOURCE_DIR}/lib/ext/tf-m-tests/reg_parse.cmake)
 # Load top-level default settings
 include(${CMAKE_CURRENT_LIST_DIR}/root_config_default.cmake)
 
@@ -78,22 +77,44 @@ list(APPEND TFM_BUILD_CONFIGS "-DBUILD_BOOTLOADER_INDEPENDENT:BOOL=${BUILD_BOOTL
 
 ############################# External dependencies ############################
 
-set(SHARED_REPO_PATH_FILE    ${TFM_BINARY_DIR}/shared_repo_path.cmake)
-# If SHARED_REPO_PATH_FILE already exists, save it as an old version.
-# Create a new one for this build
-if(EXISTS ${SHARED_REPO_PATH_FILE})
-    file(RENAME ${SHARED_REPO_PATH_FILE} "${SHARED_REPO_PATH_FILE}.old")
+if(DEFINED SHARED_REPO_PATH_FILE)
+    # If a super project passed down an existing file. Re-use it.
+    get_filename_component(FILE_EXT ${SHARED_REPO_PATH_FILE} LAST_EXT)
+    if(NOT FILE_EXT STREQUAL ".cmake")
+        message(FATAL_ERROR "Invalid format of pre-defined shared repo path file")
+    endif()
+    if(NOT EXISTS ${SHARED_REPO_PATH_FILE})
+        file(TOUCH ${SHARED_REPO_PATH_FILE})
+    endif()
+else()
+    set(SHARED_REPO_PATH_FILE    ${TFM_BINARY_DIR}/shared_repo_path.cmake)
+    # If SHARED_REPO_PATH_FILE already exists, save it as an old version.
+    # Create a new one for this build
+    if(EXISTS ${SHARED_REPO_PATH_FILE})
+        file(RENAME ${SHARED_REPO_PATH_FILE} "${SHARED_REPO_PATH_FILE}.old")
+    endif()
+    file(TOUCH ${SHARED_REPO_PATH_FILE})
 endif()
-file(TOUCH ${SHARED_REPO_PATH_FILE})
-list(APPEND TFM_BUILD_CONFIGS "-DSHARED_REPO_PATH_FILE:FILEPATH=${SHARED_REPO_PATH_FILE}")
 
-# Fetch tf-m-tests repo in advanced if it is required to be downloaded.
-# Otherwise it is difficult for top-level project to be aware of the tf-m-tests source directory.
-include(${TFM_SOURCE_DIR}/lib/ext/tf-m-tests/fetch_repo.cmake)
+##################### Check where this build was triggered ####################
+
+# If this build was triggered from trusted-firmware-m, only secure images are build without any
+# tests. Users shall enable tests via tf-m-tests.
+# Throw a fatal error if it is detected that trusted-firmware-m is built alone but with test flags
+# set.
+if(TFM_NS_REG_TEST OR TFM_S_REG_TEST OR TEST_BL2 OR TEST_BL1_1 OR TEST_BL1_2 OR TEST_PSA_API)
+    if(${CMAKE_SOURCE_DIR} STREQUAL ${TFM_SOURCE_DIR})
+        message(FATAL_ERROR "It is not supported to build tests inside trusted-firmware-m alone."
+                            "Please build tests from tf-m-tests instead.")
+    endif()
+endif()
 
 ################ Prepare the configs passed to external projects ###############
 
 list(APPEND TFM_BUILD_CONFIGS "-DTFM_SOURCE_DIR:PATH=${TFM_SOURCE_DIR}")
 list(APPEND TFM_BUILD_CONFIGS "-DTFM_BINARY_DIR:PATH=${TFM_BINARY_DIR}")
-list(APPEND TFM_BUILD_CONFIGS "-DTFM_TEST_REPO_PATH:PATH=${TFM_TEST_REPO_PATH}")
 list(APPEND TFM_BUILD_CONFIGS "-DTFM_TEST_PATH:PATH=${TFM_TEST_PATH}")
+list(APPEND TFM_BUILD_CONFIGS "-DTFM_TEST_REPO_PATH:PATH=${TFM_TEST_REPO_PATH}")
+list(APPEND TFM_BUILD_CONFIGS "-DSHARED_REPO_PATH_FILE:FILEPATH=${SHARED_REPO_PATH_FILE}")
+list(APPEND TFM_BUILD_CONFIGS "-DTFM_NS_REG_TEST:BOOL=${TFM_NS_REG_TEST}")
+list(APPEND TFM_BUILD_CONFIGS "-DTFM_S_REG_TEST:BOOL=${TFM_S_REG_TEST}")

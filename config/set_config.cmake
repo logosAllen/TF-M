@@ -16,7 +16,7 @@ endif()
 
 # Load PSA config, setting options not already set
 if(TEST_PSA_API)
-    include(${CMAKE_CURRENT_LIST_DIR}/tests/config_test_psa_api.cmake)
+    include(${TFM_TEST_REPO_PATH}/lib/ext/psa_arch_tests/config_test_psa_api.cmake)
 endif()
 
 # Load build type config, setting options not already set
@@ -30,10 +30,10 @@ if(EXISTS ${TARGET_PLATFORM_PATH}/config.cmake)
     include(${TARGET_PLATFORM_PATH}/config.cmake)
 endif()
 
-# Parse tf-m-tests config prior to platform specific config.cmake
-# Some platforms select different configuration according when regression tests
-# are enabled.
-include(${TFM_SOURCE_DIR}/lib/ext/tf-m-tests/reg_parse.cmake)
+# Load regression configs overrided by platform
+if(EXISTS ${TARGET_PLATFORM_PATH}/reg_config_override.cmake AND (TFM_NS_REG_TEST OR TFM_S_REG_TEST))
+    include(${TARGET_PLATFORM_PATH}/reg_config_override.cmake)
+endif()
 
 # Load profile config, setting options not already set
 if(TFM_PROFILE)
@@ -42,8 +42,8 @@ endif()
 
 # Load Secure Partition settings according to regression configuration as all SPs are disabled
 # by default
-if(TFM_S_REG_TEST OR TFM_NS_REG_TEST)
-    include(${CMAKE_CURRENT_LIST_DIR}/tests/regression_config.cmake)
+if(TFM_NS_REG_TEST OR TFM_S_REG_TEST)
+    include(${TFM_TEST_PATH}/config/regression_config.cmake)
 endif()
 
 # Load TF-M model specific default config

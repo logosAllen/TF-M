@@ -26,7 +26,7 @@ include(${CMAKE_CURRENT_LIST_DIR}/config/set_spe_config.cmake)
 include(${TFM_TOOLCHAIN_FILE})
 set(CMAKE_PROJECT_INCLUDE_BEFORE ${TFM_SOURCE_DIR}/cmake/disable_compiler_detection.cmake)
 
-project("TF-M-SPE" VERSION ${TFM_VERSION} LANGUAGES C CXX ASM)
+project("Trusted-Firmware-M" VERSION ${TFM_VERSION} LANGUAGES C CXX ASM)
 tfm_toolchain_reload_compiler()
 
 # Synchronise the install path variables. If CMAKE_INSTALL_PREFIX is manually

@@ -84,34 +84,3 @@ endif()
 install(DIRECTORY ${TFM_INSTALL_PATH}/ DESTINATION ${CMAKE_BINARY_DIR}/install)
 install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/tfm/bin DESTINATION ${CMAKE_BINARY_DIR})
 install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/tfm/generated DESTINATION ${CMAKE_BINARY_DIR})
-
-list(APPEND TFM_BUILD_CONFIGS "-DTFM_INSTALL_PATH:PATH=${TFM_INSTALL_PATH}")
-
-########################## NS example and NS tests #############################
-
-if(NS)
-    if(NS_EVALUATION_APP_PATH)
-        set(TFM_NS_SOURCE_DIR ${NS_EVALUATION_APP_PATH})
-        set(TFM_NS_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/evaluation-app)
-        set(TFM_NS_INSTALL_DIR ${CMAKE_CURRENT_BINARY_DIR}/evaluation-app/install)
-    else()
-        set(TFM_NS_SOURCE_DIR ${TFM_TEST_REPO_PATH}/app)
-        set(TFM_NS_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/ns)
-        set(TFM_NS_INSTALL_DIR ${CMAKE_CURRENT_BINARY_DIR}/ns/install)
-    endif()
-
-    ExternalProject_Add(TF-M-NSPE
-        DOWNLOAD_COMMAND ""
-        INSTALL_COMMAND  ""
-        SOURCE_DIR       ${TFM_NS_SOURCE_DIR}
-        BINARY_DIR       ${TFM_NS_BINARY_DIR}
-        INSTALL_DIR      ${TFM_NS_INSTALL_DIR}
-        CMAKE_ARGS       -DCMAKE_INSTALL_PREFIX:PATH=${TFM_NS_INSTALL_DIR}
-        CMAKE_CACHE_DEFAULT_ARGS ${TFM_BUILD_CONFIGS}
-    )
-
-    add_dependencies(TF-M-NSPE TF-M-SPE)
-
-    # Keep backward compatiable to previous build directory
-    install(DIRECTORY ${TFM_NS_BINARY_DIR}/bin DESTINATION ${CMAKE_BINARY_DIR})
-endif()

@@ -7,19 +7,7 @@
 #
 #-------------------------------------------------------------------------------
 
-function(tfm_invalid_config)
-    if (${ARGV})
-        string (REPLACE ";" " " ARGV_STRING "${ARGV}")
-        string (REPLACE "STREQUAL"     "=" ARGV_STRING "${ARGV_STRING}")
-        string (REPLACE "GREATER"      ">" ARGV_STRING "${ARGV_STRING}")
-        string (REPLACE "LESS"         "<" ARGV_STRING "${ARGV_STRING}")
-        string (REPLACE "VERSION_LESS" "<" ARGV_STRING "${ARGV_STRING}")
-        string (REPLACE "EQUAL"        "=" ARGV_STRING "${ARGV_STRING}")
-        string (REPLACE "IN_LIST"      "in" ARGV_STRING "${ARGV_STRING}")
-
-        message(FATAL_ERROR "INVALID CONFIG: ${ARGV_STRING}")
-    endif()
-endfunction()
+include(utils)
 
 set (VALID_ISOLATION_LEVELS 1 2 3)
 
@@ -105,12 +93,6 @@ tfm_invalid_config(ATTEST_INCLUDE_TEST_CODE AND NOT (TEST_NS_ATTESTATION OR TEST
 ######################## TF-M Profile config check #############################
 
 tfm_invalid_config(TFM_PROFILE STREQUAL "profile_small" AND CONFIG_TFM_SPM_BACKEND_IPC)
-
-########################### Test check config ##################################
-
-if(TFM_S_REG_TEST OR TFM_NS_REG_TEST)
-    include(${TFM_TEST_PATH}/config/check_config.cmake)
-endif()
 
 ###################### Compiler check for FP support ###########################
 
