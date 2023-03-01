@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "904a3bef_13d0e8b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-01T21:26:26Z",
+      "side": 1,
+      "message": "Thanks @Gilles this is a clever idea. The C standard enforced that a properly casted structure can be used the same as its first element. I think it would work but it still needs some fine tuning to accomodate the structure definition change in the crypto service key_management module. I can take care of that part, but until then, probably better not to trigger the CI on this patch as that will fail.",
+      "revId": "88502b64ee64d9b0fad965fd3195762c3765de51",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
