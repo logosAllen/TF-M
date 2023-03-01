@@ -16,6 +16,24 @@
       "message": "Thanks @Gilles this is a clever idea. The C standard enforced that a properly casted structure can be used the same as its first element. I think it would work but it still needs some fine tuning to accomodate the structure definition change in the crypto service key_management module. I can take care of that part, but until then, probably better not to trigger the CI on this patch as that will fail.",
       "revId": "88502b64ee64d9b0fad965fd3195762c3765de51",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6c6db0_a866328d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2023-03-01T22:44:38Z",
+      "side": 1,
+      "message": "I\u0027ve updated the patch to fix the attestation code. `cmake .. -DTFM_PLATFORM\u003darm/mps2/an521 -DCMAKE_BUILD_TYPE\u003dRelease -DTEST_S\u003dON -DTEST_NS\u003dON -GNinja \u0026\u0026 ninja` passes locally and builds `*.axf` files of the same size.",
+      "parentUuid": "904a3bef_13d0e8b2",
+      "revId": "88502b64ee64d9b0fad965fd3195762c3765de51",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
