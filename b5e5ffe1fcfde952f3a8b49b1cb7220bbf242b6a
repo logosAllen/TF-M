@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bcb2d8f_1d056ee2",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-03-01T10:20:35Z",
+      "side": 1,
+      "message": "Why do you use use pointer to the beginning of the section where `p_partition_metadata` is located instead of referencing to `p_partition_metadata` symbol directly? I think this code is correct if and only if `p_partition_metadata` is allocated at the beginning of the section.\n\nWhat about changing this line to following:\npartition_meta_indicator_pos \u003d (uintptr_t *)\u0026PART_METADATA();",
+      "revId": "b5e5ffe1fcfde952f3a8b49b1cb7220bbf242b6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
