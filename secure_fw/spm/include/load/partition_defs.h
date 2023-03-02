@@ -67,6 +67,12 @@
                                                      & PARTITION_NS_AGENT))
 /* Partition flag end */
 
+#ifdef CONFIG_TFM_USE_TRUSTZONE
+#define IS_NS_AGENT_TZ(pldi)                    (IS_NS_AGENT(pldi) && (pldi->pid == 0))
+#else
+#define IS_NS_AGENT_TZ(pldi)                    false
+#endif
+
 /*
  * Common partition structure type, the extendable data is right after it.
  * Extendable data has different size for each partition, and must be 4-byte
