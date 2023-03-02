@@ -16,6 +16,110 @@
       "message": "It may require an exception in CI cppcheck.",
       "revId": "24d694ce6fb5f48671d6a22223d79543c9cb5930",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55342dc3_fff0ae1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:46:45Z",
+      "side": 1,
+      "message": "I\u0027ve put some comments to help this patch align with checkpatch rules.",
+      "parentUuid": "99d83b20_726ed268",
+      "revId": "24d694ce6fb5f48671d6a22223d79543c9cb5930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71aff42_cb4cc824",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:46:45Z",
+      "side": 1,
+      "message": "Please put them into same line.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 1
+      },
+      "revId": "24d694ce6fb5f48671d6a22223d79543c9cb5930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bb8ffd_ea4723ac",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:46:45Z",
+      "side": 1,
+      "message": "Please remove the space before and after \"void\".",
+      "range": {
+        "startLine": 132,
+        "startChar": 66,
+        "endLine": 132,
+        "endChar": 72
+      },
+      "revId": "24d694ce6fb5f48671d6a22223d79543c9cb5930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e34b0a8_048be1b8",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:46:45Z",
+      "side": 1,
+      "message": "Please remove the spaces.\n\nSame below.",
+      "range": {
+        "startLine": 157,
+        "startChar": 11,
+        "endLine": 157,
+        "endChar": 34
+      },
+      "revId": "24d694ce6fb5f48671d6a22223d79543c9cb5930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d81d1d0_7d3524f2",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:46:45Z",
+      "side": 1,
+      "message": "() is unnecessary. \n\nCheckpatch error log: ERROR:RETURN_PARENTHESES: return is not a function, parentheses are not required.\n\nSame below.",
+      "revId": "24d694ce6fb5f48671d6a22223d79543c9cb5930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
