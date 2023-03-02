@@ -16,6 +16,24 @@
       "message": "Why do you use use pointer to the beginning of the section where `p_partition_metadata` is located instead of referencing to `p_partition_metadata` symbol directly? I think this code is correct if and only if `p_partition_metadata` is allocated at the beginning of the section.\n\nWhat about changing this line to following:\npartition_meta_indicator_pos \u003d (uintptr_t *)\u0026PART_METADATA();",
       "revId": "b5e5ffe1fcfde952f3a8b49b1cb7220bbf242b6a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74dd043_40192314",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-03-02T01:22:00Z",
+      "side": 1,
+      "message": "Yes, you are right about this assumption but calling PART_METADATA() in SPM looks improper here, we need to change the name or just reference the global variable by name directly.\n\nBackground:\nThis section occupies a stand-alone MPU region for shared attribute assignment on the MPU region - an MPU region is at least 32 bytes so there are empty words here and we observed linkers would add collected symbols from lower to higher addresses so currently it should be safe.\n\nWhen this metadata was created we don\u0027t want to let SPM depends on partition runtime even at the source level, which means if there would be partition runtime changes the SPM needs to get compiled. Hence we use the position of this global variable as the link.\n\nBut since the code now is changed into referencing SPRTL functions directly (rt_main and common_sfn_thread) in SPM, this dependency principle is broken -- in this patch we apply a simple replace first and would create a follow-up fix for the dependency issue, the basic idea is to create another bridge target which depends on both SPM and SPRTL to do such initialization for each partition, and this target could reference both SPM and SPRTL symbols and executed in SPM environment.",
+      "parentUuid": "4bcb2d8f_1d056ee2",
+      "revId": "b5e5ffe1fcfde952f3a8b49b1cb7220bbf242b6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
