@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
- * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon
+ * Copyright (c) 2022-2023 Cypress Semiconductor Corporation (an Infineon
  * company) or an affiliate of Cypress Semiconductor Corporation. All rights
  * reserved.
  *
@@ -66,6 +66,12 @@
 #define IS_NS_AGENT(pldi)                       (!!((pldi)->flags \
                                                      & PARTITION_NS_AGENT))
 /* Partition flag end */
+
+#ifdef CONFIG_TFM_USE_TRUSTZONE
+#define IS_NS_AGENT_TZ(pldi)                    (IS_NS_AGENT(pldi) && (pldi->pid == 0))
+#else
+#define IS_NS_AGENT_TZ(pldi)                    false
+#endif
 
 /*
  * Common partition structure type, the extendable data is right after it.
