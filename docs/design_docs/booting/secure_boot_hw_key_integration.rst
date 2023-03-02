@@ -8,7 +8,7 @@ HW crypto key integration in TF-M secure boot
 Abstract
 --------
 
-`PSA Trusted Boot and Firmware Update <https://pages.arm.com/psa-resources-tbfu.html>`__
+`PSA Trusted Boot and Firmware Update <https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/PSA/DEN0072-PSA_TBFU_1-0-REL.pdf>`__
 specification requires the support of at least one immutable root of trust
 public key (ROTPK) for firmware verification. This can be stored using a locked
 on-chip flash memory, a secure-element or on-chip OTP memory. It also beneficial
