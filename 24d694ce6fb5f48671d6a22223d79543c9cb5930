@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e037c463_401d1c46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2023-03-02T12:55:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f024c92_6de3614a",
+      "revId": "24d694ce6fb5f48671d6a22223d79543c9cb5930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "99d83b20_726ed268",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "That is the tricky one:\n\nThis piece of code is copied from Mebd TLS. This coding style is copied from Mbed TLS.\nIt could cost much effort to change the coding style one by one to pass CI static check. Alternatively, an exception might be added in CI to bypass this file.\nOtherwise, anytime later this file is updated, CI will report a failure.",
       "parentUuid": "55342dc3_fff0ae1b",
+      "revId": "24d694ce6fb5f48671d6a22223d79543c9cb5930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168f9c43_9376ec04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2023-03-02T12:55:39Z",
+      "side": 1,
+      "message": "This feels like a preexisting issue that\u0027s out of scope, but I\u0027ve gone ahead and reformatted just this file to make checkpatch happy.\n\nWe\u0027ve recently changed the coding style in Mbed TLS anyway. We don\u0027t use the exact same rules, but close enough here.",
+      "parentUuid": "d3220169_f13af77c",
       "revId": "24d694ce6fb5f48671d6a22223d79543c9cb5930",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
