@@ -16,6 +16,23 @@
       "message": "It seems that m2351 and m2354 scatter files need same changes.",
       "revId": "f95b8c0fab1c71f401f59632652ff82ef10f24e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8cf367_8b7d6332",
+        "filename": "platform/ext/target/arm/musca_b1/Device/Source/armclang/musca_bl2.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-02T03:29:55Z",
+      "side": 1,
+      "message": "Might be better using the \"+RO\" format as this format is used in this link. Just a minor suggestion.",
+      "revId": "f95b8c0fab1c71f401f59632652ff82ef10f24e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
