@@ -16,6 +16,24 @@
       "message": "I\u0027m proposing to split NS/S/BL builds and therefore those CP flags can be removed from individual library: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13200",
       "revId": "da913a4b5e77ea0da0d1c0ba0ddff1ea98aab2ab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2653f35d_b366083f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-03-02T13:31:51Z",
+      "side": 1,
+      "message": "This will be a good final solution, but I\u0027d still like to get this changed merged until that\u0027s done because the tf-m-extra-build CI is failing at the moment, partially because of this. (https://ci.trustedfirmware.org/view/TF-M/job/tf-m-extra-build/)",
+      "parentUuid": "219d6e02_dc82839a",
+      "revId": "da913a4b5e77ea0da0d1c0ba0ddff1ea98aab2ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
