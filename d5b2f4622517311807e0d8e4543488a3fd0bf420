@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c028346_04b40285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:04:29Z",
+      "side": 1,
+      "message": "Thanks for the update! 😊",
+      "revId": "d5b2f4622517311807e0d8e4543488a3fd0bf420",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b25ee3_66033859",
+        "filename": "docs/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:04:29Z",
+      "side": 1,
+      "message": "It should still be lastSuccessfulBuild.\n\nThe URL should be: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-build-docs-nightly/lastSuccessfulBuild/artifact/trusted-firmware-m/build/docs/reference_manual/html/index.html",
+      "range": {
+        "startLine": 109,
+        "startChar": 78,
+        "endLine": 109,
+        "endChar": 93
+      },
+      "revId": "d5b2f4622517311807e0d8e4543488a3fd0bf420",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98bd9de2_6ab1b5ce",
+        "filename": "readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:04:29Z",
+      "side": 1,
+      "message": "https://tf-m-user-guide.trustedfirmware.org/ would be better.\n\nThe URL should be: https://tf-m-user-guide.trustedfirmware.org/contributing/lic.html",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 143
+      },
+      "revId": "d5b2f4622517311807e0d8e4543488a3fd0bf420",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957de6e3_aa8973e2",
+        "filename": "readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:04:29Z",
+      "side": 1,
+      "message": "https://tf-m-user-guide.trustedfirmware.org/contributing/contributing_process.html",
+      "revId": "d5b2f4622517311807e0d8e4543488a3fd0bf420",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69bb2456_f028da7b",
+        "filename": "readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:04:29Z",
+      "side": 1,
+      "message": "https://tf-m-user-guide.trustedfirmware.org/building/tfm_build_instruction.html",
+      "revId": "d5b2f4622517311807e0d8e4543488a3fd0bf420",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfa58da_fc840893",
+        "filename": "readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:04:29Z",
+      "side": 1,
+      "message": "https://tf-m-user-guide.trustedfirmware.org/getting_started/index.html",
+      "revId": "d5b2f4622517311807e0d8e4543488a3fd0bf420",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6754c13b_271aa576",
+        "filename": "readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:04:29Z",
+      "side": 1,
+      "message": "https://tf-m-user-guide.trustedfirmware.org/building/run_tfm_examples_on_arm_platforms.html",
+      "revId": "d5b2f4622517311807e0d8e4543488a3fd0bf420",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327fb91c_0ac8e894",
+        "filename": "readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-03-02T03:04:29Z",
+      "side": 1,
+      "message": "https://tf-m-user-guide.trustedfirmware.org/releases/index.html",
+      "revId": "d5b2f4622517311807e0d8e4543488a3fd0bf420",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
