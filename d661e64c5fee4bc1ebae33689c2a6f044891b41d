@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d91d09b_fe91f3fb",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-06T09:38:53Z",
+      "side": 1,
+      "message": "You\u0027re expecting this to be set via command line while the same Kconfig option is provided.\nThis means if the user chooses to set it via menuconfig, the test_psa_api.conf wouldn\u0027t be loaded as expected.\nI think you might have to encode the test_psa_api.conf into the Kconfig files?",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 15
+      },
+      "revId": "d661e64c5fee4bc1ebae33689c2a6f044891b41d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
