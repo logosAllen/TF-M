@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa892118_a03f36aa",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-06T09:31:24Z",
+      "side": 1,
+      "message": "depends on 8.1",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 21
+      },
+      "revId": "77d5ed4562d2bd6e71d497a072e112740fef41e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d60164_2593bf8e",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-06T09:31:24Z",
+      "side": 1,
+      "message": "I think this should be promptless.",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 39
+      },
+      "revId": "77d5ed4562d2bd6e71d497a072e112740fef41e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
