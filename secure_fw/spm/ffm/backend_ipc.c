@@ -376,6 +376,8 @@ uint64_t ipc_schedule(void)
             *partition_meta_indicator_pos =
                                         (uintptr_t)(p_part_next->p_metadata);
         }
+    } else if (scheduler_lock == SCHEDULER_LOCKED) {
+        scheduler_lock = SCHEDULER_DEFERRED;
     }
 
     return AAPCS_DUAL_U32_AS_U64(ctx_ctrls);
