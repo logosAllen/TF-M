@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6b3a33_14df1558",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-06T02:51:42Z",
+      "side": 1,
+      "message": "Does IPC model support connection-less service?",
+      "range": {
+        "startLine": 401,
+        "startChar": 4,
+        "endLine": 401,
+        "endChar": 44
+      },
+      "revId": "6e0ae7b5a4d207774d5b7f7c6c016ccc8ecc1618",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
