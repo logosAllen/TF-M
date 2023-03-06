@@ -103,6 +103,41 @@
       "parentUuid": "6ee21105_b44bfe1d",
       "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9968e06b_9989c89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-06T10:24:46Z",
+      "side": 1,
+      "message": "I discussed this briefly with @Gilles Peskine in the past. You\u0027re right, mbed TLS should abort on failure. Indeed that is not mandated by the spec but it\u0027s a specific behaviour of mbed TLS. The spec should mandate anyway a call to abort, which is what TF-M enforces. Anyway, note that multiple calls to abort will result to success if the first one has succeeded, so mbed TLS is tecnically compliant with the spec as well also with this \"extension\". Gilles, please feel free to clarify in case I explained something wrong.",
+      "parentUuid": "b793b08f_9fde3565",
+      "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0152f58_ed7c0eb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-06T10:24:46Z",
+      "side": 1,
+      "message": "Adding @Gilles as we have discussed this behaviour already in the past and he can clarify any doubt on mbed tls behaviour better than me.",
+      "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
