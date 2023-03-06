@@ -10,8 +10,8 @@ import os
 import re
 
 from kconfiglib import Kconfig, TRI_TO_STR, BOOL, TRISTATE
-import menuconfig
-import guiconfig
+# import menuconfig
+# import guiconfig
 
 # NOTE: in_component_label is related with Kconfig menu prompt.
 in_component_label = 'TF-M component configs'
