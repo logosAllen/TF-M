@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbc2699_42d85c94",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-06T08:01:28Z",
+      "side": 1,
+      "message": "CMAKE_BUILD_TYPE_LOWERCASE is not available here.",
+      "range": {
+        "startLine": 147,
+        "startChar": 50,
+        "endLine": 147,
+        "endChar": 76
+      },
+      "revId": "eee3c49b448d8855e5adf9ca686b84937cd1105b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
