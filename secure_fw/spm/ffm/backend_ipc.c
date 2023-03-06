@@ -370,11 +370,13 @@ uint64_t ipc_schedule(void)
 
         CURRENT_THREAD = pth_next;
         CRITICAL_SECTION_LEAVE(cs);
+
+        /* Update meta indicator */
+        if (partition_meta_indicator_pos && (p_part_next->p_metadata)) {
+            *partition_meta_indicator_pos =
+                                        (uintptr_t)(p_part_next->p_metadata);
+        }
     }
 
-    /* Update meta indicator */
-    if (partition_meta_indicator_pos && (p_part_next->p_metadata)) {
-        *partition_meta_indicator_pos = (uintptr_t)(p_part_next->p_metadata);
-    }
     return AAPCS_DUAL_U32_AS_U64(ctx_ctrls);
 }
