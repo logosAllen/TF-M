@@ -51,6 +51,23 @@
       "message": "Hi Joakim, I\u0027d suggest to raise this topic to PSA Crypto API https://github.com/ARM-software/psa-api/issues. TF-M strictly follows the PSA API definitions.",
       "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee21105_b44bfe1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-06T02:47:19Z",
+      "side": 1,
+      "message": "Just out of curious, are you designing a common API layer to wrap PSA Crypto API and other crypto API?",
+      "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
