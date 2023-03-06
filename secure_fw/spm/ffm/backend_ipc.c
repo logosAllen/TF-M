@@ -370,6 +370,9 @@ uint64_t ipc_schedule(void)
 
         CURRENT_THREAD = pth_next;
         CRITICAL_SECTION_LEAVE(cs);
+
+    } else if (scheduler_lock != SCHEDULER_LOCKED) {
+        scheduler_lock = SCHEDULER_DEFERRED;
     }
 
     /* Update meta indicator */
