@@ -68,6 +68,41 @@
       "message": "Just out of curious, are you designing a common API layer to wrap PSA Crypto API and other crypto API?",
       "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b793b08f_9fde3565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-03-06T09:49:48Z",
+      "side": 1,
+      "message": "Thank you both for the feedback.\nI will look into the specification to see if this is clearly mandated.\n\nSince the Mbed TLS PSA crypto implementation aborts the operation instead of entering and error state, would you say that this is a spec violation in the Mbed TLS crypto implementation?",
+      "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02152f1f_cee5e815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-03-06T09:49:48Z",
+      "side": 1,
+      "message": "No, PSA Crypto API is the common API layer, and it can be provided with and without TF-M, i.e, with or without trustzone enabled on the SoC.\n\nI\u0027m integrated both Mbed TLS and TF-M into the nRF Connect SDK, and in our test-suite we are seeing this difference in behavior.",
+      "parentUuid": "6ee21105_b44bfe1d",
+      "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
