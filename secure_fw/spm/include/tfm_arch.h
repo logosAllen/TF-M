@@ -28,8 +28,9 @@
 #error "Unsupported ARM Architecture."
 #endif
 
-#define SCHEDULER_LOCKED    1
 #define SCHEDULER_UNLOCKED  0
+#define SCHEDULER_LOCKED    1
+#define SCHEDULER_DEFERRED  2
 
 #define XPSR_T32            0x01000000
 
