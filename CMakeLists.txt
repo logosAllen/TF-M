@@ -25,6 +25,8 @@ include(remote_library)
 ############################ CONFIGURATION #####################################
 include(config/pre_config.cmake)
 
+set(USE_KCONFIG_TOOL ON CACHE BOOL "Enable Kconfig test")
+
 if(USE_KCONFIG_TOOL)
     include(${CMAKE_SOURCE_DIR}/config/kconfig.cmake)
 else()
