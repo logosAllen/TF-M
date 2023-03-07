@@ -138,6 +138,24 @@
       "message": "Adding @Gilles as we have discussed this behaviour already in the past and he can clarify any doubt on mbed tls behaviour better than me.",
       "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956debdc_3fd97390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2023-03-07T11:13:31Z",
+      "side": 1,
+      "message": "The application must call abort() after an error in a function like setup() or update() (https://arm-software.github.io/psa-api/crypto/1.1/overview/functionality.html#multi-part-operations). This allows implementations to fail quickly and leave data around, for example to minimize code size or to simplify communication or to facilitate debugging. It also allows implementations to clean up on error, for security and robustness. Mbed TLS always cleans up on error, for robustness. But other implementations of the PSA API (or even a future version of Mbed TLS) can make different choices.\n\nOne of the scenarios we wanted to allow was where the crypto service cleans up sensitive data immediately on an error (general principle: minimize the exposure of cryptographic data), but it keeps the client-server operation around until the application calls the abort function (to simplify session management, let the client decide when it destroys the operation).",
+      "parentUuid": "9968e06b_9989c89e",
+      "revId": "7804f0f9fa39596282ce6a3dfb9fc3a025d2f768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
