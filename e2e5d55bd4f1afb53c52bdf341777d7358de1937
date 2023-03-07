@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90086f8_f3e8f82c",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-07T01:51:47Z",
+      "side": 1,
+      "message": "But it will add this piece of code into multi-core implementation, even thought the conditional check always returns false. Right?\nIt looks like multi-core and single-Armv8-M will co-exist in some platforms later?\nI\u0027m wondering if toolchain will optimize this check if it detects if() always return false.",
+      "range": {
+        "startLine": 240,
+        "startChar": 8,
+        "endLine": 240,
+        "endChar": 22
+      },
+      "revId": "e2e5d55bd4f1afb53c52bdf341777d7358de1937",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
