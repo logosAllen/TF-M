@@ -22,6 +22,52 @@
       },
       "revId": "e2e5d55bd4f1afb53c52bdf341777d7358de1937",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa7da67_bf718c73",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-03-07T02:28:56Z",
+      "side": 1,
+      "message": "We don\u0027t need to use contional check here to save the bits. So just keep the flags and helper macro here is fine.",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "e2e5d55bd4f1afb53c52bdf341777d7358de1937",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68e6925_f06e6de4",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-03-07T02:28:56Z",
+      "side": 1,
+      "message": "Please check if using bit is possible for these two purposes:\n\n- The bits for distinguishing Secure Partition and Trustzone NS Agent would be converted into indexes for indexing the local storage init function.\n\n  partition_local_storage_initializers[] \u003d {\n        tz_agent_initializer, /* To tell thread entry and NS entry as param */\n        generic_initializer,  /* To tell thread entry and param based on partition types */\n  };\n\n- Both typed agents are asynchronous, which means they never get blocked by the Client API (Not implemented yet, waiting for ns client manager finishing).\n\nSo at the current step, we can:\n\n- Define a flag for Agents (We have it now).\n- Define another flag for the TZ Agent (Claim one more bit usage in flags).\n- Change this IS_NS_AGENT_TZ based on checking the flags bits.\n\nThe helper API can be converted into basing on \u0027flags\u0027 instead of PID.",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "e2e5d55bd4f1afb53c52bdf341777d7358de1937",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
