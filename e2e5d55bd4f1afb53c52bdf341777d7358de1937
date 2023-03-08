@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14ce3e14_c8839978",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-03-08T00:12:04Z",
+      "side": 1,
+      "message": "The compiler sees \"if (false)\" and optimises away the content of the block.",
+      "parentUuid": "e90086f8_f3e8f82c",
+      "range": {
+        "startLine": 240,
+        "startChar": 8,
+        "endLine": 240,
+        "endChar": 22
+      },
+      "revId": "e2e5d55bd4f1afb53c52bdf341777d7358de1937",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fa7da67_bf718c73",
         "filename": "secure_fw/spm/include/load/partition_defs.h",
         "patchSetId": 6
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5caaac59_090cf0ee",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-03-08T00:12:04Z",
+      "side": 1,
+      "message": "That\u0027s actually so that the compiler sees \"if (false)\" and optimises away the test and content of the block, which could include calls to TZ-specific functions that aren\u0027t built, leading to linker errors. Putting the preprocessor check here means we can avoid putting it in the body of the C code.",
+      "parentUuid": "0fa7da67_bf718c73",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "e2e5d55bd4f1afb53c52bdf341777d7358de1937",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d68e6925_f06e6de4",
         "filename": "secure_fw/spm/include/load/partition_defs.h",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-07T02:28:56Z",
       "side": 1,
       "message": "Please check if using bit is possible for these two purposes:\n\n- The bits for distinguishing Secure Partition and Trustzone NS Agent would be converted into indexes for indexing the local storage init function.\n\n  partition_local_storage_initializers[] \u003d {\n        tz_agent_initializer, /* To tell thread entry and NS entry as param */\n        generic_initializer,  /* To tell thread entry and param based on partition types */\n  };\n\n- Both typed agents are asynchronous, which means they never get blocked by the Client API (Not implemented yet, waiting for ns client manager finishing).\n\nSo at the current step, we can:\n\n- Define a flag for Agents (We have it now).\n- Define another flag for the TZ Agent (Claim one more bit usage in flags).\n- Change this IS_NS_AGENT_TZ based on checking the flags bits.\n\nThe helper API can be converted into basing on \u0027flags\u0027 instead of PID.",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "e2e5d55bd4f1afb53c52bdf341777d7358de1937",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd16bb0_19b6a7d8",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-03-08T00:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68e6925_f06e6de4",
       "range": {
         "startLine": 73,
         "startChar": 8,
