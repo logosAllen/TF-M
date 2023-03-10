@@ -79,6 +79,11 @@ target_sources(bl2
         tfm_interrupts.c
 )
 
+target_compile_definitions(platform_bl2
+    PRIVATE
+        MEASURED_BOOT_HASH_ALG=${MEASURED_BOOT_HASH_ALG}
+)
+
 target_include_directories(platform_bl2
     PUBLIC
         bl2
