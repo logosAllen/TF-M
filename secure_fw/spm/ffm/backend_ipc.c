@@ -21,7 +21,7 @@
 #include "tfm_rpc.h"
 #include "ffm/backend.h"
 #include "utilities.h"
-#include "cmsis_psa/memory_symbols.h"
+#include "infra/memory_symbols.h"
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
 #include "load/spm_load_api.h"
