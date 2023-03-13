@@ -16,6 +16,23 @@
       "message": "The checkpath error is a false alarm, it does not recognize \u0027volatile\u0027 keyword in structure.",
       "revId": "0748e7278498eea4b4807646edb44ef5471fd914",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f309a6_257d7dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-13T08:07:46Z",
+      "side": 1,
+      "message": "Please avoid using \"infra\" which is a dedicated term in silicon ecosystem/market. Please think over another \"small\" and general name.",
+      "revId": "0748e7278498eea4b4807646edb44ef5471fd914",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
