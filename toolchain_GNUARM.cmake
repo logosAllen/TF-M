@@ -69,11 +69,12 @@ macro(tfm_toolchain_reset_linker_flags)
 
     add_link_options(
         --entry=Reset_Handler
-        -specs=nano.specs
+        -specs=rdimon.specs
         LINKER:-check-sections
         LINKER:-fatal-warnings
         LINKER:--gc-sections
         LINKER:--no-wchar-size-warning
+        LINKER:--no-warn-rwx-segments
         ${MEMORY_USAGE_FLAG}
     )
 endmacro()
