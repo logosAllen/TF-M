@@ -33,6 +33,24 @@
       "message": "Hi @Michel, I\u0027d assume you just wanted to rename CC312_LEGACY_DRIVER_API_ENABLED with LEGACY_DRIVER_API_ENABLED in code as your platform does not have a CC312 hence you don\u0027t want to have any CC312 reference in your code?",
       "revId": "564cccf0f19f9571e748cb256ff9d4de17ceafcd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14126651_6e5ab142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2023-03-13T14:05:08Z",
+      "side": 1,
+      "message": "Yes , to avoid confusion that could lead to error such as crypto_hw_accelerator_init not beeing called for a platform not having CC312 accelerator;",
+      "parentUuid": "f3601100_2cacb2bb",
+      "revId": "564cccf0f19f9571e748cb256ff9d4de17ceafcd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
