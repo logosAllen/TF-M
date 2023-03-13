@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3aab07b_9a5d1238",
+        "filename": "lib/ext/tf-m-tests/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T08:07:00Z",
+      "side": 1,
+      "message": "I added\n```\nmenu \"PSA Arch Test\"\n    depends on !(TFM_S_REG_TEST || TFM_NS_REG_TEST)\n```\nin next patch. I think these two configs are easy enough to understand.\n\nCreating a new menuconfig TFM_REG_TEST means we need to enable it first in defconfig and then we can enable these single regression test option. So it cannot be like you suggested here,\n\n\u003e Suggest removing the menu and make the \"choice\" the first level.\nAck",
+      "parentUuid": "dd4d4b9a_fc859695",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "02725d676f66a23d8132d77a8eca92640db63a1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bca323e9_b31e05d3",
         "filename": "lib/ext/tf-m-tests/Kconfig",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-06T09:06:02Z",
       "side": 1,
       "message": "Why not menuconfig",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 6
+      },
+      "revId": "02725d676f66a23d8132d77a8eca92640db63a1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f709d550_dad9d1c1",
+        "filename": "lib/ext/tf-m-tests/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T08:07:00Z",
+      "side": 1,
+      "message": "No, it cannot.\n\nmenuconfig means TEST_S_\u003cname\u003e depends on TEST_S, and if TEST_S is not enabled, these TEST_S_\u003c name\u003e in defconfig cannot enable the corresponding config in Kconfig as it is not defined.",
+      "parentUuid": "bca323e9_b31e05d3",
       "range": {
         "startLine": 86,
         "startChar": 0,
