@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3349443e_543d0364",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T07:47:22Z",
+      "side": 1,
+      "message": "I find: \n```\n$\u003c$\u003cAND:$\u003cBOOL:${TFM_PXN_ENABLE}\u003e,$\u003cSTREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8.1-m.main\u003e\u003e:TFM_PXN_ENABLE\u003e\n```\n\nHere I can not find the explicit dependency relationship. From Kconfig, it passes the enablement of TFM_PXN_ENABLE to CMAKE and CMAKE passes compile definition to C environment when arch is 8.1m.\n\nI agree with your suggestion here. I think we can do this in another patch as these relationship comes from CMakeLists.txt and I have not scan all configs. Maybe there are some other exceptions.",
+      "parentUuid": "fa892118_a03f36aa",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 21
+      },
+      "revId": "77d5ed4562d2bd6e71d497a072e112740fef41e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0d60164_2593bf8e",
         "filename": "secure_fw/spm/Kconfig",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-06T09:31:24Z",
       "side": 1,
       "message": "I think this should be promptless.",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 39
+      },
+      "revId": "77d5ed4562d2bd6e71d497a072e112740fef41e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80022bf1_a6854f1e",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T07:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d60164_2593bf8e",
       "range": {
         "startLine": 110,
         "startChar": 8,
