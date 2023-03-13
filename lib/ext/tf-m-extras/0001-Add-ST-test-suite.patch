@@ -1,0 +1,205 @@
+From f9332ab55f8cff810093d2834fd2a80b710c68bb Mon Sep 17 00:00:00 2001
+From: Michel Jaouen <michel.jaouen@st.com>
+Date: Mon, 20 Feb 2023 12:01:16 +0100
+Subject: [PATCH] Add ST test suite
+
+---
+ stm_test_suites/extra_ns/CMakeLists.txt       | 19 +++++
+ stm_test_suites/extra_ns/ns_test.c            | 70 +++++++++++++++++++
+ stm_test_suites/extra_ns/ns_test_config.cmake |  8 +++
+ stm_test_suites/extra_ns/se_psa_id.h          | 65 +++++++++++++++++
+ 4 files changed, 162 insertions(+)
+ create mode 100644 stm_test_suites/extra_ns/CMakeLists.txt
+ create mode 100644 stm_test_suites/extra_ns/ns_test.c
+ create mode 100644 stm_test_suites/extra_ns/ns_test_config.cmake
+ create mode 100644 stm_test_suites/extra_ns/se_psa_id.h
+
+diff --git a/stm_test_suites/extra_ns/CMakeLists.txt b/stm_test_suites/extra_ns/CMakeLists.txt
+new file mode 100644
+index 0000000..701df6f
+--- /dev/null
++++ b/stm_test_suites/extra_ns/CMakeLists.txt
+@@ -0,0 +1,19 @@
++#-------------------------------------------------------------------------------
++# Copyright (c) 2021, Arm Limited. All rights reserved.
++# Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
++# or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
++#
++# SPDX-License-Identifier: BSD-3-Clause
++#
++#-------------------------------------------------------------------------------
++
++cmake_policy(SET CMP0079 NEW)
++
++include(${CMAKE_CURRENT_SOURCE_DIR}/ns_test_config.cmake)
++
++####################### Non Secure #############################################
++
++target_sources(tfm_test_suite_extra_ns
++    PRIVATE
++        ${CMAKE_CURRENT_SOURCE_DIR}/ns_test.c
++)
+diff --git a/stm_test_suites/extra_ns/ns_test.c b/stm_test_suites/extra_ns/ns_test.c
+new file mode 100644
+index 0000000..fa47c29
+--- /dev/null
++++ b/stm_test_suites/extra_ns/ns_test.c
+@@ -0,0 +1,70 @@
++/*
++ * Copyright (c) 2021, Arm Limited. All rights reserved.
++ * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
++ * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
++ *
++ * SPDX-License-Identifier: BSD-3-Clause
++ *
++ */
++
++#include "test_framework.h"
++#include "psa/crypto.h"
++#include "se_psa_id.h"
++void st_safe_ns_test(struct test_result_t *ret)
++{
++ 
++  psa_key_handle_t key_handle;
++  psa_status_t status;
++  char serial_str[19];
++  size_t serial_size = sizeof(serial_str);
++  psa_key_attributes_t attr = PSA_KEY_ATTRIBUTES_INIT;
++
++  
++  ret->val = TEST_FAILED;
++  /* serial number key */
++  status = psa_open_key(SE_ST_ID_TO_PSA_ID(SE_ST_SERIAL_NUMBER), &key_handle);
++  if (status != PSA_SUCCESS)
++  {
++    printf("psa_open_key failed error =%d\n\r", status);
++    goto exit;
++  }
++  status = psa_export_key(key_handle, (uint8_t*)serial_str, sizeof(serial_str), &serial_size);
++  if (status != PSA_SUCCESS)
++  {
++    printf("psa_export_key failed error =%d\n\r", status);
++    goto exit;
++  }
++  status = psa_close_key(key_handle);
++  if (status != PSA_SUCCESS)
++  {
++    printf("psa_close_key failed error =%d\n\r", status);
++    goto exit;
++  }
++  printf("STSAFE-A Serial Number = %s\n\r", serial_str);
++
++  ret->val = TEST_PASSED;
++exit:
++  return;
++    ret->val = TEST_PASSED;
++}
++
++static struct test_t st_safe_ns[] = {
++    {&st_safe_ns_test, "NS_ST_SAFE_TEST_0001",
++     "st safe test"},
++};
++
++void register_testsuite_extra_ns_interface(struct test_suite_t *p_test_suite)
++{
++    /* Add platform init code here. */
++
++    uint32_t list_size;
++
++    list_size = (sizeof(st_safe_ns) /
++                 sizeof(st_safe_ns[0]));
++
++    set_testsuite("ns st safe test"
++                  "(NS_ST_SAFE_TEST_1XXX)",
++                  st_safe_ns, list_size, p_test_suite);
++}
++
++
+diff --git a/stm_test_suites/extra_ns/ns_test_config.cmake b/stm_test_suites/extra_ns/ns_test_config.cmake
+new file mode 100644
+index 0000000..3fe488d
+--- /dev/null
++++ b/stm_test_suites/extra_ns/ns_test_config.cmake
+@@ -0,0 +1,8 @@
++#-------------------------------------------------------------------------------
++# Copyright (c) 2021, Arm Limited. All rights reserved.
++#
++# SPDX-License-Identifier: BSD-3-Clause
++#
++#-------------------------------------------------------------------------------
++
++############ Define non-secure test specific cmake configurations here #########
+diff --git a/stm_test_suites/extra_ns/se_psa_id.h b/stm_test_suites/extra_ns/se_psa_id.h
+new file mode 100644
+index 0000000..03af7ec
+--- /dev/null
++++ b/stm_test_suites/extra_ns/se_psa_id.h
+@@ -0,0 +1,65 @@
++/**
++  ******************************************************************************
++  * @file    se_psa_id.h
++  * @author  MCD Application Team
++  * @version V1.0.0
++  * @brief   SE_PSA ID include file.
++  ******************************************************************************
++  * @attention
++  *
++  * Copyright (c) 2021 STMicroelectronics.
++  * All rights reserved.
++  *
++  * This software is licensed under terms that can be found in the LICENSE file
++  * in the root directory of this software component.
++  * If no LICENSE file comes with this software, it is provided AS-IS.
++  *
++  ******************************************************************************
++  */
++
++#ifndef __SE_PSA_ID_H__
++#define __SE_PSA_ID_H__
++
++#ifdef __cplusplus
++extern "C" {
++#endif /* __cplusplus */
++
++#ifndef PSA_KEY_LIFETIME_FROM_PERSISTENCE_AND_LOCATION
++#include "psa/crypto.h"
++#endif
++
++/* PSA LOCATION ID for primary Secure Element */
++
++#define PSA_SE_ST_LOCATION    (1)
++
++/* SE PSA internal ID */
++#define SE_ST_SERIAL_NUMBER   3 /* SE Unique Serial Number */
++
++/* SE PSA default lifetime for read only persistent data  */
++/* #define PSA_SE_ST_LIFETIME_READ_ONLY PSA_KEY_LIFETIME_FROM_PERSISTENCE_AND_LOCATION(\
++    PSA_KEY_PERSISTENCE_READ_ONLY,PSA_SE_ST_LOCATION)
++*/
++
++#define PSA_SE_ST_LIFETIME_READ_ONLY PSA_KEY_LIFETIME_FROM_PERSISTENCE_AND_LOCATION(\
++    PSA_KEY_PERSISTENCE_DEFAULT,PSA_SE_ST_LOCATION)
++
++/* SE PSA default lifetime for default persistent data  */
++#define PSA_SE_ST_LIFETIME_DEFAULT PSA_KEY_LIFETIME_FROM_PERSISTENCE_AND_LOCATION(\
++    PSA_KEY_PERSISTENCE_DEFAULT,PSA_SE_ST_LOCATION)
++
++#define PSA_SE_ST_LIFETIME_VOLATILE PSA_KEY_LIFETIME_FROM_PERSISTENCE_AND_LOCATION(\
++    PSA_KEY_PERSISTENCE_VOLATILE,PSA_SE_ST_LOCATION)
++
++#define PSA_SE_ST_MIN_KEY_ID (PSA_KEY_ID_USER_MAX - 50) 
++
++/* convert PSA ID to SE ST ID */
++#define PSA_ID_TO_SE_ST_ID(__i__) (__i__ - PSA_SE_ST_MIN_KEY_ID)
++/* convert SE ST ID to PSA ID */
++#define SE_ST_ID_TO_PSA_ID(__i__) (PSA_SE_ST_MIN_KEY_ID + __i__)
++
++#ifdef __cplusplus
++}
++#endif /* __cplusplus */
++
++#endif /* __SE_PSA_ID_H__ */
++
+-- 
+2.32.0.windows.2
+

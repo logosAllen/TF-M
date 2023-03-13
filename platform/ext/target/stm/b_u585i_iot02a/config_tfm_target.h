@@ -12,6 +12,7 @@
 #undef CRYPTO_NV_SEED
 #define CRYPTO_NV_SEED                         0
 
+/* secure element define */
 #undef ITS_NUM_ASSETS
 #define ITS_NUM_ASSETS                         32
 
