@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "226cd2b1_d3c972bc",
+        "filename": "platform/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T09:47:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb096639_b6a637b7",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0506935b_bb38f2a0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-06T07:40:15Z",
       "side": 1,
       "message": "Looks like it also depends on specific toolchains.",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a6725fd_081ab0b4",
+        "filename": "platform/Kconfig.fpu",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T09:47:15Z",
+      "side": 1,
+      "message": "If this, we need to pass ENV of toolchain.",
+      "parentUuid": "0506935b_bb38f2a0",
       "range": {
         "startLine": 29,
         "startChar": 11,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ce01080_78651903",
+        "filename": "platform/Kconfig.fpu",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T09:47:15Z",
+      "side": 1,
+      "message": "I find\n```\n            if(TFM_SYSTEM_ARCHITECTURE STREQUAL \"armv8.1-m.main\")\n                if(NOT CONFIG_TFM_ENABLE_MVE)\n                    string(APPEND CMAKE_SYSTEM_PROCESSOR \"+nomve\")\n                endif()\n                if(NOT CONFIG_TFM_ENABLE_MVE_FP)\n                    string(APPEND CMAKE_SYSTEM_PROCESSOR \"+nomve.fp\")\n                endif()\n            endif()\n```\n\nI think the dependency is not explicit.",
+      "parentUuid": "a8fa2e2b_dcfa137c",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9410ea7a_848730cb",
         "filename": "platform/Kconfig.fpu",
         "patchSetId": 2
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87a1658c_625382ce",
+        "filename": "platform/Kconfig.fpu",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T09:47:15Z",
+      "side": 1,
+      "message": "I find:\n```\n        $\u003c$\u003cSTREQUAL:${CONFIG_TFM_FLOAT_ABI},hard\u003e:CONFIG_TFM_FLOAT_ABI\u003d2\u003e\n        $\u003c$\u003cSTREQUAL:${CONFIG_TFM_FLOAT_ABI},soft\u003e:CONFIG_TFM_FLOAT_ABI\u003d0\u003e\n```\n\nI guess your idea comes from here. I think as CMAKE is a middle layer, here we can keep it and in other patch, we can check more examples like this in CMakeLists.txt file, and refine them if possible.",
+      "parentUuid": "9410ea7a_848730cb",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a270962_309aa379",
         "filename": "platform/Kconfig.platform",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2023-03-06T07:40:15Z",
       "side": 1,
       "message": "These should NOT be use promtable.",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 49
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5666d27c_44d1d3e7",
+        "filename": "platform/Kconfig.platform",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T09:47:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a270962_309aa379",
       "range": {
         "startLine": 48,
         "startChar": 34,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a6d99bd_dcfd4ae0",
+        "filename": "secure_fw/partitions/crypto/Kconfig.comp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T09:47:15Z",
+      "side": 1,
+      "message": "Not need to hide it.",
+      "parentUuid": "59877e0b_616acf9e",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 48
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a56b21_aa1a122b",
         "filename": "secure_fw/partitions/crypto/Kconfig.comp",
         "patchSetId": 2
@@ -152,6 +296,30 @@
       "writtenOn": "2023-03-06T07:40:15Z",
       "side": 1,
       "message": "y",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a596f8ec_38d0cfa3",
+        "filename": "secure_fw/partitions/crypto/Kconfig.comp",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T09:47:15Z",
+      "side": 1,
+      "message": "Sorry I made a mistake, should be:\n```\ndefault n if CRYPTO_HW_ACCELERATOR\n```\nand in crypto/Kconfig:\n```\nmenuconfig TFM_PARTITION_CRYPTO\n    bool \"Crypto\"\n    depends on TFM_PARTITION_INTERNAL_TRUSTED_STORAGE\n    select CRYPTO_NV_SEED if !CRYPTO_HW_ACCELERATOR\n```",
+      "parentUuid": "e2a56b21_aa1a122b",
       "range": {
         "startLine": 76,
         "startChar": 12,
