@@ -22,6 +22,30 @@
       },
       "revId": "d661e64c5fee4bc1ebae33689c2a6f044891b41d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22a1fe0_56e31e6a",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-13T08:16:20Z",
+      "side": 1,
+      "message": "If it is defconfig, when SP options are not enabled, loading this conf will report a mistake.\n\nI\u0027d suggest transform to Kconfig format:\n\n```\nif SP\nconfig components\n    default ...\nendif\n```",
+      "parentUuid": "7d91d09b_fe91f3fb",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 15
+      },
+      "revId": "d661e64c5fee4bc1ebae33689c2a6f044891b41d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
