@@ -46,6 +46,30 @@
       },
       "revId": "7d6dd9e67ad6a7d7d79628794efaf16411350932",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db546f73_9ed353ca",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-13T08:46:35Z",
+      "side": 1,
+      "message": "Please try not to use typedef unless you have strong reasons. It will be easily abused.\nIt looks like to simplify code. But it doesn\u0027t. Just like this change. It requires two pieces of code to complete a function declaration with a typedef.\nIt also hides the actual type of variables/functions in code and cost reader one more step to locate the original definition.",
+      "parentUuid": "3477e8c1_c4478e78",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "7d6dd9e67ad6a7d7d79628794efaf16411350932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
