@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63fddbaf_a292013d",
+        "filename": "lib/ext/tf-m-extras/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-13T10:23:09Z",
+      "side": 1,
+      "message": "Imo, it can be more convenient to directly merge the changes/quirk into tf-m-extras.\n${CMAKE_CURRENT_LIST_DIR} indicates that an extra specific patch shall be placed under trusted-firmware-m/lib/ext/tf-m-extras. It doesn\u0027t make sense since the one of the purposes of tf-m-extras is to decouple vendor\u0027s service/test from trusted-firmware-m.\n\nWith this change, users have to manually place the patch under this folder and then run the build. It is not a good idea to maintain a set of tf-m-extras specific patch here.\n\nBesides, as tf-m-extras can be updated by any 3rd-party, it can be often that the patch is out-of-date and cannot be applied after tf-m-extras is updated by another vendor.",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "851033d66c7ccdbd9f630f5088feec6c1d687f20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
