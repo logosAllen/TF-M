@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d3d039_27221442",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-13T08:31:54Z",
+      "side": 1,
+      "message": "Is it possible to do like this:\npsa_status_t (*psa_call)(psa_handle_t, uint32_t,\n                                          const psa_invec *in_vec,\n                                          psa_outvec *out_vec)\n(This is another example in interrupt_defs.h)\nSo that the typedef above can be saved.\n\nBTW, most of the tyepdefs above can be fit into one line.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "7d6dd9e67ad6a7d7d79628794efaf16411350932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
