@@ -22,6 +22,30 @@
       },
       "revId": "7d6dd9e67ad6a7d7d79628794efaf16411350932",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3477e8c1_c4478e78",
+        "filename": "secure_fw/spm/include/interface/runtime_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-03-13T08:37:55Z",
+      "side": 1,
+      "message": "Ah, good idea.\n\nSummer, can you try this?\n\nFor the one-line things, I insisted short column to show professionalism, but since this could not fit into 80 cols, in the next patchset let\u0027s use one-line things - \u0027d better keep them in 100 cols.",
+      "parentUuid": "18d3d039_27221442",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "7d6dd9e67ad6a7d7d79628794efaf16411350932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
