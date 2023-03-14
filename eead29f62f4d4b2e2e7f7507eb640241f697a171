@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "690d1264_b4a14d64",
+        "filename": "platform/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-14T02:42:48Z",
+      "side": 1,
+      "message": "Cannot make the choice promptless here as it will make DEBUG_AUTHENTICATION always be \u003c\"\"\u003e.",
+      "parentUuid": "226cd2b1_d3c972bc",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0506935b_bb38f2a0",
@@ -320,6 +344,30 @@
       "side": 1,
       "message": "Sorry I made a mistake, should be:\n```\ndefault n if CRYPTO_HW_ACCELERATOR\n```\nand in crypto/Kconfig:\n```\nmenuconfig TFM_PARTITION_CRYPTO\n    bool \"Crypto\"\n    depends on TFM_PARTITION_INTERNAL_TRUSTED_STORAGE\n    select CRYPTO_NV_SEED if !CRYPTO_HW_ACCELERATOR\n```",
       "parentUuid": "e2a56b21_aa1a122b",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4403e3c0_55157e4d",
+        "filename": "secure_fw/partitions/crypto/Kconfig.comp",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-14T02:42:48Z",
+      "side": 1,
+      "message": "As I checked, users may enable CRYPTO_NV_SEED when CRYPTO_HW_ACCELERATOR is enabled in this situation. We\u0027d better hide one of it.",
+      "parentUuid": "a596f8ec_38d0cfa3",
       "range": {
         "startLine": 76,
         "startChar": 12,
